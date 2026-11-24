@@ -6,6 +6,8 @@
 //! below show what it applies and are disabled) or `custom` (the controls are authoritative).
 
 use bevy::prelude::*;
+use opts_ambient_occlusion::AoMode;
+use opts_anti_alias::AaMode;
 use opts_bevy::light_quality::{
     ladder_preset, BloomLevel, GovernorGate, GovernorTargetFps, LightMode, LightQuality,
     LightQualityInput, LightQualitySet, Shafts,
@@ -15,6 +17,7 @@ use super::descriptor::{opt, Category as C, SettingDescriptor as D, SettingKind 
 use super::{ChangeSource, SettingChanged, SettingsApi};
 use crate::settings::GameSettings;
 
+mod ambient;
 mod custom;
 mod exhaust;
 mod governor;
@@ -52,6 +55,20 @@ const BLOOM_LEVELS: &[super::EnumOption] = &[
     opt("high", "set-opt-bloom-high"),
 ];
 
+/// The anti-aliasing setting (`graphics.aa`, `off`, `msaa4` (the default), `smaa`).
+pub const AA_KEY: &str = "graphics.aa";
+
+const AA_MODES: &[super::EnumOption] = &[
+    opt("off", "set-opt-aa-off"),
+    opt("msaa4", "set-opt-aa-msaa4"),
+    opt("smaa", "set-opt-aa-smaa"),
+];
+
+/// The ambient occlusion setting (`graphics.ao`, `off` (the default) or `on`).
+pub const AO_KEY: &str = "graphics.ao";
+
+const AO_MODES: &[super::EnumOption] = &[opt("off", "set-opt-ao-off"), opt("on", "set-opt-ao-on")];
+
 const MIRROR_RATES: &[super::EnumOption] = &[
     opt("1", "set-opt-mirror-rate-1"),
     opt("2", "set-opt-mirror-rate-2"),
@@ -85,6 +102,24 @@ fn d(
     D::new(key, kind, default, C::Graphics, order, label, desc)
         .keywords(keywords)
         .since("0.3")
+}
+
+/// The anti-aliasing mode the setting holds (`msaa4` when missing or unknown).
+#[must_use]
+pub fn aa_of(settings: &GameSettings) -> AaMode {
+    settings
+        .raw(AA_KEY)
+        .and_then(|m| AaMode::parse(&m))
+        .unwrap_or_default()
+}
+
+/// The ambient occlusion mode the setting holds (`off` when missing or unknown).
+#[must_use]
+pub fn ao_of(settings: &GameSettings) -> AoMode {
+    settings
+        .raw(AO_KEY)
+        .and_then(|m| AoMode::parse(&m))
+        .unwrap_or_default()
 }
 
 /// The target frame rate the settings hold (`30..=240`, 60 when missing or unreadable).

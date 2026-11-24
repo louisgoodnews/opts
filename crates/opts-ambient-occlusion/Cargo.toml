@@ -1,0 +1,17 @@
+[package]
+name = "opts-ambient-occlusion"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Ambient occlusion setting of the main camera (off, on) for the graphics overhaul (M-0122)."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy = { workspace = true }
+opts-bevy = { workspace = true }
+opts-anti-alias = { workspace = true }
