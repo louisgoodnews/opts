@@ -63,16 +63,7 @@ fn relocation_score(cand: &str, ref_dir: &str) -> (usize, usize) {
     (trailing, a.iter().filter(|t| b.contains(t)).count())
 }
 
+/// The shared install-relative normalisation (`opts-omsi-reader`).
 pub(super) fn normalize(rel: &str) -> String {
-    let mut parts: Vec<&str> = Vec::new();
-    for c in rel.split(['\\', '/']) {
-        match c.trim() {
-            "" | "." => {}
-            ".." => {
-                parts.pop();
-            }
-            c => parts.push(c),
-        }
-    }
-    parts.join("/")
+    opts_omsi_reader::normalize(rel)
 }

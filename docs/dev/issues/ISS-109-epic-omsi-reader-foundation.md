@@ -5,7 +5,7 @@
 | **Issue** | ISS-109 (owner decision, 2026-11-27) |
 | **Severity** | minor (structure; no player-visible change) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, decided; stage 1 ready to start |
+| **Status** | open, decided; stage 1 done (`feat(opts-omsi-reader, ISS-109): file lookup and reading base crate`); stages 2 to 4 open |
 
 ## Problem
 
@@ -49,7 +49,7 @@ The base is new: `opts-omsi-reader`. It owns:
 
 Each stage builds, tests and passes the structure gate on its own. Builds run through `cargo-seq.sh`.
 
-1. **Base crate.** Create `opts-omsi-reader` with the lookup and read functions and their error type.
+1. **Done** (`feat(opts-omsi-reader, ISS-109): file lookup and reading base crate`). **Base crate.** Create `opts-omsi-reader` with the lookup and read functions and their error type.
    Move `find_file` out of `opts-bevy` and `opts-catalogue`; both keep a thin wrapper that delegates to the
    base, so their public paths do not change. Test: case-insensitive lookup, backslash and slash
    equivalence, missing file, and the install-root boundary (no escape above the root).
