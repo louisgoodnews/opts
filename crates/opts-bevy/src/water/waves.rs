@@ -72,7 +72,7 @@ pub fn animate_water_waves(
 ) {
     let t = time.elapsed_secs();
     for w in &waves {
-        if let Some(mesh) = meshes.get_mut(&w.mesh) {
+        if let Some(mut mesh) = meshes.get_mut(&w.mesh) {
             mesh.insert_attribute(Mesh::ATTRIBUTE_POSITION, displaced(&w.rest, &w.depths, t));
         }
     }
