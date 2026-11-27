@@ -11,10 +11,10 @@ Every definition cites a spec page, a research report or a code location. Claims
 | Part | Status | Link |
 | :--- | :--- | :--- |
 | **Strategy**: purpose, scope, source policy, entry format, priorities, maintenance, open questions | 🟡 Draft v1, for owner review | [strategy.md](strategy.md) |
-| **Glossary: Engine and project** (coordinate frames, crates, evidence tags, IDs, status markers) | ⚪ Not started | `glossary/engine-and-project.md` |
-| **Glossary: Maps and traffic** (tiles, paths, lanes, AI traffic, timetables and transit) | ⚪ Not started | `glossary/maps-and-traffic.md` |
-| **Glossary: Vehicles and scripts** (vehicle files, script constructs, repaints, sound, passengers) | ⚪ Not started | `glossary/vehicles-and-scripts.md` |
-| **Glossary: OMSI files** (file types, keys and structure words) | ⚪ Not started | `glossary/omsi-files.md` |
+| **Glossary: Engine and project** (coordinate frames, crates, evidence tags, IDs, status markers) | 🟡 Draft, first pass merged | [`glossary/engine-and-project.md`](glossary/engine-and-project.md) |
+| **Glossary: Maps and traffic** (tiles, paths, lanes, AI traffic, timetables and transit) | 🟡 Draft, first pass merged | [`glossary/maps-and-traffic.md`](glossary/maps-and-traffic.md) |
+| **Glossary: Vehicles and scripts** (vehicle files, script constructs, repaints, sound, passengers) | 🟡 Draft, first pass merged | [`glossary/vehicles-and-scripts.md`](glossary/vehicles-and-scripts.md) |
+| **Glossary: OMSI files** (file types, keys and structure words) | 🟡 Draft, first pass merged | [`glossary/omsi-files.md`](glossary/omsi-files.md) |
 | Report 01: installation inventory (692,016 files, census of 151 extension keys) | 🟡 Draft, read-only observation | [reports/01-installation-inventory.md](reports/01-installation-inventory.md) |
 | Report 02: format coverage (spec status against code, uncovered file types) | 🟡 Research, read-only | [reports/02-format-coverage.md](reports/02-format-coverage.md) |
 | Report 03: terminology and docs audit (errors in the current glossary, conflicting terms) | 🟡 Draft, research only | [reports/03-terminology-audit.md](reports/03-terminology-audit.md) |
