@@ -38,15 +38,18 @@ impl TileBeyond {
             return Self::default();
         }
         let dim = cells + 1;
-        let usable = |t: Option<&MapTerrain>| {
+        // A fn, not a closure: a closure's returned reference cannot be tied to its argument's
+        // lifetime (E0621-style "lifetime may not live long enough").
+        fn usable(t: Option<&MapTerrain>, cells: usize, dim: usize) -> Option<&MapTerrain> {
             t.filter(|t| t.grid_cells as usize == cells && t.heights.len() >= dim * dim)
-        };
+        }
         let at = |t: &MapTerrain, i: usize, j: usize| t.heights[j * dim + i];
         Self {
-            west: usable(west).map(|t| (0..dim).map(|j| at(t, cells - 1, j)).collect()),
-            east: usable(east).map(|t| (0..dim).map(|j| at(t, 1, j)).collect()),
-            south: usable(south).map(|t| (0..dim).map(|i| at(t, i, cells - 1)).collect()),
-            north: usable(north).map(|t| (0..dim).map(|i| at(t, i, 1)).collect()),
+            west: usable(west, cells, dim).map(|t| (0..dim).map(|j| at(t, cells - 1, j)).collect()),
+            east: usable(east, cells, dim).map(|t| (0..dim).map(|j| at(t, 1, j)).collect()),
+            south: usable(south, cells, dim)
+                .map(|t| (0..dim).map(|i| at(t, i, cells - 1)).collect()),
+            north: usable(north, cells, dim).map(|t| (0..dim).map(|i| at(t, i, 1)).collect()),
         }
     }
 }
