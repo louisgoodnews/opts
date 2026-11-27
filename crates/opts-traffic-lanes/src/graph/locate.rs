@@ -52,7 +52,7 @@ impl LaneGraph {
             }
             let len = lane.length();
             let mut best: Option<(f64, f64)> = None;
-            let mut s = 0.0;
+            let mut s: f64 = 0.0;
             loop {
                 let s_at = s.min(len);
                 let d = lane.geometry.point_at(s_at).distance(point);
