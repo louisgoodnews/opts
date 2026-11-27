@@ -13,8 +13,8 @@
 //! function ([`super::TileTerrain::height`]) answers from the strips first.
 
 use super::{
-    boundary_edges_out, clip_to_triangle, cross2, terrain_height, GroundTriangle,
-    MapSplineInstance, MapTerrain, SplineProfile, CARVE_EPSILON_M,
+    apply_field_normals, boundary_edges_out, clip_to_triangle, cross2, terrain_height,
+    GroundTriangle, MapSplineInstance, MapTerrain, SplineProfile, TileBeyond, CARVE_EPSILON_M,
 };
 use crate::mesh::smooth_normal_mesh;
 use crate::scenery::spline_stations;
