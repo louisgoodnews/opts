@@ -53,6 +53,13 @@ Each stage builds, tests and passes the structure gate on its own. Builds run th
    Move `find_file` out of `opts-bevy` and `opts-catalogue`; both keep a thin wrapper that delegates to the
    base, so their public paths do not change. Test: case-insensitive lookup, backslash and slash
    equivalence, missing file, and the install-root boundary (no escape above the root).
+   **Superseded (decision, owner):** the stage 1 boundary clamped a `..` at the install root. A `..`
+   that climbs above the root is now **rejected**, not clamped: `find_file` and the catalogue lookups
+   return not-found, `read_resolved` returns `ReadError::Escape`, and each rejection logs a `warn` on
+   the `opts_omsi_reader::escape` target (reference as written, directory it was resolved from).
+   Evidence: 66 escaping references in 20 files in the install; 45 of them would land on a real file
+   inside the install if clamped; 0 land on an existing file outside the install. Clamping was
+   therefore rejected: it resolves to the wrong file in 45 of 66 cases. Tests: `crates/opts-omsi-reader/tests/escape.rs`.
 2. **Text branch.** Make `opts-omsi-scan` depend on the base for reading. Its decode, block and value
    functions stay where they are. Test: the existing `opts-omsi-scan` tests still pass unchanged.
 3. **Binary branch.** Add a cursor module to `opts-omsi-binary` (bounds-checked reads of little-endian
