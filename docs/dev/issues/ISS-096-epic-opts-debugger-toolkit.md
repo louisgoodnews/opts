@@ -33,6 +33,14 @@ Research: `docs/dev/research/opts-debugger-2026-11-26.md` (merged). The stages b
 3. **Skeleton:** the crate and its first tool, with its budget at its measured size and a crate
    graph row, in the style of the other split crates.
 4. **Tools:** the remaining tools, one per issue, as the research orders them.
+   - **`escapes <logfile>` (done):** a sibling of `frames`. Reads a game log in the text format of
+     `opts-logging` and tallies the rejected path escapes: the `opts_omsi_reader::escape` events
+     that ISS-109 emits as `WARN` (reference as written, directory it was resolved from). It prints
+     the count, the distinct references with their counts, and the directories, as a table
+     (default) or `--format csv`. It only reads the log; it writes nothing. The event carries no
+     source file, so the directories are not grouped by file. Pure parsing in
+     `crates/opts-debugger/src/escapes`; tests in `crates/opts-debugger/tests/escapes.rs` use
+     synthetic lines only.
 
 ## Decisions (2026-11-26, owner)
 
