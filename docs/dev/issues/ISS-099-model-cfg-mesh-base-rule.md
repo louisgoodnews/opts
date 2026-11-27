@@ -1,0 +1,33 @@
+# ISS-099: Settle the base folder of `[mesh]` in model.cfg
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-099 (knowledge hub strategy, 2026-11-27) |
+| **Severity** | major (decides which mesh files load for every vehicle) |
+| **Milestone** | none yet; to be assigned by the owner |
+| **Status** | open, reported 2026-11-27; not started |
+
+## Problem
+
+`docs/src/formats/text/vehicles/model_cfg.md` line 104 says the `[mesh]` path is relative to the vehicle's `model\` directory, "not to the folder of the `model.cfg`". It gives two reasons: Studio Polygon Lite keeps its configs in `Model/Configuration Files/<variant>/`, and the MB C2 BVG AI variants keep theirs in `Model/` subfolders.
+
+The reference scan (`docs/knowledge/reports/04-reference-graph.md`, relation table and Code-vs-spec row 1) finds that 742,971 of 762,455 meshes (97.4 %) resolve from the config's own folder, and 32,421 (4.3 %) from `model\`. Those two shares add up to more than 100 %, so the rule is not settled by these counts. The code in `crates/opts-mesh-dir/src/lib.rs` defaults to the config folder and tries `model\` when that resolves more meshes. Q-R01 in report 04 is open and rated 🔴 High.
+
+## Goal
+
+One `[mesh]` base rule, confirmed for each named family and for the rest of the install, stated the same way in the spec, the code's doc comment and the reports.
+
+## Next
+
+1. Count `[mesh]` resolution per config for the two named families (Studio Polygon Lite, MB C2 BVG) and for all other configs, under the config folder and under `model\`. Record the table in a new report (report 05 or the next free number). Do not edit the frozen body of report 04.
+2. If the counts do not separate the rules, run the mutation test in report 04 Q-R01 (move one `.o3d` and observe). This is an in-game observation, allowed by ADR-0002 §1.
+3. Update `model_cfg.md` line 104 with the confirmed rule and its tag (`[C]` or `[M]`).
+4. Make the doc comment of `model_mesh_dir` in `opts-mesh-dir` say the same thing. A code change follows the project's sequential build rule.
+5. Close Q-R01 in the new report, or mark it open with the counts that remain.
+
+## Done when
+
+- The per-family counts are recorded in a new report under `docs/knowledge/reports/`, with the scan command.
+- `model_cfg.md` line 104 states one rule, tagged, and cites the report.
+- The doc comment in `opts-mesh-dir` matches that rule (a reviewer compares them).
+- Q-R01 is closed with its evidence, or stays open with a blocking label and its remaining count.
