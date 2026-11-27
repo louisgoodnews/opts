@@ -5858,6 +5858,10 @@ name = "opts-omsi-ailist"
 version = "0.1.0"
 
 [[package]]
+name = "opts-omsi-amf"
+version = "0.1.0"
+
+[[package]]
 name = "opts-omsi-binary"
 version = "0.1.0"
 dependencies = [
@@ -5866,6 +5870,30 @@ dependencies = [
  "thiserror 1.0.69",
  "tracing",
 ]
+
+[[package]]
+name = "opts-omsi-dat"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-html"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-ipr"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-itx"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-kennz"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-kyb"
+version = "0.1.0"
 
 [[package]]
 name = "opts-omsi-map"
@@ -5877,6 +5905,30 @@ dependencies = [
  "opts-types",
  "thiserror 1.0.69",
 ]
+
+[[package]]
+name = "opts-omsi-ocu"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-off"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-olf"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-oop"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-rdy"
+version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-rra"
+version = "0.1.0"
 
 [[package]]
 name = "opts-omsi-scan"
@@ -5898,6 +5950,10 @@ dependencies = [
  "thiserror 1.0.69",
  "tracing",
 ]
+
+[[package]]
+name = "opts-omsi-sichtbar"
+version = "0.1.0"
 
 [[package]]
 name = "opts-omsi-sound"
@@ -5940,6 +5996,10 @@ version = "0.1.0"
 dependencies = [
  "opts-omsi-scan",
 ]
+
+[[package]]
+name = "opts-omsi-xsli"
+version = "0.1.0"
 
 [[package]]
 name = "opts-passenger-spec"
