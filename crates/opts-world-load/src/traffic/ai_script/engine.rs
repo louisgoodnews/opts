@@ -59,6 +59,7 @@ pub(in crate) fn engine_for(
         ))),
         font_bitmaps: opts_bevy::script_text::FontBitmapSource::new(&job.install),
         texture_base_dir: Some(dir.join("Texture")),
+        install_root: Some(job.install.root().to_path_buf()),
         ..Default::default()
     };
     engine.set_external_handler(opts_bevy::host_callbacks::vehicle_callbacks_with_context(

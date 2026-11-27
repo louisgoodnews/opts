@@ -92,7 +92,12 @@ pub(super) fn script_image_for(
     // `AFR4_ST_texture` over a black placeholder, which has no colour of its
     // own to start from).
     if let (true, Some(free)) = (transmap, &m.free_tex) {
-        component = component.following(owner, free.variable.trim(), tex_dirs.to_vec());
+        component = component.following(
+            owner,
+            free.variable.trim(),
+            job.install.root().to_path_buf(),
+            tex_dirs.to_vec(),
+        );
     }
     commands.spawn((
         component,

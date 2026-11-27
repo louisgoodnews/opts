@@ -52,6 +52,7 @@ fn nlc_dash_and_matrix_script_textures_receive_drawing() {
         script_textures: canvases.clone(),
         fonts,
         texture_base_dir: Some(bus_dir.join("Texture")),
+        install_root: Some(install.root().to_path_buf()),
         ..Default::default()
     };
 

@@ -61,32 +61,20 @@ impl FontBitmapSource {
 
 /// The file `rel` below `base` the way OMSI's Windows paths name it: backslashes separate, `..`
 /// goes up and every name matches whatever its letter case on this file system.
+///
+/// `base` lies below the install `root`, and a `..` that climbs above `root` is rejected (`None`,
+/// logged on the `opts_omsi_reader::escape` target), never clamped: a file outside the install is
+/// never resolved. This is the rule `OmsiInstall::find_in` applies, composed here from the base
+/// crate's `escapes`, `reject_escape` and `find_file` against the root.
 #[must_use]
-pub fn resolve_path(base: &std::path::Path, rel: &str) -> Option<PathBuf> {
-    let mut at = base.to_path_buf();
-    for part in rel
-        .split(['\\', '/'])
-        .filter(|p| !p.is_empty() && *p != ".")
-    {
-        if part == ".." {
-            at = at.parent()?.to_path_buf();
-            continue;
-        }
-        let exact = at.join(part);
-        at = if exact.exists() {
-            exact
-        } else {
-            std::fs::read_dir(&at)
-                .ok()?
-                .flatten()
-                .map(|e| e.path())
-                .find(|p| {
-                    p.file_name()
-                        .is_some_and(|n| n.to_string_lossy().eq_ignore_ascii_case(part))
-                })?
-        };
+pub fn resolve_path(root: &std::path::Path, base: &std::path::Path, rel: &str) -> Option<PathBuf> {
+    let prefix = base.strip_prefix(root).ok()?;
+    let joined = format!("{}/{}", prefix.to_string_lossy(), rel);
+    if opts_omsi_reader::escapes(&joined) {
+        opts_omsi_reader::reject_escape(rel, base);
+        return None;
     }
-    Some(at)
+    opts_omsi_reader::find_file(root, &joined)
 }
 
 /// Draws `text` with its top left corner at (`x`, `y`): every pixel of a glyph cell moves each

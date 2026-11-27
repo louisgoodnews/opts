@@ -94,6 +94,7 @@ impl<'a> SegmentState<'a> {
             entity.insert(opts_bevy::free_texture::FreeTextureBinding::new(
                 owner,
                 var.clone(),
+                self.install_root.clone(),
                 self.tex_dirs.to_vec(),
                 light_map.clone(),
             ));

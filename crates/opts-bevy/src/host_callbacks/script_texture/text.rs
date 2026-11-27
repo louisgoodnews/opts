@@ -76,9 +76,11 @@ pub(super) fn handle_st_lifecycle_text(
             let tex_idx = st.numbers.pop().unwrap_or(0.0).round() as isize;
             let file = st.strings.pop().unwrap_or_default();
             if tex_idx >= 0 && !file.is_empty() {
-                let path = match &ctx.texture_base_dir {
-                    Some(base) => crate::script_text::resolve_path(base, &file),
-                    None => Some(std::path::PathBuf::from(file.replace('\\', "/"))),
+                let path = match (&ctx.texture_base_dir, &ctx.install_root) {
+                    (Some(base), Some(root)) => crate::script_text::resolve_path(root, base, &file),
+                    // A texture base without the install root: refused, nothing is resolved.
+                    (Some(_), None) => None,
+                    (None, _) => Some(std::path::PathBuf::from(file.replace('\\', "/"))),
                 };
                 if let Ok(mut texs) = ctx.script_textures.write() {
                     if let (Some(tex), Some(path)) = (texs.get_mut(tex_idx as usize), path) {

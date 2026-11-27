@@ -159,6 +159,7 @@ fn load_segment_linked(
     let vehicle_part = std::mem::replace(&mut job.cache.vehicle_part, true);
     let mut state = SegmentState::new(commands, (root, owner), lod0, (model_dir, tex_dirs));
     state.trailer = trailer;
+    state.install_root = job.install.root().to_path_buf();
     let counts = state.load_all(job, commands, &mut assets);
     job.cache.vehicle_part = vehicle_part;
     counts

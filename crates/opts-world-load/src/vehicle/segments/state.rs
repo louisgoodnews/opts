@@ -27,6 +27,8 @@ pub(in super::super) struct SegmentState<'a> {
     pub(super) lod0: &'a opts_core::formats::vehicles::model::ModelLod,
     pub(super) model_dir: &'a Path,
     pub(super) tex_dirs: &'a [PathBuf],
+    // The OMSI install root the free textures' references resolve below; set by the caller.
+    pub(super) install_root: PathBuf,
     // Names of the bones the skinned meshes of this model list (`[setbone]`): a mesh with that
     // file name is the dummy that carries the bone's animation (`Gelenk_A.o3d` for `Gelenk_A`).
     pub(super) bone_names: std::collections::HashSet<String>,
@@ -90,6 +92,7 @@ impl<'a> SegmentState<'a> {
             lod0,
             model_dir,
             tex_dirs,
+            install_root: PathBuf::new(),
             bone_names,
             sibling_run: articulation_runs(&lod0.meshes),
             pivots: anim_pivots(commands, root, &lod0.meshes),
