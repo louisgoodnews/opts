@@ -1,0 +1,83 @@
+# ISS-109: Epic: an OMSI reader foundation (file lookup and reading, text and binary branches)
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-109 (owner decision, 2026-11-27) |
+| **Severity** | minor (structure; no player-visible change) |
+| **Milestone** | none yet; to be assigned by the owner |
+| **Status** | open, decided; stage 1 ready to start |
+
+## Problem
+
+Three things that every OMSI file reader needs are spread over several crates or missing:
+
+1. **File lookup is implemented twice.** `OmsiInstall::find_file` in `crates/opts-bevy/src/install/index.rs`
+   and `find_file` in `crates/opts-catalogue/src/lookup.rs` both resolve an install-relative path
+   (backslashes, case, the install root). The rules are not shared, so they can drift.
+2. **The text reader is the only shared reader.** `opts-omsi-scan` decodes text (the UTF-16 byte-order
+   mark, then CP1252 and UTF-8), splits keyword blocks, and parses values. Its consumers are
+   `opts-omsi-text`, `opts-omsi-timetable` and `opts-omsi-weather`. There is no equivalent for binary
+   files: `opts-omsi-binary` (the `.o3d` and `.x` readers) has no shared cursor, and each reader
+   bounds-checks its own bytes.
+3. **Texture decoding sits in `opts-bevy`** (`crates/opts-bevy/src/model/texture_load.rs` and the
+   material code), so a file-format concern depends on Bevy. That is the layering problem of ISS-095,
+   and it is the reason the binary side needs a Bevy-free base.
+
+## Decision
+
+Build a file-reading foundation with one shared base and two branches above it. Every file-type crate
+then depends on the base and on one branch, and none depends on `opts-bevy` to read a file.
+
+```
+opts-omsi-reader          file lookup and reading (base; no Bevy, no format knowledge)
+   ├── opts-omsi-scan     text branch: decoding, keyword blocks, value parsing (existing crate, no rename)
+   └── opts-omsi-binary   binary branch: bounds-checked cursor, little-endian primitives, UTF-16 strings,
+                          chunk walking (existing crate, new primitives module)
+file-type crates          depend on the base and on one branch (for example `.o3d` on the binary branch)
+```
+
+The text branch keeps the name `opts-omsi-scan`, so its three consumers change only by the dependency
+line. (Alternative, rejected for now: rename it to `opts-omsi-text-scan`. The rename adds churn with no
+gain while the file-type split is still ahead.)
+
+The base is new: `opts-omsi-reader`. It owns:
+- install-relative path resolution (backslash and slash, case-insensitive, relative to the install root);
+- reading a resolved file into bytes, with one error type;
+- nothing else. No decoding, no format knowledge, no Bevy.
+
+## Stages
+
+Each stage builds, tests and passes the structure gate on its own. Builds run through `cargo-seq.sh`.
+
+1. **Base crate.** Create `opts-omsi-reader` with the lookup and read functions and their error type.
+   Move `find_file` out of `opts-bevy` and `opts-catalogue`; both keep a thin wrapper that delegates to the
+   base, so their public paths do not change. Test: case-insensitive lookup, backslash and slash
+   equivalence, missing file, and the install-root boundary (no escape above the root).
+2. **Text branch.** Make `opts-omsi-scan` depend on the base for reading. Its decode, block and value
+   functions stay where they are. Test: the existing `opts-omsi-scan` tests still pass unchanged.
+3. **Binary branch.** Add a cursor module to `opts-omsi-binary` (bounds-checked reads of little-endian
+   integers and floats, length-prefixed strings, UTF-16 strings, chunk walking). Move the `.o3d` and `.x`
+   readers onto it one at a time. Test: the existing binary tests pass unchanged; each cursor primitive
+   has a test of its bounds failure.
+4. **Documentation.** Update `docs/src/architecture/crate-graph.md` for the new edges and the base crate.
+   Record the decision in an ADR (next free number, `docs/src/adr/`).
+
+Texture file-type crates (`.dds`, `.bmp`, `.tga`) are not in this epic. They follow once stage 3 exists;
+their own issue will be written then, and it moves the decoding out of `opts-bevy` (ISS-095 routing).
+
+## Out of scope
+
+- Per-file-type crates for the rest of the formats. Owner decision: one crate per file type is wanted,
+  but the split is a later epic, after the foundation exists. Spec-only types (ISS-104) do not get a
+  crate until they have a reader.
+- Changes to what any format parser reads or returns. Behaviour is unchanged in every stage.
+
+## Done when
+
+- File lookup exists in one place: `opts-omsi-reader`. Both `find_file` implementations delegate to it.
+- `opts-omsi-scan` and `opts-omsi-binary` depend on `opts-omsi-reader`; `opts-omsi-reader` depends on
+  neither, and has no Bevy dependency.
+- The cursor primitives exist in `opts-omsi-binary`, and `.o3d` and `.x` use them.
+- `cargo test --workspace --no-fail-fast` passes with the stage-specific tests added.
+- `python3 scripts/structure_audit.py check` exits 0.
+- `docs/src/architecture/crate-graph.md` shows the new edges.
