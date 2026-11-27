@@ -5,17 +5,17 @@ use super::*;
 /// What the carve learns from the surface triangles, per grid vertex: the height it must stay
 /// below (`cap`), whether the terrain is far above and left alone (`guarded`) and whether a
 /// surface lies over it (`covered`).
-pub(super) struct Carving {
-    pub(super) cap: Vec<f32>,
-    pub(super) guarded: Vec<bool>,
-    pub(super) covered: Vec<bool>,
-    pub(super) n: usize,
-    pub(super) dim: usize,
-    pub(super) cell: f32,
+pub struct Carving {
+    pub cap: Vec<f32>,
+    pub guarded: Vec<bool>,
+    pub covered: Vec<bool>,
+    pub n: usize,
+    pub dim: usize,
+    pub cell: f32,
 }
 
 impl Carving {
-    pub(super) fn new(n: usize, cell: f32) -> Self {
+    pub fn new(n: usize, cell: f32) -> Self {
         let dim = n + 1;
         Self {
             cap: vec![f32::INFINITY; dim * dim],
@@ -29,7 +29,7 @@ impl Carving {
 
     /// Takes one surface triangle into account: marks the vertices under it and caps the ones its
     /// overlap with the terrain's cells reaches.
-    pub(super) fn add(&mut self, tri: &GroundTriangle, raw: &[f32]) {
+    pub fn add(&mut self, tri: &GroundTriangle, raw: &[f32]) {
         let (n, dim, cell) = (self.n, self.dim, self.cell);
         let ring = -1_i64..=n as i64;
         let p = tri.map(|v| v.truncate());

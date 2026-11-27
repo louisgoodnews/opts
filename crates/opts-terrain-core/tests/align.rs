@@ -1,9 +1,10 @@
 //! Unit tests for `super` (`align.rs`).
 
-use super::*;
-use crate::terrain::tests::flat;
-use crate::terrain::{carve_terrain, TileTerrain};
+mod common;
 
+use common::flat;
+use glam::Vec3;
+use opts_terrain_core::{boundary_edges, carve_terrain, GroundTriangle, TileTerrain};
 /// A straight strip from `(x0, 20)` to `(x1, 260)` at height `z`, as the two triangles per
 /// 40 m stretch of a spline ribbon.
 fn strip(x0: f32, x1: f32, z: f32) -> Vec<GroundTriangle> {

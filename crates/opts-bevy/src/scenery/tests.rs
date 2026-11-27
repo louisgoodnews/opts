@@ -4,7 +4,6 @@ use bevy::math::Vec3;
 use bevy::mesh::Mesh;
 use opts_core::formats::scenery::{SplineGraphicalProfile, SplineProfile, SplineProfilePoint};
 
-use super::pose::height_offset;
 use super::*;
 
 #[test]
@@ -136,29 +135,4 @@ fn positive_radius_turns_right() {
     );
 }
 
-#[test]
-fn plain_spline_rises_by_the_average_of_its_percent_gradients() {
-    let mut inst = inst(0.0, 0.0);
-    inst.length_m = 30.2;
-    inst.gradient_start = 0.07;
-    inst.gradient_end = 0.06;
-    let z = height_offset(&inst, 30.2, 30.2);
-    assert!((z - 1.963).abs() < 1e-3, "{z}");
-}
-
-#[test]
-fn spline_h_reaches_its_explicit_height_with_a_smooth_ramp() {
-    let mut inst = inst(0.0, 0.0);
-    inst.length_m = 10.0;
-    inst.has_height_profile = true;
-    inst.raw_params = vec!["0".into(), "0".into(), "0.5".into()];
-    assert!((height_offset(&inst, 10.0, 10.0) - 0.5).abs() < 1e-6);
-    assert!(
-        (height_offset(&inst, 5.0, 10.0) - 0.25).abs() < 1e-6,
-        "S-curve midpoint"
-    );
-    assert!(height_offset(&inst, 1.0, 10.0) < 0.05, "starts flat");
-}
-
 mod mirror_tests;
-mod pose_tests;

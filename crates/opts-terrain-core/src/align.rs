@@ -17,7 +17,7 @@
 
 use std::collections::HashMap;
 
-use bevy::prelude::*;
+use glam::{Vec2, Vec3};
 
 use super::{GroundTriangle, CARVE_EPSILON_M};
 mod edges;
@@ -25,7 +25,7 @@ mod fit;
 mod index;
 
 pub use edges::{boundary_edges, boundary_edges_out};
-pub(super) use fit::fit_edges;
+pub use fit::fit_edges;
 use index::EdgeIndex;
 
 /// Largest height change of one vertex by the alignment (m).
@@ -41,7 +41,7 @@ pub fn align_band(cell: f32) -> f32 {
 /// docs). `heights` is the grid after the carve (`(n + 1)²` values, row `b`, column `a`), `cap`
 /// the carve caps, `covered` the vertices under a surface, `guarded` the vertices of buried
 /// content. Returns how many vertices moved.
-pub(super) fn align_vertices(
+pub fn align_vertices(
     edges: Vec<(Vec3, Vec3)>,
     heights: &mut [f32],
     cap: &[f32],
@@ -86,6 +86,3 @@ pub(super) fn align_vertices(
     }
     moved
 }
-
-#[cfg(test)]
-mod tests;

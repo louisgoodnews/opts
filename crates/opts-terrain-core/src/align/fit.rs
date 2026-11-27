@@ -36,7 +36,7 @@ fn triangle_at(n: usize, cell: f32, x: f32, y: f32) -> Option<([usize; 3], [f32;
 /// (the terrain never covers a surface), within [`ALIGN_MAX_M`] of the authored height and
 /// untouched when it is buried content. A residual bigger than [`ALIGN_MAX_M`] is content (a
 /// bridge, a cutting): it is left alone. Returns how many vertices ended up changed by the fit.
-pub(in crate::terrain) fn fit_edges(
+pub fn fit_edges(
     edges: &[(Vec3, Vec3, Vec2)],
     heights: &mut [f32],
     raw: &[f32],

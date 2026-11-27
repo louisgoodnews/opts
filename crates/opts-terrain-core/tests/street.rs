@@ -1,7 +1,9 @@
 //! The carve of a kerbed street, and the border of two tiles: both sides agree.
 
-use super::*;
+mod common;
 
+use common::{flat, h, profile, spline};
+use opts_terrain_core::{carve_terrain, spline_ground_triangles, CARVE_EPSILON_M};
 /// A carriageway (0.0) between kerbs and pavements (+0.15): the terrain baked to the datum
 /// ends below the surface everywhere, a vertex 0.5 m above the outer edge is lowered just
 /// enough, a vertex two cells out stays.

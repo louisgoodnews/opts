@@ -1,11 +1,11 @@
-//! Unit tests of the terrain carve, mesh and height function.
+//! Unit tests of the terrain mesh and of the terrain cut mesh (the pure carve is in
+//! `opts-terrain-core`).
 
 use super::*;
-use opts_core::formats::scenery::{SplineGraphicalProfile, SplineProfilePoint};
+use bevy::math::Vec3;
+use opts_core::formats::map::{MapSplineInstance, MapTerrain};
 
-mod carve;
 mod mesh;
-mod street;
 
 pub(super) fn flat(h: f32) -> TileTerrain {
     TileTerrain::new(
@@ -15,25 +15,6 @@ pub(super) fn flat(h: f32) -> TileTerrain {
         },
         5.0,
     )
-}
-
-fn profile(parts: &[&[(f32, f32)]]) -> SplineProfile {
-    let mut p = SplineProfile::default();
-    for pts in parts {
-        p.graphical_profiles.push(SplineGraphicalProfile {
-            texture_index: 0,
-            points: pts
-                .iter()
-                .map(|&(x, z)| SplineProfilePoint {
-                    x,
-                    z,
-                    u: 0.0,
-                    v_slope: 0.0,
-                })
-                .collect(),
-        });
-    }
-    p
 }
 
 /// A straight spline heading north from `(x, y)` at height `z`.
@@ -54,8 +35,4 @@ pub(super) fn spline(x: f32, y: f32, z: f32, length: f32) -> MapSplineInstance {
         mirrored: false,
         raw_params: Vec::new(),
     }
-}
-
-fn h(t: &TileTerrain, i: usize, j: usize) -> f32 {
-    t.grid.heights[j * 61 + i]
 }

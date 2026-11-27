@@ -2,15 +2,15 @@
 
 use std::collections::HashMap;
 
-use bevy::prelude::*;
+use glam::Vec2;
 
 use super::super::{cross2, GroundTriangle};
 
 /// Triangles indexed by the terrain cells their bounding boxes touch.
 #[derive(Debug, Clone, PartialEq, Default)]
-pub(in crate::terrain) struct TriIndex {
+pub struct TriIndex {
     /// Counter-clockwise (in east/north) triangles.
-    pub(in crate::terrain) tris: Vec<GroundTriangle>,
+    pub tris: Vec<GroundTriangle>,
     cell: f32,
     /// Cell `(i, j)` to the triangles that touch it, in triangle order.
     cells: HashMap<(i32, i32), Vec<u32>>,
@@ -18,7 +18,7 @@ pub(in crate::terrain) struct TriIndex {
 
 impl TriIndex {
     /// Indexes `tris` (any winding; degenerate ones are dropped) over cells of `cell` metres.
-    pub(super) fn new(tris: Vec<GroundTriangle>, cell: f32) -> Self {
+    pub fn new(tris: Vec<GroundTriangle>, cell: f32) -> Self {
         let tris: Vec<GroundTriangle> = tris
             .into_iter()
             .filter_map(|t| {
@@ -47,12 +47,12 @@ impl TriIndex {
         Self { tris, cell, cells }
     }
 
-    pub(super) fn candidates(&self, i: i32, j: i32) -> &[u32] {
+    pub fn candidates(&self, i: i32, j: i32) -> &[u32] {
         self.cells.get(&(i, j)).map_or(&[], Vec::as_slice)
     }
 
     /// The heights at `(x, y)` of the triangles that cover it, in triangle order.
-    pub(super) fn heights_at(&self, x: f32, y: f32) -> impl Iterator<Item = f32> + '_ {
+    pub fn heights_at(&self, x: f32, y: f32) -> impl Iterator<Item = f32> + '_ {
         let key = (
             (x / self.cell).floor() as i32,
             (y / self.cell).floor() as i32,
@@ -69,7 +69,7 @@ impl TriIndex {
 }
 
 /// Height of the plane through `t` at `p`.
-pub(super) fn plane_height(t: &GroundTriangle, p: Vec2) -> f32 {
+pub fn plane_height(t: &GroundTriangle, p: Vec2) -> f32 {
     let (a, b, c) = (t[0].truncate(), t[1].truncate(), t[2].truncate());
     let area = cross2(a, b, c);
     if area.abs() < 1e-9 {

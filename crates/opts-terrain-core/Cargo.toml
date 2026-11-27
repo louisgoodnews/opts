@@ -1,0 +1,16 @@
+[package]
+name = "opts-terrain-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Bevy-free terrain core of OPTS: tile height grid, carve, alignment, aligned-spline cut, ground query and spline pose."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+opts-core = { workspace = true }
+glam = { workspace = true }

@@ -54,6 +54,7 @@ members = [
     "crates/opts-light-quality-core",
     "crates/opts-main-camera",
     "crates/opts-core",
+    "crates/opts-terrain-core",
     "crates/opts-debounce",
     "crates/opts-exhaust",
     "crates/opts-fleet-number",
@@ -194,6 +195,7 @@ opts-light-quality = { path = "crates/opts-light-quality" }
 opts-light-quality-core = { path = "crates/opts-light-quality-core" }
 opts-main-camera = { path = "crates/opts-main-camera" }
 opts-core = { path = "crates/opts-core" }
+opts-terrain-core = { path = "crates/opts-terrain-core" }
 opts-debounce = { path = "crates/opts-debounce" }
 opts-game = { path = "crates/opts-game" }
 opts-hardware = { path = "crates/opts-hardware" }

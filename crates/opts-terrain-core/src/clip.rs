@@ -3,13 +3,13 @@
 use super::*;
 
 /// Twice the signed area of the 2D triangle `a b c`.
-pub(super) fn cross2(a: Vec2, b: Vec2, c: Vec2) -> f32 {
+pub fn cross2(a: Vec2, b: Vec2, c: Vec2) -> f32 {
     (b - a).perp_dot(c - a)
 }
 
 /// The part of convex polygon `subject` inside the counter-clockwise triangle `clip`
 /// (Sutherland-Hodgman).
-pub(super) fn clip_to_triangle(subject: &[Vec2], clip: [Vec2; 3]) -> Vec<Vec2> {
+pub fn clip_to_triangle(subject: &[Vec2], clip: [Vec2; 3]) -> Vec<Vec2> {
     let mut poly = subject.to_vec();
     for e in 0..3 {
         if poly.is_empty() {

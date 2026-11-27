@@ -1,7 +1,9 @@
 //! The carve's rules: an embankment, deep cover, a mirrored profile and a height ramp.
 
-use super::*;
+mod common;
 
+use common::{flat, h, profile, spline};
+use opts_terrain_core::{carve_terrain, spline_ground_triangles, CARVE_COVER_M, CARVE_EPSILON_M};
 /// `Damm1`-like embankment: crest ±5 m at the datum, flanks down to −20 m at ±35 m, crest 15 m
 /// above flat ground. Nothing beyond crest ± 5 m changes and nothing is lowered by more than
 /// the guard (today's carve dug a 20 m pit 38 m wide).

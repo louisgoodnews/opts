@@ -3,14 +3,14 @@
 use super::*;
 
 /// Edges bucketed by position, each in every bucket its box expanded by the band touches.
-pub(super) struct EdgeIndex {
+pub struct EdgeIndex {
     edges: Vec<(Vec3, Vec3)>,
     buckets: HashMap<(i64, i64), Vec<u32>>,
     size: f32,
 }
 
 impl EdgeIndex {
-    pub(super) fn new(edges: Vec<(Vec3, Vec3)>, band: f32) -> Self {
+    pub fn new(edges: Vec<(Vec3, Vec3)>, band: f32) -> Self {
         let size = band.max(0.5);
         let mut buckets: HashMap<(i64, i64), Vec<u32>> = HashMap::new();
         for (i, (a, b)) in edges.iter().enumerate() {
@@ -30,7 +30,7 @@ impl EdgeIndex {
     }
 
     /// Distance in the plane to the nearest edge and that edge's height there.
-    pub(super) fn nearest(&self, p: Vec2) -> Option<(f32, f32)> {
+    pub fn nearest(&self, p: Vec2) -> Option<(f32, f32)> {
         let cell = (
             (p.x / self.size).floor() as i64,
             (p.y / self.size).floor() as i64,

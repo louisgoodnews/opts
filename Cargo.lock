@@ -5419,6 +5419,7 @@ dependencies = [
  "opts-scene-trace",
  "opts-sim",
  "opts-spatial-zones",
+ "opts-terrain-core",
  "opts-traffic",
  "rav1e",
  "serde",
@@ -6243,6 +6244,14 @@ dependencies = [
 [[package]]
 name = "opts-stream-budget"
 version = "0.1.0"
+
+[[package]]
+name = "opts-terrain-core"
+version = "0.1.0"
+dependencies = [
+ "glam",
+ "opts-core",
+]
 
 [[package]]
 name = "opts-theme-files"
