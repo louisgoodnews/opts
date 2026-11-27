@@ -1,4 +1,7 @@
 //! Resolving content paths inside the installation: relative lookups, folder case and the listing index.
+//!
+//! The walk and the directory listing are `opts-omsi-reader`'s; this module adds the index hook and the
+//! cache of listings.
 
 use super::*;
 
@@ -18,25 +21,8 @@ impl OmsiInstall {
                 return Some(found);
             }
         }
-        let mut cur = self.existing_dir_ignoring_case(base)?;
-        for comp in rel.split(['\\', '/']) {
-            let comp = comp.trim();
-            if comp.is_empty() || comp == "." {
-                continue;
-            }
-            if comp == ".." {
-                cur.pop();
-                continue;
-            }
-            let direct = cur.join(comp);
-            if direct.exists() {
-                cur = direct;
-                continue;
-            }
-            let listing = self.listing(&cur)?;
-            cur = listing.get(&comp.to_lowercase())?.clone();
-        }
-        cur.exists().then_some(cur)
+        let start = self.existing_dir_ignoring_case(base)?;
+        opts_omsi_reader::walk(&start, rel, |dir| self.listing(dir))
     }
 
     /// `base` relative to the installation root, whether it is spelled through the root as given
@@ -68,19 +54,13 @@ impl OmsiInstall {
         Some(cur)
     }
 
-    pub(super) fn listing(&self, dir: &Path) -> Option<Arc<HashMap<String, PathBuf>>> {
+    /// The entries of `dir`, read once and cached for the life of this handle.
+    pub(super) fn listing(&self, dir: &Path) -> Option<opts_omsi_reader::Listing> {
         let mut cache = self.dir_cache.lock().ok()?;
         if let Some(found) = cache.get(dir) {
             return Some(found.clone());
         }
-        let mut map = HashMap::new();
-        for entry in std::fs::read_dir(dir).ok()?.flatten() {
-            map.insert(
-                entry.file_name().to_string_lossy().to_lowercase(),
-                entry.path(),
-            );
-        }
-        let map = Arc::new(map);
+        let map = opts_omsi_reader::list_dir(dir)?;
         cache.insert(dir.to_path_buf(), map.clone());
         Some(map)
     }

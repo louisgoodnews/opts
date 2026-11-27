@@ -1,0 +1,15 @@
+[package]
+name = "opts-omsi-reader"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "OMSI file base: install-relative path resolution (case-insensitive, backslash or slash) and reading a resolved file into bytes."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }

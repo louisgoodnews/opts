@@ -5414,6 +5414,7 @@ dependencies = [
  "opts-light-quality-core",
  "opts-logging",
  "opts-main-camera",
+ "opts-omsi-reader",
  "opts-position-tag",
  "opts-scene-trace",
  "opts-sim",
@@ -5480,6 +5481,7 @@ name = "opts-catalogue"
 version = "0.1.0"
 dependencies = [
  "opts-core",
+ "opts-omsi-reader",
  "rayon",
  "rusqlite",
  "thiserror 1.0.69",
@@ -5925,6 +5927,13 @@ version = "0.1.0"
 [[package]]
 name = "opts-omsi-rdy"
 version = "0.1.0"
+
+[[package]]
+name = "opts-omsi-reader"
+version = "0.1.0"
+dependencies = [
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "opts-omsi-rra"
