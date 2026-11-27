@@ -82,9 +82,13 @@ fn norm(rel: &str) -> String {
     for c in rel.split(['\\', '/']) {
         match c.trim() {
             "" | "." => {}
-            ".." => {
-                parts.pop();
-            }
+            ".." => match parts.last() {
+                // Climbing above the root is kept as `..`: the lookup rejects such a path.
+                Some(last) if *last != ".." => {
+                    parts.pop();
+                }
+                _ => parts.push(".."),
+            },
             c => parts.push(c),
         }
     }

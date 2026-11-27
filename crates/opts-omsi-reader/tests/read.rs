@@ -36,11 +36,11 @@ fn missing_file_is_not_found() {
 }
 
 #[test]
-fn dotdot_outside_the_root_is_not_found() {
+fn dotdot_outside_the_root_is_an_escape() {
     let root = tree("boundary");
     assert!(matches!(
         read_resolved(&root, "../secret.txt"),
-        Err(ReadError::NotFound(_))
+        Err(ReadError::Escape(rel)) if rel == "../secret.txt"
     ));
 }
 

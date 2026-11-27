@@ -4,12 +4,27 @@ use super::relocation::{best_candidate, normalize, pick_relocated};
 use super::*;
 
 impl Catalogue {
+    /// Whether `written` (a reference as the content states it) climbs above the install root.
+    /// Such a reference is rejected, never clamped, and the rejection is logged on the
+    /// `opts_omsi_reader::escape` target with the root as the directory it was resolved from.
+    fn escaped(&self, written: &str) -> Result<bool> {
+        if !opts_omsi_reader::escapes(written) {
+            return Ok(false);
+        }
+        let root = self.root()?.unwrap_or_default();
+        opts_omsi_reader::reject_escape(written, &root);
+        Ok(true)
+    }
+
     /// Resolves an OMSI-relative path (any case, `\` or `/`) to an absolute path, using the
     /// cached index instead of touching the filesystem.
     ///
     /// # Errors
     /// SQLite failures.
     pub fn find_file(&self, rel: &str) -> Result<Option<PathBuf>> {
+        if self.escaped(rel)? {
+            return Ok(None);
+        }
         let rel = normalize(rel);
         let Some(root) = self.root()? else {
             return Ok(None);
@@ -27,6 +42,9 @@ impl Catalogue {
     /// # Errors
     /// SQLite failures.
     pub fn find_all_by_name(&self, name: &str, limit: usize) -> Result<Vec<PathBuf>> {
+        if self.escaped(name)? {
+            return Ok(Vec::new());
+        }
         let base = normalize(name);
         let base = base.rsplit('/').next().unwrap_or("").to_string();
         let Some(root) = self.root()? else {
@@ -59,6 +77,9 @@ impl Catalogue {
         near_rel_dir: &str,
         with_alternative_extensions: bool,
     ) -> Result<Option<PathBuf>> {
+        if self.escaped(name)? {
+            return Ok(None);
+        }
         let base = normalize(name);
         let base = base.rsplit('/').next().unwrap_or("").to_string();
         if base.is_empty() {
@@ -105,6 +126,9 @@ impl Catalogue {
     /// # Errors
     /// SQLite failures.
     pub fn find_relocated(&self, referenced_rel: &str) -> Result<Option<PathBuf>> {
+        if self.escaped(referenced_rel)? {
+            return Ok(None);
+        }
         let rel = normalize(referenced_rel);
         let Some((dir, name)) = rel.rsplit_once('/').or(Some(("", rel.as_str()))) else {
             return Ok(None);
@@ -130,6 +154,9 @@ impl Catalogue {
     /// # Errors
     /// SQLite failures.
     pub fn find_dir(&self, rel: &str) -> Result<Option<PathBuf>> {
+        if self.escaped(rel)? {
+            return Ok(None);
+        }
         let rel = normalize(rel);
         let Some(root) = self.root()? else {
             return Ok(None);

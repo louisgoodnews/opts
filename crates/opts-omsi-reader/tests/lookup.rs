@@ -50,19 +50,26 @@ fn dotdot_cannot_leave_the_root() {
     assert!(find_file(&root, "../secret.txt").is_none());
     assert!(find_file(&root, "..\\secret.txt").is_none());
     assert!(find_file(&root, "Sceneryobjects/../../secret.txt").is_none());
-    // A `..` at the root is dropped, so this names `install/Sceneryobjects/...` below the root.
+    // Climbs above the root: rejected, not clamped to `install/Sceneryobjects/...`.
     assert!(find_file(&root, "../install/Sceneryobjects/Foo/Bar.sco").is_none());
     assert!(find_file(&root, "Sceneryobjects/Foo/../Foo/Bar.sco").is_some());
 }
 
 #[test]
 fn components_resolve_dotdot_and_dots() {
-    assert_eq!(components("a\\..\\..\\b"), vec!["b".to_string()]);
     assert_eq!(
         components(" ./a//./B "),
         vec!["a".to_string(), "B".to_string()]
     );
-    assert!(components("..\\..").is_empty());
+    // A `..` with nothing left to remove is kept: it marks an escape, it is not dropped.
+    assert_eq!(
+        components("..\\.."),
+        vec!["..".to_string(), "..".to_string()]
+    );
+    assert_eq!(
+        components("a\\..\\..\\b"),
+        vec!["..".to_string(), "b".to_string()]
+    );
 }
 
 #[test]

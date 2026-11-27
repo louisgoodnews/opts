@@ -14,15 +14,28 @@ impl OmsiInstall {
 
     /// Resolves `rel` against an arbitrary base directory, ignoring case.
     #[must_use]
+    ///
+    /// A `..` is resolved against the installation root: a path that climbs above the root is
+    /// rejected (`None`, logged on the `opts_omsi_reader::escape` target), never clamped.
     pub fn find_in(&self, base: &Path, rel: &str) -> Option<PathBuf> {
-        if let (Some(lookup), Some(prefix)) = (&self.lookup, self.relative_to_root(base)) {
-            let joined = format!("{}/{}", prefix.to_string_lossy(), rel);
-            if let Some(found) = lookup(&joined) {
-                return Some(found);
+        let Some(prefix) = self.relative_to_root(base) else {
+            // A base outside the installation: only what lies below it is reachable.
+            if opts_omsi_reader::escapes(rel) {
+                opts_omsi_reader::reject_escape(rel, base);
+                return None;
             }
+            let start = self.existing_dir_ignoring_case(base)?;
+            return opts_omsi_reader::walk(&start, rel, |dir| self.listing(dir));
+        };
+        let joined = format!("{}/{}", prefix.to_string_lossy(), rel);
+        if opts_omsi_reader::escapes(&joined) {
+            opts_omsi_reader::reject_escape(rel, base);
+            return None;
         }
-        let start = self.existing_dir_ignoring_case(base)?;
-        opts_omsi_reader::walk(&start, rel, |dir| self.listing(dir))
+        if let Some(found) = self.lookup.as_ref().and_then(|lookup| lookup(&joined)) {
+            return Some(found);
+        }
+        opts_omsi_reader::walk(&self.root, &joined, |dir| self.listing(dir))
     }
 
     /// `base` relative to the installation root, whether it is spelled through the root as given

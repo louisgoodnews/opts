@@ -2,8 +2,10 @@
 //!
 //! The rules shared by every consumer: `\` and `/` both separate components, surrounding
 //! whitespace is trimmed, empty and `.` components are dropped, and `..` removes the component
-//! before it. Nothing above the install root is reachable, because a `..` at the root has nothing to
-//! remove. Matching against the filesystem ignores case.
+//! before it. A `..` that would climb above the root is an *escape*: it is never clamped to the
+//! root. [`walk`] and [`find_file`] reject an escape (return `None`) and log it on the
+//! `opts_omsi_reader::escape` target, so no file outside the install is ever read through one.
+//! Matching against the filesystem ignores case.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -14,7 +16,8 @@ pub type Listing = Arc<HashMap<String, PathBuf>>;
 
 /// Splits an install-relative path into its normalised components, keeping their case.
 ///
-/// `..` is resolved here, lexically, so the result never leaves the root it is applied to.
+/// `..` is resolved lexically. A `..` with nothing before it to remove is kept as a `..`
+/// component: that path escapes the root it is applied to (see [`escapes`]).
 #[must_use]
 pub fn components(rel: &str) -> Vec<String> {
     let mut parts: Vec<String> = Vec::new();
@@ -22,12 +25,34 @@ pub fn components(rel: &str) -> Vec<String> {
         match comp.trim() {
             "" | "." => {}
             ".." => {
-                parts.pop();
+                if parts.last().is_some_and(|p| p != "..") {
+                    parts.pop();
+                } else {
+                    parts.push("..".to_string());
+                }
             }
             comp => parts.push(comp.to_string()),
         }
     }
     parts
+}
+
+/// Whether `rel` climbs above the root it is applied to, so that no lookup may resolve it.
+#[must_use]
+pub fn escapes(rel: &str) -> bool {
+    components(rel).iter().any(|c| c == "..")
+}
+
+/// Records a rejected escape on the `opts_omsi_reader::escape` target (level `warn`): the
+/// reference as written and the directory it was resolved from. Logs the path only, never file
+/// contents.
+pub fn reject_escape(reference: &str, from: &Path) {
+    tracing::warn!(
+        target: "opts_omsi_reader::escape",
+        reference = %reference,
+        from = %from.display(),
+        "rejected an install path that climbs above the install root",
+    );
 }
 
 /// The normalised form of an install-relative path: [`components`] joined with `/`.
@@ -53,11 +78,16 @@ pub fn list_dir(dir: &Path) -> Option<Listing> {
 /// otherwise case-insensitively through `list`.
 ///
 /// `list` supplies the entries of a directory, so a caller can cache them. The result exists on
-/// disk; a missing path gives `None`.
+/// disk; a missing path gives `None`. A path that escapes `start` gives `None` and is logged
+/// ([`reject_escape`]).
 pub fn walk<F>(start: &Path, rel: &str, mut list: F) -> Option<PathBuf>
 where
     F: FnMut(&Path) -> Option<Listing>,
 {
+    if escapes(rel) {
+        reject_escape(rel, start);
+        return None;
+    }
     let mut cur = start.to_path_buf();
     for comp in components(rel) {
         let direct = cur.join(&comp);
@@ -72,7 +102,7 @@ where
 
 /// Resolves `rel` against `root` on the filesystem, ignoring case and accepting either separator.
 ///
-/// `None` when no such file or directory exists below `root`.
+/// `None` when no such file or directory exists below `root`, or when `rel` escapes `root`.
 #[must_use]
 pub fn find_file(root: &Path, rel: &str) -> Option<PathBuf> {
     walk(root, rel, list_dir)
