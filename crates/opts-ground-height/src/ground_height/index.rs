@@ -13,7 +13,6 @@ pub(super) type TileSample = ((i32, i32), RoadSample);
 
 /// Road surfaces and terrain of the resident tiles, in the session frame (metres relative to the
 /// start tile's corner, OMSI axes).
-#[derive(Resource)]
 pub struct GroundIndex {
     /// The drivable surfaces of `[surface]` objects (junction and street plates): boxes whose top
     /// is the ground, per tile.
@@ -28,6 +27,14 @@ pub struct GroundIndex {
     /// The upward triangles of the surface plates by cell, with their tile (M-0146).
     pub(super) plate_tris: HashMap<(i32, i32), Vec<TilePlateTri>>,
 }
+
+impl opts_bevy::bevy::ecs::component::Component for GroundIndex {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for GroundIndex {}
 
 impl Default for GroundIndex {
     fn default() -> Self {

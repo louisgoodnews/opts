@@ -6,12 +6,24 @@ use opts_bevy::bevy::prelude::*;
 /// Marker component attached to any entity spawned during an active in-game session.
 ///
 /// Ensures comprehensive teardown and zero entity leakage when navigating back to menus.
-#[derive(Component, Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct InGameEntity;
 
+impl opts_bevy::bevy::ecs::component::Component for InGameEntity {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+}
+
 /// Marker component for the 3D in-game simulation camera.
-#[derive(Component, Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct InGameCamera;
+
+impl opts_bevy::bevy::ecs::component::Component for InGameCamera {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+}
 
 /// Staged lifecycle phases governing progressive world assembly and loading telemetry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -34,7 +46,7 @@ pub enum LoadStage {
 }
 
 /// Resource tracking asynchronous loading progression, telemetry text, and phase transitions.
-#[derive(Resource, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub struct SimulationLoadState {
     /// Active loading phase.
     pub stage: LoadStage,
@@ -61,6 +73,14 @@ pub struct SimulationLoadState {
     pub hud_spawned: bool,
 }
 
+impl opts_bevy::bevy::ecs::component::Component for SimulationLoadState {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for SimulationLoadState {}
+
 impl Default for SimulationLoadState {
     fn default() -> Self {
         Self {
@@ -82,7 +102,7 @@ impl Default for SimulationLoadState {
 }
 
 /// Snapshot of the active transit session configuration parameters.
-#[derive(Resource, Debug, Clone, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct InGameSessionInfo {
     pub map_name: String,
     pub entry_point: String,
@@ -97,54 +117,13 @@ pub struct InGameSessionInfo {
     pub sim_elapsed_seconds: f32,
 }
 
-// ============================================================================
-// Loading Screen UI Markers
-// ============================================================================
+impl opts_bevy::bevy::ecs::component::Component for InGameSessionInfo {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+}
 
-/// Marker component for the full-viewport root node of the loading screen.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct LoadingScreenRoot;
+impl opts_bevy::bevy::ecs::resource::Resource for InGameSessionInfo {}
 
-/// Marker component for the filled visual bar inside the linear progress indicator.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct ProgressBarFill;
-
-/// Marker component for the "Cancel & Return to Menu" button on the loading screen.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct CancelLoadingBtn;
-
-// ============================================================================
-// In-Game Driving Telemetry HUD Markers
-// ============================================================================
-
-/// Marker component for the root container of the in-game HUD overlay.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct InGameHudRoot;
-
-/// Marker component for the digital speedometer readout in the HUD.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct SpeedometerText;
-
-/// Marker component for the engine RPM readout in the HUD.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct TachometerText;
-
-/// Marker component for the transmission gear selector indicator in the HUD.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct GearIndicatorText;
-
-/// Marker component for the parking brake indicator in the HUD.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct HandbrakeIndicatorText;
-
-/// Marker component for the simulation clock readout in the HUD.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct HudClockText;
-
-/// Marker component for the camera view mode indicator in the HUD.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct CameraModeText;
-
-/// Marker component for the "Exit to Menu" button in the HUD.
-#[derive(Component, Debug, Clone, Copy, Default)]
-pub struct PauseMenuBtn;
+pub mod ui;
+pub use ui::*;

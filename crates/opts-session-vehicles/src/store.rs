@@ -12,12 +12,20 @@ use super::types::{Lifecycle, SessionVehicleRecord, VehicleId};
 mod lifecycle;
 mod section;
 
-#[derive(Resource, Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct SessionVehicles {
     pub(super) next_id: VehicleId,
     pub(super) active: Option<VehicleId>,
     pub(super) records: Vec<SessionVehicleRecord>,
 }
+
+impl opts_bevy::bevy::ecs::component::Component for SessionVehicles {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for SessionVehicles {}
 
 impl SessionVehicles {
     /// Forgets everything (a session starts or ends).

@@ -17,7 +17,6 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use opts_bevy::bevy::prelude::Resource;
 use serde::{Deserialize, Serialize};
 
 use crate::look::Look;
@@ -31,7 +30,7 @@ mod values;
 pub use baseline::Baseline;
 
 /// Application settings persisted to an SQLite database with an immutable TOML reference.
-#[derive(Resource, Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct GameSettings {
     /// Path to the most recently loaded map directory containing `picture.jpg`.
     #[serde(default)]
@@ -104,6 +103,14 @@ pub struct GameSettings {
     #[serde(skip)]
     session_overlay: BTreeMap<String, Option<String>>,
 }
+
+impl opts_bevy::bevy::ecs::component::Component for GameSettings {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for GameSettings {}
 
 fn default_active_theme() -> String {
     "Default".to_string()

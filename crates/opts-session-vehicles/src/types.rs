@@ -17,8 +17,14 @@ pub const SAVE_SECTION_VERSION: u32 = 2;
 
 /// Component on the root entity of every session vehicle. It is the link from an entity back to its
 /// registry record; the *active* vehicle additionally carries [`opts_bevy::PlayerVehicle`].
-#[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SessionVehicle(pub VehicleId);
+
+impl opts_bevy::bevy::ecs::component::Component for SessionVehicle {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+}
 
 /// Where in its life a session vehicle is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

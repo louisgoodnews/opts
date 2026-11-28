@@ -27,12 +27,18 @@ pub struct Part {
 
 /// The sub parts of a composed vehicle, resolved once at spawn: the head and the coupled units
 /// behind it in order. Lookups by name or index need no `[couple_back]` walk or file access.
-#[derive(Component, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub struct VehicleComposition {
     /// The leading unit (the vehicle's root entity).
     pub head: Part,
     /// The coupled units behind the head, front to back.
     pub followers: Vec<Part>,
+}
+
+impl opts_bevy::bevy::ecs::component::Component for VehicleComposition {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
 }
 
 impl VehicleComposition {

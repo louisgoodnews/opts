@@ -1,14 +1,12 @@
 //! The player's rail vehicle: the [`RailPlayer`] component, its construction, its consist
 //! dynamics and the train it runs.
 
-use opts_bevy::bevy::prelude::*;
 use opts_sim::rail::{RailDynamics, Train};
 
 use super::{DEFAULT_WHEEL_RADIUS_M, SNAP_MAX_M};
 
 /// A player vehicle that runs on rails (`[type] 2`): the chassis is held on the track and its
 /// speed comes from [`RailDynamics`] instead of the road drivetrain.
-#[derive(Component)]
 pub struct RailPlayer {
     pub train: Option<Train>,
     pub speed: f32,
@@ -23,6 +21,12 @@ pub struct RailPlayer {
     pub backing: bool,
     /// Radius of the driven wheels (m): the scripts' torque pulls the train with `M_Wheel / r`.
     pub wheel_radius_m: f32,
+}
+
+impl opts_bevy::bevy::ecs::component::Component for RailPlayer {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
 }
 
 impl RailPlayer {
