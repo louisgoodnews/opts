@@ -4,7 +4,8 @@ use super::*;
 
 #[test]
 fn gameplay_defaults_equal_the_constants_of_the_session_systems() {
-    use crate::in_game::omsi_world::{DEFAULT_PEDESTRIAN_BASELINE, DEFAULT_TRAFFIC_BASELINE};
+    use opts_world_load::pedestrians::DEFAULT_PEDESTRIAN_BASELINE;
+    use opts_world_load::traffic::DEFAULT_TRAFFIC_BASELINE;
     let r = registry();
     assert_eq!(
         r.get("gameplay.traffic").map(|d| d.default),

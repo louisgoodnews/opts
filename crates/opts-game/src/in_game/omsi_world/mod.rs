@@ -34,8 +34,6 @@ pub(crate) use opts_world_load::{
 pub(crate) use opts_world_load::{
     advance_phase, apply_gait, apply_rest_pose, apply_seated_pose, line_runs_on, passenger_factor,
 };
-#[cfg(test)]
-pub(crate) use opts_world_load::{DEFAULT_PEDESTRIAN_BASELINE, DEFAULT_TRAFFIC_BASELINE};
 pub use opts_world_load::{
     active_runs, advance_tile_loading, apply_map_date_changes, attach_traffic_colliders,
     begin_world_load, begin_world_load_at, chrono_date, click_points_system, configure_pedestrians,
