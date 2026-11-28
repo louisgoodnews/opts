@@ -39,7 +39,11 @@ pub(super) fn spawn_credits(parent: &mut ChildSpawnerCommands) {
         ForegroundRole(ColorRole::Primary),
     ));
     body(parent, keys::HELP_CREDITS_LICENCE, ColorRole::OnSurface);
-    body(parent, keys::HELP_CREDITS_SCOPE, ColorRole::OnSurfaceVariant);
+    body(
+        parent,
+        keys::HELP_CREDITS_SCOPE,
+        ColorRole::OnSurfaceVariant,
+    );
     body(
         parent,
         keys::HELP_CREDITS_LICENCE_FILES,
