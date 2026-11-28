@@ -51,8 +51,8 @@ pub(in super::super) fn stitch_built_tile(
             continue;
         };
         let beyond = beyond_of(job, other, rec.grid.grid_cells as usize);
-        if let Some(mesh) = meshes.get_mut(&rec.mesh) {
-            apply_field_normals(mesh, &rec.grid, rec.cell, &beyond);
+        if let Some(mut mesh) = meshes.get_mut(&rec.mesh) {
+            apply_field_normals(&mut mesh, &rec.grid, rec.cell, &beyond);
         }
     }
 }
