@@ -65,6 +65,7 @@ pub(super) fn spawn_credits(parent: &mut ChildSpawnerCommands) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::help::HelpTab;
 
     #[test]
     fn every_third_party_component_has_one_line_with_its_licence() {
