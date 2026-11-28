@@ -31,7 +31,7 @@ fn the_part_shows_the_texture_its_variable_names_on_its_own_material() {
     let part = app
         .world_mut()
         .spawn((
-            FreeTextureBinding::new(owner, "page".into(), vec![dir.clone()], None),
+            FreeTextureBinding::new(owner, "page".into(), dir.clone(), vec![dir.clone()], None),
             MeshMaterial3d(shared.clone()),
         ))
         .id();

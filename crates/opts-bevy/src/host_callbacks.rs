@@ -51,6 +51,9 @@ pub struct VehicleHostContext {
     pub font_bitmaps: crate::script_text::FontBitmapSource,
     /// Base directory for resolving relative texture paths in `STLoadTex`.
     pub texture_base_dir: Option<PathBuf>,
+    /// The OMSI install root the texture base lies below: a `STLoadTex` path that climbs above it
+    /// is refused. With a texture base and no root, nothing is resolved.
+    pub install_root: Option<PathBuf>,
     /// The map's ticket system (`GetTicketName`, `GetTicketValue`); empty: the stub answers.
     pub tickets: Arc<opts_sim::passengers::TicketBook>,
     /// The values of the coins of the map's currency (`GiveChangeCoin` names one by index).

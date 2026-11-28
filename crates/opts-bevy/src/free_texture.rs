@@ -21,6 +21,8 @@ pub struct FreeTextureBinding {
     /// The string variable naming the texture file (relative to a texture folder; backslashes
     /// and any letter case as in the scripts).
     pub variable: String,
+    /// The OMSI install root: a reference that climbs above it is refused.
+    pub root: PathBuf,
     /// The folders the file is looked for in (the vehicle's texture folders).
     pub dirs: Vec<PathBuf>,
     /// The material's light map, which lights the shown texture.
@@ -32,17 +34,19 @@ pub struct FreeTextureBinding {
 }
 
 impl FreeTextureBinding {
-    /// Binds `variable` of `owner`; files are looked for in `dirs`.
+    /// Binds `variable` of `owner`; files are looked for in `dirs`, below the install `root`.
     #[must_use]
     pub fn new(
         owner: Entity,
         variable: String,
+        root: PathBuf,
         dirs: Vec<PathBuf>,
         light_map: Option<Handle<Image>>,
     ) -> Self {
         Self {
             owner,
             variable,
+            root,
             dirs,
             light_map,
             last: String::new(),
@@ -87,7 +91,7 @@ pub fn free_texture_system(
         let Some(path) = binding
             .dirs
             .iter()
-            .find_map(|d| crate::script_text::resolve_path(d, name.trim()))
+            .find_map(|d| crate::script_text::resolve_path(&binding.root, d, name.trim()))
         else {
             tracing::warn!(variable = %binding.variable, texture = %name, "free texture not found");
             continue;
