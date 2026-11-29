@@ -5945,6 +5945,11 @@ dependencies = [
 [[package]]
 name = "opts-omsi-rra"
 version = "0.1.0"
+dependencies = [
+ "opts-omsi-binary",
+ "opts-omsi-scan",
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "opts-omsi-scan"

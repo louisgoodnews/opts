@@ -5,10 +5,13 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.rra` files: placeholder crate; the reader is planned in ISS-111."
+description = "OMSI 2 `.rra` files: reader for the keyword-text (`[surface]`) and BMP families (ISS-111)."
 repository.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+opts-omsi-binary = { workspace = true }
+opts-omsi-scan = { workspace = true }
+thiserror = { workspace = true }
