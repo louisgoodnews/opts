@@ -3,6 +3,7 @@
 //! `.sli` file written under the test binary's folder, not /tmp.
 
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
 use bevy::prelude::*;
@@ -19,12 +20,16 @@ const ROOF_TEXT: &str = "[profile]\n0\n[profilepnt]\n-2\n0\n0\n0\n[profilepnt]\n
     [profilepnt]\n2\n4\n0\n0\n[profilepnt]\n2\n0\n0\n0\n";
 
 /// Writes the roofed profile under a folder beside the test binary and returns that install root.
-fn install_with_roof() -> PathBuf {
+/// The folder is keyed by the test name and a process-wide counter, not only the process id: tests
+/// in one binary share the process id, so a shared folder let one test's write race another's read.
+fn install_with_roof(test: &str) -> PathBuf {
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+    let unique = NEXT.fetch_add(1, Ordering::Relaxed);
     let exe = std::env::current_exe().expect("test binary path");
-    let root = exe
-        .parent()
-        .expect("test binary folder")
-        .join(format!("opts_zone_sync_{}", std::process::id()));
+    let root = exe.parent().expect("test binary folder").join(format!(
+        "opts_zone_sync_{}_{test}_{unique}",
+        std::process::id()
+    ));
     let file = root.join(ROOF_SLI);
     std::fs::create_dir_all(file.parent().expect("sli folder")).expect("install folder");
     std::fs::write(&file, ROOF_TEXT).expect("roof profile");
@@ -32,8 +37,8 @@ fn install_with_roof() -> PathBuf {
 }
 
 /// Runs one `Update` of `sync_tile_zones` with tile (0, 0) resident and holding `splines`.
-fn sync_with(splines: Vec<MapSplineInstance>) -> ZoneRegistry {
-    let mut job = job_for_tests(&install_with_roof());
+fn sync_with(test: &str, splines: Vec<MapSplineInstance>) -> ZoneRegistry {
+    let mut job = job_for_tests(&install_with_roof(test));
     job.resident.insert((0, 0), Entity::PLACEHOLDER);
     job.tile_splines.insert((0, 0), Arc::new(splines));
     let mut app = App::new();
@@ -48,7 +53,7 @@ fn sync_with(splines: Vec<MapSplineInstance>) -> ZoneRegistry {
 
 #[test]
 fn sync_tile_zones_gives_the_covered_spline_zone_to_the_registry() {
-    let registry = sync_with(vec![east_spline(ROOF_SLI, 40.0)]);
+    let registry = sync_with("covered_spline_zone", vec![east_spline(ROOF_SLI, 40.0)]);
     assert!(
         registry.contains((0, 0)),
         "the resident tile is in the registry"
@@ -62,7 +67,7 @@ fn sync_tile_zones_gives_the_covered_spline_zone_to_the_registry() {
 
 #[test]
 fn sync_tile_zones_gives_no_zone_for_a_short_covered_spline() {
-    let registry = sync_with(vec![east_spline(ROOF_SLI, 10.0)]);
+    let registry = sync_with("short_covered_spline", vec![east_spline(ROOF_SLI, 10.0)]);
     assert!(registry.contains((0, 0)));
     assert_eq!(registry.entity_count(), 0, "10 m is below the 15 m minimum");
 }
