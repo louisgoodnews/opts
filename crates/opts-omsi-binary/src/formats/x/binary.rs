@@ -6,6 +6,7 @@
 //! does not care which encoding a file uses. List items become individual numbers; the implicit
 //! separators of the binary encoding are not materialised (the parser skips them anyway).
 
+use crate::cursor::{Cursor, CursorError};
 use crate::formats::x::error::XParseError;
 use crate::formats::x::lexer::{Token, TokenKind};
 
@@ -25,30 +26,20 @@ const ARRAY: u16 = 52;
 /// Upper bound for a single list; guards against corrupt counts allocating gigabytes.
 const MAX_LIST: usize = 50_000_000;
 
-struct Reader<'a> {
-    bytes: &'a [u8],
-    pos: usize,
-}
-
-impl Reader<'_> {
-    fn take(&mut self, n: usize) -> Result<&[u8], XParseError> {
-        let end = self.pos.checked_add(n).filter(|&e| e <= self.bytes.len());
-        let Some(end) = end else {
-            return Err(XParseError::UnexpectedEof(self.pos));
-        };
-        let s = &self.bytes[self.pos..end];
-        self.pos = end;
-        Ok(s)
-    }
-
-    fn u16(&mut self) -> Result<u16, XParseError> {
-        let b = self.take(2)?;
-        Ok(u16::from_le_bytes([b[0], b[1]]))
-    }
-
-    fn u32(&mut self) -> Result<u32, XParseError> {
-        let b = self.take(4)?;
-        Ok(u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+/// Reads go through the crate cursor; an end-of-input error keeps the offset of the failed read,
+/// as the tokenizer always reported it.
+impl From<CursorError> for XParseError {
+    fn from(e: CursorError) -> Self {
+        match &e {
+            CursorError::Eof { offset, .. } => Self::UnexpectedEof(*offset),
+            CursorError::Utf8 { offset } | CursorError::Utf16 { offset, .. } => {
+                Self::UnexpectedToken {
+                    offset: *offset,
+                    expected: "valid text".into(),
+                    found: e.to_string(),
+                }
+            }
+        }
     }
 }
 
@@ -78,29 +69,29 @@ fn keyword(code: u16) -> Option<&'static str> {
 /// Returns [`XParseError::UnexpectedEof`] for truncated data and
 /// [`XParseError::UnexpectedToken`] for unknown token codes or implausible list sizes.
 pub fn tokenize_binary(bytes: &[u8], float_bits: u8) -> Result<Vec<Token>, XParseError> {
-    let mut r = Reader { bytes, pos: 0 };
+    let mut r = Cursor::new(bytes);
     let mut out = Vec::new();
-    while r.pos < bytes.len() {
-        let at = r.pos;
-        let code = r.u16()?;
+    while r.remaining() > 0 {
+        let at = r.position();
+        let code = r.read_u16()?;
         let kind = match code {
             NAME => {
-                let len = r.u32()? as usize;
-                TokenKind::Ident(String::from_utf8_lossy(r.take(len)?).into_owned())
+                let len = r.read_u32()? as usize;
+                TokenKind::Ident(String::from_utf8_lossy(r.read_bytes(len)?).into_owned())
             }
             STRING => {
-                let len = r.u32()? as usize;
-                let s = String::from_utf8_lossy(r.take(len)?).into_owned();
-                r.u16()?; // terminator: comma or semicolon
+                let len = r.read_u32()? as usize;
+                let s = String::from_utf8_lossy(r.read_bytes(len)?).into_owned();
+                r.read_u16()?; // terminator: comma or semicolon
                 TokenKind::String(s)
             }
-            INTEGER => TokenKind::Number(r.u32()?.to_string()),
+            INTEGER => TokenKind::Number(r.read_u32()?.to_string()),
             GUID => {
-                r.take(16)?;
+                r.read_bytes(16)?;
                 continue;
             }
             INTEGER_LIST | FLOAT_LIST => {
-                let count = r.u32()? as usize;
+                let count = r.read_u32()? as usize;
                 if count > MAX_LIST {
                     return Err(XParseError::UnexpectedToken {
                         offset: at,
@@ -110,15 +101,11 @@ pub fn tokenize_binary(bytes: &[u8], float_bits: u8) -> Result<Vec<Token>, XPars
                 }
                 for _ in 0..count {
                     let text = if code == INTEGER_LIST {
-                        r.u32()?.to_string()
+                        r.read_u32()?.to_string()
                     } else if float_bits == 64 {
-                        let b = r.take(8)?;
-                        let mut a = [0u8; 8];
-                        a.copy_from_slice(b);
-                        (f64::from_le_bytes(a) as f32).to_string()
+                        (r.read_f64()? as f32).to_string()
                     } else {
-                        let b = r.take(4)?;
-                        f32::from_le_bytes([b[0], b[1], b[2], b[3]]).to_string()
+                        r.read_f32()?.to_string()
                     };
                     out.push(Token::new(TokenKind::Number(text), at));
                 }
