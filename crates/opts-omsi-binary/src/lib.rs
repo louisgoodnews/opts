@@ -10,4 +10,5 @@
 #![warn(missing_docs)]
 #![deny(unsafe_code)]
 
+pub mod cursor;
 pub mod formats;
