@@ -5,7 +5,7 @@
 | **Issue** | ISS-109 (owner decision, 2026-11-27) |
 | **Severity** | minor (structure; no player-visible change) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, decided; stages 1 and 2 done (`feat(opts-omsi-reader, ISS-109): file lookup and reading base crate`; `refactor(opts-omsi-scan, ISS-109): read files through the reader base (stage 2)`, hash in the stage list); stages 3 and 4 open |
+| **Status** | open, decided; stages 1, 2 and 3 done (`feat(opts-omsi-reader, ISS-109): file lookup and reading base crate`; `refactor(opts-omsi-scan, ISS-109): read files through the reader base (stage 2)`; `feat(opts-omsi-binary, ISS-109): bounds-checked byte cursor (stage 3)`, hashes in the stage list); stage 4 open |
 
 ## Problem
 
@@ -62,10 +62,10 @@ Each stage builds, tests and passes the structure gate on its own. Builds run th
    therefore rejected: it resolves to the wrong file in 45 of 66 cases. Tests: `crates/opts-omsi-reader/tests/escape.rs`.
 2. **Done** (`refactor(opts-omsi-scan, ISS-109): read files through the reader base (stage 2)`, commit `8b5d7367`). **Text branch.** Make `opts-omsi-scan` depend on the base for reading. Its decode, block and value
    functions stay where they are. Test: the existing `opts-omsi-scan` tests still pass unchanged. Finding: `opts-omsi-scan` read no files before this stage (its lib doc said zero file I/O); the consumers read with `std::fs` themselves and are unchanged. The stage adds `read_text_resolved(root, rel)` (lookup and escape rules from the base, then `decode_bytes`); tests in `crates/opts-omsi-scan/tests/read.rs`.
-3. **Binary branch.** Add a cursor module to `opts-omsi-binary` (bounds-checked reads of little-endian
+3. **Done** (`feat(opts-omsi-binary, ISS-109): bounds-checked byte cursor (stage 3)`, commit `87601e5d`; `refactor(opts-omsi-binary, ISS-109): read the .x binary tokenizer through the cursor`, commit `0d377e91`). **Binary branch.** Add a cursor module to `opts-omsi-binary` (bounds-checked reads of little-endian
    integers and floats, length-prefixed strings, UTF-16 strings, chunk walking). Move the `.o3d` and `.x`
    readers onto it one at a time. Test: the existing binary tests pass unchanged; each cursor primitive
-   has a test of its bounds failure.
+   has a test of its bounds failure. The stage adds `opts_omsi_binary::cursor` (`Cursor`, `LenWidth`, `CursorError`); tests in `crates/opts-omsi-binary/tests/cursor.rs` and `cursor_strings.rs`. Readers moved: the `.x` binary tokenizer (`formats/x/binary.rs`), a pure refactor with its error offsets unchanged; the existing tests pass unchanged. Not moved: the `.o3d` readers, because their errors are different types (`Truncated`, `VertexFormatMismatch`), so a move would change behaviour. Not done: chunk walking. The `.o3d` format has no chunk length field (`docs/src/formats/binary/o3d-chunks.md`), so a generic chunk walker cannot be specified from the spec.
 4. **Documentation.** Update `docs/src/architecture/crate-graph.md` for the new edges and the base crate.
    Record the decision in an ADR (next free number, `docs/src/adr/`).
 
