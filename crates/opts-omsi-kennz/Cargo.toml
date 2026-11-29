@@ -5,10 +5,11 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.kennz` files: placeholder crate; the reader is planned in ISS-122."
+description = "OMSI 2 `.kennz` number-plate pattern lists: line-record reader (ISS-122)."
 repository.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+thiserror = { workspace = true }
