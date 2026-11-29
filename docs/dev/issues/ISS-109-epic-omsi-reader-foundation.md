@@ -5,7 +5,7 @@
 | **Issue** | ISS-109 (owner decision, 2026-11-27) |
 | **Severity** | minor (structure; no player-visible change) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, decided; stage 1 done (`feat(opts-omsi-reader, ISS-109): file lookup and reading base crate`); stages 2 to 4 open |
+| **Status** | open, decided; stages 1 and 2 done (`feat(opts-omsi-reader, ISS-109): file lookup and reading base crate`; `refactor(opts-omsi-scan, ISS-109): read files through the reader base (stage 2)`, hash in the stage list); stages 3 and 4 open |
 
 ## Problem
 
@@ -60,8 +60,8 @@ Each stage builds, tests and passes the structure gate on its own. Builds run th
    Evidence: 66 escaping references in 20 files in the install; 45 of them would land on a real file
    inside the install if clamped; 0 land on an existing file outside the install. Clamping was
    therefore rejected: it resolves to the wrong file in 45 of 66 cases. Tests: `crates/opts-omsi-reader/tests/escape.rs`.
-2. **Text branch.** Make `opts-omsi-scan` depend on the base for reading. Its decode, block and value
-   functions stay where they are. Test: the existing `opts-omsi-scan` tests still pass unchanged.
+2. **Done** (`refactor(opts-omsi-scan, ISS-109): read files through the reader base (stage 2)`, commit `8b5d7367`). **Text branch.** Make `opts-omsi-scan` depend on the base for reading. Its decode, block and value
+   functions stay where they are. Test: the existing `opts-omsi-scan` tests still pass unchanged. Finding: `opts-omsi-scan` read no files before this stage (its lib doc said zero file I/O); the consumers read with `std::fs` themselves and are unchanged. The stage adds `read_text_resolved(root, rel)` (lookup and escape rules from the base, then `decode_bytes`); tests in `crates/opts-omsi-scan/tests/read.rs`.
 3. **Binary branch.** Add a cursor module to `opts-omsi-binary` (bounds-checked reads of little-endian
    integers and floats, length-prefixed strings, UTF-16 strings, chunk walking). Move the `.o3d` and `.x`
    readers onto it one at a time. Test: the existing binary tests pass unchanged; each cursor primitive

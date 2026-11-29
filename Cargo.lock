@@ -5947,6 +5947,7 @@ name = "opts-omsi-scan"
 version = "0.1.0"
 dependencies = [
  "glam",
+ "opts-omsi-reader",
 ]
 
 [[package]]

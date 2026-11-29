@@ -13,3 +13,4 @@ workspace = true
 
 [dependencies]
 glam = { workspace = true }
+opts-omsi-reader = { workspace = true }
