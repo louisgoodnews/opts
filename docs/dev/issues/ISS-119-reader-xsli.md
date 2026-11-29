@@ -5,12 +5,18 @@
 | **Issue** | ISS-119 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-xsli` exists, no reader |
+| **Status** | in review on `agent/iss119-xsli` (not in `integration`): reader done in `2df4f6df` (feat, ISS-119), spec in the follow-up docs commit; 5 of 5 sample files parse; 13 tests pass |
 
 ## Problem
 
 The `.xsli` files (5 in the installation, per the 2026-11-27 inventory) have a spec page,
-`docs/src/formats/xsli.md`, but no code reads them. Status: stub page; no reader.
+`docs/src/formats/xsli.md`, but no code reads them. Status before this issue: stub page; no reader.
+
+## Finding (stage 1)
+
+The files are XML documents (root `SplineProject`, UTF-8, CRLF), not keyword-block text and not a
+variant of the `.sli` grammar. The reader therefore has its own small strict XML reader inside
+`opts-omsi-xsli`; neither `opts-omsi-scenery` (`.sli`) nor `opts-omsi-scan` is reused.
 
 ## Goal
 
@@ -29,9 +35,9 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-xsli` passes with self-authored fixtures.
-- Every `.xsli` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-xsli` passes with self-authored fixtures (commit `2df4f6df`: 13 tests).
+- [x] Every `.xsli` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page (5 of 5 parse; `docs/src/formats/xsli.md`).
+- [x] The spec page's status line and parser metadata match the code (docs commit after `2df4f6df`).
+- [x] `docs/src/architecture/crate-graph.md` shows the crate row (no consumers yet; its own row is updated).
+- [x] `python3 scripts/structure_audit.py check` exits 0.

@@ -57,7 +57,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
         opts_omsi_html["opts-omsi-html<br/>• Placeholder: no reader yet<br/>• `.html` files (1,317)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_kyb["opts-omsi-kyb<br/>• Placeholder: no reader yet<br/>• `.kyb` files (2)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_off["opts-omsi-off<br/>• Placeholder: no reader yet<br/>• `.off` files (5)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_xsli["opts-omsi-xsli<br/>• Placeholder: no reader yet<br/>• `.xsli` files (5)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_xsli["opts-omsi-xsli<br/>• XML reader (`.xsli`, 5 files)<br/>• No internal dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_itx["opts-omsi-itx<br/>• Placeholder: no reader yet<br/>• `.itx` files (10)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_ipr["opts-omsi-ipr<br/>• Placeholder: no reader yet<br/>• `.ipr` files (10)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_kennz["opts-omsi-kennz<br/>• Placeholder: no reader yet<br/>• `.kennz` files (2)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
@@ -441,7 +441,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-omsi-html`** | L1 | Placeholder for the `.html` reader (1,317 files; spec `docs/src/formats/html.md`; reader planned in ISS-116) | *None* | *None* | Pure Rust |
 | **`opts-omsi-kyb`** | L1 | Placeholder for the `.kyb` reader (2 files; spec `docs/src/formats/kyb.md`; reader planned in ISS-117) | *None* | *None* | Pure Rust |
 | **`opts-omsi-off`** | L1 | Placeholder for the `.off` reader (5 files; spec `docs/src/formats/off.md`; reader planned in ISS-118) | *None* | *None* | Pure Rust |
-| **`opts-omsi-xsli`** | L1 | Placeholder for the `.xsli` reader (5 files; spec `docs/src/formats/xsli.md`; reader planned in ISS-119) | *None* | *None* | Pure Rust |
+| **`opts-omsi-xsli`** | L1 | Reader for the `.xsli` XML spline projects (5 files; spec `docs/src/formats/xsli.md`; ISS-119) | *None* | *None* | Pure Rust |
 | **`opts-omsi-itx`** | L1 | Placeholder for the `.itx` reader (10 files; spec `docs/src/formats/itx.md`; reader planned in ISS-120) | *None* | *None* | Pure Rust |
 | **`opts-omsi-ipr`** | L1 | Placeholder for the `.ipr` reader (10 files; spec `docs/src/formats/ipr.md`; reader planned in ISS-121) | *None* | *None* | Pure Rust |
 | **`opts-omsi-kennz`** | L1 | Placeholder for the `.kennz` reader (2 files; spec `docs/src/formats/kennz.md`; reader planned in ISS-122) | *None* | *None* | Pure Rust |
