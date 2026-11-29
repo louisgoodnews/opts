@@ -54,7 +54,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
         opts_omsi_amf["opts-omsi-amf<br/>• Placeholder: no reader yet<br/>• `.amf` files (22)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_oop["opts-omsi-oop<br/>• Placeholder: no reader yet<br/>• `.oop` files (75)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_olf["opts-omsi-olf<br/>• `.olf` language tables (reader, ISS-115)<br/>• `.olf` files (42)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_html["opts-omsi-html<br/>• Placeholder: no reader yet<br/>• `.html` files (1,317)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_html["opts-omsi-html<br/>• `.html` structural reader (ISS-116)<br/>• `.html` files (1,318)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_kyb["opts-omsi-kyb<br/>• Key-name table reader (ISS-117)<br/>• `.kyb` files (2)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_off["opts-omsi-off<br/>• Placeholder: no reader yet<br/>• `.off` files (5)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_xsli["opts-omsi-xsli<br/>• Placeholder: no reader yet<br/>• `.xsli` files (5)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
@@ -440,7 +440,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-omsi-amf`** | L1 | Reader for the `.amf` add-on manifests (43 files; spec `docs/src/formats/text/misc-types.md`; ISS-113): a `KEY=value` header and `[requires]`/`[uninstall]`/`[feedback]` blocks | `opts-omsi-scan` | *None* | Pure Rust |
 | **`opts-omsi-oop`** | L1 | Reader for the `.oop` keyword-block files (75 files; spec `docs/src/formats/text/misc-types.md`; ISS-114) | `opts-omsi-scan` | *None* | Pure Rust |
 | **`opts-omsi-olf`** | L1 | Reader for the `.olf` language string tables (42 files; spec `docs/src/formats/text/misc-types.md`; ISS-115) | *None* | *None* | Pure Rust |
-| **`opts-omsi-html`** | L1 | Placeholder for the `.html` reader (1,317 files; spec `docs/src/formats/html.md`; reader planned in ISS-116) | *None* | *None* | Pure Rust |
+| **`opts-omsi-html`** | L1 | Structural reader for the `.html` pages (1,318 files; spec `docs/src/formats/html.md`; ISS-116) | *None* | *None* | Pure Rust |
 | **`opts-omsi-kyb`** | L1 | Reader for the `.kyb` key-name tables (2 files; spec `docs/src/formats/kyb.md`; ISS-117; line-based) | `opts-omsi-scan` | *None* | Pure Rust |
 | **`opts-omsi-off`** | L1 | Reader for the `.off` keyword-block lists (7 files; spec `docs/src/formats/off.md`; reader planned in ISS-118) | `opts-omsi-scan` | *None* | Pure Rust |
 | **`opts-omsi-xsli`** | L1 | Placeholder for the `.xsli` reader (5 files; spec `docs/src/formats/xsli.md`; reader planned in ISS-119) | *None* | *None* | Pure Rust |

@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.html` files: placeholder crate; the reader is planned in ISS-116."
+description = "OMSI 2 `.html` files: structural reader (ISS-116)."
 repository.workspace = true
 
 [lints]
