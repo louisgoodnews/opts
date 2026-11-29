@@ -10,3 +10,6 @@ __pycache__/
 # Editor folders
 .vscode
 .idea
+fuzz/target/
+fuzz/corpus/
+fuzz/artifacts/

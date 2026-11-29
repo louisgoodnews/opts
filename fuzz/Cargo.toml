@@ -1,0 +1,53 @@
+[package]
+name = "opts-omsi-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+opts-omsi-binary = { path = "../crates/opts-omsi-binary" }
+opts-omsi-vehicles = { path = "../crates/opts-omsi-vehicles" }
+opts-omsi-map = { path = "../crates/opts-omsi-map" }
+
+# Own workspace: the root workspace excludes this directory, so the normal build never sees it.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "x_parse"
+path = "fuzz_targets/x_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "o3d_parse"
+path = "fuzz_targets/o3d_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bus_parse"
+path = "fuzz_targets/bus_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_tile_parse"
+path = "fuzz_targets/map_tile_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_terrain_parse"
+path = "fuzz_targets/map_terrain_parse.rs"
+test = false
+doc = false
+bench = false
