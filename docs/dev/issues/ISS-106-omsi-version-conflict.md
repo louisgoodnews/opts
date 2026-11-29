@@ -5,7 +5,7 @@
 | **Issue** | ISS-106 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; the OMSI 2 glossary entry cannot give a version until this is settled) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | done 2026-11-29: the hub states engine build 2.3.004 (report 06). Open items: Steam build mapping, rail claim citing 2.2.032 |
 
 ## Problem
 
@@ -31,7 +31,8 @@ The hub states one version rule: which string names the build, and which build e
 
 ## Done when
 
-- A new report records the scheme, with the text evidence that supports it.
-- Q-I01 is closed with that evidence, or marked "not established: executable not inspected, by policy".
-- Every spec header that cites a version names the observation source.
-- The OMSI 2 glossary entry, when written, cites this report and does not quote a version the scheme does not support.
+- [x] A new report records the scheme, with the text evidence that supports it: `docs/knowledge/reports/06-omsi-version.md`.
+- [x] Q-I01 is closed with that evidence (strategy row updated). The executable was not used as evidence; an accidental `strings` pass over it is disclosed in report 06.
+- [ ] Every spec header that cites a version names the observation source. Not done here: `coordinates.md`, `x.md`, `o3d.md`, `M-0002.md` cite 2.3.004 without a source note. Left for the spec owner.
+- [x] The OMSI 2 glossary entry, when written, cites report 06 and uses 2.3.004 only. No OMSI 2 entry exists yet; the options-file entry now points to report 06.
+- [ ] `docs/src/simulation/rail-vehicles.md` line 101 (2.2.032) checked against the current build. Open, owner decision.
