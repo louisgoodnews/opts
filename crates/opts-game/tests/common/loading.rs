@@ -6,7 +6,7 @@ use opts_game::{
     in_game::{InGamePlugin, LoadingScreenRoot},
     new_game_screen::types::{GameCatalogue, MapItem, NewGameSetup, VehicleItem},
     settings::GameSettings,
-    AppArgs, CliArgs,
+    AppArgs, AppState, CliArgs,
 };
 use opts_gui::prelude::*;
 
