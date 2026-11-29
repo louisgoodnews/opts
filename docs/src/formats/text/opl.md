@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.opl` (1 file: `plugins/GPM.opl`) |
-| **Parser Crate** | `opts-core` (declaration only; plug-in code is out of scope) |
-| **Parser Module** | `opts_core::formats::opl` |
+| **Parser Crate** | none (spec only; declaration only, plug-in code is out of scope) |
+| **Parser Module** | none (no module exists) |
 | **Encoding** | CP1252 / ASCII, `CRLF` |
 | **Status** | 🟡 Draft — single sample |
 | **Last Updated** | 2026-10-04 |

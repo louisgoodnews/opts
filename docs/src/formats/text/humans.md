@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.hum` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::humans` |
+| **Parser Crate** | `opts-omsi-text` |
+| **Parser Module** | `opts_omsi_text::formats::humans` |
 | **Encoding** | Windows-1252 (CP1252) |
 | **Status** | 🟢 Specified & implemented — all 58 corpus files parse |
 | **Last Updated** | 2026-10-09 |

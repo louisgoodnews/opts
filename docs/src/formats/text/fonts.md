@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (`.oft`) + bitmaps; lookup convention |
 | **File Extensions** | `.oft` (1,056), font bitmaps `.bmp` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::oft` |
+| **Parser Crate** | `opts-omsi-text` |
+| **Parser Module** | `opts_omsi_text::formats::oft` |
 | **Encoding** | CP1252 / UTF-8 / UTF-16LE (per file) |
 | **Status** | 🟡 Draft — registry behaviour inferred from statistics |
 | **Last Updated** | 2026-10-04 |
