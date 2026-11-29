@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based), a few plain lists |
 | **File Extensions** | `.ovh` `.hum` `.cti` `.oft` `.otp` `.owt` `.oop` `.olf` `.ocu` `.zug` `.amf` `.rdy` `.aod` `.bu` `.rra` … |
-| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114); placeholders `opts-omsi-olf`, `opts-omsi-ocu`, `opts-omsi-amf` (no parser) |
-| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`); `.ovh`: none (spec only) |
+| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114), `opts-omsi-olf` (`.olf`, ISS-115); placeholders `opts-omsi-ocu`, `opts-omsi-amf` (no parser) |
+| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`); `.ovh`: none (spec only) |
 | **Encoding** | CP1252 mostly; UTF-8, UTF-8+BOM and UTF-16LE occur — detect per file |
 | **Status** | 🟡 Draft — structure corpus-verified; value meanings partly unverified |
 | **Last Updated** | 2026-11-29 |
@@ -148,7 +148,21 @@ The reader types each value by its shape (`OopValue::Integer`, `Decimal`, `Text`
 
 ### `.olf`
 
-Language string table (42 files, `Languages/…`; 21 UTF-16LE, 14 CP1252, 7 UTF-8). **Not keyword based:** line 1 is the language code (`DEU`), then one entry per line `<key><TAB><text>` (`DG_Cancel<TAB>Abbrechen`). 446 lines in `DEU_basic.olf`. [H]
+Language string table (42 files in `Languages/…`). Status 🟡 draft: structure from the install by observation; meanings ❓. **Parser:** `opts-omsi-olf`, `opts_omsi_olf::parse(&[u8]) -> Result<OlfFile, OlfError>` (text decoding: `decode_text`). Not keyword based: there are no `[keyword]` lines, so `opts-omsi-scan` does not apply.
+
+| Property | Observed | Evidence |
+| :--- | :--- | :--- |
+| Size | 88 B min, 6.0 KB median, 44.1 KB max | [C] `stat` over 42 files |
+| Encoding | 21 UTF-16LE with BOM `FF FE`; 14 CP1252 and 7 UTF-8, both without BOM | [C] BOM and strict UTF-8 check over 42 files |
+| Line ending | CRLF in all 42 | [C] |
+| Lines per file | 3 min, 74 median, 926 max (CRLF split) | [C] |
+| Header | First non-comment line: a three-letter upper-case code (`DEU`, `ENG`, `FRA`, `HUN`, `POL` seen), then TAB and 0–2 further fields. Fields after the code: 0 in 5 files, 1 in 34, 2 in 1 (40 parsed files). The meaning of the extra fields ❓ | [C] `opts-omsi-olf` census, 40 parsed files |
+| Comment | Line starting with an apostrophe; ignored. ❓ Whether the game ignores them too is not verified | [C] 209 such lines in 42 files |
+| Row | `<key>` TAB `<value>` [TAB `<value>` …]. The key is the first field, the values are the rest. 3 rows in the 40 parsed files have no TAB at all (❓ meaning) | [C] 4,074 rows in 40 parsed files |
+| Key-less row | A line starting with TAB (empty key): 897 lines, all in the 2 unparsed files. ❓ | [C] |
+| Unparsed | 2 files (of 42) have no language-code header: after a comment block the first content line has no TAB and separates words with `:`-like punctuation ❓. The reader returns `MissingLanguageCode` for them. Format variant ❓, not yet decoded | [C] |
+
+Census command: a temporary test that called `opts_omsi_olf::parse` over every `.olf` file under the install (not committed); the per-line counts were taken with a short script over the same files. Synthetic fixtures for the reader are in `crates/opts-omsi-olf/tests/reader.rs`.
 
 ### `.ocu`
 

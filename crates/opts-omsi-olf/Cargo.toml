@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.olf` files: placeholder crate; the reader is planned in ISS-115."
+description = "OMSI 2 `.olf` language string tables: decoding and the reader (ISS-115)."
 repository.workspace = true
 
 [lints]
