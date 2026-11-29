@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based), a few plain lists |
 | **File Extensions** | `.ovh` `.hum` `.cti` `.oft` `.otp` `.owt` `.oop` `.olf` `.ocu` `.zug` `.amf` `.rdy` `.aod` `.bu` `.rra` … |
-| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114), `opts-omsi-olf` (`.olf`, ISS-115), `opts-omsi-ocu` (`.ocu`, ISS-112), `opts-omsi-rra` (`.rra`, ISS-111); placeholder `opts-omsi-amf` (no parser) |
-| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`), `opts_omsi_ocu::parse` (`.ocu`), `opts_omsi_rra::parse` (`.rra`); `.ovh`: none (spec only) |
+| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114), `opts-omsi-olf` (`.olf`, ISS-115), `opts-omsi-ocu` (`.ocu`, ISS-112), `opts-omsi-rra` (`.rra`, ISS-111), `opts-omsi-amf` (`.amf`, ISS-113) |
+| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`), `opts_omsi_ocu::parse` (`.ocu`), `opts_omsi_rra::parse` (`.rra`), `opts_omsi_amf::parse` (`.amf`); `.ovh`: none (spec only) |
 | **Encoding** | CP1252 mostly; UTF-8, UTF-8+BOM and UTF-16LE occur — detect per file |
 | **Status** | 🟡 Draft — structure corpus-verified (`.rra` 2026-11-29: three families, reader in `opts-omsi-rra`); value meanings partly unverified |
 | **Last Updated** | 2026-11-29 |
@@ -28,7 +28,7 @@ This page covers the extension-based types found in the install that have no pag
 | `.olf` | 42 | Language string table | [.olf](#olf) |
 | `.ocu` | 9 | Vehicle-use rules per line | [.ocu](#ocu) |
 | `.zug` | 268 (2026-11-29; 208 earlier ❓) | Train consist | [.zug](#zug) |
-| `.amf` | 22 | Add-on manifest | [.amf](#amf) |
+| `.amf` | 43 (2026-11-27 inventory; 22 earlier ❓) | Add-on manifest | [.amf](#amf) |
 | `.rdy` | 8,198 (2026-11-29; 5,590 earlier ❓) | **Terrain mesh in `.o3d` format** (cache) | [.rdy](#rdy) |
 | `.aod`, `.bu`, `.org` backup copies | 24 / 1,031 / 1 | Backups of tiles / `.sco` / `.ttl` | [backups](#backup-copies) |
 | `.rra` | 74 [C] (2026-11-29; 36 earlier ❓) | Three families: BMP, keyword text, OLE2 | [images](#image-and-authoring-files) |
@@ -194,7 +194,20 @@ Train consist: pairs of a vehicle file and `0`/`1` (orientation). Specified on i
 
 ### `.amf`
 
-Add-on manifest (22 files): `KEY=value` header lines (`ID=27476`, `MAJOR=1`, `MINOR=1`, `REVISION=0`, `BETA=False`), then `[requires]`…`[requires_end]` (add-on IDs needed) and `[uninstall]`…`[uninstall_end]` (list of installed files, backslash paths with leading `\`), optionally `[feedback]`. Used by the OMSI add-on installer; not needed at run time. [H]
+**Status: 🟡 draft (ISS-113).** Reader: `opts_omsi_amf::parse` in `opts-omsi-amf`. Structure evidence [C], from the 43 files of the 2026-11-27 inventory (the 22 of the earlier count is stale ❓). Measured by a parse of every installed file (no output of content): 43 of 43 parse without error.
+
+Encoding and layout [C]: all 43 files are CRLF, end with a line break, and have no BOM. 40 are pure ASCII; 3 hold bytes that decode as CP1252. No file is UTF-16. Sizes run from 89 to 5,956 bytes (45,858 in total). Lines are key/value, keyword blocks or plain list lines; no binary content.
+
+Layout, in this order:
+
+1. A header of `KEY=value` lines before any keyword. The five keys occur in all 43 files: `ID` (a whole number), `MAJOR`, `MINOR`, `REVISION` (whole numbers; seven `MAJOR` and eight `MINOR` values carry a trailing space) and `BETA` (`True` in 3 files, `False` in 40).
+2. `[requires]` … `[requires_end]`, optional: 41 files. Plain lines (add-on IDs ❓); 2 lines in total across the install.
+3. `[uninstall]` … `[uninstall_end]`, in all 43 files: 860 backslash-led paths in total (installed files).
+4. `[feedback]`, optional: 11 files. Free text with **no** end marker; it runs to the next keyword or the end of the file. Its lines are author notes; the content is not recorded here.
+
+The section order is `[requires]`, `[feedback]`, `[uninstall]` (11 files) or `[requires]`, `[uninstall]` (30) or `[uninstall]` alone (2). No other keyword occurs. Used by the OMSI add-on installer; not needed at run time. [H]
+
+Parser: `opts-omsi-amf`. The header is read by the crate (the scanner ignores lines before the first keyword); the blocks come from `opts-omsi-scan`. Open ❓: what `ID` and the version numbers mean to the installer; what the `[requires]` IDs name; whether the scanner's drop of `//` and `#` lines loses feedback text (not measured).
 
 ### `.rdy`
 
