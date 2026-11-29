@@ -10,7 +10,7 @@ pub(super) const REVIEWED: &[&str] = &[
     "opts-game/src/in_game/omsi_world/overlay/panel.rs",
     // F11 toggles the lane and agent-id drawing flags only. Nothing is drawn unless the F10 panel
     // is shown, and the toggle changes no simulation state or text field, so it needs no gate.
-    "opts-game/src/in_game/omsi_world/traffic/lane_overlay.rs",
+    "opts-world-load/src/traffic/lane_overlay.rs",
     // Shift+F12 toggles the spatial-zone drawing flag only (`ZoneOverlay`); the drawing reads no input.
     "opts-game/src/in_game/omsi_world/spatial_zone_overlay.rs",
     // P pauses the simulation; it checks `ReportModalState` and `MenuModalActive` itself, so it
@@ -45,10 +45,10 @@ pub(super) const REVIEWED: &[&str] = &[
     // Esc closes the overlay; it never coexists with the report dialog (opened from the pause panel).
     "opts-game/src/settings_screen/overlay.rs",
     // Tram route choice (Z/X/C) ignores keys while a modal is up; the menu toggle checks the modals itself.
-    "opts-game/src/in_game/omsi_world/rail.rs",
+    "opts-world-load/src/rail.rs",
     // Split out of `rail.rs`: the player's keys, same rule as the rail controls above.
-    "opts-game/src/in_game/omsi_world/rail/player_step.rs",
-    "opts-game/src/in_game/omsi_world/rail/player_track.rs",
+    "opts-world-load/src/rail/player_step.rs",
+    "opts-world-load/src/rail/player_track.rs",
     // The wheel and the page keys scroll the Help lists; Help is a modal itself and is open while
     // `ModalActive` is set, so the system cannot be gated on `not_modal_active`.
     "opts-game/src/help/scroll.rs",
