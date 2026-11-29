@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (`.map`, `.prt`, `.hole`) and Binary (`.terrain`, `.water`) plus BMP images (`.LM.bmp`, `.surf`) |
 | **File Extensions** | `.map`, `.map.prt`, `.map.terrain`, `.map.water`, `.map.LM.bmp`, `.o3d.hole`, `.surf` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::map::{tile, terrain, water}` |
+| **Parser Crate** | `opts-omsi-map` |
+| **Parser Module** | `opts_omsi_map::formats::map::{tile, terrain, water}` |
 | **Encoding** | `.map`: **UTF-16LE with BOM** (13,151 of 13,938), else UTF-8/CP1252 (see below); binary little-endian |
 | **Status** | 🟡 Draft — structure corpus-verified; many field meanings unverified |
 | **Last Updated** | 2026-10-04 |

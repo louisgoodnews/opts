@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.cfg` |
-| **Parser Crate** | `opts-core` |
+| **Parser Crate** | Multiple (per subsystem; see each subsystem page) |
 | **Parser Module** | Multiple (subsystem-specific) |
 | **Encoding** | Windows-1252 / ASCII text, `CRLF` |
 | **Status** | 🟡 Draft — Hub / index page for `.cfg` formats |

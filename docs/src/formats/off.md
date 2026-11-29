@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text |
 | **File Extensions** | `.off` (5 files) |
-| **Parser Crate** | `opts-core` (not yet planned) |
+| **Parser Crate** | none (spec only); `opts-omsi-off` is a placeholder crate with no parsing code (not yet planned) |
 | **Parser Module** | n/a — stub |
 | **Encoding** | UTF-8 / CP1252 |
 | **Status** | 🟡 Stub — written by the P-100 reconnaissance pass; observation only |
