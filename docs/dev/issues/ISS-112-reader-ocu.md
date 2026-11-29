@@ -5,7 +5,7 @@
 | **Issue** | ISS-112 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-ocu` exists, no reader |
+| **Status** | reader done in `opts-omsi-ocu` (commit 3a0cf23d); all 9 installed files parse; awaiting review and fast-forward into `integration` |
 
 ## Problem
 
@@ -29,9 +29,8 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-ocu` passes with self-authored fixtures.
-- Every `.ocu` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-ocu` passes with self-authored fixtures (commit 3a0cf23d: 17 tests, 10 error and 7 typed-reading).
+- [x] Every `.ocu` file of the installation is parsed without error: 9 of 9 (census of 2026-11-29, recorded on the spec page).
+- [x] The spec page's status line and parser metadata match the code (commit after 3a0cf23d, `docs(formats, ISS-112)`).
+- [ ] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: N/A for now, the crate has no consumer yet (the graph lists the crate itself, 0 differences).
+- [x] `python3 scripts/structure_audit.py check` exits 0 (commit 3a0cf23d).

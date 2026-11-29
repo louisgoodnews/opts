@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based), a few plain lists |
 | **File Extensions** | `.ovh` `.hum` `.cti` `.oft` `.otp` `.owt` `.oop` `.olf` `.ocu` `.zug` `.amf` `.rdy` `.aod` `.bu` `.rra` … |
-| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114), `opts-omsi-olf` (`.olf`, ISS-115); placeholders `opts-omsi-ocu`, `opts-omsi-amf` (no parser) |
-| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`); `.ovh`: none (spec only) |
+| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114), `opts-omsi-olf` (`.olf`, ISS-115), `opts-omsi-ocu` (`.ocu`, ISS-112); placeholder `opts-omsi-amf` (no parser) |
+| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`), `opts_omsi_ocu::parse` (`.ocu`); `.ovh`: none (spec only) |
 | **Encoding** | CP1252 mostly; UTF-8, UTF-8+BOM and UTF-16LE occur — detect per file |
 | **Status** | 🟡 Draft — structure corpus-verified; value meanings partly unverified |
 | **Last Updated** | 2026-11-29 |
@@ -166,17 +166,26 @@ Census command: a temporary test that called `opts_omsi_olf::parse` over every `
 
 ### `.ocu`
 
-"Car use" rules per line (9 files, `maps/<Map>/car_use/`) — which vehicles/tours may run:
+| Metadata | Value |
+| :--- | :--- |
+| **Status** | 🟡 Draft: structure observed on all 9 files (2026-11-29); the reader parses all 9 |
+| **Parser** | `opts_omsi_ocu::parse` (crate `opts-omsi-ocu`, ISS-112), keyword-block, built on `opts-omsi-scan` |
+
+"Car use" rules per line (9 files, `maps/<Map>/car_use/`) — which vehicles/tours may run.
+
+Structure [C]: keyword-block text, CRLF, ASCII only; 8 of 9 files end with a line break. Every list keyword is closed by `[end]` on the next line. Counts by block: `[valid]` 9 (2 dates each), `[line]` 9 (7 numeric, 2 text), `[number_tour]` 1 (6 rows), `[type_tour]` 1 (1 row), `[types_prefered]` 4 (a decimal factor line, then 10 files each), `[onlytypes]` 4 (2 to 4 files each). Row shapes: `[number_tour]` rows are a numeric fleet number, a tab, and text; `[type_tour]` rows are a text field, a tab, and text ❓.
 
 | Keyword | Lines | Meaning |
 | :--- | ---: | :--- |
 | `[valid]` | 2 | First and last date `yyyymmdd`. |
 | `[line]` | 1 | Line name (`92`). |
 | `[number_tour]` | list | Rows `<fleet number><TAB><tour name>` up to `[end]` (`3010<TAB>Mo-Fr 1`). |
-| `[type_tour]` | list | Same with vehicle types. ❓ |
-| `[types_prefered]` | 1 + N | Preference factor (`0.9`) then N vehicle files. |
-| `[onlytypes]` | 2–4 | Restricts to the listed types. |
+| `[type_tour]` | list | Rows `<text><TAB><tour name>` up to `[end]`; the first field's meaning ❓. |
+| `[types_prefered]` | 1 + N | Preference factor (`0.9`) then N vehicle files. The factor's effect ❓. |
+| `[onlytypes]` | 2–4 | Restricts to the listed types (vehicle files). |
 | `[end]` | 0 | Terminates a list. |
+
+Reader: `opts_omsi_ocu::parse` returns `OcuFile` with typed `valid`, `line`, `number_tours`, `type_tours`, `types_preferred`, `only_types` and every block in `blocks`. Errors: encoding (UTF-16 mark, NUL), unterminated keyword line, list without `[end]`, malformed value. Check: the 9 installed files parse without error (census with `parse` over the install, 2026-11-29: 9 ok, 0 err). Shape counts came from a throwaway script over the install; no content is quoted here.
 
 ### `.zug`
 
