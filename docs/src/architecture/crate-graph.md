@@ -59,7 +59,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
         opts_omsi_off["opts-omsi-off<br/>• Placeholder: no reader yet<br/>• `.off` files (5)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_xsli["opts-omsi-xsli<br/>• XML reader (`.xsli`, 5 files)<br/>• No internal dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_itx["opts-omsi-itx<br/>• Placeholder: no reader yet<br/>• `.itx` files (10)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_ipr["opts-omsi-ipr<br/>• Placeholder: no reader yet<br/>• `.ipr` files (10)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_ipr["opts-omsi-ipr<br/>• Line-based HTTP-date reader (ISS-121)<br/>• `.ipr` files (10)<br/>• Depends on thiserror · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_kennz["opts-omsi-kennz<br/>• Placeholder: no reader yet<br/>• `.kennz` files (2)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_sichtbar["opts-omsi-sichtbar<br/>• Placeholder: no reader yet<br/>• `.sichtbar` files (6)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_dat["opts-omsi-dat<br/>• Placeholder: no reader yet<br/>• `.dat` files (1)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
@@ -446,7 +446,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-omsi-xsli`** | L1 | Placeholder for the `.xsli` reader (5 files; spec `docs/src/formats/xsli.md`; reader planned in ISS-119) | *None* | *None* | Pure Rust |
 | **`opts-omsi-xsli`** | L1 | Reader for the `.xsli` XML spline projects (5 files; spec `docs/src/formats/xsli.md`; ISS-119) | *None* | *None* | Pure Rust |
 | **`opts-omsi-itx`** | L1 | Placeholder for the `.itx` reader (10 files; spec `docs/src/formats/itx.md`; reader planned in ISS-120) | *None* | *None* | Pure Rust |
-| **`opts-omsi-ipr`** | L1 | Placeholder for the `.ipr` reader (10 files; spec `docs/src/formats/ipr.md`; reader planned in ISS-121) | *None* | *None* | Pure Rust |
+| **`opts-omsi-ipr`** | L1 | Line-based reader for the `.ipr` HTTP-date files (10 files; spec `docs/src/formats/ipr.md`; ISS-121) | `thiserror` | *None* | Pure Rust |
 | **`opts-omsi-kennz`** | L1 | Placeholder for the `.kennz` reader (2 files; spec `docs/src/formats/kennz.md`; reader planned in ISS-122) | *None* | *None* | Pure Rust |
 | **`opts-omsi-sichtbar`** | L1 | Placeholder for the `.sichtbar` reader (6 files; spec `docs/src/formats/sichtbar.md`; reader planned in ISS-123) | *None* | *None* | Pure Rust |
 | **`opts-omsi-dat`** | L1 | Placeholder for the `.dat` reader (1 files; spec `docs/src/formats/dat.md`; reader planned in ISS-124) | *None* | *None* | Pure Rust |
