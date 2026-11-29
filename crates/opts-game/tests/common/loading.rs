@@ -76,4 +76,3 @@ pub fn screen_count(app: &mut App) -> usize {
         .iter(app.world())
         .count()
 }
-
