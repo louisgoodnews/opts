@@ -574,5 +574,5 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
    - Must never depend on any OPTS internal crate (`opts-omsi`, `opts-sim`, etc.).
    - Provides pure tracing layers, rotation policies, and file writers.
 4. **Engine Access Gating:**
-   - Only `opts-bevy`, `opts-gui`, and `opts-game` are permitted to declare `bevy` as a dependency.
+   - Only `opts-bevy`, `opts-gui`, and `opts-game` are permitted to declare `bevy` as a dependency. The list does not grow; it shrinks over time (owner decision, ISS-127).
    - **Amendment (ISS-064 stage 2, owner-approved):** the exempt crates are also the Bevy-facing type crates listed in the inventory with the coupling "Bevy Engine": currently `opts-game-state`. They may declare `bevy` for the derives of their types, and they hold types and pure helpers only; systems, plugins, UI and file I/O stay in `opts-game`.
