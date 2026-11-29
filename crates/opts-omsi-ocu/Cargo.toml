@@ -5,10 +5,12 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.ocu` files: placeholder crate; the reader is planned in ISS-112."
+description = "OMSI 2 `.ocu` car-use rules: keyword-block reader (ISS-112)."
 repository.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+opts-omsi-scan = { workspace = true }
+thiserror = { workspace = true }
