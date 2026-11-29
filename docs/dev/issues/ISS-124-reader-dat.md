@@ -5,7 +5,7 @@
 | **Issue** | ISS-124 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-dat` exists, no reader |
+| **Status** | done on branch `agent/iss124-dat` (not yet in `integration`): reader `c6c46db0`, spec commit below; the spec stays 🟡 Draft |
 
 ## Problem
 
@@ -29,9 +29,11 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-dat` passes with self-authored fixtures.
-- Every `.dat` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-dat` passes with self-authored fixtures (11 tests; commit `c6c46db0`).
+- [x] Every `.dat` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page (1 OMSI file parsed; 4 others listed as `NotText`).
+- [x] The spec page's status line and parser metadata match the code (spec commit below).
+- [x] `docs/src/architecture/crate-graph.md` shows the crate row (no consumers yet: no crate depends on it).
+- [x] `python3 scripts/structure_audit.py check` exits 0.
+
+Commits: reader `c6c46db0`; spec and tracking `docs(formats, ISS-124): record the .dat structure and the reader`.
