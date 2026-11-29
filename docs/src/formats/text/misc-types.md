@@ -4,11 +4,11 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based), a few plain lists |
 | **File Extensions** | `.ovh` `.hum` `.cti` `.oft` `.otp` `.owt` `.oop` `.olf` `.ocu` `.zug` `.amf` `.rdy` `.aod` `.bu` `.rra` … |
-| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`; placeholders `opts-omsi-oop`, `opts-omsi-olf`, `opts-omsi-ocu`, `opts-omsi-amf` (no parser) |
-| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`; `.ovh`: none (spec only) |
+| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114); placeholders `opts-omsi-olf`, `opts-omsi-ocu`, `opts-omsi-amf` (no parser) |
+| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`); `.ovh`: none (spec only) |
 | **Encoding** | CP1252 mostly; UTF-8, UTF-8+BOM and UTF-16LE occur — detect per file |
 | **Status** | 🟡 Draft — structure corpus-verified; value meanings partly unverified |
-| **Last Updated** | 2026-10-07 |
+| **Last Updated** | 2026-11-29 |
 
 ---
 
@@ -132,7 +132,19 @@ Weather preset (84 files in the install: 9 in `Weather/`, the rest the scenarios
 
 ### `.oop`
 
-Option preset (75 files, `option_presets/…`, e.g. `PC 2006.oop`). Keyword per setting with 0–1 values, under comment banners: `[last_map]`, `[last_driver]`, `[currWeather_ICAO]`, `[driverview_smooth]`, `[driverview_moving]`, `[no_collision_terrain]`, `[ticketselling]`, `[see_own_driver]`, `[language]`, `[performance_realreflexions]`, `[performance_reflTexSize]`, `[no_stencilbuffer]`, `[no_humans_on_rain_refl]`, `[shadow_stencil]`, `[performance_tiledistmax]`, `[performance_maxObjDist]`, `[performance_minObjSize]`, `[performance_minObjSizeRefl]`, `[maxcomplexity]`, `[maxcomplexity_map]`, `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`, `[maxFPS]`, `[texture]`, `[texture_uselow]`, `[texmemlimit]`, `[smokesystems]`, `[sound_maxcount]`, `[sound_vol_master]`, `[sound_stereo]`, `[sound_doppler]`, `[gamectrleron]`, `[AIMaxCountRandom]`, `[AIMaxCountParked]`, `[AIPassFactor]`, `[AIMaxCountScheduled]`, `[AIPriorityScheduled]`, `[useLowAIList]`. Bare keywords are boolean flags. Not needed to render; OPTS can ignore.
+Option preset (75 files, `option_presets/…`). **Status 🟡 draft.** Reader: `opts-omsi-oop`, `opts_omsi_oop::parse(&[u8]) -> Result<OopFile, OopError>` (ISS-114; all 75 installed files parse without error). Structure evidence [C], counted 2026-11-29 by script, no content kept:
+
+- **Encoding:** 75/75 without BOM; CRLF line ends in 75/75; 74 pure ASCII, 1 with one non-ASCII byte that decodes as CP1252 (not UTF-8). 69 end in CRLF, 6 have no final line break.
+- **Size:** 1,243 / 1,578 / 1,773 bytes (min / median / max); 127–169 lines per file.
+- **Header:** the first 8 bytes are identical in 75/75 files (a banner comment line, `20 47 45 4E 45 52 41 4C`).
+- **Blocks:** 3,408 keyword blocks (37–53 per file); 68 distinct keywords; no keyword occurs twice in one file.
+- **Values per block:** 0 = 902, 1 = 2,061, 2 = 295 (`[texture]`, `[texfilter]` (70 files), `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`), 4 = 75 (`[smokesystems]`), 9 = 75 (`[AIMaxCountRandom]`). The earlier "0–1 values" was wrong: a block holds 0 to 9 value lines.
+- **Value lines:** 3,626 in total: integer 2,305, decimal 675, text 444, path-like (`\` or `/`) 198, other 4. No tab-separated value; no value starts with `#` or `//`.
+- **Comments:** 515 indented lines; they are not values.
+
+The reader types each value by its shape (`OopValue::Integer`, `Decimal`, `Text`) and keeps the keyword names in lower case with their line number. **Meaning of the keywords and values is ❓ unverified**; name them by key, not by a guessed field. Keyword names, as seen in the earlier reading of the spec (meanings ❓):
+
+`[last_map]`, `[last_driver]`, `[currWeather_ICAO]`, `[driverview_smooth]`, `[driverview_moving]`, `[no_collision_terrain]`, `[ticketselling]`, `[see_own_driver]`, `[language]`, `[performance_realreflexions]`, `[performance_reflTexSize]`, `[no_stencilbuffer]`, `[no_humans_on_rain_refl]`, `[shadow_stencil]`, `[performance_tiledistmax]`, `[performance_maxObjDist]`, `[performance_minObjSize]`, `[performance_minObjSizeRefl]`, `[maxcomplexity]`, `[maxcomplexity_map]`, `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`, `[maxFPS]`, `[texture]`, `[texture_uselow]`, `[texmemlimit]`, `[smokesystems]`, `[sound_maxcount]`, `[sound_vol_master]`, `[sound_stereo]`, `[sound_doppler]`, `[gamectrleron]`, `[AIMaxCountRandom]`, `[AIMaxCountParked]`, `[AIPassFactor]`, `[AIMaxCountScheduled]`, `[AIPriorityScheduled]`, `[useLowAIList]`. Bare keywords (0 values) are read as boolean flags ❓ (34 keywords have 0 values in at least one file). Not needed to render; OPTS can ignore.
 
 ### `.olf`
 
