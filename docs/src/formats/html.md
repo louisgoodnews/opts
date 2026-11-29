@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (HTML fragments) |
 | **File Extensions** | `.html` (1,317 files) |
-| **Parser Crate** | `opts-core` (not yet planned) |
+| **Parser Crate** | none (spec only); `opts-omsi-html` is a placeholder crate with no parsing code (not yet planned) |
 | **Parser Module** | n/a — stub |
 | **Encoding** | mostly ISO-8859-1 (869 declare `charset=iso-8859-1`; 448 declare none) |
 | **Status** | 🟡 Stub — written by the P-100 reconnaissance pass; observation only |

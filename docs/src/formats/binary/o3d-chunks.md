@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Binary |
 | **File Extensions** | `.o3d` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::o3d` |
+| **Parser Crate** | `opts-omsi-binary` |
+| **Parser Module** | `opts_omsi_binary::formats::o3d::chunks` |
 | **Encoding** | Binary, little-endian |
 | **Status** | 🟡 Draft — companion to [`o3d.md`](o3d.md) |
 | **Last Updated** | 2026-10-04 |

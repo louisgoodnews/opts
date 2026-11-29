@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (line pairs) |
 | **File Extensions** | `.itx` (10 files under `Texture/`, one in `Texture/PAD-Labs/`) |
-| **Parser Crate** | `opts-core` (not yet planned) |
+| **Parser Crate** | none (spec only); `opts-omsi-itx` is a placeholder crate with no parsing code (not yet planned) |
 | **Parser Module** | n/a — stub |
 | **Encoding** | UTF-8 / ASCII |
 | **Status** | 🟡 Stub — written by the P-100 reconnaissance pass; observation only |
