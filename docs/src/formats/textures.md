@@ -49,10 +49,12 @@ Names are Windows paths (case-insensitive, `\` or `/`), with sub-folders allowed
 | **Only a `.dds` with the same base name exists** | **888** | 18 % |
 | Not found in the pack's `texture` folder nor `Texture/` | 138 | 3 % |
 
-The 888 substitutions are `.jpg`→`.dds` (362), `.bmp`→`.dds` (291), `.png`/`.PNG`→`.dds` (214), `.tga`→`.dds` (15), `.psd`→`.dds` (2). **Mutation Kit 2 experimentally verified this behavior in OMSI 2 (T204):**
+The 888 substitutions are an install sample count [S] (which files exist on disk, by extension), not a load rule: they say nothing about which fallback OMSI runs. The sample's extensions are `.jpg`→`.dds` (362), `.bmp`→`.dds` (291), `.png`/`.PNG`→`.dds` (214), `.tga`→`.dds` (15), `.psd`→`.dds` (2). **Mutation Kit 2 experimentally verified this behavior in OMSI 2 (T204):**
 - When a `.bmp` texture is requested and missing on disk, OMSI **automatically and silently falls back to a `.dds`** of the same base name.
 - OMSI **does not fall back to `.tga` or `.png`**; missing requests for `.bmp` when only `.tga` or `.png` exist cause OMSI to emit `Warning: Did not find texture file "..."!` in `logfile.txt`.
 - A compatible reader should try: exact file name $\to$ same base name with `.dds`. Other extensions are not part of OMSI's automatic runtime fallback chain.
+- **OMSI (as far as the evidence shows):** the `.bmp`→`.dds` rule above (T204, not re-tested). The 2026-11-29 log check shows OMSI requests `.jpg`, `.png` and `.tga` names and logs them as missing, but does not show whether it tried other extensions first: ❓ (see the research note `iss100-texture-chain-2026-11-29.md`).
+- **OPTS (a deliberate superset, an OPTS choice):** `find_texture` in `crates/opts-bevy/src/model/texture_load.rs` tries the exact name, then `dds`, `bmp`, `tga`, `png` and `jpg` in each folder, then a same-named file anywhere under the install. Only the `.bmp`→`.dds` step matches the OMSI rule above; the rest is not verified as OMSI behaviour.
 
 ### Extension does not equal content
 
