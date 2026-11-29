@@ -5,7 +5,7 @@
 | **Issue** | ISS-108 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (process; gates the glossary phase) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | in progress, 2026-11-29: check and tests built on `agent/iss108-validation`; not yet merged; the three quoted-count and bar items below are partly done |
 
 ## Problem
 
@@ -42,3 +42,22 @@ A check that runs without a build, fails the bar items that a script can test, a
 - A fixture file in the NVMe scratch area (not `/tmp`) with a broken link, a missing Code home path, a missing Verified field and a missing homonym line makes the check fail, with one message for each.
 - The committed scanner reproduces report 04's first count row (the `[map]` relation) on the install, when run by the owner.
 - `docs/knowledge/README.md` names the command.
+
+## Progress (2026-11-29)
+
+Built: `scripts/knowledge_check.py` (stdlib only, `--check` default, `--install PATH` for the census) and `scripts/test_knowledge_check.py` (13 unit tests on temporary hubs). Scope of this pass: relative links in `docs/knowledge/**/*.md` with anchors; `###` glossary entries with an evidence tag from strategy 3.1 and a link or `file:line` citation; the census of report 01 (file total 692,016 and 151 extension keys, `find <install> -type f`, re-run on the install at `/mnt/nvme2n1/nvme2n1p1/louisgoodnews/steamapps/common/OMSI 2`, both matching).
+
+Not built in this pass: the Code home path, Spec anchor for glossary fields, Verified freshness, homonym line (strategy 5.4) and `docs/knowledge/README.md` step 5 items, and the report 04 `[map]` row (the scanner is not committed). These stay open.
+
+Findings on the current tree (`python3 scripts/knowledge_check.py --check`): 3 findings, all left unfixed.
+- link: `reports/03-terminology-audit.md:40` quotes the old glossary link `[Vision](vision.md)`, which is relative to `docs/src/`, not to the report.
+- link: `reports/03-terminology-audit.md:88` quotes `[roadmap](roadmap/README.md)` in the same way.
+- source: `glossary/omsi-files.md` entry `.mp3` cites reports and ISS numbers but no link or `file:line`.
+
+The two link findings are quotations of audited text. Owner decision: exempt quoted links in the audit report, or keep them as findings and rewrite the quoted text.
+
+Done when (status):
+- The check runs in a clean checkout with no cargo build: yes, stdlib only.
+- A fixture with the four defects gives one message each: link, anchor and source findings are covered by the unit tests; the missing Code home and Verified cases are not built.
+- The committed scanner reproduces report 04's `[map]` row: not done.
+- `docs/knowledge/README.md` names the command: not done.
