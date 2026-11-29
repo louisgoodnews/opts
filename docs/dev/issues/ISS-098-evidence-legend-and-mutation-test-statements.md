@@ -5,7 +5,7 @@
 | **Issue** | ISS-098 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (the hub's source policy depends on which mutation claims are valid) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | partly resolved 2026-11-29 (branch `agent/iss098-legend`): legend and the three headers reconciled. Open for the owner: the mutation records (not in the repository) and the contradictions listed under "Left for the owner" |
 
 ## Problem
 
@@ -41,3 +41,26 @@ A reader can tell which OMSI claim rests on a recorded mutation test, and can fo
 - The overview legend lists nine tags, and each tag used in `docs/src/formats` and `docs/src/architecture` appears in it.
 - Every `T` test ID cited in `docs/src/formats` and `docs/src/architecture` can be found in a recorded result (the record path is written next to the ID or in the overview).
 - A reviewer checks three sampled `[M]` claims against their records.
+
+## Resolution (2026-11-29, docs only)
+
+Done on `agent/iss098-legend`:
+
+- **Legend.** `overview.md` "How to read a spec" now defines the 11 tags in use in `docs/src/formats` and `docs/src/architecture`: the five existing tags (wording unchanged) plus `[K]`, `[M]`, `[R]`, `🌐`, `📖` and `[I]`. It adds a paragraph on what `[M]` rests on. `📖` and `[I]` are not in `strategy.md` §3.1, which defines nine tags.
+- **Headers.** `overview.md` line 15, `map/tiles.md` line 31 and `textures.md` line 19 now say: "mutation results cited where a test ID is given; the records are not in the repository". `tiles.md` line 299 ("no mutation tests in OMSI") now lists the open Open-Question rows instead.
+- **Q-resolutions.** Unchanged. The only contradiction they have with the legend is listed below.
+- **Records searched.** `docs/`, `tests/`, `crates/`, and the kit folders `~/Dokumente/opts-mutation-kit` and `opts-mutation-kit-2` (both absent), plus the log path `/tmp/opts-mutation-run/` cited in `x.md:294` and `o3d.md:320` (absent). Found: citations, the task prompts `docs/dev/tasks/Second Mutation Kit*.md` and `Mutation-Test Execution Pass*.md`, a code comment at `crates/opts-omsi-map/src/formats/map/tile/spline.rs:21`, and roadmap checkboxes. **No result record exists for T01–T12, T204 or T205 in the repository.** Test IDs found in the corpus: T01, T01B, T02, T03, T04, T05, T06, T07, T08, T10, T11, T12, T204, T205, plus named variants such as `T12_x_ref_material`.
+
+### Left for the owner
+
+1. **Records.** Find the Mutation Kit 1 and 2 results (outside the repository) and either add them, or cite where they are kept. The `/tmp/opts-mutation-run/` citations in `x.md:294` and `o3d.md:320` point to a path that no longer exists.
+2. **`[M]` without test IDs.** `tiles.md` Q-M01, Q-M02, Q-M03 and lines 140, 142, 153 cite Mutation Kit 2 with no test ID. The legend's rule says `[M]` needs one. The owner decides whether to add IDs or demote the claims to `❓`.
+3. **Page-level "no mutation tests" lines.** These pages say no mutation test was run for their own format. They do not cite a result, so they are not contradicted by a record, but the overview's old claim was global. Owner decides whether each is still accurate: `map/lists.md:32, 328`; `map/global-cfg.md:25, 215`; `text/misc-types.md:37, 255`; `map/timetables.md:41, 306`; `text/texture-cfg.md:21, 134`; `text/vehicles/vehicle-corpus-audit.md:26`; `text/sco-sli-audit.md:27, 221`; `text/vehicles/script-sets.md:19`; `text/scenery-scripts.md:19`; `text/vehicles/predefined-variables.md:19`; `wav.md:19`.
+4. **Architecture pages claim the round is complete.** `architecture/coordinates.md` lines 16–24 say mesh space was "established conclusively" by T01/T02. The roadmap (`roadmap/README.md:96–98`, `phase-1/M-0003.md:31, 54`) says the round is complete. Neither is backed by a record in the repository.
+5. **`[M]` meaning differs.** `architecture/ai-traffic.md:11`, `minimap-path-recognition.md:9` and `articulation-physics.md` use `[M]` for "measured with the tools of this repository" (the meaning in the terminology report 03 §4). The formats use it for a Mutation Kit result. `strategy.md` §3.1 follows the formats.
+6. **`[R]` meaning differs.** `architecture/ai-vehicle-config.md:11` and `bus-script-integration.md:12` use `[R]` for "observed in a run". `strategy.md` §3.1 and the legend define it as a field-report item with an R-number.
+7. **`[S]` and `[C]` in the `.osc` guide.** `text/vehicles/osc-guide.md:13` defines `[S]` as "a format spec" and `[C]` as "a corpus script". The overview defines `[S]` as a sample statistic.
+8. **Strategy §3.1 is missing two tags.** `📖` and `[I]` are used in the corpus but not defined there. The strategy says it defines "all nine" tags, so it needs an update.
+9. **`🌐` collision.** Sixteen `## 🌐 Community Cross-Check` headings and `🌐 Global Metadata`/`🌐 [global_strings]` headings use the icon as a section marker, not as the evidence tag. The overview now says so. Owner decides whether to change the heading icon.
+10. **Duplicate ID.** `map/tiles.md` has two rows named Q-M08 (the `.prt`/`.surf` row and the water-file row).
+11. **Not done.** The Done-when check "a reviewer checks three sampled `[M]` claims against their records" cannot be done until item 1 is resolved.

@@ -11,8 +11,16 @@ This section specifies the OMSI 2 file formats OPTS needs to read. Every page fo
 | **[H]** | seen in individual files (hex or text dump) |
 | 📚 | taken from the public community wiki, restated in our own words (see [Community Cross-Check](community-crosscheck.md)) |
 | ❓ | hypothesis or unverified; also listed under the page's Open Questions |
+| **[K]** | a fact about what the OPTS code does (`crate/path.rs:line`), not about OMSI |
+| **[M]** | a result of a Mutation Kit test: a black-box test loaded and observed in OMSI 2. Accepted only with its test ID (for example `T01`, `T204`). The repository holds no record of any test ID; see below |
+| **[R]** | an item from the field report of 2026-10-13, cited by its R-number (for example `R-17`). Architecture pages also use it for "observed in a run" (see ISS-098) |
+| 🌐 | external public literature (documentation, papers), with title and URL. Not the section icon of the Community Cross-Check headings |
+| 📖 | the shipped OMSI manual, paraphrased |
+| **[I]** | inferred from several scripts, with the count stated |
 
-Specs are derived from black-box observation of the files and from public documentation, under [ADR-0002](../adr/0002-clean-room-policy.md). **No mutation tests in OMSI have been run yet**, so *what a value does* is weaker evidence than *how the bytes are laid out*.
+**What `[M]` rests on.** The Mutation Kit is outside this repository. The test IDs cited in the specs are T01–T12 (`.o3d` and `.x`, from the first kit, `opts-mutation-kit`) and T204–T205 (texture fallback and alpha, from Mutation Kit 2). **The repository holds no result record for any of them**: the kit folders are not present, the logs cited at `/tmp/opts-mutation-run/` are not present, and `docs/` and `tests/` contain citations and task prompts only. One code comment cites Mutation Kit 2 (`crates/opts-omsi-map/src/formats/map/tile/spline.rs:21`). A `[M]` claim can therefore be checked only against a record kept outside the repository.
+
+Specs are derived from black-box observation of the files and from public documentation, under [ADR-0002](../adr/0002-clean-room-policy.md). Mutation results are cited where a test ID is given; the records are not in the repository. So *what a value does* is weaker evidence than *how the bytes are laid out*, unless a `[M]` claim with its test ID backs it.
 
 ## Index
 
