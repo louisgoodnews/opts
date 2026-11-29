@@ -60,6 +60,8 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | Key | Name | Values | Default | Applies | Status | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `controls.rebind` | Change a key or button | action (no stored value) | - | at once | not available yet (M-0035) | Choose your own keys, gamepad buttons and wheel controls. |
+| `controls.head_tracking` | Head tracking (TrackIR) | on / off | `false` | at once | available | Turns the driver's view with the head pose of a TrackIR device, from the centre set by the reset. Off by default. Needs a device; the build without a device backend never moves the view. |
+| `controls.head_tracking_gain` | Head tracking gain | number 0 to 2 | `1.0` | at once | available | How far the view turns per degree of head turn. Applies at once. |
 | `controls.vehicle.battery` | Battery switch | input binding | `E` | at once | available | Batterietrennschalter |
 | `controls.vehicle.engine_start` | Start engine | input binding | `M` | at once | available | Motor starten |
 | `controls.vehicle.lights` | Headlights | input binding | `L` | at once | available | Scheinwerfer |
@@ -109,9 +111,13 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.map.full_map` | Full-size map | input binding | `F6` | at once | available | Opens and closes the full-size map. |
 | `controls.camera.door_camera` | Door camera: next door | input binding | `F4` | at once | available | Cycles the door camera through the doors. |
 | `controls.ui.help` | Help | input binding | `F1` | at once | available | Opens the help. |
+| `controls.pad.throttle` | Throttle on a gamepad or wheel | text | `RightZ` | at once | available | The axis of the throttle pedal, for example RightZ. A minus in front inverts it; an empty value unbinds it. Applies at once. |
 | `controls.ui.theme` | Switch light and dark theme | input binding | `F2` | at once | available | Switches between the dark and the light theme. |
+| `controls.pad.brake` | Brake on a gamepad or wheel | text | `LeftZ` | at once | available | The axis of the service brake pedal, for example LeftZ. A minus in front inverts it; an empty value unbinds it. Applies at once. |
 | `controls.ui.quick_save` | Quick save | input binding | `F5` | at once | available | Saves the quick slot. |
+| `controls.pad.steering` | Steering on a gamepad or wheel | text | `LeftStickX` | at once | available | The axis of the steering wheel, for example LeftStickX. A minus in front inverts it; an empty value unbinds it. Applies at once. |
 | `controls.ui.quick_load` | Quick load | input binding | `F9` | at once | available | Loads the quick slot. |
+| `controls.pad.parking_brake` | Parking brake on a gamepad | text | `West` | at once | available | The button that switches the parking brake, for example West. An empty value unbinds it. Applies at once. |
 | `controls.ui.switch_vehicle` | Next vehicle | input binding | `F8` | at once | available | Switches to the next vehicle of the session. |
 | `controls.ui.switch_vehicle_prev` | Previous vehicle | input binding | `Shift+F8` | at once | available | Switches to the previous vehicle of the session. |
 | `controls.ui.developer_panel` | Developer panel | input binding | `F10` | at once | available | Shows or hides the developer panel. |
@@ -195,6 +201,8 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `camera.door_overlay` | Door camera | on / off | `false` | at once | available | Shows the view from a door in the corner of the screen while the door opens or when you press F4 (F4 again: next door, then off). |
 | `gameplay.passenger_weight` | Passenger weight | on / off | `true` | at once | available | People on board add their mass to the vehicle: a full bus accelerates slower and brakes later. Off: the vehicle always moves its curb mass. |
 | `gameplay.passenger_mass_kg` | Average passenger mass | whole number 40 to 120 | `75` | at once | available | Mass of one passenger in kilograms when passenger weight is on. |
+| `gameplay.abs` | Anti-lock braking (ABS) | on / off | `false` | at once | available | Releases the brake of a wheel that locks while the vehicle's scripts drive the brakes. Off: the wheels lock as the brake force commands. |
+| `gameplay.asr` | Traction control (ASR) | on / off | `false` | at once | available | Cuts the drive torque while a driven wheel spins while the vehicle's scripts drive the wheels. Off: the wheels spin as the torque commands. |
 
 ## Vehicle
 
