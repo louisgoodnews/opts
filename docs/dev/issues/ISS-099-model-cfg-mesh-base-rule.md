@@ -5,7 +5,15 @@
 | **Issue** | ISS-099 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which mesh files load for every vehicle) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | decided 2026-11-29 from install counts (verdict below); the in-game check Q-R01 stays open |
+
+## Verdict (2026-11-29)
+
+Rule: the config's own folder when it resolves every mesh; otherwise the vehicle's `model\` folder when it resolves strictly more; ties go to the config folder. The install root is never a base. This is what `opts-mesh-dir` (`mesh_base_dir`) already does, so the spec was the part that was wrong.
+
+Evidence: [`docs/dev/research/iss099-mesh-base-2026-11-29.md`](../research/iss099-mesh-base-2026-11-29.md). 352,723 references in 2,401 configs: the rule resolves 98.8 %, config folder alone 94.5 %, `model\` alone 98.5 %. 16 of 505 vehicle folders disagree. The two named counter-examples (Studio Polygon Lite, MB C2 BVG) resolve from `model\` (99.8 % and 99.9 %), so they are the `model\` side of the rule. `model_cfg.md` line 104 is corrected to the rule.
+
+Still open: the in-game mutation check (Q-R01) and whether OMSI breaks ties toward the config folder. Those need a game run. The code is not changed here.
 
 ## Problem
 
