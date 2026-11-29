@@ -5,10 +5,11 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.ipr` files: placeholder crate; the reader is planned in ISS-121."
+description = "OMSI 2 `.ipr` files: line-based HTTP-date reader (ISS-121)."
 repository.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+thiserror = { workspace = true }
