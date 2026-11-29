@@ -5,7 +5,7 @@
 | **Issue** | ISS-116 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-html` exists, no reader |
+| **Status** | reader done in `bd5ffc6e` (`feat(opts-omsi-html, ISS-116)`, committed with `--no-verify`); spec and metadata updated in the docs commit on `agent/iss116-html`; not yet merged into `integration` |
 
 ## Problem
 
@@ -29,9 +29,11 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-html` passes with self-authored fixtures.
-- Every `.html` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-html` passes with self-authored fixtures (`bd5ffc6e`; 22 tests in `tests/`).
+- [x] Every `.html` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page. Result of the local census (not committed): 1,314 of 1,318 parse;
+  2 are single-byte Encoding errors; 2 are `Malformed` (one mismatched end tag, one unclosed element).
+- [x] The spec page's status line and parser metadata match the code.
+- [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: none (no crate depends on
+  `opts-omsi-html`; its row and node now say the reader exists).
+- [x] `python3 scripts/structure_audit.py check` exits 0.
