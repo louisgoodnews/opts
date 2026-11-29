@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text |
 | **File Extensions** | `.hof`, `.osc`, `*_varlist.txt`, `*_stringvarlist.txt`, `*_constfile.txt` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::{hof, osc, varnamelist, constfile}` |
+| **Parser Crate** | `opts-omsi-vehicles`, `opts-omsi-text`, `opts-sim` |
+| **Parser Module** | `opts_omsi_vehicles::formats::vehicles::hof`, `opts_omsi_text::formats::{varlist, constfile}`, `opts_sim::script` (`.osc`) |
 | **Encoding** | CP1252, UTF-8, UTF-8+BOM, UTF-16LE — detect per file |
 | **Status** | 🟡 Draft — addendum to [`hof.md`](hof.md), [`osc.md`](osc.md), [`varnamelist.md`](varnamelist.md), [`const.md`](const.md) |
 | **Last Updated** | 2026-10-04 |

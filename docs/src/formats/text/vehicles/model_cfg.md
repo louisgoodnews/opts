@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.cfg` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::model_cfg` |
+| **Parser Crate** | `opts-omsi-vehicles` |
+| **Parser Module** | `opts_omsi_vehicles::formats::vehicles::model` |
 | **Encoding** | Windows-1252 (CP1252) |
 | **Status** | 🟢 Specified — Ready for Implementation |
 | **Last Updated** | 2026-10-07 |

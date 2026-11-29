@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (a `[setvar]` block inside `.cti` files) plus variable declarations |
 | **Referenced By** | `.cti` repaint files, `model.cfg` `[CTC]` blocks, `*_varlist.txt` |
-| **Parser Crate** | `opts-core` (`formats::cti`, `formats::varlist`) |
+| **Parser Crate** | `opts-omsi-vehicles` (`setvars`; reads `cti` and `varlist` from `opts-omsi-text`) |
 | **Status** | 🟢 Specified from the corpus and the vendors' documentation; catalogue, editors and `vehicle.setvars` implemented (M-0078) |
 | **Last Updated** | 2026-10-18 |
 | **Traces to** | [M-0078](../../../roadmap/phase-10/M-0078.md), field report R-16, [repaints](../repaints.md) |
