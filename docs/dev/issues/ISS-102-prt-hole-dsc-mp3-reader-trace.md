@@ -5,7 +5,7 @@
 | **Issue** | ISS-102 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (`.prt` covers about 16,000 tile companion files) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | traced 2026-11-29 (verdicts below); runtime questions open. Note: `docs/dev/research/iss102-readers-2026-11-29.md` |
 
 ## Problem
 
@@ -36,3 +36,16 @@ Each of the four has a traced status: a reader cited by file and line, or "no re
 - The four spec rows that name these extensions match their status.
 - A new report records the trace and closes report 02 Code-vs-spec row 8.
 - A reviewer checks one traced reader against its line.
+
+## Verdicts (2026-11-29)
+
+Full method, evidence and open questions: `docs/dev/research/iss102-readers-2026-11-29.md`.
+
+- `.prt` (`tile_<x>_<y>.map.prt`): (b) not read by OPTS code. No `prt` join in non-test code; the nearest sibling join is `.terrain` at `crates/opts-world-load/src/tile_ground/terrain.rs:35`.
+- `.hole` (`*.o3d.hole`): (b) not read by OPTS code. No `hole` reference; the mesh loader reads `.o3d` only (`crates/opts-bevy/src/loader.rs:47`).
+- `.dsc`: (a) read for `Weather/*_<LANG>.dsc` (`crates/opts-omsi-weather/src/folder.rs:155-171`, called via `crates/opts-bevy/src/weather/catalogue.rs:86-88`) and `Chrono_<LANG>.dsc` (`crates/opts-omsi-map/src/formats/chrono/entry/scan.rs:67-68`). (b) not read for map-level `global_<LANG>.dsc` and vehicle `.dsc`.
+- `.mp3`: (b) not read by OPTS code. No extension list; sound clips are decoded as WAV only (`crates/opts-game/src/audio_content.rs:21-25`). No config in the scanned set names a `.mp3` (0).
+
+Runtime questions (c): whether OMSI itself opens `.map.prt`, `.o3d.hole`, `global_<LANG>.dsc` or an MP3 needs a log of opened paths from a live game; the `.prt`/`.hole`/`.dsc` config-name counts were not completed.
+
+The report 03 reference `folder.rs:22` is wrong; the reader is at lines 155-171.
