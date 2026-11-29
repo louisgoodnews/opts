@@ -3,7 +3,7 @@
 
 use opts_bevy::{GroundElevationQuery, TileTerrain};
 use opts_core::formats::map::{MapTerrain, TileGrid};
-use opts_ground_height::GroundIndex;
+use opts_ground_height::ground_height::GroundIndex;
 
 const CELL: f32 = 5.0;
 
@@ -48,7 +48,10 @@ fn index_and_query_agree_in_the_start_tile_frame() {
         let from_index = index.terrain_at(x, y).expect("tile (1, 0) is resident");
         let from_query = query.height_at(x, y).expect("tile (1, 0) is resident");
         assert_eq!(from_index, from_query, "({x}, {y})");
-        assert!((from_index - plane(x, y)).abs() < 1e-3, "({x}, {y}): {from_index}");
+        assert!(
+            (from_index - plane(x, y)).abs() < 1e-3,
+            "({x}, {y}): {from_index}"
+        );
     }
 }
 
