@@ -31,8 +31,12 @@ fn assert_registered_as_resource<T: opts_bevy::bevy::ecs::resource::Resource>(va
         "{} must use sparse-set storage, as #[derive(Resource)] did",
         std::any::type_name::<T>()
     );
-    let markers = world.query::<&IsResource>().iter(world).count();
-    assert_eq!(markers, 1, "one IsResource marker entity per resource");
+    let markers = world
+        .query::<&IsResource>()
+        .iter(world)
+        .filter(|marker| marker.resource_component_id() == id)
+        .count();
+    assert_eq!(markers, 1, "one IsResource marker entity for this resource");
 }
 
 #[test]
