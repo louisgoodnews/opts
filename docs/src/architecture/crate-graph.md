@@ -296,6 +296,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_omsi_map --> opts_omsi_text
     opts_omsi_map --> opts_types
     opts_omsi_ocu --> opts_omsi_scan
+    opts_omsi_off --> opts_omsi_scan
     opts_omsi_oop --> opts_omsi_scan
     opts_omsi_rdy --> opts_omsi_binary
     opts_omsi_rra --> opts_omsi_binary
@@ -441,7 +442,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-omsi-olf`** | L1 | Reader for the `.olf` language string tables (42 files; spec `docs/src/formats/text/misc-types.md`; ISS-115) | *None* | *None* | Pure Rust |
 | **`opts-omsi-html`** | L1 | Placeholder for the `.html` reader (1,317 files; spec `docs/src/formats/html.md`; reader planned in ISS-116) | *None* | *None* | Pure Rust |
 | **`opts-omsi-kyb`** | L1 | Reader for the `.kyb` key-name tables (2 files; spec `docs/src/formats/kyb.md`; ISS-117; line-based) | `opts-omsi-scan` | *None* | Pure Rust |
-| **`opts-omsi-off`** | L1 | Placeholder for the `.off` reader (5 files; spec `docs/src/formats/off.md`; reader planned in ISS-118) | *None* | *None* | Pure Rust |
+| **`opts-omsi-off`** | L1 | Reader for the `.off` keyword-block lists (7 files; spec `docs/src/formats/off.md`; reader planned in ISS-118) | `opts-omsi-scan` | *None* | Pure Rust |
 | **`opts-omsi-xsli`** | L1 | Placeholder for the `.xsli` reader (5 files; spec `docs/src/formats/xsli.md`; reader planned in ISS-119) | *None* | *None* | Pure Rust |
 | **`opts-omsi-itx`** | L1 | Placeholder for the `.itx` reader (10 files; spec `docs/src/formats/itx.md`; reader planned in ISS-120) | *None* | *None* | Pure Rust |
 | **`opts-omsi-ipr`** | L1 | Placeholder for the `.ipr` reader (10 files; spec `docs/src/formats/ipr.md`; reader planned in ISS-121) | *None* | *None* | Pure Rust |
@@ -450,7 +451,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-omsi-dat`** | L1 | Placeholder for the `.dat` reader (1 files; spec `docs/src/formats/dat.md`; reader planned in ISS-124) | *None* | *None* | Pure Rust |
 | **`opts-omsi-scenery`** | L1 | OMSI scenery readers (`.sco`, `.sli`, crossings) and the train consist reader, split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)) | `opts-omsi-binary`, `opts-omsi-text`, `opts-omsi-vehicles` | `opts-omsi` | Pure Rust |
 | **`opts-omsi-text`** | L1 | OMSI text readers: the text-only parsers (`.cfg`, `.cti`, `.oft`, `.org`) split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)); re-exports the scanner, the timetable, the weather and the sound readers as `formats::text`, `formats::timetable`, `formats::weather` and `formats::sound` | `opts-omsi-scan`, `opts-omsi-sound`, `opts-omsi-timetable`, `opts-omsi-weather` | `opts-omsi`, `opts-omsi-binary`, `opts-omsi-map`, `opts-omsi-scenery`, `opts-omsi-vehicles` | Pure Rust |
-| **`opts-omsi-scan`** | L1 | OMSI keyword-block scanner: text decoding, the `[keyword]` block scan and the positional value parsers, split out of `opts-omsi-text` (ISS-087 stage 0; [plan](../../dev/issues/ISS-087-epic-split-opts-omsi-text.md)); reads a text file through the base (`read_text_resolved`, ISS-109 stage 2) | `opts-omsi-reader` | `opts-omsi-amf`, `opts-omsi-kyb`, `opts-omsi-ocu`, `opts-omsi-oop`, `opts-omsi-rra`, `opts-omsi-text`, `opts-omsi-timetable`, `opts-omsi-weather` | Pure Rust (external: `glam`) |
+| **`opts-omsi-scan`** | L1 | OMSI keyword-block scanner: text decoding, the `[keyword]` block scan and the positional value parsers, split out of `opts-omsi-text` (ISS-087 stage 0; [plan](../../dev/issues/ISS-087-epic-split-opts-omsi-text.md)); reads a text file through the base (`read_text_resolved`, ISS-109 stage 2) | `opts-omsi-reader` | `opts-omsi-amf`, `opts-omsi-kyb`, `opts-omsi-ocu`, `opts-omsi-off`, `opts-omsi-oop`, `opts-omsi-rra`, `opts-omsi-text`, `opts-omsi-timetable`, `opts-omsi-weather` | Pure Rust (external: `glam`) |
 | **`opts-omsi-timetable`** | L1 | OMSI timetable readers (`Busstops.cfg`, `.ttp`, `.ttl`, `.ttr`) and the timetable query model, split out of `opts-omsi-text` (ISS-087 stage 1; [plan](../../dev/issues/ISS-087-epic-split-opts-omsi-text.md)) | `opts-omsi-scan` | `opts-omsi-text` | Pure Rust |
 | **`opts-omsi-weather`** | L1 | OMSI weather readers (`.owt` presets, `clouds.cfg`, `.dsc` names) and the weather folder loader, split out of `opts-omsi-text` (ISS-087 stage 2; [plan](../../dev/issues/ISS-087-epic-split-opts-omsi-text.md)) | `opts-omsi-scan` | `opts-omsi-text` | Pure Rust |
 | **`opts-omsi-sound`** | L1 | OMSI sound configuration reader (`sound.cfg`: `[sound]`, `[loopsound]`, modifiers and volume curves), split out of `opts-omsi-text` (ISS-087 stage 2; [plan](../../dev/issues/ISS-087-epic-split-opts-omsi-text.md)) | *None* | `opts-omsi-text` | Pure Rust |
