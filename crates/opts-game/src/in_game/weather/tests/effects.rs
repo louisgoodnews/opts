@@ -66,6 +66,11 @@ fn the_settings_switch_each_effect_off_live() {
 fn the_weather_drives_the_wetness_resource_and_the_setting_dries_it() {
     use opts_bevy::reflections::Wetness;
     let mut app = app();
+    // A fixed frame time: the ramp is per second, so with the wall clock a frame can be too
+    // short to move the value and the "dries" step fails at random.
+    app.insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
+        std::time::Duration::from_millis(100),
+    ));
     assert_eq!(app.world().resource::<Wetness>().0, 0.0);
     // The wetness ramps (0.5 per second at most), so a few frames after the change it is
     // partway to the target and rising; it never jumps to it.
