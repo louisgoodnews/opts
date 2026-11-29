@@ -28,7 +28,7 @@ Further related files elsewhere: `*.o3d.hole` (259; terrain-hole outlines for a 
 
 Tile `.map` files also exist inside `maps/<Map>/Chrono/<…>/` as **delta overlays** that edit a base tile for one timetable variant (see [Chrono overlay](#chrono-overlay-blocks)).
 
-Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in individual files, **[S]** statistics over a sample, ❓ unverified. No mutation tests in OMSI have been run.
+Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in individual files, **[S]** statistics over a sample, **[M]** mutation results cited where a test ID is given; the records are not in the repository, ❓ unverified.
 
 ---
 
@@ -296,7 +296,7 @@ Facts marked 📚 come from the OMSI community wiki (`reboot.omsi-webdisk.de`, C
 - **Corpus:** `/…/steamapps/common/OMSI 2/`, entire tree, scanned 2026-10-04.
 - **Files inspected:** `template/map/newmap.map`, `maps/Berlin-Spandau/tile_2402_11279.map`, `tile_2380_11287.map`, `tile_2381_11287.map`, `tile_2383_11286.map`, `tile_2379_11288.map(.terrain)`, `tile_2385_11288.map(.prt, .water)`, several `Chrono/…/tile_*.map` overlays, `Sceneryobjects/Kreuz_MC/model/Einm_erzgebirgs.o3d.hole`, `Sceneryobjects/Buildings_RUE/texture/str_betonplatten.bmp.surf`.
 - **Techniques:** BOM/encoding census; keyword census (counts, files, line counts) over all 13,938 `.map`; `[object]` layout derived from variable-list structure and checked per `[version]` (position of the first texture string); percentile statistics of fields in a 400-file sample; size and header tally of binary companions; BMP header decode.
-- **Not done:** no mutation tests in OMSI; spline/attachment field semantics unresolved.
+- **Not done:** the Open Questions without a ✅ status (Q-M03, Q-M04 in part, Q-M05, Q-M07, Q-M08, Q-M09). The Q-M01 and Q-M02 resolutions cite Mutation Kit 2 without a test ID; see ISS-098.
 
 ---
 

@@ -1,8 +1,13 @@
 # 📖 Glossary
 
-This glossary defines the shared vocabulary used throughout the OPTS project. Because OPTS bridges the worlds of OMSI 2 modding, Bevy game development, and public transport simulation, this document is the source of truth for terminology.
-
-If you encounter a term that is not defined here, please open a pull request to add it.
+> **This glossary has moved.** The shared vocabulary now lives in the [OPTS Knowledge Hub](../knowledge/README.md). Each hub entry cites its spec page, report or code location. Start with the [hub README](../knowledge/README.md), then the four glossary files:
+>
+> - [Engine and project](../knowledge/glossary/engine-and-project.md): Bevy, crates, process terms, coordinate frames
+> - [Maps and traffic](../knowledge/glossary/maps-and-traffic.md): tiles, paths, lanes, timetables, transit terms
+> - [Vehicles and scripts](../knowledge/glossary/vehicles-and-scripts.md): vehicle files, script constructs, repaints, sound, passengers
+> - [OMSI files](../knowledge/glossary/omsi-files.md): file types, keys and structure words
+>
+> The rows below are kept so that old links still land. Where the hub defines a term, the row links to it. Where the hub does not, the row gives the corrected definition.
 
 ---
 
@@ -10,12 +15,12 @@ If you encounter a term that is not defined here, please open a pull request to 
 
 | Term | Definition | Notes |
 | :--- | :--- | :--- |
-| **OPTS** | **Open Public Transport Simulator.** The name of this project. An open-source simulator built in Rust that loads OMSI 2 assets. | See [Introduction](introduction.md). |
-| **ADR** | **Architecture Decision Record.** A document that captures a significant architectural decision, its context, and its consequences. | See `docs/src/adr/`. |
-| **Clean-Room Reverse Engineering** | The practice of documenting a proprietary format based on observed behavior and public knowledge, without ever looking at the original proprietary source code, to avoid copyright infringement. | See ADR-0002. |
-| **DDD** | **Documentation-Driven Development.** The philosophy of this project. Writing specifications and documentation *before* writing implementation code. | See [Vision](vision.md). |
-| **Milestone (M-XXXX)** | A unit of work that groups related tasks towards a specific goal. Named with `M-` followed by a four-digit number. | See `docs/roadmap/`. |
-| **Phase** | A high-level stage of the project, containing multiple milestones. | See [Roadmap](roadmap/README.md). |
+| **OPTS** | Open Public Transport Simulator: a Rust simulator that loads OMSI 2 assets. | [Hub](../knowledge/glossary/engine-and-project.md#opts) · [Introduction](introduction.md) |
+| **ADR** | Architecture Decision Record: a document that records one architectural decision, its context and consequences. | [Hub](../knowledge/glossary/engine-and-project.md#adr) · [ADR folder](adr/) |
+| **Clean-Room Reverse Engineering** | Documenting a proprietary format from black-box observation and public knowledge, without decompiling, disassembling or inspecting OMSI binaries, with provenance logged for each fact. | [Hub](../knowledge/glossary/engine-and-project.md#clean-room-reverse-engineering) · [ADR-0002](adr/0002-clean-room-policy.md) |
+| **DDD** | Documentation-Driven Development: writing the specification before the implementation code. | [Hub](../knowledge/glossary/engine-and-project.md#ddd) · defined in [Introduction](introduction.md) |
+| **Milestone (M-NNNN)** | A unit of work that groups related tasks toward one goal. Named `M-` and a four-digit number. | [Hub](../knowledge/glossary/engine-and-project.md#milestone-m-nnnn) · [Roadmap](roadmap/README.md) |
+| **Phase** | A stage of the roadmap that contains several milestones. | [Hub](../knowledge/glossary/engine-and-project.md#phase) · [Roadmap](roadmap/README.md) |
 
 ---
 
@@ -23,17 +28,17 @@ If you encounter a term that is not defined here, please open a pull request to 
 
 | Term | Definition | Notes |
 | :--- | :--- | :--- |
-| **OMSI** | **Omnibus Simulator.** A popular, older bus simulation game released in 2011. OPTS aims to load its assets. | The original game is proprietary; OPTS does not distribute its assets. |
-| **`.o3d`** | The proprietary binary 3D mesh format used by OMSI for models. | See [o3d.md](formats/binary/o3d.md). |
-| **`.sco`** | **Scenery Object.** A plain-text configuration file that defines how a 3D model (`.o3d`) is used in the world (textures, collision, placement rules). | See [sco.md](formats/text/sco.md). |
-| **`.sli`** | **Spline.** A plain-text configuration file that defines a 2D profile which is extruded along a path to create roads, tracks, and fences. | See [sli.md](formats/text/sli.md). |
-| **`.bus` / `.cfg`** | Configuration files that define a vehicle's model hierarchy, parts, and scripts. | See [bus.md](formats/text/vehicles/bus.md). |
-| **`.hof`** | A file containing bus stop names, route data, and IBIS codes for a specific map. | See [hof.md](formats/text/vehicles/hof.md). |
-| **`.dds`** | **DirectDraw Surface.** The primary texture format used by OMSI. Supports compression and alpha channels. | See [textures.md](formats/textures.md). |
-| **`.osc`** | OMSI Script. A proprietary scripting language used to control vehicle logic (lights, doors, etc.). | Parsing this is a future goal. |
-| **IBIS** | **Integrated Board Information System.** The system used in buses to manage routes, stops, and passenger announcements. | Data is stored in `.hof` files. |
-| **Spline** | A mathematical curve used to define paths. In OMSI, roads are splines with a 2D cross-section profile. | Not to be confused with Bevy's built-in `Spline` types. |
-| **Scenery Object** | Static objects placed in the world, such as buildings, trees, and bus stops. | Defined by `.sco` files. |
+| **OMSI** | OMSI 2 (Omnibus Simulator 2): a proprietary commercial bus simulator. All format pages describe it. OPTS does not distribute its assets. | Not yet in the hub. [ADR-0002](adr/0002-clean-room-policy.md) names the product. |
+| **`.o3d`** | Proprietary binary mesh format for OMSI models. Its frame is left-handed and Y-up. | [Hub](../knowledge/glossary/omsi-files.md#o3d) · [Spec](formats/binary/o3d.md) |
+| **`.sco`** | Scenery object file: meshes, materials, collision, traffic paths, traffic-light timing, lights and particles for one 3D object. | [Hub](../knowledge/glossary/omsi-files.md#sco) · [Spec](formats/text/sco.md) |
+| **`.sli`** | Spline file: a 2D profile that is extruded along a spline to make roads, rails, fences and similar. | [Hub](../knowledge/glossary/omsi-files.md#sli) · [Spec](formats/text/sli.md) |
+| **`.bus` / `.cfg`** | `.bus` defines a vehicle (identity, assets, script list). `.cfg` is a family of files, such as `model.cfg` (model hierarchy) and `paths.cfg`. | [Hub: `.bus`](../knowledge/glossary/omsi-files.md#bus) · [Hub: `.cfg`](../knowledge/glossary/omsi-files.md#cfg) · [Spec](formats/text/vehicles/bus.md) |
+| **`.hof`** | The operating data of one bus. One bus model can serve many maps by swapping its hof. | [Hub](../knowledge/glossary/omsi-files.md#hof) · [Spec](formats/text/vehicles/hof.md) |
+| **`.dds`** | DirectDraw Surface texture. If a `.bmp` is missing, OMSI loads a `.dds` with the same base name. | [Hub](../knowledge/glossary/omsi-files.md#dds) · [Spec](formats/textures.md) |
+| **`.osc`** | OMSI Script: the vehicle-logic language (lights, doors, engine), written in stack-based RPN. | [Hub](../knowledge/glossary/omsi-files.md#osc) · [Spec](formats/text/vehicles/osc.md). A lexer, compiler and VM exist in `opts-sim`; the spec status is 🟢 Specified. |
+| **IBIS** | On-board bus information system for routes, stops and announcements. The expansion of the name is not in any spec or code yet. | [Hub](../knowledge/glossary/vehicles-and-scripts.md#ibis) |
+| **Spline** | A curve that the editor lays. A `.sli` profile is extruded along it. | [Hub](../knowledge/glossary/maps-and-traffic.md#spline) |
+| **Scenery Object** | A placed world object, such as a building, tree, bus stop, junction, traffic light or rail switch. | [Hub](../knowledge/glossary/maps-and-traffic.md#scenery-object) · defined by [`.sco`](formats/text/sco.md) |
 
 ---
 
@@ -41,19 +46,17 @@ If you encounter a term that is not defined here, please open a pull request to 
 
 | Term | Definition | Notes |
 | :--- | :--- | :--- |
-| **Bevy** | A modern, open-source game engine written in Rust, built on an ECS architecture. | The rendering engine for OPTS. See ADR-0001. |
-| **ECS** | **Entity Component System.** An architectural pattern where data (Components) is associated with IDs (Entities) and logic is run by Systems. | The core paradigm of Bevy. |
-| **Entity** | A unique identifier in the Bevy ECS. It has no data itself; it is just an ID. | Think of it as a row in a database. |
-| **Component** | Plain data attached to an Entity (e.g., `Transform`, `Mesh`, `Texture`). | Think of it as a column in a database. |
-| **System** | A function that runs logic on Entities that have specific Components. | e.g., `move_vehicles_system`. |
-| **Plugin** | A modular piece of functionality that can be added to a Bevy `App`. | `opts-bevy` is a Plugin. |
-| **AssetLoader** | A Bevy trait for defining how to load custom file formats (like `.o3d`) into the engine. | See `opts-bevy`. |
-| **Bundle** | A group of Components that are commonly added together. | e.g., `SpriteBundle`. |
-| **App** | The main Bevy structure that holds the ECS World, Schedules, and Plugins. | |
-| **Crate** | A Rust package (library or binary). OPTS is a workspace of multiple crates. | |
-| **Workspace** | A Cargo feature that allows multiple crates to share a single `Cargo.lock` and `target` directory. | |
-| **`nom`** | A parser combinator library for Rust, used for parsing text formats. | Used for `.sco`, `.sli`, `.hof`. |
-| **`binrw`** | A Rust crate for reading and writing binary data, used for parsing `.o3d`. | |
+| **Bevy** | A Rust game engine built on an ECS architecture. OPTS renders with it. | [Hub](../knowledge/glossary/engine-and-project.md#bevy) · [ADR-0001](adr/0001-why-bevy-and-rust.md) |
+| **ECS** | Entity Component System: entities are IDs, components are data, systems run the logic. | [Hub](../knowledge/glossary/engine-and-project.md#ecs) |
+| **Entity** | An ID in the Bevy ECS with no data of its own. | [Hub](../knowledge/glossary/engine-and-project.md#entity) |
+| **Component** | Data attached to an entity. Components hold handles to assets such as `Mesh` and `Image`. | [Hub](../knowledge/glossary/engine-and-project.md#component) |
+| **System** | A function that runs over the entities that have given components. Example: `articulation_system` in `crates/opts-bevy/src/articulation/system.rs`. | [Hub](../knowledge/glossary/engine-and-project.md#system) |
+| **Plugin** | A module that adds systems and resources to an `App`. `opts-bevy` has no single plugin; each module has its own, such as `ArticulationPlugin`. | [Hub](../knowledge/glossary/engine-and-project.md#plugin) |
+| **AssetLoader** | A Bevy trait that loads a file format into an asset. For example, `XAssetLoader` loads `.x` meshes in `crates/opts-bevy/src/loader.rs`. | [Hub](../knowledge/glossary/engine-and-project.md#assetloader) |
+| **Bundle** | A group of components that are added together. Bevy 0.20 has no `SpriteBundle`; `Sprite` is a component. | [Hub](../knowledge/glossary/engine-and-project.md#bundle) |
+| **App** | The Bevy structure that holds the ECS World, the schedules and the plugins. | [Hub](../knowledge/glossary/engine-and-project.md#app) |
+| **Crate** | A Rust package (library or binary). OPTS is a workspace of crates. | [Hub](../knowledge/glossary/engine-and-project.md#crate) |
+| **Workspace** | A Cargo manifest grouping (`[workspace] members`) that shares one `Cargo.lock` and `target` directory. It is not a Cargo feature. | [Hub](../knowledge/glossary/engine-and-project.md#workspace) |
 
 ---
 
@@ -61,15 +64,15 @@ If you encounter a term that is not defined here, please open a pull request to 
 
 | Term | Definition | Notes |
 | :--- | :--- | :--- |
-| **GTFS** | **General Transit Feed Specification.** A standard format for public transport schedules and geographic data. | A future target for OPTS. |
-| **Route** | A specific line of public transport (e.g., "Bus 42" or "Tram 12"). | |
-| **Trip** | A single journey of a vehicle along a route at a specific time. | |
-| **Stop** | A designated place where passengers board or alight. | |
-| **Dwell Time** | The amount of time a vehicle spends stopped at a station or stop. | |
-| **Headway** | The time interval between consecutive vehicles on the same route. | |
-| **Deadheading** | The movement of a vehicle without passengers, typically to or from a depot. | |
-| **Depot** | A facility where vehicles are stored, maintained, and dispatched from. | |
-| **RAPTOR** | **Round-Based Public Transit Routing.** An algorithm for finding the fastest path through a transit network. | Planned for `opts-sim`. |
+| **GTFS** | General Transit Feed Specification: a standard for public transport schedules and geodata. | [Hub](../knowledge/glossary/maps-and-traffic.md#gtfs) · [Spec](formats/map/gtfs.md) (long-term target) |
+| **Route** | A lane path through the network, used by pathfinding. OMSI calls a bus service a *line*. | [Hub](../knowledge/glossary/maps-and-traffic.md#route) |
+| **Trip** | A template for a run pattern in OMSI (`.ttp`). A single journey is a *run*. | [Hub](../knowledge/glossary/maps-and-traffic.md#trip) |
+| **Stop** | A place where passengers board or alight. In OMSI files, a busstop. | [Hub](../knowledge/glossary/maps-and-traffic.md#stop) |
+| **Dwell Time** | Time a vehicle spends stopped at a stop. | [Hub](../knowledge/glossary/maps-and-traffic.md#dwell-time) |
+| **Headway** | Time between consecutive vehicles on the same route. | [Hub](../knowledge/glossary/maps-and-traffic.md#headway) |
+| **Deadheading** | Vehicle movement without passengers, for example to or from a depot. | [Hub](../knowledge/glossary/maps-and-traffic.md#deadheading) |
+| **Depot** | A facility where vehicles are stored, maintained and dispatched. | [Hub](../knowledge/glossary/maps-and-traffic.md#depot) |
+| **RAPTOR** | Round-Based Public Transit Routing: a transit routing algorithm. Not implemented; the roadmap names it as an option. | [Hub](../knowledge/glossary/maps-and-traffic.md#raptor) · [Phase 10](roadmap/phase-10/README.md) |
 
 ---
 
@@ -77,7 +80,7 @@ If you encounter a term that is not defined here, please open a pull request to 
 
 | Term | Definition | Notes |
 | :--- | :--- | :--- |
-| **Z-up** | A coordinate system where the Z-axis points upwards. Used by OMSI. | |
-| **Y-up** | A coordinate system where the Y-axis points upwards. Used by Bevy. | Requires conversion. See coordinates.md *(planned; blocked on mutation tests, see the [roadmap](roadmap/README.md))*. |
-| **Right-Handed** | A coordinate system where the cross product of X and Y yields Z. | Bevy uses this. |
-| **Left-Handed** | A coordinate system where the cross product of X and Y yields -Z. | OMSI uses this. |
+| **Z-up** | A frame in which +Z points up. It is not the OMSI mesh frame, which is Y-up. | [Hub](../knowledge/glossary/engine-and-project.md#z-up) |
+| **Y-up** | A frame in which +Y points up. This is the OMSI mesh frame and the OPTS engine frame. | [Hub](../knowledge/glossary/engine-and-project.md#y-up) · [Spec](architecture/coordinates.md) |
+| **Right-Handed** | A frame in which the cross product of X and Y points to +Z. The OPTS engine frame is right-handed. | [Hub](../knowledge/glossary/engine-and-project.md#right-handed) |
+| **Left-Handed** | A frame in which the cross product of X and Y points to -Z. The OMSI mesh frame is left-handed. World-space handedness is open (Q-M01). | [Hub](../knowledge/glossary/engine-and-project.md#left-handed) · [Spec](architecture/coordinates.md) |

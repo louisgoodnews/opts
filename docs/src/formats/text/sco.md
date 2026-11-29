@@ -33,7 +33,7 @@ Structurally, `.sco` is a sibling of [`.bus`](vehicles/bus.md) (same keyword gra
 | File | Relationship |
 | :--- | :--- |
 | `.o3d` / `.x` | Meshes named by `[mesh]`, `[collision_mesh]`, `[tree]` helper, `[crossing_heightdeformation]`. Resolved relative to the `.sco`'s `model/` folder. |
-| `texture/…` | Textures named by `[matl]` and friends. Resolved relative to the object's `texture/` folder, then the global `texture/` folder. |
+| `texture/…` | Textures named by `[matl]` and friends. Resolved relative to the object's `texture/` folder, then the global `texture/` folder. Scan of the install, 2026-11-29 (`[matl]`, 29,961 names): 27,098 (90.4 %) resolve in those folders; 289 more are `.bmp` names with a `.dds` of the same stem (T204); 630 are runtime text fields (`textfeld*`, leading `\`, not files). The code also searches the placement's map `texture/` folder (`tile/finish.rs`), which the scan did not test. Counts and classes: `docs/dev/research/iss101-bumpmap-2026-11-29.md`. |
 | [`.sli`](sli.md) | `[splinehelper]` embeds a spline profile into the object (junction arms). |
 | `.osc`, `*_varlist.txt`, `*_constfile.txt` | Via `[script]`, `[varnamelist]`, `[stringvarnamelist]`, `[constfile]`. Formats as in [`osc`](vehicles/osc.md), [`varnamelist`](vehicles/varnamelist.md), [`const`](vehicles/const.md). |
 | Sound `.cfg` | Via `[sound]`. Format as [`sound_cfg`](vehicles/sound_cfg.md). |

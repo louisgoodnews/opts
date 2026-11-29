@@ -5,7 +5,7 @@
 | **Issue** | ISS-101 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (visual; the affected meshes still load) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | open, partly answered 2026-11-29 (research note written; runtime test open) |
 
 ## Problem
 
@@ -34,3 +34,18 @@ Each dangling group is either explained by a cited rule, or recorded as dangling
 - Q-R02 and Q-R09 are each either closed with the rule that explains them, or stay open with the remaining count.
 - `model_cfg.md` and `sco.md` state the outcome with tags.
 - Report 04's Resolution statistics are not edited; the new report is cited from `model_cfg.md`.
+
+## Status update 2026-11-29
+
+Research: `docs/dev/research/iss101-bumpmap-2026-11-29.md` (scan scripts in the scratch folder named there).
+
+- **Bump maps (Q-R02):** 6,067 dangling of 9,574 reproduced. 5,829 (96.1 %) are one cross-vehicle copy pattern: `sd80_bump.bmp` (5,725) and two other names, which exist in other vehicles' texture folders. No spec rule explains them. A missing bump map is a no-op in OPTS (parsed, never loaded). OMSI's behaviour is not known. Open: the runtime fixture in the research note, section 4.
+- **Scenery `[matl]` (Q-R09):** 2,863 dangling of 29,961 (9.6 %), not 5,274. 630 are runtime text fields, 289 are `.bmp` to `.dds` (T204), 750 are other extension swaps, 265 sit in the pack tree, 611 are elsewhere in the install, 318 are absent. Report 04's 5,274 is not reproduced. Open.
+- **Mesh (`[mesh]`, 8.2 %):** not re-counted here.
+
+Done when:
+
+- Group table and recount: in `docs/dev/research/iss101-bumpmap-2026-11-29.md`, with scan commands. Done.
+- Q-R02 and Q-R09: stay open. Remaining: the runtime fixture (Q-R02, Q-R02b, Q-R09, Q-R09b) and the report 04 discrepancy (Q-R09c).
+- `model_cfg.md` and `sco.md`: `sco.md` line 36 now carries the counted folder rule. `model_cfg.md` is unchanged: no rule is confirmed for bump maps.
+- Report 04's Resolution statistics are not edited. The new note is not yet cited from `model_cfg.md`.

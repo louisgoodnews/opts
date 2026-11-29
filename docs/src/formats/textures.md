@@ -16,7 +16,7 @@
 
 OMSI textures are **ordinary image files** in five common container formats. OMSI/DirectX 9 loads them; there is no OMSI-specific image container. This page documents **which variants of each container the installed content actually uses**, how textures are found, and the traps (wrong extensions, alpha-only maps, non-power-of-two sizes, paletted bitmaps) a loader must handle. It does not re-specify the public formats (Microsoft DDS, BMP, Truevision TGA, PNG, JPEG).
 
-Evidence tags: **[C]** counted over the whole install (header scan of 202,000 image files), **[S]** statistics over a random sample, **[H]** inspected in individual files, ❓ unverified. No mutation test in OMSI has been run.
+Evidence tags: **[C]** counted over the whole install (header scan of 202,000 image files), **[S]** statistics over a random sample, **[H]** inspected in individual files, **[M]** mutation results cited where a test ID is given; the records are not in the repository, ❓ unverified.
 
 | Extension | Files | Typical role |
 | :--- | ---: | :--- |
