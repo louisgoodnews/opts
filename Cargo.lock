@@ -5900,6 +5900,9 @@ dependencies = [
 [[package]]
 name = "opts-omsi-kennz"
 version = "0.1.0"
+dependencies = [
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "opts-omsi-kyb"

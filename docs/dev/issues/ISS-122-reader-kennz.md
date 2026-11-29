@@ -5,7 +5,7 @@
 | **Issue** | ISS-122 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-kennz` exists, no reader |
+| **Status** | reader done in `1c143998` (crate `opts-omsi-kennz`: `parse`, typed `KennzFile` and `KennzError`; synthetic-fixture tests); both installed files parse; spec page is 🟡 draft; OMSI behaviour untested |
 
 ## Problem
 
@@ -29,9 +29,9 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-kennz` passes with self-authored fixtures.
-- Every `.kennz` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-kennz` passes with self-authored fixtures (`1c143998`: 9 tests).
+- [x] Every `.kennz` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page (both files parse: 13 records each; see `docs/src/formats/kennz.md`).
+- [x] The spec page's status line and parser metadata match the code.
+- [x] `docs/src/architecture/crate-graph.md` shows the crate as a reader (no consumers yet).
+- [x] `python3 scripts/structure_audit.py check` exits 0.
