@@ -5,10 +5,12 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.kyb` files: placeholder crate; the reader is planned in ISS-117."
+description = "OMSI 2 `.kyb` key-name tables: line-based reader (ISS-117)."
 repository.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+opts-omsi-scan = { workspace = true }
+thiserror = { workspace = true }
