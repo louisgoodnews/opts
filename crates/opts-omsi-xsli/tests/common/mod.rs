@@ -1,0 +1,47 @@
+//! Shared synthetic fixture for the `.xsli` tests (ADR-0002: invented values, no install content).
+
+/// A synthetic project: CRLF ends, one height profile, one texture, one wrap with a texture,
+/// an entity in a name, and a nested history snapshot. Values are invented.
+pub fn fixture() -> String {
+    concat!(
+        "<?xml version=\"1.0\"?>\r\n",
+        "<SplineProject xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\r\n",
+        "  <IndexId>3</IndexId>\r\n",
+        "  <HeightProfiles>\r\n",
+        "    <HeightProfile><IndexId>1</IndexId><Name>Demo &amp; test</Name><StartPoint>-0.2</StartPoint>\r\n",
+        "      <EndPoint>0</EndPoint><StartHeight>0</StartHeight><EndHeight>0.4</EndHeight></HeightProfile>\r\n",
+        "  </HeightProfiles>\r\n",
+        "  <Textures>\r\n",
+        "    <Texture><IndexId>2</IndexId><Filename>demo.bmp</Filename><HasTransparency>false</HasTransparency>\r\n",
+        "      <HasDamageTexture>false</HasDamageTexture><Puddles>true</Puddles><Moisture>false</Moisture></Texture>\r\n",
+        "  </Textures>\r\n",
+        "  <TextureWraps>\r\n",
+        "    <TextureWrap><IndexId>4</IndexId>\r\n",
+        "      <Texture><IndexId>2</IndexId><Filename>demo.bmp</Filename><HasTransparency>false</HasTransparency>\r\n",
+        "        <HasDamageTexture>false</HasDamageTexture><Puddles>false</Puddles><Moisture>true</Moisture></Texture>\r\n",
+        "      <StartPoint>0</StartPoint><EndPoint>1.5</EndPoint><StartHeight>0</StartHeight><EndHeight>0</EndHeight>\r\n",
+        "      <TextureStartPt>0</TextureStartPt><TextureEndPt>2.25</TextureEndPt></TextureWrap>\r\n",
+        "  </TextureWraps>\r\n",
+        "  <Pathes />\r\n",
+        "  <UnknownLines />\r\n",
+        "  <DefaultLength>2</DefaultLength>\r\n",
+        "  <HalfCantWidth>0</HalfCantWidth>\r\n",
+        "  <UnsavedChanges>false</UnsavedChanges>\r\n",
+        "  <Author>Synthetic Author</Author>\r\n",
+        "  <History>\r\n",
+        "    <IndexId>2</IndexId>\r\n",
+        "    <HeightProfiles />\r\n",
+        "    <Textures />\r\n",
+        "    <TextureWraps />\r\n",
+        "    <Pathes />\r\n",
+        "    <UnknownLines />\r\n",
+        "    <DefaultLength>2</DefaultLength>\r\n",
+        "    <HalfCantWidth>0</HalfCantWidth>\r\n",
+        "    <UnsavedChanges>true</UnsavedChanges>\r\n",
+        "    <Author>Synthetic Author</Author>\r\n",
+        "  </History>\r\n",
+        "  <FileName>demo.sli</FileName>\r\n",
+        "</SplineProject>\r\n",
+    )
+    .to_owned()
+}
