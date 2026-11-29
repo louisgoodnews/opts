@@ -5,7 +5,7 @@
 | **Format Family** | Text (keyword-based; values at fixed positions after the keyword) |
 | **File Extensions** | `Busstops.cfg`, `StnLinks.cfg`, `.ttl` (line), `.ttp` (trip), `.ttr` (track) |
 | **Location** | `maps/<map>/TTData/` |
-| **Parser Module** | `opts_core::formats::timetable` (`parse_busstops`, `parse_line`, `parse_trip`, `parse_track`, `Timetables`) |
+| **Parser Module** | `opts_omsi_timetable` (crate `opts-omsi-timetable`; `parse_busstops`, `parse_line`, `parse_trip`, `parse_track`, `Timetables`) |
 | **Encoding** | Windows-1252 (none of the first 3,000 files checked has a UTF-16 mark) |
 | **Status** | 🟡 Read from the corpus (46 maps, 2026-10-19): structure and the bus-relevant fields are settled by measurement, the meaning of several columns is inferred ❓ |
 | **Traces to** | [M-0099](../../roadmap/phase-4/M-0099.md); the `GetTT*` callbacks ([callbacks](vehicles/callbacks.md)) |

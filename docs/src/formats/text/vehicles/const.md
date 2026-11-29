@@ -5,8 +5,8 @@
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.txt` (by convention `*_constfile.txt`) |
 | **Referenced By** | `.bus` via `[constfile]` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::constfile` |
+| **Parser Crate** | `opts-omsi-text` |
+| **Parser Module** | `opts_omsi_text::formats::constfile` |
 | **Encoding** | Windows-1252 (CP1252), CRLF line endings |
 | **Status** | 🟢 Specified |
 | **Last Updated** | 2026-10-07 |

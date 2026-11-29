@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Names** | `<texture file name>.cfg`, e.g. `str_asphdrk.bmp.cfg`, `gras1.dds.cfg` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::texture_cfg` |
+| **Parser Crate** | `opts-bevy` (outside the OMSI crates) |
+| **Parser Module** | `src/texture/cfg_flags.rs` (`TextureFlags`; reads three keywords) |
 | **Encoding** | UTF-8 / ASCII (12,000 of 12,000) |
 | **Status** | 🟢 Specified |
 | **Last Updated** | 2026-10-07 |
