@@ -1,55 +1,90 @@
-# `.itx` — Internet Texture List
+# `.itx`: Internet Texture List
 
 | Metadata | Value |
 | :--- | :--- |
 | **Format Family** | Text (line pairs) |
 | **File Extensions** | `.itx` (10 files under `Texture/`, one in `Texture/PAD-Labs/`) |
-| **Parser Crate** | none (spec only); `opts-omsi-itx` is a placeholder crate with no parsing code (not yet planned) |
-| **Parser Module** | n/a — stub |
-| **Encoding** | UTF-8 / ASCII |
-| **Status** | 🟡 Stub — written by the P-100 reconnaissance pass; observation only |
-| **Last Updated** | 2026-10-04 |
+| **Parser Crate** | `opts-omsi-itx` (`crates/opts-omsi-itx`) |
+| **Parser Module** | `parse` in `src/lib.rs`; tests in `tests/parse.rs` |
+| **Encoding** | ASCII (UTF-8 accepted; UTF-16 and invalid UTF-8 rejected) |
+| **Line ends** | CRLF in every installed file; LF accepted by the reader |
+| **Status** | 🟡 Draft: reader written from structure evidence; purpose and consumer unknown |
+| **Last Updated** | 2026-11-29 |
 
-> ⚠️ **Stub.** Everything below is observation from a handful of sample files in the OMSI 2 installation. Nothing was tested in OMSI. Statements marked ❓ are guesses.
+> ⚠️ **Draft.** The structure below was observed on the 10 installed files (counts, sizes, encodings and key shapes only). Nothing was fetched and nothing was tested in OMSI. Statements marked ❓ are guesses.
 
 ---
 
 ## 📖 Overview
 
-An `.itx` file lists **remote textures and where they go locally**. Each entry is a URL followed by a local relative path (backslash form, from the OMSI root). All 10 files contain advertising textures for specific vehicles or add-ons (`MANCitybus.itx`, `va_wien_1_texturen.itx`, …). Each `.itx` has a companion [`.ipr`](ipr.md) of the same base name. The purpose appears to be an **ad-texture download list** ❓ — no in-file documentation exists.
+An `.itx` file is a list of **remote textures and their local destinations**. Each entry is a source URL followed by a destination path written with backslashes, relative to the installation root. The files are grouped by add-on (vehicle or scenery texture sets). Each `.itx` has a companion [`.ipr`](ipr.md) of the same base name. The list appears to be a **texture download list** ❓; no in-file documentation exists.
 
 ## 🔤 General Structure
 
-Entries are separated by a blank line; each entry is two lines:
+- **Encoding:** plain ASCII in all 10 files; no byte order mark; no byte outside ASCII.
+- **Line ends:** CRLF on every line of every non-empty file.
+- **Shape:** line-based. Entries are two lines, then one blank line before the next entry:
+  1. a source URL starting with `http://` (all observed URLs use this scheme; no `https://` seen);
+  2. a destination path with `\` separators (no leading `\`).
+- **End of file:** the last destination line has no line break. The format has no end marker.
+- **Empty file:** one file (`Bremen-Nord.itx`) is zero bytes and has no entries.
 
-1. `http://…` — the source URL of an image,
-2. a path such as `Vehicles\MAN_NL_NG_263\Texture\Werbung\werbung0.jpg` — the destination, relative to the installation.
+### Observed counts
 
-Across the 10 files there are **126 URL entries** (0 in `Bremen-Nord.itx`, 8–24 in the others).
-
-## 🧪 Examples
+Command used (run on the read-only install; counts only):
 
 ```
-http://btsimpro.de/Downloads/OMSI/werbung0.jpg
-Vehicles\MAN_NL_NG_263\Texture\Werbung\werbung0.jpg
+for f in $(find "OMSI 2" -iname '*.itx'); do
+  echo "$f $(wc -c < "$f") bytes, $(grep -c '^http://' "$f") URLs"
+done
 ```
+
+| File group | Files | Entries per file | Total entries |
+| :--- | :---: | :--- | :---: |
+| Vehicle texture lists | 4 | 9 to 11 | 42 |
+| `standard.itx` (root and `PAD-Labs/`) | 2 | 8 each | 16 |
+| Large `va_*` lists | 3 | 20, 24, 24 | 68 |
+| Empty | 1 | 0 | 0 |
+| **All 10 files** | **10** | | **126** |
+
+Run of the reader (`opts-omsi-itx` at commit 475545d2, from a scratch binary outside the repository, printing counts only): all 10 files return `Ok`; entries per file are 0, 8, 8, 9, 11, 11, 11, 20, 24, 24 (sum 126). No file produced an error.
+
+Sizes range from 0 bytes (`Bremen-Nord.itx`) to about 2.7 KB (the two `va_wien_*` lists, 70 lines each). Every file has exactly one distinct URL host, and each destination's first path segment is one of two groups: `Vehicles` or `Sceneryobjects`. Destination extensions are one per file: `jpg` (vehicle lists), `tga` (`standard.itx`) and `dds` (`va_*`). These are counts of structure, not content.
+
+Structure check (run on the install, counts only): every entry is a URL line, a destination line, then one blank separator, with no break between the pair; the final entry has no separator. Zero violations in all 10 files.
+
+## 🧪 Parser
+
+`opts-omsi-itx::parse(&[u8]) -> Result<ItxFile, ItxError>`. Behaviour:
+
+- UTF-16 BOM, a NUL byte, or invalid UTF-8 → `ItxError::Encoding`.
+- A line where a URL is expected does not start with `http://`, or contains whitespace → `UrlExpected`.
+- A URL with no destination line after it (end of file, blank line, or another URL) → `MissingPath`. A file cut off mid-entry has this shape.
+- A destination that is empty, has no `\`, starts with `\`, or holds a control character → `BadPath`.
+- Blank lines are skipped wherever an entry may start. A zero-byte file parses to zero entries.
+- A file cut off between entries parses to the entries before the cut.
 
 ## ❓ Open Questions
 
 | ID | Question | Priority |
 | :--- | :--- | :--- |
-| Q-01 | Who reads `.itx` — OMSI, an add-on installer, or a community tool? | 🟡 Medium |
+| Q-01 | Who reads `.itx`: OMSI itself, an add-on installer, or a community tool? | 🟡 Medium |
 | Q-02 | Is a missing or unreachable URL harmless? | 🟢 Low |
+| Q-03 | Is `https://` valid? None of the 126 URLs uses it; the reader rejects it. | 🟢 Low |
+| Q-04 | Is a zero-byte file a valid list or a leftover? The reader accepts it. | 🟢 Low |
+| Q-05 | Are the destinations only ever under `Vehicles\` and `Sceneryobjects\`? Only those two were seen. | 🟢 Low |
 
 ## 📝 Provenance
 
-- `Texture/MANCitybus.itx` (smallest), `Texture/va_wien_1_texturen.itx` (largest); URL counts for all 10 files. No URL was fetched.
+- Structure observed on the 10 files in `Texture/` (`Bremen-Nord.itx` is zero bytes; `va_wien_1_texturen.itx` and `va_wien_2_texturen.itx` are the largest).
+- No URL was fetched. No destination was checked on disk.
+- Reader tests use synthetic fixtures built in code (`crates/opts-omsi-itx/tests/parse.rs`).
 
 **Clean-room attestation (ADR-0002):**
 - No OMSI binaries were inspected.
 - No GPL source code was read.
-- No OMSI assets were committed.
+- No OMSI assets were committed, and no install content was copied into the repository.
 
 ## 🔗 Related Documents
 
-- [`.ipr`](ipr.md), [`.cti`](text/misc-types.md#cti) (texture-change items that select such adverts)
+- [`.ipr`](ipr.md), [`.cti`](text/misc-types.md#cti) (texture-change items that select such adverts ❓)

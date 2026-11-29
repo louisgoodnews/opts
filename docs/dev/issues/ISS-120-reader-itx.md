@@ -5,12 +5,12 @@
 | **Issue** | ISS-120 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-itx` exists, no reader |
+| **Status** | done in branch `agent/iss120-itx`: reader committed as `475545d2`; not yet merged into `integration` |
 
 ## Problem
 
-The `.itx` files (10 in the installation, per the 2026-11-27 inventory) have a spec page,
-`docs/src/formats/itx.md`, but no code reads them. Status: stub page; no reader.
+The `.itx` files (10 in the installation, per the 2026-11-27 inventory) had a spec page,
+`docs/src/formats/itx.md`, but no code read them. Now: reader in `opts-omsi-itx` (commit `475545d2`).
 
 ## Goal
 
@@ -29,9 +29,9 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-itx` passes with self-authored fixtures.
-- Every `.itx` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-itx` passes with self-authored fixtures (9 tests, commit `475545d2`).
+- [x] Every `.itx` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page (all 10 parse; 126 entries; recorded in `docs/src/formats/itx.md`).
+- [x] The spec page's status line and parser metadata match the code (status 🟡 Draft; parser `opts-omsi-itx`).
+- [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: none yet (no consumer crate exists; `crate_graph.py --check` reports 0 differences).
+- [x] `python3 scripts/structure_audit.py check` exits 0.
