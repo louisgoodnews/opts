@@ -21,6 +21,7 @@ opts-game = { path = "crates/opts-game" }
 
 [workspace]
 resolver = "2"
+exclude = ["fuzz"]
 members = [
     "crates/opts-benchmark",
     "crates/opts-bevy",
