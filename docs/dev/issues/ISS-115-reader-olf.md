@@ -5,7 +5,7 @@
 | **Issue** | ISS-115 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-olf` exists, no reader |
+| **Status** | reader done on `agent/iss115-olf` (commit `8559dad1`): 40 of 42 files parse; 2 files unparsed, listed in the spec. Spec page at 🟡 draft. Not yet merged into `integration`. |
 
 ## Problem
 
@@ -29,9 +29,10 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-olf` passes with self-authored fixtures.
-- Every `.olf` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-olf` passes with self-authored fixtures (11 tests, commit `8559dad1`).
+- [x] Every `.olf` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page (40 parsed; 2 listed as no language-code header).
+- [x] The spec page's status line and parser metadata match the code.
+- [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: none exist yet, and the
+  graph says so.
+- [x] `python3 scripts/structure_audit.py check` exits 0.
