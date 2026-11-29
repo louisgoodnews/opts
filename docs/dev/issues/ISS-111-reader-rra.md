@@ -5,7 +5,7 @@
 | **Issue** | ISS-111 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-rra` exists, no reader |
+| **Status** | reader landed on `agent/iss111-rra` (code `f2b034ce`, docs commit below); not yet in `integration` |
 
 ## Problem
 
@@ -29,9 +29,11 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-rra` passes with self-authored fixtures.
-- Every `.rra` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-rra` passes with self-authored fixtures (18 tests, `f2b034ce`).
+- [x] Every `.rra` file of the installation is either parsed without error or listed with the
+  reason it was not, in the spec page (74 files: 37 bitmap and 33 keyword text parsed, 4 OLE2
+  listed as unsupported).
+- [x] The spec page's status line and parser metadata match the code.
+- [ ] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: not applicable yet,
+  no crate consumes `opts-omsi-rra` (the crate's own dependencies are shown there).
+- [x] `python3 scripts/structure_audit.py check` exits 0.
