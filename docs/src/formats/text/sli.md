@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.sli` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::sli` |
+| **Parser Crate** | `opts-omsi-scenery` |
+| **Parser Module** | `opts_omsi_scenery::formats::scenery::sli` |
 | **Encoding** | Windows-1252 (CP1252); a few files are UTF-8 |
 | **Status** | 🟢 Specified |
 | **Last Updated** | 2026-10-07 |
@@ -31,7 +31,7 @@ A `.sli` file describes a **cross-section profile** that OMSI **extrudes along a
 
 ### Sample Corpus
 
-`Splines/` in OMSI 2 contains **12,382** `.sli` files across the base game and add-ons.
+`Splines/` in OMSI 2 contains **15,825** `.sli` files across the base game and add-ons (2026-11-29; the install holds 16,878 `.sli` in all, see report 01; 12,382 earlier ❓).
 
 | Keyword | Occurrences | Keyword | Occurrences |
 | :--- | :--- | :--- | :--- |

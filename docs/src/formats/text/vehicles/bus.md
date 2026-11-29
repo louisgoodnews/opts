@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.bus` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::bus` |
+| **Parser Crate** | `opts-omsi-vehicles` |
+| **Parser Module** | `opts_omsi_vehicles::formats::vehicles::bus` |
 | **Encoding** | Windows-1252 (CP1252) |
 | **Status** | 🟢 Specified — Ready for Implementation |
 | **Last Updated** | 2026-10-08 |

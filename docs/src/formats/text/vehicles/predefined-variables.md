@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Reference (plain-text lists shipped in `program/`) |
 | **File Extensions** | `program/*.txt` |
-| **Parser Crate** | `opts-core` (data tables for the script engine) |
-| **Parser Module** | `opts_core::formats::osc::predefined` |
+| **Parser Crate** | `opts-sim` (data tables for the script engine) |
+| **Parser Module** | `opts_sim::script::inputs` (predefined names) |
 | **Encoding** | ASCII, CP1252 (`Info_scriptcode.txt`) |
 | **Status** | 🟡 Draft — lists complete; meanings largely inferred |
 | **Last Updated** | 2026-10-04 |

@@ -5,7 +5,7 @@
 | **Issue** | ISS-097 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; wrong definitions in a public page) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | done, 2026-11-29: glossary corrected and redirected in commit 55707aaa (docs only); the ISS status commit follows it |
 
 ## Problem
 
@@ -33,8 +33,10 @@ The current glossary no longer says anything the repository contradicts, every l
 
 ## Done when
 
-- Every row of 03 §2 is corrected or removed, and each correction names its source in the commit message.
-- `grep -n "future goal" docs/src/glossary.md` returns nothing; the `nom` and `binrw` rows are gone.
-- Every relative link in `docs/src/glossary.md` resolves (a reviewer checks with a link script or by hand).
-- The banner link to `../knowledge/README.md` resolves.
-- A reviewer reads the diff against 03 §2 and §3 and confirms each row.
+- [x] Every row of 03 §2 is corrected or removed, and each correction names its source in the commit message (55707aaa).
+- [x] `grep -n "future goal" docs/src/glossary.md` returns nothing; the `nom` and `binrw` rows are gone.
+- [x] Every relative link in `docs/src/glossary.md` resolves (checked with a script: 0 missing targets, 0 missing anchors).
+- [x] The banner link to `../knowledge/README.md` resolves.
+- [ ] A reviewer reads the diff against 03 §2 and §3 and confirms each row.
+
+Checks run on 2026-11-29: `python3 scripts/knowledge_check.py --check` reports no finding in `docs/src/glossary.md`; its three findings are in `reports/03-terminology-audit.md` (lines 40 and 88 quote old link targets as text) and `glossary/omsi-files.md` line 925 (`.mp3`). `python3 scripts/check_links.py` reports 7 broken links, none in `docs/src/glossary.md` (in BOARD.md, ISS-108, report 03, and ADR-0016).

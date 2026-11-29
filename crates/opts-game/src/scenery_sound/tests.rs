@@ -1,6 +1,8 @@
 //! Unit tests for `super` (`scenery_sound.rs`).
 
+use super::values::camera_in_cabin;
 use super::*;
+use crate::sound_logic::viewpoint_allows;
 use opts_bevy::scenery_runtime::{HostValues, SceneryClock};
 use opts_core::formats::sound::SoundConfig;
 

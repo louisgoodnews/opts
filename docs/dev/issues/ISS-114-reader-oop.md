@@ -5,7 +5,7 @@
 | **Issue** | ISS-114 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-oop` exists, no reader |
+| **Status** | done (reader in `opts-omsi-oop`, commit d66abe69; spec page 🟡 draft with the structure evidence); the Done-when items below are checked against it |
 
 ## Problem
 
@@ -29,9 +29,9 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-oop` passes with self-authored fixtures.
-- Every `.oop` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-oop` passes with self-authored fixtures (commit d66abe69; 13 tests in `tests/parse.rs`).
+- [x] Every `.oop` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page. All 75 parse without error (probe run, not committed); the spec page records this.
+- [x] The spec page's status line and parser metadata match the code (`opts-omsi-oop`, `opts_omsi_oop::parse`).
+- [x] `docs/src/architecture/crate-graph.md` shows the crate and its dependency (`opts-omsi-scan`). The crate has no consumers yet, so no consumer edge is shown.
+- [x] `python3 scripts/structure_audit.py check` exits 0.

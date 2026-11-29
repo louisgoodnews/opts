@@ -27,13 +27,13 @@ fn a_train_formation_survives_the_session_save() {
         let mut reg = app.world_mut().resource_mut::<SessionVehicles>();
         reg.request_spawn(SpawnParams {
             name: "Regio".into(),
-            bus_file: "/nonexistent/BR218_OR.ovh".into(),
+            bus_file: "BR218_OR.ovh".into(),
             formation: Some(formation.clone()),
             ..Default::default()
         });
         reg.request_spawn(SpawnParams {
             name: "Single".into(),
-            bus_file: "/nonexistent/a.bus".into(),
+            bus_file: "a.bus".into(),
             ..Default::default()
         });
     }

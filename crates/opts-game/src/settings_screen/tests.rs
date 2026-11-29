@@ -69,6 +69,7 @@ fn page_app_with(
     settings.db_path_override = Some(db.clone());
     app.insert_resource(settings)
         .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_secs(1)))
+        .init_resource::<opts_bevy::head_track::HeadTrackSettings>()
         .add_plugins((SettingsRegistryPlugin, SettingsPagePlugin));
     let log: Log = Arc::default();
     app.insert_resource(DisplayBackend(Box::new(FakeDisplay(log.clone()))));

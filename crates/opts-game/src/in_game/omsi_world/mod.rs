@@ -31,31 +31,28 @@ pub(crate) use opts_world_load::{
 };
 
 // Moved items, re-exported with their old paths.
-pub(crate) use opts_world_load::{
-    advance_phase, apply_gait, apply_rest_pose, apply_seated_pose, line_runs_on, passenger_factor,
-};
-#[cfg(test)]
-pub(crate) use opts_world_load::{DEFAULT_PEDESTRIAN_BASELINE, DEFAULT_TRAFFIC_BASELINE};
 pub use opts_world_load::{
     active_runs, advance_tile_loading, apply_map_date_changes, attach_traffic_colliders,
     begin_world_load, begin_world_load_at, chrono_date, click_points_system, configure_pedestrians,
     configure_rail, configure_traffic, dispatch_responders, handle_vehicle_requests, is_rail,
     load_next_tile, load_player_vehicle, load_rail_variants, load_traffic_variants, load_variants,
-    move_ai_trains, move_pedestrians, move_traffic, move_traffic_chains, player_collisions,
-    plan_scheduled, points_ahead, points_visual_system, publish_traffic_obstacles,
-    rail_player_pose, rail_player_step, resolve_session_config, run_phase, set_crossing_aspects,
-    set_points_system, spawn_ai_trains, spawn_pedestrians, spawn_scheduled_trains, spawn_traffic,
-    step_ai_scripts, step_rail_scripts, stream_world_tiles, switch_hint_system, sync_scenery_clock,
-    sync_tile_zones,
-    place_dev_camera, track_chrono_rebuild, update_ai_variables, update_traffic_graph,
-    update_vehicle_script_textures, update_vehicle_text_textures, warn_vehicle_in_water,
-    way_by_id, way_id, AiTrain, BikeAiPool, BikeNetwork, BikeSettings, BodyBox, ChronoState,
-    CollisionIndex, EntryIndex, FormationCar, GroundIndex, Incident, IncidentQueue, LoadAssets,
-    OmsiSessionConfig, Part, PedestrianNetwork, PedestrianPool, PedestrianSettings, Pedestrian,
+    move_ai_trains, move_pedestrians, move_traffic, move_traffic_chains, place_dev_camera,
+    plan_scheduled, player_collisions, points_ahead, points_visual_system,
+    publish_traffic_obstacles, rail_player_pose, rail_player_step, resolve_session_config,
+    run_phase, set_crossing_aspects, set_points_system, spawn_ai_trains, spawn_pedestrians,
+    spawn_scheduled_trains, spawn_traffic, step_ai_scripts, step_rail_scripts, stream_world_tiles,
+    switch_hint_system, sync_scenery_clock, sync_tile_zones, track_chrono_rebuild,
+    update_ai_variables, update_traffic_graph, update_vehicle_script_textures,
+    update_vehicle_text_textures, warn_vehicle_in_water, way_by_id, way_id, AiTrain, BikeAiPool,
+    BikeNetwork, BikeSettings, BodyBox, CameraSetup, ChronoState, CollisionIndex, EntryIndex,
+    FormationCar, GroundIndex, Incident, IncidentQueue, LoadAssets, OmsiSessionConfig, Part,
+    Pedestrian, PedestrianCrossings, PedestrianNetwork, PedestrianPool, PedestrianSettings,
     PlayerBox, PositionReadout, RailAiPool, RailNetwork, RailPlayer, RailSettings, ReloadPlan,
-    ResolvedEntry, RunPhase, RunRef, ScheduledStats, ScheduledTrain, SceneryWiringStats,
-    SessionRequest, SpawnVehicleRequest, SpawnedVehicle, TileRoot, TileUnload, TrafficPool,
-    TrafficSettings, TrafficState, TrafficVehicle, VehicleCollider, VehicleComposition,
-    VehicleScriptTexture, WorldLoadJob, WorldPos, WorldStats, CameraSetup, ScheduledTraffic,
-    ServiceKind,
+    ResolvedEntry, RunPhase, RunRef, SceneryWiringStats, ScheduledStats, ScheduledTraffic,
+    ScheduledTrain, ServiceKind, SessionRequest, SpawnVehicleRequest, SpawnedVehicle, TileRoot,
+    TileUnload, TrafficPool, TrafficSettings, TrafficState, TrafficVehicle, VehicleCollider,
+    VehicleComposition, VehicleScriptTexture, WorldLoadJob, WorldPos, WorldStats,
+};
+pub(crate) use opts_world_load::{
+    advance_phase, apply_gait, apply_rest_pose, apply_seated_pose, line_runs_on, passenger_factor,
 };

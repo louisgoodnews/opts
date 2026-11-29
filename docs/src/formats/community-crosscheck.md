@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | n/a (meta page: reconciles specs with public community documentation) |
 | **File Extensions** | all |
-| **Parser Crate** | `opts-core` |
+| **Parser Crate** | n/a (secondary source; no parser) |
 | **Parser Module** | n/a |
 | **Encoding** | n/a |
 | **Status** | 🟡 Draft |

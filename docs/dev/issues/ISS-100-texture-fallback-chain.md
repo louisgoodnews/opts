@@ -5,7 +5,7 @@
 | **Issue** | ISS-100 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which textures render, and where a missing texture is hidden) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | open, reported 2026-11-27. Partly answered 2026-11-29: code path, install counts and log evidence recorded in `docs/dev/research/iss100-texture-chain-2026-11-29.md`; decision (c), evidence insufficient. Runtime test not run; no code changed. |
 
 ## Problem
 
@@ -32,7 +32,7 @@ The fallback rule that OMSI runs is recorded with a test ID, and the code either
 
 ## Done when
 
-- A test ID for the fallback result is recorded in `textures.md`, with its tag.
-- `find_texture`, `road_surf_load.rs` and `refs.rs` follow the recorded rule, or a written deviation exists in `textures.md` and in each function's doc comment.
-- Q-R03 is closed in a new report or left open with its remaining case named.
-- Line 52 of `textures.md` states whether the 888 substitutions are an install count or a load rule.
+- [ ] A test ID for the fallback result is recorded in `textures.md`, with its tag. Not done: the runtime test (Next 1) has not been run. `textures.md` cites T204 only, not re-tested.
+- [ ] `find_texture`, `road_surf_load.rs` and `refs.rs` follow the recorded rule, or a written deviation exists in `textures.md` and in each function's doc comment. Partly done: the deviation is written in `textures.md` (OPTS line). Not done: the function doc comments and the code (no code change in this review).
+- [ ] Q-R03 is closed in a new report or left open with its remaining case named. Left open: whether OMSI tries `.tga`, `.png` or `.jpg` alternates before logging a miss (see the research note, section 6).
+- [x] Line 52 of `textures.md` states whether the 888 substitutions are an install count or a load rule. Done 2026-11-29: an install sample count, not a load rule.

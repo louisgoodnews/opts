@@ -5,10 +5,12 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.amf` files: placeholder crate; the reader is planned in ISS-113."
+description = "OMSI 2 `.amf` add-on manifests: keyword-block and header reader (ISS-113)."
 repository.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+opts-omsi-scan = { workspace = true }
+thiserror = { workspace = true }

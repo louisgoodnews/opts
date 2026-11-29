@@ -357,6 +357,7 @@
 - [ADR-0013: Train Formation Model](adr/0013-train-formation-model.md)
 - [ADR-0014: Separate Legacy OMSI Data from the Native Model](adr/0014-data-model-separation.md)
 - [ADR-0015: Keep the Crate Layout After the Cycle 1 Size Review](adr/0015-crate-size-review-cycle-1.md)
+- [ADR-0016: One Shared Base for OMSI File Reading](adr/0016-omsi-reader-foundation.md)
 - [ADR-0010: Hardware Probe Privacy](adr/0010-hardware-probe-privacy.md)
 
 # ✏️ Editor Mode

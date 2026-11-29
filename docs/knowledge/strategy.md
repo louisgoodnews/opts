@@ -272,7 +272,7 @@ Every Q-ID from the four reports, plus the new ones the reports did not list. Ro
 
 | ID | Question | Source | Blocking? | What it blocks | Route |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| Q-I01 | Which OMSI version is installed (2.3.004, 2.00.024 or "2.1")? | 01 | **Blocking** for the OMSI 2 version field | The version line of the OMSI 2 entry | ISS-106 |
+| Q-I01 | Which OMSI version is installed? Settled in report 06: engine build 2.3.004 (the engine's log header); 2.00.x is the base release's patch notes and "2.1" is an add-on's compatibility figure. Open: the Steam build and the rail claim that cites 2.2.032 | 01, 06 | Settled | The version line of the OMSI 2 entry | ISS-106 |
 | Q-I02 | What does `laststn.osn.owt` do, compared with `Weather/*.owt`? | 01 | Not blocking | Weather entries | Behavioural test |
 | Q-I03 | Does the engine read `addons.ini`, which is zero bytes? | 01 | Not blocking | Add-on entry | Behavioural test |
 | Q-I04 | Which add-ons does each map need? | 01 | Not blocking | Add-on and map entries | Notes only; no manifest exists |

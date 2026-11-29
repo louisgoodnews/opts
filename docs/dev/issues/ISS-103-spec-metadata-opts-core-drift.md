@@ -5,7 +5,19 @@
 | **Issue** | ISS-103 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; misleads readers who follow a parser row) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | metadata rows corrected on branch `agent/iss103-metadata` (52 pages, 6 commits, 2026-11-29); open for owner review. Body prose, the `texture-cfg.md` status and the report 02 close-out are not done (see Progress) |
+
+## Progress (2026-11-29)
+
+Corrected: every "Parser Crate", "Parser Module" and "Code" metadata row that named `opts-core` or `opts_core::formats::*` in the 52 pages listed in the commit messages (`git log --grep ISS-103`). Each row names the crate and module that hold the code, as found by grep in `crates/opts-omsi*` and `crates/opts-sim`, `opts-bevy`, `opts-repaints`, `opts-wav`. Pages with no parser name the placeholder crate (`opts-omsi-html`, `opts-omsi-oop`, ...) and say "none (spec only)". Status markers were not changed.
+
+Left for the owner:
+
+- `text/texture-cfg.md` is still 🟢. Its only reader is `opts-bevy/src/texture/cfg_flags.rs`, which reads three keywords. Decide 🟢 or 🟡.
+- Prose mentions of `opts_core::formats::*` or `opts-core` remain in 16 pages (for example `fonts.md`, `o3d.md`, `humans.md`, `zug.md`, `tiles.md`, `hof.md`). They are outside the metadata rows and were not edited. The "Done when" grep is therefore not yet clean.
+- `text/misc-types.md`: `.ovh` has no reader in code (the `.bus` parser does not read it); the row now says "none (spec only)".
+- `text/environment.md` names `.dsc` under `opts_omsi_weather`. No reader was found for `.dsc` (report 02, mismatch 8). The row keeps the original claim.
+- Report 02 mismatches 1, 2, 4 and 5 are not closed in a new report.
 
 ## Problem
 

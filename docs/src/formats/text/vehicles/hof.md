@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based, tab-separated tables) |
 | **File Extensions** | `.hof` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::hof` |
+| **Parser Crate** | `opts-omsi-vehicles` |
+| **Parser Module** | `opts_omsi_vehicles::formats::vehicles::hof` |
 | **Encoding** | Windows-1252 (CP1252) |
 | **Status** | 🟢 Specified |
 | **Last Updated** | 2026-10-07 |

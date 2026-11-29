@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (positional line pairs, no keywords) |
 | **File Extensions** | `.zug` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::trains` (`TrainFormation::from_zug`) |
+| **Parser Crate** | `opts-omsi-scenery` |
+| **Parser Module** | `opts_omsi_scenery::formats::trains::zug` (`TrainFormation::from_zug`) |
 | **Encoding** | UTF-8/ASCII (221 of 223 in `Trains/`), Windows-1252 (2); decoded by `formats::text::decode_bytes`, which also accepts a BOM and UTF-16 |
 | **Status** | 🟢 Specified and corpus-checked (2026-10-15) |
 | **Last Updated** | 2026-10-15 |

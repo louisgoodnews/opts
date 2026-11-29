@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Convention / content pack (text `.otp` + meshes + audio) |
 | **File Extensions** | `.otp` (56), `.o3d` (470), `.wav` (11,842), `.bmp`/`.jpg` ticket textures |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::ticketpack` |
+| **Parser Crate** | `opts-omsi-text` |
+| **Parser Module** | `opts_omsi_text::formats::ticketpack` |
 | **Encoding** | CP1252 / UTF-8 (`.otp`) |
 | **Status** | 🟡 Draft — layout and vocabulary corpus-verified; event semantics inferred |
 | **Last Updated** | 2026-10-04 |

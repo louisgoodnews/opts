@@ -1053,7 +1053,7 @@ Files outside this list (executables, archives, PDFs, editor sources, Windows me
 - **Needs.** The `global.cfg` path of the last map. [H]
 - **Spec status and readers.** Spec 🟡 (`engine-config.md`). The page's metadata says `options.cfg` is not yet parsed. The code says the same [K: `crates/opts-omsi-text/src/formats/engine_config.rs:6`].
 - **Census.** 1 file [C: 01]. Last written 2026-11-17 (01).
-- **Open.** Q-I01 (version) ❓.
+- **Open.** Q-I01 (version) is settled as engine build 2.3.004 in report 06 (`06-omsi-version.md`); the options file itself gives no version. [H]
 
 <a id="input-cfg"></a>
 

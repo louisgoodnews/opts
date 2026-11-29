@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) + meshes |
 | **File Extensions** | `.cfg` (55), `.o3d` (246), textures |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::money` |
+| **Parser Crate** | `opts-omsi-text` |
+| **Parser Module** | `opts_omsi_text::formats::money` |
 | **Encoding** | ASCII / UTF-8 |
 | **Status** | 🟢 Specified (grammar complete; run-time change-making logic ❓) |
 | **Last Updated** | 2026-10-06 |

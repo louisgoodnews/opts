@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (`.map`, `.prt`, `.hole`) and Binary (`.terrain`, `.water`) plus BMP images (`.LM.bmp`, `.surf`) |
 | **File Extensions** | `.map`, `.map.prt`, `.map.terrain`, `.map.water`, `.map.LM.bmp`, `.o3d.hole`, `.surf` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::map::{tile, terrain, water}` |
+| **Parser Crate** | `opts-omsi-map` |
+| **Parser Module** | `opts_omsi_map::formats::map::{tile, terrain, water}` |
 | **Encoding** | `.map`: **UTF-16LE with BOM** (13,151 of 13,938), else UTF-8/CP1252 (see below); binary little-endian |
 | **Status** | 🟡 Draft — structure corpus-verified; many field meanings unverified |
 | **Last Updated** | 2026-10-04 |
@@ -18,17 +18,17 @@ A map is a grid of **tiles**; [`global.cfg`](global-cfg.md) lists them (`[map] x
 
 | File | Count | Kind | Content |
 | :--- | ---: | :--- | :--- |
-| `tile_<x>_<y>.map` | 13,938 | text | Placed objects, splines, traffic rules |
-| `tile_<x>_<y>.map.terrain` | 12,273 | binary, **always 14,888 bytes** | Height grid |
+| `tile_<x>_<y>.map` | 15,118 (2026-11-29; 13,938 earlier, not reproduced ❓) | text | Placed objects, splines, traffic rules |
+| `tile_<x>_<y>.map.terrain` | 14,967 (2026-11-29; 12,273 earlier, not reproduced ❓) | binary, **always 14,888 bytes** | Height grid |
 | `tile_<x>_<y>.map.water` | 1,906 (40 maps) | binary, **always 20 bytes** | Water level at the four tile corners |
 | `tile_<x>_<y>.map.LM.bmp` | 10,546 | BMP, **always 256×256, 24-bit** | Terrain light map |
-| `tile_<x>_<y>.map.prt` | 13,341 (3,793 empty) | text | Used-object list with file stamps |
+| `tile_<x>_<y>.map.prt` | 16,060 (4,023 empty; 2026-11-29; 13,341 earlier, not reproduced ❓) | text | Used-object list with file stamps |
 
-Further related files elsewhere: `*.o3d.hole` (147; terrain-hole outlines for a mesh), `*.surf` (1,280; images beside textures).
+Further related files elsewhere: `*.o3d.hole` (259; terrain-hole outlines for a mesh), `*.surf` (1,631; images beside textures), counts of 2026-11-29 (`.o3d.hole` 147 and `.surf` 1,280 earlier, not reproduced ❓).
 
 Tile `.map` files also exist inside `maps/<Map>/Chrono/<…>/` as **delta overlays** that edit a base tile for one timetable variant (see [Chrono overlay](#chrono-overlay-blocks)).
 
-Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in individual files, **[S]** statistics over a sample, ❓ unverified. No mutation tests in OMSI have been run.
+Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in individual files, **[S]** statistics over a sample, **[M]** mutation results cited where a test ID is given; the records are not in the repository, ❓ unverified.
 
 ---
 
@@ -184,7 +184,7 @@ Selections resolve [C]: 98.6 % in the base tile, the rest in elements created by
 
 ### `.map.terrain` — height grid (binary)
 
-All **12,273** files are exactly **14,888 bytes** [C]:
+All **14,967** `tile_<x>_<y>.map.terrain` files are exactly **14,888 bytes** [C, 2026-11-29; the earlier 12,273 is not reproduced ❓]:
 
 | Offset | Type | Meaning |
 | ---: | :--- | :--- |
@@ -221,12 +221,12 @@ Sceneryobjects\Buildings_DDR_RUE\DDR_Barn_01.sco
 -1
 ```
 
-Path, two equal integers (they look like **Unix timestamps** of the `.sco`; `1115785372` = 2005-05-11), and `-1`. ❓ A cache index (the editor/loader uses it to detect changed objects). 3,793 of 13,341 files are empty. Some records name `Splines\…` and `Vehicles\…` files.
+Path, two equal integers (they look like **Unix timestamps** of the `.sco`; `1115785372` = 2005-05-11), and `-1`. ❓ A cache index (the editor/loader uses it to detect changed objects). 4,023 of 16,060 tile `.prt` files are empty (2026-11-29; the earlier 3,793 of 13,341 is not reproduced ❓). Some records name `Splines\…` and `Vehicles\…` files.
 
 ### `.o3d.hole` and `.surf`
 
-- `*.o3d.hole` (147): text: `[date]` + a Unix timestamp, then `[hole]` + a count `N` and `N` lines… the coordinate list (observed `20` entries listed as `x`, `y`, `z` triples ❓ — stored as separate lines). It is a **derived cache** of the outline of a terrain-hole mesh (`…_hole.o3d`).
-- `*.surf` (1,280): files such as `str_betonplatten.bmp.surf`; **BMP images** (24 or 32 bit; 128² … 512², some 128×1024, sizes 12 KB–6 MB). They sit beside a texture of the same name. ❓ derived surface/grip map.
+- `*.o3d.hole` (259 on 2026-11-29): text: `[date]` + a Unix timestamp, then `[hole]` + a count `N` and `N` lines… the coordinate list (observed `20` entries listed as `x`, `y`, `z` triples ❓ — stored as separate lines). It is a **derived cache** of the outline of a terrain-hole mesh (`…_hole.o3d`).
+- `*.surf` (1,631 on 2026-11-29): files such as `str_betonplatten.bmp.surf`; **BMP images** (24 or 32 bit; 128² … 512², some 128×1024, sizes 12 KB–6 MB). They sit beside a texture of the same name. ❓ derived surface/grip map.
 
 ---
 
@@ -275,7 +275,7 @@ Reading `.terrain` (descriptive): read `u32 n = 60`; read `(n+1)²` `f32` height
 | Q-M08 | What OMSI does with the per-map `water.tga`, `water_bump.bmp` and `water_envmap.bmp` (47 maps, fixed names, never referenced): colour pattern, normal perturbation, environment reflection, and whether `water.tga`'s alpha sets the opacity. Needs an in-engine comparison. | 🟢 Low |
 | Q-M07 | `.water` header `1`; whether a `.water` file without the `[water]` marker is drawn, and the interpolation inside the tile (bilinear vs two triangles) need an in-engine check; `.LM.bmp` orientation. The four values are resolved: corner levels (see `.map.water`). | 🟡 Medium |
 | Q-M08 | Purpose of `.prt` (cache?) and `.surf`; are they safe to ignore? | 🟢 Low |
-| Q-M09 | Why only 11,471 of 16,639 tiles listed in `global.cfg` files exist, and whether OMSI tolerates missing tiles. | 🟡 Medium |
+| Q-M09 | Why 2,064 of the 16,523 tiles listed in the 47 map `global.cfg` files are missing (2026-11-29; the earlier 11,471 of 16,639 is not reproduced ❓), and whether OMSI tolerates missing tiles. | 🟡 Medium |
 | Q-M10 | A `[spline]` is stored on the tile it starts in but may run on across the tile border: whose terrain must give way under it? | 🟢 Low | ✅ **Resolved for OPTS (2026-10-16):** both. Carving each tile only under its own splines left road surface under the next tile's terrain (Neuenbreid: 286 m of 51 km of road on neighbour tiles covered, against 7 m of 482 km on the splines' own tiles; `spline_terrain_cover` example). Each tile is now also carved under the footprints of its eight neighbours' splines (`opts_bevy::footprint_from_neighbour`, since 2026-10-17 the neighbours' surface ribbons in `carve_terrain`); afterwards 0 m. Registry: MI-0043. |
 
 ---
@@ -296,7 +296,7 @@ Facts marked 📚 come from the OMSI community wiki (`reboot.omsi-webdisk.de`, C
 - **Corpus:** `/…/steamapps/common/OMSI 2/`, entire tree, scanned 2026-10-04.
 - **Files inspected:** `template/map/newmap.map`, `maps/Berlin-Spandau/tile_2402_11279.map`, `tile_2380_11287.map`, `tile_2381_11287.map`, `tile_2383_11286.map`, `tile_2379_11288.map(.terrain)`, `tile_2385_11288.map(.prt, .water)`, several `Chrono/…/tile_*.map` overlays, `Sceneryobjects/Kreuz_MC/model/Einm_erzgebirgs.o3d.hole`, `Sceneryobjects/Buildings_RUE/texture/str_betonplatten.bmp.surf`.
 - **Techniques:** BOM/encoding census; keyword census (counts, files, line counts) over all 13,938 `.map`; `[object]` layout derived from variable-list structure and checked per `[version]` (position of the first texture string); percentile statistics of fields in a 400-file sample; size and header tally of binary companions; BMP header decode.
-- **Not done:** no mutation tests in OMSI; spline/attachment field semantics unresolved.
+- **Not done:** the Open Questions without a ✅ status (Q-M03, Q-M04 in part, Q-M05, Q-M07, Q-M08, Q-M09). The Q-M01 and Q-M02 resolutions cite Mutation Kit 2 without a test ID; see ISS-098.
 
 ---
 

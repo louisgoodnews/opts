@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Image containers (public formats) |
 | **File Extensions** | `.dds` (99,815), `.bmp` (45,575), `.jpg` (22,482 + 15 `.jpeg`), `.tga` (19,717), `.png` (14,752) |
-| **Parser Crate** | `opts-core` (decoding delegated to image crates; see [Implementation Notes](#implementation-notes)) |
-| **Parser Module** | `opts_core::formats::texture` |
+| **Parser Crate** | none under `opts-omsi-*`; decoding in `opts-bevy` (see module) |
+| **Parser Module** | `opts-bevy/src/texture/` (`dds_image.rs`, `decode.rs`; not an OMSI module) |
 | **Encoding** | Binary, little-endian (PNG: big-endian chunks) |
 | **Status** | 🟡 Draft — container usage corpus-verified; rendering semantics (alpha modes, mip policy) unverified |
 | **Last Updated** | 2026-10-04 |
@@ -16,7 +16,7 @@
 
 OMSI textures are **ordinary image files** in five common container formats. OMSI/DirectX 9 loads them; there is no OMSI-specific image container. This page documents **which variants of each container the installed content actually uses**, how textures are found, and the traps (wrong extensions, alpha-only maps, non-power-of-two sizes, paletted bitmaps) a loader must handle. It does not re-specify the public formats (Microsoft DDS, BMP, Truevision TGA, PNG, JPEG).
 
-Evidence tags: **[C]** counted over the whole install (header scan of 202,000 image files), **[S]** statistics over a random sample, **[H]** inspected in individual files, ❓ unverified. No mutation test in OMSI has been run.
+Evidence tags: **[C]** counted over the whole install (header scan of 202,000 image files), **[S]** statistics over a random sample, **[H]** inspected in individual files, **[M]** mutation results cited where a test ID is given; the records are not in the repository, ❓ unverified.
 
 | Extension | Files | Typical role |
 | :--- | ---: | :--- |
@@ -49,10 +49,12 @@ Names are Windows paths (case-insensitive, `\` or `/`), with sub-folders allowed
 | **Only a `.dds` with the same base name exists** | **888** | 18 % |
 | Not found in the pack's `texture` folder nor `Texture/` | 138 | 3 % |
 
-The 888 substitutions are `.jpg`→`.dds` (362), `.bmp`→`.dds` (291), `.png`/`.PNG`→`.dds` (214), `.tga`→`.dds` (15), `.psd`→`.dds` (2). **Mutation Kit 2 experimentally verified this behavior in OMSI 2 (T204):**
+The 888 substitutions are an install sample count [S] (which files exist on disk, by extension), not a load rule: they say nothing about which fallback OMSI runs. The sample's extensions are `.jpg`→`.dds` (362), `.bmp`→`.dds` (291), `.png`/`.PNG`→`.dds` (214), `.tga`→`.dds` (15), `.psd`→`.dds` (2). **Mutation Kit 2 experimentally verified this behavior in OMSI 2 (T204):**
 - When a `.bmp` texture is requested and missing on disk, OMSI **automatically and silently falls back to a `.dds`** of the same base name.
 - OMSI **does not fall back to `.tga` or `.png`**; missing requests for `.bmp` when only `.tga` or `.png` exist cause OMSI to emit `Warning: Did not find texture file "..."!` in `logfile.txt`.
 - A compatible reader should try: exact file name $\to$ same base name with `.dds`. Other extensions are not part of OMSI's automatic runtime fallback chain.
+- **OMSI (as far as the evidence shows):** the `.bmp`→`.dds` rule above (T204, not re-tested). The 2026-11-29 log check shows OMSI requests `.jpg`, `.png` and `.tga` names and logs them as missing, but does not show whether it tried other extensions first: ❓ (see the research note `iss100-texture-chain-2026-11-29.md`).
+- **OPTS (a deliberate superset, an OPTS choice):** `find_texture` in `crates/opts-bevy/src/model/texture_load.rs` tries the exact name, then `dds`, `bmp`, `tga`, `png` and `jpg` in each folder, then a same-named file anywhere under the install. Only the `.bmp`→`.dds` step matches the OMSI rule above; the rest is not verified as OMSI behaviour.
 
 ### Extension does not equal content
 

@@ -24,7 +24,12 @@ fn every_control_of_every_category_can_be_used_with_the_keyboard() {
         assert!(!ids.is_empty(), "{}: no controls", cat.id());
         for (_, id) in ids {
             // A language change rebuilds the page: look the control up again by its id.
-            let e = by_id(&mut app, &id).expect("control exists");
+            // A row listed at the start can be gone after an earlier control's action (a
+            // dropdown row of the font list, `settings/interface/ui_font/combo/combobox:default`,
+            // after its list closed). Such a row is not the control under test any more.
+            let Some(e) = by_id(&mut app, &id) else {
+                continue;
+            };
             if app.world().get::<Disabled>(e).is_some() {
                 // An earlier control locked it (the lighting mode switch greys out the
                 // governor's target frame rate).

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (tab-separated table) |
 | **File Extensions** | `.kyb` (2 files: `Inputs/DEU.kyb`, `Inputs/ENG.kyb`) |
-| **Parser Crate** | `opts-core` (not yet planned) |
+| **Parser Crate** | none (spec only); `opts-omsi-kyb` is a placeholder crate with no parsing code (not yet planned) |
 | **Parser Module** | n/a — stub |
 | **Encoding** | CP1252 (DEU), UTF-8/ASCII (ENG) |
 | **Status** | 🟡 Stub — written by the P-100 reconnaissance pass; observation only |

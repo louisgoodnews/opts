@@ -5863,6 +5863,10 @@ version = "0.1.0"
 [[package]]
 name = "opts-omsi-amf"
 version = "0.1.0"
+dependencies = [
+ "opts-omsi-scan",
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "opts-omsi-binary"
@@ -5912,6 +5916,10 @@ dependencies = [
 [[package]]
 name = "opts-omsi-ocu"
 version = "0.1.0"
+dependencies = [
+ "opts-omsi-scan",
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "opts-omsi-off"
@@ -5924,6 +5932,10 @@ version = "0.1.0"
 [[package]]
 name = "opts-omsi-oop"
 version = "0.1.0"
+dependencies = [
+ "opts-omsi-scan",
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "opts-omsi-rdy"
@@ -5944,6 +5956,11 @@ dependencies = [
 [[package]]
 name = "opts-omsi-rra"
 version = "0.1.0"
+dependencies = [
+ "opts-omsi-binary",
+ "opts-omsi-scan",
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "opts-omsi-scan"

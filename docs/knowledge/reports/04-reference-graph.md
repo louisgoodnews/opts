@@ -208,7 +208,7 @@ graph LR
 | Q-R02 | Why do 63 % of `[matl_bumpmap]` names point at absent files? Is OMSI silently skipping them, or are they resolved by a rule not yet in the spec? | 🔴 High |
 | Q-R03 | Which texture fallbacks does OMSI really run at load time? The spec says only `.bmp` to `.dds`; the code tries five extensions and a global name search. Needs a test with a missing `.tga` and a present `.dds`. | 🟡 Medium |
 | Q-R04 | Does the vehicle's `Sound\` folder ever act as a base for `[sound]` names in OMSI, or are those 3 references errors? | 🟢 Low |
-| Q-R05 | Spec Q-G04 (11,471 of 16,639 tiles) does not match this scan (14,459 of 16,523). Which scope did the spec use? | 🟡 Medium |
+| Q-R05 | Spec Q-G04 (11,471 of 16,639 tiles) does not match this scan (14,459 of 16,523). Which scope did the spec use? Answered in part 2026-11-29 ([report 01, Re-count](01-installation-inventory.md#re-count-2026-11-29-iss-105-iss-107)): this scan's scope is the 47 root `global.cfg` `[map]` records (16,523) and reproduces exactly; no scope tested gives 16,639 or 11,471 on this install. Open: the spec's earlier figure. |
 | Q-R06 | Do the 79 stale `ailists.cfg` vehicle lines cause OMSI to skip the entry, or to fail the group? | 🟡 Medium |
 | Q-R07 | Is `[couple_front]` used by any vehicle outside this install? | 🟢 Low |
 | Q-R08 | Does OMSI accept the leading apostrophe in two `[script]` lines? | 🟢 Low |

@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (plain line list) |
 | **File Extensions** | `.org` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::org` |
+| **Parser Crate** | `opts-omsi-text` |
+| **Parser Module** | `opts_omsi_text::formats::org` |
 | **Encoding** | ASCII / UTF-8 (380 of 385), CP1252 (5) |
 | **Status** | 🟢 Specified |
 | **Last Updated** | 2026-10-06 |

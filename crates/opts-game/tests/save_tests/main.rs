@@ -101,7 +101,7 @@ fn set_session_state(app: &mut App) {
     let mut reg = w.resource_mut::<SessionVehicles>();
     reg.request_spawn(SpawnParams {
         name: "Bus A".into(),
-        bus_file: "/nonexistent/a.bus".into(),
+        bus_file: "a.bus".into(),
         ..Default::default()
     });
 }

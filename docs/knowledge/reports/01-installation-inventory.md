@@ -83,11 +83,11 @@ Counts are files under each folder (recursive). Size is apparent size. Notes des
 | Unit | Count | Rule used |
 | :--- | ---: | :--- |
 | Maps | 47 | folders directly under `maps/`; all 47 hold tile files and a `global.cfg` |
-| Map tile files | 18,307 `.map` | all `.map` files under `maps/` |
+| Map tile files | 18,307 `.map` | all `.map` files under `maps/` (18,309 in the whole install; 2 lie outside `maps/`) |
 | Vehicles (top-level folders) | 545 | folders directly under `Vehicles/`; not all are vehicles (e.g. `Announcements`, AI packs) |
 | Vehicle folders with a `.bus` | 154 of 545 top-level folders | `find Vehicles -name '*.bus'`, first path element |
 | Directories holding a `.bus` | 158 | distinct parent folders |
-| `.bus` files | 1,492 | all `.bus` files |
+| `.bus` files | 1,492 | `Vehicles/` only (`find Vehicles -name '*.bus'`); 1,497 in the whole install (2026-11-29, see Re-count) |
 | Scenery object folders | 3,172 directories with a `.sco` | distinct parent folders of `.sco` files; 204 top-level folders |
 | Splines | 15,825 `.sli` | all `.sli` files under `Splines/` |
 | Timetable files | 12,144 `.ttp`, 1,620 `.ttl`, 7,232 `.ttr` | all files of each extension in the install |
@@ -381,6 +381,50 @@ Files at the install root and install-wide folders that configure, log or instal
 | `plugins/GPM.dll`, `plugins/GPM.opl` | Plug-in library and its variable declaration | The `.dll` is not opened. The `.opl` is covered by [`text/opl.md`](../../src/formats/text/opl.md). |
 | `OmniNavigation/` | Bundled Java navigation companion with its own runtime (JRE, Cygwin DLLs, `version.cfg` reading 1.0.2.0) | Separate program. |
 | `OMSI-Tools/` | Third-party tool suite (installer, updater, Qt-based GUI, texture converter) | Separate program. |
+
+---
+
+## Re-count 2026-11-29 (ISS-105, ISS-107)
+
+**Command.** Read-only. Names, folder paths and the text of `global.cfg` files only; no asset is opened or copied (ADR-0002). Stdlib Python, committed as [`scripts/install_counts.py`](../../../scripts/install_counts.py) (unit tests in `scripts/test_install_counts.py`):
+
+```
+python3 scripts/install_counts.py --install "<OMSI_ROOT>" --tiles --date 2026-11-29
+python3 scripts/install_counts.py --install "<OMSI_ROOT>" --suffix .map --suffix .wav --suffix .sli --suffix .o3d.hole ...
+```
+
+The file figures were produced with the default suffix list (`.bus`, `.osc`, `.wav`, `.rdy`, `.prt`, `.map.prt`, `.terrain`, `.hole`, `.o3d.hole`, `.dat`, `.off`, `.oft`, `.zug`, `.org`, `.cti`, `.hum`, `.otp`, `.sli`, `.surf`, `.rpc`) plus `.map`, `.o3d`, `.sco`, `.ttp`, `.ttl`, `.ttr`, `.cfg`, `.oop`, `.osn`, `.owt`. Definitions: **all** = file name ends with the suffix, case-insensitive; **exact** = ends with the suffix in lower case; symlinks are not followed. "Whole install" is the whole `OMSI 2` tree. Folder splits are made with the same rule on the first path element.
+
+Earlier figures are from the 2026-10-04 inventory and the 2026-11-27 census (this report). A figure is **explained** when a definition or folder scope reproduces it exactly, and **unexplained** (❓) when none tested does. Nothing in a spec was changed where the new count could not be re-run.
+
+| Extension | Earlier figure (source) | Re-count 2026-11-29 | Split of the re-count | Status |
+| :--- | :--- | ---: | :--- | :--- |
+| `.bus` | 1,492 (this report, content table) | 1,497 | `Vehicles/` 1,492; `Sceneryobjects/` 5 | 1,492 explained: `Vehicles/` scope (the content-table row is now labelled that way). 1,485 in 02 unexplained ❓ |
+| `.map` | 18,307 (content table); 18,309 (census) | 18,309 | `maps/` 18,307; 2 outside `maps/` | Explained by folder scope |
+| `.osc` | 5,821 (02, inventory) | 6,200 | `Vehicles/` 4,918; `Sceneryobjects/` 1,262; `Scripts/` 18; `Splines/` 2 | Unexplained ❓ (no folder scope gives 5,821) |
+| `.wav` | 42,375 (`wav.md`, 2026-10-04) | 45,618 | `Vehicles/` 32,430; `TicketPacks/` 12,602; `Sceneryobjects/` 340; `Sounds/` 246 | Unexplained ❓; the `wav.md` tables are not re-run |
+| `.rdy` | 5,590 (`misc-types.md`, inventory) | 8,198 | all in `maps/`: 8,186 `*.map.terrain_0.rdy`, 9 `*.map.terrain_2.rdy`, 3 other names | 8,198 is the census figure (explained, whole install). 5,590 unexplained ❓ |
+| `.prt` | 13,341 (`tiles.md`); 13,344 (inventory) | 16,071 | all in `maps/`; 16,060 are `tile_<x>_<y>.map.prt`; 4,023 of the 16,060 are empty | 16,071 vs 16,060: the 11 non-tile names. 13,341 and 13,344 unexplained ❓ |
+| `.terrain` | 12,273 (`tiles.md`) | 14,974 | `maps/` 14,973; `template/` 1; 14,967 named `tile_<x>_<y>.map.terrain`, all 14,888 bytes | Unexplained ❓; the "all 14,888 bytes" finding holds on the 14,967 |
+| `.hole` / `.o3d.hole` | 147 (`tiles.md`, inventory) | 260 `.hole`; 259 `.o3d.hole` | all in `Sceneryobjects/`; the one plain `.hole` is not `.o3d.hole` | 147 unexplained ❓. The spec's "`.hole` 260" and "`.o3d.hole` 147" are now 260 and 259 |
+| `.dat` | 1 (`dat.md`); 1 (inventory) | 5 | `helper/` 1 (`stars.dat`); `OmniNavigation/` 2 (Java `tzdb.dat`, `public_suffix_list.dat`); `OMSI-Tools/` 2 | Explained: `dat.md` counts OMSI's own catalogue only |
+| `.off` | 5 (`off.md`, inventory) | 7 | `Sceneryobjects/` 5 (`werbungen_originale.off`); `Vehicles/` 2 (`testanstrich.cti.off`) | 5 explained; the 2 `.cti.off` names are not in the 2026-10-04 list. Date of their appearance ❓ |
+| `.oft` | 1,062 (census); 1,061 (Fonts report) | 1,062 | `Fonts/` 1,061; `Addons/` 1 | Explained: 1,061 is `Fonts/` |
+| `.zug` | 268 (census); 245 and 208 (other) | 268 | `Trains/` 246; `Vehicles/` 14; `Splines/` 8 | 246 is `Trains/`. 245 and 208 unexplained ❓ |
+| `.org` | 385 (inventory) | 399 | `Vehicles/` 397; `maps/` 1; `Sceneryobjects/` 1 | Unexplained ❓ |
+| `.cti` | 3,152 (`misc-types.md`); 3,361 (census) | 3,361 | `Vehicles/` 3,237; `Sceneryobjects/` 100; `Humans/` 24 | 3,361 explained; 3,152 unexplained ❓ |
+| `.hum` | 58 (`misc-types.md`); 61 (census) | 61 | `Humans/` 61 | 61 explained; 58 unexplained ❓ |
+| `.otp` | 59 (`misc-types.md`); 56 (other); 67 (census) | 67 | `TicketPacks/` 67 | 67 explained; 59 and 56 unexplained ❓ |
+| `.sli` | 12,382 (`sli.md`); 15,825 (census, `Splines/`) | 16,878 | `Splines/` 15,825; `Sceneryobjects/` 1,052; `helper/` 1 | 15,825 is `Splines/` (explained); 12,382 unexplained ❓ |
+| `.surf` | 1,182 (inventory); 1,280 (`misc-types.md`); 1,631 (census) | 1,631 | `Splines/` 978; `Sceneryobjects/` 647; `Texture/` 6 | 1,631 is the whole install. 1,182 and 1,280 unexplained ❓ |
+| `.rpc` | 77 (inventory); 142 (`misc-types.md`); 143 (census) | 143 | `Vehicles/` 77; `SDK/` 65; `Sceneryobjects/` 1 | Explained: 77 is `Vehicles/`; 142 is `Vehicles/` plus `SDK/` |
+
+**Tile figures (ISS-105).** Two different questions, each with its own count. Both are re-run with `--tiles`; the per-map rows of the output give each map's listed, present, missing and named-elsewhere count.
+
+1. **Presence: which listed tiles are on disk** (the reference scan, [report 04](04-reference-graph.md)). Listed tiles are the `[map]` records (x, y, file) of the 47 root `global.cfg` files, 16,523 in all. A listed tile is **present** when its file exists in the same map folder. Result (2026-11-29): **14,459 of 16,523 present (87.5 %), 2,064 missing.** Exact-case and case-insensitive matching agree (both 14,459). Unique listed files give 14,428 present; the 31 difference is duplicate `[map]` records. Tile files on disk: 15,118 `tile_<x>_<y>.map`, of which 690 are not listed by any `global.cfg`.
+2. **Requirement: which listed tiles OMSI requires** (the wording of spec Q-G04). A file scan cannot show that OMSI needs a tile. The closest proxy is whether a route, timetable or list of the same map names the tile: the script checks every `.ttp`, `.ttl`, `.ttr`, `.txt`, `.cfg`, `.osn`, `.dsc` and `.owt` outside `global*.cfg`. Result: **0 of the 2,064 missing tiles are named**, so no missing tile is shown to be required by a route. Whether any listed tile is required by a route is **❓ open**; it needs an in-game test (remove one missing tile's entry or add its file and see whether the route changes).
+
+**Not reproduced (ISS-105).** The spec figure "11,471 of 16,639 listed tiles present" (`global-cfg.md` Q-G04, `tiles.md` Q-M09) does not match this install on any scope tested: root `global.cfg` (16,523 entries), all `global*.cfg` at any depth (21,197 `[map]` records, most in variant folders), or all `*.cfg` (same). The 36 entries whose coordinates differ from their file name do reproduce (the spec's "36 do not match"), so the parser agrees with the spec on those; the total differs by 116 records. Cause unexplained ❓, possibly an earlier install state.
 
 ---
 

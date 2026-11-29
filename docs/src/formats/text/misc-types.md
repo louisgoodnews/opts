@@ -4,11 +4,11 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based), a few plain lists |
 | **File Extensions** | `.ovh` `.hum` `.cti` `.oft` `.otp` `.owt` `.oop` `.olf` `.ocu` `.zug` `.amf` `.rdy` `.aod` `.bu` `.rra` … |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::{ovh, hum, cti, oft, otp, owt, oop, olf, ocu, zug, amf}` |
+| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114), `opts-omsi-olf` (`.olf`, ISS-115), `opts-omsi-ocu` (`.ocu`, ISS-112), `opts-omsi-rra` (`.rra`, ISS-111), `opts-omsi-amf` (`.amf`, ISS-113), `opts-omsi-rdy` (`.rdy`, ISS-110) |
+| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`), `opts_omsi_ocu::parse` (`.ocu`), `opts_omsi_rra::parse` (`.rra`), `opts_omsi_amf::parse` (`.amf`), `opts_omsi_rdy::parse` (`.rdy`); `.ovh`: none (spec only) |
 | **Encoding** | CP1252 mostly; UTF-8, UTF-8+BOM and UTF-16LE occur — detect per file |
-| **Status** | 🟡 Draft — structure corpus-verified; value meanings partly unverified |
-| **Last Updated** | 2026-10-07 |
+| **Status** | 🟡 Draft — structure corpus-verified (`.rra` 2026-11-29: three families, reader in `opts-omsi-rra`); value meanings partly unverified |
+| **Last Updated** | 2026-11-29 |
 
 ---
 
@@ -19,19 +19,20 @@ This page covers the extension-based types found in the install that have no pag
 | Type | Files | Role | Section |
 | :--- | ---: | :--- | :--- |
 | `.ovh` | 1,061 | Co-equal vehicle definition for AI / rail / air / non-player vehicles (same grammar as [`.bus`](vehicles/bus.md)) | [.ovh](#ovh) |
-| `.hum` | 58 | Pedestrian / driver definition | [.hum](#hum) |
-| `.cti` | 3,152 | Texture-change items (liveries, ads, destinations) | [.cti](#cti) |
+| `.hum` | 61 (2026-11-29; 58 earlier ❓) | Pedestrian / driver definition | [.hum](#hum) |
+| `.cti` | 3,361 (2026-11-29; 3,152 earlier ❓) | Texture-change items (liveries, ads, destinations) | [.cti](#cti) |
 | `.oft` | 1,056 | Bitmap font | [.oft](#oft) |
-| `.otp` | 59 | Ticket pack | [.otp](#otp) |
+| `.otp` | 67 (2026-11-29; 59 earlier ❓) | Ticket pack | [.otp](#otp) |
 | `.owt` | 80 | Weather preset | [.owt](#owt) |
 | `.oop` | 75 | Option preset | [.oop](#oop) |
 | `.olf` | 42 | Language string table | [.olf](#olf) |
 | `.ocu` | 9 | Vehicle-use rules per line | [.ocu](#ocu) |
-| `.zug` | 208 | Train consist | [.zug](#zug) |
-| `.amf` | 22 | Add-on manifest | [.amf](#amf) |
-| `.rdy` | 5,590 | **Terrain mesh in `.o3d` format** (cache) | [.rdy](#rdy) |
+| `.zug` | 268 (2026-11-29; 208 earlier ❓) | Train consist | [.zug](#zug) |
+| `.amf` | 43 (2026-11-27 inventory; 22 earlier ❓) | Add-on manifest | [.amf](#amf) |
+| `.rdy` | 8,198 (2026-11-29; 5,590 earlier ❓) | **Terrain mesh in `.o3d` format** (cache) | [.rdy](#rdy) |
 | `.aod`, `.bu`, `.org` backup copies | 24 / 1,031 / 1 | Backups of tiles / `.sco` / `.ttl` | [backups](#backup-copies) |
-| `.rra`, `.surf` | 36 / 1,280 | BMP images beside textures | [images](#image-and-authoring-files) |
+| `.rra` | 74 [C] (2026-11-29; 36 earlier ❓) | Three families: BMP, keyword text, OLE2 | [images](#image-and-authoring-files) |
+| `.surf` | 1,631 (2026-11-29; 1,280 earlier ❓) | BMP images beside textures | [images](#image-and-authoring-files) |
 | `.pdn`, `.sfk`, `.rpc`, `.blend`, … | | Authoring-tool files | [images](#image-and-authoring-files) |
 
 Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in files, ❓ unverified. No mutation tests in OMSI have been run.
@@ -79,7 +80,7 @@ Keywords such as `[model]`, `[sound]`, `[paths]`, `[passengercabin]`, `[varnamel
 
 ### `.hum`
 
-Human definition (58 files, `Humans/…`).
+Human definition (61 files on 2026-11-29, `Humans/…`; 58 earlier ❓).
 
 | Keyword | Lines | Meaning |
 | :--- | ---: | :--- |
@@ -117,7 +118,7 @@ Used by `[newfont]` in `.sco` and by text textures. [C]
 
 ### `.otp`
 
-Ticket pack (59 files). Text describing ticket types and passenger buying behaviour; the tutorial is in German.
+Ticket pack (67 files on 2026-11-29; 59 earlier ❓). Text describing ticket types and passenger buying behaviour; the tutorial is in German.
 
 | Keyword | Lines | Uses | Meaning |
 | :--- | ---: | ---: | :--- |
@@ -132,25 +133,60 @@ Weather preset (84 files in the install: 9 in `Weather/`, the rest the scenarios
 
 ### `.oop`
 
-Option preset (75 files, `option_presets/…`, e.g. `PC 2006.oop`). Keyword per setting with 0–1 values, under comment banners: `[last_map]`, `[last_driver]`, `[currWeather_ICAO]`, `[driverview_smooth]`, `[driverview_moving]`, `[no_collision_terrain]`, `[ticketselling]`, `[see_own_driver]`, `[language]`, `[performance_realreflexions]`, `[performance_reflTexSize]`, `[no_stencilbuffer]`, `[no_humans_on_rain_refl]`, `[shadow_stencil]`, `[performance_tiledistmax]`, `[performance_maxObjDist]`, `[performance_minObjSize]`, `[performance_minObjSizeRefl]`, `[maxcomplexity]`, `[maxcomplexity_map]`, `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`, `[maxFPS]`, `[texture]`, `[texture_uselow]`, `[texmemlimit]`, `[smokesystems]`, `[sound_maxcount]`, `[sound_vol_master]`, `[sound_stereo]`, `[sound_doppler]`, `[gamectrleron]`, `[AIMaxCountRandom]`, `[AIMaxCountParked]`, `[AIPassFactor]`, `[AIMaxCountScheduled]`, `[AIPriorityScheduled]`, `[useLowAIList]`. Bare keywords are boolean flags. Not needed to render; OPTS can ignore.
+Option preset (75 files, `option_presets/…`). **Status 🟡 draft.** Reader: `opts-omsi-oop`, `opts_omsi_oop::parse(&[u8]) -> Result<OopFile, OopError>` (ISS-114; all 75 installed files parse without error). Structure evidence [C], counted 2026-11-29 by script, no content kept:
+
+- **Encoding:** 75/75 without BOM; CRLF line ends in 75/75; 74 pure ASCII, 1 with one non-ASCII byte that decodes as CP1252 (not UTF-8). 69 end in CRLF, 6 have no final line break.
+- **Size:** 1,243 / 1,578 / 1,773 bytes (min / median / max); 127–169 lines per file.
+- **Header:** the first 8 bytes are identical in 75/75 files (a banner comment line, `20 47 45 4E 45 52 41 4C`).
+- **Blocks:** 3,408 keyword blocks (37–53 per file); 68 distinct keywords; no keyword occurs twice in one file.
+- **Values per block:** 0 = 902, 1 = 2,061, 2 = 295 (`[texture]`, `[texfilter]` (70 files), `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`), 4 = 75 (`[smokesystems]`), 9 = 75 (`[AIMaxCountRandom]`). The earlier "0–1 values" was wrong: a block holds 0 to 9 value lines.
+- **Value lines:** 3,626 in total: integer 2,305, decimal 675, text 444, path-like (`\` or `/`) 198, other 4. No tab-separated value; no value starts with `#` or `//`.
+- **Comments:** 515 indented lines; they are not values.
+
+The reader types each value by its shape (`OopValue::Integer`, `Decimal`, `Text`) and keeps the keyword names in lower case with their line number. **Meaning of the keywords and values is ❓ unverified**; name them by key, not by a guessed field. Keyword names, as seen in the earlier reading of the spec (meanings ❓):
+
+`[last_map]`, `[last_driver]`, `[currWeather_ICAO]`, `[driverview_smooth]`, `[driverview_moving]`, `[no_collision_terrain]`, `[ticketselling]`, `[see_own_driver]`, `[language]`, `[performance_realreflexions]`, `[performance_reflTexSize]`, `[no_stencilbuffer]`, `[no_humans_on_rain_refl]`, `[shadow_stencil]`, `[performance_tiledistmax]`, `[performance_maxObjDist]`, `[performance_minObjSize]`, `[performance_minObjSizeRefl]`, `[maxcomplexity]`, `[maxcomplexity_map]`, `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`, `[maxFPS]`, `[texture]`, `[texture_uselow]`, `[texmemlimit]`, `[smokesystems]`, `[sound_maxcount]`, `[sound_vol_master]`, `[sound_stereo]`, `[sound_doppler]`, `[gamectrleron]`, `[AIMaxCountRandom]`, `[AIMaxCountParked]`, `[AIPassFactor]`, `[AIMaxCountScheduled]`, `[AIPriorityScheduled]`, `[useLowAIList]`. Bare keywords (0 values) are read as boolean flags ❓ (34 keywords have 0 values in at least one file). Not needed to render; OPTS can ignore.
 
 ### `.olf`
 
-Language string table (42 files, `Languages/…`; 21 UTF-16LE, 14 CP1252, 7 UTF-8). **Not keyword based:** line 1 is the language code (`DEU`), then one entry per line `<key><TAB><text>` (`DG_Cancel<TAB>Abbrechen`). 446 lines in `DEU_basic.olf`. [H]
+Language string table (42 files in `Languages/…`). Status 🟡 draft: structure from the install by observation; meanings ❓. **Parser:** `opts-omsi-olf`, `opts_omsi_olf::parse(&[u8]) -> Result<OlfFile, OlfError>` (text decoding: `decode_text`). Not keyword based: there are no `[keyword]` lines, so `opts-omsi-scan` does not apply.
+
+| Property | Observed | Evidence |
+| :--- | :--- | :--- |
+| Size | 88 B min, 6.0 KB median, 44.1 KB max | [C] `stat` over 42 files |
+| Encoding | 21 UTF-16LE with BOM `FF FE`; 14 CP1252 and 7 UTF-8, both without BOM | [C] BOM and strict UTF-8 check over 42 files |
+| Line ending | CRLF in all 42 | [C] |
+| Lines per file | 3 min, 74 median, 926 max (CRLF split) | [C] |
+| Header | First non-comment line: a three-letter upper-case code (`DEU`, `ENG`, `FRA`, `HUN`, `POL` seen), then TAB and 0–2 further fields. Fields after the code: 0 in 5 files, 1 in 34, 2 in 1 (40 parsed files). The meaning of the extra fields ❓ | [C] `opts-omsi-olf` census, 40 parsed files |
+| Comment | Line starting with an apostrophe; ignored. ❓ Whether the game ignores them too is not verified | [C] 209 such lines in 42 files |
+| Row | `<key>` TAB `<value>` [TAB `<value>` …]. The key is the first field, the values are the rest. 3 rows in the 40 parsed files have no TAB at all (❓ meaning) | [C] 4,074 rows in 40 parsed files |
+| Key-less row | A line starting with TAB (empty key): 897 lines, all in the 2 unparsed files. ❓ | [C] |
+| Unparsed | 2 files (of 42) have no language-code header: after a comment block the first content line has no TAB and separates words with `:`-like punctuation ❓. The reader returns `MissingLanguageCode` for them. Format variant ❓, not yet decoded | [C] |
+
+Census command: a temporary test that called `opts_omsi_olf::parse` over every `.olf` file under the install (not committed); the per-line counts were taken with a short script over the same files. Synthetic fixtures for the reader are in `crates/opts-omsi-olf/tests/reader.rs`.
 
 ### `.ocu`
 
-"Car use" rules per line (9 files, `maps/<Map>/car_use/`) — which vehicles/tours may run:
+| Metadata | Value |
+| :--- | :--- |
+| **Status** | 🟡 Draft: structure observed on all 9 files (2026-11-29); the reader parses all 9 |
+| **Parser** | `opts_omsi_ocu::parse` (crate `opts-omsi-ocu`, ISS-112), keyword-block, built on `opts-omsi-scan` |
+
+"Car use" rules per line (9 files, `maps/<Map>/car_use/`) — which vehicles/tours may run.
+
+Structure [C]: keyword-block text, CRLF, ASCII only; 8 of 9 files end with a line break. Every list keyword is closed by `[end]` on the next line. Counts by block: `[valid]` 9 (2 dates each), `[line]` 9 (7 numeric, 2 text), `[number_tour]` 1 (6 rows), `[type_tour]` 1 (1 row), `[types_prefered]` 4 (a decimal factor line, then 10 files each), `[onlytypes]` 4 (2 to 4 files each). Row shapes: `[number_tour]` rows are a numeric fleet number, a tab, and text; `[type_tour]` rows are a text field, a tab, and text ❓.
 
 | Keyword | Lines | Meaning |
 | :--- | ---: | :--- |
 | `[valid]` | 2 | First and last date `yyyymmdd`. |
 | `[line]` | 1 | Line name (`92`). |
 | `[number_tour]` | list | Rows `<fleet number><TAB><tour name>` up to `[end]` (`3010<TAB>Mo-Fr 1`). |
-| `[type_tour]` | list | Same with vehicle types. ❓ |
-| `[types_prefered]` | 1 + N | Preference factor (`0.9`) then N vehicle files. |
-| `[onlytypes]` | 2–4 | Restricts to the listed types. |
+| `[type_tour]` | list | Rows `<text><TAB><tour name>` up to `[end]`; the first field's meaning ❓. |
+| `[types_prefered]` | 1 + N | Preference factor (`0.9`) then N vehicle files. The factor's effect ❓. |
+| `[onlytypes]` | 2–4 | Restricts to the listed types (vehicle files). |
 | `[end]` | 0 | Terminates a list. |
+
+Reader: `opts_omsi_ocu::parse` returns `OcuFile` with typed `valid`, `line`, `number_tours`, `type_tours`, `types_preferred`, `only_types` and every block in `blocks`. Errors: encoding (UTF-16 mark, NUL), unterminated keyword line, list without `[end]`, malformed value. Check: the 9 installed files parse without error (census with `parse` over the install, 2026-11-29: 9 ok, 0 err). Shape counts came from a throwaway script over the install; no content is quoted here.
 
 ### `.zug`
 
@@ -158,31 +194,24 @@ Train consist: pairs of a vehicle file and `0`/`1` (orientation). Specified on i
 
 ### `.amf`
 
-Add-on manifest (22 files): `KEY=value` header lines (`ID=27476`, `MAJOR=1`, `MINOR=1`, `REVISION=0`, `BETA=False`), then `[requires]`…`[requires_end]` (add-on IDs needed) and `[uninstall]`…`[uninstall_end]` (list of installed files, backslash paths with leading `\`), optionally `[feedback]`. Used by the OMSI add-on installer; not needed at run time. [H]
+**Status: 🟡 draft (ISS-113).** Reader: `opts_omsi_amf::parse` in `opts-omsi-amf`. Structure evidence [C], from the 43 files of the 2026-11-27 inventory (the 22 of the earlier count is stale ❓). Measured by a parse of every installed file (no output of content): 43 of 43 parse without error.
+
+Encoding and layout [C]: all 43 files are CRLF, end with a line break, and have no BOM. 40 are pure ASCII; 3 hold bytes that decode as CP1252. No file is UTF-16. Sizes run from 89 to 5,956 bytes (45,858 in total). Lines are key/value, keyword blocks or plain list lines; no binary content.
+
+Layout, in this order:
+
+1. A header of `KEY=value` lines before any keyword. The five keys occur in all 43 files: `ID` (a whole number), `MAJOR`, `MINOR`, `REVISION` (whole numbers; seven `MAJOR` and eight `MINOR` values carry a trailing space) and `BETA` (`True` in 3 files, `False` in 40).
+2. `[requires]` … `[requires_end]`, optional: 41 files. Plain lines (add-on IDs ❓); 2 lines in total across the install.
+3. `[uninstall]` … `[uninstall_end]`, in all 43 files: 860 backslash-led paths in total (installed files).
+4. `[feedback]`, optional: 11 files. Free text with **no** end marker; it runs to the next keyword or the end of the file. Its lines are author notes; the content is not recorded here.
+
+The section order is `[requires]`, `[feedback]`, `[uninstall]` (11 files) or `[requires]`, `[uninstall]` (30) or `[uninstall]` alone (2). No other keyword occurs. Used by the OMSI add-on installer; not needed at run time. [H]
+
+Parser: `opts-omsi-amf`. The header is read by the crate (the scanner ignores lines before the first keyword); the blocks come from `opts-omsi-scan`. Open ❓: what `ID` and the version numbers mean to the installer; what the `[requires]` IDs name; whether the scanner's drop of `//` and `#` lines loses feedback text (not measured).
 
 ### `.rdy`
 
-**Status:** ✅ read (2026-11-29). **Parser:** crate `opts-omsi-rdy`, function `opts_omsi_rdy::parse` (returns `RdyMesh`, the `.o3d` mesh type; errors are `RdyParseError`). It delegates to the `.o3d` reader `opts_omsi_binary::formats::o3d::parse`.
-
-**5,590** files named `tile_<x>_<y>.map.terrain_0.rdy` (5,581) or `…_2.rdy` (9) — the 2026-11-27 inventory count. Each is a valid **[`.o3d`](../binary/o3d.md)** mesh: header `84 19 07 01` (5,089) or `84 19 05 01` (501), then 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2), one empty material and 32-bit indices. All 5,590 parse to EOF with the `.o3d` layout. They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C] (This also confirms the 32-bit-index flag on v5 headers.)
-
-**Re-count (2026-11-29, ISS-110 stage 1), counts and sizes only:**
-
-| Measure | Value | Evidence |
-| :--- | :--- | :--- |
-| `.rdy` files in the installation | **8,198** (8,186 named `tile_*.map.terrain_0.rdy`, 12 other) | [C] |
-| Header `84 19 07 01` / `84 19 05 01` / `84 19 06 01` | 7,403 / 794 / 1 | [C] first 4 bytes of every file |
-| File size | min 202,243, median 220,003, max 351,567 bytes | [C] |
-| `.o3d` files for comparison | 174,722; median 5,217 bytes | [C] |
-| Parsed by `opts-omsi-rdy::parse` | **8,197 of 8,198**; the 1 failure is `UnsupportedVersion(6)` (header `84 19 06 01`) | [C] |
-| Parsed mesh shapes | 3,721 vertices / 7,200 triangles for 7,753 files (the plain grid); 444 files have other counts (3,724 … 3,903 vertices) | [C] |
-| Parsed `encryption_key` | `Some(0)` for all 8,197 (stamp `00 00 00 00`); `exact_decoded` false for all | [C] ❓ see below |
-
-The count differs from the 5,590 above: the installation now holds 8,198 `.rdy` files, and the header split is 7,403 v7 / 794 v5 (the 5,089 / 501 split is the older count). ❓ Whether the 2026-11-27 inventory and this re-count see the same set of files is not checked.
-
-❓ The `.o3d` reader reads a stamp of `0xFFFF_FFFF` as "plain" and any other stamp as a per-file key. The `.rdy` files have stamp `0`, so the reader reports a key for them. Whether OMSI treats `0` as a key for `.rdy` is not verified; `opts-omsi-rdy` does not call `exact::decode`, so it does not matter for the parse.
-
-❓ The one version-6 file is not parsed: no layout for version 6 is documented in [`o3d.md`](../binary/o3d.md) ("supported set" 1, 3, 4, 5, 7).
+**8,186** files named `tile_<x>_<y>.map.terrain_0.rdy` (2026-11-29; 5,581 earlier ❓) or `…_2.rdy` (9), and 3 further `.rdy` names; the 8,198 are all under `maps/`. Each is a valid **[`.o3d`](../binary/o3d.md)** mesh: header `84 19 07 01` (5,089) or `84 19 05 01` (501), then 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2), one empty material and 32-bit indices. All 5,590 parse to EOF with the `.o3d` layout. They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C] (This also confirms the 32-bit-index flag on v5 headers.)
 
 **Correction (2026-10-26, Winsenburg):** not every cache is the plain grid. The header has four more bytes before the `0x17` chunk (`84 19 05 01 00 00 00 00`), and 103 of Winsenburg's 292 caches hold more vertices (3,744 … 4,809) and other triangle counts (6,667 … 7,183): the terrain **shaped to the tile's `[spline_terrain_align]` splines**, re-meshed along their `[heightprofile]` strips (87 % of those tiles have aligned splines, the plain ones none). Vertices are `(x, height, y)` in tile metres. OPTS does the shaping itself ([terrain carving §10](../../architecture/terrain-carving.md#10-terrain-aligned-to-splines-2026-10-26)); 52 Winsenburg tiles have no cache.
 
@@ -201,10 +230,10 @@ Backups should be ignored by loaders.
 
 | Extension | Files | What it is |
 | :--- | ---: | :--- |
-| `.rra`, `.surf` | 36 / 1,280 | **Windows BMP** images (header `BM`, mostly 24/32 bit). `.rra` sits in texture folders next to textures; `.surf` next to a texture of the same name (`str_betonplatten.bmp.surf`). A few `.rra` files hold `[surface]` text instead. Purpose ❓ (likely derived surface/grip data). |
-| `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
+| `.rra` | 74 [C] | Three families, told apart by the first bytes. **37 Windows bitmaps** (`BM`, 24 bit, 40-byte info header, pixel data at byte 54, file-size field equal to the file length) [C]. **33 keyword-text files** (UTF-8, CRLF) [C]: indented comment lines, then one `[surface]` keyword with one integer value line (21 files value 6, 12 files value 8) [C]; the meaning of the value ❓. **4 OLE2 compound files** (signature `D0 CF 11 E0`, 512-byte sectors) [C]: recognised, not read; no structure established ❓. Parser: `opts-omsi-rra`, `opts_omsi_rra::parse`, returning `RraFile::{Surface, Bitmap}` or `RraError::Unsupported` for the OLE2 files. Count: `find <install> -iname '*.rra' \| wc -l` (74; the earlier 36 matched one of two texture folders that hold 36 files each). `.rra` sits in texture folders next to textures. Purpose of the files ❓ (likely derived surface data). |
+| `.surf` | 1,631 | **Windows BMP** images beside textures. `.surf` sits next to a texture of the same name (`str_betonplatten.bmp.surf`). Purpose ❓ (likely derived surface/grip data). || `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
 | `.sfk` | 35 | **Sound Forge peak files** (`SFPK` header). Not loaded. |
-| `.rpc` | 142 | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
+| `.rpc` | 143 (2026-11-29; 142 is Vehicles and SDK only) | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
 | `.blend`, `.xcf`, `.psd`, `.psp`, `.3ds`, `.obj`, `.mtl`, `.tif` | | Modelling/graphics sources. Not loaded. |
 
 ---
@@ -271,7 +300,7 @@ Facts marked 📚 come from the OMSI community wiki (`reboot.omsi-webdisk.de`, C
 - **Community cross-check (M-0006, 2026-10-04):** wiki pages `122-zugverkehr-in-omsi-2`, `141-ki-menschen`, `75-fahrkarten`, `18-auskommentieren`; corpus location tally of `.zug` and apostrophe-led line tally.
 - **Corpus:** `/…/steamapps/common/OMSI 2/`, entire tree, scanned 2026-10-04.
 - **Files inspected** (relative to the install): `Humans/aXYZ/man01.hum`, `TicketPacks/Berlin_1/Berlin_1.otp`, `laststn.osn.owt`, `option_presets/PC 2006.oop`, `Splines/DUS_BR422.zug`, `maps/Berlin-Spandau/car_use/{A_92_19890106,C_Behindertengerecht_145}.ocu`, `Sceneryobjects/ADDON_Gladbeck_Yufa/conti1.amf`, `Addons/Thueringer_Wald/Sonstiges/DIN_Narrow.oft`, `Humans/aXYZ/texture/CGirl0002/texvarianten.cti`, `Vehicles/MAN_NL_NG/Texture/Werbung_EN92/HVL.cti`, `Languages/DEU_basic.olf`, `Sceneryobjects/HB_76_Objekte/Baustelle/LKW_Kipper.ovh`, `maps/Berlin-Spandau/tile_2383_11285.map.terrain_0.rdy`.
-- **Techniques:** per-extension survey (count, size range, encoding, binary-vs-text), keyword census (files per keyword, parameter-line counts) for each text type, header decode for binary types, parse of all 5,590 `.rdy` with the `.o3d` walker (all pass).
+- **Techniques:** per-extension survey (count, size range, encoding, binary-vs-text), keyword census (files per keyword, parameter-line counts) for each text type, header decode for binary types, parse of all 5,590 `.rdy` (the 2026-10-04 set, not re-run ❓) with the `.o3d` walker (all pass).
 - **Not done:** no mutation tests; `.hum`/`.owt`/`.otp` values not exercised in OMSI.
 
 ---

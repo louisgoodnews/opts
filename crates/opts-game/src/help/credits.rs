@@ -39,7 +39,11 @@ pub(super) fn spawn_credits(parent: &mut ChildSpawnerCommands) {
         ForegroundRole(ColorRole::Primary),
     ));
     body(parent, keys::HELP_CREDITS_LICENCE, ColorRole::OnSurface);
-    body(parent, keys::HELP_CREDITS_SCOPE, ColorRole::OnSurfaceVariant);
+    body(
+        parent,
+        keys::HELP_CREDITS_SCOPE,
+        ColorRole::OnSurfaceVariant,
+    );
     body(
         parent,
         keys::HELP_CREDITS_LICENCE_FILES,
@@ -65,6 +69,7 @@ pub(super) fn spawn_credits(parent: &mut ChildSpawnerCommands) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::help::HelpTab;
 
     #[test]
     fn every_third_party_component_has_one_line_with_its_licence() {

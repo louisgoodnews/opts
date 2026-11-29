@@ -75,8 +75,29 @@ pub struct SimulationLoadState {
 
 impl opts_bevy::bevy::ecs::component::Component for SimulationLoadState {
     const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
-        opts_bevy::bevy::ecs::component::StorageType::Table;
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
     type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    // As `#[derive(Resource)]` generated: the resource's component id, and the `IsResource`
+    // marker that Bevy 0.20 requires on the entity holding each resource.
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        let resource_component_id = if let Some(id) = required_components
+            .components_registrator()
+            .component_id::<SimulationLoadState>()
+        {
+            id
+        } else {
+            required_components
+                .components_registrator()
+                .register_component::<SimulationLoadState>()
+        };
+        required_components.register_required::<opts_bevy::bevy::ecs::resource::IsResource>(
+            move || opts_bevy::bevy::ecs::resource::IsResource::new(resource_component_id),
+        );
+    }
 }
 
 impl opts_bevy::bevy::ecs::resource::Resource for SimulationLoadState {}
@@ -119,8 +140,29 @@ pub struct InGameSessionInfo {
 
 impl opts_bevy::bevy::ecs::component::Component for InGameSessionInfo {
     const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
-        opts_bevy::bevy::ecs::component::StorageType::Table;
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
     type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    // As `#[derive(Resource)]` generated: the resource's component id, and the `IsResource`
+    // marker that Bevy 0.20 requires on the entity holding each resource.
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        let resource_component_id = if let Some(id) = required_components
+            .components_registrator()
+            .component_id::<InGameSessionInfo>()
+        {
+            id
+        } else {
+            required_components
+                .components_registrator()
+                .register_component::<InGameSessionInfo>()
+        };
+        required_components.register_required::<opts_bevy::bevy::ecs::resource::IsResource>(
+            move || opts_bevy::bevy::ecs::resource::IsResource::new(resource_component_id),
+        );
+    }
 }
 
 impl opts_bevy::bevy::ecs::resource::Resource for InGameSessionInfo {}
