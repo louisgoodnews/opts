@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Mechanism spanning text files (`model.cfg` / `.sco` hooks, `.cti` presets) |
 | **File Extensions** | `.cti` (3,152), `.rpc` (142), template bitmaps |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::repaint` |
+| **Parser Crate** | `opts-repaints` |
+| **Parser Module** | `opts_repaints` (crate root: `discover`, `vehicle_repaints`, `family_folder`) |
 | **Encoding** | CP1252 / UTF-8 (per file) |
 | **Status** | 🟡 Draft — chain verified against the corpus; selection behaviour unverified |
 | **Last Updated** | 2026-10-04 |

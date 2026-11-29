@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Image containers (public formats) |
 | **File Extensions** | `.dds` (99,815), `.bmp` (45,575), `.jpg` (22,482 + 15 `.jpeg`), `.tga` (19,717), `.png` (14,752) |
-| **Parser Crate** | `opts-core` (decoding delegated to image crates; see [Implementation Notes](#implementation-notes)) |
-| **Parser Module** | `opts_core::formats::texture` |
+| **Parser Crate** | none under `opts-omsi-*`; decoding in `opts-bevy` (see module) |
+| **Parser Module** | `opts-bevy/src/texture/` (`dds_image.rs`, `decode.rs`; not an OMSI module) |
 | **Encoding** | Binary, little-endian (PNG: big-endian chunks) |
 | **Status** | 🟡 Draft — container usage corpus-verified; rendering semantics (alpha modes, mip policy) unverified |
 | **Last Updated** | 2026-10-04 |

@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.sco` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::sco` |
+| **Parser Crate** | `opts-omsi-scenery` |
+| **Parser Module** | `opts_omsi_scenery::formats::scenery::sco` |
 | **Encoding** | Windows-1252 (CP1252); a few files are UTF-8 (see [Encoding](#-encoding)) |
 | **Status** | 🟢 Specified |
 | **Last Updated** | 2026-10-07 |

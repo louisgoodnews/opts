@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based), a few plain lists |
 | **File Extensions** | `.ovh` `.hum` `.cti` `.oft` `.otp` `.owt` `.oop` `.olf` `.ocu` `.zug` `.amf` `.rdy` `.aod` `.bu` `.rra` … |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::{ovh, hum, cti, oft, otp, owt, oop, olf, ocu, zug, amf}` |
+| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`; placeholders `opts-omsi-oop`, `opts-omsi-olf`, `opts-omsi-ocu`, `opts-omsi-amf` (no parser) |
+| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`; `.ovh`: none (spec only) |
 | **Encoding** | CP1252 mostly; UTF-8, UTF-8+BOM and UTF-16LE occur — detect per file |
 | **Status** | 🟡 Draft — structure corpus-verified; value meanings partly unverified |
 | **Last Updated** | 2026-10-07 |

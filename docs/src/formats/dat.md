@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (tab-separated table) |
 | **File Extensions** | `.dat` (1 file in the installation) |
-| **Parser Crate** | `opts-core` (not yet planned) |
+| **Parser Crate** | none (spec only); `opts-omsi-dat` is a placeholder crate with no parsing code (not yet planned) |
 | **Parser Module** | n/a — stub |
 | **Encoding** | ASCII, LF |
 | **Status** | 🟡 Stub — written by the P-100 reconnaissance pass; observation only |

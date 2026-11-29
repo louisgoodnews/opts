@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text with binary prefix per line |
 | **File Extensions** | `.kennz` (2 files: `Vehicles/VA_Motorrad_Wien_1/Honda.kennz`, `Vehicles/VA_Motorrad_Wien_2/Honda.kennz`) |
-| **Parser Crate** | `opts-core` (not yet planned) |
+| **Parser Crate** | none (spec only); `opts-omsi-kennz` is a placeholder crate with no parsing code (not yet planned) |
 | **Parser Module** | n/a — stub |
 | **Encoding** | CP1252-like bytes |
 | **Status** | 🟡 Stub — written by the P-100 reconnaissance pass; observation only |

@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.sco`, `.sli` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::sco`, `opts_core::formats::sli` |
+| **Parser Crate** | `opts-omsi-scenery` |
+| **Parser Module** | `opts_omsi_scenery::formats::scenery::sco`, `opts_omsi_scenery::formats::scenery::sli` |
 | **Encoding** | CP1252 / UTF-8 mix (see below) |
 | **Status** | 🟡 Draft — addendum to [`sco.md`](sco.md) and [`sli.md`](sli.md) |
 | **Last Updated** | 2026-10-04 |

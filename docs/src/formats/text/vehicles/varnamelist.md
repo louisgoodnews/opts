@@ -5,8 +5,8 @@
 | **Format Family** | Text (line-based, positional) |
 | **File Extensions** | `.txt` (by convention `*_varlist.txt`, `*_stringvarlist.txt`) |
 | **Referenced By** | `.bus` via `[varnamelist]` and `[stringvarnamelist]` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::varnamelist` |
+| **Parser Crate** | `opts-omsi-text` |
+| **Parser Module** | `opts_omsi_text::formats::varlist` |
 | **Encoding** | Windows-1252 (CP1252), CRLF line endings |
 | **Status** | 🟢 Specified |
 | **Last Updated** | 2026-10-07 |

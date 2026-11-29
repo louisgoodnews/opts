@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Compatibility notes (no OMSI file format) |
 | **External Standard** | GTFS, the General Transit Feed Specification (`stops.txt`, `routes.txt`, `trips.txt`, `stop_times.txt`, `calendar.txt`, `shapes.txt`, `agency.txt`) |
-| **Parser Crate** | none; a future exporter or importer would live in `opts-core` beside the timetable parser |
+| **Parser Crate** | none; a future exporter or importer would live in `opts-omsi-timetable` beside the timetable parser |
 | **Status** | 🟡 Draft — mapping from the OMSI timetable specs; the GTFS field list is **not verified** against the current GTFS reference in this session |
 | **Milestone** | [M-0004](../../roadmap/phase-1/M-0004.md) (the last open deliverable, low priority, "Long-term integration target") |
 | **Last Updated** | 2026-11-14 |

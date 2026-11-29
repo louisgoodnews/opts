@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based, editor-written) |
 | **File Extensions / Names** | `.ttl`, `.ttp`, `.ttr`; `Chrono.cfg`, `Busstops.cfg`, `StnLinks.cfg`, `timeline.prt.cfg` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::map::timetable` |
+| **Parser Crate** | `opts-omsi-timetable` |
+| **Parser Module** | `opts_omsi_timetable` (crate root) |
 | **Encoding** | UTF-8/ASCII (≈ 95 %), CP1252 (rest) — detect per file |
 | **Status** | 🟡 Draft — structure corpus-verified; field meanings mostly unverified |
 | **Last Updated** | 2026-10-04 |

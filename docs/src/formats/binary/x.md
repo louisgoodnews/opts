@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (mostly) / Binary (rare) |
 | **File Extensions** | `.x`, `.X` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::x` |
+| **Parser Crate** | `opts-omsi-binary` |
+| **Parser Module** | `opts_omsi_binary::formats::x` |
 | **Encoding** | ASCII / Windows-1252 text, `CRLF` line endings (8,018 of 8,103 text files) |
 | **Status** | 🟢 Specified — DirectX text structure verified; OMSI runtime behaviours confirmed by mutation testing in OMSI |
 | **Last Updated** | 2026-10-05 |

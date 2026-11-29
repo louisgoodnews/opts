@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Names** | `global.cfg` (one per map folder), `laststn.osn` / `*.osn` (saved situation), `*.dsc` (localised descriptions) |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::map::global` |
+| **Parser Crate** | `opts-omsi-map` |
+| **Parser Module** | `opts_omsi_map::formats::map::{global, osn}` |
 | **Encoding** | **UTF-16LE with BOM** (most `global.cfg`, all `laststn.osn`), also UTF-8, UTF-8 + BOM, CP1252 — detect per file |
 | **Status** | 🟡 Draft — structure corpus-verified; value meanings partly unverified |
 | **Last Updated** | 2026-10-04 |

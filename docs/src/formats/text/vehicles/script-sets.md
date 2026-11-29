@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Convention / architecture (text files) |
 | **File Extensions** | `.osc`, `*_varlist.txt`, `*_constfile.txt`, `*_stringvarlist.txt` |
-| **Parser Crate** | `opts-core` (loader that assembles a script set) |
-| **Parser Module** | `opts_core::formats::osc::set` |
+| **Parser Crate** | `opts-sim` (loader that assembles a script set) |
+| **Parser Module** | `opts_sim::script::{load_script_files, load_scenery_scripts}` |
 | **Encoding** | CP1252 / UTF-8 / UTF-16LE (per file) |
 | **Status** | 🟡 Draft — statistics corpus-verified; per-script semantics inferred |
 | **Last Updated** | 2026-10-04 |

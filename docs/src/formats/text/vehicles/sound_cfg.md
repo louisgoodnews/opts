@@ -5,8 +5,8 @@
 | **Format Family** | Text (keyword-based) |
 | **File Extensions** | `.cfg` |
 | **Referenced By** | `.bus` via `[sound]` and `[sound_ai]` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::sound_cfg` |
+| **Parser Crate** | `opts-omsi-sound` |
+| **Parser Module** | `opts_omsi_sound` (crate root: `SoundConfig::parse`) |
 | **Encoding** | Windows-1252 (CP1252) |
 | **Status** | 🟢 Specified — Ready for Implementation |
 | **Last Updated** | 2026-10-07 |

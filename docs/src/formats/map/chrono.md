@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Folder convention (overlay) + text |
 | **File Names** | `maps/<Map>/Chrono/<entry>/…`, `timeline.prt.cfg`, `unsched_trafficdens.txt`, `*.chronoterrrelevant`, `Fahrgastaufkommen/`, `Alternative AI-Listen/` and similar |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::chrono` |
+| **Parser Crate** | `opts-omsi-map` |
+| **Parser Module** | `opts_omsi_map::formats::chrono` |
 | **Encoding** | per file (see [global-cfg](global-cfg.md#encoding--the-key-pitfall-c)) |
 | **Status** | 🟢 Implemented — semantics measured on the corpus (2026-10-17); not tested in OMSI |
 | **Last Updated** | 2026-10-17 |

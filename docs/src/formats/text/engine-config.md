@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based) |
 | **File Extensions / Names** | `Inputs/keyboard.cfg`, `Inputs/keyboard_reset.cfg`, `Inputs/gamectrler.cfg`, `Inputs/*.kyb`, `options.cfg`, `option_presets/*.oop` |
-| **Parser Crate** | `opts-core` (settings; low priority) |
-| **Parser Module** | `opts_core::formats::engine_config` (`KeyboardConfig`; `gamectrler.cfg` and `options.cfg` not yet parsed) |
+| **Parser Crate** | `opts-omsi-text` (settings; low priority) |
+| **Parser Module** | `opts_omsi_text::formats::engine_config` (`KeyboardConfig`; `gamectrler.cfg` and `options.cfg` not yet parsed) |
 | **Encoding** | UTF-8 / ASCII (`keyboard.cfg`, `gamectrler.cfg`, `options.cfg`), CP1252/UTF-8 (`.kyb`) |
 | **Status** | 🟡 Draft — structure verified; one field calibrated against the manual |
 | **Last Updated** | 2026-10-04 |

@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Binary |
 | **File Extensions** | `.o3d` |
-| **Parser Crate** | `opts-core` |
-| **Parser Module** | `opts_core::formats::o3d` |
+| **Parser Crate** | `opts-omsi-binary` |
+| **Parser Module** | `opts_omsi_binary::formats::o3d` |
 | **Encoding** | Binary, little-endian; embedded strings are single-byte text (see [Q-009](#-open-questions)) |
 | **Status** | 🟢 Specified — structure corpus-verified; field semantics and coordinate space confirmed by mutation testing in OMSI |
 | **Last Updated** | 2026-10-05 |
