@@ -5889,6 +5889,9 @@ version = "0.1.0"
 [[package]]
 name = "opts-omsi-ipr"
 version = "0.1.0"
+dependencies = [
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "opts-omsi-itx"
