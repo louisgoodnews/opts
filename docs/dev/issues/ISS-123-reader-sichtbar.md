@@ -5,7 +5,7 @@
 | **Issue** | ISS-123 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-sichtbar` exists, no reader |
+| **Status** | reader done in `fed7bf18` (stage 2): parses both extensions, 6 of 6 installed files parse; spec page updated to 🟡 draft (stage 3, next commit); not yet merged to `integration` |
 
 ## Problem
 
@@ -29,9 +29,9 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-sichtbar` passes with self-authored fixtures.
-- Every `.sichtbar` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
+- [x] `cargo test -p opts-omsi-sichtbar` passes with self-authored fixtures (`fed7bf18`: 10 tests).
+- [x] Every `.sichtbar` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page (`fed7bf18`; 6 of 6 parse; the spec page reports it).
+- [x] The spec page's status line and parser metadata match the code (spec commit, see the log).
 - `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
 - `python3 scripts/structure_audit.py check` exits 0.
