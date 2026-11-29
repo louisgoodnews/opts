@@ -66,4 +66,5 @@ fn app_for(root: &std::path::Path, map: &str) -> App {
     app
 }
 
+#[path = "scene_trace_tests/records.rs"]
 mod records;
