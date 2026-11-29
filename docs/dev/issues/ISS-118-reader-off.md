@@ -5,12 +5,12 @@
 | **Issue** | ISS-118 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-off` exists, no reader |
+| **Status** | reader committed in `e131497a` (`feat(opts-omsi-off, ISS-118)`); spec page is 🟡 draft with the observed structure; not yet merged into `integration` |
 
 ## Problem
 
-The `.off` files (5 in the installation, per the 2026-11-27 inventory) have a spec page,
-`docs/src/formats/off.md`, but no code reads them. Status: stub page; no reader.
+The `.off` files (7 on disk on 2026-11-29: 5 `werbungen_originale.off` and 2 `testanstrich.cti.off`; the
+2026-11-27 inventory said 5) have a spec page, `docs/src/formats/off.md`. Before this issue no code read them.
 
 ## Goal
 
@@ -29,9 +29,13 @@ the home of this reader.
 
 ## Done when
 
-- `cargo test -p opts-omsi-off` passes with self-authored fixtures.
-- Every `.off` file of the installation is either parsed without error or listed with the reason
-  it was not, in the spec page.
-- The spec page's status line and parser metadata match the code.
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `cargo test -p opts-omsi-off` passes with self-authored fixtures (`e131497a`: 14 tests).
+- [x] Every `.off` file of the installation is either parsed without error or listed with the reason
+  it was not, in the spec page (all 7 parse; 42 items; see the spec's installation sample).
+- [x] The spec page's status line and parser metadata match the code (draft 🟡, `opts-omsi-off::parse`).
+- [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists (no consumer yet; dependency on `opts-omsi-scan` recorded).
+- [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Log
+
+- 2026-11-29: reader `opts-omsi-off` (keyword-block on `opts-omsi-scan`), tests, spec draft. Code: `e131497a`. Spec and this page: see the docs commit on `agent/iss118-off`.
