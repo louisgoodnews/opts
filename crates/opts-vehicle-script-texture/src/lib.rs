@@ -59,11 +59,13 @@ impl VehicleScriptTexture {
         mut self,
         owner: Entity,
         variable: &str,
+        root: std::path::PathBuf,
         dirs: Vec<std::path::PathBuf>,
     ) -> Self {
         self.colour_source = Some(ColourSource {
             owner,
             variable: variable.to_owned(),
+            root,
             dirs,
             last: String::new(),
         });

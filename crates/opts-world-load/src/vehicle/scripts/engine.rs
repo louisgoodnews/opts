@@ -45,6 +45,7 @@ fn host_context(
         ))),
         font_bitmaps: opts_bevy::script_text::FontBitmapSource::new(&job.install),
         texture_base_dir: Some(bus_dir.join("Texture")),
+        install_root: Some(job.install.root().to_path_buf()),
         tickets: std::sync::Arc::new(opts_passenger_spec::ticket_book(
             &super::super::passengers::ticket_pack(job),
         )),

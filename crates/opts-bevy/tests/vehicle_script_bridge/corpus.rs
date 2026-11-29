@@ -52,6 +52,7 @@ fn vehicle_scripts_corpus_families_report_no_unimplemented_callbacks() {
             script_textures: std::sync::Arc::new(std::sync::RwLock::new(script_textures)),
             fonts,
             texture_base_dir: Some(bus_dir.join("Texture")),
+            install_root: Some(install.root().to_path_buf()),
             ..Default::default()
         };
         engine.set_external_handler(opts_bevy::host_callbacks::vehicle_callbacks_with_context(

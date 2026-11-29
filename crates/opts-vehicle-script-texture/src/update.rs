@@ -35,7 +35,7 @@ pub fn update_vehicle_script_textures(
                 let image = source
                     .dirs
                     .iter()
-                    .find_map(|d| opts_bevy::script_text::resolve_path(d, &name))
+                    .find_map(|d| opts_bevy::script_text::resolve_path(&source.root, d, &name))
                     .and_then(|p| std::fs::read(p).ok())
                     .and_then(|b| opts_bevy::texture::load_bevy_image(&b).ok());
                 if let Some(rgb) = image.as_ref().and_then(bright_colour) {

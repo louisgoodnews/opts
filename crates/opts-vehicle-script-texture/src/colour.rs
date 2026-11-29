@@ -47,6 +47,8 @@ pub struct ColourSource {
     pub owner: Entity,
     /// The string variable.
     pub variable: String,
+    /// The OMSI install root: a reference that climbs above it is refused.
+    pub root: std::path::PathBuf,
     /// The folders to look for the texture in.
     pub dirs: Vec<std::path::PathBuf>,
     /// The name last looked at.
