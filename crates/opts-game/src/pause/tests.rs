@@ -23,6 +23,7 @@ fn app() -> App {
         .init_resource::<ReportModalData>()
         .init_resource::<VehicleMenu>()
         .init_resource::<SimulationLoadState>()
+        .init_resource::<opts_bevy::head_track::HeadTrackSettings>()
         .init_resource::<NewGameSetup>()
         .add_plugins(OptsGuiPlugin)
         .add_plugins(ShellPlugin)

@@ -24,6 +24,7 @@ fn settings_app(name: &str) -> App {
         .insert_resource(settings)
         .insert_resource(MaterialTheme::dark())
         .init_state::<AppState>()
+        .init_resource::<opts_bevy::head_track::HeadTrackSettings>()
         .add_plugins(OptsGuiPlugin)
         .add_plugins(SettingsScreenPlugin);
     app.world_mut()

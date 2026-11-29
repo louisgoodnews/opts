@@ -28,6 +28,7 @@ fn shell_app() -> App {
         .add_plugins(ShellPlugin)
         .add_plugins(HomePlugin)
         .add_plugins(HelpPlugin)
+        .init_resource::<opts_bevy::head_track::HeadTrackSettings>()
         .add_plugins(opts_game::settings_screen::SettingsScreenPlugin);
     app.update(); // start-up: the shell frame exists before any screen is built
     app.world_mut()
