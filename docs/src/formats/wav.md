@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Format Family** | Binary (RIFF/WAVE audio; standard container) |
 | **File Extensions** | `.wav` (42,375); related: `.mp3` (18), `.wavx` (1) |
-| **Parser Crate** | `opts-core` (decoding delegated to an audio crate; see [Implementation Notes](#implementation-notes)) |
-| **Parser Module** | `opts_core::formats::wav` |
+| **Parser Crate** | `opts-wav` (decoding delegated to an audio crate; see [Implementation Notes](#implementation-notes)) |
+| **Parser Module** | `opts_wav` (crate root; re-exported as `opts_omsi::wav`) |
 | **Encoding** | Binary, little-endian |
 | **Status** | 🟡 Draft — container usage corpus-verified; playback semantics unverified |
 | **Last Updated** | 2026-10-04 |
