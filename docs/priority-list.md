@@ -14,9 +14,7 @@ this page is the order in which the open work should be taken.
 
 ## 2. Open verifications and ready work (take in this order)
 
-1. **ISS-038 follow-up: trailer exhaust on rail consists.** Rail trains use `VehicleComposition`,
-   not `ArticulatedChain`, so a rail follower's outlet is never read. Needs a design choice and a
-   test. Source: [ISS-038 register](audit/issues-2026-11-18.md).
+1. ~~**ISS-038 follow-up: trailer exhaust on rail consists.**~~ **Done 2026-11-29** (`6fb458e7`, `22272ae4`, on master): the rear-most unit with an emitter, else the head, else the fallback, one outlet per vehicle, as for road trailers. Test: `crates/opts-game/tests/exhaust_rail_outlet.rs` (4 tests), not run on integration because `opts-game` does not compile there yet (`agent/opts-game-compile`). Source: [ISS-038 register](audit/issues-2026-11-18.md).
 2. **M-0122 graphics: frame times on an idle machine.** The loaded run (`84f608d4`, merged) does not
    separate the bloom settings from the run-to-run spread, and the 16.7 ms criterion is not met.
    Rerun the baseline and bloom off/low/natural/high at fixed quality with the machine idle, before
