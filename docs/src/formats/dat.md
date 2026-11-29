@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Format Family** | Text (tab-separated table) |
-| **File Extensions** | `.dat` (1 file in the installation) |
+| **File Extensions** | `.dat` (1 OMSI file; 5 `.dat` files in the install on 2026-11-29, the other four are Java runtime and OMSI-Tools files, see report 01) |
 | **Parser Crate** | none (spec only); `opts-omsi-dat` is a placeholder crate with no parsing code (not yet planned) |
 | **Parser Module** | n/a — stub |
 | **Encoding** | ASCII, LF |

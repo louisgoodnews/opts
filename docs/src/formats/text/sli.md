@@ -31,7 +31,7 @@ A `.sli` file describes a **cross-section profile** that OMSI **extrudes along a
 
 ### Sample Corpus
 
-`Splines/` in OMSI 2 contains **12,382** `.sli` files across the base game and add-ons.
+`Splines/` in OMSI 2 contains **15,825** `.sli` files across the base game and add-ons (2026-11-29; the install holds 16,878 `.sli` in all, see report 01; 12,382 earlier ❓).
 
 | Keyword | Occurrences | Keyword | Occurrences |
 | :--- | :--- | :--- | :--- |

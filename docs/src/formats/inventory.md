@@ -4,6 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Inventory (generated report) |
 | **File Extensions** | all |
+| **Status of counts** | Superseded by [report 01](../knowledge/reports/01-installation-inventory.md) (census 2026-11-27, re-count 2026-11-29). The counts on this page are from the 2026-10-04 scan and are not re-run here. |
 | **Parser Crate** | n/a |
 | **Parser Module** | n/a |
 | **Encoding** | n/a |

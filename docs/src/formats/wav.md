@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Format Family** | Binary (RIFF/WAVE audio; standard container) |
-| **File Extensions** | `.wav` (42,375); related: `.mp3` (18), `.wavx` (1) |
+| **File Extensions** | `.wav` (45,618 on 2026-11-29; 42,375 in the 2026-10-04 scan, not reproduced ❓); related: `.mp3` (18), `.wavx` (1) |
 | **Parser Crate** | `opts-wav` (decoding delegated to an audio crate; see [Implementation Notes](#implementation-notes)) |
 | **Parser Module** | `opts_wav` (crate root; re-exported as `opts_omsi::wav`) |
 | **Encoding** | Binary, little-endian |
@@ -14,7 +14,7 @@
 
 ## 📖 Overview
 
-`.wav` is the second most numerous asset type after meshes and textures: **42,375 files, 25.9 GiB, about 49.4 hours of audio**. The files are ordinary Microsoft RIFF/WAVE files; OMSI adds no container of its own. This page documents **which variants occur**, what a tolerant reader must survive, and how the files are referenced. It does not restate the public WAVE format.
+`.wav` is the second most numerous asset type after meshes and textures: **45,618 files on 2026-11-29** (`scripts/install_counts.py`; Vehicles 32,430, TicketPacks 12,602, Sceneryobjects 340, Sounds 246). The figures below are from the 2026-10-04 scan (42,375 files, 25.9 GiB, about 49.4 hours of audio) and have not been re-run ❓. The files are ordinary Microsoft RIFF/WAVE files; OMSI adds no container of its own. This page documents **which variants occur**, what a tolerant reader must survive, and how the files are referenced. It does not restate the public WAVE format.
 
 Evidence tags: **[C]** computed over all 42,375 files (RIFF chunk walk, headers only), **[H]** seen in individual files, 📚 community wiki (restated, CC BY-SA 4.0), ❓ unverified. No behavioural test in OMSI has been run.
 

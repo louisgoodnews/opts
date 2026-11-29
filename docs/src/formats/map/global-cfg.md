@@ -80,7 +80,7 @@ Counts are over 46 files; "lines" = parameter lines.
 tile_2402_11279.map
 ```
 
-Tile coordinates are integers; the file name follows `tile_<x>_<y>.map` in 16,603 of 16,639 entries (36 do not match). Only 11,471 of the listed files exist in the install, so listed tiles may be **missing** and must be tolerated. [C] The `.map` tile format itself is a separate (binary) format, not described here.
+Tile coordinates are integers; the file name is `tile_<x>_<y>.map` in all 16,523 entries, and the coordinates agree with the name in 16,487 of them (36 do not; 2026-11-29 re-count, `scripts/install_counts.py --tiles`). 14,459 of the 16,523 listed files exist in their map folder; 2,064 are missing, so listed tiles may be **missing** and must be tolerated. The earlier figure of 11,471 of 16,639 is not reproduced (see report 01, Map tiles). [C] The `.map` tile format itself is a separate (binary) format, not described here.
 
 #### `[entrypoints]`
 
@@ -199,7 +199,7 @@ tile_0_0.map
 | Q-G01 | Meaning of the three trailing `[groundtex]` numbers. Test: change one in a copy and observe the ground texture. | 🔴 High |
 | Q-G02 | Layout of `[mapcam]` (8 values) and the `[backgroundimage]` numbers. | 🟢 Low |
 | Q-G03 | `[entrypoints]` fields 1, 2, 3, 7, 11 and the orientation encoding. | 🟡 Medium |
-| Q-G04 | Which listed tiles OMSI requires to exist (11,471 of 16,639 listed tiles are present). | 🟡 Medium |
+| Q-G04 | Which listed tiles OMSI requires to exist. Measured 2026-11-29: 14,459 of 16,523 listed tiles are present in their map folder (2,064 missing). None of the missing tiles is named by a timetable, list, situation or Chrono text file of its map, so whether a route requires any of them is ❓ and cannot be read from the files. | 🟡 Medium |
 | Q-G05 | Exact meaning of `[addseason]` day range wrap-around and the `[worldcoordinates]`, `[realrail]`, `[dynhelperactive]` flags. | 🟡 Medium |
 | Q-G06 | Does OMSI accept a UTF-8 `global.cfg` (3 exist) interchangeably with UTF-16? | 🟢 Low |
 | Q-G07 | `.osn` field meanings (`[egopos]`, vehicle `[vars]` ordering; `[time]` layout is settled above). | 🟢 Low |

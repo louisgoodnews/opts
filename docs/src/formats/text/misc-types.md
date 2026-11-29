@@ -19,19 +19,19 @@ This page covers the extension-based types found in the install that have no pag
 | Type | Files | Role | Section |
 | :--- | ---: | :--- | :--- |
 | `.ovh` | 1,061 | Co-equal vehicle definition for AI / rail / air / non-player vehicles (same grammar as [`.bus`](vehicles/bus.md)) | [.ovh](#ovh) |
-| `.hum` | 58 | Pedestrian / driver definition | [.hum](#hum) |
-| `.cti` | 3,152 | Texture-change items (liveries, ads, destinations) | [.cti](#cti) |
+| `.hum` | 61 (2026-11-29; 58 earlier ❓) | Pedestrian / driver definition | [.hum](#hum) |
+| `.cti` | 3,361 (2026-11-29; 3,152 earlier ❓) | Texture-change items (liveries, ads, destinations) | [.cti](#cti) |
 | `.oft` | 1,056 | Bitmap font | [.oft](#oft) |
-| `.otp` | 59 | Ticket pack | [.otp](#otp) |
+| `.otp` | 67 (2026-11-29; 59 earlier ❓) | Ticket pack | [.otp](#otp) |
 | `.owt` | 80 | Weather preset | [.owt](#owt) |
 | `.oop` | 75 | Option preset | [.oop](#oop) |
 | `.olf` | 42 | Language string table | [.olf](#olf) |
 | `.ocu` | 9 | Vehicle-use rules per line | [.ocu](#ocu) |
-| `.zug` | 208 | Train consist | [.zug](#zug) |
+| `.zug` | 268 (2026-11-29; 208 earlier ❓) | Train consist | [.zug](#zug) |
 | `.amf` | 22 | Add-on manifest | [.amf](#amf) |
-| `.rdy` | 5,590 | **Terrain mesh in `.o3d` format** (cache) | [.rdy](#rdy) |
+| `.rdy` | 8,198 (2026-11-29; 5,590 earlier ❓) | **Terrain mesh in `.o3d` format** (cache) | [.rdy](#rdy) |
 | `.aod`, `.bu`, `.org` backup copies | 24 / 1,031 / 1 | Backups of tiles / `.sco` / `.ttl` | [backups](#backup-copies) |
-| `.rra`, `.surf` | 36 / 1,280 | BMP images beside textures | [images](#image-and-authoring-files) |
+| `.rra`, `.surf` | 36 ❓ / 1,631 (2026-11-29; 1,280 earlier ❓) | BMP images beside textures | [images](#image-and-authoring-files) |
 | `.pdn`, `.sfk`, `.rpc`, `.blend`, … | | Authoring-tool files | [images](#image-and-authoring-files) |
 
 Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in files, ❓ unverified. No mutation tests in OMSI have been run.
@@ -79,7 +79,7 @@ Keywords such as `[model]`, `[sound]`, `[paths]`, `[passengercabin]`, `[varnamel
 
 ### `.hum`
 
-Human definition (58 files, `Humans/…`).
+Human definition (61 files on 2026-11-29, `Humans/…`; 58 earlier ❓).
 
 | Keyword | Lines | Meaning |
 | :--- | ---: | :--- |
@@ -117,7 +117,7 @@ Used by `[newfont]` in `.sco` and by text textures. [C]
 
 ### `.otp`
 
-Ticket pack (59 files). Text describing ticket types and passenger buying behaviour; the tutorial is in German.
+Ticket pack (67 files on 2026-11-29; 59 earlier ❓). Text describing ticket types and passenger buying behaviour; the tutorial is in German.
 
 | Keyword | Lines | Uses | Meaning |
 | :--- | ---: | ---: | :--- |
@@ -162,7 +162,7 @@ Add-on manifest (22 files): `KEY=value` header lines (`ID=27476`, `MAJOR=1`, `MI
 
 ### `.rdy`
 
-**5,590** files named `tile_<x>_<y>.map.terrain_0.rdy` (5,581) or `…_2.rdy` (9). Each is a valid **[`.o3d`](../binary/o3d.md)** mesh: header `84 19 07 01` (5,089) or `84 19 05 01` (501), then 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2), one empty material and 32-bit indices. All 5,590 parse to EOF with the `.o3d` layout. They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C] (This also confirms the 32-bit-index flag on v5 headers.)
+**8,186** files named `tile_<x>_<y>.map.terrain_0.rdy` (2026-11-29; 5,581 earlier ❓) or `…_2.rdy` (9), and 3 further `.rdy` names; the 8,198 are all under `maps/`. Each is a valid **[`.o3d`](../binary/o3d.md)** mesh: header `84 19 07 01` (5,089) or `84 19 05 01` (501), then 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2), one empty material and 32-bit indices. All 5,590 parse to EOF with the `.o3d` layout. They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C] (This also confirms the 32-bit-index flag on v5 headers.)
 
 **Correction (2026-10-26, Winsenburg):** not every cache is the plain grid. The header has four more bytes before the `0x17` chunk (`84 19 05 01 00 00 00 00`), and 103 of Winsenburg's 292 caches hold more vertices (3,744 … 4,809) and other triangle counts (6,667 … 7,183): the terrain **shaped to the tile's `[spline_terrain_align]` splines**, re-meshed along their `[heightprofile]` strips (87 % of those tiles have aligned splines, the plain ones none). Vertices are `(x, height, y)` in tile metres. OPTS does the shaping itself ([terrain carving §10](../../architecture/terrain-carving.md#10-terrain-aligned-to-splines-2026-10-26)); 52 Winsenburg tiles have no cache.
 
@@ -181,10 +181,10 @@ Backups should be ignored by loaders.
 
 | Extension | Files | What it is |
 | :--- | ---: | :--- |
-| `.rra`, `.surf` | 36 / 1,280 | **Windows BMP** images (header `BM`, mostly 24/32 bit). `.rra` sits in texture folders next to textures; `.surf` next to a texture of the same name (`str_betonplatten.bmp.surf`). A few `.rra` files hold `[surface]` text instead. Purpose ❓ (likely derived surface/grip data). |
+| `.rra`, `.surf` | 36 ❓ / 1,631 (2026-11-29; 1,280 earlier ❓) | **Windows BMP** images (header `BM`, mostly 24/32 bit). `.rra` sits in texture folders next to textures; `.surf` next to a texture of the same name (`str_betonplatten.bmp.surf`). A few `.rra` files hold `[surface]` text instead. Purpose ❓ (likely derived surface/grip data). |
 | `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
 | `.sfk` | 35 | **Sound Forge peak files** (`SFPK` header). Not loaded. |
-| `.rpc` | 142 | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
+| `.rpc` | 143 (2026-11-29; 142 is Vehicles and SDK only) | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
 | `.blend`, `.xcf`, `.psd`, `.psp`, `.3ds`, `.obj`, `.mtl`, `.tif` | | Modelling/graphics sources. Not loaded. |
 
 ---
@@ -251,7 +251,7 @@ Facts marked 📚 come from the OMSI community wiki (`reboot.omsi-webdisk.de`, C
 - **Community cross-check (M-0006, 2026-10-04):** wiki pages `122-zugverkehr-in-omsi-2`, `141-ki-menschen`, `75-fahrkarten`, `18-auskommentieren`; corpus location tally of `.zug` and apostrophe-led line tally.
 - **Corpus:** `/…/steamapps/common/OMSI 2/`, entire tree, scanned 2026-10-04.
 - **Files inspected** (relative to the install): `Humans/aXYZ/man01.hum`, `TicketPacks/Berlin_1/Berlin_1.otp`, `laststn.osn.owt`, `option_presets/PC 2006.oop`, `Splines/DUS_BR422.zug`, `maps/Berlin-Spandau/car_use/{A_92_19890106,C_Behindertengerecht_145}.ocu`, `Sceneryobjects/ADDON_Gladbeck_Yufa/conti1.amf`, `Addons/Thueringer_Wald/Sonstiges/DIN_Narrow.oft`, `Humans/aXYZ/texture/CGirl0002/texvarianten.cti`, `Vehicles/MAN_NL_NG/Texture/Werbung_EN92/HVL.cti`, `Languages/DEU_basic.olf`, `Sceneryobjects/HB_76_Objekte/Baustelle/LKW_Kipper.ovh`, `maps/Berlin-Spandau/tile_2383_11285.map.terrain_0.rdy`.
-- **Techniques:** per-extension survey (count, size range, encoding, binary-vs-text), keyword census (files per keyword, parameter-line counts) for each text type, header decode for binary types, parse of all 5,590 `.rdy` with the `.o3d` walker (all pass).
+- **Techniques:** per-extension survey (count, size range, encoding, binary-vs-text), keyword census (files per keyword, parameter-line counts) for each text type, header decode for binary types, parse of all 5,590 `.rdy` (the 2026-10-04 set, not re-run ❓) with the `.o3d` walker (all pass).
 - **Not done:** no mutation tests; `.hum`/`.owt`/`.otp` values not exercised in OMSI.
 
 ---
