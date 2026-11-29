@@ -162,7 +162,27 @@ Add-on manifest (22 files): `KEY=value` header lines (`ID=27476`, `MAJOR=1`, `MI
 
 ### `.rdy`
 
-**5,590** files named `tile_<x>_<y>.map.terrain_0.rdy` (5,581) or `…_2.rdy` (9). Each is a valid **[`.o3d`](../binary/o3d.md)** mesh: header `84 19 07 01` (5,089) or `84 19 05 01` (501), then 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2), one empty material and 32-bit indices. All 5,590 parse to EOF with the `.o3d` layout. They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C] (This also confirms the 32-bit-index flag on v5 headers.)
+**Status:** ✅ read (2026-11-29). **Parser:** crate `opts-omsi-rdy`, function `opts_omsi_rdy::parse` (returns `RdyMesh`, the `.o3d` mesh type; errors are `RdyParseError`). It delegates to the `.o3d` reader `opts_omsi_binary::formats::o3d::parse`.
+
+**5,590** files named `tile_<x>_<y>.map.terrain_0.rdy` (5,581) or `…_2.rdy` (9) — the 2026-11-27 inventory count. Each is a valid **[`.o3d`](../binary/o3d.md)** mesh: header `84 19 07 01` (5,089) or `84 19 05 01` (501), then 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2), one empty material and 32-bit indices. All 5,590 parse to EOF with the `.o3d` layout. They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C] (This also confirms the 32-bit-index flag on v5 headers.)
+
+**Re-count (2026-11-29, ISS-110 stage 1), counts and sizes only:**
+
+| Measure | Value | Evidence |
+| :--- | :--- | :--- |
+| `.rdy` files in the installation | **8,198** (8,186 named `tile_*.map.terrain_0.rdy`, 12 other) | [C] |
+| Header `84 19 07 01` / `84 19 05 01` / `84 19 06 01` | 7,403 / 794 / 1 | [C] first 4 bytes of every file |
+| File size | min 202,243, median 220,003, max 351,567 bytes | [C] |
+| `.o3d` files for comparison | 174,722; median 5,217 bytes | [C] |
+| Parsed by `opts-omsi-rdy::parse` | **8,197 of 8,198**; the 1 failure is `UnsupportedVersion(6)` (header `84 19 06 01`) | [C] |
+| Parsed mesh shapes | 3,721 vertices / 7,200 triangles for 7,753 files (the plain grid); 444 files have other counts (3,724 … 3,903 vertices) | [C] |
+| Parsed `encryption_key` | `Some(0)` for all 8,197 (stamp `00 00 00 00`); `exact_decoded` false for all | [C] ❓ see below |
+
+The count differs from the 5,590 above: the installation now holds 8,198 `.rdy` files, and the header split is 7,403 v7 / 794 v5 (the 5,089 / 501 split is the older count). ❓ Whether the 2026-11-27 inventory and this re-count see the same set of files is not checked.
+
+❓ The `.o3d` reader reads a stamp of `0xFFFF_FFFF` as "plain" and any other stamp as a per-file key. The `.rdy` files have stamp `0`, so the reader reports a key for them. Whether OMSI treats `0` as a key for `.rdy` is not verified; `opts-omsi-rdy` does not call `exact::decode`, so it does not matter for the parse.
+
+❓ The one version-6 file is not parsed: no layout for version 6 is documented in [`o3d.md`](../binary/o3d.md) ("supported set" 1, 3, 4, 5, 7).
 
 **Correction (2026-10-26, Winsenburg):** not every cache is the plain grid. The header has four more bytes before the `0x17` chunk (`84 19 05 01 00 00 00 00`), and 103 of Winsenburg's 292 caches hold more vertices (3,744 … 4,809) and other triangle counts (6,667 … 7,183): the terrain **shaped to the tile's `[spline_terrain_align]` splines**, re-meshed along their `[heightprofile]` strips (87 % of those tiles have aligned splines, the plain ones none). Vertices are `(x, height, y)` in tile metres. OPTS does the shaping itself ([terrain carving §10](../../architecture/terrain-carving.md#10-terrain-aligned-to-splines-2026-10-26)); 52 Winsenburg tiles have no cache.
 

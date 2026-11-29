@@ -5,10 +5,11 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.rdy` files: placeholder crate; the reader is planned in ISS-110."
+description = "OMSI 2 `.rdy` files: the cached terrain mesh reader (a `.o3d`-format container)."
 repository.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+opts-omsi-binary = { workspace = true }

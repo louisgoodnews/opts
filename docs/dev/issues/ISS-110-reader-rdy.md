@@ -5,7 +5,7 @@
 | **Issue** | ISS-110 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; placeholder crate `opts-omsi-rdy` exists, no reader |
+| **Status** | in progress: stages 1 and 2 done (reader and spec metadata in the stage 2 commit); stage 3 done; ready for review on `agent/iss110-rdy` (not yet in `integration`) |
 
 ## Problem
 
@@ -35,3 +35,17 @@ the home of this reader.
 - The spec page's status line and parser metadata match the code.
 - `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
 - `python3 scripts/structure_audit.py check` exits 0.
+
+## Stage record
+
+- **Stage 1 (research), done 2026-11-29.** Decision **(a)**: the `.rdy` is an `.o3d` container and the
+  existing `opts-omsi-binary` reader parses it. Header bytes `84 19 07 01` (7,403 files), `84 19 05 01`
+  (794), `84 19 06 01` (1). The `.o3d` reader parses 8,197 of 8,198 files; the one failure is
+  `UnsupportedVersion(6)`. Evidence on the spec page, `docs/src/formats/text/misc-types.md#rdy`.
+  The file count is 8,198, not the 5,590 of the 2026-11-27 inventory: not yet explained.
+- **Stage 2 (reader), done.** `opts-omsi-rdy::parse` delegates to `opts_omsi_binary::formats::o3d::parse`.
+  Tests in `crates/opts-omsi-rdy/tests/reader.rs` use fixtures built in code.
+- **Stage 3 (spec and metadata), done.** The spec's `.rdy` entry names `opts-omsi-rdy` and the function;
+  the crate graph row and node are updated.
+- Commit: see the git log of `agent/iss110-rdy` (the reader commit `feat(opts-omsi-rdy, ISS-110)` and
+  the docs commit that records this).

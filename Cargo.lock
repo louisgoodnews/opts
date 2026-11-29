@@ -5928,6 +5928,9 @@ version = "0.1.0"
 [[package]]
 name = "opts-omsi-rdy"
 version = "0.1.0"
+dependencies = [
+ "opts-omsi-binary",
+]
 
 [[package]]
 name = "opts-omsi-reader"

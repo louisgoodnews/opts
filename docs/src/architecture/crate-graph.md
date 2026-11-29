@@ -48,7 +48,7 @@ graph TD
 opts_holidays["opts-holidays<br/>• Map holiday calendar<br/>• Public and school holidays<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
 opts_passenger_spec["opts-passenger-spec<br/>• Passenger files as sim specs<br/>• Pure conversions to opts-sim<br/>• Zero Bevy · Zero File I/O"]:::domain
 opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>• Crossings, separation, level of detail<br/>• Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_rdy["opts-omsi-rdy<br/>• Placeholder: no reader yet<br/>• `.rdy` files (5,590)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_rdy["opts-omsi-rdy<br/>• `.rdy` terrain-mesh reader (ISS-110)<br/>• `.o3d`-format container, delegates to opts-omsi-binary<br/>• Parsers over byte slices · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_rra["opts-omsi-rra<br/>• Placeholder: no reader yet<br/>• `.rra` files (36)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_ocu["opts-omsi-ocu<br/>• Placeholder: no reader yet<br/>• `.ocu` files (9)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_amf["opts-omsi-amf<br/>• Placeholder: no reader yet<br/>• `.amf` files (22)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
@@ -293,6 +293,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_omsi_map --> opts_omsi_ailist
     opts_omsi_map --> opts_omsi_text
     opts_omsi_map --> opts_types
+    opts_omsi_rdy --> opts_omsi_binary
     opts_omsi_scan --> opts_omsi_reader
     opts_omsi_scenery --> opts_omsi_binary
     opts_omsi_scenery --> opts_omsi_text
@@ -419,14 +420,14 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-l10n`** | L1 | Localisation without the engine: Fluent-subset parser, language packs, checks, JSON interchange | *None* | `opts-core`, `opts-game`, `opts-gui`, `opts-tools` | Pure Rust |
 | **`opts-omsi`** | L1 | Facade over the OMSI reader crates (`opts-omsi-text`, `-binary`, `-vehicles`, `-map`, `-scenery`): re-exports them at the old `opts_omsi::formats::...` paths, so callers are unchanged ([plan](../../dev/crate-split-omsi.md)); a leaf adapter | `opts-omsi-binary`, `opts-omsi-map`, `opts-omsi-scenery`, `opts-omsi-text`, `opts-omsi-vehicles`, `opts-wav` | `opts-core`, `opts-importer` | Pure Rust |
 | **`opts-omsi-reader`** | L1 | Base of every OMSI reader (ISS-109 stage 1): install-relative path resolution (backslash and slash equivalent, case-insensitive, no escape above the root) and reading a resolved file into bytes, with one error type; no decoding, no format knowledge, no Bevy | *None* | `opts-bevy`, `opts-catalogue`, `opts-omsi-scan` | Pure Rust (external: `thiserror`) |
-| **`opts-omsi-binary`** | L1 | OMSI binary mesh readers (`.o3d`, `.x`) split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)) | `opts-omsi-text` | `opts-omsi`, `opts-omsi-scenery` | Pure Rust |
+| **`opts-omsi-binary`** | L1 | OMSI binary mesh readers (`.o3d`, `.x`) split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)) | `opts-omsi-text` | `opts-omsi`, `opts-omsi-rdy`, `opts-omsi-scenery` | Pure Rust |
 | **`opts-omsi-vehicles`** | L1 | OMSI vehicle readers (`.bus`, `model.cfg`, `paths.cfg`, `.hof`, script textures), the setvar catalogue and the `.sco` light reader, split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)) | `opts-omsi-text` | `opts-omsi`, `opts-omsi-scenery` | Pure Rust |
 | **`opts-omsi-map`** | L1 | OMSI map readers and writers (`global.cfg`, `tile_*.map`, `.map.terrain`, `.water`, OSN times) and the `chrono` overlay, split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)) | `opts-omsi-ailist`, `opts-omsi-text`, `opts-types` | `opts-omsi` | Pure Rust |
 | **`opts-omsi-ailist`** | L1 | Legacy AI lists: the `[ailist]` vehicle table and the `[aigroup]` groups that index it (`docs/src/formats/map/lists.md`, "Legacy syntax"), with the `AiEntry` and `AiGroup` types, split out of `opts-omsi-map` (ISS-072) so the legacy reader has its own budget | *None* | `opts-omsi-map` | Pure Rust |
 | **`opts-holidays`** | L1 | The holiday calendar of a map: `Holidays.txt` (public holidays and school holiday periods), read from the decoded text (`docs/src/formats/map/lists.md`) | *None* | `opts-world-load` | Pure Rust |
 | **`opts-passenger-spec`** | L2 | The passenger files as the simulation's specs: pure conversions from `passengercabin.cfg`, `paths.cfg` and `.otp` to `opts-sim` specs (split out of `opts-game`, ISS-064) | `opts-core`, `opts-sim` | `opts-game`, `opts-world-load` | Pure Rust |
 | **`opts-pedestrian-rules`** | L2 | Rules for the walkers of the footpath network: crossing gates, separation and level of detail, read through the public API of the walker model (split out as ISS-076) | `opts-signals`, `opts-sim-pedestrian` | `opts-world-load` | Pure Rust |
-| **`opts-omsi-rdy`** | L1 | Placeholder for the `.rdy` reader (5,590 files; spec `docs/src/formats/text/misc-types.md`; reader planned in ISS-110) | *None* | *None* | Pure Rust |
+| **`opts-omsi-rdy`** | L1 | Reader for the `.rdy` cached terrain meshes (8,198 files in the 2026-11-29 re-count; the `.o3d` container, parsed by `opts-omsi-binary`; spec `docs/src/formats/text/misc-types.md`; ISS-110) | `opts-omsi-binary` | *None* | Pure Rust |
 | **`opts-omsi-rra`** | L1 | Placeholder for the `.rra` reader (36 files; spec `docs/src/formats/text/misc-types.md`; reader planned in ISS-111) | *None* | *None* | Pure Rust |
 | **`opts-omsi-ocu`** | L1 | Placeholder for the `.ocu` reader (9 files; spec `docs/src/formats/text/misc-types.md`; reader planned in ISS-112) | *None* | *None* | Pure Rust |
 | **`opts-omsi-amf`** | L1 | Placeholder for the `.amf` reader (22 files; spec `docs/src/formats/text/misc-types.md`; reader planned in ISS-113) | *None* | *None* | Pure Rust |
