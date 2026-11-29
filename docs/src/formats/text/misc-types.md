@@ -4,10 +4,10 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-based), a few plain lists |
 | **File Extensions** | `.ovh` `.hum` `.cti` `.oft` `.otp` `.owt` `.oop` `.olf` `.ocu` `.zug` `.amf` `.rdy` `.aod` `.bu` `.rra` … |
-| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114), `opts-omsi-olf` (`.olf`, ISS-115), `opts-omsi-ocu` (`.ocu`, ISS-112); placeholder `opts-omsi-amf` (no parser) |
-| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`), `opts_omsi_ocu::parse` (`.ocu`); `.ovh`: none (spec only) |
+| **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather`, `opts-omsi-scenery`, `opts-omsi-oop` (`.oop`, ISS-114), `opts-omsi-olf` (`.olf`, ISS-115), `opts-omsi-ocu` (`.ocu`, ISS-112), `opts-omsi-rra` (`.rra`, ISS-111); placeholder `opts-omsi-amf` (no parser) |
+| **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`), `opts_omsi_ocu::parse` (`.ocu`), `opts_omsi_rra::parse` (`.rra`); `.ovh`: none (spec only) |
 | **Encoding** | CP1252 mostly; UTF-8, UTF-8+BOM and UTF-16LE occur — detect per file |
-| **Status** | 🟡 Draft — structure corpus-verified; value meanings partly unverified |
+| **Status** | 🟡 Draft — structure corpus-verified (`.rra` 2026-11-29: three families, reader in `opts-omsi-rra`); value meanings partly unverified |
 | **Last Updated** | 2026-11-29 |
 
 ---
@@ -31,7 +31,8 @@ This page covers the extension-based types found in the install that have no pag
 | `.amf` | 22 | Add-on manifest | [.amf](#amf) |
 | `.rdy` | 8,198 (2026-11-29; 5,590 earlier ❓) | **Terrain mesh in `.o3d` format** (cache) | [.rdy](#rdy) |
 | `.aod`, `.bu`, `.org` backup copies | 24 / 1,031 / 1 | Backups of tiles / `.sco` / `.ttl` | [backups](#backup-copies) |
-| `.rra`, `.surf` | 36 ❓ / 1,631 (2026-11-29; 1,280 earlier ❓) | BMP images beside textures | [images](#image-and-authoring-files) |
+| `.rra` | 74 [C] (2026-11-29; 36 earlier ❓) | Three families: BMP, keyword text, OLE2 | [images](#image-and-authoring-files) |
+| `.surf` | 1,631 (2026-11-29; 1,280 earlier ❓) | BMP images beside textures | [images](#image-and-authoring-files) |
 | `.pdn`, `.sfk`, `.rpc`, `.blend`, … | | Authoring-tool files | [images](#image-and-authoring-files) |
 
 Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in files, ❓ unverified. No mutation tests in OMSI have been run.
@@ -216,8 +217,8 @@ Backups should be ignored by loaders.
 
 | Extension | Files | What it is |
 | :--- | ---: | :--- |
-| `.rra`, `.surf` | 36 ❓ / 1,631 (2026-11-29; 1,280 earlier ❓) | **Windows BMP** images (header `BM`, mostly 24/32 bit). `.rra` sits in texture folders next to textures; `.surf` next to a texture of the same name (`str_betonplatten.bmp.surf`). A few `.rra` files hold `[surface]` text instead. Purpose ❓ (likely derived surface/grip data). |
-| `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
+| `.rra` | 74 [C] | Three families, told apart by the first bytes. **37 Windows bitmaps** (`BM`, 24 bit, 40-byte info header, pixel data at byte 54, file-size field equal to the file length) [C]. **33 keyword-text files** (UTF-8, CRLF) [C]: indented comment lines, then one `[surface]` keyword with one integer value line (21 files value 6, 12 files value 8) [C]; the meaning of the value ❓. **4 OLE2 compound files** (signature `D0 CF 11 E0`, 512-byte sectors) [C]: recognised, not read; no structure established ❓. Parser: `opts-omsi-rra`, `opts_omsi_rra::parse`, returning `RraFile::{Surface, Bitmap}` or `RraError::Unsupported` for the OLE2 files. Count: `find <install> -iname '*.rra' \| wc -l` (74; the earlier 36 matched one of two texture folders that hold 36 files each). `.rra` sits in texture folders next to textures. Purpose of the files ❓ (likely derived surface data). |
+| `.surf` | 1,631 | **Windows BMP** images beside textures. `.surf` sits next to a texture of the same name (`str_betonplatten.bmp.surf`). Purpose ❓ (likely derived surface/grip data). || `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
 | `.sfk` | 35 | **Sound Forge peak files** (`SFPK` header). Not loaded. |
 | `.rpc` | 143 (2026-11-29; 142 is Vehicles and SDK only) | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
 | `.blend`, `.xcf`, `.psd`, `.psp`, `.3ds`, `.obj`, `.mtl`, `.tif` | | Modelling/graphics sources. Not loaded. |
