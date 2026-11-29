@@ -1,0 +1,38 @@
+# ISS-100: Settle the texture fallback chain against the spec and the code
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-100 (knowledge hub strategy, 2026-11-27) |
+| **Severity** | major (decides which textures render, and where a missing texture is hidden) |
+| **Milestone** | none yet; to be assigned by the owner |
+| **Status** | open, reported 2026-11-27; not started |
+
+## Problem
+
+The spec and the code do not use the same texture fallback.
+
+- Spec: `docs/src/formats/textures.md` lines 52–55 say that when a `.bmp` is missing, OMSI loads a `.dds` with the same base name, and that no other extension is in the chain (Q-TX01, marked resolved by Mutation Kit 2, test T204).
+- The same paragraph (line 52) counts 888 files where a `.jpg`, `.png`, `.tga` or `.psd` name has a `.dds` of the same base name. The counts describe the install, not OMSI's load behaviour. The paragraph does not say whether OMSI uses those substitutions.
+- Code: `crates/opts-bevy/src/model/texture_load.rs` `find_texture` (lines 75–80) tries the exact name, then `dds`, `bmp`, `tga`, `png` and `jpg` in each folder, and then a same-named file anywhere under the install (`find_by_name`).
+- Two more readers use the same broad list: `crates/opts-world-load/src/road_surf_load.rs` and `crates/opts-catalogue/src/extract/refs.rs` (`texture_candidates`), as report 04 Code-vs-spec row 2 records.
+
+Report 04 Q-R03 asks which fallbacks OMSI really runs. It is rated 🟡 Medium. The code's leniency means a texture that OMSI reports as missing can render in OPTS.
+
+## Goal
+
+The fallback rule that OMSI runs is recorded with a test ID, and the code either follows it or records the difference as a decision.
+
+## Next
+
+1. Run a behavioural test in the game, with a missing `.tga` and a present `.dds` of the same base name, and with a missing `.jpg` and a present `.dds`. Use our own fixture files. Never copy an OMSI asset into the test (ADR-0002 §3 and §5).
+2. Record the result as a Mutation Kit test ID in `textures.md` and close Q-R03 or mark it open.
+3. If OMSI's rule is the narrow one, either restrict `find_texture` to it (code owner review, sequential build rule), or write the broader chain into `textures.md` as a deliberate OPTS deviation and into the function's doc comment.
+4. Apply the same rule in `road_surf_load.rs` and `refs.rs`, or record why they differ.
+5. Explain the 888-substitution sentence in `textures.md` line 52: say whether it is an install count (`[C]`) and whether OMSI uses it (`❓` until tested).
+
+## Done when
+
+- A test ID for the fallback result is recorded in `textures.md`, with its tag.
+- `find_texture`, `road_surf_load.rs` and `refs.rs` follow the recorded rule, or a written deviation exists in `textures.md` and in each function's doc comment.
+- Q-R03 is closed in a new report or left open with its remaining case named.
+- Line 52 of `textures.md` states whether the 888 substitutions are an install count or a load rule.
