@@ -5,10 +5,12 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.oop` files: placeholder crate; the reader is planned in ISS-114."
+description = "OMSI 2 `.oop` option presets: keyword-block reader (ISS-114)."
 repository.workspace = true
 
 [lints]
 workspace = true
 
 [dependencies]
+opts-omsi-scan = { workspace = true }
+thiserror = { workspace = true }
