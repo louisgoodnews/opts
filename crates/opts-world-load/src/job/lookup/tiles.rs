@@ -64,9 +64,21 @@ impl WorldLoadJob {
             .or_else(|| self.chrono_new_tile(key))
     }
 
-    fn base_tile_path(&self, key: (i32, i32)) -> Option<PathBuf> {
+    pub(crate) fn base_tile_path(&self, key: (i32, i32)) -> Option<PathBuf> {
         let name = self.tile_files.get(&key)?;
         self.install.find_in(&self.config.map_dir, name)
+    }
+
+    /// The tile of `key` as a prefetch job parsed it (M-0024, ISS-070), with the Chrono overlays
+    /// applied as [`Self::read_tile`] does. `None` when no finished parse is there or the parse
+    /// failed (the caller then reads the file itself, which logs the error).
+    pub(crate) fn take_prefetched_tile(&mut self, key: (i32, i32)) -> Option<MapTile> {
+        let mut tile = match self.parsed.take(key)? {
+            Ok(tile) => tile,
+            Err(_) => return None,
+        };
+        self.apply_chrono(key, &mut tile);
+        Some(tile)
     }
 
     /// Parses a tile and applies the Chrono overlays active on the map date.

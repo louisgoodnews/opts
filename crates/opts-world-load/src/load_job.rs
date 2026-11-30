@@ -15,6 +15,9 @@ use super::{tile_build, tile_ground, vehicle};
 use super::{CameraSetup, GroundArray, GroundIndex, OmsiSessionConfig};
 use opts_attachments::SplineIndex;
 
+/// Tile parse jobs the prefetch runs on the async pool at once (M-0024, ISS-070).
+pub(crate) const PREFETCH_IN_FLIGHT: usize = 2;
+
 /// Asset stores the loading systems write to (grouped to stay within Bevy's parameter limit).
 #[derive(bevy::ecs::system::SystemParam)]
 pub struct LoadAssets<'w> {
@@ -39,6 +42,9 @@ pub struct WorldLoadJob {
     pub(super) manifest: MapManifest,
     pub(super) tile_files: HashMap<(i32, i32), String>,
     pub(super) queue: VecDeque<(i32, i32)>,
+    /// Tile files parsed off the frame thread for the first queued tiles (M-0024, ISS-070); the
+    /// build takes its result from here and reads the file itself when there is none.
+    pub(super) parsed: opts_bevy::map_stream::TileParseCoordinator,
     /// Tiles currently spawned, by tile coordinates (root entity of each tile).
     pub(super) resident: HashMap<(i32, i32), Entity>,
     /// What stays resident around the camera: a Chebyshev radius or the whole map (M-0080).

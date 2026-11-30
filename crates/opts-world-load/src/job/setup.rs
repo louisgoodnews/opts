@@ -16,6 +16,9 @@ pub(super) fn new_job(
         manifest,
         tile_files,
         queue: VecDeque::new(),
+        parsed: opts_bevy::map_stream::TileParseCoordinator::new(
+            crate::load_job::PREFETCH_IN_FLIGHT,
+        ),
         tile_water: HashMap::new(),
         terrain_records: HashMap::new(),
         water_material: None,

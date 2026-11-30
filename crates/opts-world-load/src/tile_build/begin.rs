@@ -17,7 +17,8 @@ pub(in crate) fn begin(
             continue;
         }
         let t_parse = opts_logging::stream_trace::span("tile.read_parse");
-        let Some(tile) = job.read_tile(key) else {
+        let prefetched = job.take_prefetched_tile(key);
+        let Some(tile) = prefetched.or_else(|| job.read_tile(key)) else {
             stats.tiles_missing += 1;
             continue;
         };
