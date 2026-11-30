@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Status** | 🟡 Walking pedestrians implemented (2026-10-11); crossings, stops, boarding, density schedule open |
+| **Status** | 🟡 Walking pedestrians implemented (2026-10-11); crossing gates wired to the traffic lights (ISS-076, not yet verified in game); AI traffic yielding, stops, boarding, density schedule open |
 | **Code** | `opts_sim::pedestrian` (lanes, network, walkers, gait), `opts-game` `omsi_world/pedestrians.rs` (characters, spawning, animation) |
 | **Milestone** | [M-0050](../roadmap/phase-4/M-0050.md) |
 | **Specs used** | [`.sli` paths](../formats/text/sli.md#path), [`.sco` paths](../formats/text/sco.md), [`.hum`](../formats/text/humans.md), [map lists](../formats/map/lists.md) |
@@ -36,7 +36,7 @@ Unit tests: lane geometry (right of travel, arc length, object rotation), networ
 
 | Topic | Note |
 | :--- | :--- |
-| Crossings and traffic lights | Pedestrian paths of a junction are walkable, but no signal phases are consulted (`[use_traffic_light]`) and AI traffic does not yield. Needs the AI-traffic session's signal model. |
+| Crossings and traffic lights | Walkers hold at a `[use_traffic_light]` crossing whose light is at stop (red, or red with yellow). The gate reads each light's aspect from the traffic clock once per frame (`set_crossing_aspects`, `crates/opts-world-load/src/pedestrians/crossings.rs`); a dark light or one without a program opens the crossing. Built (ISS-076), not yet seen in a game run. Open: AI traffic does not yet yield to walkers on a crossing (needs the AI-traffic signal model, M-0049); crossings attached to splines (`[splinehelper]`) get no program in the traffic source, so their gate stays open; a walker holds if any continuation at its end is a crossing at stop, even when it would take another one. |
 | Bus stops and boarding | First slice done: see [Passengers](passengers.md) (stops, boarding at the scripts' doors, tickets, places, alighting). Open there: the callbacks for seat and link counts, the cash desk, trams and articulated buses, voices. |
 | Separation between walkers | Since 2026-10-29 each walker keeps a stable lateral offset to the **right of its walking direction**, 15 to 85 % of half the lane width (at most 1.5 m), applied in `Walker::pose`; walkers in opposite directions therefore pass on different sides and none walks on the centre line. Walkers do **not** react to each other: nobody slows down or waits, and two walking the same way at the same place and offset still overlap. Vehicles and the player are not avoided either. |
 | Density schedule | Apply `[trafficdensity_passenger]`; time-of-day, holidays. |
