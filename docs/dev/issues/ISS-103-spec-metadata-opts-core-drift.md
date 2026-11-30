@@ -5,7 +5,7 @@
 | **Issue** | ISS-103 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; misleads readers who follow a parser row) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | metadata rows corrected on branch `agent/iss103-metadata` (52 pages, 6 commits, 2026-11-29); open for owner review. Body prose corrected 2026-11-30 (see Progress); the `texture-cfg.md` status and the report 02 close-out are not done |
+| **Status** | metadata rows corrected on `agent/iss103-metadata` (52 pages, 6 commits) and in `integration`; spec prose corrected by `docs(formats, ISS-103): correct the opts-core mentions in the spec prose` (2026-11-30). Done-when 1 and 2 met 2026-11-30; 3 and 4 open (see Done when) |
 
 ## Progress (2026-11-29)
 
@@ -14,7 +14,7 @@ Corrected: every "Parser Crate", "Parser Module" and "Code" metadata row that na
 Left for the owner:
 
 - `text/texture-cfg.md` is still 🟢. Its only reader is `opts-bevy/src/texture/cfg_flags.rs`, which reads three keywords. Decide 🟢 or 🟡.
-- Prose mentions of `opts_core::formats::*` or `opts-core` remain in 16 pages (for example `fonts.md`, `o3d.md`, `humans.md`, `zug.md`, `tiles.md`, `hof.md`). They are outside the metadata rows and were not edited. The "Done when" grep is therefore not yet clean.
+- Prose mentions of `opts_core::formats::*` or `opts-core` were in 16 pages at that date (for example `fonts.md`, `o3d.md`, `humans.md`, `zug.md`, `tiles.md`, `hof.md`). They were not edited then; the 2026-11-30 prose commit corrected them (see its Progress), so the "Done when" grep is clean now.
 - `text/misc-types.md`: `.ovh` has no reader in code (the `.bus` parser does not read it); the row now says "none (spec only)".
 - `text/environment.md` names `.dsc` under `opts_omsi_weather`. No reader was found for `.dsc` (report 02, mismatch 8). The row keeps the original claim.
 - Report 02 mismatches 1, 2, 4 and 5 are not closed in a new report.
@@ -55,6 +55,6 @@ Every "Parser Crate" and "Parser Module" row names the crate and module that hol
 ## Done when
 
 - `grep -rln "opts_core::formats\|opts-core" docs/src/formats` returns only pages that carry an explicit historical note. Met 2026-11-30: only `text/vehicles/osc.md` (its 2026-10-16 correction note).
-- For every metadata row changed, the named module resolves: a reviewer checks each with `grep` for the module name under `crates/opts-omsi*`.
-- `texture-cfg.md` status is decided and recorded in the page.
-- Report 02 mismatches 1, 2, 4 and 5 are closed in a new report.
+- For every metadata row changed, the named module resolves: a reviewer checks each with `grep` for the module name under `crates/opts-omsi*`. Met 2026-11-30 by a script over all Parser Crate/Module values: each crate name has a directory under `crates/`; 46 of 47 `crate::fn` names resolve by grep under the crate (the miss is the historical note in `osc.md`); the `src/texture/cfg_flags.rs` path resolves under `crates/opts-bevy`.
+- `texture-cfg.md` status is decided and recorded in the page. Open 2026-11-30: the page is still 🟢 Specified while its Parser Module row says the reader reads three keywords.
+- Report 02 mismatches 1, 2, 4 and 5 are closed in a new report. Open 2026-11-30: the 2026-11-30 update of report 02 says mismatch 1 is "not addressed", and does not close 2, 4 or 5.
