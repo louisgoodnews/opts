@@ -16,7 +16,13 @@ fn rec(key: &str, verdict: Verdict, cats: &[&str]) -> Record {
 
 #[test]
 fn summaries_and_compare() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = {
+        let d = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch");
+        std::fs::create_dir_all(&d).unwrap();
+        tempfile::tempdir_in(d).unwrap()
+    };
     let a = vec![
         rec("a", Verdict::Pass, &[]),
         rec("b", Verdict::Fail, &["F-TEX-MISSING"]),
@@ -33,7 +39,13 @@ fn summaries_and_compare() {
 
 #[test]
 fn truncated_lines_are_skipped_and_latest_wins() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = {
+        let d = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch");
+        std::fs::create_dir_all(&d).unwrap();
+        tempfile::tempdir_in(d).unwrap()
+    };
     let p = dir.path().join("results.jsonl");
     let mut w = ResultsWriter::open(&p).unwrap();
     w.append(&rec("a", Verdict::Fail, &["F-CRASH"])).unwrap();

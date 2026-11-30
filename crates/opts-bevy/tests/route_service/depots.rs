@@ -4,7 +4,8 @@ use super::*;
 
 #[test]
 fn of_several_depots_named_after_the_map_the_one_with_its_lines_is_chosen() {
-    let dir = std::env::temp_dir().join(format!("opts-depot-{}", std::process::id()));
+    let dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts-depot-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).expect("dir");
     // `Berlin.hof` comes first by name and has destinations but no routes.
@@ -19,7 +20,8 @@ fn of_several_depots_named_after_the_map_the_one_with_its_lines_is_chosen() {
 
 #[test]
 fn a_depot_sharing_the_map_folders_number_is_chosen_when_no_name_matches() {
-    let dir = std::env::temp_dir().join(format!("opts-depot-tokens-{}", std::process::id()));
+    let dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts-depot-tokens-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).expect("dir");
     // `000_S-Bahn-Berlin.hof` comes first by name; `Stadtrundfahrt Hamburg.hof` shares a word only;

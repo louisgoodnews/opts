@@ -86,7 +86,10 @@ mod tests {
     use super::*;
 
     fn fake_install(tag: &str) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("opts-root-{tag}-{}", std::process::id()));
+        let root = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch")
+            .join(format!("opts-root-{tag}-{}", std::process::id()));
         std::fs::create_dir_all(root.join("maps/Grundorf")).expect("mkdir");
         std::fs::create_dir_all(root.join("Vehicles")).expect("mkdir");
         root
@@ -112,7 +115,14 @@ mod tests {
             root_from_selection(&root.join("Vehicles")),
             Some(root.clone())
         );
-        assert_eq!(root_from_selection(&std::env::temp_dir()), None);
+        assert_eq!(
+            root_from_selection(
+                &std::env::current_exe()
+                    .unwrap()
+                    .with_file_name("test-scratch")
+            ),
+            None
+        );
         let _ = std::fs::remove_dir_all(root);
     }
 }

@@ -35,7 +35,10 @@ impl Drop for Rig {
 }
 
 pub(super) fn rig(name: &str, cfg: &str, script: &str) -> Rig {
-    let dir = std::env::temp_dir().join(format!("opts-player-sound-{name}-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-player-sound-{name}-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("dir");
     let file = dir.join("s.wav");
     std::fs::write(&file, wav()).expect("write");

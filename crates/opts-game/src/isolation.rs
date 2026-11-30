@@ -14,7 +14,11 @@ pub fn isolate_user_dirs() {
     ONCE.call_once(|| {
         let base = std::env::var_os("HOME")
             .map(std::path::PathBuf::from)
-            .unwrap_or_else(std::env::temp_dir)
+            .unwrap_or_else(|| {
+                std::env::current_exe()
+                    .unwrap()
+                    .with_file_name("test-scratch")
+            })
             .join(".local/share/opts/benchmark/dev-ui-impl/shell/test-xdg");
         for (var, dir) in [
             ("XDG_CONFIG_HOME", "config"),

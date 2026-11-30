@@ -3,7 +3,8 @@ use super::*;
 
 /// Writes `maps/<map>/laststn.osn` with a `[time]` block into the pinned fixture root.
 fn write_osn(map: &str, hour: u32, minute: u32) {
-    let root = std::env::temp_dir().join(format!("opts-wizard-root-{}", std::process::id()));
+    let root = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts-wizard-root-{}", std::process::id()));
     let dir = root.join("maps").join(map);
     std::fs::create_dir_all(&dir).expect("map dir");
     let text = format!(

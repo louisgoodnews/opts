@@ -6,7 +6,10 @@ use super::*;
 /// (saved under a throwaway folder) and a clock that advances 16 ms per frame.
 pub(super) fn map_app() -> App {
     use crate::settings_registry::{SettingChanged, SettingsCapabilities, SettingsRegistry};
-    let dir = std::env::temp_dir().join(format!("opts-hud-map-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-hud-map-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("dir");
     let mut app = app();
     {

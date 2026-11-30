@@ -10,7 +10,8 @@ use opts_game::{
 use opts_gui::{interaction::events::ButtonClicked, prelude::*};
 
 fn settings_app(name: &str) -> App {
-    let dir = std::env::temp_dir().join(format!("opts-settings-it-{}-{name}", std::process::id()));
+    let dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts-settings-it-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let _ = std::fs::create_dir_all(&dir);
     let mut settings = GameSettings::default();

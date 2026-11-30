@@ -17,14 +17,14 @@ mod fixtures;
 mod helpers;
 
 use checks::{check_faults, check_slider_head_and_lamp, check_toggle};
-use helpers::config;
 use fixtures::build_root;
+use helpers::config;
 use opts_benchmark::logging;
 use opts_benchmark::scenery::worker::Harness;
 
 #[test]
 fn script_effects_are_checked() {
-    let tmp = tempfile::tempdir().unwrap();
+    let tmp = tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap();
     let root = tmp.path().join("omsi");
     build_root(&root);
     let sink = logging::init(true);

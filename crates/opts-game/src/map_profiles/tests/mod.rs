@@ -8,7 +8,10 @@ use super::*;
 use crate::settings_registry::SettingsRegistry;
 
 fn dir(tag: &str) -> PathBuf {
-    let d = std::env::temp_dir().join(format!("opts-profiles-{tag}-{}", std::process::id()));
+    let d = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-profiles-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     d
 }

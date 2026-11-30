@@ -5,8 +5,10 @@ use crate::settings_registry::{SettingChanged, SettingsCapabilities};
 
 fn world(name: &str) -> World {
     let mut w = World::new();
-    let dir =
-        std::env::temp_dir().join(format!("opts-settings-proto-{}-{name}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-settings-proto-{}-{name}", std::process::id()));
     let _ = std::fs::create_dir_all(&dir);
     let mut s = GameSettings::default();
     s.db_path_override = Some(dir.join("settings.db"));

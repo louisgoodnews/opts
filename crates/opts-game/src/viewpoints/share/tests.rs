@@ -14,10 +14,13 @@ fn vp(x: f32) -> Viewpoint {
 }
 
 fn dir(name: &str) -> PathBuf {
-    let d = std::env::temp_dir().join(format!(
-        "opts_viewpoint_share_{name}_{}",
-        std::process::id()
-    ));
+    let d = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!(
+            "opts_viewpoint_share_{name}_{}",
+            std::process::id()
+        ));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
     d

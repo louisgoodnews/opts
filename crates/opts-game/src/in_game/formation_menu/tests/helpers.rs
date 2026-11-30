@@ -6,7 +6,14 @@ pub(super) fn store_dir() -> std::path::PathBuf {
     use std::sync::atomic::{AtomicU32, Ordering};
     static N: AtomicU32 = AtomicU32::new(0);
     let d = std::env::var_os("HOME")
-        .map_or_else(std::env::temp_dir, std::path::PathBuf::from)
+        .map_or_else(
+            || {
+                std::env::current_exe()
+                    .unwrap()
+                    .with_file_name("test-scratch")
+            },
+            std::path::PathBuf::from,
+        )
         .join(".local/share/opts/benchmark/formation/editor-tests")
         .join(format!(
             "{}-{}",

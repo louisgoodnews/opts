@@ -30,7 +30,10 @@ fn the_family_is_read_trimmed() {
 
 #[test]
 fn only_font_files_of_a_sensible_size_are_read_from_the_folder_sorted() {
-    let dir = std::env::temp_dir().join(format!("opts-fonts-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-fonts-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).expect("dir");
     std::fs::write(dir.join("b.TTF"), b"b").expect("b");
@@ -50,7 +53,10 @@ mod refusal {
 
     fn app() -> App {
         crate::isolation::isolate_user_dirs();
-        let dir = std::env::temp_dir().join(format!("opts-ui-font-{}", std::process::id()));
+        let dir = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch")
+            .join(format!("opts-ui-font-{}", std::process::id()));
         std::fs::create_dir_all(&dir).expect("dir");
         let mut settings = GameSettings::default();
         settings.db_path_override = Some(dir.join("settings.db"));

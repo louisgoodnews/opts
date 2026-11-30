@@ -33,8 +33,10 @@ impl DisplayApply for FakeDisplay {
 }
 
 fn temp_db(name: &str) -> std::path::PathBuf {
-    let dir =
-        std::env::temp_dir().join(format!("opts-settings-test-{}-{name}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-settings-test-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let _ = std::fs::create_dir_all(&dir);
     dir.join("settings.db")

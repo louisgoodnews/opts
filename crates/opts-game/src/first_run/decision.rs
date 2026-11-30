@@ -162,12 +162,14 @@ mod tests {
     #[test]
     fn answers_are_judged_with_the_reason() {
         assert_eq!(check_choice(None), Err(ChooseError::Cancelled));
-        let tmp = std::env::temp_dir();
+        let scratch = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch");
         assert_eq!(
-            check_choice(Some(tmp.clone())),
-            Err(ChooseError::NotInstallation(tmp))
+            check_choice(Some(scratch.clone())),
+            Err(ChooseError::NotInstallation(scratch.clone()))
         );
-        let root = std::env::temp_dir().join(format!("opts-firstrun-{}", std::process::id()));
+        let root = scratch.join(format!("opts-firstrun-{}", std::process::id()));
         std::fs::create_dir_all(root.join("maps/M")).expect("mkdir");
         std::fs::create_dir_all(root.join("Vehicles")).expect("mkdir");
         assert_eq!(check_choice(Some(root.join("maps/M"))), Ok(root.clone()));

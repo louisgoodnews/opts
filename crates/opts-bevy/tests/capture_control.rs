@@ -63,7 +63,8 @@ fn with_client<R: Send + 'static>(
 
 #[test]
 fn screenshot_rejects_bad_names_paths_and_parameters() {
-    let root = std::env::temp_dir().join(format!("opts_capctl_{}", std::process::id()));
+    let root = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts_capctl_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let (mut app, port) = app(&root);
     let codes = with_client(&mut app, port, |mut c| {

@@ -24,7 +24,10 @@ fn open_dir_for_times(dir: &std::path::Path) -> std::fs::File {
 
 #[test]
 fn a_changed_top_level_folder_is_detected_cheaply() {
-    let root = std::env::temp_dir().join(format!("opts-scanstatus-{}", std::process::id()));
+    let root = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-scanstatus-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(root.join("Vehicles")).unwrap();
     let mtime = |p: &std::path::Path, secs: u64| {

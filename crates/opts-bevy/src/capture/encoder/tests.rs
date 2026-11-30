@@ -29,7 +29,10 @@ fn fitting_keeps_or_resizes() {
 
 #[test]
 fn png_sequence_writes_numbered_files() {
-    let dir = std::env::temp_dir().join(format!("opts_pngseq_{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_pngseq_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let mut enc = PngSequence::create(&dir).expect("create");
     let info = FrameInfo {

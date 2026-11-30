@@ -20,7 +20,10 @@ use serde_json::{json, Value};
 
 fn dir(name: &str) -> std::path::PathBuf {
     let d = std::env::var_os("HOME")
-        .map_or_else(std::env::temp_dir, std::path::PathBuf::from)
+        .map_or_else(
+            || std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")),
+            std::path::PathBuf::from,
+        )
         .join(".local/share/opts/benchmark/session-save/tests")
         .join(name);
     let _ = std::fs::remove_dir_all(&d);

@@ -71,7 +71,8 @@ fn ready(_: &mut World) -> Option<CaptureError> {
 }
 
 fn temp(name: &str) -> PathBuf {
-    let p = std::env::temp_dir().join(format!("opts_caprec_{name}_{}", std::process::id()));
+    let p = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts_caprec_{name}_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&p);
     p
 }

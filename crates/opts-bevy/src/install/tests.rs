@@ -4,7 +4,10 @@ use super::*;
 
 #[test]
 fn install_lookup_ignores_case_and_separators() {
-    let dir = std::env::temp_dir().join(format!("opts_install_{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_install_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("Sceneryobjects/Foo")).unwrap();
     std::fs::write(dir.join("Sceneryobjects/Foo/Bar.sco"), b"x").unwrap();
@@ -18,7 +21,10 @@ fn install_lookup_ignores_case_and_separators() {
 
 #[test]
 fn find_in_resolves_folder_case_of_the_base() {
-    let dir = std::env::temp_dir().join(format!("opts_install_case_{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_install_case_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("Sceneryobjects/Foo/Texture")).unwrap();
     std::fs::write(dir.join("Sceneryobjects/Foo/Texture/Wall.jpg"), b"x").unwrap();
@@ -33,7 +39,10 @@ fn find_in_resolves_folder_case_of_the_base() {
 #[cfg(unix)]
 #[test]
 fn find_in_uses_the_index_through_a_symlinked_root() {
-    let dir = std::env::temp_dir().join(format!("opts_install_link_{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_install_link_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let real = dir.join("real");
     std::fs::create_dir_all(real.join("Sceneryobjects/Foo/Texture")).unwrap();

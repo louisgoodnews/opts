@@ -12,6 +12,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+# Scratch for temporary test folders: the benchmark area under HOME, never the system temp dir.
+_SCRATCH = Path.home() / ".local/share/opts/benchmark/test-scratch"
+_SCRATCH.mkdir(parents=True, exist_ok=True)
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import structure_audit as sa  # noqa: E402
 
@@ -32,7 +36,7 @@ def body(lines: int) -> str:
 
 class Fixture(unittest.TestCase):
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(prefix="structure-audit-")).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix="structure-audit-", dir=_SCRATCH)).resolve()
         src = self.root / "crates/demo/src"
         (src / "single").mkdir(parents=True)
         (self.root / "docs/dev").mkdir(parents=True)

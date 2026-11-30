@@ -6,8 +6,8 @@ use std::time::Duration;
 
 #[test]
 fn test_subsystem_routing_isolation() {
-    let temp_dir =
-        std::env::temp_dir().join(format!("opts_log_routing_test_{}", std::process::id()));
+    let temp_dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts_log_routing_test_{}", std::process::id()));
     let _ = fs::remove_dir_all(&temp_dir);
     fs::create_dir_all(&temp_dir).expect("failed to create temp test log dir");
 

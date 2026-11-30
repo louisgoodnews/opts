@@ -16,10 +16,13 @@ fn guard() -> std::sync::MutexGuard<'static, ()> {
 }
 
 fn scratch(name: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!(
-        "opts-scene-trace-test-{name}-{}",
-        std::process::id()
-    ));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!(
+            "opts-scene-trace-test-{name}-{}",
+            std::process::id()
+        ));
     let _ = std::fs::remove_dir_all(&dir);
     dir
 }

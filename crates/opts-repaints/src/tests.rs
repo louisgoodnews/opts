@@ -5,7 +5,10 @@ use super::*;
 use opts_core::formats::vehicles::model::ModelConfig;
 
 fn tmp_root(tag: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("opts_repaints_{tag}_{}", std::process::id()));
+    let scratch = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch");
+    let dir = scratch.join(format!("opts_repaints_{tag}_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -152,15 +155,4 @@ fn missing_bus_lists_only_the_default() {
     let r = discover(&root, "Vehicles/none.bus", "Beige");
     assert_eq!(r.names, ["Beige"]);
     let _ = std::fs::remove_dir_all(&root);
-}
-
-/// Needs an installation: `OMSI_PATH=<root> cargo test -p opts-game repaints -- --ignored`.
-#[test]
-#[ignore]
-fn real_installation_lists_gn92_repaints() {
-    let root = PathBuf::from(std::env::var("OMSI_PATH").expect("OMSI_PATH"));
-    let r = discover(&root, "Vehicles/MAN_NL_NG/MAN_GN92_main.bus", "Beige");
-    eprintln!("{} repaints: {:?}", r.names.len(), r.names);
-    assert_eq!(r.names[0], "Beige");
-    assert!(r.names.len() > 5);
 }

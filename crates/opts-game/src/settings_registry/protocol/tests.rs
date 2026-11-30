@@ -18,7 +18,10 @@ use crate::settings_registry::{
 
 fn world(name: &str) -> World {
     let mut w = World::new();
-    let dir = std::env::temp_dir().join(format!("opts-settings-cov-{}-{name}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-settings-cov-{}-{name}", std::process::id()));
     let _ = std::fs::create_dir_all(&dir);
     let mut s = GameSettings::default();
     s.db_path_override = Some(dir.join("settings.db"));
@@ -79,7 +82,13 @@ fn alternative(d: &SettingDescriptor, current: &str) -> Option<String> {
             Some(if current == "de" { "en" } else { "de" }.to_string())
         }
         SettingKind::Text => Some("opts-coverage-test".to_string()),
-        SettingKind::Path => Some(std::env::temp_dir().to_string_lossy().into_owned()),
+        SettingKind::Path => Some(
+            std::env::current_exe()
+                .unwrap()
+                .with_file_name("test-scratch")
+                .to_string_lossy()
+                .into_owned(),
+        ),
         SettingKind::Time => Some(if current == "06:45" { "07:15" } else { "06:45" }.to_string()),
         // Chosen by the caller: a key that is free depends on the other bindings.
         SettingKind::Binding => None,

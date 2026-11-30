@@ -50,7 +50,13 @@ fn selection_filters_tier_glob_sample_and_limit() {
 
 #[test]
 fn enumerates_sco_files_and_tiers() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = {
+        let d = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch");
+        std::fs::create_dir_all(&d).unwrap();
+        tempfile::tempdir_in(d).unwrap()
+    };
     let root = dir.path();
     std::fs::create_dir_all(root.join("Sceneryobjects/Pack")).unwrap();
     std::fs::create_dir_all(root.join("maps/Town")).unwrap();

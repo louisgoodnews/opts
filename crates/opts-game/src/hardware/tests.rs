@@ -16,7 +16,10 @@ fn loc() -> Localization {
 }
 
 fn scratch(name: &str) -> PathBuf {
-    let d = std::env::temp_dir().join(format!("opts-game-hw-{name}-{}", std::process::id()));
+    let d = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-game-hw-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     d
 }

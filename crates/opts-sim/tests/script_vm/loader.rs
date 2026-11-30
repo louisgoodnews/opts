@@ -7,7 +7,8 @@ fn vehicle_loader_reads_scripts_varlists_and_constfiles() {
     use opts_core::formats::vehicles::BusManifest;
     use opts_sim::script::load_vehicle_scripts;
 
-    let dir = std::env::temp_dir().join(format!("opts-script-load-{}", std::process::id()));
+    let dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts-script-load-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("mkdir");
     std::fs::write(
         dir.join("main.osc"),

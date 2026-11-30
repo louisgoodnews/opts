@@ -26,7 +26,8 @@ fn every_placed_object_has_a_record_and_off_leaves_no_state() {
 /// Full mode: one record per placed object, a tile summary and a well-formed run file.
 fn full_mode_records_each_object(root: &std::path::Path) {
     // Full: the entry point object and the three dangling objects each have a record.
-    let logs = std::env::temp_dir().join(format!("opts_trace_logs_{}", std::process::id()));
+    let logs = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts_trace_logs_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&logs);
     st::set_directory(logs.clone());
     st::set_mode(st::Mode::Full);

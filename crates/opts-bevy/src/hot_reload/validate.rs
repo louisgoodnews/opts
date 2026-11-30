@@ -64,7 +64,10 @@ mod tests {
     use super::*;
 
     fn temp(name: &str, bytes: &[u8]) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("opts_validate_{}", std::process::id()));
+        let dir = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch")
+            .join(format!("opts_validate_{}", std::process::id()));
         std::fs::create_dir_all(&dir).expect("dir");
         let p = dir.join(name);
         std::fs::write(&p, bytes).expect("write");

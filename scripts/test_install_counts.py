@@ -4,6 +4,11 @@ import os
 import sys
 import tempfile
 import unittest
+from pathlib import Path
+
+# Scratch for temporary test folders: the benchmark area under HOME, never the system temp dir.
+_SCRATCH = Path.home() / ".local/share/opts/benchmark/test-scratch"
+_SCRATCH.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -42,7 +47,7 @@ class MapEntryTests(unittest.TestCase):
 
 class SuffixTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR") or None)
+        self.tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
         root = self.tmp.name
         for rel in ["a.bus", "B.BUS", "sub/c.bus", "d.o3d.hole", "e.hole", "f.map.prt", "g.prt", "h.PRT"]:
             path = os.path.join(root, rel)
@@ -67,7 +72,7 @@ class SuffixTests(unittest.TestCase):
 
 class TileTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR") or None)
+        self.tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
         maps = os.path.join(self.tmp.name, "maps", "Town")
         os.makedirs(maps)
         with open(os.path.join(maps, "global.cfg"), "wb") as fh:

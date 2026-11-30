@@ -69,7 +69,10 @@ fn a_big_map_is_sampled_across_its_size_mix_and_marked() {
 
 #[test]
 fn a_sampled_count_estimates_the_full_count() {
-    let dir = std::env::temp_dir().join(format!("opts-count-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-count-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).unwrap();
     // 40 tiles with 5 + (i % 3) objects each and 2 splines.
@@ -99,7 +102,10 @@ fn a_sampled_count_estimates_the_full_count() {
 
 #[test]
 fn the_ai_pool_counts_distinct_vehicles_across_groups() {
-    let dir = std::env::temp_dir().join(format!("opts-aipool-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-aipool-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).unwrap();
     let cfg = "[aigroup_2]\nNormalCars\nVehicles\\A\\a.bus\t2\nVehicles\\B\\b.bus\n[end]\n[aigroup_2]\nTrucks\nvehicles\\a\\A.bus\nVehicles\\C\\c.ovh\n[end]\n";

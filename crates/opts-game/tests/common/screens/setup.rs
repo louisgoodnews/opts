@@ -8,8 +8,10 @@ fn screens_base(screen: Screen, w: u32, kind: ThemeKind, accent: AccentPreset) -
     let mut app = layout_base();
     let mut settings = GameSettings::default();
     // under the isolated data directory (set by `isolate_user_dirs`), never the system temp dir
-    let base =
-        std::env::var_os("XDG_DATA_HOME").map_or_else(std::env::temp_dir, std::path::PathBuf::from);
+    let base = std::env::var_os("XDG_DATA_HOME").map_or_else(
+        || std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")),
+        std::path::PathBuf::from,
+    );
     let db = base.join(format!(
         "opts-a11y-{}-{}-{w}",
         std::process::id(),

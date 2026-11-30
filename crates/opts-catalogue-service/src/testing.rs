@@ -17,7 +17,10 @@ fn entry(id: u32, code: u32, name: &str) -> String {
 #[must_use]
 pub fn fixture_lists() -> GameCatalogue {
     let n = COUNTER.fetch_add(1, Ordering::SeqCst);
-    let root = std::env::temp_dir().join(format!("opts_fixture_{}_{n}", std::process::id()));
+    let root = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_fixture_{}_{n}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let spandau = format!(
         "[name]\nBerlin-Spandau\n\n[entrypoints]\n2\n{}{}",

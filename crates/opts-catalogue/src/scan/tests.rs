@@ -5,7 +5,10 @@ use std::fs;
 
 #[test]
 fn scans_nested_tree_with_depths_and_extensions() {
-    let dir = std::env::temp_dir().join(format!("opts_cat_scan_{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_cat_scan_{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(dir.join("Vehicles/Bus1/model")).unwrap();
     fs::write(dir.join("Vehicles/Bus1/Bus1.BUS"), b"x").unwrap();

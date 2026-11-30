@@ -96,7 +96,8 @@ pub fn write_map(root: &Path, map: &MiniMap) -> PathBuf {
 
 /// A fresh temporary installation root for `tag`.
 pub fn fresh_root(tag: &str) -> PathBuf {
-    let root = std::env::temp_dir().join(format!("opts_mini_{tag}_{}", std::process::id()));
+    let root = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts_mini_{tag}_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(&root).expect("root");
     root

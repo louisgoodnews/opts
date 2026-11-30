@@ -77,7 +77,10 @@ fn nothing_is_consumed_while_the_catalogue_is_empty() {
 
 #[test]
 fn a_drive_is_recorded_and_written_to_the_file() {
-    let dir = std::env::temp_dir().join(format!("opts_hist_{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_hist_{}", std::process::id()));
     let path = dir.join("drive_history.json");
     let _ = std::fs::remove_dir_all(&dir);
     let mut h = PlannerHistory::at(Some(path.clone()));

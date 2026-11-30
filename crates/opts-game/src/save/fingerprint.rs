@@ -59,7 +59,14 @@ mod tests {
     #[test]
     fn a_map_changes_when_a_tile_is_added() {
         let dir = std::env::var_os("HOME")
-            .map_or_else(std::env::temp_dir, std::path::PathBuf::from)
+            .map_or_else(
+                || {
+                    std::env::current_exe()
+                        .unwrap()
+                        .with_file_name("test-scratch")
+                },
+                std::path::PathBuf::from,
+            )
             .join(".local/share/opts/benchmark/session-save/fingerprint-test");
         let _ = fs::remove_dir_all(&dir);
         assert_eq!(map(&dir), None);

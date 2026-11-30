@@ -24,7 +24,10 @@ fn the_omsi_folder_button_starts_the_shells_folder_flow() {
 
 #[test]
 fn a_folder_the_shell_flow_adopted_reaches_the_registry() {
-    let root = std::env::temp_dir().join(format!("opts-settings-omsi-{}", std::process::id()));
+    let root = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-settings-omsi-{}", std::process::id()));
     let (mut app, db) = content_app("omsi-ok");
     app.world_mut()
         .write_message(crate::first_run::OmsiFolderChosen(Ok(root.clone())));

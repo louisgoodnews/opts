@@ -13,7 +13,10 @@ fn tile(objects: usize) -> String {
 
 #[test]
 fn the_first_answer_comes_from_a_sample_or_the_cache_and_the_full_count_is_cached() {
-    let root = std::env::temp_dir().join(format!("opts-static-{}", std::process::id()));
+    let root = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-static-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let map = root.join("maps").join("M");
     std::fs::create_dir_all(&map).unwrap();
