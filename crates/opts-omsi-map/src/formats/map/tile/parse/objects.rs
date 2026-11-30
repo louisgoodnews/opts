@@ -37,7 +37,7 @@ pub(super) fn parse_object(
             fixed.get(9),
         )
     };
-    let string_vars = cur.strings(count.copied());
+    let string_vars = cur.strings(count.copied(), line)?;
     *rule_owner = Some(RuleOwner::Object {
         index: tile.objects.len(),
         id_code: id,

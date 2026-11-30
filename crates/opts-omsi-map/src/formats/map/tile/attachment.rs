@@ -33,7 +33,7 @@ pub(super) fn parse_attached_object(
         heading_deg: parse_f32(p[6], "attachobj heading", line)?,
         pitch_deg: v14.then(|| parse_float(p[7]).ok()).flatten(),
         roll_deg: v14.then(|| parse_float(p[8]).ok()).flatten(),
-        string_vars: cur.strings(p.get(strings_at).copied()),
+        string_vars: cur.strings(p.get(strings_at).copied(), line)?,
     });
     Ok(())
 }
@@ -102,7 +102,7 @@ pub(super) fn parse_spline_attachment(
         range_m: range,
         field12,
         repeater: link,
-        string_vars: cur.strings(p.get(count_at).copied()),
+        string_vars: cur.strings(p.get(count_at).copied(), line)?,
     });
     Ok(())
 }

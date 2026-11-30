@@ -41,15 +41,28 @@ impl<'a> LineCursor<'a> {
         out
     }
 
-    /// The `count` string values that follow (fewer when the record is cut short).
-    pub(super) fn strings(&mut self, count: Option<&str>) -> Vec<String> {
+    /// The `count` string values that follow (fewer when the record is cut short). A count whose
+    /// end offset does not fit in `usize` is an error (ISS-005: the addition used to overflow and
+    /// panic on a count such as `18446744073709551615`).
+    pub(super) fn strings(
+        &mut self,
+        count: Option<&str>,
+        line: usize,
+    ) -> Result<Vec<String>, MapParseError> {
         let n = count
             .and_then(|c| c.trim().parse::<usize>().ok())
             .unwrap_or(0);
-        let end = (self.pos + n).min(self.lines.len());
+        let Some(requested_end) = self.pos.checked_add(n) else {
+            return Err(MapParseError::InvalidNumber {
+                field: "string value count",
+                value: count.unwrap_or_default().trim().to_string(),
+                line,
+            });
+        };
+        let end = requested_end.min(self.lines.len());
         let out = self.lines[self.pos..end].to_vec();
         self.pos = end;
-        out
+        Ok(out)
     }
 }
 
