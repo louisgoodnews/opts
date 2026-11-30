@@ -27,10 +27,8 @@ fn frame(w: u32, h: u32) -> Image {
 }
 
 fn temp(name: &str) -> PathBuf {
-    let p = std::env::current_exe()
-        .unwrap()
-        .with_file_name("test-scratch")
-        .join(format!("opts_capshot_{name}_{}", std::process::id()));
+    let p =
+        crate::capture::test_scratch().join(format!("opts_capshot_{name}_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&p);
     std::fs::create_dir_all(&p).expect("temp dir");
     p
