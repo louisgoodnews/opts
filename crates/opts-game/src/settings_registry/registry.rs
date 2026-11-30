@@ -81,13 +81,16 @@ impl SettingsRegistry {
             .collect()
     }
 
-    /// The current stored text of `key`: the stored value if it is valid, else the default.
+    /// The current stored text of `key`: the stored value if it is valid, else the default. Both
+    /// are in the normal form of `normalize`, so a default text such as `"1.0"` compares equal to
+    /// the stored `"1"` it normalizes to (export and diff compare these texts).
     #[must_use]
     pub fn text(&self, settings: &GameSettings, key: &str) -> Option<String> {
         let d = self.get(key)?;
+        let default = || normalize(d, d.default).unwrap_or_else(|_| d.default.to_string());
         Some(match settings.raw(key) {
-            Some(raw) => normalize(d, &raw).unwrap_or_else(|_| d.default.to_string()),
-            None => d.default.to_string(),
+            Some(raw) => normalize(d, &raw).unwrap_or_else(|_| default()),
+            None => default(),
         })
     }
 
