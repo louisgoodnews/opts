@@ -26,6 +26,17 @@ pub use error::CaptureError;
 pub use metadata::{CaptureMetaHooks, MetadataHook};
 pub use storage::CaptureState;
 
+/// Scratch root for the capture unit tests: `test-scratch` beside the test binary. Created on
+/// every call, so a test never depends on another test having run first.
+#[cfg(test)]
+pub(crate) fn test_scratch() -> std::path::PathBuf {
+    let root = std::env::current_exe()
+        .expect("test binary path")
+        .with_file_name("test-scratch");
+    std::fs::create_dir_all(&root).expect("create test-scratch");
+    root
+}
+
 /// Adds the capture resources to `app` (called by the control plugin).
 pub fn install(app: &mut App) {
     app.init_resource::<CaptureState>()
