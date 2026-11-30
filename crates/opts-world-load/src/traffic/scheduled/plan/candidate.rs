@@ -11,6 +11,9 @@ pub(super) fn free_gone_runs(sched: &mut ScheduledTraffic, state: &TrafficState)
     sched
         .agent_run
         .retain(|id, _| state.world.agent(*id).is_some());
+    sched
+        .schedules
+        .retain(|id, _| sched.agent_run.contains_key(id));
     for e in sched.runs.values_mut() {
         if e.agent.is_some_and(|a| state.world.agent(a).is_none()) {
             e.agent = None;
@@ -151,5 +154,6 @@ pub(super) fn plan_candidate(
         route,
         stops: points,
         arrivals,
+        schedule,
     })
 }

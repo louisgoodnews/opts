@@ -58,6 +58,18 @@ impl TrafficState {
         );
     }
 
+    /// The id, world position and heading of every vehicle on the lanes (what
+    /// [`ScheduledTraffic::buses`](super::ScheduledTraffic::buses) takes).
+    #[must_use]
+    pub fn agent_poses(&self) -> Vec<(AgentId, [f64; 2], f64)> {
+        let graph = self.world.graph();
+        self.world
+            .agents()
+            .iter()
+            .filter_map(|a| a.pose(graph).map(|(p, h)| (a.id, p.to_array(), h)))
+            .collect()
+    }
+
     /// Sets the obstacles of the next steps: `obstacles` and the parked vehicles within 400 m of
     /// the camera (the traffic lives within 320 m of it).
     pub(in crate) fn set_obstacles_with_parked(

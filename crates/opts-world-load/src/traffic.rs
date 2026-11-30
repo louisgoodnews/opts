@@ -193,7 +193,7 @@ pub(super) use ai_script::{
 };
 pub use run_schedule::{active_runs, line_runs_on, run_phase, RunPhase, RunRef};
 mod scheduled;
-pub use scheduled::{plan_scheduled, ScheduledStats, ScheduledTraffic};
+pub use scheduled::{plan_scheduled, ScheduledBus, ScheduledStats, ScheduledTraffic};
 
 mod motion;
 pub use motion::{move_traffic, update_ai_variables};

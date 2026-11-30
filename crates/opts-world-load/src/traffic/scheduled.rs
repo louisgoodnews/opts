@@ -16,9 +16,11 @@
 
 use opts_traffic::{AgentId, LaneId, StopPoint, TrafficEvent};
 
+mod bus;
 mod path;
 mod plan;
 mod rail_runs;
+pub use bus::ScheduledBus;
 pub use plan::plan_scheduled;
 
 use super::run_schedule::RunRef;
@@ -38,6 +40,8 @@ pub(crate) struct ScheduledRequest {
     pub stops: Vec<StopPoint>,
     /// Scheduled arrival (clock s) per station, for the punctuality figures.
     pub arrivals: Vec<(u32, f64)>,
+    /// The run's timetable: its line, destination and stops, kept with the vehicle.
+    pub schedule: opts_core::formats::timetable::ActiveSchedule,
 }
 
 /// A run with or without a vehicle.
@@ -75,6 +79,8 @@ pub struct ScheduledTraffic {
     active: Vec<(RunRef, opts_core::formats::timetable::ActiveSchedule)>,
     runs: HashMap<RunRef, RunEntry>,
     agent_run: HashMap<AgentId, RunRef>,
+    /// The timetable of each scheduled vehicle, kept while the vehicle is on the road.
+    schedules: HashMap<AgentId, opts_core::formats::timetable::ActiveSchedule>,
     pub(super) request: Option<ScheduledRequest>,
     /// Vehicles that reached the last stop of their run: the clock time they may be removed at.
     retire: Vec<(AgentId, f64)>,
@@ -120,10 +126,31 @@ impl ScheduledTraffic {
     /// The vehicle was built: remember it for its run.
     pub(super) fn built(&mut self, id: AgentId, req: &ScheduledRequest) {
         self.stats.spawned += 1;
-        self.agent_run.insert(id, req.run.clone());
+        self.record_bus(id, req.run.clone(), req.schedule.clone());
         let e = self.runs.entry(req.run.clone()).or_default();
         e.agent = Some(id);
         e.arrivals.clone_from(&req.arrivals);
+    }
+
+    /// Remembers that vehicle `id` drives `run` along `schedule`, so it is a scheduled bus with a
+    /// line, a destination and a course. [`built`](Self::built) calls this for each spawned bus.
+    pub fn record_bus(
+        &mut self,
+        id: AgentId,
+        run: RunRef,
+        schedule: opts_core::formats::timetable::ActiveSchedule,
+    ) {
+        self.agent_run.insert(id, run);
+        self.schedules.insert(id, schedule);
+    }
+
+    /// The timetable of scheduled vehicle `id`; `None` for a vehicle that is not scheduled.
+    #[must_use]
+    pub fn schedule_of(
+        &self,
+        id: AgentId,
+    ) -> Option<&opts_core::formats::timetable::ActiveSchedule> {
+        self.schedules.get(&id)
     }
 
     /// The vehicle could not be built.
