@@ -78,6 +78,7 @@ impl Plugin for OptsGamePlugin {
             .add_plugins(scenery_sound::SceneryAudioPlugin)
             .add_plugins(vehicle_sound::AiAudioPlugin)
             .add_plugins(player_sound::PlayerAudioPlugin)
+            .add_plugins(crate::force_feedback::ForceFeedbackPlugin)
             .add_plugins(opts_bevy::reflections::ReflectionsResearchPlugin)
             .add_plugins(opts_bevy::model::SeasonTexturePlugin)
             .add_plugins(InGamePlugin);

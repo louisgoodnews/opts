@@ -35,6 +35,7 @@ pub mod drive_history;
 pub mod driver_aids;
 pub mod entry;
 pub mod first_run;
+pub mod force_feedback;
 pub mod formation;
 pub mod hardware;
 pub mod help;

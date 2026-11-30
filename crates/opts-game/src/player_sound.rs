@@ -11,7 +11,7 @@
 //!
 //! The rules of when a definition plays are in [`crate::sound_logic`]. Not yet: trailers and the
 //! articulated bus' second unit, announcements (`(T.F)` payloads), the `Snd_*` mixer inputs,
-//! force feedback, the horn and other definitions with a condition mode that is not understood
+//! the horn and other definitions with a condition mode that is not understood
 //! (counted in [`PlayerAudioStats::unsupported`]).
 
 mod attach;

@@ -145,10 +145,8 @@ mod tests {
 
     #[test]
     fn header_and_frames_round_trip() {
-        let path = std::env::current_exe()
-            .unwrap()
-            .with_file_name("test-scratch")
-            .join(format!("opts_ivf_{}.ivf", std::process::id()));
+        let path =
+            crate::capture::test_scratch().join(format!("opts_ivf_{}.ivf", std::process::id()));
         let mut w = IvfWriter::create(&path, b"AV01", 320, 180, 30).expect("create");
         w.write_frame(0, &[1, 2, 3]).expect("frame");
         w.write_frame(1, &[4; 10]).expect("frame");
