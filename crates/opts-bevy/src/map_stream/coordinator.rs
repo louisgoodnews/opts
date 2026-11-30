@@ -63,6 +63,15 @@ impl TileParseCoordinator {
         self.finished.remove(&key);
     }
 
+    /// Drops every trace of each key `keep` refuses (see [`Self::cancel`]). The streamer calls
+    /// this with the keys it still wants, so that results of tiles that fell out of the queue do
+    /// not stay in memory.
+    pub fn retain(&mut self, keep: impl Fn(&TileKey) -> bool) {
+        self.queued.retain(|(k, _)| keep(k));
+        self.running.retain(|k, _| keep(k));
+        self.finished.retain(|k, _| keep(k));
+    }
+
     /// Whether `key` is queued, running or finished and not yet taken.
     #[must_use]
     pub fn is_known(&self, key: TileKey) -> bool {

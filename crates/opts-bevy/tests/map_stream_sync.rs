@@ -111,3 +111,25 @@ fn parse_of_missing_path_is_not_a_parse_error() {
     let result = opts_bevy::map_stream::parse_tile_file(path);
     assert!(matches!(result, Err(TileParseError::Read(_))));
 }
+
+#[test]
+fn retain_drops_only_the_keys_it_refuses() {
+    let mut c = TileParseCoordinator::new(1);
+    let (a, b, d) = ((7, 7), (8, 7), (9, 7));
+    assert!(c.request(a, missing(a)));
+    assert!(c.request(b, missing(b)));
+    assert!(c.request(d, missing(d)));
+    c.poll();
+    // `a` runs, `b` and `d` wait; keep only `a` and `d`.
+    c.retain(|k| *k != b);
+    assert!(c.is_known(a));
+    assert!(!c.is_known(b));
+    assert!(c.is_known(d));
+    assert_eq!(c.queued_count(), 1);
+    assert_eq!(c.running_count(), 1);
+    // Keeping nothing drops the queued job too.
+    assert!(matches!(finish(&mut c, a), Err(TileParseError::Read(_))));
+    c.retain(|_| false);
+    assert!(!c.is_known(d));
+    assert_eq!(c.queued_count(), 0);
+}
