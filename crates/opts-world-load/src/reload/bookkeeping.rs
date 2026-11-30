@@ -35,6 +35,8 @@ impl WorldLoadJob {
 
     pub(super) fn respawn_tiles(&mut self, keys: &[(i32, i32)], plan: &mut ReloadPlan) {
         for key in keys {
+            // A parse started or finished before the change holds the old bytes.
+            self.parsed.cancel(*key);
             if let Some(unload) = self.unload_tile(*key, false) {
                 plan.unloads.push(unload);
                 if !self.queue.contains(key) {

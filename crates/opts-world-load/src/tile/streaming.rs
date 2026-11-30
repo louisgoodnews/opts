@@ -6,6 +6,30 @@ mod hybrid;
 
 use hybrid::{evictions, plan_frame, refill, HybridState};
 
+/// The first queued tiles whose file is parsed on the async pool ahead of their build (M-0024).
+const PREFETCH_WINDOW: usize = 2;
+const _: () = assert!(PREFETCH_WINDOW <= crate::load_job::PREFETCH_IN_FLIGHT);
+
+/// Queues the tile files of the first [`PREFETCH_WINDOW`] queued tiles for parsing on the async
+/// pool, drops the parses of every other tile, and collects the finished ones. The build of a tile
+/// then takes its parse from the job instead of reading the file on the frame thread.
+pub(crate) fn prefetch_tiles(job: &mut WorldLoadJob) {
+    let window: Vec<(i32, i32)> = job
+        .queue
+        .iter()
+        .copied()
+        .filter(|key| !job.resident.contains_key(key))
+        .take(PREFETCH_WINDOW)
+        .collect();
+    job.parsed.retain(|key| window.contains(key));
+    for key in window {
+        if let Some(path) = job.base_tile_path(key) {
+            job.parsed.request(key, path);
+        }
+    }
+    job.parsed.poll();
+}
+
 /// Loads the next queued tile completely: terrain, splines and scenery objects. The loading
 /// screen's and the benchmark's way; streaming in the game uses [`advance_tile_loading`] with a
 /// frame budget instead.
@@ -40,6 +64,7 @@ pub fn advance_tile_loading(
     mut ground_materials: Option<&mut Assets<GroundMaterial>>,
     (budget, max_tiles): (&mut FrameBudget, usize),
 ) -> usize {
+    prefetch_tiles(job);
     let mut finished = 0;
     while finished < max_tiles {
         if job.building.is_none() {
