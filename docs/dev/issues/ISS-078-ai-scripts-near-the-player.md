@@ -5,7 +5,7 @@
 | **Issue** | ISS-078 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0103](../../src/roadmap/phase-4/M-0103.md) AI Scripts Near the Player |
-| **Status** | open, narrowed 2026-11-26 by the code check: near-vehicle scripts are wired; the open parts are the items in Next and on the M-0103 card |
+| **Status** | open, narrowed 2026-11-26 by the code check; 2026-11-30: items 1 and 4 closed, items 2, 3 and 5 open (see Next) |
 
 ## Problem
 
@@ -29,10 +29,10 @@ answer:
 ## Next
 
 1. Done by the code check (2026-11-26): the kinematic model stays a census check; the traffic agent drives speed and position, and the script only caps acceleration. Recorded on the M-0103 card.
-2. Add a test that fails without the load-time gate wiring (`crates/opts-world-load/src/traffic/spawn/agent/place.rs:92`), which no test checks today.
-3. Decide scheduled listed vehicles: give them a script drive (`place.rs:79-92`), or record that they stay out.
-4. Fix or remove the six `.ovh` entries in `docs/dev/ai-response-fallback.txt`, which the gate ignores (`fallback.rs:21-23`).
-5. In-game check of criterion 1 (step time, speed jump at the switch) and criterion 2. Needs a game run.
+2. **Open.** A test that fails without the load-time gate wiring (`crates/opts-world-load/src/traffic/spawn/agent/place.rs:92`) is not written. The gate is in `finish_spawned`, a `pub(super)` function reached only through the public `spawn_traffic` system. That system takes `SpawnLocals`/`SpawnContext`/`SpawnStores`, whose fields are `pub(super)`, and it needs a loaded `WorldLoadJob` (the constructor `job_for_tests` is `pub(in crate)`; `begin_world_load` is public but needs a map), a traffic lane graph near the camera, and meshed variants. No `tests/` test can build that without a test-support API or an in-crate harness. Owner call: which of those to add.
+3. **Open, owner decision.** Scheduled listed vehicles (`place.rs:79-92`: the guard is `request.is_none()`). Option A: keep them out. They already run their timetable script (`route_scheduled`, `AI_Scheduled_AtStation`), and their acceleration is the car-following law; the record says they stay out. Option B: give them the script drive by dropping the `request.is_none()` guard. Then a bus would have two acceleration sources (its timetable script engine and the drive), which needs a decision on which one sets the pedals. Not decided here.
+4. **Closed 2026-11-30.** The six `.ovh` entries are removed from `docs/dev/ai-response-fallback.txt` (commit `9b779f06`, test `51cafc59`). The list now has 14 `.bus` entries, pinned by `crates/opts-world-load/tests/fallback_list.rs`.
+5. **Open.** In-game check of criterion 1 (step time, speed jump at the switch) and criterion 2. Needs a game run under the shared game lock; not done in this change.
 
 ## Done when
 
