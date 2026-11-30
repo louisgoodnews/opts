@@ -41,12 +41,20 @@ Availability of the hover fields (scheduled bus; unscheduled bus has none of the
 | Next stop | change (engine stops or run phase) | `crates/opts-traffic/src/agent.rs:85`; `crates/opts-traffic-schedule/src/lib.rs:52` |
 | Unscheduled (random) bus | not available (only a pool group name) | `crates/opts-world-load/src/traffic.rs:74`, `traffic_variant/groups.rs:15` |
 
+## Owner decision (2026-11-30, binding)
+
+The dots and the hover cover **scheduled buses only** (the buses that drive timetable runs). Unscheduled
+(random) buses are not shown on the minimap or the map menu, and get no hover. This answers Q2 and
+makes Q3 moot. Q10 (per-bus delay in the hover) is still open.
+
 ## Stages
 
 Each stage is one branch and one merge. Stage 1 blocks the rest; stages 2 and 3 can run in either
 order once stage 1 is merged.
 
-1. **Data (no UI).** In `opts-world-load`: keep each scheduled bus's `ActiveSchedule` (line, title,
+1. **Data (no UI). Done** in commit `caf982db` (`feat(opts-world-load, ISS-128): expose the line, course
+   and destination of each scheduled AI bus`). See "Stage 1 as built" below.
+   Original scope: In `opts-world-load`: keep each scheduled bus's `ActiveSchedule` (line, title,
    stops) from the moment it is built. Extend the spawn request to carry it
    (`scheduled.rs:31-41`) and store it in `built` (`scheduled.rs:121`, called from
    `spawn/agent/route.rs:38`). Return the agent id with each pose for the maps (`state.rs:49`).
@@ -78,8 +86,8 @@ order once stage 1 is merged.
 | # | Decision | Blocks |
 | :--- | :--- | :--- |
 | Q1 | Is "map menu" the full-size map (F6, M-0108)? | Stages 3 and 4 |
-| Q2 | Are "AI buses" only the scheduled buses, or also unscheduled random traffic buses? | **Stage 1** |
-| Q3 | Unscheduled bus hover: nothing, the pool group name, or "no timetable"? | Stage 4 |
+| Q2 | Are "AI buses" only the scheduled buses, or also unscheduled random traffic buses? | ~~Stage 1~~ **Decided 2026-11-30: scheduled only** (see "Owner decision") |
+| Q3 | Unscheduled bus hover: nothing, the pool group name, or "no timetable"? | Moot: unscheduled buses get no hover (Q2 decision) |
 | Q4 | Arrow: heading only, or also progress on the course? | Stage 2 |
 | Q5 | Mini map dot radius: the visible zoom radius (100 to 1000 m) or a fixed radius? | Stage 2 |
 | Q6 | Bus colour: keep the green route colour (as today), or a new colour for buses? | Stage 2 |
@@ -88,7 +96,37 @@ order once stage 1 is merged.
 | Q9 | Timetable text shown as the map file gives it, untranslated? | Stage 4 |
 | Q10 | Per-bus delay in the hover (not asked; needs the per-bus record)? | Stage 1, only if yes |
 
-**Blocking stage 1:** Q2 (and Q10 if wanted). Stage 1 is the same for scheduled-only buses.
+**Stage 1:** Q2 is decided (scheduled only, see above), so stage 1 is unblocked. Q10 was not asked
+for and is not in stage 1; it stays open for stage 4.
+
+## Stage 1 as built (commit `caf982db`)
+
+- `ScheduledRequest` carries the run's `ActiveSchedule`; `ScheduledTraffic::record_bus` keeps it per bus
+  while the vehicle is on the road (`built` calls it). Pruned with the vehicle (`free_gone_runs`).
+- `ScheduledTraffic::buses(&poses, now) -> Vec<ScheduledBus>`: one record per scheduled vehicle among the
+  poses. A record has `id: AgentId`, `run: RunRef`, `position: [f64; 2]`, `heading: f64`, `line`,
+  `destination`, `course: Vec<ScheduledStop>` and `next_stop` (index of the stop the bus is at or heading
+  to; `course.len()` when none is left). Unscheduled agents give no record.
+- `TrafficState::agent_poses() -> Vec<(AgentId, [f64; 2], f64)>` supplies the ids with the poses.
+- Tests: `crates/opts-world-load/tests/scheduled_buses.rs` (3 tests: a record with line, destination and
+  course; no record for an unscheduled agent; next stop before, at, between and after the stops).
+  The `opts-world-load` lib suite still passes (102).
+- Known limits for stage 2: the test seam is `record_bus`, the same call `built` makes, so the spawn path
+  itself is not run by a test. `now` is the clock of the caller; `next_stop` does not handle runs past
+  midnight (times above 86,400 s), so stage 2 must pass the clock that matches them. Per-bus delay is not
+  in the record (the run's `arrivals` are in `RunEntry`, not exposed; Q10).
+- No new dependency and no new Bevy type in the API. `ScheduledBus` lives in
+  `crates/opts-world-load/src/traffic/scheduled/bus.rs`.
+
+## What stage 2 needs (from stage 1)
+
+- Each frame or each redraw: `state.agent_poses()` then `sched.buses(&poses, now)` (`now` = the planner's
+  clock, `env.seconds_of_day()`). The current scheduled list (`hud/route_path/scheduled.rs:27`, which uses
+  `poses_where` and drops the id) can switch to this call.
+- The owner's answers Q4 (arrow: heading only, or progress), Q5 (dot radius), Q6 (colour) and Q7 (limit on
+  the full map) are still needed. Stage 2 can start with heading only and the visible-radius cull, which
+  need no further answer.
+- The player's own bus is not a scheduled bus, so it gets no record (`scheduled.rs:84`).
 
 ## Done when
 
