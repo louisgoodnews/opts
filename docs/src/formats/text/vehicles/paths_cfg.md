@@ -290,7 +290,7 @@ The links form a **directed graph**. Edges are one-way: if `0 → 1` is declared
 
 > ⚠️ **Open Question — Critical:** Does OMSI treat pathlinks as **directed** or **undirected**? The declaration syntax implies directed (`from`, `to`), and the asymmetric main-segment graph strongly suggests directed. However, OMSI's simulation might still traverse them bidirectionally.
 >
-> **Parser directive:** Store pathlinks as directed edges. Do not symmetrize in `opts-core`. Symmetrize (or not) in `opts-sim` after testing against observed OMSI behavior.
+> **Parser directive:** Store pathlinks as directed edges. Do not symmetrize in the parser crate `opts-omsi-vehicles`. Symmetrize (or not) in `opts-sim` after testing against observed OMSI behavior.
 
 ---
 
@@ -324,7 +324,7 @@ All three samples declare `2`.
 
 ## 🧩 Chain Assembly
 
-Because pathpoint indices are **per-segment**, assembling a multi-segment vehicle's passenger graph is a non-trivial operation performed by `opts-sim`, not `opts-core`.
+Because pathpoint indices are **per-segment**, assembling a multi-segment vehicle's passenger graph is a non-trivial operation performed by `opts-sim`, not by the parser crate `opts-omsi-vehicles`.
 
 ### Cross-Segment Link Resolution
 
@@ -349,7 +349,7 @@ The **naming is non-intuitive**: the main segment (physically in front) declares
 > 2. In `opts-sim`, validate the graph topology by walking from an entry in the main segment to an exit in the trailer.
 > 3. If the walk fails, invert the interpretation.
 >
-> **Do not bake the interpretation into `opts-core`.** Keep it in `opts-sim`, where it can be tested and reversed.
+> **Do not bake the interpretation into `opts-omsi-vehicles` (the parser, `crates/opts-omsi-vehicles/src/formats/vehicles/paths.rs`).** Keep it in `opts-sim`, where it can be tested and reversed.
 
 ### Combined Graph for a 2-Segment Vehicle
 

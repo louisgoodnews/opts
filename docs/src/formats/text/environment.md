@@ -36,7 +36,7 @@ Each `[lightcolor_X]` holds **5 sun states × RGB = 15 integers (0–255)**, in 
 
 Content [C]: 9 presets `<Name>.owt`, 45 descriptions `<Name>_<LANG>.dsc` (DEU, ENG, FRA, HUN, POL), `clouds.cfg`, `ICAO.txt`. **Encodings are mixed even here**: of the `.owt`, 6 are CP1252 and 3 UTF-16LE; the `.dsc` files are UTF-16LE or CP1252 per file — detect per file ([global-cfg](../map/global-cfg.md#encoding--the-key-pitfall-c)).
 
-**`.owt` blocks** (all 9 presets and all 84 `.owt` of the install parse; `opts_core::formats::weather::WeatherFile`). Evidence for the readings: [C] counted, [H] seen, 📖 the comment text of `#CAVOK.owt` (German, paraphrased). What each field drives in OPTS: [weather](../../architecture/weather.md) §3.
+**`.owt` blocks** (all 9 presets and all 84 `.owt` of the install parse; `WeatherFile::parse` (`crates/opts-omsi-weather/src/parse.rs`)). Evidence for the readings: [C] counted, [H] seen, 📖 the comment text of `#CAVOK.owt` (German, paraphrased). What each field drives in OPTS: [weather](../../architecture/weather.md) §3.
 
 | Keyword | Lines | Observed values | Reading | Used |
 | :--- | ---: | :--- | :--- | :---: |

@@ -32,7 +32,7 @@ What this gets wrong, from the census below: the switch limit does not fit the r
 
 ## 3. Census of the installed vehicles (2026-10-18)
 
-`cargo run --release -p opts-core --example setvar_census -- "<OMSI root>"` over `Vehicles/**.bus` (1,492 files, 1,478 readable). The counts are per `.bus` file, and **many files are variants of one model**: 517 of the 1,095 vehicles with setvars belong to the three Kajosoft Citybus families (o530 486 files, 628c/628g 31), so "used by N vehicles" overstates breadth.
+The `setvar_census` example (not present in the repo) over `Vehicles/**.bus` (1,492 files, 1,478 readable). The counts are per `.bus` file, and **many files are variants of one model**: 517 of the 1,095 vehicles with setvars belong to the three Kajosoft Citybus families (o530 486 files, 628c/628g 31), so "used by N vehicles" overstates breadth.
 
 | Fact | Value |
 | :--- | :--- |
@@ -109,7 +109,7 @@ Rules:
 
 ## 6. What OPTS does now (M-0078)
 
-- **Catalogue:** `opts_core::setvars::SetvarCatalogue` builds the list of one vehicle as described in §5 from the repaints' `[setvar]` lines, the variables the vehicle declares (`VehicleRepaints::declared`) and the curated vendor data (`opts-core/data/setvar_families.json`, twelve families, 510 setvars, matched through the folder below `Vehicles`). Across the installed vehicles with setvars it gives a median of 58 options per vehicle (the repaints set about 36; the rest are documented options the vehicle declares) and leaves out 439 undeclared names.
+- **Catalogue:** `SetvarCatalogue` (`crates/opts-omsi-vehicles/src/setvars/catalogue.rs`) builds the list of one vehicle as described in §5 from the repaints' `[setvar]` lines, the variables the vehicle declares (`VehicleRepaints::declared`) and the curated vendor data (`crates/opts-omsi-vehicles/data/setvar_families.json`, twelve families, 510 setvars, matched through the folder below `Vehicles`). Across the installed vehicles with setvars it gives a median of 58 options per vehicle (the repaints set about 36; the rest are documented options the vehicle declares) and leaves out 439 undeclared names.
 - **Wizard:** the equipment dialog offers a **switch**, a **choice box** or a **number field** per option; the default is the value of the chosen repaint; labels and descriptions come from the vendor document where there is one. Decimal options (door dynamics) are not offered; their repaints keep setting them.
 - **In-game vehicle menu:** ‹ and › step a choice through its values or a number by one (`menu.do step <option> [-1|1]`).
 - **Respawn metadata (M-0110):** each curated option may carry `respawn` (`true`: vendor says restart, `false`: live test saw a reaction); the catalogue exposes it as `Respawn::{Required, Live, Unknown}`, the Alt menu page marks `Required` options and `vehicle.setvars` lists it (protocol 1.31).

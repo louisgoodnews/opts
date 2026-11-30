@@ -5,7 +5,7 @@
 | **Issue** | ISS-103 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; misleads readers who follow a parser row) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | metadata rows corrected on branch `agent/iss103-metadata` (52 pages, 6 commits, 2026-11-29); open for owner review. Body prose, the `texture-cfg.md` status and the report 02 close-out are not done (see Progress) |
+| **Status** | metadata rows corrected on branch `agent/iss103-metadata` (52 pages, 6 commits, 2026-11-29); open for owner review. Body prose corrected 2026-11-30 (see Progress); the `texture-cfg.md` status and the report 02 close-out are not done |
 
 ## Progress (2026-11-29)
 
@@ -18,6 +18,16 @@ Left for the owner:
 - `text/misc-types.md`: `.ovh` has no reader in code (the `.bus` parser does not read it); the row now says "none (spec only)".
 - `text/environment.md` names `.dsc` under `opts_omsi_weather`. No reader was found for `.dsc` (report 02, mismatch 8). The row keeps the original claim.
 - Report 02 mismatches 1, 2, 4 and 5 are not closed in a new report.
+
+## Progress (2026-11-30): spec prose
+
+Prose corrected in `docs/src/formats` by the commit `docs(formats, ISS-103): correct the opts-core mentions in the spec prose` (`git log --grep ISS-103`). Before: 29 lines in 16 pages. After: 1 line in 1 page.
+
+- (a) historical, kept: 1 line (`text/vehicles/osc.md`, the 2026-10-16 correction note).
+- (b) a parser claim or a directive that named `opts-core`, corrected to the real crate and file: 21 lines in 15 pages. Each names a function confirmed by grep under `crates/opts-omsi*` (for example `OsnTime::parse`, `HumanProfile::parse`, `OftFile::parse`, `WeatherFile::parse`, `Timetables::load_dir`, `MapTrafficRule`, `spline_height_offset`, `SoundConfig::parse`, `SetvarCatalogue`, `PassengerCabin::parse`, `parse_paths`, `parse_bus`, the Zug reader). Where a page names no parser, the text says so.
+- (c) a path or an example tool that is missing from the repo: 7 lines. The paths were corrected where a file exists (`crates/opts-omsi/tests/hof_corpus.rs`, `crates/opts-omsi-vehicles/data/setvar_families.json`); the example tools (`twin_cover`, `twin_ops`, `descramble_eval`, `spline_audit`, `crossing_audit`, `conn_audit`, `priority_probe`, `spline_vs_terrain`, `setvar_census`) are marked as not present in the repo. Existing corpus test paths were kept.
+
+Check: `grep -rn "opts-core\|opts_core" docs/src/formats` gives 1 hit (the historical note in `osc.md`). The `grep -v "historical\|2026-"` variant of the check gives 0.
 
 ## Problem
 
@@ -44,7 +54,7 @@ Every "Parser Crate" and "Parser Module" row names the crate and module that hol
 
 ## Done when
 
-- `grep -rln "opts_core::formats\|opts-core" docs/src/formats` returns only pages that carry an explicit historical note.
+- `grep -rln "opts_core::formats\|opts-core" docs/src/formats` returns only pages that carry an explicit historical note. Met 2026-11-30: only `text/vehicles/osc.md` (its 2026-10-16 correction note).
 - For every metadata row changed, the named module resolves: a reviewer checks each with `grep` for the module name under `crates/opts-omsi*`.
 - `texture-cfg.md` status is decided and recorded in the page.
 - Report 02 mismatches 1, 2, 4 and 5 are closed in a new report.
