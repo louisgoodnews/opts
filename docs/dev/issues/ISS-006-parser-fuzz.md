@@ -6,7 +6,7 @@
 | **Severity** | major (robustness) |
 | **Milestone** | [M-0018](../../src/roadmap/phase-3/M-0018.md) 3D Mesh Asset Loaders and Conversion Bridge (`.o3d` and `.x`); the `.bus`, `.sli` and `.hof` readers are owned by their own milestones and are covered here only for truncation |
 | **Feature audit** | none (project audit PRJ-04, architecture 2) |
-| **Status** | done 2026-11-22 for truncation tests; fuzz targets open |
+| **Status** | done 2026-11-22 for truncation tests; cargo-fuzz targets run 2026-11-30 (all five; the map tile crash is fixed under ISS-005) |
 
 ## Problem
 
@@ -22,7 +22,7 @@ There is no `fuzz/` directory and no proptest, quickcheck or arbitrary dependenc
 
 - Truncation tests in `crates/opts-omsi/tests/truncation_parsers.rs` (4 of 4 pass, `txb-trunc-final.log`): every prefix of an in-code sample of text `.x` (`parse_x`), `.bus` (`BusManifest::parse_bytes`), `.sli` (`SplineProfile::parse`) and `.hof` (`HofFile::parse_bytes`) returns without panic; each full sample parses. No game file is read.
 - Removal check for the truncation tests was not run; the tests were run only in their passing form. The earlier X-format panics in `txb-x.log` do not reproduce on the current code.
-- Still open: the cargo-fuzz targets for `.x`, `.o3d`, `.bus` and the map formats. No `fuzz/` directory or toolchain exists; cargo-fuzz is not installed.
+- The cargo-fuzz targets (`fuzz/fuzz_targets/`, own workspace, cargo-fuzz 0.13.2 on the nightly toolchain) were run on 2026-11-30; results in the next section. All five targets are marked run.
 
 ## Fuzz-style tests (branch `agent/iss006-port`)
 
@@ -30,3 +30,25 @@ There is no `fuzz/` directory and no proptest, quickcheck or arbitrary dependenc
 - Binary readers take fixed-width window replacement (every `u32` and `u16` window overwritten by an edge word) instead of digit-run replacement.
 - Finding (not a panic): `o3d/material.rs` reserved `Vec::with_capacity(material_count)` from the file's `u16` count before reading any record. A count of 65,535 in a 245-byte file requested about 4.7 MB, above the input-length bound. The capacity is now capped by the bytes that remain (`remaining / MATERIAL_FIXED_BYTES`); parsing results are unchanged.
 - Removal check: `iss006-fuzz.md`.
+
+## cargo-fuzz run (2026-11-30)
+
+Five targets in `fuzz/fuzz_targets/` (`x_parse`, `o3d_parse`, `bus_parse`, `map_terrain_parse`, `map_tile_parse`), run with cargo-fuzz 0.13.2 on the nightly toolchain. Builds and runs went through the shared build lock (`cargo-seq.sh`); corpus and artifacts stayed under the scratch directory.
+
+| Target | Runs | Result |
+| :--- | ---: | :--- |
+| `x_parse` | 7,355,081 | no crash |
+| `o3d_parse` | 15,220,146 | no crash |
+| `bus_parse` | 7,057,611 | no crash |
+| `map_terrain_parse` | 198,952,420 | no crash |
+| `map_tile_parse` | crash at 135 s | panic at `crates/opts-omsi-map/src/formats/map/tile/scan.rs:49:19` (`attempt to add with overflow`); fixed (ISS-005) |
+
+Rerun of `map_tile_parse` after the fix: the crash input replayed without a panic, then 300 s of fuzzing gave 2,574,013 runs with no crash and no artifact written.
+
+Commands:
+
+- Build: `cargo +nightly fuzz build map_tile_parse` (run inside `fuzz/`, through `cargo-seq.sh`).
+- Rerun: `cargo +nightly fuzz run map_tile_parse <corpus dir> -- -max_total_time=300 -artifact_prefix=<artifact dir>/`.
+- Crash replay: the built target binary with the crash file as its argument.
+
+The command lines of the first-round runs of the other four targets were not recorded with the results.

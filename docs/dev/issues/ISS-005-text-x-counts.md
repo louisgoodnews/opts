@@ -32,3 +32,12 @@ The binary reader bounds its counts: `MAX_LIST = 50_000_000` in `x/binary.rs:26`
 - Removal check: the bound was stripped (`if false && count > left`) and `count_tests::a_huge_vertex_count_is_an_error_not_an_allocation` FAILED with `a count beyond the file must fail: expected the count bound error, got UnexpectedToken { offset: 137, expected: "float number", found: "CloseBrace" }` (`txb-removal2.log`). `reader.rs` was restored and verified byte-identical to the saved copy; the test passes again with the bound.
 - Earlier removal run (before the tests asserted the message) passed with the bound removed, because the parse fell through to end-of-file; the assertion now checks the message, which is why the test discriminates.
 - Note: the removal FAILED line is the cargo-test output for the huge-count test only; the other two count tests were not removal-checked.
+
+## Tile offset overflow (fuzz regression, 2026-11-30)
+
+The cargo-fuzz run of `map_tile_parse` (see [ISS-006](ISS-006-parser-fuzz.md), section "cargo-fuzz run") crashed at 135 s: `crates/opts-omsi-map/src/formats/map/tile/scan.rs:49:19`, `attempt to add with overflow`. `LineCursor::strings` (`tile/scan.rs`) computed `pos + count` with a count parsed from the file (`18446744073709551615`), so any record that reached it after one field overflowed.
+
+- Fix: `strings` takes the record line and returns `Result`; an end offset that does not fit in `usize` is `MapParseError::InvalidNumber` (field `string value count`). Counts whose end fits are truncated to the record as before (the existing "cut short" behaviour). Callers are `parse/objects.rs` and `attachment.rs` (two sites).
+- Regression test: `crates/opts-omsi-map/tests/tile_offset_overflow.rs`, a 66-byte synthetic record (byte literal, no OMSI content) returns `InvalidNumber`.
+- Fuzz rerun: the crash input replays without a panic; `map_tile_parse` then ran 2,574,013 times in 300 s with no crash.
+- Other targets of the same run: `x_parse` 7,355,081, `o3d_parse` 15,220,146, `bus_parse` 7,057,611, `map_terrain_parse` 198,952,420 runs, no crash.
