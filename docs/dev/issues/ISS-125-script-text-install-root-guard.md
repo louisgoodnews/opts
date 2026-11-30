@@ -5,7 +5,7 @@
 | **Issue** | ISS-125 (found while applying the ISS-109 reject-not-clamp decision, 2026-11-27) |
 | **Severity** | minor (a script reference could read a file outside the install; no known case does) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | fixed on `agent/script-text-root-guard`; ready for the owner to merge |
+| **Status** | fixed in `f7646d92` (`fix(opts-bevy): guard the script-text resolver at the install root`), recorded in `fc02f7c3` (`docs(ISS-125)`); both in `integration` |
 
 ## Problem
 

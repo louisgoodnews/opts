@@ -5,7 +5,7 @@
 | **Issue** | ISS-115 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done on `agent/iss115-olf` (commit `8559dad1`): 40 of 42 files parse; 2 files unparsed, listed in the spec. Spec page at 🟡 draft. Not yet merged into `integration`. |
+| **Status** | reader done in `opts-omsi-olf` (commit 8559dad1, `feat(opts-omsi-olf, ISS-115)`), in `integration`: 40 of 42 files parse; 2 files unparsed, listed in the spec. Spec page at 🟡 draft |
 
 ## Problem
 

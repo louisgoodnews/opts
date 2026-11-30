@@ -5,7 +5,7 @@
 | **Issue** | ISS-110 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: stages 1 and 2 done (reader and spec metadata in the stage 2 commit); stage 3 done; ready for review on `agent/iss110-rdy` (not yet in `integration`) |
+| **Status** | stages 1 to 3 done; reader `feat(opts-omsi-rdy, ISS-110)` (109c448a) and branch `agent/iss110-rdy` are in `integration` |
 
 ## Problem
 

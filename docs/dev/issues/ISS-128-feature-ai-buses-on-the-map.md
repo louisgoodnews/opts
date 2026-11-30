@@ -5,7 +5,7 @@
 | **Issue** | ISS-128 (owner story, 2026-11-30) |
 | **Severity** | feature (player-visible; no change to the simulation) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, design |
+| **Status** | open, design; stage 1 is in `integration` (`feat(opts-world-load, ISS-128)` caf982db and `docs(ISS-128)` 10b892d3) |
 
 ## Story (owner, verbatim)
 

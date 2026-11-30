@@ -5,7 +5,7 @@
 | **Issue** | ISS-097 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; wrong definitions in a public page) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done, 2026-11-29: glossary corrected and redirected in commit 55707aaa (docs only); the ISS status commit follows it |
+| **Status** | done, 2026-11-29: glossary corrected and redirected in commit 55707aaa (docs only); the ISS status commit 69caeda4 is in `integration` too |
 
 ## Problem
 

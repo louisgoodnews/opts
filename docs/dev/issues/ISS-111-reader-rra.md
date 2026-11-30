@@ -5,7 +5,7 @@
 | **Issue** | ISS-111 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader landed on `agent/iss111-rra` (code `f2b034ce`, docs commit below); not yet in `integration` |
+| **Status** | reader `feat(opts-omsi-rra, ISS-111)` (code f2b034ce) and its docs commit are in `integration` (branch `agent/iss111-rra` merged) |
 
 ## Problem
 
