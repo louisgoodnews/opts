@@ -1,6 +1,8 @@
 //! Getting off at the doors of the unit behind the joint, and paths with a gap in them.
 
+#[path = "passengers_trailer/checks.rs"]
 mod checks;
+#[path = "passengers_trailer/fixtures.rs"]
 mod fixtures;
 
 use opts_sim_passengers::passengers::*;
