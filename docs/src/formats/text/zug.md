@@ -57,7 +57,7 @@ There are **no keywords, no header and no comments**. The file is a sequence of 
 
 The referenced vehicles are almost all self-contained rail cars: 338 of the 347 resolved files have `[type] 2` and `[boogies]`, 19 have `[couple_back]`, none has `[couple_front]`. Each states its own mass and two coupling points (`[coupling_front]`, `[coupling_back]`): the cars of a consist are joined by those points, as `[couple_back]` chains are.
 
-## 🔧 Parser behaviour (`opts-core`)
+## 🔧 Parser behaviour (`opts-omsi-scenery`, `crates/opts-omsi-scenery/src/formats/trains/zug.rs`)
 
 - Trailing blank lines are removed; an odd last line is dropped with a note (`ZugNote::DroppedLastLine`).
 - An orientation other than `0`/`1`, an empty vehicle line, an empty file or more than 256 cars is an error with the line number.

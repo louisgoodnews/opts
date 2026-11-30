@@ -14,7 +14,7 @@
 
 ## 📖 Overview
 
-A **chrono** entry is a dated *overlay* on a map: from its start date (and until its end date) it changes timetables, tiles, AI lists and passenger density. The keyword grammar of `Chrono.cfg` and the timetable data are in [timetables](timetables.md); this page documents **what a chrono folder contains and how it differs from the base map**, plus the **manually switched map variants** (alternative AI lists, passenger-density sets) that sit next to the chronos. Evidence tags: **[C]** counted over the corpus, **[H]** seen in files, 📚 community wiki, ❓ inferred. No behaviour was tested in OMSI; the semantics below were measured on the files (2026-10-17: 22 installed maps with Chrono, 494 entries) and are implemented in `opts_core::formats::chrono` and the game's world loader.
+A **chrono** entry is a dated *overlay* on a map: from its start date (and until its end date) it changes timetables, tiles, AI lists and passenger density. The keyword grammar of `Chrono.cfg` and the timetable data are in [timetables](timetables.md); this page documents **what a chrono folder contains and how it differs from the base map**, plus the **manually switched map variants** (alternative AI lists, passenger-density sets) that sit next to the chronos. Evidence tags: **[C]** counted over the corpus, **[H]** seen in files, 📚 community wiki, ❓ inferred. No behaviour was tested in OMSI; the semantics below were measured on the files (2026-10-17: 22 installed maps with Chrono, 494 entries) and are implemented in `crates/opts-omsi-map/src/formats/chrono/` and the game's world loader.
 
 ## 🔤 General Structure
 

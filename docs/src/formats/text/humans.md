@@ -321,7 +321,7 @@ An ego-perspective camera can attach directly to the `Head` bone transform with 
 
 ## 📊 Corpus Verification (2026-10-09)
 
-Parser: `opts_core::formats::humans::HumanProfile`. Corpus: all `.hum` files under `Humans/` of the local installation (58 files, Humans folders `ADDON_*`, `aXYZ`, `Busfahrer_Bremen`, `Luz_drv`, `Other`, `Palmedor`, …).
+Parser: `HumanProfile::parse` (`crates/opts-omsi-text/src/formats/humans/mod.rs`). Corpus: all `.hum` files under `Humans/` of the local installation (58 files, Humans folders `ADDON_*`, `aXYZ`, `Busfahrer_Bremen`, `Luz_drv`, `Other`, `Palmedor`, …).
 
 | Check | Result |
 | :--- | :--- |

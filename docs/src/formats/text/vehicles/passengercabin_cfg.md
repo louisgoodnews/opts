@@ -213,7 +213,7 @@ The placement of `[illumination_interior]` relative to `[passpos]` blocks **vari
 
 > ⚠️ **Open Question — Critical:** The exact scope of `[illumination_interior]` is not yet resolved. See [Q-001](#-open-questions).
 
-> **Parser directive:** Store `[illumination_interior]` as a separate top-level list with positional context preserved. Apply it to the correct `[passpos]` in `opts-sim`, not `opts-core`. This makes the interpretation reversible without a parser rewrite.
+> **Parser directive:** Store `[illumination_interior]` as a separate top-level list with positional context preserved. Apply it to the correct `[passpos]` in `opts-sim`, not in the parser crate `opts-omsi-vehicles`. This makes the interpretation reversible without a parser rewrite.
 
 ---
 
@@ -276,7 +276,7 @@ The main segment is loaded first, so it has no predecessor in a spatial sense. Y
 > 2. In `opts-sim`, validate the graph topology by walking from an entry to an exit across both segments.
 > 3. If the walk fails, invert the interpretation.
 >
-> **Do not bake the interpretation into `opts-core`.** Keep it in `opts-sim`, where it can be tested and reversed if needed.
+> **Do not bake the interpretation into `opts-omsi-vehicles` (the parser, `crates/opts-omsi-vehicles/src/formats/vehicles/cabin.rs`).** Keep it in `opts-sim`, where it can be tested and reversed if needed.
 
 ---
 

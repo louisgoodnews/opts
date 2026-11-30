@@ -350,7 +350,7 @@ A `.sco` names a configuration with `[sound]` (relative to the object's folder, 
 - `[3d]` range: used as the distance where the sound starts to fall off. OMSI's maximum distance is unknown; OPTS fades to silence at six times the range (at least 40 m more) ([audio-system](../../../architecture/audio-system.md), Q-AU01).
 - Editor-only helper objects (`[onlyeditor]` mesh, no geometry in the game) are the usual carriers of ambience (`Generic/sound_*.sco`, `backgroundsounds`): they must still be built for their script and sound; they were skipped before M-0139.
 
-Reproduction: `crates/opts-game/tests/sound_cfg_corpus.rs` (with `OMSI_PATH`) parses all of them with `opts_core::formats::sound::SoundConfig` (2 warnings: the `[script]` and `[varnamelist]` keywords of one file).
+Reproduction: `crates/opts-game/tests/sound_cfg_corpus.rs` (with `OMSI_PATH`) parses all of them with `SoundConfig::parse` (`crates/opts-omsi-sound/src/lib.rs`) (2 warnings: the `[script]` and `[varnamelist]` keywords of one file).
 
 ---
 

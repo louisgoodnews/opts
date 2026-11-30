@@ -274,7 +274,7 @@ When the vehicle is the player's, OMSI renders the scene from **every** such cam
 
 > ✅ **Resolved:** the older note in this table that `[add_camera_reflexion_2]` has an "additional distance parameter" was a guess; the eighth number is unexplained, see above.
 
-Parsed into `BusManifest::mirror_cameras: Vec<BusMirrorCamera>` (`opts-core`), consumed by `opts_bevy::mirrors` ([camera system](../../../architecture/camera-system.md#mirror-cameras)).
+Parsed into `BusManifest::mirror_cameras: Vec<BusMirrorCamera>` (`crates/opts-omsi-vehicles/src/formats/vehicles/bus.rs`), consumed by `opts_bevy::mirrors` ([camera system](../../../architecture/camera-system.md#mirror-cameras)).
 
 ### 🎫 Attachments
 
@@ -433,7 +433,7 @@ This has significant architectural consequences for OPTS:
 
 | Concern | Implication |
 | :--- | :--- |
-| **Data model** | The `Vehicle` type in `opts-core` must be a recursive structure (a chain of `VehicleSegment`s), not a flat structure. |
+| **Data model** | The `Vehicle` type (none exists in the parser crates `opts-omsi-*`) must be a recursive structure (a chain of `VehicleSegment`s), not a flat structure. |
 | **ECS hierarchy** | In `opts-bevy`, each segment is a `Child` of the segment in front of it. Bevy's entity hierarchy naturally models this. *(Superseded 2026-10-11: segments are top-level entities linked by an `ArticulatedChain`, because a trailer's heading is integrated state, not an inherited rotation; see [Articulated Vehicles](../../../architecture/articulation.md).)* |
 | **Physics** | `opts-sim` must simulate each segment independently, with constraints at each coupling point. This is a multi-body simulation problem, not a single rigid-body problem. |
 | **Controls** | `opts-game` must forward throttle, brake, and steering inputs from the cab to the entire chain in the correct order (e.g., rear axle steering in some buses). |
@@ -670,7 +670,7 @@ Facts marked 📚 come from the OMSI community wiki (`reboot.omsi-webdisk.de`, C
 - [`.sco` — Scenery Objects](../sco.md)
 - [`.cfg` — Vehicle Configuration](../cfg.md)
 - [`.org` — Registration Files](../org.md)
-- opts-core API Reference *(planned)* *(not yet written)*
+- opts-omsi-vehicles API Reference *(planned)* *(not yet written)*
 - opts-sim: Multi-Segment Vehicles *(planned)* *(not yet written)*
 - [ADR-0002: Clean-Room Policy](../../../adr/0002-clean-room-policy.md)
 - [Model Configuration (`model.cfg`)](model_cfg.md)
