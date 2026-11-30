@@ -10,6 +10,73 @@
 
 ---
 
+## Update 2026-11-30
+
+This section supersedes the rows named below. The original 2026-11-27 text is unchanged. Each status was checked against `integration` (`8dd1502f`): the reader crate's `lib.rs` exists, and the commit is the last one that touched that crate (`git log --oneline -1 -- crates/<crate>`). The spec status comes from the page's own status line.
+
+### Readers merged since 2026-11-27
+
+All 15 reader commits are ancestors of `integration`. None of the 15 crates has a `todo!`, `unimplemented!` or placeholder body. The one match in `opts-omsi-dat` is a doc comment about an installer stub.
+
+| Extension | Report 02 said (2026-11-27) | Now (2026-11-30) | Reader crate | ISS | Reader commit | Spec status now |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `.rdy` | Spec only, no reader | Read; delegates to the `.o3d` reader | `opts-omsi-rdy` | ISS-110 | `109c448a` | Draft (misc-types header) |
+| `.rra` | ✅ in misc-types, no reader | Read (BMP, keyword text and OLE2 families) | `opts-omsi-rra` | ISS-111 | `f2b034ce` | Draft (misc-types header) |
+| `.ocu` | Spec only, no reader | Read | `opts-omsi-ocu` | ISS-112 | `3a0cf23d` | 🟡 Draft |
+| `.amf` | Spec only, no reader | Read | `opts-omsi-amf` | ISS-113 | `a8088ec9` | 🟡 Draft |
+| `.oop` | Spec only, no reader | Read | `opts-omsi-oop` | ISS-114 | `d66abe69` | 🟡 Draft |
+| `.olf` | Spec only, no reader | Read | `opts-omsi-olf` | ISS-115 | `8559dad1` | 🟡 Draft |
+| `.html` | Stub, no reader | Read (structural reader for `Tutorials/` files) | `opts-omsi-html` | ISS-116 | `bd5ffc6e` | 🟡 Draft (was stub) |
+| `.kyb` | Stub, no reader | Read | `opts-omsi-kyb` | ISS-117 | `f33bc2d1` | 🟡 Draft (was stub) |
+| `.off` | Stub, no reader | Read | `opts-omsi-off` | ISS-118 | `e131497a` | 🟡 Draft (was stub) |
+| `.xsli` | Stub, no reader | Read | `opts-omsi-xsli` | ISS-119 | `2df4f6df` | 🟡 Draft (was stub) |
+| `.itx` | Stub, no reader | Read | `opts-omsi-itx` | ISS-120 | `475545d2` | 🟡 Draft (was stub) |
+| `.ipr` | Stub, no reader | Read | `opts-omsi-ipr` | ISS-121 | `f38bc613` | 🟡 Draft (was stub) |
+| `.kennz` | Stub, no reader | Read | `opts-omsi-kennz` | ISS-122 | `1c143998` | 🟡 Draft (was stub) |
+| `.sichtbar`, `.unsichtbar` | Stub, no reader | Read (both extensions) | `opts-omsi-sichtbar` | ISS-123 | `fed7bf18` | 🟡 Draft (was stub) |
+| `.dat` | Stub, no reader | Read | `opts-omsi-dat` | ISS-124 | `c6c46db0` | 🟡 Draft (was stub) |
+
+### Rows resolved by the ISS-102 trace (2026-11-29)
+
+Source: `docs/dev/research/iss102-readers-2026-11-29.md`. This is a research note and adds no reader.
+
+| Extension | Report 02 said | Now | Evidence |
+| :--- | :--- | :--- | :--- |
+| `.dsc` | Unverified, no reader matched | **Partly read.** `Weather/*_<LANG>.dsc` by `opts-omsi-weather` (`folder.rs:155`); `Chrono_<LANG>.dsc` by `opts-omsi-map` chrono (`entry/scan.rs:68`). `global_<LANG>.dsc` and vehicle `.dsc` have no reader. | Suffix tests in the two crates |
+| `.prt` | Unverified, no reader matched | **Not read by OPTS code.** The tile loader reads `.terrain` and `.water` only. | No `prt` join in non-test code |
+| `.hole` | Unverified, no reader matched | **Not read by OPTS code.** The mesh loader reads `.o3d` only. | No `hole` join in non-test code |
+| `.mp3` | Gap, no spec, no parser | Unchanged: still no reader and no spec page. The inventory note "referenced like WAV" is not supported by the config files checked. | No `mp3` in `crates/`; `opts-game/src/audio_content.rs:21-25` decodes WAV only |
+
+### Rows and claims this update makes stale
+
+- **Matrix rows:** the 15 extension rows above, and the `.dsc`, `.prt` and `.hole` rows.
+- **Spec status table:** the Stub group (9 pages: `dat`, `html`, `ipr`, `itx`, `kennz`, `kyb`, `off`, `sichtbar`, `xsli`). These pages are now 🟡 Draft, not stub.
+- **Mismatch 7** (spec-only `.rdy`, `.rra`, `.ocu`, `.amf`, `.oop`, `.olf`): no longer true.
+- **Mismatch 8** (`.prt`, `.hole`, `.dsc` unverified): resolved as above.
+- **Mismatch 11** (stubs with no reader anywhere): no longer true for the nine stub types.
+- **Uncovered file types, section B** (spec page, parser missing): the `.html`, `.rdy`, `.oop`, `.olf`, `.rra`, `.amf`, `.ocu`, `.itx`, `.ipr`, `.off`, `.xsli`, `.sichtbar`, `.kennz`, `.kyb` and `.dat` entries. Section A still lists `.mp3`. The backup and tool types there were not in scope.
+- **Open question on readers** (whether `.prt`, `.hole` and `.dsc` have a reader at all): answered by the ISS-102 trace.
+- **Counts** from the newer ISS files and `misc-types.md`, which differ from the 2026-11-27 inventory figures: `.rdy` 8,198 (report: 5,590), `.rra` 74 (report: 36), `.amf` 43 (report: 22), `.prt` 16,071 (report: 13,344), `.hole` 260 (report: 147). These were not re-counted for this update.
+
+### Claims that stay open
+
+- **OMSI's own use of the types.** Whether OMSI opens `.prt`, `.hole` or `.mp3` files, and whether it reads `global_<LANG>.dsc` or vehicle `.dsc` files, cannot be shown from the repository. ISS-102 names the runtime trace that would settle it.
+- **`.rdy` cache need.** Whether OMSI regenerates a missing cache (`misc-types.md` Q-MS07) is open.
+- **Field meanings.** Still open for `.dat`, `.kyb` (indices), `.off`, `.itx` (purpose and consumer), `.ipr` (date meaning), `.rra` (purpose, Q-MS06) and `.html`. The readers parse the structure; the meanings are not established.
+- **Behaviour in OMSI.** Not tested for `.html`, `.kennz` and `.sichtbar`, as the spec pages say. The `.olf` reader parses 40 of 42 files; the 2 unparsed files are listed in the `olf` spec.
+- **`.mp3` in OMSI** remains the largest unanswered item in this group.
+- **Systemic `opts-core` metadata mismatch** (mismatch 1): not addressed by this update.
+
+### Mismatch between reader status and ISS files
+
+Twelve ISS files still say the reader is not yet merged, or is awaiting a fast-forward. The reader commits are in `integration`, so the ISS status lines are stale (the code is not):
+
+- ISS-110 (`rdy`), ISS-111 (`rra`), ISS-112 (`ocu`, "awaiting ... fast-forward into `integration`"), ISS-115 (`olf`), ISS-116 (`html`), ISS-117 (`kyb`), ISS-118 (`off`), ISS-119 (`xsli`), ISS-120 (`itx`), ISS-121 (`ipr`), ISS-123 (`sichtbar`), ISS-124 (`dat`).
+
+No other reader conflicts with its ISS file. ISS-113 (`amf`) and ISS-114 (`oop`) have no merge claim and match the code.
+
+---
+
 ## Scope and method
 
 - **Spec side.** All 64 Markdown files under `docs/src/formats/` were read for their status line and the "Parser Crate" / "Parser Module" metadata rows. "Open Questions" tables were counted by row.
