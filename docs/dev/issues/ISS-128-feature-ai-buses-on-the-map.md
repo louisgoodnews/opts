@@ -1,0 +1,140 @@
+# ISS-128: Feature: AI buses on the mini map and the full-size map
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-128 (owner story, 2026-11-30) |
+| **Severity** | feature (player-visible; no change to the simulation) |
+| **Milestone** | none yet; to be assigned by the owner |
+| **Status** | open, design |
+
+## Story (owner, verbatim)
+
+"AI buses should be visible on the minimap and map menu as dots with an arrow within and (in map
+menu) on hover should display timetable data (course), current line and destination."
+
+## Problem
+
+Scheduled AI buses (the buses that drive timetable runs) are drawn on both maps today as small
+filled arrows in the route colour (`docs/src/architecture/scheduled-traffic.md:63`). They have no
+dot under the arrow, the map menu gives no information on hover (there is no pointer picking on
+either map), and the timetable data the hover needs (line, destination, course) is not kept per bus:
+it is dropped after the run leaves the active list (`crates/opts-world-load/src/traffic/scheduled.rs:31-41`,
+`crates/opts-world-load/src/traffic/scheduled/plan/candidate.rs:28-30`).
+
+## Goal
+
+1. Each AI bus (scheduled) shows as a dot with a heading arrow on the mini map, within the visible
+   radius.
+2. The same on the full-size map ("map menu", F6).
+3. On the full-size map, hovering a bus shows its timetable course, current line and destination.
+
+Research and availability of each field: `docs/dev/research/ai-bus-map-2026-11-30.md`.
+
+Availability of the hover fields (scheduled bus; unscheduled bus has none of them):
+
+| Field | State | Evidence |
+| :--- | :--- | :--- |
+| Position, heading | available now | `crates/opts-world-load/src/traffic/state.rs:49`, `crates/opts-traffic/src/agent.rs:159` |
+| Current line | change (store the schedule per bus) | `crates/opts-omsi-timetable/src/model.rs:52`; `scheduled.rs:31-41` |
+| Destination | change (same) | `crates/opts-omsi-timetable/src/model.rs:50` |
+| Course (stops with times) | change (same) | `crates/opts-omsi-timetable/src/model.rs:26-40` |
+| Next stop | change (engine stops or run phase) | `crates/opts-traffic/src/agent.rs:85`; `crates/opts-traffic-schedule/src/lib.rs:52` |
+| Unscheduled (random) bus | not available (only a pool group name) | `crates/opts-world-load/src/traffic.rs:74`, `traffic_variant/groups.rs:15` |
+
+## Stages
+
+Each stage is one branch and one merge. Stage 1 blocks the rest; stages 2 and 3 can run in either
+order once stage 1 is merged.
+
+1. **Data (no UI).** In `opts-world-load`: keep each scheduled bus's `ActiveSchedule` (line, title,
+   stops) from the moment it is built. Extend the spawn request to carry it
+   (`scheduled.rs:31-41`) and store it in `built` (`scheduled.rs:121`, called from
+   `spawn/agent/route.rs:38`). Return the agent id with each pose for the maps (`state.rs:49`).
+   Add a read-only accessor per bus with the next stop index. Pure types; no Bevy type in the new API;
+   no new `bevy` dependency. Pure tests of the accessor and of the next-stop index.
+2. **Mini map dots and arrows.** Add a filled-disc primitive next to `draw_ring`
+   (`crates/opts-game/src/hud/minimap/raster/shapes.rs:33`). Draw a disc with a ground halo under the
+   arrow of each scheduled bus (`raster/render.rs`, the route-vehicle loop at `:92`). Cull to the
+   visible radius (`minimap/mod.rs:66`). Colour decided by the owner (Q6). The player's own bus is
+   not drawn as a scheduled bus (`scheduled.rs:84`).
+3. **Map menu dots and arrows.** The same drawing on the full-size map
+   (`crates/opts-game/src/hud/fullmap/draw/render.rs:45`), with the bus list of
+   `fullmap/draw/inputs.rs:61` carrying the agent id. Limit as the owner decides (Q7).
+4. **Hover panel (map menu only).** Pick the nearest bus within a pixel radius of the cursor
+   (`crates/opts-game/src/hud/fullmap/input.rs:23`; `viewport.rs:59` `screen_to_world`). Show a label
+   in the pattern of `crates/opts-game/src/hud/control_label.rs:64`: line, destination, and the course
+   (the stops with their scheduled times, next stop marked). Text as the map file gives it (Q9). The
+   mini map has no hover.
+5. **Performance and tests.** Apply the caps of the research document (section 4): the radius cull,
+   at most 24 buses (the existing `MAX_SCHEDULED`, `scheduled.rs:28`), one pick pass per frame. Check
+   the full-map redraw still meets its measured budget (`docs/src/architecture/minimap.md:120`, 3 to 4.4
+   ms). Tests for the pick, the cull and the label text. Run the full test gate
+   (`cargo test --workspace --no-fail-fast`).
+6. **Docs.** Correct `docs/src/architecture/ai-traffic.md:265` (scheduled AI is implemented, not a
+   later extension) and `docs/src/architecture/scheduled-traffic.md:63` (the new dots and the hover).
+
+## Decisions and blockers (owner)
+
+| # | Decision | Blocks |
+| :--- | :--- | :--- |
+| Q1 | Is "map menu" the full-size map (F6, M-0108)? | Stages 3 and 4 |
+| Q2 | Are "AI buses" only the scheduled buses, or also unscheduled random traffic buses? | **Stage 1** |
+| Q3 | Unscheduled bus hover: nothing, the pool group name, or "no timetable"? | Stage 4 |
+| Q4 | Arrow: heading only, or also progress on the course? | Stage 2 |
+| Q5 | Mini map dot radius: the visible zoom radius (100 to 1000 m) or a fixed radius? | Stage 2 |
+| Q6 | Bus colour: keep the green route colour (as today), or a new colour for buses? | Stage 2 |
+| Q7 | Full map: all scheduled buses in view, or only the nearest N? | Stage 3 |
+| Q8 | Hover: the whole stop list with times, or only the next stops? | Stage 4 |
+| Q9 | Timetable text shown as the map file gives it, untranslated? | Stage 4 |
+| Q10 | Per-bus delay in the hover (not asked; needs the per-bus record)? | Stage 1, only if yes |
+
+**Blocking stage 1:** Q2 (and Q10 if wanted). Stage 1 is the same for scheduled-only buses.
+
+## Done when
+
+Stage 1 (data):
+
+- The schedule of each scheduled bus is kept from build until the bus is removed; a test builds a
+  bus from a fixture timetable and reads its line, destination and stops back.
+- The accessor returns the next stop index; a test covers before the first stop, at a stop, and
+  after the last stop.
+- No new `bevy` dependency in `opts-world-load` or `opts-traffic-schedule` (grep of both
+  `Cargo.toml` files shows no new line); no new Bevy type in the new API (grep).
+- No crate depends on a crate that depends on it (the cycle check of the crate graph holds).
+
+Stage 2 (mini map):
+
+- A scheduled bus within the visible radius is drawn as a disc with an arrow; a bus outside it is not.
+- The player's own bus is not drawn as a scheduled bus.
+- The disc primitive has a unit test (its pixels inside the radius, none outside).
+- The mini map redraw stays within its budget (`minimap/config.rs:22`; the `hud.minimap` report).
+
+Stage 3 (map menu):
+
+- Each scheduled bus in view is drawn as a disc with an arrow on the full-size map.
+- The limit the owner chose (Q7) is applied and tested.
+
+Stage 4 (hover):
+
+- Hovering a bus on the full-size map shows its line, destination and course; moving the cursor off
+  it removes the label.
+- Hovering an unscheduled bus shows what Q3 decides (a test covers that text).
+- The mini map has no hover (no pick code there).
+
+Stage 5 (performance and tests):
+
+- The caps of research section 4 are in place and tested.
+- The full-size map redraw is measured in a release build and recorded in `minimap.md` section 8.
+- `cargo test --workspace --no-fail-fast` passes (not only the structure, clippy and doc gates).
+
+Stage 6 (docs):
+
+- `ai-traffic.md:265` no longer calls scheduled AI a later extension; `scheduled-traffic.md:63`
+  describes the dots and the hover.
+
+## Related
+
+- Research: `docs/dev/research/ai-bus-map-2026-11-30.md`
+- Mini map: `docs/src/architecture/minimap.md`; full-size map: its section 8
+- Scheduled traffic: `docs/src/architecture/scheduled-traffic.md`
+- Bevy rule: ISS-063 and ISS-127 (no new direct `bevy` declarations; facade rule)
