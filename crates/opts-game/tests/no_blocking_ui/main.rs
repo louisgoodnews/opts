@@ -101,7 +101,8 @@ fn ui_modules_do_not_block_the_main_thread() {
 /// The lint itself works: a file with a forbidden call is caught.
 #[test]
 fn the_lint_sees_a_forbidden_call() {
-    let dir = std::env::temp_dir().join(format!("opts-lint-{}", std::process::id()));
+    let dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts-lint-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("dir");
     let file = dir.join("bad.rs");
     std::fs::write(&file, "fn f() { let _ = std::fs::read_dir(\".\"); }\n#[cfg(test)]\nmod t { fn g() { std::fs::read(\"x\"); } }").expect("write");

@@ -6,7 +6,14 @@ use serde_json::json;
 
 fn dir(name: &str) -> PathBuf {
     let d = std::env::var_os("HOME")
-        .map_or_else(std::env::temp_dir, PathBuf::from)
+        .map_or_else(
+            || {
+                std::env::current_exe()
+                    .unwrap()
+                    .with_file_name("test-scratch")
+            },
+            PathBuf::from,
+        )
         .join(".local/share/opts/benchmark/session-save/store-tests")
         .join(name);
     let _ = fs::remove_dir_all(&d);

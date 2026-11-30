@@ -35,7 +35,14 @@ fn app() -> App {
         .add_plugins(PausePlugin)
         .add_plugins(crate::save::SavePlugin);
     let dir = std::env::var_os("HOME")
-        .map_or_else(std::env::temp_dir, std::path::PathBuf::from)
+        .map_or_else(
+            || {
+                std::env::current_exe()
+                    .unwrap()
+                    .with_file_name("test-scratch")
+            },
+            std::path::PathBuf::from,
+        )
         .join(".local/share/opts/benchmark/session-save/ui-tests")
         .join(format!("{:?}", std::thread::current().id()).replace(['(', ')'], ""));
     let _ = std::fs::remove_dir_all(&dir);

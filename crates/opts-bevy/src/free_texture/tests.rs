@@ -5,7 +5,10 @@ use opts_sim::script::ScriptEngine;
 
 #[test]
 fn the_part_shows_the_texture_its_variable_names_on_its_own_material() {
-    let dir = std::env::temp_dir().join(format!("opts_free_texture_{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_free_texture_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("Step3")).unwrap();
     image::RgbaImage::from_pixel(4, 4, image::Rgba([10, 200, 30, 255]))

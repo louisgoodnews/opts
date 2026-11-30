@@ -50,7 +50,10 @@ fn setup() -> NewGameSetup {
 }
 
 fn dir(name: &str) -> PathBuf {
-    let d = std::env::temp_dir().join(format!("opts-bus-config-{name}-{}", std::process::id()));
+    let d = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-bus-config-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).expect("temp dir");
     d

@@ -4,7 +4,10 @@ use super::*;
 
 #[test]
 fn only_captures_with_a_sidecar_or_manifest_are_candidates() {
-    let root = std::env::temp_dir().join(format!("opts_prune_{}", std::process::id()));
+    let root = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_prune_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(root.join("burst")).expect("dir");
     std::fs::write(root.join("a.png"), b"x").expect("file");

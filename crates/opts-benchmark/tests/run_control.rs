@@ -72,7 +72,7 @@ fn verdicts(run_dir: &Path) -> Vec<(String, String, Vec<String>)> {
 
 #[test]
 fn crash_hang_recycle_and_resume() {
-    let tmp = tempfile::tempdir().unwrap();
+    let tmp = tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap();
     let root = tmp.path().join("omsi");
     let names = ["a", "b", "hang_x", "c", "d", "e"];
     build_root(&root, &names);

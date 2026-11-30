@@ -67,7 +67,10 @@ mod tests {
     use super::*;
 
     fn tree(name: &str, files: &[&str]) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("opts_mesh_dir_{name}_{}", std::process::id()));
+        let dir = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch")
+            .join(format!("opts_mesh_dir_{name}_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         for f in files {
             let p = dir.join(f);

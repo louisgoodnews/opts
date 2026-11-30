@@ -8,7 +8,7 @@ use super::{build_root, verdicts};
 
 #[test]
 fn crash_is_recorded_and_the_run_continues() {
-    let tmp = tempfile::tempdir().unwrap();
+    let tmp = tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap();
     let root = tmp.path().join("omsi");
     let names = ["a", "boom", "c"];
     build_root(&root, &names);

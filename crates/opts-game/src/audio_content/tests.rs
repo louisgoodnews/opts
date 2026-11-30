@@ -26,7 +26,10 @@ fn wav_bytes() -> Vec<u8> {
 
 #[test]
 fn a_file_is_decoded_once_and_shared() {
-    let dir = std::env::temp_dir().join(format!("opts-clip-cache-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-clip-cache-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("dir");
     let good = dir.join("beep.wav");
     let bad = dir.join("mpeg.wav");
@@ -54,7 +57,10 @@ fn a_file_is_decoded_once_and_shared() {
 
 #[test]
 fn the_loader_decodes_on_a_worker_and_reports_states() {
-    let dir = std::env::temp_dir().join(format!("opts-clip-loader-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-clip-loader-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("dir");
     let good = dir.join("beep.wav");
     std::fs::write(&good, wav_bytes()).expect("write");

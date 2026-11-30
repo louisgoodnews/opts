@@ -47,7 +47,8 @@ impl Drop for Fixture {
 }
 
 fn fixture(name: &str) -> Fixture {
-    let dir = std::env::temp_dir().join(format!("opts-config-proto-{name}-{}", std::process::id()));
+    let dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts-config-proto-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let mut app = App::new();
     let mut registry = ControlRegistry::default();

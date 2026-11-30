@@ -11,6 +11,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+# Scratch for temporary test folders: the benchmark area under HOME, never the system temp dir.
+_SCRATCH = Path.home() / ".local/share/opts/benchmark/test-scratch"
+_SCRATCH.mkdir(parents=True, exist_ok=True)
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bench_compare as bc  # noqa: E402
 
@@ -31,7 +35,7 @@ def run(root: Path, *args: str) -> tuple[int, str]:
 
 class Compare(unittest.TestCase):
     def setUp(self) -> None:
-        self.tmp = tempfile.TemporaryDirectory()
+        self.tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
         self.root = Path(self.tmp.name)
 
     def tearDown(self) -> None:

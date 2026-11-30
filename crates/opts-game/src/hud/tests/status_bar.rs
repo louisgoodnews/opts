@@ -54,7 +54,10 @@ fn speed_follows_the_unit_setting() {
 #[test]
 fn the_developer_panel_is_off_by_default_and_f10_changes_its_setting() {
     use crate::settings_registry::{SettingChanged, SettingsCapabilities, SettingsRegistry};
-    let dir = std::env::temp_dir().join(format!("opts-hud-dev-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-hud-dev-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("dir");
     let mut settings = GameSettings::default();
     settings.db_path_override = Some(dir.join("settings.db"));

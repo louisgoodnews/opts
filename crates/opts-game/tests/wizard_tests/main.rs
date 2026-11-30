@@ -16,7 +16,7 @@ use opts_gui::testing::{act, layout_app, rules};
 use opts_gui::ui_tree::{find_entity, snapshot};
 
 fn history_path(tag: &str) -> std::path::PathBuf {
-    std::env::temp_dir()
+    std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
         .join(format!("opts_wizard_{tag}_{}", std::process::id()))
         .join("drive_history.json")
 }
@@ -25,7 +25,8 @@ fn history_path(tag: &str) -> std::path::PathBuf {
 /// (`global.cfg` of the map folder) never sees the host's real install: the fixture maps share
 /// folder names with real maps. The first call wins for the whole test binary.
 fn pin_fixture_root() {
-    let root = std::env::temp_dir().join(format!("opts-wizard-root-{}", std::process::id()));
+    let root = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("opts-wizard-root-{}", std::process::id()));
     std::fs::create_dir_all(root.join("maps")).expect("fixture root");
     let _ = opts_game::omsi_root::locate_omsi_root(Some(&root));
 }

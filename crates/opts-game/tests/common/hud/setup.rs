@@ -36,8 +36,10 @@ pub(super) fn hud_base(w: u32, h: u32) -> App {
     opts_game::isolation::isolate_user_dirs();
     let mut app = layout_base();
     let mut settings = GameSettings::default();
-    let base =
-        std::env::var_os("XDG_DATA_HOME").map_or_else(std::env::temp_dir, std::path::PathBuf::from);
+    let base = std::env::var_os("XDG_DATA_HOME").map_or_else(
+        || std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")),
+        std::path::PathBuf::from,
+    );
     let db = base.join(format!("opts-hud-{}-{w}-{h}", std::process::id()));
     let _ = std::fs::create_dir_all(&db);
     settings.db_path_override = Some(db.join("settings.db"));

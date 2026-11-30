@@ -142,7 +142,13 @@ mod tests {
 
     #[test]
     fn generated_map_parses_back() {
-        let dir = tempfile::tempdir().unwrap();
+        let dir = {
+            let d = std::env::current_exe()
+                .unwrap()
+                .with_file_name("test-scratch");
+            std::fs::create_dir_all(&d).unwrap();
+            tempfile::tempdir_in(d).unwrap()
+        };
         let w = MapWriter {
             dir: dir.path().join("map"),
             anchor: DEFAULT_ANCHOR.into(),

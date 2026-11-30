@@ -66,7 +66,10 @@ fn bad_profile_entries_are_dropped_and_reported() {
 
 #[test]
 fn a_user_profile_replaces_the_shipped_one_and_a_broken_one_is_ignored() {
-    let dir = std::env::temp_dir().join(format!("opts-hud-profiles-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-hud-profiles-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("dir");
     std::fs::write(
         dir.join("bus.ron"),

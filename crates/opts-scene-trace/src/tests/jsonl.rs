@@ -82,7 +82,10 @@ fn paths_are_relative_to_the_omsi_folder() {
     );
     // An absolute path outside the installation on every platform (`/elsewhere` has no drive
     // letter, so it is not absolute on Windows).
-    let outside = std::env::temp_dir().join("elsewhere/secret/x.o3d");
+    let outside = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join("elsewhere/secret/x.o3d");
     assert_eq!(relative(&outside), "x.o3d");
     set_mode(Mode::Off);
 }

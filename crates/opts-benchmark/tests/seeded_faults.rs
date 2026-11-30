@@ -72,7 +72,7 @@ fn run(h: &mut Harness, fault: Option<&str>) -> Record {
 
 #[test]
 fn seeded_faults_are_caught() {
-    let tmp = tempfile::tempdir().unwrap();
+    let tmp = tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap();
     let root = tmp.path().join("omsi");
     build_root(&root);
     let sink = logging::init(true);

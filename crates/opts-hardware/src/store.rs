@@ -67,7 +67,10 @@ mod tests {
     use crate::fact::Fact;
 
     fn scratch(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("opts-hw-test-{name}-{}", std::process::id()));
+        let d = std::env::current_exe()
+            .unwrap()
+            .with_file_name("test-scratch")
+            .join(format!("opts-hw-test-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         d
     }

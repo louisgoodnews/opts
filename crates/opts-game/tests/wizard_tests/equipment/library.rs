@@ -2,7 +2,7 @@
 use super::*;
 
 fn config_library_path(tag: &str) -> std::path::PathBuf {
-    std::env::temp_dir()
+    std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
         .join(format!("opts_wizard_configs_{tag}_{}", std::process::id()))
         .join("bus_configurations.json")
 }

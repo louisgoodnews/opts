@@ -11,6 +11,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+# Scratch for temporary test folders: the benchmark area under HOME, never the system temp dir.
+_SCRATCH = Path.home() / ".local/share/opts/benchmark/test-scratch"
+_SCRATCH.mkdir(parents=True, exist_ok=True)
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dup_scan as ds  # noqa: E402
 
@@ -26,7 +30,7 @@ def run(root: Path, *args: str) -> str:
 
 class Fixture(unittest.TestCase):
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(prefix="dup-scan-")).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix="dup-scan-", dir=_SCRATCH)).resolve()
         src = self.root / "crates/demo/src"
         src.mkdir(parents=True)
         (src / "one.rs").write_text(

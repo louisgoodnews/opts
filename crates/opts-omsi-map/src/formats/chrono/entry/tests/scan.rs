@@ -6,7 +6,10 @@ use super::super::*;
 /// data files.
 #[test]
 fn scan_plan_data_files_and_switch() {
-    let root = std::env::temp_dir().join(format!("opts-chrono-scan-{}", std::process::id()));
+    let root = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-chrono-scan-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let w = |rel: &str, text: &str| {
         let p = root.join(rel);

@@ -31,7 +31,10 @@ fn runs_and_reports_progress() {
 
 #[test]
 fn storage_step_leaves_no_file_behind() {
-    let dir = std::env::temp_dir().join(format!("opts-hw-bench-test-{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-hw-bench-test-{}", std::process::id()));
     let mut p = HardwareProfile::default();
     let o = BenchOptions {
         storage_dir: Some(dir.clone()),

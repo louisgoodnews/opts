@@ -4,7 +4,10 @@ use super::painted_layers;
 
 #[test]
 fn painted_layers_come_from_mask_names_in_either_folder_and_case() {
-    let dir = std::env::temp_dir().join(format!("opts_painted_layers_{}", std::process::id()));
+    let dir = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts_painted_layers_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("Texture/MAP")).unwrap();
     for name in [

@@ -58,7 +58,10 @@ fn run(app: &mut App, frames: usize) {
 }
 
 fn fake_install(tag: &str) -> PathBuf {
-    let root = std::env::temp_dir().join(format!("opts-fr-{tag}-{}", std::process::id()));
+    let root = std::env::current_exe()
+        .unwrap()
+        .with_file_name("test-scratch")
+        .join(format!("opts-fr-{tag}-{}", std::process::id()));
     std::fs::create_dir_all(root.join("maps/M")).expect("mkdir");
     std::fs::create_dir_all(root.join("Vehicles")).expect("mkdir");
     root
@@ -80,7 +83,14 @@ fn a_wrong_folder_is_explained_inline_and_the_dialog_stays() {
     let mut app = app();
     app.world_mut().resource_mut::<FirstRun>().step = Some(Step::Choose);
     run(&mut app, 3);
-    answer(&mut app, Some(std::env::temp_dir()));
+    answer(
+        &mut app,
+        Some(
+            std::env::current_exe()
+                .unwrap()
+                .with_file_name("test-scratch"),
+        ),
+    );
     assert!(matches!(
         app.world().resource::<FirstRun>().error,
         Some(ChooseError::NotInstallation(_))
@@ -110,7 +120,14 @@ fn a_cancelled_dialog_keeps_the_question_open() {
 #[test]
 fn a_wrong_folder_outside_the_flow_becomes_a_banner() {
     let mut app = app();
-    answer(&mut app, Some(std::env::temp_dir()));
+    answer(
+        &mut app,
+        Some(
+            std::env::current_exe()
+                .unwrap()
+                .with_file_name("test-scratch"),
+        ),
+    );
     assert!(keys_shown(&mut app).contains(&keys::FIRSTRUN_ERROR_TITLE));
 }
 
