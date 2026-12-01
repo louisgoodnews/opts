@@ -1,6 +1,7 @@
 //! Drawing the full map into its canvas and uploading the image.
 
 use super::super::*;
+use super::buses::bus_pixels;
 use super::inputs::{collect_roads, marker_pixels, road_lines, route_overlay};
 
 /// A fresh canvas and the image that shows it.
@@ -65,8 +66,9 @@ pub(super) fn draw_scene(
     let min_chord = MIN_CHORD_PX / px_per_m;
     let lines = road_lines(&roads, viewport.centre, (min_chord, px_per_m));
     let drawn_markers = marker_pixels(markers, viewport.centre);
-    let (route_lines, route_stops, scheduled_px) =
+    let (route_lines, route_stops, train_px) =
         route_overlay(route, scheduled, viewport.centre, min_chord);
+    let bus_px = bus_pixels(scheduled, viewport.centre, radius_m);
     raster::render_routed(
         canvas,
         view,
@@ -74,8 +76,8 @@ pub(super) fn draw_scene(
         crate::hud::minimap::MapRoute {
             lines: &route_lines,
             stops: &route_stops,
-            vehicles: &scheduled_px,
-            buses: &[],
+            vehicles: &train_px,
+            buses: &bus_px,
         },
         &drawn_markers,
         colors,

@@ -54,10 +54,11 @@ pub(super) fn collect_roads(
     roads
 }
 
-/// The route's lines, its stops and the scheduled vehicles in map pixels.
+/// The route's lines, its stops and the scheduled trains in map pixels.
 pub(super) type RouteOverlay = (Vec<MapLine>, Vec<(Vec2, bool)>, Vec<(Vec2, f32)>);
 
-/// The route's lines and stops and the scheduled vehicles, in map pixels around the centre.
+/// The route's lines and stops and the scheduled trains (the buses are drawn by `buses`), in map
+/// pixels around the centre.
 pub(super) fn route_overlay(
     route: &crate::hud::route_path::PlayerRoutePath,
     scheduled: &crate::hud::route_path::ScheduledVehicles,
@@ -80,8 +81,8 @@ pub(super) fn route_overlay(
             )
         })
         .collect();
-    let scheduled_px: Vec<(Vec2, f32)> = scheduled
-        .poses
+    let train_px: Vec<(Vec2, f32)> = scheduled
+        .trains
         .iter()
         .map(|(p, h)| {
             (
@@ -90,7 +91,7 @@ pub(super) fn route_overlay(
             )
         })
         .collect();
-    (route_lines, route_stops, scheduled_px)
+    (route_lines, route_stops, train_px)
 }
 
 /// The road chords of the map, thinned to what the pixels can show.

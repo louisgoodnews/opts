@@ -1,7 +1,9 @@
 # Priority list
 
-Status: 2026-11-24, after the merges of `agent/m0123-feedback`, `agent/gui-keyboard-flaky` and
-`agent/m0122-run` on master (`438d4d2c`), and the board sync (`41e44e8a`). The board ([BOARD.md](dev/BOARD.md)) keeps the detail;
+Status: 2026-12-01, after the merges on `integration` up to the board closeout `c5dfa5f2` (integration and
+master are both at `c5dfa5f2`). Since 2026-11-24 this covers ISS-127 stages 0 to 3, M-0153 stop request,
+M-0157 breakdowns (electrics slice), ISS-007, ISS-008 and ISS-009 (part), ISS-100 and ISS-101 (part), ISS-128
+stages 1 and 2, and the UI test fix. The board ([BOARD.md](dev/BOARD.md)) keeps the detail;
 this page is the order in which the open work should be taken.
 
 ## 1. Owner decisions (nothing can move until these are made)
@@ -11,22 +13,66 @@ this page is the order in which the open work should be taken.
 | 1 | ~~Tunnel threshold~~ decided 2026-11-24: keep 15 m; the 95 % recall criterion stays open | (decided) | see M-0115 Notes | [decision](src/roadmap/phase-11/M-0115.md) |
 | 2 | ~~Loaded-bus minimum margins~~ decided 2026-11-24: at least 25 % less distance in 10 s; at least 20 % longer stop from 50 km/h; 15 % tolerance against m_empty/m_loaded; stored baseline | (decided) | implemented on master (`37f080db`) | [margin tests](src/roadmap/phase-12/M-0124.md) |
 | 3 | ~~Loaded braking at speed~~ decided 2026-11-24: intended, pinned by a test | (decided) | `37f080db` | M-0124 Notes |
+| 4 | ~~Breakdowns (M-0157)~~ decided 2026-11-30: breakdowns are wanted, as a setting that defaults to Off | (decided) | first slice (electrics) merged `a74458ad`; in-game check open | [decision memo](src/simulation/breakdowns.md), [M-0157](src/roadmap/phase-16/M-0157.md) |
+| 5 | ~~ISS-127 facade cycle~~ decided 2026-11-30: option (a), the lower facade crate `opts-bevy-core`; the rule 4 list does not grow except for that crate | (decided) | stages 0 to 3 merged; rule 4 text unchanged until stage 4 | [ISS-127](dev/issues/ISS-127-epic-direct-bevy-dependencies.md) |
+| 6 | Regenerate the golden 1280x720 help and settings references, which are stale. Not yet recorded on the board | regenerate now, or keep as they are and mark them stale | none recorded; needs the owner's go-ahead before regenerating | `crates/opts-game/tests/golden_screens/` (`help-1280x720-*.png`) |
+| 7 | ISS-100 wider OPTS fallback steps (`tga`, `png`, `jpg`, name search) | decision (c) in the issue; spec records only `.bmp` to `.dds` | not recorded | [ISS-100](dev/issues/ISS-100-texture-fallback-chain.md) |
+| 8 | ISS-129: extend the roadmap checked-line hash rule to `ROADMAP.md` and the milestone pages (1,530 findings on `d1cd0fdb`) | extend, or keep the board-only rule | deferred 2026-11-30; `09300cc8` not merged | [ISS-129](dev/issues/ISS-129-roadmap-x-line-hash.md) |
+| 9 | M-0135 vehicle overrides: are displays, on-board computers and ticket printers in scope? | extend M-0135, or leave them out | not recorded | [ISS-052](dev/issues/ISS-052-vehicle-component-swaps.md), [Phase 14](src/roadmap/phase-14/README.md) |
+| 10 | Confirmations only: ISS-125 fix (`f7646d92`) on integration; ISS-108 which copy is current (`8c606a58` or the branch); ISS-109 ADR-0016 (binary depends on reader) | confirm or correct | not recorded | [board](dev/BOARD.md) Blocked/Backlog sections |
 
 ## 2. Open verifications and ready work (take in this order)
 
-1. ~~**ISS-038 follow-up: trailer exhaust on rail consists.**~~ **Done 2026-11-29** (`6fb458e7`, `22272ae4`, on master): the rear-most unit with an emitter, else the head, else the fallback, one outlet per vehicle, as for road trailers. Test: `crates/opts-game/tests/exhaust_rail_outlet.rs` (4 tests), not run on integration because `opts-game` does not compile there yet (`agent/opts-game-compile`). Source: [ISS-038 register](audit/issues-2026-11-18.md).
-2. **M-0122 graphics: frame times on an idle machine.** The loaded run (`84f608d4`, merged) does not
+1. **`opts-traffic` lane-change test (`lane_change_statistics`).** The M-0111 notes (2026-11-25) record this
+   failure as unchanged on integration. An agent is investigating it now; no decision is needed yet.
+   Card: [M-0111](src/roadmap/phase-11/M-0111.md).
+2. **Control server browser drive-by check (ISS-002).** The board records a PASS on 2026-11-24 and cites
+   `docs/dev/ui-checks/ISS-002-browser-drive-by.md`, but that file is not in the repository on any branch,
+   and the issue file still says the check is open. Run the check again and record it, or correct the board.
+   Card: [ISS-002](dev/issues/ISS-002-control-loopback-token.md).
+3. **M-0122 graphics: frame times on an idle machine.** The loaded run (`84f608d4`, merged) does not
    separate the bloom settings from the run-to-run spread, and the 16.7 ms criterion is not met.
    Rerun the baseline and bloom off/low/natural/high at fixed quality with the machine idle, before
    judging bloom or AO. Card: [M-0122](src/roadmap/phase-12/M-0122.md).
-3. **M-0123 on-screen check.** The refusal toast and the `refused` field are tested and merged
-   (`438d4d2c`); the F12 toast has not been seen in the game. Card: [M-0123](src/roadmap/phase-12/M-0123.md),
-   removal record: [m0123-refusal-report](dev/removal-checks/m0123-refusal-report.md).
-4. **Control server browser check (ISS-002).** Still open; see the board.
-5. **Fails-on-parent rule for the trailer sweep (ISS-022, ISS-023).** Still open; see the board.
+4. **M-0157 breakdowns: in-game check (acceptance 3).** The electrics slice is merged (`a74458ad`) behind a
+   default-off setting; the game run is open. Card: [M-0157](src/roadmap/phase-16/M-0157.md).
+5. **M-0153 stop request: open parts.** The in-game lamp check, the rear-door and baby-switch interlocks
+   (script-driven, no host test), and the rear button `door_haltewunsch_2`, which is not routed. Card:
+   [M-0153](src/roadmap/phase-16/M-0153.md).
+6. **ISS-128 AI buses on the maps: the look and the hover.** Stage 2 (mini map dots with arrows, `ca4f8e64`)
+   is merged; the full-size map is a later stage. The look and the hover need a game run. Issue file:
+   [ISS-128](dev/issues/ISS-128-feature-ai-buses-on-the-map.md).
+7. **M-0152 free-drive boarding: in-game check at a timetabled stop (acceptance 3).** Rule and tests are on
+   master; the game run is open. Work item: [ISS-036](dev/issues/ISS-036-free-drive-boarding.md).
+8. **ISS-127 direct Bevy dependencies: open checks.** Resource registration in a game run and the loading
+   pipeline's tuple rebinding in a real world load. Stage 4 (rule 4 text) waits until the exempt crates no
+   longer declare `bevy`. Issue file: [ISS-127](dev/issues/ISS-127-epic-direct-bevy-dependencies.md).
+
+Review queue (not ordered here): the reader specs ISS-110 to ISS-124 and the other Review items on the board.
 
 ## 3. Recently merged (for reference)
 
+- `agent/iss127-stage3` (`c6e6abe4`, merge `a09b6364`, 2026-12-01): eight crates off direct Bevy; stages 0 to 3
+  of ISS-127 are now on integration (stage 0 and 1 `3a0de5ab`, stage 2 `41b5cab6`).
+- `agent/m0153-stop-request` (`7b945eb4`, 2026-12-01): the stop request is latched from riders with one stop to
+  go; M-0153 stays In Progress for the open parts (item 5 above).
+- `agent/m0157-breakdowns` (`a74458ad`, 2026-12-01): electrics breakdown model, flag bridge and repair behind a
+  default-off setting.
+- `23568fea` (2026-12-01): `check_write` refuses a symlink target (ISS-007) and the save `map_folder` and bus
+  paths are checked (ISS-008); ISS-009 is partly done (helper only).
+- `dfc7c169` (2026-12-01): the texture fallback chain and bump-map binding (ISS-100, ISS-101, partly done; not
+  yet verified in game).
+- `agent/iss128-buses` (`caf982db`, 2026-11-30 and `ca4f8e64`, 2026-12-01): the scheduled AI bus data, then the
+  mini map dots (ISS-128, stages 1 and 2).
+- `agent/fix-headtrack-ui-tests` (`68637026`, 2026-12-01): the screen test app adds `HeadTrackPlugin`, as the real
+  app does.
+- `dfe21b24` (2026-11-24): the on-screen F12 refuel refusal toast check passed while
+  moving and refuel passed while stopped ([record](dev/ui-checks/2026-11-24-f12-refuel-toast.md)).
+- Fails-on-parent and logged-skip rules in the Definition of Done (`95eb2275`, 2026-11-24, ISS-022, ISS-023).
+  The parent-commit run of `trailer_front_live.rs` could not be recorded: that test file is introduced by the
+  fix itself. See the board's changelog.
+- Rail trailer exhaust rule (`6fb458e7`, `22272ae4`, 2026-11-24, recorded 2026-11-29): the rail trailer
+  exhaust outlet, formerly section 2 item 1. In-game check and the real head's emitter stay open.
 - `agent/gui-keyboard-flaky` (`706e25d5`): the combobox pick no longer depends on the order of the
   focus and activation systems; the combobox tests moved to `keyboard_combobox.rs`.
 - `agent/m0123-feedback` (`438d4d2c`): a refused refuel shows a toast on F12 and sets `refused` in the
@@ -43,3 +89,5 @@ this page is the order in which the open work should be taken.
   an old protocol version), touch its sources and rebuild before concluding anything.
 - Timing-sensitive tests (the settings frame-time check) can fail under load. Rerun before treating a
   failure as real.
+- Worktrees: decide `agent/residual` (`4a353125`, not on master), commit or discard the dirty bellow and
+  doors trees, then `git worktree prune` (ISS-024, still open on the board).

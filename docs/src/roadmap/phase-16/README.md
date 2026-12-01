@@ -54,9 +54,9 @@ Ranked by the parity gap rank (GAP number). Earlier rows first.
 - [~] **🛑 Stop request and stop-door interlocks** — [M-0153](M-0153.md) (GAP-08)
   - [~] Stop request light and button: done in `7b945eb4` (2026-12-01), the request is latched from riders with one stop to go and met at the stop; the in-game lamp check is open.
   - [ ] Rear-door and baby-switch interlocks from the scripts, tested (script-driven, no host test). The rear button `door_haltewunsch_2` is not routed.
-- [ ] **🗺️ Alighting on the real stop sequence** — [M-0154](M-0154.md) (GAP-14)
-  - [ ] Passengers alight at their stop, coupled to `bus.set_stop`.
+- [~] **🗺️ Alighting on the real stop sequence** — [M-0154](M-0154.md) (GAP-14)
+  - [~] Passengers on a timetable run alight at a later stop of the run, coupled to the run's stop index (`bus.set_stop`); free drives keep the ride length. Three-stop tests in `opts-sim-passengers`. Slice in `b7944581` on `agent/m0154-alighting`; in-game check open.
 - [ ] **🔊 Passenger greetings and voices** — [M-0159](M-0159.md) (GAP-16)
   - [ ] Greeting on boarding, voice per ticket pack, through the audio system.
-- [ ] **🧽 Depot wash and tanking** — [M-0158](M-0158.md) (GAP-19)
+- [~] **🧽 Depot wash and tanking** — [M-0158](M-0158.md) (GAP-19) — in progress on `agent/m0158-depot-wash`: the depot wash and timed tanking model; no depot place in the map data yet, so the key and protocol wiring wait for it.
   - [ ] Wash in a depot zone (`veh_wash`); tanking takes a modelled time at a depot or station.

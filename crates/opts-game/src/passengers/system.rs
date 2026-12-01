@@ -10,6 +10,7 @@ use opts_sim::passengers::{admits, Destination, Doors};
 
 use crate::in_game::omsi_world::{advance_phase, apply_gait, apply_rest_pose, PedestrianPool};
 
+use super::alight::board_passenger;
 use super::crowd::{StopCrowds, ACTOR_BUDGET, UNSEEN_BOARD_S};
 use super::destinations::sync_destinations;
 use super::rig::{PassengerRig, Shown};
@@ -116,6 +117,7 @@ pub fn update_passengers(
                     &mut e,
                     rig,
                     (marker, time.elapsed_secs_f64()),
+                    route,
                     &frames,
                     (settings.as_deref(), job.as_deref(), env.as_deref()),
                 );

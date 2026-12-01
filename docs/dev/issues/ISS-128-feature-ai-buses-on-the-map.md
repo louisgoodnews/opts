@@ -5,7 +5,7 @@
 | **Issue** | ISS-128 (owner story, 2026-11-30) |
 | **Severity** | feature (player-visible; no change to the simulation) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress 2026-12-01 on `agent/iss128-buses`: stage 2 (mini map); stage 1 is in `integration` (`feat(opts-world-load, ISS-128)` caf982db and `docs(ISS-128)` 10b892d3) |
+| **Status** | in progress 2026-12-01 on `agent/iss128-stage3`: stages 1 (`feat(opts-world-load, ISS-128)` caf982db), 2 (ca4f8e64, mini map) and 3 (846cea3f, map menu) are done; stages 4 to 6 open |
 
 ## Story (owner, verbatim)
 
@@ -94,6 +94,29 @@ order once stage 1 is merged.
   of a bus).
 - Not run by a test: the look of the dot and arrow at phone and desktop size, and the redraw budget
   (`minimap/config.rs:22`); both need a game run.
+
+## Stage 3 as built (commit `846cea3f`)
+
+- `fullmap/draw/buses.rs`: `bus_pixels` keeps the scheduled buses inside the square the canvas shows
+  (half side = the view radius), with their heading. `with_buses` adds every scheduled bus to the list
+  the redraw compares for motion.
+- `fullmap/draw/render.rs`: trains go to `MapRoute.vehicles` (arrows), buses to `MapRoute.buses` (dots
+  with the arrow inside, the mini map's primitive).
+- `fullmap/draw/inputs.rs`: `route_overlay` takes the trains from `ScheduledVehicles.trains`; it read
+  `poses`, which holds buses and trains.
+- `fullmap/draw.rs`: the redraw follows bus motion. Before this stage only the markers were compared, so
+  a map with only buses moving was redrawn at the 2 Hz idle rate.
+- Q7 (how many buses on the full map) is not answered by the owner. Default taken: every scheduled bus
+  in view, at most the 24 of `MAX_SCHEDULED`. The owner should confirm or name a limit.
+- Tests: `fullmap/draw/tests/buses.rs` (5 tests: in-view cull with heading, square not circle, trains
+  apart from buses, a bus in view drawn as a dot with the arrow inside through `draw_scene`, the redraw
+  following a moving bus).
+- Gate: `cargo test --workspace --no-fail-fast --all-features` 3541 passed, 2 failed, 8 ignored. The two
+  failures are the known ones: `scenes::screens_match_their_goldens_at_1280x720` (opts-game) and
+  `one_hundred_seeded_lane_changes_meet_the_gentleness_criteria` (opts-traffic `lane_change_statistics`;
+  it still fails on this tree). `structure_audit`, `crate_graph` and `roadmap_audit` pass.
+- Not run by a test: the look of the dots and arrows on the full-size map at the real screen size, and
+  the full-map redraw cost with the buses (budget `minimap.md:120`). Both need a game run.
 
 ## Decisions and blockers (owner)
 
