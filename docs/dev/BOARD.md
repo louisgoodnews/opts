@@ -95,7 +95,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _Work actively being executed in the current session._
 
-- [~] 🟡 **M-0161 Rail control scheme** (GAP-09) — started 2026-12-01 on `agent/m0161-rail-controls`. The lever, direction and keys were built on 2026-10-22 (`RailControls`, rail actions in the Help table); open in this slice: a test that a lever step reaches the tram's `throttle` and `brake` script variables, and the key table in vehicle-controls.md. Open for a game run: the feel of the lever and the on-screen controls on the NF6D. [M-0161](../src/roadmap/phase-17/M-0161.md).
+- [~] 🟡 **M-0161 Rail control scheme** (GAP-09) — started 2026-12-01 on `agent/m0161-rail-controls`. The lever, direction and keys were built on 2026-10-22 (`RailControls`, rail actions in the Help table); slice done in `e2ea8406`: a test that a lever step reaches the tram's `throttle` and `brake` script variables, and the key table in vehicle-controls.md. Open for a game run: the feel of the lever and the on-screen controls on the NF6D. [M-0161](../src/roadmap/phase-17/M-0161.md).
 - [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`; the stop request part is done (recorded in Recently Done, `7b945eb4`). Open: rear-door and baby-switch interlocks (script-driven, no host test), the in-game lamp check, and the rear button `door_haltewunsch_2` is not routed. [M-0153](../src/roadmap/phase-16/M-0153.md).
 - [~] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14) — started 2026-12-01 on `agent/m0154-alighting`: a rider on a timetable run gets off at a later stop of the run (coupled to the run's stop index); free drives and the last stop keep the ride length; slice in `b7944581`, gate 3541 passed / 2 pre-existing failures; in-game check open (kept In Progress until it is done). [M-0154](../src/roadmap/phase-16/M-0154.md).
 - [~] 🟡 **M-0157 Breakdowns, failures and repair** — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice electrics on `agent/m0157-breakdowns`; in-game check (acceptance 3) open. [M-0157](../src/roadmap/phase-16/M-0157.md).
@@ -465,6 +465,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [x] 🟡 **ADR-0003 moved to `docs/src/adr/` and marked superseded by ADR-0005; `opts-hardware` crate page added; dead links to removed crate pages marked** (docs, chore) — `docs/crates/adr/` removed (its only file moved by `git mv`); `docs/crates/opts-hardware.md` added and listed in the crate book; `docs/src/meta/link-integrity.md` and `encoding-audit-2026-10-06.md` cite the five removed pages as plain text (removed in `07de1b0`, page deleted 2026-11-15); `scripts/check_links.py`: 0 broken links.
 
 ### 🗄️ Recently Done
+
+**2026-12-01 — M-0161 slice (`agent/m0161-rail-controls`)**
+
+- [x] 🟡 **M-0161: rail lever steps reach the tram's `throttle` and `brake` script variables** (GAP-09, part of the milestone) — slice committed in `e2ea8406`: `rail_lever_feed.rs` (two tests: traction step changes `throttle`, braking step changes `brake` and not `throttle`) and the key table in vehicle-controls.md. Gate: 3548 passed, 2 failed (the known pre-existing `screens_match_their_goldens_at_1280x720` and `lane_change_statistics`). Timing tests rerun at low load (DEC-0016) passed. Milestone stays open for the NF6D game-run check.
 
 **2026-12-01 — Board closeout 2 (`agent/board-closeout-2`, docs only)**
 
