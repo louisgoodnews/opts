@@ -83,6 +83,10 @@ A work item may enter the **Done** column only when:
     its reason, and the gates it skipped are run and recorded by hand
     (ISS-023). Commits under `crates/` run the tests by default.
 
+The working rules that apply to every agent and human session (worktrees,
+builds, gates, merge flow, board updates, attribution) are in
+[CLAUDE.md](../../CLAUDE.md).
+
 ---
 
 ## 📋 Board
