@@ -3,8 +3,10 @@
 use bevy::math::Affine3A;
 use bevy::prelude::*;
 use opts_bevy::bus_stops::BusStopMarker;
+use opts_bevy::route::VehicleRoute;
 use opts_sim::passengers::Destination;
 
+use super::super::alight::arrival_run;
 use super::super::crowd::{
     stop_key, Crowd, DEFAULT_RATE, FIRST_VISIT_WAIT_MIN, MAX_ACCUMULATE_MIN, MAX_CROWD,
     MAX_VISIBLE_WAITING, RATE_SETTING,
@@ -52,6 +54,7 @@ pub(super) fn arrive_at_stop(
     e: &mut PassengerEnv,
     rig: &mut PassengerRig,
     (marker, now): (Entity, f64),
+    route: Option<&VehicleRoute>,
     frames: &[Affine3A],
     (settings, job, env): (
         Option<&crate::settings::GameSettings>,
@@ -62,7 +65,11 @@ pub(super) fn arrive_at_stop(
     rig.stop = Some(marker);
     rig.stop_id = e.markers.get(marker).ok().map(|m| m.id_code);
     rig.stops_served += 1;
-    rig.sim.arrive_at_stop();
+    let run = arrival_run(route, rig.stop_id);
+    match run {
+        Some((index, len)) => rig.sim.arrive_at_run_stop(index, len),
+        None => rig.sim.arrive_at_stop(),
+    }
     let Ok((_, g)) = e.stops.get(marker) else {
         return;
     };

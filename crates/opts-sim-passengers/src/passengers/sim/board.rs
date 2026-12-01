@@ -31,6 +31,7 @@ impl PassengerSim {
             ticket: None,
             stamped: false,
             stops_left: stops.max(1),
+            alight_at: None,
             position: self.graph.points.get(node).copied().unwrap_or(Vec3::ZERO),
             unit: self.graph.unit(node),
             at: node,
@@ -40,6 +41,23 @@ impl PassengerSim {
             dest,
         });
         Some(id)
+    }
+
+    /// Where the bus is in its run: the index of the stop it last reached and the stops of the run
+    /// (`None` without a run, or after an arrival the run does not name).
+    #[must_use]
+    pub fn run(&self) -> Option<(usize, usize)> {
+        self.run
+    }
+
+    /// Makes passenger `id` get off at stop `stop` of the bus's run: their stops to ride become the
+    /// stops from the bus's current stop to `stop`. Nothing happens for an unknown passenger.
+    pub fn set_alight(&mut self, id: u32, stop: usize) {
+        let here = self.run.map_or(0, |(index, _)| index);
+        if let Some(p) = self.passengers.iter_mut().find(|p| p.id == id) {
+            p.alight_at = Some(stop);
+            p.stops_left = u32::try_from(stop.saturating_sub(here)).unwrap_or(u32::MAX);
+        }
     }
 
     /// Passengers inside the unit (not waiting outside).

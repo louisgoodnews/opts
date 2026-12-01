@@ -31,7 +31,7 @@ pub(super) fn walk_to_doors(
             && rig.sim.passengers().len() < rig.sim.capacity()
             && admits(w.dest.as_ref(), bus)
         {
-            if let Some(id) = rig.sim.board_to(w.age, w.stops, w.entry, w.dest.clone()) {
+            if let Some(id) = board_passenger(rig, (w.age, w.stops, w.entry), w.dest.clone()) {
                 // Beyond the figure budget a person boards unseen.
                 if rig.actors.len() >= ACTOR_BUDGET {
                     e.commands.entity(w.entity).despawn();
