@@ -1,6 +1,6 @@
 # 🗂️ OPTS Development Board
 
-_Last updated: 2026-12-01 by Agent (M-0158 started, `agent/m0158-depot-wash`; M-0158 moved from Backlog to In Progress; before that, board completion, `agent/board-completion`, docs only; see the changelog). Before that, 2026-11-30 by Agent (records scope, `agent/iss025-scope`, docs only; see the changelog). Before that, 2026-11-30 by Agent (board sync batch, `agent/board-sync-batch`, docs only; see the changelog). Before that, 2026-11-29 by Agent (ISS-126 close-out status, `agent/iss126-closeout`, docs only; see the changelog). Before that, 2026-11-29 by Agent (ISS-109 and ISS-126 status, `agent/board-iss109-126`, docs only). Before that, 2026-11-24 by Agent (board sync, `agent/board-sync-today`): master at `fa9ca6d0` after the merges of `agent/m0123-feedback` (`438d4d2c`), `agent/gui-keyboard-flaky` (`706e25d5`) and `agent/m0122-run` (`84f608d4`); `docs/priority-list.md` added. Earlier 2026-11-24 work is in the changelog._
+_Last updated: 2026-12-01 by Agent (M-0158 slice done in `fbe2eb17`, `agent/m0158-depot-wash`; M-0158 started earlier that day (moved from Backlog to In Progress); before that, board completion, `agent/board-completion`, docs only; see the changelog). Before that, 2026-11-30 by Agent (records scope, `agent/iss025-scope`, docs only; see the changelog). Before that, 2026-11-30 by Agent (board sync batch, `agent/board-sync-batch`, docs only; see the changelog). Before that, 2026-11-29 by Agent (ISS-126 close-out status, `agent/iss126-closeout`, docs only; see the changelog). Before that, 2026-11-29 by Agent (ISS-109 and ISS-126 status, `agent/board-iss109-126`, docs only). Before that, 2026-11-24 by Agent (board sync, `agent/board-sync-today`): master at `fa9ca6d0` after the merges of `agent/m0123-feedback` (`438d4d2c`), `agent/gui-keyboard-flaky` (`706e25d5`) and `agent/m0122-run` (`84f608d4`); `docs/priority-list.md` added. Earlier 2026-11-24 work is in the changelog._
 
 ---
 
@@ -97,7 +97,6 @@ _Work actively being executed in the current session._
 
 - [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`: the stop request is latched from riders with one stop to go (`PAX_Exit<n>_Req` before the stop, met at the stop); rear-door interlocks and the in-game check open. [M-0153](../src/roadmap/phase-16/M-0153.md).
 - [~] 🟡 **M-0157 Breakdowns, failures and repair** — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice electrics on `agent/m0157-breakdowns`; in-game check (acceptance 3) open. [M-0157](../src/roadmap/phase-16/M-0157.md).
-- [~] 🟡 **M-0158 Depot wash and tanking** (GAP-19) — started 2026-12-01 on `agent/m0158-depot-wash`: the depot wash and the timed depot tanking as a pure model in opts-sim; no depot place in the map data yet, so no key or protocol wiring; in-game check (acceptance 3) open. [M-0158](../src/roadmap/phase-16/M-0158.md).
 
 > ⚠️ WIP is 2 items of one milestone (target ≤ 1): M-0141 with M-0100. M-0144 phase B (trees in the wind) was requested and finished on 2026-10-26. The Steam library detection (M-0062) was requested and finished on 2026-10-25. The five items listed here since the critical review of 2026-10-11 were reconciled on 2026-10-25: M-0047 was done (2026-10-12); M-0049, M-0050, M-0038 and M-0045 are paused in Backlog (no commits since 2026-10-10 … 10-17).
 
@@ -465,6 +464,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [x] 🟡 **ADR-0003 moved to `docs/src/adr/` and marked superseded by ADR-0005; `opts-hardware` crate page added; dead links to removed crate pages marked** (docs, chore) — `docs/crates/adr/` removed (its only file moved by `git mv`); `docs/crates/opts-hardware.md` added and listed in the crate book; `docs/src/meta/link-integrity.md` and `encoding-audit-2026-10-06.md` cite the five removed pages as plain text (removed in `07de1b0`, page deleted 2026-11-15); `scripts/check_links.py`: 0 broken links.
 
 ### 🗄️ Recently Done
+
+**2026-12-01 — M-0158 depot model (`agent/m0158-depot-wash`, docs and code)**
+
+- [x] 🟡 **M-0158 Depot wash and tanking** (GAP-19) — slice done 2026-12-01 in `fbe2eb17`: the depot model in opts-sim (`vehicle/depot.rs`, 8 tests): a wash clears the dirt at a stopped depot and is refused elsewhere; tanking takes a modelled time at a stopped depot and refills when it ends. Open, not in this commit: a depot place in the map data (so no key or protocol wiring), the station case, and the in-game check (acceptance 3). [M-0158](../src/roadmap/phase-16/M-0158.md).
 
 **2026-12-01 — Board completion (`agent/board-completion`, docs only)**
 
