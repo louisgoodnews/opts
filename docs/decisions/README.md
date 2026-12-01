@@ -45,3 +45,4 @@ file stays, with its status updated and a link to the new one).
 | [0016](0016-timing-tests-rerun-before-commit.md) | 2026-12-01 | A slice waits for green timing tests; they are rerun at low load before any commit | decided |
 | [0017](0017-settings-vehicle-tab-golden-update.md) | 2026-12-01 | The settings Vehicle tab is intended; its golden is updated | decided |
 | [0018](0018-disabled-reset-cue-restored.md) | 2026-12-01 | The disabled Reset cue is restored; the contrast fix stays | decided |
+| [0020](0020-m0159-voices-runtime-reference.md) | 2026-12-01 | Passenger greetings reference the user's own installed voice files at runtime | decided |
