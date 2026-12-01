@@ -14,3 +14,7 @@ set-vehicle-fuel-mode-desc = How fast the fuel or battery charge is used up whil
 set-opt-fuel-mode-off = Off
 set-opt-fuel-mode-realistic = Realistic
 set-opt-fuel-mode-accelerated = Accelerated
+set-vehicle-breakdowns = Breakdowns
+set-vehicle-breakdowns-desc = Whether the electrics of your vehicle can fail while you drive. A failure takes the main busbar down (lights, doors, starter) until the vehicle is stopped and repaired. Off: no failures. Applies at once.
+set-opt-breakdowns-off = Off
+set-opt-breakdowns-on = On

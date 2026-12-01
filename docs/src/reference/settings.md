@@ -212,6 +212,7 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `vehicle.fuel` | Fuel | number 0 to 1 | `0.6` | at once | available | Fuel in the tank at the start, as a share of the tank (0 empty, 1 full). Applies to the next vehicle. |
 | `vehicle.start_lights` | Lights at the start | `off`, `parking`, `dipped` | `off` | at once | available | The lights that are switched on once the electrics are on. Applies to the next vehicle. |
 | `vehicle.fuel_mode` | Fuel and battery | `off`, `realistic`, `accelerated` | `realistic` | at once | available | How fast the fuel or battery charge is used up while driving: Off keeps the level and never cuts the engine, Realistic burns at the model's rates, Accelerated burns ten times as fast. At empty the engine loses its torque; refuel to drive on. Applies at once. |
+| `vehicle.breakdowns` | Breakdowns | `off`, `on` | `off` | at once | available | Whether the electrics of your vehicle can fail while you drive. A failure takes the main busbar down (lights, doors, starter) until the vehicle is stopped and repaired. Off: no failures. Applies at once. |
 
 ## Content
 

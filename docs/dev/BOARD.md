@@ -91,6 +91,8 @@ A work item may enter the **Done** column only when:
 
 _Work actively being executed in the current session._
 
+- [~] 🟡 **M-0157 Breakdowns, failures and repair** — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice electrics on `agent/m0157-breakdowns`; in-game check (acceptance 3) open. [M-0157](../src/roadmap/phase-16/M-0157.md).
+
 > ⚠️ WIP is 2 items of one milestone (target ≤ 1): M-0141 with M-0100. M-0144 phase B (trees in the wind) was requested and finished on 2026-10-26. The Steam library detection (M-0062) was requested and finished on 2026-10-25. The five items listed here since the critical review of 2026-10-11 were reconciled on 2026-10-25: M-0047 was done (2026-10-12); M-0049, M-0050, M-0038 and M-0045 are paused in Backlog (no commits since 2026-10-10 … 10-17).
 
 - [~] 🔴 **Trailer-front seam: yaw, render pivot and sim elevation fixed on `master`; the seam is unverified across angles and speeds; pitch and roll covered by the 48-case sweep on master (`6ab7ff80`), rendered body not verified** (M-0053) — fixes `17473f64` (joint reads unit 0), `914edeec` (render pivots about the hitch), `3f614abe` (sim origin elevation), on `master` (`63f9b605`); the only live test covers one trailer at two steer values (ISS-011, ISS-037). Next: multi-angle, multi-trailer live test with a pivot-at-H assertion; run the live test on the parent of `3420545e` to record the failure (ISS-022). Status 2026-11-18. The sweep over steer, throttle and ground slope (48 cases, `29a175b0`, merged with `agent/trailer-seam-2`) passes on master since `6ab7ff80`: its one failing case was the test's rotation metric, not the joint (2026-11-23).
@@ -211,7 +213,6 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 #### M-0152–M-0159 — Phase 16: Feature parity with OMSI: bus operation (proposed 2026-11-18, [phase page](../src/roadmap/phase-16/README.md))
 - [~] 🟠 **M-0152 Free-drive boarding rule** — rule decided 2026-11-22; done 2026-11-22 on `agent/free-drive` (rule, commit 7e465ce7) and `agent/free-drive-rig` (boarding-path tests); in-game check (acceptance 3) open; kept in progress until it is done. Research 2026-11-22 (report section 5.2): the 2026-11-18 parity matrix row GAP-01 is stale (it says free drive boards nobody); the matrix is not edited; GAP-01 is partly closed, not closed.
-- [ ] 🟡 **M-0157 Breakdowns, failures and repair** — owner decision whether breakdowns are wanted (GAP-03).
 - [ ] 🟡 **M-0156 Cash desk and change** (GAP-06). Research 2026-11-22 (RG-12, [ISS-053](issues/ISS-053-stop-dependent-fares.md)): fare computation from the stop is proposed for this scope; owner decision.
 - [ ] 🟡 **M-0155 Timetable circuits by day type and night** (GAP-07).
 - [ ] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08).
@@ -669,6 +670,7 @@ The agent should check these during P-001 audits:
 ---
 
 ## 📝 Changelog
+- `2026-11-30` — M-0157 started (`agent/m0157-breakdowns`): the owner decided that breakdowns are wanted, setting default Off. The item moved from Backlog to In Progress; the card status and [ROADMAP.md](../../ROADMAP.md) (and its book copy) say in progress. Decision memo: `docs/src/simulation/breakdowns.md`.
 - `2026-11-30` — Board sync batch (`agent/board-sync-batch`, docs only): readers ISS-110 to ISS-124 recorded in Review (merged on `integration`, spec pages still 🟡 draft); ISS-097 and ISS-106 to Recently Done; ISS-098 to ISS-108 partly resolved or open in the epics group; ISS-125 fix merged, owner to confirm; ISS-127 and ISS-128 status added; ISS-038 already closed 2026-11-29; no milestone, phase page or ROADMAP change.
 - `2026-11-29` — ISS-038 rail consist exhaust closed (`agent/board-iss038-closed`, docs only): the Ready item "Trailer exhaust on rail consists" moved to Recently Done (code `6fb458e7`, `22272ae4`, both on master; test `exhaust_rail_outlet.rs`, 4 tests, not run on integration because `opts-game` does not compile there). Priority list section 2 item 1 marked done; [ISS-038 register](../audit/issues-2026-11-18.md) closing note added. In-game check and the real head's emitter stay open. No milestone changed.
 - `2026-11-29` — ISS-126 close-out status (`agent/iss126-closeout`, docs only): the issue file is on `integration` through this branch (it was on `agent/iss126-docs-tests`). The stages are rewritten: the wrapper stages `a34fabd1` and `b1135e1a` are superseded by the facade rule; `b6e85bab`, `17dd0caf`, `a3e0646e` and `c6530467` are on `integration`. The epic stays In Progress, not Done: stages 4 to 7 are open and one `opts-game` test fails. Board line ISS-126 rewritten; no milestone, phase page, ROADMAP or field-report row changed.

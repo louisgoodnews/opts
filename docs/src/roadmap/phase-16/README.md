@@ -45,7 +45,7 @@ Ranked by the parity gap rank (GAP number). Earlier rows first.
 
 - [~] **🎫 Free-drive boarding rule** — [M-0152](M-0152.md) — rule decided 2026-11-22; done 2026-11-22 on `agent/free-drive` (rule) and `agent/free-drive-rig` (boarding-path tests); in-game check open. (GAP-01, ISS-036)
   - [x] Rule: a free drive boards anyone whose destination the stop serves; implemented, with an `admits` test for a bus with no timetable run.
-- [ ] **🔧 Breakdowns, failures and repair** — [M-0157](M-0157.md) — owner decision first (GAP-03)
+- [~] **🔧 Breakdowns, failures and repair** — [M-0157](M-0157.md) — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice: electrics, with a repair control (GAP-03). In progress on `agent/m0157-breakdowns`.
   - [ ] Decision memo; if approved, one failure class with repair, off by default.
 - [ ] **💶 Cash desk and change** — [M-0156](M-0156.md) (GAP-06)
   - [ ] Money model, change action, `GivenTicket` and `GiveChangeCoin` acting on it.
