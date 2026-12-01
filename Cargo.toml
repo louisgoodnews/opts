@@ -306,7 +306,7 @@ chrono = { version = "0.4", default-features = false, features = ["clock", "std"
 arboard = { version = "3", default-features = false }  # System clipboard for the multiline TextArea
 time = { version = "0.3", features = ["formatting", "macros"] }
 clap = { version = "4.5", features = ["derive"] }
-rusqlite = { version = "0.31", features = ["bundled"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
 rfd = "0.15"                # Native file dialog (xdg portal on Linux) for choosing the OMSI folder
 notify = "6.1"              # File watching for hot reload
 rayon = "1.10"              # Data parallelism (use carefully to maintain determinism)

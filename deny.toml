@@ -1,6 +1,23 @@
 # cargo-deny configuration (https://embarkstudios.github.io/cargo-deny/)
 [advisories]
 version = 2
+# Each ignored id has no compatible fix in the locked tree (checked 2026-12-01 with the
+# advisory database fetched that day). Remove an entry as soon as its path is upgraded.
+ignore = [
+  # Unmaintained, no safe upgrade. Reached through opts-sim -> opts-bevy.
+  { id = "RUSTSEC-2025-0141", reason = "bincode 1.3.3 is unmaintained; no compatible replacement in the tree" },
+  # Unmaintained, no safe upgrade. Reached through the Bevy stack.
+  { id = "RUSTSEC-2026-0543", reason = "chrono 0.4.45 is unmaintained; no compatible upgrade" },
+  # Unmaintained build-time macro crate, reached through the image/exr chain of bevy_image.
+  { id = "RUSTSEC-2024-0436", reason = "paste 1.0.15 is unmaintained (build-time macro only); no compatible upgrade" },
+  # Unmaintained, reached through ab_glyph (owned_ttf_parser) in the GUI font path.
+  { id = "RUSTSEC-2026-0192", reason = "ttf-parser 0.25.1 is unmaintained; no compatible upgrade in ab_glyph" },
+  # Unmaintained D-Bus crates, reached only through rfd -> ashpd -> zbus (file dialogs in opts-game).
+  # The fix is the zbus 6 migration of ashpd and rfd, which is upstream work.
+  { id = "RUSTSEC-2026-0371", reason = "zbus_names 4.3.4 is unmaintained; only via ashpd 0.11 (rfd); upstream zbus 6 migration" },
+  { id = "RUSTSEC-2026-0370", reason = "zvariant 5.15.0 is unmaintained; only via zbus 5 (ashpd, rfd); upstream zbus 6 migration" },
+  { id = "RUSTSEC-2026-0372", reason = "zvariant_derive 5.15.0 is unmaintained; only via zbus 5 (ashpd, rfd); upstream zbus 6 migration" },
+]
 
 [licenses]
 version = 2

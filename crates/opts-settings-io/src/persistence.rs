@@ -102,3 +102,6 @@ pub fn save(settings: &GameSettings) -> Result<(), rusqlite::Error> {
     settings.remember_baseline();
     Ok(())
 }
+
+#[cfg(test)]
+mod tests;

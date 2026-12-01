@@ -84,3 +84,22 @@ fn the_default_and_the_stack_are_recognised_but_the_icon_font_is_not() {
     assert!(!is_ui_font(&FontSource::Handle(ICON_FONT)));
     assert!(!is_ui_font(&FontSource::Family("Anything".into())));
 }
+
+#[test]
+fn every_bundled_font_ships_its_full_licence_text() {
+    let markers = [
+        ("Noto Sans", "SIL OPEN FONT LICENSE"),
+        ("JetBrains Mono", "SIL OPEN FONT LICENSE"),
+        ("DejaVu Sans", "Bitstream Vera"),
+        ("Material Icons", "Apache License"),
+    ];
+    assert_eq!(licences::LICENCE_TEXTS.len(), markers.len());
+    for ((family, text), (want, marker)) in licences::LICENCE_TEXTS.iter().zip(markers) {
+        assert_eq!(*family, want);
+        assert!(
+            text.contains(marker),
+            "{family}: licence text lacks {marker:?}"
+        );
+        assert!(text.len() > 1000, "{family}: licence text is too short");
+    }
+}

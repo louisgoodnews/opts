@@ -73,3 +73,21 @@ fn staleness_tracks_age_and_root() {
     ));
     let _ = fs::remove_dir_all(&root);
 }
+
+#[test]
+fn a_discovered_catalogue_reopens_read_only_with_its_root_and_freshness() {
+    let root = fixture();
+    let db = root.join("cat_roundtrip.db");
+    discover(&db, &root, &|_| {}).unwrap();
+    let day = Duration::from_secs(24 * 3600);
+    let ro = Catalogue::open_read_only(&db).unwrap();
+    assert_eq!(ro.root().unwrap(), Some(root.clone()));
+    assert!(matches!(
+        ro.staleness(&root, day).unwrap(),
+        Staleness::Fresh { .. }
+    ));
+    assert_eq!(
+        ro.staleness(Path::new("/elsewhere"), day).unwrap(),
+        Staleness::RootChanged
+    );
+}
