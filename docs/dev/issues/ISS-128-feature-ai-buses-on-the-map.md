@@ -5,7 +5,7 @@
 | **Issue** | ISS-128 (owner story, 2026-11-30) |
 | **Severity** | feature (player-visible; no change to the simulation) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress 2026-12-01 on `agent/iss128-buses`: stage 2 (mini map); stage 1 is in `integration` (`feat(opts-world-load, ISS-128)` caf982db and `docs(ISS-128)` 10b892d3) |
+| **Status** | in progress 2026-12-01 on `agent/iss128-stage3`: stage 3 (map menu dots and arrows); stages 1 (`feat(opts-world-load, ISS-128)` caf982db) and 2 (`feat(ISS-128): scheduled AI buses as dots with an arrow on the mini map` ca4f8e64) are in `integration` |
 
 ## Story (owner, verbatim)
 
