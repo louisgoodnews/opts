@@ -48,3 +48,4 @@ file stays, with its status updated and a link to the new one).
 | [0020](0020-m0159-voices-runtime-reference.md) | 2026-12-01 | Passenger greetings reference the user's own installed voice files at runtime | decided |
 | [0021](0021-iss002-headless-firefox.md) | 2026-12-01 | The ISS-002 browser check uses headless Firefox, not Playwright | decided |
 | [0022](0022-logger-accepts-directive-lists.md) | 2026-12-01 | The logger accepts per-target directive lists; the ISS-002 check asserts its level took effect | decided |
+| [0023](0023-depot-places-read-not-wired.md) | 2026-12-01 | Depot places are read from [depot] objects but do not drive wash or tanking yet | decided |
