@@ -511,7 +511,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [ ] Circuit selection from `TTData` by day type and time; night lines only at night.
 - [~] **🛑 Stop request and stop-door interlocks** — [M-0153](phase-16/M-0153.md) (GAP-08)
   - [~] Stop request light and button: done in `7b945eb4` (2026-12-01), the request is latched from riders with one stop to go and met at the stop; the in-game lamp check is open.
-  - [~] Rear button `door_haltewunsch_2`: the rear rider's request reaches exit 2 and 3 and the script's rear lamp (test in `opts-sim-passengers`, `door-3.osc:319-320`); the in-game lamp is open.
+  - [~] Rear button `door_haltewunsch_2` (`892097cc`): the rear rider's request reaches exit 2 and 3 and the script's rear lamp (test in `opts-sim-passengers`, `door-3.osc:319-320`); the in-game lamp is open.
   - [~] Rear-door and baby-switch interlocks: the host holds back door openers above 3 km/h and not the rear button or the baby switch (test in `opts-bevy`). The script interlocks (`door-3.osc:73-76, 104-106, 407-413`) are open for a game check; no host test.
 - [~] **🗺️ Alighting on the real stop sequence** — [M-0154](phase-16/M-0154.md) (GAP-14)
   - [~] Passengers on a timetable run alight at a later stop of the run, coupled to the run's stop index (`bus.set_stop`); free drives keep the ride length. Three-stop tests in `opts-sim-passengers`. Slice in `b7944581` on `agent/m0154-alighting`; in-game check open.
