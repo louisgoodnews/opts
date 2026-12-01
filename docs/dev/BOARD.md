@@ -220,7 +220,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 #### M-0152–M-0159 — Phase 16: Feature parity with OMSI: bus operation (proposed 2026-11-18, [phase page](../src/roadmap/phase-16/README.md))
 - [~] 🟠 **M-0152 Free-drive boarding rule** — rule decided 2026-11-22; done 2026-11-22 on `agent/free-drive` (rule, commit 7e465ce7) and `agent/free-drive-rig` (boarding-path tests); in-game check (acceptance 3) open; kept in progress until it is done. Research 2026-11-22 (report section 5.2): the 2026-11-18 parity matrix row GAP-01 is stale (it says free drive boards nobody); the matrix is not edited; GAP-01 is partly closed, not closed.
-- [ ] 🟡 **M-0156 Cash desk and change** (GAP-06). Research 2026-11-22 (RG-12, [ISS-053](issues/ISS-053-stop-dependent-fares.md)): fare computation from the stop is proposed for this scope; owner decision.
+- [ ] 🟡 **M-0156 Cash desk and change** (GAP-06). Scope per [decision 0011](../decisions/0011-m0156-cash-desk-scope.md): the cash desk with a flat fare from the ticket pack (the `.otp` price). Stop-dependent fares are [M-0170](../src/roadmap/phase-18/M-0170.md) (RG-12, [ISS-053](issues/ISS-053-stop-dependent-fares.md)).
 - [ ] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14).
 - [ ] 🟡 **M-0159 Passenger greetings and voices** (GAP-16).
 
@@ -694,6 +694,7 @@ The agent should check these during P-001 audits:
 ---
 
 ## 📝 Changelog
+- `2026-12-01` — Docs follow the decisions (`agent/decisions-docs`, docs only): the merge flow is agent branch to `master`, not through `integration` ([decision 0009](../decisions/0009-merge-flow-master.md); the fast-forward entry of 2026-11-24 below is history); the M-0156 line states the flat-fare scope and points to M-0170 ([decision 0011](../decisions/0011-m0156-cash-desk-scope.md)); holidays are not applied to the day rule yet ([decision 0015](../decisions/0015-holidays-deferred-in-day-rule.md)). No milestone status or ROADMAP line changed.
 - `2026-12-01` — M-0155 done in `4cd96cd1` (`agent/m0155-circuits`): tour day types apply to scheduled traffic; recorded in Recently Done; holidays, chrono dates, passenger weights and the in-game night check stay open.
 - `2026-12-01` — M-0155 started (`agent/m0155-circuits`): the item moved from Backlog to In Progress; the card status, the phase page, [ROADMAP.md](../../ROADMAP.md) and its book copy say in progress.
 - `2026-12-01` — Board completion (`agent/board-completion`, docs only): ISS-007 and ISS-008 recorded done in `23568fea` (on `integration`); ISS-009 kept partly done (helper only, `place_on_track` end to end untested). Register rows updated; no code changed.

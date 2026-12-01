@@ -20,3 +20,6 @@ Option 2. Stop-dependent fares stay in M-0170. `fare_for_ride` in `fare.rs` stay
 
 ## Consequences
 Change composition (Q-MN04) and bill ranges (Q-MN03) stay unknown, so the change rule is an open item of M-0156.
+
+## Notes
+- docs updated 2026-12-01 in commit d8340047 (BOARD M-0156 line, `phase-16/M-0156.md` risks).
