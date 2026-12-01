@@ -5,7 +5,7 @@
 | **Issue** | ISS-101 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (visual; the affected meshes still load) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress 2026-11-30 on `agent/iss100-101-textures` (scenery texture fallback and missing-name reporting; bump maps are never loaded, so no bump-map fallback exists in code). Earlier: open, partly answered 2026-11-29 (research note written; runtime test open) |
+| **Status** | partly done 2026-12-01 in `dfc7c169` (on `integration`, not yet on master). Implemented: a vehicle `[matl_bumpmap]` name goes through the same lookup as diffuse textures and binds as the normal map (`model/texture_load/bump.rs`); a dangling name falls back and is reported once; the material keeps no normal map when nothing resolves. Scenery references use the same chain (tests `texture_fallback_chain`, `texture_bump_map`). Open: the in-game bump-map look (the map is decoded as sRGB and the bump factor is ignored; not checked in game). Earlier: open, partly answered 2026-11-29 (research note written; runtime test open). |
 
 ## Problem
 

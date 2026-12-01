@@ -5,7 +5,7 @@
 | **Issue** | ISS-100 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which textures render, and where a missing texture is hidden) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress 2026-11-30 on `agent/iss100-101-textures`: the recorded chain (decision (c), `22deeb86`) is checked against the code; `find_texture` doc comment and tests in progress. Earlier: open, reported 2026-11-27. Partly answered 2026-11-29: code path, install counts and log evidence recorded in `docs/dev/research/iss100-texture-chain-2026-11-29.md`; decision (c), evidence insufficient. Runtime test not run; no code changed. |
+| **Status** | partly done 2026-12-01 in `dfc7c169` (on `integration`, not yet on master). Implemented: `find_texture` tries the exact name, then the stem with `dds`, `bmp`, `tga`, `png`, `jpg` (each folder before the next extension), then a same-named file elsewhere in the install; every step stays inside the install root. A missing name is reported once per name (`reported_missing`); every miss still counts for the missing-texture sentinel. Against `textures.md`, the spec records only `.bmp` to `.dds` (T204); the other steps and the name search are an OPTS superset, kept as an owner decision (decision (c)). Tests: `texture_fallback_chain`. Open: the in-game OMSI fallback test (runtime, not run). Earlier: open, reported 2026-11-27; code path, install counts and log evidence in `docs/dev/research/iss100-texture-chain-2026-11-29.md`. |
 
 ## Problem
 
