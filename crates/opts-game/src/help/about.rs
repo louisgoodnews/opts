@@ -1,6 +1,7 @@
 //! *Help -> About*: version, licence, third-party components (`docs/src/contributing/legal-licensing.md`).
 
 use bevy::prelude::*;
+use opts_gui::fonts::licences::LICENCE_TEXTS;
 use opts_gui::l10n::{L10nArgs, L10nKey};
 use opts_gui::prelude::*;
 
@@ -73,6 +74,25 @@ pub fn spawn_about(parent: &mut ChildSpawnerCommands) {
     for (name, licence) in COMPONENTS {
         parent.spawn((
             Text::new(format!("{name} — {licence}")),
+            TextColor::default(),
+            TypeStyleToken(TypeScale::BodyMedium),
+            ForegroundRole(ColorRole::OnSurfaceVariant),
+        ));
+    }
+    spawn_font_licences(parent);
+}
+
+/// Spawns the full licence texts of the bundled fonts (not translated, like the names above).
+fn spawn_font_licences(parent: &mut ChildSpawnerCommands) {
+    parent.spawn((
+        Text::new("Font licence texts"),
+        TextColor::default(),
+        TypeStyleToken(TypeScale::TitleMedium),
+        ForegroundRole(ColorRole::OnSurface),
+    ));
+    for (family, text) in LICENCE_TEXTS {
+        parent.spawn((
+            Text::new(format!("{family}\n\n{text}")),
             TextColor::default(),
             TypeStyleToken(TypeScale::BodyMedium),
             ForegroundRole(ColorRole::OnSurfaceVariant),

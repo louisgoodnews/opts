@@ -7,7 +7,9 @@
 //! behind the UI family so glyphs the family lacks (arrows, geometric shapes, check marks) still
 //! draw.
 //!
-//! Licences: see `docs/src/legal/licences.md` and `assets/fonts/LICENSE-*.txt`.
+//! Licences: see `docs/src/contributing/legal-licensing.md` and `assets/fonts/LICENSE-*.txt`.
+
+pub mod licences;
 
 use bevy::prelude::*;
 
