@@ -509,8 +509,8 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [ ] Money model, change action, `GivenTicket` and `GiveChangeCoin` acting on it.
 - [ ] **📅 Timetable circuits by day type and night** — [M-0155](docs/src/roadmap/phase-16/M-0155.md) (GAP-07)
   - [ ] Circuit selection from `TTData` by day type and time; night lines only at night.
-- [ ] **🛑 Stop request and stop-door interlocks** — [M-0153](docs/src/roadmap/phase-16/M-0153.md) (GAP-08)
-  - [ ] Stop request light and button; rear-door and baby-switch behaviour from the scripts, tested.
+- [~] **🛑 Stop request and stop-door interlocks** — [M-0153](docs/src/roadmap/phase-16/M-0153.md) (GAP-08)
+  - [ ] Stop request light and button; rear-door and baby-switch behaviour from the scripts, tested. In progress 2026-12-01 on `agent/m0153-stop-request`: the request is latched from riders; in-game check open.
 - [ ] **🗺️ Alighting on the real stop sequence** — [M-0154](docs/src/roadmap/phase-16/M-0154.md) (GAP-14)
   - [ ] Passengers alight at their stop, coupled to `bus.set_stop`.
 - [ ] **🔊 Passenger greetings and voices** — [M-0159](docs/src/roadmap/phase-16/M-0159.md) (GAP-16)

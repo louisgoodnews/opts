@@ -10,6 +10,7 @@ use opts_sim::passengers::Event;
 use crate::in_game::omsi_world::{advance_phase, apply_gait};
 
 use super::rig::{self, PassengerRig, Walker};
+use super::stop_flags::exit_flags;
 use super::{facing, LEAVE_DISTANCE_M, OUTSIDE_SPEED_M_S};
 
 /// Moves alighted passengers away from the vehicle and despawns them once they reach their target.
@@ -80,7 +81,12 @@ pub(super) fn publish_feeds(
             *slot = waiting;
         }
     }
-    for (i, r) in rig.sim.exit_requests().into_iter().enumerate() {
+    let flags = exit_flags(
+        rig.sim.exit_requests(),
+        rig.sim.stop_requests(),
+        rig.stop.is_some(),
+    );
+    for (i, r) in flags.into_iter().enumerate() {
         let Some(&(store, n)) = exit_slots.get(i) else {
             continue;
         };

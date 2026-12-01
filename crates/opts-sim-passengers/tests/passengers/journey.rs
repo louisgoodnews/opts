@@ -72,3 +72,41 @@ fn nobody_buys_who_boards_through_an_entry_that_does_not_sell() {
     assert_eq!(s.revenue, 0.0);
     assert_eq!(s.humans_inside(), 4);
 }
+
+#[test]
+fn a_rider_with_one_stop_to_go_requests_the_exit_until_the_bus_stops() {
+    let mut s = sim(0.0, 0.0, 5);
+    s.board(30, 1, 0);
+    run(&mut s, 30.0, &open());
+    assert_eq!(s.humans_inside(), 1);
+    s.take_events();
+    assert_eq!(
+        s.stop_requests(),
+        vec![true],
+        "the rider asks for the next stop"
+    );
+    s.arrive_at_stop();
+    assert_eq!(
+        s.stop_requests(),
+        vec![false],
+        "the stop is reached: the request is met"
+    );
+}
+
+#[test]
+fn a_rider_with_two_stops_to_go_asks_only_after_the_first_stop() {
+    let mut s = sim(0.0, 0.0, 5);
+    s.board(30, 2, 0);
+    run(&mut s, 30.0, &open());
+    assert_eq!(
+        s.stop_requests(),
+        vec![false],
+        "two stops to go: no request yet"
+    );
+    s.arrive_at_stop();
+    assert_eq!(
+        s.stop_requests(),
+        vec![true],
+        "one stop to go: the request is made"
+    );
+}

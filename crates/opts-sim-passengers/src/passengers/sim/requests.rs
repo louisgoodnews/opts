@@ -27,6 +27,21 @@ impl PassengerSim {
         r
     }
 
+    /// Exit doors a rider wants for the next stop: the rider has one stop left to ride and gets off
+    /// at the exit nearest their place. The scripts latch this into the stop request (`haltewunsch`).
+    #[must_use]
+    pub fn stop_requests(&self) -> Vec<bool> {
+        let mut r = vec![false; self.exit_nodes.len()];
+        for p in &self.passengers {
+            if matches!(p.phase, Phase::Settled { .. }) && p.stops_left == 1 {
+                if let Some(slot) = r.get_mut(self.nearest_exit(p.at)) {
+                    *slot = true;
+                }
+            }
+        }
+        r
+    }
+
     /// The bus reached a stop: every passenger whose ride is over heads for the nearest exit.
     pub fn arrive_at_stop(&mut self) {
         for i in 0..self.passengers.len() {
