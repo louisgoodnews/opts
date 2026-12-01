@@ -4,8 +4,25 @@ use crate::new_game_screen::planner::{quick_time_of, step_field, Field, QUICK_TI
 
 use super::Env;
 
+#[cfg(feature = "test-support")]
+thread_local! {
+    /// The clock a golden render pins on this thread (test-support builds only; decision 0025).
+    static PINNED_CLOCK: std::cell::Cell<Option<(u32, u32)>> = const { std::cell::Cell::new(None) };
+}
+
+/// Fixes the wall clock the planner reads on the calling thread, so a golden render shows the time
+/// its reference records (decision 0025). Test-support builds only; production never calls it.
+#[cfg(feature = "test-support")]
+pub fn pin_wall_clock(hour: u32, minute: u32) {
+    PINNED_CLOCK.with(|c| c.set(Some((hour, minute))));
+}
+
 /// The wall clock's hour and minute.
 pub(super) fn wall_clock() -> (u32, u32) {
+    #[cfg(feature = "test-support")]
+    if let Some(pinned) = PINNED_CLOCK.with(std::cell::Cell::get) {
+        return pinned;
+    }
     use chrono::Timelike;
     let t = chrono::Local::now().time();
     (t.hour(), t.minute())

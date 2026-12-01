@@ -2,7 +2,6 @@
 
 use bevy::prelude::*;
 
-use super::disabled::text_label_role;
 use super::{ButtonBuilder, ButtonVariant};
 use crate::theme::{color::ColorRole, elevation::ElevationLevel};
 
@@ -31,7 +30,7 @@ impl ButtonBuilder {
             ),
             ButtonVariant::Text => (
                 ColorRole::Surface,
-                text_label_role(self.is_disabled),
+                ColorRole::Primary,
                 ElevationLevel::Level0,
             ),
             ButtonVariant::Icon => (

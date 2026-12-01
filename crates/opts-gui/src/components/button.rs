@@ -7,7 +7,7 @@ mod style;
 mod systems;
 
 pub use builder::ButtonBuilder;
-pub use disabled::{scrim_drawn, text_label_role};
+pub use disabled::{scrim_drawn, text_label_color};
 pub use systems::{button_click_system, sync_text_button_labels};
 
 use bevy::prelude::*;
@@ -59,7 +59,13 @@ impl Plugin for ButtonPlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<ButtonClicked>()
             .add_message::<Activated>();
-        app.add_systems(Update, (button_click_system, sync_text_button_labels));
+        app.add_systems(
+            Update,
+            (
+                button_click_system,
+                sync_text_button_labels.after(crate::tokens::sync_foreground_roles),
+            ),
+        );
     }
 }
 

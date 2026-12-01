@@ -27,6 +27,8 @@ pub mod weather;
 
 mod screen;
 mod systems;
+#[cfg(feature = "test-support")]
+pub use systems::pin_wall_clock;
 pub(crate) mod texts;
 pub(crate) mod ui;
 
