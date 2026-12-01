@@ -22,6 +22,22 @@ fn building_a_screen_in_a_theme_equals_switching_to_it() {
 }
 
 #[test]
+fn every_screen_app_has_the_head_track_settings_the_settings_sync_reads() {
+    // The settings registry syncs `HeadTrackSettings` on every frame; a screen app without the
+    // resource panics in that system on its first update.
+    for screen in Screen::ALL {
+        let mut app = build(screen, 1280, 720, ThemeKind::Dark, AccentPreset::default());
+        assert!(
+            app.world()
+                .contains_resource::<opts_bevy::head_track::HeadTrackSettings>(),
+            "{} has no HeadTrackSettings",
+            screen.name()
+        );
+        app.update();
+    }
+}
+
+#[test]
 fn a_gamepad_alone_reaches_every_control_of_every_screen() {
     let mut findings = Vec::new();
     for screen in Screen::ALL {

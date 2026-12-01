@@ -45,7 +45,10 @@ fn screens_base(name: &str, w: u32, kind: ThemeKind, accent: AccentPreset) -> Ap
         .add_plugins(opts_game::new_game_screen::NewGameMenuPlugin)
         .add_plugins(opts_game::pause::PausePlugin)
         .add_plugins(opts_game::session_summary::SessionSummaryPlugin)
-        .add_plugins(opts_game::first_run::FirstRunPlugin);
+        .add_plugins(opts_game::first_run::FirstRunPlugin)
+        // The real app gets `HeadTrackSettings` from `OptsCameraPlugin`; the settings registry
+        // syncs it every frame, so the screen app needs the same plugin.
+        .add_plugins(opts_bevy::head_track::HeadTrackPlugin);
     app.world_mut()
         .resource_mut::<opts_game::first_run::FirstRun>()
         .persist = false;
