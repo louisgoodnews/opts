@@ -42,3 +42,6 @@ file stays, with its status updated and a link to the new one).
 | [0013](0013-depot-places-from-map-objects.md) | 2026-12-01 | Depot places come from placed map objects carrying the `[depot]` flag | decided, corpus check pending |
 | [0014](0014-regenerate-1280-help-settings-goldens.md) | 2026-12-01 | Regenerate the 1280x720 help and settings goldens after diff review | decided |
 | [0015](0015-holidays-deferred-in-day-rule.md) | 2026-12-01 | Holidays are not applied to the timetable day rule yet | decided |
+| [0016](0016-timing-tests-rerun-before-commit.md) | 2026-12-01 | A slice waits for green timing tests; they are rerun at low load before any commit | decided |
+| [0017](0017-settings-vehicle-tab-golden-update.md) | 2026-12-01 | The settings Vehicle tab is intended; its golden is updated | decided |
+| [0018](0018-disabled-reset-cue-restored.md) | 2026-12-01 | The disabled Reset cue is restored; the contrast fix stays | decided |
