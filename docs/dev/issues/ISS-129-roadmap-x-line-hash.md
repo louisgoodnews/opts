@@ -1,0 +1,35 @@
+# ISS-129: roadmap checked lines cite no commit hash (H01 extension, deferred)
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-129 (split from [ISS-025](ISS-025-roadmap-hash-check.md), scope decision 2026-11-30) |
+| **Severity** | minor (records) |
+| **Milestone** | none: a records and tooling question for the owner |
+| **Status** | open, deferred 2026-11-30. The extension is not merged; `09300cc8` on `agent/iss025-hash` stays unmerged. |
+
+## Problem
+
+The board rule ([ISS-025](ISS-025-roadmap-hash-check.md), H01) is enforced: each `[x]` line of `docs/dev/BOARD.md` cites a commit hash git resolves. The checked lines of `ROADMAP.md` and of the milestone pages under `docs/src/roadmap/` carry no such check. An extension was written on `agent/iss025-hash` (`09300cc8`, codes `x-line-without-hash` and `x-line-hash-unresolved`) and was committed with `--no-verify`.
+
+## Count (2026-11-30, tree `d1cd0fdb`)
+
+- 1,610 checked lines in `ROADMAP.md` and `docs/src/roadmap/**/*.md` (203 files, 142 with checked lines).
+- 1,526 cite no hex token; 4 cite hex tokens that do not resolve to a commit. **1,530** findings. The commit message of `09300cc8` says 1,529.
+- Counted two ways: by running the branch's script from a scratch copy, and by a separate script over the same files. Both give 1,530.
+
+## Why it is deferred
+
+See the scope decision in ISS-025. In short: extending the check now needs about 1,530 explanations or hashes; `ROADMAP.md` is canonical and its copies (the book's README and the phase checklists, made by `scripts/gen_roadmap_copy.py`) repeat its checked lines; and many roadmap lines are dated summaries, not one commit.
+
+## Options for a later decision
+
+1. Keep the board-only rule. Close this issue as "not extended".
+2. Extend the check to `ROADMAP.md` only, after its checked lines are hashed or marked by the owner. The copies follow from the canonical file.
+3. Extend to the milestone pages only, after their card-level completion is tied to commits.
+
+Whichever is chosen, a known-exceptions file of this size is not the way to do it.
+
+## Done when
+
+- The owner chooses one of the options above, recorded here and on the board.
+- If option 2 or 3 is chosen: `python3 scripts/roadmap_audit.py --check` passes with the new codes, and any exception is explained per line in `docs/dev/roadmap-audit-known.txt`.

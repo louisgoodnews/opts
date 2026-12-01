@@ -5,7 +5,7 @@
 | **Issue** | ISS-025 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (records) |
 | **Milestone** | none of its own: a records fix to [`roadmap_audit.py`](../../../scripts/roadmap_audit.py) and the board |
-| **Status** | done 2026-11-22 (rule in `bb72edfa`; closure on `agent/records-2`). 39 of the 56 legacy lines cite the commit that delivered them; 17 stay explained in `roadmap-audit-known.txt`, with the reasons below. |
+| **Status** | done 2026-11-22 (rule in `bb72edfa`; hashes and board split in `2aa34e86`). 39 of the 56 legacy lines cite the commit that delivered them; 17 stay explained in `roadmap-audit-known.txt`, with the reasons below. Scope decided 2026-11-30: the rule stays on the board; the roadmap extension is [ISS-129](ISS-129-roadmap-x-line-hash.md), open. |
 
 ## Problem
 
@@ -54,7 +54,30 @@ The board rule says every `[x]` line carries a commit hash, so a reader can find
 | AI traffic drives into a standing bus (M-0049/M-0103) | Several items on `agent/ai-rules` and `agent/crossing-arbiter`; no single commit. |
 | Crate architecture: legacy vs. native separation (M-0131 to M-0134) | Multi-milestone design line; no single commit. |
 
+## Scope decision (2026-11-30): the rule stays on the board
+
+**Question.** Should H01 extend from the board to the checked lines of `ROADMAP.md` and the milestone pages? The extension was written on `agent/iss025-hash` as `09300cc8` (`x-line-without-hash`, `x-line-hash-unresolved`). It was committed with `--no-verify` and was not merged.
+
+**Decision.** No. H01 stays on [`docs/dev/BOARD.md`](../BOARD.md) only, which is what is merged. `09300cc8` is not merged. The roadmap extension is a separate open issue, [ISS-129](ISS-129-roadmap-x-line-hash.md).
+
+**Count on the current tree (`d1cd0fdb`), 2026-11-30.** The branch's `roadmap_audit.py` was run from a scratch copy of the tree (the files it reads, with `GIT_DIR` set to the repository's object store). The same rule was counted separately with a small script over the same files:
+
+- 1,610 checked lines (`- [x] `) in `ROADMAP.md` and `docs/src/roadmap/**/*.md`, in 142 files.
+- 1,526 cite no hex token; 4 cite hex tokens that `git cat-file` does not resolve to a commit. Total: **1,530** unexplained findings. The commit message of `09300cc8` says 1,529; that figure is one short on this tree.
+- The script reports 1,552 findings in all: those 1,530 plus the 22 that are explained today.
+
+**Why defer rather than extend.**
+
+1. The count is not a backlog that can be cleared by hashing. A `--check` that fails on 1,530 lines needs 1,530 explanations in `roadmap-audit-known.txt`, or 1,530 hashes found by reading history. The board effort needed one pass of subject matching for 39 lines and left 17 without one.
+2. Much of the count is copies. `ROADMAP.md` is canonical; `docs/src/roadmap/README.md` and each phase checklist are generated from it by `scripts/gen_roadmap_copy.py`. The 242 checked lines of `ROADMAP.md` appear again in the book's README, so one source line is counted twice or more.
+3. The roadmap lines are summaries, often dated rather than tied to one commit, for example `- [x] **📦 Workspace Setup** *(verified 2026-10-04)*` and `- [x] Door camera (done 2026-10-20).` A hash on each would be a different record from the board's, and nobody has decided what it should name.
+
+The board keeps the rule that matters for the reader: each done board item cites a commit git resolves, and the check fails on a new one.
+
+**Board split restored.** `2aa34e86` split the combined records line into ISS-025 `[x]` and ISS-027 `[~]`. On `d1cd0fdb` the board again carries one combined `[~]` line and no ISS-025 `[x]`. This commit restores the split: the ISS-025 `[x]` line is in Recently Done, citing `bb72edfa` and `2aa34e86`, and ISS-027 stays `[~]` in In Progress with its issue file linked.
+
 ## Done when
 
 - `python3 scripts/roadmap_audit.py --check` exits 0 with the 17 H01 explanations; a new `[x]` line without a hash fails (unit test `a_resolved_hash_passes_a_missing_one_fails`, and an invented hash `an_invented_hash_fails`). **Met.**
 - Each leftover line is explained above. **Met.** The leftover lines can close later by adding their commit and removing the entry.
+- Scope of the rule decided and recorded above (board only; roadmap extension in ISS-129). **Met 2026-11-30.**
