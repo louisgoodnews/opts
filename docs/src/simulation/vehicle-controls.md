@@ -2,12 +2,28 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Status** | 🟡 Road scheme implemented 2026-10-12 (arrows steer, A/D free, D/N/R gears, `.` parking brake); rail scheme (lever, direction) not yet |
+| **Status** | 🟡 Road scheme implemented 2026-10-12 (arrows steer, A/D free, D/N/R gears, `.` parking brake). Rail scheme (lever, direction) built 2026-10-22; lever-to-script-variable test 2026-12-01 (`crates/opts-bevy/tests/rail_lever_feed.rs`); the feel of the lever in a game run is open ([M-0161](../roadmap/phase-17/M-0161.md)) |
 | **Code today** | `opts-bevy` `vehicle_sim.rs` `vehicle_input_system` (one scheme for all vehicles) |
 
 ## Today (after 2026-10-12)
 
-Road vehicles: W/↑ throttle, S/↓ brake, ←/→ steering, `.` parking brake, D/N/R gear. Rail players still use this scheme until C2. Before the change it was:
+Road vehicles: W/↑ throttle, S/↓ brake, ←/→ steering, `.` parking brake, D/N/R gear.
+
+Rail vehicles (`[type] 2`) use their own scheme, built 2026-10-22 (`crates/opts-bevy/src/rail_controls.rs`, actions `rail_*` in `action_keys/catalog.rs`, all rebindable). The keys are listed as the Help table (F1) shows them; on a QWERTZ keyboard the key labelled `Y` is the one bound to `Z`:
+
+| Key | Action | Effect on the tram |
+| :--- | :--- | :--- |
+| Q (hold) | `rail_lever_up` | power lever towards traction, 2 s from rest to full; the lever stays where it is left |
+| Y, labelled on QWERTZ (hold, bound to `Z`) | `rail_lever_down` | lever towards braking, same rate |
+| X | `rail_lever_zero` | lever back to 0 at once |
+| W / S | `rail_forward` / `rail_reverse` | direction: presses the cab's drive and reverse switches (`automatic_D`, `RFahrt_A`) |
+| G | `rail_switch_toggle` | points ahead |
+| F3 | `rail_switch_cab` | the other cab |
+| ← / ↑ / → | `rail_branch_left` / `straight` / `right` | the way at the next points |
+
+The lever is the throttle above 0 and the service brake below 0 (`RailControls::pedals`). `.` does nothing on a rail vehicle. Each step of the lever is fed to the vehicle's scripts as the `throttle` and `brake` variables (test `rail_lever_feed.rs`); the direction goes to the cab's switch variables (`rail_controls::apply_direction`, tested in `rail_controls/tests.rs`).
+
+Before the 2026-10-22 change, one scheme served every player vehicle:
 
 One scheme for every player vehicle: W/↑ throttle, S/↓ service brake, A/D or ←/→ steering, Space parking brake, E/N/R gear (Drive/Neutral/Reverse). Rail players use the same keys, so a tram gets a parking brake it does not have and no directional lever.
 
@@ -42,7 +58,7 @@ Bevy's `KeyCode` is the physical key. On the user's QWERTZ layout the key labell
 | Step | Content | Size |
 | :--- | :--- | :--- |
 | C1 | `ControlScheme` component, input system split road/rail, no behaviour change for road | S |
-| C2 | Rail lever and direction model + physics hookup, no parking brake for rail | M |
+| C2 | Rail lever and direction model + physics hookup, no parking brake for rail | M (done 2026-10-22; script-variable test 2026-12-01) |
 | C3 | Road: `.` parking brake, gear keys per the decision, conflict resolved in settings | S |
 | C4 | Hint panel and HUD per scheme | S |
 | C5 | Script mapping (triggers) once script drive runs | M (key events to triggers done 2026-10-18, see [Vehicle Key Events and Bindings](vehicle-keys.md)) |
