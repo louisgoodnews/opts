@@ -202,6 +202,12 @@ fn busstop_marks_the_object_as_a_bus_stop() {
 }
 
 #[test]
+fn depot_flag_marks_the_object_as_a_depot_place() {
+    let sco = SceneryObject::parse(b"[onlyeditor]\n[mesh]\ndepot.x\n[depot]\n").expect("parse");
+    assert!(sco.depot && !sco.bus_stop);
+}
+
+#[test]
 fn rail_points_give_their_paths_a_position() {
     let path = |x: &str| format!("[path]\n{x}\n10\n0.4\n0\n0\n17\n0\n0\n2\n2.5\n2\n0\n");
     let text = format!(

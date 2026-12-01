@@ -516,7 +516,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [~] Passengers on a timetable run alight at a later stop of the run, coupled to the run's stop index (`bus.set_stop`); free drives keep the ride length. Three-stop tests in `opts-sim-passengers`. Slice in `b7944581` on `agent/m0154-alighting`; in-game check open.
 - [ ] **🔊 Passenger greetings and voices** — [M-0159](docs/src/roadmap/phase-16/M-0159.md) (GAP-16)
   - [ ] Greeting on boarding, voice per ticket pack, through the audio system.
-- [~] **🧽 Depot wash and tanking** — [M-0158](docs/src/roadmap/phase-16/M-0158.md) (GAP-19) — in progress on `agent/m0158-depot-wash`: the depot wash and timed tanking model; no depot place in the map data yet, so the key and protocol wiring wait for it.
+- [~] **🧽 Depot wash and tanking** — [M-0158](docs/src/roadmap/phase-16/M-0158.md) (GAP-19) — in progress on `agent/m0158-depot-places`: the depot wash and timed tanking model; `[depot]` placed objects give depot places, but the corpus check is mixed (5 of 10 sampled are depot-like, 3 are not), so no in-game caller yet.
   - [ ] Wash in a depot zone (`veh_wash`); tanking takes a modelled time at a depot or station.
 
 ---

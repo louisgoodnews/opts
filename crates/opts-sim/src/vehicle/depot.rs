@@ -3,16 +3,31 @@
 //!
 //! The wash reuses [`VehicleSurface::wash`] (M-0120) and the refill reuses [`FuelState::refill`]
 //! (M-0123). The fill rate [`FILL_UNITS_PER_MIN`] is an OPTS model assumption, not an OMSI value.
-//! Whether the player is at a depot is the caller's fact: the map has no depot place yet.
+//! Whether the vehicle is at a depot comes from the map's depot places: placed objects with the
+//! `[depot]` flag (`docs/decisions/0013-depot-places-from-map-objects.md`). The caller passes those
+//! places as ground positions ([`DepotContext::at_places`]); a caller may still set the flag itself.
 
 use serde::{Deserialize, Serialize};
 
 use super::breakdown::STOPPED_BELOW_M_S;
 use super::fuel::FuelState;
 use super::surface::VehicleSurface;
+use glam::Vec2;
 
 /// Fill rate of a tank or store at the depot (capacity units per minute). OPTS assumption.
 pub const FILL_UNITS_PER_MIN: f32 = 60.0;
+
+/// How close (horizontal metres) a vehicle must be to a depot place to stand at it. OPTS
+/// assumption: the placed object is the depot's centre, not its outline.
+pub const DEPOT_PLACE_RADIUS_M: f32 = 12.0;
+
+/// Whether `at` (ground x and z, metres) lies within [`DEPOT_PLACE_RADIUS_M`] of a depot place.
+#[must_use]
+pub fn at_depot_place(places: &[Vec2], at: Vec2) -> bool {
+    places
+        .iter()
+        .any(|p| p.distance(at) <= DEPOT_PLACE_RADIUS_M)
+}
 
 /// Why a depot action is refused.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -34,6 +49,16 @@ pub struct DepotContext {
 }
 
 impl DepotContext {
+    /// The context of a vehicle at ground position `at` moving at `speed_m_s`, with the map's
+    /// depot places `places` ([`at_depot_place`]).
+    #[must_use]
+    pub fn at_places(places: &[Vec2], at: Vec2, speed_m_s: f32) -> Self {
+        Self {
+            at_depot: at_depot_place(places, at),
+            speed_m_s,
+        }
+    }
+
     /// Checks both rules: at a depot, and stopped.
     ///
     /// # Errors

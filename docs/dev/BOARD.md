@@ -468,9 +468,9 @@ _Small items discovered during implementation that don't warrant a milestone._
 **2026-12-01 — M-0155 (`agent/m0155-circuits`)**
 
 - [x] 🟡 **M-0155: tour day types apply to scheduled traffic and night runs** (GAP-07) — done 2026-12-01 in `4cd96cd1` (on `agent/m0155-circuits`, not yet on `integration`): the tour day rule (`Mo-Fr 6`, `Sa 4`, `So 2`) moves into `opts-traffic-schedule` and `active_runs` applies it, so scheduled AI runs follow day types. Tests: two day-type tours select their own run per weekday; a night-only line is absent at noon and present after midnight. Open in [M-0155](../src/roadmap/phase-16/M-0155.md): holidays, chrono variant dates, passenger weights by day type, and the in-game check of a night line.
-**2026-12-01 — M-0158 depot model (`agent/m0158-depot-wash`, docs and code)**
+**2026-12-01 — M-0158 depot places (`agent/m0158-depot-places`, code and docs)**
 
-- [x] 🟡 **M-0158 Depot wash and tanking** (GAP-19) — slice done 2026-12-01 in `fbe2eb17`: the depot model in opts-sim (`vehicle/depot.rs`, 8 tests): a wash clears the dirt at a stopped depot and is refused elsewhere; tanking takes a modelled time at a stopped depot and refills when it ends. Open, not in this commit: a depot place in the map data (so no key or protocol wiring), the station case, and the in-game check (acceptance 3). [M-0158](../src/roadmap/phase-16/M-0158.md).
+- [~] 🟡 **M-0158 Depot wash and tanking** (GAP-19) — in progress: the depot model in opts-sim (`vehicle/depot.rs`) is done (slice in `fbe2eb17`: a wash clears the dirt at a stopped depot and is refused elsewhere; tanking takes a modelled time at a stopped depot and refills when it ends). Depot-place wiring is done in the commit on `agent/m0158-depot-places` that adds it (see `git log`): the `[depot]` flag is parsed (`apply_flags`), placed objects with it get a `DepotPlaceMarker` (`opts-bevy-bus-stops`), and `DepotContext::at_places` tests a bus against them. The corpus check (`docs/decisions/0013`) is mixed (5 of 10 depot-like, 3 not, 2 unclear), so no caller in game yet. Open: a filter or in-game check for the non-depot objects, the station case, and the in-game check (acceptance 3). [M-0158](../src/roadmap/phase-16/M-0158.md).
 
 **2026-12-01 — Board closeout 2 (`agent/board-closeout-2`, docs only)**
 
