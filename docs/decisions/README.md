@@ -1,0 +1,44 @@
+# Decisions
+
+Every decision taken on the OPTS work is recorded here, one file per decision, with
+its status, its date, who decided it, the options that were considered and why the
+chosen one was taken. A decision that changes an earlier one supersedes it (the old
+file stays, with its status updated and a link to the new one).
+
+## Template
+
+```markdown
+# NNNN: title
+
+| Field | Value |
+| :--- | :--- |
+| **Status** | decided / superseded by NNNN / pending |
+| **Date** | YYYY-MM-DD |
+| **Decided by** | owner / coordinator (standing instruction) / research agent proposal accepted |
+| **Scope** | the work item or milestone this affects |
+
+## Context
+## Options
+## Decision
+## Consequences
+```
+
+## Index
+
+| No. | Date | Decision | Status |
+| :--- | :--- | :--- | :--- |
+| [0001](0001-repair-build-before-fmt.md) | 2026-12-01 | Repair clippy, test targets and fmt on integration in one change, not with exceptions | decided |
+| [0002](0002-iss127-lower-facade.md) | 2026-11-30 | ISS-127: lower facade crate opts-bevy-core (owner option a), decision 1 amended once | decided |
+| [0003](0003-iss025-hash-rule-board-only.md) | 2026-11-30 | ISS-025: the hash rule stays on the board; roadmap extension deferred to ISS-129 | decided |
+| [0004](0004-m0157-breakdowns-electrics.md) | 2026-11-30 | M-0157: breakdowns wanted, default off, electrics as the first failure class | decided |
+| [0005](0005-iss101-bump-maps.md) | 2026-12-01 | ISS-101: bump-map loading is built inside ISS-101 | decided |
+| [0006](0006-omsi-uses-ratchet-raised.md) | 2026-12-02 | OMSI-use ratchet raised to 136 (opts-bevy) and 15 (opts-traffic) | decided |
+| [0007](0007-lane-change-resume-rule.md) | 2026-12-01 | Lane change: a resume rule for slow changers; the spec criteria are kept | decided |
+| [0008](0008-iss010-licences-and-rusqlite.md) | 2026-12-01 | ISS-010: bundle the font licence texts; migrate rusqlite now | decided |
+| [0009](0009-merge-flow-master.md) | 2026-12-01 | Merges go straight to master from now on | decided |
+| [0010](0010-iss128-map-defaults.md) | 2026-11-30 | ISS-128: default answers to the owner questions Q4 to Q7 | decided, owner confirmation pending |
+| [0011](0011-m0156-cash-desk-scope.md) | 2026-12-01 | M-0156 covers the cash desk with a flat fare; stop-dependent fares stay in M-0170 | decided |
+| [0012](0012-maincamera-reflect-removed.md) | 2026-12-01 | MainCamera keeps its Reflect removal | decided |
+| [0013](0013-depot-places-from-map-objects.md) | 2026-12-01 | Depot places come from placed map objects carrying the `[depot]` flag | decided, corpus check pending |
+| [0014](0014-regenerate-1280-help-settings-goldens.md) | 2026-12-01 | Regenerate the 1280x720 help and settings goldens after diff review | decided |
+| [0015](0015-holidays-deferred-in-day-rule.md) | 2026-12-01 | Holidays are not applied to the timetable day rule yet | decided |
