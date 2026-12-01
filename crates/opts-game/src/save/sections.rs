@@ -68,6 +68,7 @@ pub fn resolve_bus_file(
     ]
     .into_iter()
     .flatten()
+    .filter(|p| paths::bus_path_allowed(p, Some(root)))
     .map(|p| root.join(p))
     .find(|p| p.is_file())
 }
