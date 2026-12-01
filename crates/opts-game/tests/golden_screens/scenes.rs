@@ -73,8 +73,22 @@ fn without_installation() {
     ONCE.call_once(|| std::env::remove_var("OMSI_PATH"));
 }
 
+/// The footer clock each scene renders: the time its committed reference records (decision 0025).
+/// Scenes without a footer clock use 13:39.
+fn golden_clock(name: &str) -> (u32, u32) {
+    match name {
+        "plan-2-what" => (18, 28),
+        "plan-4-review" => (21, 30),
+        _ => (13, 39),
+    }
+}
+
 pub(super) fn render(scene: &Scene, w: u32, h: u32, kind: ThemeKind) -> image::RgbaImage {
     without_installation();
+    // The footer clock is the wall clock unless pinned; each scene renders the time its committed
+    // reference records (decision 0025).
+    let (hour, minute) = golden_clock(scene.name);
+    opts_game::new_game_screen::pin_wall_clock(hour, minute);
     let mut app = build(scene.screen, w, h, kind, AccentPreset::default());
     for step in scene.steps {
         press(&mut app, step);

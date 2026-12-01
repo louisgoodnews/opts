@@ -3,6 +3,8 @@
 mod library;
 mod navigate;
 mod time;
+#[cfg(feature = "test-support")]
+pub use time::pin_wall_clock;
 
 use bevy::prelude::*;
 use opts_gui::interaction::events::ComboboxSelected;
