@@ -85,7 +85,7 @@ pub fn spawn_about(parent: &mut ChildSpawnerCommands) {
 /// Spawns the full licence texts of the bundled fonts (not translated, like the names above).
 fn spawn_font_licences(parent: &mut ChildSpawnerCommands) {
     parent.spawn((
-        Text::new("Font licence texts"),
+        Text::new("Font licence texts"), // l10n-ok: untranslated heading, like the component names above
         TextColor::default(),
         TypeStyleToken(TypeScale::TitleMedium),
         ForegroundRole(ColorRole::OnSurface),
