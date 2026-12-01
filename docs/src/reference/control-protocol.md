@@ -2,7 +2,7 @@
 
 # Control Protocol Reference
 
-Protocol version **1.37.0**. Every command below is declared once in the command table; the same table answers `help <command>` and `commands` at runtime, drives the `opts-cli` argument parser and generates this page. Transport, message format, gating and worked sessions are in [the architecture page](../architecture/control-protocol.md).
+Protocol version **1.38.0**. Every command below is declared once in the command table; the same table answers `help <command>` and `commands` at runtime, drives the `opts-cli` argument parser and generates this page. Transport, message format, gating and worked sessions are in [the architecture page](../architecture/control-protocol.md).
 
 *Debug* commands deliberately skip the input layer and its gates (they act on the world directly); every other command goes through the same messages, keys and systems a person would use, so a dialog that swallows a key press also refuses the command (`1009`).
 
@@ -976,6 +976,7 @@ Only files with a metadata sidecar and burst or recording directories with a `ma
 | [`rail.switch`](#railswitch) | `way?` (string = straight \| left \| right) | 1.28 | The points ahead of the player's rail vehicle and the way it takes; with `way` choose it |
 | [`traffic.scheduled`](#trafficscheduled) | - | 1.27 | The timetable runs on the road, the vehicles that drive them and their punctuality |
 | [`vehicle.surface`](#vehiclesurface) *(debug)* | `dirt?` (number)<br>`wet?` (number)<br>`wiped?` (boolean) | 1.34 | The dirt and wetness of the player's vehicle and the road's snow; with `dirt` or `wet` set them, with `wiped` wash the dirt off |
+| [`vehicle.breakdown`](#vehiclebreakdown) | `repair?` (boolean) | 1.38 | The electrics breakdown of the player's vehicle (M-0157): whether the electrics are down and the distance to the next fault; with `repair` true it repairs a standing fault |
 | [`traffic.dump`](#trafficdump) | `limit?` (integer) | 1.33 | The AI vehicles on the lanes (unscheduled and scheduled): lane, position, speed, waiting and stuck time, pose |
 | [`traffic.set_density`](#trafficset_density) *(debug)* | `baseline` (integer) | 1.33 | The baseline of the AI traffic around the player, for this session (`0` stops new vehicles) |
 | [`vehicle.click`](#vehicleclick) | `name` (string)<br>`frames?` (integer)<br>`hold_ms?` (integer) | 1.20 | Operate a cockpit hot-spot like a player: press, drag, hold, release |
@@ -1183,6 +1184,14 @@ The dirt and wetness of the player's vehicle and the road's snow; with `dirt` or
 **Result:** `{dirt, wet, wiped_at, snow}`; `wiped_at` is the session clock's second of the last wash (`null` before one)
 
 `dirt` and `wet` are shares from 0 to 1 (`-32602` outside it). `dirt` is the script variable `Dirt_Norm`, which the stock scripts leave at 0: the host's level is fed to the player's vehicle every frame, so the dirt overlays show it (M-0120). `wiped: true` applies last and sets the dirt to 0, as a wash does. `wet` is kept for the vehicle's wet paint (M-0121) and is not drawn yet. `snow` is the snow cover of the road the weather gives and is read only. `1001` without a player vehicle.
+
+### `vehicle.breakdown`
+
+The electrics breakdown of the player's vehicle (M-0157): whether the electrics are down and the distance to the next fault; with `repair` true it repairs a standing fault.
+
+**Result:** `{mode, failed, flag, distance_left_m}`, and `refused` (boolean) when `repair` is sent
+
+`mode` is the setting *Breakdowns* (`off` by default, `on`); `flag` is the value of `elec_failure_general`. `repair: true` repairs a standing fault unless the vehicle moves faster than 0.5 m/s (either direction): then `refused` is `true` and the fault stands. A repair is not yet tied to a depot (M-0158). Breakdowns are an OPTS model (`docs/src/simulation/breakdowns.md`), not OMSI values. `1001` without a player vehicle.
 
 ### `traffic.dump`
 

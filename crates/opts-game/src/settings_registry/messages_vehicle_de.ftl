@@ -14,3 +14,7 @@ set-vehicle-fuel-mode-desc = Wie schnell der Füllstand von Tank oder Batterie b
 set-opt-fuel-mode-off = Aus
 set-opt-fuel-mode-realistic = Realistisch
 set-opt-fuel-mode-accelerated = Beschleunigt
+set-vehicle-breakdowns = Pannen
+set-vehicle-breakdowns-desc = Ob die Elektrik deines Fahrzeugs beim Fahren ausfallen kann. Ein Ausfall schaltet die Hauptsammelschiene ab (Licht, Türen, Anlasser), bis das Fahrzeug steht und repariert ist. Aus: keine Ausfälle. Gilt sofort.
+set-opt-breakdowns-off = Aus
+set-opt-breakdowns-on = Ein

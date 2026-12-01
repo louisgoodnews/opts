@@ -7,6 +7,7 @@
 pub mod aids;
 pub mod axle;
 pub mod brakes;
+pub mod breakdown;
 pub mod chassis;
 pub mod consist;
 pub mod drivetrain;

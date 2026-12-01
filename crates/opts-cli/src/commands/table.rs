@@ -17,6 +17,7 @@ mod spatial_zones;
 mod traffic;
 mod ui_screen;
 mod vehicle_and_spawn;
+mod vehicle_breakdown;
 mod vehicle_dynamics;
 mod vehicle_surface;
 mod viewpoint;
@@ -36,6 +37,7 @@ const PARTS: &[&[CommandSpec]] = &[
     session_saves::PART,
     vehicle_dynamics::PART,
     vehicle_surface::PART,
+    vehicle_breakdown::PART,
     spatial_zones::PART,
     traffic::PART,
     config_audio::PART,

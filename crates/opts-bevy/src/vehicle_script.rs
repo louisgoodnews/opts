@@ -14,8 +14,10 @@ use opts_sim::script::ScriptEngine;
 use crate::vehicle_sim::VehicleController;
 use crate::PlayerVehicle;
 
+mod breakdown;
 mod charge;
 mod drive;
+pub use breakdown::*;
 pub use charge::*;
 pub use drive::*;
 
@@ -69,6 +71,15 @@ pub struct VehicleScripts {
     pub plan: FeedPlan,
     /// Where the scripts keep the electric state of charge (ISS-042); `None` for a diesel vehicle.
     pub charge: Option<ElectricCharge>,
+    /// The variable the electrics fault flag is written to (M-0157); `None` for a vehicle without
+    /// electrics scripts.
+    pub electrics_flag: Option<u32>,
+    /// The electrics failure state of this vehicle (M-0157). Only the player's vehicle takes
+    /// faults, and only while the setting is on.
+    pub electrics: opts_sim::vehicle::breakdown::ElectricsFault,
+    /// The host has set the fault flag and not yet cleared it. The flag is written only on a change,
+    /// so a flag the scripts themselves set (collisions) is left alone.
+    pub electrics_flagged: bool,
     /// Events the scripts raised since the last [`Self::take_raised`] (lower case names, oldest
     /// first; `(T.L.name)`, `(T.F.name)`, `(T.S.name)` alike): the sound layer plays the
     /// `[trigger]`s of the vehicle's sound configuration for them.
@@ -86,11 +97,15 @@ impl VehicleScripts {
     pub fn new(mut engine: ScriptEngine) -> Self {
         let plan = FeedPlan::new(&mut engine);
         let charge = ElectricCharge::resolve(&mut engine);
+        let electrics_flag = breakdown::electrics_flag_of(&mut engine);
         Self {
             engine: Mutex::new(engine),
             initialised: false,
             plan,
             charge,
+            electrics_flag,
+            electrics: opts_sim::vehicle::breakdown::ElectricsFault::new(breakdown::FAULT_SEED),
+            electrics_flagged: false,
             raised: Vec::new(),
         }
     }
@@ -122,6 +137,7 @@ impl Plugin for VehicleScriptPlugin {
         app.init_resource::<ScriptDriveEnabled>()
             .init_resource::<crate::vehicle_setup::VehicleSetup>()
             .init_resource::<ScriptRadius>()
+            .init_resource::<BreakdownSetting>()
             .add_systems(
                 FixedUpdate,
                 (
@@ -139,6 +155,8 @@ impl Plugin for VehicleScriptPlugin {
                     vehicle_script_system.after(crate::vehicle_sim::vehicle_physics_step_system),
                     // The scripts' state of charge is mirrored into the fuel model after their step.
                     electric_charge_system.after(vehicle_script_system),
+                    // The player's electrics fault (M-0157) is set after the scripts' step.
+                    electrics_breakdown_system.after(vehicle_script_system),
                 ),
             );
     }
