@@ -4,8 +4,8 @@
 //! only resident tiles are drawn. The geometry is pure and lives in `opts-spatial-zones-core`
 //! (ISS-092); this module keeps the Bevy resource, the colours and the draw.
 
-use bevy::math::{Isometry3d, Vec3};
-use bevy::prelude::*;
+use opts_bevy_core::bevy::math::{Isometry3d, Vec3};
+use opts_bevy_core::bevy::prelude::*;
 
 use super::model::SpatialZone;
 use super::sampler::{ZoneMembership, ZoneSubject};
@@ -20,7 +20,7 @@ const SUBJECT_OUTSIDE_COLOUR: Color = Color::srgb(0.7, 0.7, 0.7);
 const SUBJECT_INSIDE_COLOUR: Color = Color::srgb(0.3, 1.0, 0.4);
 
 /// Whether the zone overlay is drawn. The toggle is the only writer.
-#[derive(Resource, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct ZoneOverlay {
     on: bool,
 }
@@ -80,3 +80,22 @@ pub fn draw_zone_overlay(
         );
     }
 }
+
+impl opts_bevy_core::bevy::ecs::component::Component for ZoneOverlay {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for ZoneOverlay {}

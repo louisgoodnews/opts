@@ -1,8 +1,8 @@
 //! Engine tests without a sound card: voices are decided from positions, settings and the
 //! budget; the players are Bevy components that stay unplayed without an audio plugin.
 
-use bevy::audio::AudioPlayer;
-use bevy::prelude::*;
+use opts_bevy_core::bevy::audio::AudioPlayer;
+use opts_bevy_core::bevy::prelude::*;
 
 use super::engine::choose_voices;
 use super::*;
@@ -13,7 +13,7 @@ fn app() -> App {
     app.add_plugins((
         MinimalPlugins,
         AssetPlugin::default(),
-        bevy::transform::TransformPlugin,
+        opts_bevy_core::bevy::transform::TransformPlugin,
     ))
     .add_plugins(OptsAudioPlugin);
     // Every bus at full level so the expected gains read simply (master stays 80).

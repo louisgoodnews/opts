@@ -1,8 +1,8 @@
 //! Unit tests of `spatial_zones`: the zone box and the message registration. The tracker and
 //! the sampling gate are tested in `opts-spatial-zones-core`.
 
-use bevy::math::Vec2;
-use bevy::prelude::*;
+use opts_bevy_core::bevy::math::Vec2;
+use opts_bevy_core::bevy::prelude::*;
 
 use opts_spatial_zones::*;
 

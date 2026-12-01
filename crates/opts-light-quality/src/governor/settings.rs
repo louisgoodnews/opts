@@ -5,7 +5,7 @@ use super::*;
 /// Thresholds of the governor; overridable for tests. Defaults are the named constants.
 ///
 /// The governor judges **missed deadlines**, not absolute frame time: see [`step`].
-#[derive(Resource, Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct GovernorSettings {
     /// Frames in the sliding window.
     pub window_frames: usize,
@@ -51,3 +51,22 @@ impl Default for GovernorSettings {
         }
     }
 }
+
+impl opts_bevy_core::bevy::ecs::component::Component for GovernorSettings {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for GovernorSettings {}

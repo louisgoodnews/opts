@@ -42,10 +42,16 @@ fn the_budget_follows_vsync_the_monitor_and_the_requested_fps() {
     assert!((target_ms(false, Some(144_000), 60) - 16.667).abs() < 0.01);
     assert!((target_ms(false, None, 5) - 33.333).abs() < 0.01);
     assert!((target_ms(false, None, 1000) - 4.1667).abs() < 0.01);
-    assert!(is_vsync(bevy::window::PresentMode::Fifo));
-    assert!(is_vsync(bevy::window::PresentMode::AutoVsync));
-    assert!(!is_vsync(bevy::window::PresentMode::AutoNoVsync));
-    assert!(!is_vsync(bevy::window::PresentMode::Immediate));
+    assert!(is_vsync(opts_bevy_core::bevy::window::PresentMode::Fifo));
+    assert!(is_vsync(
+        opts_bevy_core::bevy::window::PresentMode::AutoVsync
+    ));
+    assert!(!is_vsync(
+        opts_bevy_core::bevy::window::PresentMode::AutoNoVsync
+    ));
+    assert!(!is_vsync(
+        opts_bevy_core::bevy::window::PresentMode::Immediate
+    ));
 }
 
 #[test]

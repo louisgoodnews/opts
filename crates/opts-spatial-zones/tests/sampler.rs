@@ -1,7 +1,7 @@
 //! Tests of the membership step: one transition per crossing, no flapping, the zone id carried
 //! to the leave message and the sampling gate.
 
-use bevy::math::Vec2;
+use opts_bevy_core::bevy::math::Vec2;
 
 use opts_spatial_zones::model::{SpatialZone, ZoneId, ZoneKind};
 use opts_spatial_zones::sampler::{step, Emitted, ZoneMembership};

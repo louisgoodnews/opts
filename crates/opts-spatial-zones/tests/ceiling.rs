@@ -1,7 +1,7 @@
 //! Unit tests of the covered-section rule: a ceiling of 15 m or more gives a zone, an overhead
 //! wire gives none, and a short covered section gives none.
 
-use bevy::math::Vec2;
+use opts_bevy_core::bevy::math::Vec2;
 
 use opts_spatial_zones::ceiling::*;
 use opts_spatial_zones::model::{ZoneId, ZoneKind};

@@ -1,7 +1,7 @@
 //! Picking against the trace: a ray (camera through a pixel) against the oriented bounding boxes
 //! of the records.
 
-use bevy::math::{Quat, Vec3};
+use opts_bevy_core::bevy::math::{Quat, Vec3};
 
 use super::TraceRecord;
 

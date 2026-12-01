@@ -7,9 +7,9 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use bevy::color::Color;
-use bevy::pbr::StandardMaterial;
-use bevy::prelude::AlphaMode;
+use opts_bevy_core::bevy::color::Color;
+use opts_bevy_core::bevy::pbr::StandardMaterial;
+use opts_bevy_core::bevy::prelude::AlphaMode;
 
 static ENABLED: AtomicBool = AtomicBool::new(false);
 
@@ -35,7 +35,7 @@ pub fn sentinel_material() -> StandardMaterial {
         base_color: Color::srgb_u8(r, g, b),
         unlit: true,
         alpha_mode: AlphaMode::Opaque,
-        cull_mode: Some(bevy::render::render_resource::Face::Back),
+        cull_mode: Some(opts_bevy_core::bevy::render::render_resource::Face::Back),
         ..Default::default()
     }
 }

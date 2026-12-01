@@ -1,7 +1,5 @@
 //! The [`MainCamera`] marker: the one camera that shows the player's view (split out of `opts-bevy`).
 
-use bevy::prelude::*;
-
 /// The one camera that shows the player's view of the simulation.
 ///
 /// Rule: every system that means "the player's view" (camera input and modes, sky dome and tile
@@ -13,6 +11,15 @@ use bevy::prelude::*;
 /// says so in a comment.
 ///
 /// Spawn exactly one entity with this marker per session (together with `Camera3d`).
-#[derive(Component, Debug, Clone, Copy, Default, Reflect)]
-#[reflect(Component)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct MainCamera;
+
+impl opts_bevy_core::bevy::ecs::component::Component for MainCamera {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}

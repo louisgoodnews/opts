@@ -12,6 +12,6 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-bevy = { workspace = true }
+opts-bevy-core = { workspace = true }
 opts-audio-curves = { workspace = true }
 opts-main-camera = { workspace = true }

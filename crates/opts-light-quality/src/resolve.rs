@@ -3,7 +3,7 @@
 use super::*;
 
 /// What the game asks for: the mode and, for [`LightMode::Custom`], the user's values.
-#[derive(Resource, Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct LightQualityInput {
     /// The requested mode.
     pub mode: LightMode,
@@ -53,5 +53,30 @@ impl Plugin for LightQualityPlugin {
 
 /// The governor and the resolution of [`LightQuality`]; schedule input writers `.before` it and
 /// consumers `.after` it.
-#[derive(SystemSet, Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct LightQualitySet;
+
+impl opts_bevy_core::bevy::ecs::component::Component for LightQualityInput {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for LightQualityInput {}
+
+impl opts_bevy_core::bevy::ecs::schedule::SystemSet for LightQualitySet {
+    fn dyn_clone(&self) -> Box<dyn opts_bevy_core::bevy::ecs::schedule::SystemSet> {
+        Box::new(Clone::clone(self))
+    }
+}

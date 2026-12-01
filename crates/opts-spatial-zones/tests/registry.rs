@@ -1,8 +1,8 @@
 //! Tests of the per-tile zone registry: build and drop, duplicate loads and the entity-count
 //! stability over load/unload cycles.
 
-use bevy::math::Vec2;
-use bevy::prelude::*;
+use opts_bevy_core::bevy::math::Vec2;
+use opts_bevy_core::bevy::prelude::*;
 
 use opts_spatial_zones::model::{SpatialZone, ZoneId, ZoneKind};
 use opts_spatial_zones::registry::{TileKey, ZoneRegistry};
@@ -20,7 +20,7 @@ fn zone(id: u32) -> SpatialZone {
 fn with_commands<R>(app: &mut App, f: impl FnOnce(&mut Commands, &mut ZoneRegistry) -> R) -> R {
     let world = app.world_mut();
     let mut registry = world.remove_resource::<ZoneRegistry>().unwrap_or_default();
-    let mut queue = bevy::ecs::world::CommandQueue::default();
+    let mut queue = opts_bevy_core::bevy::ecs::world::CommandQueue::default();
     let result = {
         let mut commands = Commands::new(&mut queue, world);
         f(&mut commands, &mut registry)

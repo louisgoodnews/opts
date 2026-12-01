@@ -1,0 +1,16 @@
+[package]
+name = "opts-bevy-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Lower Bevy facade of OPTS: the Bevy re-export the leaf crates import through (ISS-127, option a)."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The one crate that declares `bevy` below opts-bevy (rule 4, amended by the owner 2026-11-30).
+bevy = { workspace = true }

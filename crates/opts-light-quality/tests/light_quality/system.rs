@@ -82,7 +82,7 @@ fn the_governor_system_obeys_gate_and_mode() {
 
 #[test]
 fn the_budget_reads_the_window_and_its_monitor_and_an_unfocused_window_pauses() {
-    use bevy::window::{Monitor, OnMonitor, PresentMode, PrimaryWindow};
+    use opts_bevy_core::bevy::window::{Monitor, OnMonitor, PresentMode, PrimaryWindow};
     let mut app = app();
     let monitor = app
         .world_mut()

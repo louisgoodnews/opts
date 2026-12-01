@@ -2,8 +2,7 @@
 //! The ids, kinds and the plain zone box are in `opts-spatial-zones-core` (ISS-092); the zone
 //! component here is the Bevy wrapper around the same data.
 
-use bevy::math::Vec2;
-use bevy::prelude::*;
+use opts_bevy_core::bevy::math::Vec2;
 
 use opts_spatial_zones_core::model::{contains, ZoneShape};
 pub use opts_spatial_zones_core::model::{ZoneBox, ZoneId, ZoneKind};
@@ -11,7 +10,7 @@ pub use opts_spatial_zones_core::model::{ZoneBox, ZoneId, ZoneKind};
 /// A zone in the world: an axis-aligned box in the ground plane, built at tile load and dropped at
 /// unload. The plane is the one the sampler reads: `x` is east and `y` is the Bevy `z` axis, which
 /// is `-north` (ISS-012 corrected this comment; it said `y` north).
-#[derive(Component, Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SpatialZone {
     pub id: ZoneId,
     pub kind: ZoneKind,
@@ -56,15 +55,29 @@ impl ZoneShape for SpatialZone {
 }
 
 /// The subject entered the zone. Emitted once per crossing, after the tracker's enter threshold.
-#[derive(Message, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ZoneEntered {
     pub zone: ZoneId,
     pub kind: ZoneKind,
 }
 
 /// The subject left the zone. Emitted once per crossing, after the tracker's leave threshold.
-#[derive(Message, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ZoneLeft {
     pub zone: ZoneId,
     pub kind: ZoneKind,
 }
+
+impl opts_bevy_core::bevy::ecs::component::Component for SpatialZone {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::message::Message for ZoneEntered {}
+
+impl opts_bevy_core::bevy::ecs::message::Message for ZoneLeft {}

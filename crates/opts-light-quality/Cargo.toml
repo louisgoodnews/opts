@@ -13,5 +13,5 @@ workspace = true
 
 [dependencies]
 opts-light-quality-core = { workspace = true }
-bevy = { workspace = true }
+opts-bevy-core = { workspace = true }
 tracing = { workspace = true }

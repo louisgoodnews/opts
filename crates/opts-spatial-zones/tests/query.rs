@@ -1,6 +1,6 @@
 //! Tests of the `zones.query` payload.
 
-use bevy::math::Vec2;
+use opts_bevy_core::bevy::math::Vec2;
 
 use opts_spatial_zones::model::{SpatialZone, ZoneId, ZoneKind};
 use opts_spatial_zones::query::zones_payload;

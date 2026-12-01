@@ -3,7 +3,7 @@
 use super::*;
 
 /// Frame times since the last reset.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct FrameTimes {
     /// Seconds per frame.
     pub samples: Vec<f32>,
@@ -50,3 +50,22 @@ pub(super) fn memory_kb() -> Value {
     };
     json!({ "rss_kb": field("VmRSS:"), "peak_rss_kb": field("VmHWM:") })
 }
+
+impl opts_bevy_core::bevy::ecs::component::Component for FrameTimes {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::Default
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for FrameTimes {}

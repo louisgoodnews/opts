@@ -1,13 +1,13 @@
 //! Layer (c), baking: the parts of one tile are added and flushed into one mesh per group.
 
-use bevy::asset::{Assets, Handle, RenderAssetUsages};
-use bevy::ecs::entity::Entity;
-use bevy::ecs::name::Name;
-use bevy::ecs::system::Commands;
-use bevy::mesh::{Indices, Mesh, Mesh3d, PrimitiveTopology, VertexAttributeValues};
-use bevy::pbr::MeshMaterial3d;
-use bevy::pbr::StandardMaterial;
-use bevy::transform::components::Transform;
+use opts_bevy_core::bevy::asset::{Assets, Handle, RenderAssetUsages};
+use opts_bevy_core::bevy::ecs::entity::Entity;
+use opts_bevy_core::bevy::ecs::name::Name;
+use opts_bevy_core::bevy::ecs::system::Commands;
+use opts_bevy_core::bevy::mesh::{Indices, Mesh, Mesh3d, PrimitiveTopology, VertexAttributeValues};
+use opts_bevy_core::bevy::pbr::MeshMaterial3d;
+use opts_bevy_core::bevy::pbr::StandardMaterial;
+use opts_bevy_core::bevy::transform::components::Transform;
 
 use super::merge::*;
 use super::merge_cell_m;
@@ -69,10 +69,9 @@ impl StaticMerger {
                     pos.iter()
                         .map(|p| xf.transform_point((*p).into()).to_array()),
                 );
-                g.normals.extend(
-                    nor.iter()
-                        .map(|n| (xf.rotation * bevy::math::Vec3::from(*n)).to_array()),
-                );
+                g.normals.extend(nor.iter().map(|n| {
+                    (xf.rotation * opts_bevy_core::bevy::math::Vec3::from(*n)).to_array()
+                }));
                 g.uvs.extend_from_slice(uv);
                 match m.indices() {
                     Some(Indices::U16(v)) => {

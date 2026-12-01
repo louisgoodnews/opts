@@ -1,7 +1,7 @@
 //! Unit tests of `light_quality`.
 
-use bevy::prelude::*;
-use bevy::time::Real;
+use opts_bevy_core::bevy::prelude::*;
+use opts_bevy_core::bevy::time::Real;
 use opts_light_quality::*;
 
 mod ladder;

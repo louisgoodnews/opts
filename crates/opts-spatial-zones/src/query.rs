@@ -2,7 +2,7 @@
 //! `opts-spatial-zones-core::query` (ISS-092). The handler that serves it is
 //! `control::handlers::zones` in `opts-bevy`.
 
-use bevy::math::Vec2;
+use opts_bevy_core::bevy::math::Vec2;
 use serde_json::Value;
 
 use super::model::SpatialZone;

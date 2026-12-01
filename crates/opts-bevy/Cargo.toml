@@ -29,6 +29,8 @@ opts-light-quality-core = { workspace = true }
 opts-main-camera = { workspace = true }
 opts-scene-trace = { workspace = true }
 opts-spatial-zones = { workspace = true }
+# The lower Bevy facade (ISS-127, owner option (a)): the Bevy re-export the leaf crates import through.
+opts-bevy-core = { workspace = true }
 # Bevy-facing leaves split out of opts-bevy (ISS-065 stage 2).
 opts-bevy-bus-stops = { workspace = true }
 opts-bevy-ground = { workspace = true }

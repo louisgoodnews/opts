@@ -15,8 +15,8 @@
 
 use std::collections::VecDeque;
 
-use bevy::prelude::*;
-use bevy::time::Real;
+use opts_bevy_core::bevy::prelude::*;
+use opts_bevy_core::bevy::time::Real;
 
 mod governor;
 pub use governor::*;
@@ -33,7 +33,7 @@ pub use opts_light_quality_core::*;
 pub use resolve::*;
 
 /// The effective lighting quality. The default is ladder level 0 in automatic mode.
-#[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LightQuality {
     /// Who decides.
     pub mode: LightMode,
@@ -104,3 +104,22 @@ impl LightQuality {
         self.with_mode(LightMode::Automatic, 0) == other.with_mode(LightMode::Automatic, 0)
     }
 }
+
+impl opts_bevy_core::bevy::ecs::component::Component for LightQuality {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for LightQuality {}

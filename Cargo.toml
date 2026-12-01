@@ -26,6 +26,7 @@ members = [
     "crates/opts-benchmark",
     "crates/opts-bevy",
     "crates/opts-bevy-bus-stops",
+    "crates/opts-bevy-core",
     "crates/opts-bevy-ground",
     "crates/opts-bevy-instancing",
     "crates/opts-bevy-moon-material",
@@ -169,6 +170,7 @@ unsafe_code = "deny"
 opts-benchmark = { path = "crates/opts-benchmark" }
 opts-bevy = { path = "crates/opts-bevy" }
 opts-bevy-bus-stops = { path = "crates/opts-bevy-bus-stops" }
+opts-bevy-core = { path = "crates/opts-bevy-core" }
 opts-bevy-ground = { path = "crates/opts-bevy-ground" }
 opts-bevy-instancing = { path = "crates/opts-bevy-instancing" }
 opts-bevy-moon-material = { path = "crates/opts-bevy-moon-material" }
