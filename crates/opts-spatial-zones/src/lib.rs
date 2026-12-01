@@ -14,7 +14,7 @@
 //! The detector is the spline ceiling rule in [`ceiling`]. The game's tile loader feeds it the placed
 //! splines of each resident tile (ISS-012). The thresholds are the constants in [`ceiling`].
 
-use bevy::prelude::*;
+use opts_bevy_core::bevy::prelude::*;
 
 pub mod ceiling;
 pub mod model;

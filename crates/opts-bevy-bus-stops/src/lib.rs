@@ -3,10 +3,10 @@
 //! The marker's position and heading are where a bus stops: the heading is the direction of the
 //! road, the kerb is on its right. Waiting passengers stand beside it ([`BusStopMarker::waiting_area`]).
 
-use bevy::prelude::*;
+use opts_bevy_core::bevy::prelude::*;
 
 /// A bus stop placed in a tile.
-#[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BusStopMarker {
     /// The object's ID code in the map.
     pub id_code: u64,
@@ -44,6 +44,16 @@ pub fn nearest_stop<'a>(
         })
         .filter(|(_, d)| *d <= max_m)
         .min_by(|a, b| a.1.total_cmp(&b.1))
+}
+
+impl opts_bevy_core::bevy::ecs::component::Component for BusStopMarker {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
 }
 
 #[cfg(test)]

@@ -110,6 +110,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
         opts_gui["opts-gui<br/>• Material Design 3 tokens<br/>• Reusable UI widgets<br/>• Glassmorphism layout<br/>• Bevy UI integration"]:::bridge
         opts_theme_files["opts-theme-files<br/>• RON theme files in the config folder<br/>• Discovery and contrast-checked loading<br/>• No Bevy"]:::bridge
         opts_bevy["opts-bevy<br/>• 3D mesh loaders & materials<br/>• Coordinate system mapping<br/>• ECS VehicleController bridge<br/>• Scenery object spawning"]:::bridge
+        opts_bevy_core["opts-bevy-core<br/>• Lower Bevy facade (ISS-127, option a)<br/>• Bevy re-export and the IsResource helper<br/>• The leaves import Bevy through it"]:::bridge
         opts_bevy_bus_stops["opts-bevy-bus-stops<br/>• Bus stop marker component of the map<br/>• Bevy-facing leaf"]:::bridge
         opts_bevy_ground["opts-bevy-ground<br/>• Ground texture CPU images and BC decoding<br/>• Tile ground composition<br/>• Bevy-facing leaf"]:::bridge
         opts_bevy_instancing["opts-bevy-instancing<br/>• Mesh instancing layers (dedupe, static merge)<br/>• render.stats diagnostics<br/>• Bevy-facing leaf"]:::bridge
@@ -161,6 +162,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_attachments --> opts_bevy
     opts_attachments --> opts_core
     opts_audio --> opts_audio_curves
+    opts_audio --> opts_bevy_core
     opts_audio --> opts_main_camera
     opts_benchmark --> opts_bevy
     opts_benchmark --> opts_catalogue
@@ -169,6 +171,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_benchmark --> opts_sim
     opts_bevy --> opts_audio
     opts_bevy --> opts_bevy_bus_stops
+    opts_bevy --> opts_bevy_core
     opts_bevy --> opts_bevy_ground
     opts_bevy --> opts_bevy_instancing
     opts_bevy --> opts_bevy_moon_material
@@ -189,6 +192,11 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_bevy --> opts_spatial_zones
     opts_bevy --> opts_terrain_core
     opts_bevy --> opts_traffic
+    opts_bevy_bus_stops --> opts_bevy_core
+    opts_bevy_ground --> opts_bevy_core
+    opts_bevy_instancing --> opts_bevy_core
+    opts_bevy_moon_material --> opts_bevy_core
+    opts_bevy_texture_sentinel --> opts_bevy_core
     opts_catalogue --> opts_core
     opts_catalogue --> opts_omsi_reader
     opts_catalogue_service --> opts_app_args
@@ -274,7 +282,9 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_importer --> opts_model
     opts_importer --> opts_omsi
     opts_in_game_types --> opts_bevy
+    opts_light_quality --> opts_bevy_core
     opts_light_quality --> opts_light_quality_core
+    opts_main_camera --> opts_bevy_core
     opts_mesh_dir --> opts_bevy
     opts_mesh_dir --> opts_core
     opts_model --> opts_types
@@ -325,6 +335,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_repaints --> opts_new_game_types
     opts_repaints --> opts_steam
     opts_road_surf --> opts_core
+    opts_scene_trace --> opts_bevy_core
     opts_session_vehicles --> opts_bevy
     opts_session_vehicles --> opts_core
     opts_session_vehicles --> opts_sim
@@ -346,6 +357,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_sim_passengers --> opts_sim_passenger_model
     opts_sim_pedestrian --> opts_core
     opts_sim_rail --> opts_sim_pedestrian
+    opts_spatial_zones --> opts_bevy_core
     opts_spatial_zones --> opts_spatial_zones_core
     opts_spatial_zones_core --> opts_spatial_zones_model
     opts_steam --> opts_vdf
@@ -472,8 +484,8 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-vehicle-traits`** | L2 | Traffic traits of a vehicle type (class, length, mass, drive and brake force) mapped onto the car-following driver parameters, split out of `opts-traffic` (crate split, M-0103) | `opts-car-following` | `opts-traffic` | Pure Rust |
 | **`opts-signals`** | L2 | Traffic-light programs and the aspect each instant shows to a vehicle, split out of `opts-traffic` (crate split, M-0103) | *None* | `opts-pedestrian-rules`, `opts-traffic`, `opts-traffic-lanes` | Pure Rust |
 | **`opts-scripted-drive`** | L2 | The near-vehicle drive (M-0103): the desired acceleration as script pedals, and the script's wheel torque and brake force back as an acceleration | *None* | `opts-game`, `opts-world-load` | Pure Rust |
-| **`opts-scene-trace`** | L2 | The scene trace: records, filters and the trace store of what is under the camera, split out of `opts-bevy` (crate split) | *None* | `opts-bevy` | Bevy |
-| **`opts-spatial-zones`** | L2 | Spatial zones (ceilings, tunnels) with their sampling, tracking and overlays, split out of `opts-bevy` (crate split); the tracker and sample gate are re-exported from `opts-spatial-zones-core` (ISS-092) | `opts-spatial-zones-core` | `opts-bevy` | Bevy |
+| **`opts-scene-trace`** | L2 | The scene trace: records, filters and the trace store of what is under the camera, split out of `opts-bevy` (crate split) | `opts-bevy-core` | `opts-bevy` | Bevy |
+| **`opts-spatial-zones`** | L2 | Spatial zones (ceilings, tunnels) with their sampling, tracking and overlays, split out of `opts-bevy` (crate split); the tracker and sample gate are re-exported from `opts-spatial-zones-core` (ISS-092) | `opts-bevy-core`, `opts-spatial-zones-core` | `opts-bevy` | Bevy |
 | **`opts-spatial-zones-core`** | L2 | The Bevy-free membership logic of the spatial zones: the hysteresis tracker, the 10 Hz sample gate and the membership step, split out of `opts-spatial-zones` (ISS-092); the zone data is re-exported from `opts-spatial-zones-model` | `opts-spatial-zones-model` | `opts-spatial-zones` | Pure Rust |
 | **`opts-spatial-zones-model`** | L2 | The Bevy-free zone data of the spatial zones: the zone model, the covered-section (ceiling) rule, the tile bookkeeping, the overlay geometry and the `zones.query` payload, split out of `opts-spatial-zones-core` (ISS-092) | *None* | `opts-spatial-zones-core` | Pure Rust |
 | **`opts-terrain-core`** | L2 | The Bevy-free terrain core: the tile height grid and its height function, the carve under the drawn ground, the alignment of the terrain to the surface edges, the terrain shaped to aligned splines, the ground-elevation query and the centreline pose of a placed spline; split out of `opts-bevy` (ISS-126 stage 1) | `opts-core` | `opts-bevy` | Pure Rust |
@@ -494,11 +506,11 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-sim-rail`** | L2 | Rail-bound vehicles: trains on the track network, bogie poses, longitudinal dynamics and track switches, split out of `opts-sim` (ISS-093); re-exported by `opts-sim` as `opts_sim::rail` | `opts-sim-pedestrian` (external: `glam`) | `opts-sim` | Pure Rust |
 | **`opts-traffic`** | L2 | AI road traffic: agents, lane changes, course and right of way; the lane graph is in `opts-traffic-lanes` (ISS-085) | `opts-car-following`, `opts-core`, `opts-signals`, `opts-traffic-lanes`, `opts-traffic-weather`, `opts-vehicle-traits` | `opts-bevy`, `opts-game`, `opts-world-load` | Pure Rust |
 | **`opts-car-following`** | L2 | The Intelligent Driver Model car-following law, vehicle classes and driver parameters, split from `opts-traffic` ([plan](../../dev/crate-split-traffic.md)) | *None* | `opts-traffic`, `opts-traffic-lanes`, `opts-traffic-weather`, `opts-vehicle-traits` | Pure Rust |
-| **`opts-audio`** | L2 | Sound engine: decoded clips, emitters, the voice budget and the distance fade, split out of `opts-bevy` (crate split); the gain curves are re-exported from `opts-audio-curves` (ISS-088) | `opts-audio-curves`, `opts-main-camera` | `opts-bevy` | Bevy |
+| **`opts-audio`** | L2 | Sound engine: decoded clips, emitters, the voice budget and the distance fade, split out of `opts-bevy` (crate split); the gain curves are re-exported from `opts-audio-curves` (ISS-088) | `opts-audio-curves`, `opts-bevy-core`, `opts-main-camera` | `opts-bevy` | Bevy |
 | **`opts-audio-curves`** | L2 | Gain curves of the sound engine: the distance fade, decibel and percent gains and the semitone speed factor, split out of `opts-audio` (ISS-088) | *None* | `opts-audio` | Pure Rust |
-| **`opts-light-quality`** | L2 | Lighting quality: the effective light state, the fallback ladder and the automatic frame-time governor, split out of `opts-bevy` (crate split) | `opts-light-quality-core` | `opts-bevy` | Bevy |
+| **`opts-light-quality`** | L2 | Lighting quality: the effective light state, the fallback ladder and the automatic frame-time governor, split out of `opts-bevy` (crate split) | `opts-bevy-core`, `opts-light-quality-core` | `opts-bevy` | Bevy |
 | **`opts-light-quality-core`** | L2 | The Bevy-free part of the lighting quality: the shafts, light mode and bloom levels with their names and parsers, split out of `opts-light-quality` (ISS-090) | *None* | `opts-bevy`, `opts-light-quality` | Pure Rust |
-| **`opts-main-camera`** | L2 | The `MainCamera` marker, the one camera that shows the player's view, split out of `opts-bevy` so that `opts-audio` can query it (crate split) | *None* | `opts-audio`, `opts-bevy` | Bevy |
+| **`opts-main-camera`** | L2 | The `MainCamera` marker, the one camera that shows the player's view, split out of `opts-bevy` so that `opts-audio` can query it (crate split) | `opts-bevy-core` | `opts-audio`, `opts-bevy` | Bevy |
 | **`opts-catalogue`** | L2 | Scans an installation into a map/vehicle catalogue | `opts-core`, `opts-omsi-reader` | `opts-benchmark`, `opts-catalogue-service`, `opts-game` | Pure Rust |
 | **`opts-theme-files`** | L2 | RON theme files in the configuration folder: discovery and loading through the contrast checker of `opts-gui` (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-theme.md)) | `opts-gui` | `opts-game` | Pure Rust (external: `directories`) |
 | **`opts-gui`** | L2 | Material Design 3 UI widget library and theme tokens | `opts-l10n` | `opts-bevy`, `opts-game`, `opts-game-state`, `opts-theme-files` | Bevy UI |
@@ -509,12 +521,13 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-hardware`** | L0 | Privacy-respecting hardware capability probe and default recommendations ([charter](hardware-probe.md)): no network, no identifiers, Linux/macOS/Windows | *None* (external: `sysinfo`) | `opts-game`, `opts-tile-loading`, `opts-tools` | Pure Rust |
 | **`opts-bevy`** | L2 | Bevy loaders, materials, coordinates, vehicle/script/articulation bridges, control server, hot reload | `opts-cli`, `opts-core`, `opts-debounce`, `opts-gui`, `opts-logging`, `opts-position-tag`, `opts-scene-trace`, `opts-spatial-zones`, `opts-sim`, `opts-traffic` | `opts-benchmark`, `opts-exhaust`, `opts-game` | Bevy Engine |
 | **`opts-bevy`** | L2 | Bevy loaders, materials, coordinates, vehicle/script/articulation bridges, control server, hot reload | `opts-audio`, `opts-cli`, `opts-core`, `opts-debounce`, `opts-gui`, `opts-light-quality`, `opts-light-quality-core`, `opts-logging`, `opts-main-camera`, `opts-position-tag`, `opts-scene-trace`, `opts-sim`, `opts-spatial-zones`, `opts-traffic` | `opts-benchmark`, `opts-exhaust`, `opts-game` | Bevy Engine |
-| **`opts-bevy-bus-stops`** | L2 | Bus stop marker component of the map objects tagged `[busstop]` (split out of `opts-bevy`, ISS-065 stage 2) | *None* | `opts-bevy` | Bevy Engine |
-| **`opts-bevy-ground`** | L2 | Ground texture CPU images: decoding, block-compressed texels, wrap sampling and tile ground composition (split out of `opts-bevy`, ISS-065 stage 2) | *None* | `opts-bevy` | Bevy Engine |
-| **`opts-bevy-instancing`** | L2 | Mesh instancing layers (dedupe and static merge, `OPTS_INSTANCING`) and the `render.stats` diagnostics (split out of `opts-bevy`, ISS-065 stage 2) | *None* | `opts-bevy` | Bevy Engine |
-| **`opts-bevy-moon-material`** | L2 | Moon disc material: the moon photograph with its phase terminator, and its shader (split out of `opts-bevy`, ISS-065 stage 2) | *None* | `opts-bevy` | Bevy Engine |
+| **`opts-bevy-core`** | L2 | Lower Bevy facade (ISS-127, owner option (a), 2026-11-30): the Bevy re-export the leaf crates import through, and the `IsResource` registration helper for hand-written resource impls; depends on no workspace crate | *None* | `opts-bevy`, `opts-bevy-bus-stops`, `opts-bevy-ground`, `opts-bevy-instancing`, `opts-bevy-moon-material`, `opts-bevy-texture-sentinel`, `opts-main-camera`, `opts-scene-trace`, `opts-audio`, `opts-light-quality`, `opts-spatial-zones` | Bevy Engine |
+| **`opts-bevy-bus-stops`** | L2 | Bus stop marker component of the map objects tagged `[busstop]` (split out of `opts-bevy`, ISS-065 stage 2) | `opts-bevy-core` | `opts-bevy` | Bevy Engine |
+| **`opts-bevy-ground`** | L2 | Ground texture CPU images: decoding, block-compressed texels, wrap sampling and tile ground composition (split out of `opts-bevy`, ISS-065 stage 2) | `opts-bevy-core` | `opts-bevy` | Bevy Engine |
+| **`opts-bevy-instancing`** | L2 | Mesh instancing layers (dedupe and static merge, `OPTS_INSTANCING`) and the `render.stats` diagnostics (split out of `opts-bevy`, ISS-065 stage 2) | `opts-bevy-core` | `opts-bevy` | Bevy Engine |
+| **`opts-bevy-moon-material`** | L2 | Moon disc material: the moon photograph with its phase terminator, and its shader (split out of `opts-bevy`, ISS-065 stage 2) | `opts-bevy-core` | `opts-bevy` | Bevy Engine |
 | **`opts-bevy-season`** | L2 | Season state of the scenery: half-year variables, snow cover and the season texture folders (split out of `opts-bevy`, ISS-065 stage 2) | *None* | `opts-bevy` | Pure Rust |
-| **`opts-bevy-texture-sentinel`** | L2 | Benchmark-only missing-texture sentinel material (split out of `opts-bevy`, ISS-065 stage 2) | *None* | `opts-bevy` | Bevy Engine |
+| **`opts-bevy-texture-sentinel`** | L2 | Benchmark-only missing-texture sentinel material (split out of `opts-bevy`, ISS-065 stage 2) | `opts-bevy-core` | `opts-bevy` | Bevy Engine |
 | **`opts-bevy`** | L2 | Bevy loaders, materials, coordinates, vehicle/script/articulation bridges, control server, hot reload | `opts-bevy-bus-stops`, `opts-bevy-ground`, `opts-bevy-instancing`, `opts-bevy-moon-material`, `opts-bevy-season`, `opts-bevy-texture-sentinel`, `opts-cli`, `opts-core`, `opts-debounce`, `opts-gui`, `opts-logging`, `opts-position-tag`, `opts-sim`, `opts-traffic` | `opts-benchmark`, `opts-exhaust`, `opts-game` | Bevy Engine |
 | **`opts-exhaust`** | L3 | Engine exhaust plumes of the player and the nearest vehicles: puff emission, the model outlet, the distance fade (split out of `opts-game`, M-0117 budget room; [plan](../../dev/crate-split-exhaust.md)) | `opts-bevy`, `opts-sim` | `opts-game` | Bevy Engine |
 | **`opts-game`** | L3 | Game application: menus, world loading (tiles, traffic, pedestrians), state machine | `opts-bevy`, `opts-catalogue`, `opts-cli`, `opts-collision`, `opts-core`, `opts-exhaust`, `opts-gui`, `opts-hardware`, `opts-l10n`, `opts-logging`, `opts-map-advice`, `opts-scripted-drive`, `opts-sim`, `opts-steam`, `opts-stream-budget`, `opts-theme-files`, `opts-traffic` | `opts`, `opts-benchmark` | Bevy Engine |
@@ -535,7 +548,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-tree-foliage`** | L2 | The foliage rule of scenery trees: which texture is a leaf texture, and which tree is modelled as a mesh (split out of `opts-world-load`, ISS-093 step 2) | `opts-core` | `opts-world-load` | Pure Rust |
 | **`opts-world-session`** | L3 | Resolved content paths and the menu's request for a world session (split out of `opts-game`'s `omsi_world`, ISS-067 stage 1) | `opts-bevy` | `opts-game`, `opts-world-load` | Bevy Engine (via `opts-bevy`) |
 | **`opts-game`** | L3 | Game application: menus, world loading (tiles, traffic, pedestrians), state machine | `opts-bevy`, `opts-catalogue`, `opts-cli`, `opts-collision`, `opts-core`, `opts-exhaust`, `opts-fleet-number`, `opts-gui`, `opts-hardware`, `opts-l10n`, `opts-logging`, `opts-map-advice`, `opts-mesh-dir`, `opts-road-surf`, `opts-sim`, `opts-steam`, `opts-theme-files`, `opts-traffic`, `opts-traffic-schedule`, `opts-world-session` | `opts`, `opts-benchmark` | Bevy Engine |
-| **`opts-bevy`** | L2 | Bevy loaders, materials, coordinates, vehicle/script/articulation bridges, control server, hot reload | `opts-audio`, `opts-bevy-bus-stops`, `opts-bevy-ground`, `opts-bevy-instancing`, `opts-bevy-moon-material`, `opts-bevy-season`, `opts-bevy-texture-sentinel`, `opts-cli`, `opts-core`, `opts-debounce`, `opts-gui`, `opts-light-quality`, `opts-light-quality-core`, `opts-logging`, `opts-main-camera`, `opts-omsi-reader`, `opts-position-tag`, `opts-scene-trace`, `opts-sim`, `opts-spatial-zones`, `opts-terrain-core`, `opts-traffic` | `opts-attachments`, `opts-benchmark`, `opts-catalogue-service`, `opts-exhaust`, `opts-fleet-number`, `opts-game`, `opts-game-settings`, `opts-ground-height`, `opts-hud-widgets`, `opts-in-game-types`, `opts-mesh-dir`, `opts-new-game-types`, `opts-pause-report`, `opts-rail-state`, `opts-repaints`, `opts-session-vehicles`, `opts-shell-calendar`, `opts-shell-nav`, `opts-vehicle-script-texture`, `opts-world-load`, `opts-world-session` | Bevy Engine |
+| **`opts-bevy`** | L2 | Bevy loaders, materials, coordinates, vehicle/script/articulation bridges, control server, hot reload | `opts-audio`, `opts-bevy-bus-stops`, `opts-bevy-core`, `opts-bevy-ground`, `opts-bevy-instancing`, `opts-bevy-moon-material`, `opts-bevy-season`, `opts-bevy-texture-sentinel`, `opts-cli`, `opts-core`, `opts-debounce`, `opts-gui`, `opts-light-quality`, `opts-light-quality-core`, `opts-logging`, `opts-main-camera`, `opts-omsi-reader`, `opts-position-tag`, `opts-scene-trace`, `opts-sim`, `opts-spatial-zones`, `opts-terrain-core`, `opts-traffic` | `opts-attachments`, `opts-benchmark`, `opts-catalogue-service`, `opts-exhaust`, `opts-fleet-number`, `opts-game`, `opts-game-settings`, `opts-ground-height`, `opts-hud-widgets`, `opts-in-game-types`, `opts-mesh-dir`, `opts-new-game-types`, `opts-pause-report`, `opts-rail-state`, `opts-repaints`, `opts-session-vehicles`, `opts-shell-calendar`, `opts-shell-nav`, `opts-vehicle-script-texture`, `opts-world-load`, `opts-world-session` | Bevy Engine |
 | **`opts-shell-calendar`** | L3 | Date and time steppers, their arithmetic and the frame of a choice chip (split out of `opts-game`, ISS-068 stage 1) | `opts-bevy`, `opts-gui` | `opts-game`, `opts-new-game-types` | Bevy UI |
 | **`opts-shell-dialog`** | L3 | Confirmation dialogs: the spec, the card and the answer systems (split out of `opts-game`, ISS-068 stage 1) | `opts-gui` | `opts-game` | Bevy UI |
 | **`opts-shell-nav`** | L3 | Shell navigation: the screen registry, the rail frame, the back stack, Esc and banners (split out of `opts-game`, ISS-068 stage 2) | `opts-bevy`, `opts-game-state`, `opts-gui`, `opts-shell-icons`, `opts-shell-keys` | `opts-game`, `opts-notification` | Bevy UI |
@@ -575,4 +588,5 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
    - Provides pure tracing layers, rotation policies, and file writers.
 4. **Engine Access Gating:**
    - Only `opts-bevy`, `opts-gui`, and `opts-game` are permitted to declare `bevy` as a dependency. The list does not grow; it shrinks over time (owner decision, ISS-127).
+   - **Amendment (ISS-127, owner's choice of option (a), 2026-11-30):** the lower facade `opts-bevy-core` also declares `bevy`. It holds the Bevy re-export that the leaf crates import through, and `opts-bevy` re-exports it. It is the only addition to this list; no other crate may be added.
    - **Amendment (ISS-064 stage 2, owner-approved):** the exempt crates are also the Bevy-facing type crates listed in the inventory with the coupling "Bevy Engine": currently `opts-game-state`. They may declare `bevy` for the derives of their types, and they hold types and pure helpers only; systems, plugins, UI and file I/O stay in `opts-game`.

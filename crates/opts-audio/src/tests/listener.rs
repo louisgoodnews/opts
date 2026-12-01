@@ -8,7 +8,7 @@ fn a_muted_source_is_not_heard_and_a_spatial_one_needs_a_listener() {
     app.add_plugins((
         MinimalPlugins,
         AssetPlugin::default(),
-        bevy::transform::TransformPlugin,
+        opts_bevy_core::bevy::transform::TransformPlugin,
     ))
     .add_plugins(OptsAudioPlugin);
     let c = clip(&mut app);
@@ -40,6 +40,6 @@ fn the_main_camera_becomes_the_listener() {
     app.update();
     let mut q = app
         .world_mut()
-        .query_filtered::<&bevy::audio::SpatialListener, With<MainCamera>>();
+        .query_filtered::<&opts_bevy_core::bevy::audio::SpatialListener, With<MainCamera>>();
     assert_eq!(q.iter(app.world()).count(), 1);
 }

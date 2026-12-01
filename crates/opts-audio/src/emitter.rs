@@ -1,6 +1,6 @@
 //! What a game system adds to an entity to make it heard: a [`SoundEmitter`].
 
-use bevy::prelude::*;
+use opts_bevy_core::bevy::prelude::*;
 
 use super::clip::PcmClip;
 use super::curves::Distance;
@@ -34,7 +34,7 @@ impl SoundBus {
 /// A sound source. The engine decides each frame whether it is heard (distance, volume settings,
 /// the voice budget) and starts or stops the actual playback; the game only keeps this component
 /// true to what the thing makes: its `gain`, `speed` and position.
-#[derive(Component, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub struct SoundEmitter {
     /// What it plays.
     pub clip: Handle<PcmClip>,
@@ -102,8 +102,28 @@ impl SoundEmitter {
 }
 
 /// Marks an emitter that currently has a playing voice (the engine adds and removes it).
-#[derive(Component, Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct Voice {
     /// The linear level the sink was last set to.
     pub gain: f32,
+}
+
+impl opts_bevy_core::bevy::ecs::component::Component for SoundEmitter {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::component::Component for Voice {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
 }

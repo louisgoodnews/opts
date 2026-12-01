@@ -1,6 +1,6 @@
 //! Unit tests of the zone overlay: the box geometry and the toggle state.
 
-use bevy::math::{Vec2, Vec3};
+use opts_bevy_core::bevy::math::{Vec2, Vec3};
 
 use opts_spatial_zones::model::{SpatialZone, ZoneId, ZoneKind};
 use opts_spatial_zones::overlay::*;

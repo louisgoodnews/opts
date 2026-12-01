@@ -7,9 +7,9 @@
 //! instead of placing splines. [`compose_tile_ground`] blends the layers on the CPU into one
 //! RGBA texture covering the whole 300 m tile.
 
-use bevy::asset::RenderAssetUsages;
-use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
+use opts_bevy_core::bevy::asset::RenderAssetUsages;
+use opts_bevy_core::bevy::prelude::*;
+use opts_bevy_core::bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
 
 /// A decoded 8-bit RGBA image on the CPU (top row first).
 mod bc;

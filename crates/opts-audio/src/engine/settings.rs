@@ -3,7 +3,7 @@
 use super::*;
 
 /// The volume settings (percent) and limits; the game keeps it in step with its settings.
-#[derive(Resource, Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct AudioSettings {
     /// Sound on or off altogether.
     pub enabled: bool,
@@ -51,3 +51,22 @@ impl AudioSettings {
         percent_to_gain(self.master) * percent_to_gain(percent)
     }
 }
+
+impl opts_bevy_core::bevy::ecs::component::Component for AudioSettings {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for AudioSettings {}

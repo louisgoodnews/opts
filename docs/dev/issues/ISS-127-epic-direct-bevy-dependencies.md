@@ -5,12 +5,14 @@
 | **Issue** | ISS-127 (follow-up of ISS-126; owner decisions of 2026-11-27 and the facade decisions recorded below). ISS-126 is not changed by this issue |
 | **Severity** | major (architecture: 25 crates declare `bevy` directly against rule 4 of the crate graph) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open; not started. Docs-only record of the decisions and the current list (2026-11-30). No code stage has run |
+| **Status** | in progress. Stage 0 done 2026-11-30 (owner chose option (a), decision 1 amended once). Stage 1 (the ten leaves) done on `agent/iss127-facade`, rebased on `integration` `63cd5bcf`. Gates: workspace tests 3425 passed, 1 failed (`opts-traffic` `lane_change_statistics`; `opts-traffic` does not reach any changed crate, so it is not caused by stage 1); clippy `-D warnings` clean; crate graph, structure, roadmap, OMSI and link checks pass. Stages 2 and 3 not started |
 
 ## Owner decisions (binding)
 
 1. **The rule 4 list does not grow.** It shrinks over time. No crate may be added to the list of crates
-   that declare `bevy` directly.
+   that declare `bevy` directly. **Amended 2026-11-30 (owner's choice of option (a) below):** the one
+   addition is the new lower facade crate `opts-bevy-core`, which declares `bevy` and is named in rule 4
+   and in the crate-graph page. No other crate is added.
 2. **Direction: the facade rule.** `opts-bevy` is the single Bevy facade. Every other crate imports Bevy only
    through `opts-bevy`. `opts-bevy` depends on no crate that depends on it. Wrappers of another crate's types
    inside `opts-bevy` are not allowed (the same rule as ISS-126).
@@ -60,12 +62,18 @@ crates that would have to import it: `opts-bevy-bus-stops`, `opts-bevy-ground`, 
 `opts-light-quality` and `opts-spatial-zones` (`crates/opts-bevy/Cargo.toml`). It also re-exports `bevy`
 (`crates/opts-bevy/src/lib.rs:21`). A crate that `opts-bevy` depends on cannot depend on `opts-bevy` (cycle).
 
-**Owner question (open, blocks stage 1):** choose one.
-- (a) Split the Bevy re-export and the leaf list out of `opts-bevy` into a lower facade crate (for example
-  `opts-bevy-core`) that depends on no crate with Bevy types; `opts-bevy` re-exports it and depends on the
-  leaves. The leaves import the lower facade. This keeps decision 2 and the rule-4 list.
-- (b) The leaves keep a direct `bevy` declaration until the facade is split. This grows nothing, but it
-  leaves the leaves on the list longer.
+**Owner answer (2026-11-30, by question): option (a), "Lower facade crate".** A new crate `opts-bevy-core`
+holds the Bevy re-export (`pub use bevy;`) and the surface the leaves need. The leaves import through it.
+`opts-bevy` re-exports it and depends on the leaves; there is no cycle. Decision 2 is kept.
+
+**Conflict recorded (not silently accepted).** Option (a) is not free of decision 1: `opts-bevy-core` must
+declare `bevy` directly, so one crate is added to the list of crates that declare `bevy`. Decision 1 said the
+list does not grow. The owner chose (a) knowing this, and decision 1 is amended once, exactly: the new
+facade crate `opts-bevy-core` is the only addition, named in rule 4 and in the crate-graph page. No other
+crate may be added. The amendment is the owner's choice of 2026-11-30.
+
+**Stage 0 is done** with this answer. The list after stage 0 is 29 declaring crates plus the new facade, which
+makes 30 at the start of stage 1 (`opts-bevy-core` added, nothing removed yet).
 
 ## Stages
 
@@ -73,14 +81,31 @@ Each stage is a manual-impl or move change with the same logic. Each stage compi
 `cargo test --workspace --no-fail-fast`, and passes `scripts/crate_graph.py --check`. Build commands go
 through the sequential lock (`cargo-seq.sh`).
 
-0. **Decide the facade cycle (owner question above).** Record the answer here. No code before it.
+0. **Decide the facade cycle: done 2026-11-30, option (a), with decision 1 amended once (see above).**
 1. **Leaves: the `opts-bevy-*` crates and two more crates with no internal dependencies.** The five crates
    `opts-bevy-bus-stops`, `opts-bevy-ground`, `opts-bevy-instancing`, `opts-bevy-moon-material` and
    `opts-bevy-texture-sentinel`, plus `opts-main-camera` and `opts-scene-trace` (no internal dependencies). All seven are dependencies of `opts-bevy`,
    so their import route is set by the answer to the cycle question.
    Their import route follows the answer to the cycle question.
-2. **Layer 2, the rest (6 crates):** `opts-audio`, `opts-consist-plan`, `opts-light-quality`,
-   `opts-spatial-zones`, `opts-vehicle-script-texture`, `opts-world-stats`.
+
+   **Stage 1 as run (2026-11-30, branch `agent/iss127-facade`).** The ten leaves are `opts-bevy-bus-stops`,
+   `opts-bevy-ground`, `opts-bevy-instancing`, `opts-bevy-moon-material`, `opts-bevy-texture-sentinel`,
+   `opts-main-camera`, `opts-scene-trace`, `opts-audio`, `opts-light-quality` and `opts-spatial-zones`. Each
+   declares `opts-bevy-core` instead of `bevy`, and imports as `opts_bevy_core::bevy::...` (`src` and `tests`).
+   The facade `opts-bevy-core` (new, declares `bevy`, depends on no workspace crate) re-exports Bevy and
+   holds `resource_marker::register_resource_marker`, the `IsResource` registration of the derive.
+   `opts-bevy` keeps its own `bevy` declaration (exempt) and re-exports `opts_bevy_core::bevy`.
+   Derives replaced by hand-written impls (the derive resolves `bevy` through the manifest and fails
+   without it): `Component` 7 types, `Resource` 13 (sparse-set, `IsResource` registered through the helper),
+   `SystemSet` 2, `Message` 2, `Asset` and `VisitAssetDependencies` 2, `TypePath` 2, and `AsBindGroup` 1
+   (`MoonMaterial`, non-bindless, in `opts-bevy-moon-material/src/bind_group.rs`, the layout and bind group of
+   the derive). `Component` impls carry the clone behaviour the derive selected: `ComponentCloneBehavior::clone` for `Clone` types, `Default` for the others (the two resources without `Clone`).
+   **Deviation, owner to confirm:** `MainCamera` (`opts-main-camera`) lost `#[derive(Reflect)]` and
+   `#[reflect(Component)]`. No code registers or reads its reflection (`grep` finds no `register_type` or
+   type-registry lookup of it), and a hand-written `Reflect` impl for a unit marker was not justified.
+2. **Layer 2, the rest (3 crates after stage 1):** `opts-consist-plan`, `opts-vehicle-script-texture`,
+   `opts-world-stats`. (`opts-audio`, `opts-light-quality` and `opts-spatial-zones` were moved to stage 1,
+   by the owner's stage 1 list of 2026-11-30.) After stage 1, 15 non-exempt crates still declare `bevy`.
 3. **Layer 3 (12 crates):** `opts-app-args`, `opts-attachments`, `opts-benchmark`,
    `opts-catalogue-service`, `opts-exhaust`, `opts-new-game-types`, `opts-notification`,
    `opts-pause-report`, `opts-shell-calendar`, `opts-shell-dialog`, `opts-shell-nav`, `opts-world-load`.

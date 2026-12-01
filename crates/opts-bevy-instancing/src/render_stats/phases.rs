@@ -26,10 +26,10 @@ impl PhaseCounts {
 }
 
 /// The latest render-world counts, shared with the main world.
-#[derive(Resource, Clone, Default)]
+#[derive(Clone, Default)]
 pub struct SharedRenderPhaseCounts(pub(super) Arc<Mutex<BTreeMap<&'static str, PhaseCounts>>>);
 
-pub(super) fn binned<P: bevy::render::render_phase::BinnedPhaseItem>(
+pub(super) fn binned<P: opts_bevy_core::bevy::render::render_phase::BinnedPhaseItem>(
     phases: Option<&ViewBinnedRenderPhases<P>>,
 ) -> PhaseCounts {
     let mut c = PhaseCounts::default();
@@ -70,3 +70,22 @@ pub(super) fn count_phases(
         *guard = out;
     }
 }
+
+impl opts_bevy_core::bevy::ecs::component::Component for SharedRenderPhaseCounts {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for SharedRenderPhaseCounts {}

@@ -3,7 +3,7 @@
 use std::path::Path;
 use std::sync::Mutex;
 
-use bevy::math::Vec3;
+use opts_bevy_core::bevy::math::Vec3;
 
 use super::*;
 

@@ -1,11 +1,11 @@
 //! The sound engine's systems: listener, voice selection, level sync and the statistics the
 //! control protocol reports (`audio.state`).
 
-use bevy::audio::{
+use opts_bevy_core::bevy::audio::{
     AudioPlayer, AudioSink, AudioSinkPlayback, PlaybackMode, PlaybackSettings, SpatialAudioSink,
     SpatialListener, SpatialScale, Volume,
 };
-use bevy::prelude::*;
+use opts_bevy_core::bevy::prelude::*;
 
 use super::clip::PcmClip;
 use super::curves::percent_to_gain;

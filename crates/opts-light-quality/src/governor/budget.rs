@@ -25,15 +25,15 @@ pub fn target_ms(vsync: bool, refresh_millihertz: Option<u32>, target_fps: u32) 
 
 /// Whether a present mode waits for the vertical blank.
 #[must_use]
-pub fn is_vsync(mode: bevy::window::PresentMode) -> bool {
-    use bevy::window::PresentMode as P;
+pub fn is_vsync(mode: opts_bevy_core::bevy::window::PresentMode) -> bool {
+    use opts_bevy_core::bevy::window::PresentMode as P;
     matches!(mode, P::Fifo | P::FifoRelaxed | P::AutoVsync)
 }
 
 /// The target frame rate the user asked for (`graphics.light_governor_target_fps`, written by
 /// the game). Used as the deadline when vsync is off and as a lower bound of the target when
 /// vsync is on.
-#[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GovernorTargetFps(pub u32);
 
 impl Default for GovernorTargetFps {
@@ -43,7 +43,7 @@ impl Default for GovernorTargetFps {
 }
 
 /// What the governor knows about the display this frame.
-#[derive(Resource, Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct GovernorBudget {
     /// The deadline (ms), see [`target_ms`].
     pub target_ms: f32,
@@ -69,9 +69,15 @@ impl Default for GovernorBudget {
 /// Reads the primary window (present mode, focus, size) and its monitor (refresh rate) and
 /// computes the [`GovernorBudget`]. Without a window (headless) the budget is the target fps.
 pub fn update_governor_budget(
-    windows: Query<(&Window, Option<&bevy::window::OnMonitor>), With<bevy::window::PrimaryWindow>>,
-    monitors: Query<&bevy::window::Monitor>,
-    primary_monitor: Query<&bevy::window::Monitor, With<bevy::window::PrimaryMonitor>>,
+    windows: Query<
+        (&Window, Option<&opts_bevy_core::bevy::window::OnMonitor>),
+        With<opts_bevy_core::bevy::window::PrimaryWindow>,
+    >,
+    monitors: Query<&opts_bevy_core::bevy::window::Monitor>,
+    primary_monitor: Query<
+        &opts_bevy_core::bevy::window::Monitor,
+        With<opts_bevy_core::bevy::window::PrimaryMonitor>,
+    >,
     fps: Res<GovernorTargetFps>,
     mut budget: ResMut<GovernorBudget>,
 ) {
@@ -100,3 +106,41 @@ pub fn update_governor_budget(
         *budget = want;
     }
 }
+
+impl opts_bevy_core::bevy::ecs::component::Component for GovernorTargetFps {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for GovernorTargetFps {}
+
+impl opts_bevy_core::bevy::ecs::component::Component for GovernorBudget {
+    const STORAGE_TYPE: opts_bevy_core::bevy::ecs::component::StorageType =
+        opts_bevy_core::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy_core::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy_core::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy_core::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy_core::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy_core::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy_core::bevy::ecs::resource::Resource for GovernorBudget {}

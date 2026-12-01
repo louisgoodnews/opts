@@ -19,15 +19,15 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
-use bevy::camera::RenderTarget;
-use bevy::core_pipeline::core_3d::{AlphaMask3d, Opaque3d, Transparent3d};
-use bevy::diagnostic::DiagnosticsStore;
-use bevy::light::NotShadowCaster;
-use bevy::pbr::{MeshMaterial3d, Shadow, StandardMaterial};
-use bevy::prelude::*;
-use bevy::render::batching::NoAutomaticBatching;
-use bevy::render::render_phase::{ViewBinnedRenderPhases, ViewSortedRenderPhases};
-use bevy::render::{Render, RenderApp, RenderSystems};
+use opts_bevy_core::bevy::camera::RenderTarget;
+use opts_bevy_core::bevy::core_pipeline::core_3d::{AlphaMask3d, Opaque3d, Transparent3d};
+use opts_bevy_core::bevy::diagnostic::DiagnosticsStore;
+use opts_bevy_core::bevy::light::NotShadowCaster;
+use opts_bevy_core::bevy::pbr::{MeshMaterial3d, Shadow, StandardMaterial};
+use opts_bevy_core::bevy::prelude::*;
+use opts_bevy_core::bevy::render::batching::NoAutomaticBatching;
+use opts_bevy_core::bevy::render::render_phase::{ViewBinnedRenderPhases, ViewSortedRenderPhases};
+use opts_bevy_core::bevy::render::{Render, RenderApp, RenderSystems};
 use serde_json::{json, Value};
 
 mod frames;
@@ -48,7 +48,7 @@ impl Plugin for RenderStatsPlugin {
             .init_resource::<FrameTimes>()
             .add_systems(Last, record_frame_time);
         if std::env::var_os("OPTS_RENDER_DIAG").is_some() {
-            app.add_plugins(bevy::render::diagnostic::RenderDiagnosticsPlugin);
+            app.add_plugins(opts_bevy_core::bevy::render::diagnostic::RenderDiagnosticsPlugin);
         }
         if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
             render_app.insert_resource(shared).add_systems(

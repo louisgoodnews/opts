@@ -5354,8 +5354,8 @@ dependencies = [
 name = "opts-audio"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-audio-curves",
+ "opts-bevy-core",
  "opts-main-camera",
 ]
 
@@ -5401,6 +5401,7 @@ dependencies = [
  "notify 6.1.1",
  "opts-audio",
  "opts-bevy-bus-stops",
+ "opts-bevy-core",
  "opts-bevy-ground",
  "opts-bevy-instancing",
  "opts-bevy-moon-material",
@@ -5437,6 +5438,13 @@ dependencies = [
 name = "opts-bevy-bus-stops"
 version = "0.1.0"
 dependencies = [
+ "opts-bevy-core",
+]
+
+[[package]]
+name = "opts-bevy-core"
+version = "0.1.0"
+dependencies = [
  "bevy",
 ]
 
@@ -5444,14 +5452,14 @@ dependencies = [
 name = "opts-bevy-ground"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy-core",
 ]
 
 [[package]]
 name = "opts-bevy-instancing"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy-core",
  "serde_json",
 ]
 
@@ -5459,7 +5467,7 @@ dependencies = [
 name = "opts-bevy-moon-material"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy-core",
 ]
 
 [[package]]
@@ -5470,7 +5478,7 @@ version = "0.1.0"
 name = "opts-bevy-texture-sentinel"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy-core",
 ]
 
 [[package]]
@@ -5760,7 +5768,7 @@ dependencies = [
 name = "opts-light-quality"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy-core",
  "opts-light-quality-core",
  "tracing",
 ]
@@ -5791,7 +5799,7 @@ dependencies = [
 name = "opts-main-camera"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy-core",
 ]
 
 [[package]]
@@ -6125,7 +6133,7 @@ version = "0.1.0"
 name = "opts-scene-trace"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy-core",
  "serde",
  "serde_json",
  "tracing",
@@ -6259,7 +6267,7 @@ dependencies = [
 name = "opts-spatial-zones"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy-core",
  "opts-spatial-zones-core",
  "serde",
  "serde_json",

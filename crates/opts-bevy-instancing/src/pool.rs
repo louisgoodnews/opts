@@ -2,9 +2,9 @@
 
 use std::collections::HashMap;
 
-use bevy::asset::{Assets, Handle};
-use bevy::mesh::Mesh;
-use bevy::pbr::StandardMaterial;
+use opts_bevy_core::bevy::asset::{Assets, Handle};
+use opts_bevy_core::bevy::mesh::Mesh;
+use opts_bevy_core::bevy::pbr::StandardMaterial;
 
 use super::{dedupe, material_key, mesh_key};
 

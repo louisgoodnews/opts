@@ -14,8 +14,8 @@ pub use opts_audio_curves as curves;
 pub mod emitter;
 pub mod engine;
 
-use bevy::audio::AddAudioSource;
-use bevy::prelude::*;
+use opts_bevy_core::bevy::audio::AddAudioSource;
+use opts_bevy_core::bevy::prelude::*;
 
 // The engine places sources relative to the player's view; `crate::MainCamera` is used by the
 // engine and its tests.
@@ -28,7 +28,7 @@ pub use engine::{AudioSettings, AudioStats, EmitterReport, AUDIBLE_MIN};
 
 /// System set of the engine; runs in `PostUpdate` after transform propagation, so positions are
 /// this frame's.
-#[derive(SystemSet, Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct AudioEngineSet;
 
 /// Registers the engine. Add it after Bevy's `AudioPlugin` (part of `DefaultPlugins`); without
@@ -38,7 +38,7 @@ pub struct OptsAudioPlugin;
 
 impl Plugin for OptsAudioPlugin {
     fn build(&self, app: &mut App) {
-        if app.is_plugin_added::<bevy::audio::AudioPlugin>() {
+        if app.is_plugin_added::<opts_bevy_core::bevy::audio::AudioPlugin>() {
             app.add_audio_source::<PcmClip>();
         } else {
             app.init_asset::<PcmClip>();
@@ -54,10 +54,16 @@ impl Plugin for OptsAudioPlugin {
                 )
                     .chain()
                     .in_set(AudioEngineSet)
-                    .after(bevy::transform::TransformSystems::Propagate),
+                    .after(opts_bevy_core::bevy::transform::TransformSystems::Propagate),
             );
     }
 }
 
 #[cfg(test)]
 mod tests;
+
+impl opts_bevy_core::bevy::ecs::schedule::SystemSet for AudioEngineSet {
+    fn dyn_clone(&self) -> Box<dyn opts_bevy_core::bevy::ecs::schedule::SystemSet> {
+        Box::new(Clone::clone(self))
+    }
+}

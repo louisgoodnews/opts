@@ -2,10 +2,10 @@
 
 use std::collections::HashMap;
 
-use bevy::asset::{AssetId, Assets, Handle};
-use bevy::mesh::{Mesh, PrimitiveTopology};
-use bevy::pbr::StandardMaterial;
-use bevy::prelude::AlphaMode;
+use opts_bevy_core::bevy::asset::{AssetId, Assets, Handle};
+use opts_bevy_core::bevy::mesh::{Mesh, PrimitiveTopology};
+use opts_bevy_core::bevy::pbr::StandardMaterial;
+use opts_bevy_core::bevy::prelude::AlphaMode;
 
 /// Vertices per merged mesh at most (keeps one entity's bounds and draw size reasonable).
 pub(super) const MERGE_VERTEX_CAP: usize = 200_000;

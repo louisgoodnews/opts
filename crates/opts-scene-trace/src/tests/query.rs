@@ -65,7 +65,7 @@ fn pick_returns_the_nearest_box_on_the_ray() {
     // A rotated, scaled box.
     let mut r = recs[0].clone();
     let w = r.world.as_mut().unwrap();
-    w.q = bevy::math::Quat::from_rotation_y(0.5).to_array();
+    w.q = opts_bevy_core::bevy::math::Quat::from_rotation_y(0.5).to_array();
     w.s = [2.0, 1.0, 1.0];
     assert!(pick::ray_hits(&r, Vec3::ZERO, Vec3::NEG_Z).is_some());
     assert!(pick::ray_hits(&r, Vec3::new(0.0, 5.0, 0.0), Vec3::NEG_Z).is_none());

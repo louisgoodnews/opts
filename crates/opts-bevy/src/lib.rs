@@ -17,8 +17,9 @@
 #![deny(unsafe_code)]
 
 // The Bevy engine, re-exported so that the crates split out of `opts-game-state` (ISS-084)
-// import Bevy through this crate and not on their own.
-pub use bevy;
+// import Bevy through this crate and not on their own. The lower facade `opts-bevy-core`
+// (ISS-127) holds the re-export; the leaf crates below `opts-bevy` import it from there.
+pub use opts_bevy_core::bevy;
 
 pub mod action_keys;
 pub mod ai_variables;

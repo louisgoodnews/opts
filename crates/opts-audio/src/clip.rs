@@ -8,11 +8,11 @@ use std::num::NonZero;
 use std::sync::Arc;
 use std::time::Duration;
 
-use bevy::audio::{ChannelCount, Decodable, Sample, SampleRate, Source};
-use bevy::prelude::*;
+use opts_bevy_core::bevy::audio::{ChannelCount, Decodable, Sample, SampleRate, Source};
+use opts_bevy_core::bevy::prelude::*;
 
 /// Interleaved samples in -1 to 1, shared between all players of the clip.
-#[derive(Asset, TypePath, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub struct PcmClip {
     /// `frames × channels` samples.
     pub samples: Arc<[f32]>,
@@ -118,6 +118,38 @@ impl Decodable for PcmClip {
             channels: NonZero::new(self.channels).unwrap_or(NonZero::<u16>::MIN),
             rate: NonZero::new(self.sample_rate).unwrap_or(NonZero::<u32>::MIN),
         }
+    }
+}
+
+impl opts_bevy_core::bevy::asset::Asset for PcmClip {}
+
+impl opts_bevy_core::bevy::asset::VisitAssetDependencies for PcmClip {
+    fn visit_dependencies(
+        &self,
+        _visit: &mut impl FnMut(opts_bevy_core::bevy::asset::UntypedAssetId),
+    ) {
+    }
+}
+
+impl opts_bevy_core::bevy::reflect::TypePath for PcmClip {
+    fn type_path() -> &'static str {
+        concat!(module_path!(), "::PcmClip")
+    }
+
+    fn short_type_path() -> &'static str {
+        "PcmClip"
+    }
+
+    fn type_ident() -> Option<&'static str> {
+        Some("PcmClip")
+    }
+
+    fn crate_name() -> Option<&'static str> {
+        Some("opts_audio")
+    }
+
+    fn module_path() -> Option<&'static str> {
+        Some(module_path!())
     }
 }
 

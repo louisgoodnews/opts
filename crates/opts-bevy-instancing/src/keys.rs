@@ -3,8 +3,8 @@
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
-use bevy::mesh::{Indices, Mesh};
-use bevy::pbr::StandardMaterial;
+use opts_bevy_core::bevy::mesh::{Indices, Mesh};
+use opts_bevy_core::bevy::pbr::StandardMaterial;
 
 /// Hash pair of arbitrary bytes (two differently seeded 64-bit hashes: a collision needs both).
 fn hash_pair(parts: &[&[u8]]) -> (u64, u64) {
