@@ -61,8 +61,12 @@ pub struct Passenger {
     pub ticket: Option<usize>,
     /// The ticket was stamped.
     pub stamped: bool,
-    /// Stops to ride before getting off.
+    /// Stops to ride before getting off: counted from the stops reached (the ride length), or,
+    /// when the stop to alight at is known ([`Passenger::alight_at`]), the stops left to it.
     pub stops_left: u32,
+    /// The stop of the bus's run (its index) the passenger gets off at; `None` when the ride is
+    /// counted in stops reached.
+    pub alight_at: Option<usize>,
     /// Position in the space of the unit the passenger is in.
     pub position: Vec3,
     /// The unit of the chain the passenger is in.

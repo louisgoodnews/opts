@@ -5,7 +5,22 @@
 | **Issue** | ISS-127 (follow-up of ISS-126; owner decisions of 2026-11-27 and the facade decisions recorded below). ISS-126 is not changed by this issue |
 | **Severity** | major (architecture: 25 crates declare `bevy` directly against rule 4 of the crate graph) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress. Stage 0 done 2026-11-30 (owner chose option (a), decision 1 amended once). Stage 1 (the ten leaves) done on `agent/iss127-facade`, rebased on `integration` `63cd5bcf`. Gates: workspace tests 3425 passed, 1 failed (`opts-traffic` `lane_change_statistics`; `opts-traffic` does not reach any changed crate, so it is not caused by stage 1); clippy `-D warnings` clean; crate graph, structure, roadmap, OMSI and link checks pass. Stage 3, second half (eight crates) done on `agent/iss127-stage3`, from `integration` `f5a975bb`: see the stage 3 entry below. Stage 2 (seven crates) is on its own branch, not in this change. Not closed |
+| **Status** | in progress. Stages 0 to 3 are merged on `integration`: stage 1 `3a0de5ab`, stage 2 `41b5cab6`, stage 3 `c6e6abe4` (merge `a09b6364`). Stage 4 (rule 4 text) is not done: the exempt crates still declare `bevy`. Open runtime checks and the owner sign-off are listed in the State section below. Not closed |
+
+## State at integration `a09b6364` (checked 2026-12-01)
+
+Method: `grep -l '^bevy\b' crates/*/Cargo.toml`.
+
+- **5 crates declare `bevy`:** the exempt `opts-bevy`, `opts-game`, `opts-game-state` and `opts-gui`, and the
+  facade `opts-bevy-core` (the one addition of decision 1, amended 2026-11-30). No other crate declares it.
+  The 25 non-exempt crates of the list below no longer declare `bevy` (stages 1 to 3).
+- **Stage 4 is not done.** The rule 4 text in `docs/src/architecture/crate-graph.md` is unchanged, because the
+  exempt crates still declare `bevy`. The list shrinks only when they stop declaring it; it is not extended.
+- **Open before closure:**
+  - resource registration (`contains_resource::<T>()`) of the converted resources, in a game run;
+  - the loading pipeline's tuple rebinding (`LoadAssetsParams`, `opts-game` `in_game/loading_pipeline.rs`) in a real world load;
+  - owner sign-off on the `MainCamera` `Reflect` removal in `opts-main-camera` (stage 1 deviation);
+  - owner question: milestone.
 
 ## Owner decisions (binding)
 
@@ -128,7 +143,8 @@ through the sequential lock (`cargo-seq.sh`).
 ## Done when
 
 - `grep -l '^bevy\b' crates/*/Cargo.toml` lists exactly the exempt crates of rule 4 (`opts-bevy`, `opts-gui`,
-  `opts-game`, `opts-game-state`) and no other crate. Count: 29 now, 4 at the end of stage 3.
+  `opts-game`, `opts-game-state`) and the facade `opts-bevy-core` (decision 1 amendment), and no other crate.
+  Count: 5 at `a09b6364` (checked 2026-12-01); 29 at the 2026-11-30 check.
 - No `derive(Component)` or `derive(Resource)` remains in a crate that was converted. Resource impls
   register `IsResource` and use sparse-set storage.
 - `opts-bevy` depends on no crate that depends on it (check with `cargo metadata`, the cycle rule).

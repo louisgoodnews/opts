@@ -38,6 +38,7 @@ pub(crate) fn facing(direction: Vec3) -> Quat {
     }
 }
 
+mod alight;
 mod crowd;
 mod destinations;
 mod draw;

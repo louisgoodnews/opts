@@ -36,6 +36,8 @@ pub struct PassengerSim {
     pub(super) events: Vec<Event>,
     pub(super) rng: Rng,
     next_id: u32,
+    /// Where the bus is in its run: the index of the stop it reached and the stops of the run.
+    pub(super) run: Option<(usize, usize)>,
     /// Money taken for tickets so far.
     pub revenue: f32,
 }
@@ -68,6 +70,7 @@ impl PassengerSim {
             events: Vec::new(),
             rng: Rng::new(seed),
             next_id: 1,
+            run: None,
             revenue: 0.0,
         }
     }

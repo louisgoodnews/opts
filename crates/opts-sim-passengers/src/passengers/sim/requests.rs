@@ -42,31 +42,61 @@ impl PassengerSim {
         r
     }
 
-    /// The bus reached a stop: every passenger whose ride is over heads for the nearest exit.
+    /// The bus reached a stop, not known in its run (a free drive, or a stop the run does not
+    /// name): every rider counts the stop, and those whose ride is over head for the nearest exit.
     pub fn arrive_at_stop(&mut self) {
+        self.arrive(None);
+    }
+
+    /// The bus reached stop `index` of its run of `len` stops. A rider who alights at a stop of the
+    /// run gets off at that stop or at a later one; the others count the stop as
+    /// [`arrive_at_stop`](Self::arrive_at_stop) does.
+    pub fn arrive_at_run_stop(&mut self, index: usize, len: usize) {
+        self.arrive(Some((index, len)));
+    }
+
+    /// The arrival at a stop: the riders' stops left, and the exit of those who are done.
+    fn arrive(&mut self, run: Option<(usize, usize)>) {
+        self.run = run;
+        let here = run.map(|(index, _)| index);
         for i in 0..self.passengers.len() {
-            let p = &mut self.passengers[i];
-            if !matches!(
-                p.phase,
-                Phase::Settled { .. }
-                    | Phase::Walking { .. }
-                    | Phase::Buying { .. }
-                    | Phase::Stamping { .. }
-            ) {
+            if !is_riding(&self.passengers[i]) {
                 continue;
             }
-            p.stops_left = p.stops_left.saturating_sub(1);
+            let p = &mut self.passengers[i];
+            p.stops_left = match (p.alight_at, here) {
+                (Some(stop), Some(index)) => {
+                    u32::try_from(stop.saturating_sub(index)).unwrap_or(u32::MAX)
+                }
+                _ => p.stops_left.saturating_sub(1),
+            };
             if p.stops_left == 0 {
-                p.place = None;
-                p.next = Next::Exit;
-                let from = p.at;
-                let exit = self.nearest_exit(from);
-                let p = &mut self.passengers[i];
-                p.route.clear();
-                p.phase = Phase::Walking {
-                    to: self.exit_nodes.get(exit).copied().unwrap_or(from),
-                };
+                self.send_to_exit(i);
             }
         }
     }
+
+    /// Sends passenger `i` to the exit nearest their place.
+    fn send_to_exit(&mut self, i: usize) {
+        let from = self.passengers[i].at;
+        let exit = self.nearest_exit(from);
+        let target = self.exit_nodes.get(exit).copied().unwrap_or(from);
+        let p = &mut self.passengers[i];
+        p.place = None;
+        p.next = Next::Exit;
+        p.route.clear();
+        p.phase = Phase::Walking { to: target };
+    }
+}
+
+/// Whether a passenger is still riding: seated, walking to a place or buying, but not on the way
+/// out.
+fn is_riding(p: &Passenger) -> bool {
+    matches!(
+        p.phase,
+        Phase::Settled { .. }
+            | Phase::Walking { .. }
+            | Phase::Buying { .. }
+            | Phase::Stamping { .. }
+    ) && p.next != Next::Exit
 }

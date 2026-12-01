@@ -4,10 +4,14 @@ use super::overview::OverviewRoads;
 use super::viewport::canvas_px;
 use super::*;
 
+mod buses;
 mod inputs;
 mod pacing;
 mod render;
+#[cfg(test)]
+mod tests;
 
+use buses::with_buses;
 use inputs::gather_markers;
 use pacing::{record_redraw, redraw_due};
 use render::{draw_scene, look_colors, new_canvas, upload_image};
@@ -46,6 +50,7 @@ pub fn redraw(
     overview.poll();
     state.since += time.delta_secs();
     let markers = gather_markers(&vehicles, &cameras);
+    let motion = with_buses(&markers, &scheduled);
     let screen = state.screen;
     let side = canvas_px(screen);
     let resized = canvas.0.as_ref().is_none_or(|c| c.size != side) || handle.0.is_none();
@@ -53,7 +58,7 @@ pub fn redraw(
         &state,
         overview.generation + route.generation,
         resized,
-        &markers,
+        &motion,
     );
     if !due {
         return;
@@ -85,7 +90,7 @@ pub fn redraw(
         &mut state,
         started,
         (lines, drawn_markers),
-        (viewport, markers, overview.generation + route.generation),
+        (viewport, motion, overview.generation + route.generation),
     );
 }
 

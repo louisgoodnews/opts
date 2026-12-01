@@ -35,7 +35,7 @@ pub(super) fn board_unseen(
                 .position(|u| u.entry == entry && admits(u.dest.as_ref(), bus));
             if let Some(i) = found {
                 let u = rig.unseen.remove(i);
-                rig.sim.board_to(u.age, u.stops, u.entry, u.dest);
+                board_passenger(rig, (u.age, u.stops, u.entry), u.dest);
             }
         }
     }
