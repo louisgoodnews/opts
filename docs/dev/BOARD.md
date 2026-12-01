@@ -95,7 +95,6 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _Work actively being executed in the current session._
 
-- [~] 🟡 **M-0156 Cash desk and change** (GAP-06). Scope per [decision 0011](../decisions/0011-m0156-cash-desk-scope.md): the cash desk with a flat fare from the ticket pack (the `.otp` price). Stop-dependent fares are [M-0170](../src/roadmap/phase-18/M-0170.md) (RG-12, [ISS-053](issues/ISS-053-stop-dependent-fares.md)). — started 2026-12-01 on `agent/m0156-cash-desk`: the money model, the sale and the change rule (OPTS rule, see the card) are being built; open: the Help keys (M-0164), the printer and the in-game sale check.
 - [~] 🟡 **M-0161 Rail control scheme** (GAP-09) — started 2026-12-01 on `agent/m0161-rail-controls`. The lever, direction and keys were built on 2026-10-22 (`RailControls`, rail actions in the Help table); slice done in `e2ea8406`: a test that a lever step reaches the tram's `throttle` and `brake` script variables, and the key table in vehicle-controls.md. Open for a game run: the feel of the lever and the on-screen controls on the NF6D. [M-0161](../src/roadmap/phase-17/M-0161.md).
 - [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`; the stop request part is done (recorded in Recently Done, `7b945eb4`). Rear button routing and the door-lock cases for the rear button and baby switch are done in `892097cc` (on `agent/m0153-rear-doors`). Open: the in-game lamp check, the in-game rear-door and baby-switch interlock check (script-driven, no host test), and the rear button lamp in game. [M-0153](../src/roadmap/phase-16/M-0153.md).
 - [~] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14) — started 2026-12-01 on `agent/m0154-alighting`: a rider on a timetable run gets off at a later stop of the run (coupled to the run's stop index); free drives and the last stop keep the ride length; slice in `b7944581`, gate 3541 passed / 2 pre-existing failures; in-game check open (kept In Progress until it is done). [M-0154](../src/roadmap/phase-16/M-0154.md).
@@ -464,6 +463,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [x] 🟡 **ADR-0003 moved to `docs/src/adr/` and marked superseded by ADR-0005; `opts-hardware` crate page added; dead links to removed crate pages marked** (docs, chore) — `docs/crates/adr/` removed (its only file moved by `git mv`); `docs/crates/opts-hardware.md` added and listed in the crate book; `docs/src/meta/link-integrity.md` and `encoding-audit-2026-10-06.md` cite the five removed pages as plain text (removed in `07de1b0`, page deleted 2026-11-15); `scripts/check_links.py`: 0 broken links.
 
 ### 🗄️ Recently Done
+
+**2026-12-01 — M-0156 cash desk and change (`agent/m0156-cash-desk`)**
+
+- [x] 🟡 **M-0156: cash desk and change with a flat fare** (GAP-06) — code in `8f548da4`: a passenger tenders the smallest coin at least the ticket's `.otp` price (else the exact price), the desk composes change largest coin first (OPTS rule, [decision 0028](../decisions/0028-m0156-change-rule.md)), and `givechangecoin` gives only the coin the rule wants next; a short tender is refused. Tests: the pack price is paid at the desk, the change composition and out-of-order refusal, the short refusal, and the kept remainder (`opts-sim-passengers` cash tests); gate `cargo test --workspace --no-fail-fast --all-features` 3578 passed, 0 failed. Open: the Help keys (M-0164), the ticket printer, one in-game sale and its change (acceptance 3), and OMSI's change rule and bill ranges (Q-MN04, Q-MN03). [M-0156](../src/roadmap/phase-16/M-0156.md).
 
 **2026-12-01 — M-0161 slice (`agent/m0161-rail-controls`)**
 
