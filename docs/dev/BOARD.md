@@ -465,6 +465,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 
 ### 🗄️ Recently Done
 
+**2026-12-01 — M-0159 first slice (`agent/m0159-voices`)**
+
+- [x] 🟡 **M-0159: a boarding plays one greeting from the pack's voice folder, tone cue fallback** (GAP-16) — first slice in `f65b84f1`: the sim boarding event and `TicketBook` carry the `[voicepath]`; `passengers/greeting/pick.rs` picks the lowest `hello_<n>` of the first voice folder in name order (decision [0029](../decisions/0029-m0159-voice-rule.md)); `greeting.rs` plays a one-shot on the Effects bus, or a 0.2 s tone made in the repository; 4 tests in `tests/passenger_greeting.rs`. Open for a game run: the greeting is heard; acceptance 2 (distance) is not met because playback is not spatial yet; the licence of the installed voice files is not checked.
+
 **2026-12-01 — M-0161 slice (`agent/m0161-rail-controls`)**
 
 - [x] 🟡 **M-0161: rail lever steps reach the tram's `throttle` and `brake` script variables** (GAP-09, part of the milestone) — slice committed in `e2ea8406`: `rail_lever_feed.rs` (two tests: traction step changes `throttle`, braking step changes `brake` and not `throttle`) and the key table in vehicle-controls.md. Gate: 3548 passed, 2 failed (the known pre-existing `screens_match_their_goldens_at_1280x720` and `lane_change_statistics`). Timing tests rerun at low load (DEC-0016) passed. Milestone stays open for the NF6D game-run check.

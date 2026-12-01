@@ -515,7 +515,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [~] Rear-door and baby-switch interlocks: the host holds back door openers above 3 km/h and not the rear button or the baby switch (test in `opts-bevy`). The script interlocks (`door-3.osc:73-76, 104-106, 407-413`) are open for a game check; no host test.
 - [~] **🗺️ Alighting on the real stop sequence** — [M-0154](docs/src/roadmap/phase-16/M-0154.md) (GAP-14)
   - [~] Passengers on a timetable run alight at a later stop of the run, coupled to the run's stop index (`bus.set_stop`); free drives keep the ride length. Three-stop tests in `opts-sim-passengers`. Slice in `b7944581` on `agent/m0154-alighting`; in-game check open.
-- [ ] **🔊 Passenger greetings and voices** — [M-0159](docs/src/roadmap/phase-16/M-0159.md) (GAP-16)
+- [~] **🔊 Passenger greetings and voices** — [M-0159](docs/src/roadmap/phase-16/M-0159.md) (GAP-16) — first slice `f65b84f1`; game-run checks open
   - [ ] Greeting on boarding, voice per ticket pack, through the audio system.
 - [~] **🧽 Depot wash and tanking** — [M-0158](docs/src/roadmap/phase-16/M-0158.md) (GAP-19) — in progress on `agent/m0158-depot-places`: the depot wash and timed tanking model; `[depot]` placed objects give depot places, but the corpus check is mixed (5 of 10 sampled are depot-like, 3 are not), so no in-game caller yet.
   - [ ] Wash in a depot zone (`veh_wash`); tanking takes a modelled time at a depot or station.
