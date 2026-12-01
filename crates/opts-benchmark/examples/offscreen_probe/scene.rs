@@ -1,11 +1,11 @@
 //! The probe's test scene: two cameras with image targets (black and white) and a few meshes.
 
-use bevy::asset::RenderAssetUsages;
-use bevy::camera::{ClearColorConfig, RenderTarget};
-use bevy::core_pipeline::tonemapping::DebandDither;
-use bevy::core_pipeline::tonemapping::Tonemapping;
-use bevy::prelude::*;
-use bevy::render::render_resource::{TextureFormat, TextureUsages};
+use opts_bevy::bevy::asset::RenderAssetUsages;
+use opts_bevy::bevy::camera::{ClearColorConfig, RenderTarget};
+use opts_bevy::bevy::core_pipeline::tonemapping::DebandDither;
+use opts_bevy::bevy::core_pipeline::tonemapping::Tonemapping;
+use opts_bevy::bevy::prelude::*;
+use opts_bevy::bevy::render::render_resource::{TextureFormat, TextureUsages};
 
 /// Spawns the two cameras (black and white clear colour, each with an image target) and the
 /// test scene; returns the two image targets.

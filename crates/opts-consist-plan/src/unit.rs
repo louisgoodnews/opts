@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use bevy::prelude::Vec3;
+use opts_bevy::bevy::prelude::Vec3;
 use opts_core::formats::vehicles::BusManifest;
 
 use super::{Files, PlannedPart};

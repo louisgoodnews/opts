@@ -1,10 +1,10 @@
 //! Spawning the capture rig: the four cameras, their targets and the light.
 
-use bevy::asset::RenderAssetUsages;
-use bevy::camera::{ClearColorConfig, RenderTarget};
-use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
-use bevy::prelude::*;
-use bevy::render::render_resource::{TextureFormat, TextureUsages};
+use opts_bevy::bevy::asset::RenderAssetUsages;
+use opts_bevy::bevy::camera::{ClearColorConfig, RenderTarget};
+use opts_bevy::bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
+use opts_bevy::bevy::prelude::*;
+use opts_bevy::bevy::render::render_resource::{TextureFormat, TextureUsages};
 
 use super::*;
 

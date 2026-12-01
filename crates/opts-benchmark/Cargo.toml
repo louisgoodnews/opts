@@ -61,7 +61,7 @@ required-features = ["physics"]
 default = ["scenery"]
 # The scenery harness renders objects with the game's loader; it pulls in Bevy's renderer.
 # `--no-default-features` builds only the renderer-free parts (for M-0028's Criterion benches).
-scenery = ["physics", "dep:opts-game", "dep:opts-bevy", "dep:opts-catalogue", "dep:bevy"]
+scenery = ["physics", "dep:opts-game", "dep:opts-bevy", "dep:opts-catalogue"]
 # The vehicle physics step (M-0028's `physics` bench) needs only the simulation crate.
 physics = ["dep:opts-sim"]
 
@@ -71,7 +71,6 @@ opts-game = { workspace = true, optional = true }
 opts-bevy = { workspace = true, optional = true }
 opts-sim = { workspace = true, optional = true }
 opts-catalogue = { workspace = true, optional = true }
-bevy = { workspace = true, optional = true }
 
 anyhow = { workspace = true }
 clap = { workspace = true }

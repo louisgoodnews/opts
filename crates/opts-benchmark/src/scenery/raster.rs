@@ -4,7 +4,7 @@
 //! the expected silhouette ignores back-face culling). Degenerate (edge-on) triangles cover
 //! nothing, as on the GPU.
 
-use bevy::math::Vec2;
+use opts_bevy::bevy::math::Vec2;
 
 /// A binary mask, row-major, row 0 at the top.
 #[derive(Debug, Clone, PartialEq, Eq)]

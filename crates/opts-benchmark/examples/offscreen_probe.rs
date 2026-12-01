@@ -5,14 +5,14 @@
 
 use std::sync::{Arc, Mutex};
 
-use bevy::app::SubApps;
-use bevy::prelude::*;
-use bevy::render::gpu_readback::{Readback, ReadbackComplete};
-use bevy::render::render_resource::PollType;
-use bevy::render::renderer::RenderDevice;
-use bevy::render::RenderPlugin;
-use bevy::window::ExitCondition;
-use bevy::winit::WinitPlugin;
+use opts_bevy::bevy::app::SubApps;
+use opts_bevy::bevy::prelude::*;
+use opts_bevy::bevy::render::gpu_readback::{Readback, ReadbackComplete};
+use opts_bevy::bevy::render::render_resource::PollType;
+use opts_bevy::bevy::render::renderer::RenderDevice;
+use opts_bevy::bevy::render::RenderPlugin;
+use opts_bevy::bevy::window::ExitCondition;
+use opts_bevy::bevy::winit::WinitPlugin;
 
 #[path = "offscreen_probe/scene.rs"]
 mod scene;

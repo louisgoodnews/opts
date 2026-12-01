@@ -14,4 +14,3 @@ workspace = true
 [dependencies]
 opts-bevy = { workspace = true }
 opts-sim = { workspace = true }
-bevy = { workspace = true }

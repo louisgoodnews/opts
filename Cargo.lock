@@ -5336,7 +5336,7 @@ dependencies = [
 name = "opts-app-args"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy",
  "opts-cli",
 ]
 
@@ -5344,7 +5344,6 @@ dependencies = [
 name = "opts-attachments"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-bevy",
  "opts-core",
  "tracing",
@@ -5368,7 +5367,6 @@ name = "opts-benchmark"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "bevy",
  "chrono",
  "clap",
  "criterion",
@@ -5501,7 +5499,6 @@ dependencies = [
 name = "opts-catalogue-service"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-app-args",
  "opts-bevy",
  "opts-catalogue",
@@ -5555,7 +5552,7 @@ dependencies = [
 name = "opts-consist-plan"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy",
  "opts-core",
  "tracing",
 ]
@@ -5584,7 +5581,6 @@ dependencies = [
 name = "opts-exhaust"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-bevy",
  "opts-sim",
 ]
@@ -5833,7 +5829,6 @@ dependencies = [
 name = "opts-new-game-types"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "chrono",
  "opts-bevy",
  "opts-shell-calendar",

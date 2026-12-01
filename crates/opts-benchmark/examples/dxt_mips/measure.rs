@@ -3,7 +3,7 @@
 use std::path::Path;
 use std::time::Instant;
 
-use bevy::render::render_resource::TextureFormat;
+use opts_bevy::bevy::render::render_resource::TextureFormat;
 use opts_bevy::texture::{
     dds_to_bevy_image, decode_to_rgba8, full_chain_levels, generate_mip_chain, level_size,
     looks_like_cutout, MipOptions,

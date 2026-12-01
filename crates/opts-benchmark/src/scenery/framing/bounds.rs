@@ -1,6 +1,6 @@
 //! Axis-aligned bounds of an object in the map frame.
 
-use bevy::math::Vec3;
+use opts_bevy::bevy::math::Vec3;
 
 /// Axis-aligned bounds in the map frame.
 #[derive(Debug, Clone, Copy, PartialEq)]

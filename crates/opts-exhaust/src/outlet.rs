@@ -1,7 +1,7 @@
 //! The exhaust outlet of a vehicle: the model's own emitter when it defines one, else the fallback
 //! behind and above the vehicle (M-0117, ISS-038).
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::vehicle::ExhaustOutlet;
 
 /// Fallback distance (m) of the exhaust outlet behind the vehicle's origin.

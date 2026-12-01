@@ -12,7 +12,6 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-bevy = { workspace = true }
 chrono = { workspace = true }
 opts-bevy = { workspace = true }
 opts-shell-calendar = { workspace = true }

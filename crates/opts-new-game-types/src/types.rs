@@ -1,11 +1,11 @@
 //! The data the wizard works on: catalogue lists and the choices of one drive.
 
-use bevy::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
+mod ecs;
+
 /// Marker of the root node of the wizard screen.
-#[derive(Component)]
 pub struct NewGameScreenRoot;
 
 /// A map of the OMSI installation as the lists show it.
@@ -78,7 +78,7 @@ impl VehicleItem {
 }
 
 /// All maps and vehicles of the installation, as read from the catalogue.
-#[derive(Resource, Debug, Clone, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct GameCatalogue {
     /// Maps by friendly name.
     pub maps: Vec<MapItem>,
@@ -119,7 +119,7 @@ impl GameCatalogue {
 }
 
 /// The choices of the drive that is being planned.
-#[derive(Resource, Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NewGameSetup {
     /// Friendly name of the map.
     pub selected_map: String,

@@ -5,8 +5,8 @@
 //! helpers, so a transform bug in the game cannot hide in the benchmark
 //! (`docs/src/architecture/coordinates.md`).
 
-use bevy::math::{Mat4, Vec2, Vec3, Vec4Swizzles};
-use bevy::transform::components::Transform;
+use opts_bevy::bevy::math::{Mat4, Vec2, Vec3, Vec4Swizzles};
+use opts_bevy::bevy::transform::components::Transform;
 
 /// Image size of every view (square).
 pub const IMAGE_SIZE: u32 = 512;

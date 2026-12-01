@@ -8,7 +8,7 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_catalogue::{Catalogue, Phase, Summary};
 
 use opts_new_game_types::types::{GameCatalogue, MapItem, NewGameSetup, VehicleItem};
@@ -27,7 +27,7 @@ pub enum DiscoveryStatus {
 }
 
 /// Handle to the catalogue and the discovery task, shared with systems and loaders.
-#[derive(Resource, Clone)]
+#[derive(Clone)]
 pub struct CatalogueService {
     /// Query handle.
     pub catalogue: Arc<Catalogue>,
@@ -38,6 +38,25 @@ pub struct CatalogueService {
     status: Arc<Mutex<DiscoveryStatus>>,
     notified_done: Arc<Mutex<bool>>,
 }
+
+impl opts_bevy::bevy::ecs::component::Component for CatalogueService {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for CatalogueService {}
 
 impl CatalogueService {
     /// Current discovery status.

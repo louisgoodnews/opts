@@ -37,9 +37,9 @@ impl Harness {
                     ..default()
                 })
                 .disable::<WinitPlugin>()
-                .disable::<bevy::log::LogPlugin>()
-                .disable::<bevy::audio::AudioPlugin>()
-                .disable::<bevy::gilrs::GilrsPlugin>(),
+                .disable::<opts_bevy::bevy::log::LogPlugin>()
+                .disable::<opts_bevy::bevy::audio::AudioPlugin>()
+                .disable::<opts_bevy::bevy::gilrs::GilrsPlugin>(),
         );
         // The scenery runtime is driven by hand (`advance_scenery`); the static views see every
         // LOD group, as before the runtime existed.
