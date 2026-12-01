@@ -507,8 +507,8 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [ ] Decision memo; if approved, one failure class with repair, off by default.
 - [ ] **💶 Cash desk and change** — [M-0156](phase-16/M-0156.md) (GAP-06)
   - [ ] Money model, change action, `GivenTicket` and `GiveChangeCoin` acting on it.
-- [~] **📅 Timetable circuits by day type and night** — [M-0155](phase-16/M-0155.md) (GAP-07) — started 2026-12-01 on `agent/m0155-circuits`.
-  - [ ] Circuit selection from `TTData` by day type and time; night lines only at night.
+- [x] **📅 Timetable circuits by day type and night** — [M-0155](phase-16/M-0155.md) (GAP-07) — done 2026-12-01 in `4cd96cd1` on `agent/m0155-circuits`.
+  - [x] Circuit selection from `TTData` by day type and time; night lines only at night (scheduled traffic, `4cd96cd1`). Open: holidays, chrono dates, passenger weights, and the in-game check of a night line.
 - [~] **🛑 Stop request and stop-door interlocks** — [M-0153](phase-16/M-0153.md) (GAP-08)
   - [~] Stop request light and button: done in `7b945eb4` (2026-12-01), the request is latched from riders with one stop to go and met at the stop; the in-game lamp check is open.
   - [ ] Rear-door and baby-switch interlocks from the scripts, tested (script-driven, no host test). The rear button `door_haltewunsch_2` is not routed.

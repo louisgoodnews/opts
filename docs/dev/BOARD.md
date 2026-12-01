@@ -95,7 +95,6 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _Work actively being executed in the current session._
 
-- [~] 🟡 **M-0155 Timetable circuits by day type and night** (GAP-07) — started 2026-12-01 on `agent/m0155-circuits`: the tour day rule (`Mo-Fr 6`, `Sa 4`, `So 2`) moves into the shared timetable logic and applies to scheduled traffic, not only to the player's trip list. [M-0155](../src/roadmap/phase-16/M-0155.md).
 - [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`; the stop request part is done (recorded in Recently Done, `7b945eb4`). Open: rear-door and baby-switch interlocks (script-driven, no host test), the in-game lamp check, and the rear button `door_haltewunsch_2` is not routed. [M-0153](../src/roadmap/phase-16/M-0153.md).
 - [~] 🟡 **M-0157 Breakdowns, failures and repair** — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice electrics on `agent/m0157-breakdowns`; in-game check (acceptance 3) open. [M-0157](../src/roadmap/phase-16/M-0157.md).
 
@@ -466,6 +465,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 
 ### 🗄️ Recently Done
 
+**2026-12-01 — M-0155 (`agent/m0155-circuits`)**
+
+- [x] 🟡 **M-0155: tour day types apply to scheduled traffic and night runs** (GAP-07) — done 2026-12-01 in `4cd96cd1` (on `agent/m0155-circuits`, not yet on `integration`): the tour day rule (`Mo-Fr 6`, `Sa 4`, `So 2`) moves into `opts-traffic-schedule` and `active_runs` applies it, so scheduled AI runs follow day types. Tests: two day-type tours select their own run per weekday; a night-only line is absent at noon and present after midnight. Open in [M-0155](../src/roadmap/phase-16/M-0155.md): holidays, chrono variant dates, passenger weights by day type, and the in-game check of a night line.
+
 **2026-12-01 — Board closeout 2 (`agent/board-closeout-2`, docs only)**
 
 - [x] 🟡 **M-0153: stop request latched from riders with one stop to go** (GAP-08, part of the milestone) — done 2026-12-01 in `7b945eb4` (on `integration`): `PAX_Exit<n>_Req` before the stop is latched into the stop request lamp, cleared when the front door opens, and not raised while the bus stands at a stop. Unit test `exit_flags` in `opts-game` and journey tests in `opts-sim-passengers`. Open in [M-0153](../src/roadmap/phase-16/M-0153.md), which stays In Progress: rear-door and baby-switch interlocks (script-driven, no host test), the in-game lamp check, and the rear button `door_haltewunsch_2` is not routed.
@@ -688,6 +691,7 @@ The agent should check these during P-001 audits:
 ---
 
 ## 📝 Changelog
+- `2026-12-01` — M-0155 done in `4cd96cd1` (`agent/m0155-circuits`): tour day types apply to scheduled traffic; recorded in Recently Done; holidays, chrono dates, passenger weights and the in-game night check stay open.
 - `2026-12-01` — M-0155 started (`agent/m0155-circuits`): the item moved from Backlog to In Progress; the card status, the phase page, [ROADMAP.md](../../ROADMAP.md) and its book copy say in progress.
 - `2026-12-01` — Board completion (`agent/board-completion`, docs only): ISS-007 and ISS-008 recorded done in `23568fea` (on `integration`); ISS-009 kept partly done (helper only, `place_on_track` end to end untested). Register rows updated; no code changed.
 - `2026-12-01` — Texture chain and bump maps recorded (`agent/board-completion`, docs only): ISS-100 and ISS-101 partly done in `dfc7c169` (on `integration`): the chain and report-once rule, the bump-map binding, and the OMSI-rule versus OPTS-superset question (owner decision). Open: the in-game bump-map look and the in-game OMSI fallback test. Both stay `[~]`.
