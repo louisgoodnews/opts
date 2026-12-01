@@ -40,6 +40,11 @@ impl ContentLoader<'_> {
         let mut material = self.configure_slot_material(&base, over, res.tex, res.blended_by_map);
         let glass_material = Self::build_glass_material(&mut material, res.glass_tex);
         let (light_variable, light_image) = self.apply_lightmap_nightmap(&mut material, over, ctx);
+        self.apply_bump_map(
+            &mut material,
+            over.and_then(|o| o.bump_map.as_deref()),
+            ctx.tex_dirs,
+        );
         if sentinel {
             material = crate::texture_sentinel::sentinel_material();
         }

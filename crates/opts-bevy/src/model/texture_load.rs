@@ -11,6 +11,7 @@ use crate::texture::load_bevy_image;
 use super::cache::ContentLoader;
 use super::season_refresh;
 
+mod bump;
 mod clamped;
 
 /// `load_bevy_image` under the `tex.decode` stream-trace span (M-0089).
@@ -69,9 +70,17 @@ impl ContentLoader<'_> {
         search
     }
 
-    /// The file a texture name resolves to under the cover state `snow`. Materials often name a
-    /// texture by an extension that does not exist on disk (`textures.md`): the same stem with the
-    /// other image extensions is tried next, then a same-named file elsewhere in the install.
+    /// The file a texture name resolves to under the cover state `snow`.
+    ///
+    /// The order is the exact name, then the same stem with `dds`, `bmp`, `tga`, `png` and `jpg`
+    /// (each in every folder before the next extension), then a same-named file elsewhere in the
+    /// install (`find_by_name`, which is not limited to the texture folders). Every step stays
+    /// inside the install root: a `..` that climbs above it is not found.
+    ///
+    /// Against `textures.md` (ISS-100): the only fallback the spec records for OMSI is `.bmp` to
+    /// `.dds` (T204, not re-tested). The `tga`, `png`, `jpg` steps and the name search are an OPTS
+    /// superset, not verified as OMSI behaviour; they stay until the owner decides otherwise
+    /// (ISS-100 decision (c)).
     fn find_texture(&self, name: &str, dirs: &[PathBuf], snow: bool) -> Option<PathBuf> {
         let search = self.search_dirs(dirs, snow);
         let stem = name.rsplit_once('.').map_or(name, |(s, _)| s);
@@ -147,9 +156,14 @@ impl ContentLoader<'_> {
                 return None;
             }
             let searched = self.search_dirs(dirs, snow).len();
-            self.fail(format!(
-                "texture not found: {name} (searched {searched} folders)"
-            ));
+            let message = format!("texture not found: {name} (searched {searched} folders)");
+            // Logged once per name; every miss still counts as a failure (the missing-texture
+            // sentinel reads the failure count).
+            if self.cache.reported_missing.insert(name.to_lowercase()) {
+                self.fail(message);
+            } else {
+                self.cache.stats.failures.push(message);
+            }
             return None;
         };
         self.note_moisture(name, &path);

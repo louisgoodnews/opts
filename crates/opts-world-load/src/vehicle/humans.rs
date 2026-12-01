@@ -54,6 +54,7 @@ pub(crate) fn load_human_parts(
                 light_map: None,
                 free_texture: None,
                 night_map: None,
+                bump_map: None,
             })
             .collect();
         let mut loader = ContentLoader {

@@ -43,6 +43,7 @@ fn street_sign_plate_keeps_its_texture_and_the_text_quad_gets_the_override() {
                     light_map: None,
                     free_texture: None,
                     night_map: None,
+                    bump_map: None,
                 })
                 .collect();
             let palette = &models[0].materials;

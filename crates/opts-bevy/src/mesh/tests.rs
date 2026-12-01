@@ -98,6 +98,7 @@ Frame Text {\n\
             light_map: None,
             free_texture: None,
             night_map: None,
+            bump_map: None,
         }];
         let palette = &models[0].materials;
         assert!(crate::model::find_override(palette, 0, &over).is_none());
@@ -125,6 +126,7 @@ Frame Text {\n\
             light_map: None,
             free_texture: None,
             night_map: None,
+            bump_map: None,
         }];
         let palette = &models[0].materials;
         assert!(crate::model::find_override(palette, 0, &over).is_none());
