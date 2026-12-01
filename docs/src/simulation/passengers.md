@@ -27,6 +27,7 @@ A bus that stands at a bus stop gets passengers: people appear beside the stop, 
 | :--- | :--- |
 | `humans_count` | passengers inside |
 | `PAX_Entry<n>_Req`, `PAX_Exit<n>_Req` | somebody waits at the door (entries also while people stand at the door) |
+| `PAX_Exit<n>_Req` (stop request, M-0153) | a rider with one stop to ride wants exit `n` while the bus is moving; the scripts latch it into `haltewunsch` (lamp `haltewunschlampe`), cleared when the front door opens. Not raised while the bus stands at a stop. |
 | `GetTicketName(i)`, `GetTicketValue(i)` | the map's pack (the name with `@` as a line break, the price) |
 | `GiveChangeCoin(i)` | coin `i` of the map's money system is logged (`change_given`); the cash desk that uses it is open |
 | `GetHumanCountOnSeat`, `GetHumanCountOnPathLink` | people on the n-th `[passpos]` and on the n-th link of `paths.cfg` (the scripts use them for the folding seats and the door light barriers: a person in the doorway holds the door) |

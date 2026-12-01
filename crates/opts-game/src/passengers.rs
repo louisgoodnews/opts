@@ -44,6 +44,7 @@ mod draw;
 mod feed;
 mod protocol;
 mod rig;
+mod stop_flags;
 mod system;
 mod weight;
 pub(crate) use weight::PassengerCountOverride;
