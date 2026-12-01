@@ -49,3 +49,6 @@ file stays, with its status updated and a link to the new one).
 | [0021](0021-iss002-headless-firefox.md) | 2026-12-01 | The ISS-002 browser check uses headless Firefox, not Playwright | decided |
 | [0022](0022-logger-accepts-directive-lists.md) | 2026-12-01 | The logger accepts per-target directive lists; the ISS-002 check asserts its level took effect | decided |
 | [0023](0023-depot-places-read-not-wired.md) | 2026-12-01 | Depot places are read from [depot] objects but do not drive wash or tanking yet | decided |
+| [0024](0024-accept-goldens-for-disabled-label-fix.md) | 2026-12-01 | The disabled text-label fix may update every golden it changes, once each diff is shown to be only that change | decided |
+| [0025](0025-golden-harness-pins-the-clock.md) | 2026-12-01 | The golden harness pins the clock; plan goldens are not regenerated for the clock | decided |
+| [0026](0026-iss010-closed-known-failures-tracked.md) | 2026-12-01 | ISS-010 is closed; the known gate failures stay on their own items | decided |
