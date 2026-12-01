@@ -6,6 +6,7 @@ use opts_sim_passengers::passengers::*;
 mod boarding;
 mod crowds;
 mod journey;
+mod run_stops;
 mod trailer;
 
 fn paths() -> Paths {

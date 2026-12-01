@@ -96,6 +96,7 @@ builds, gates, merge flow, board updates, attribution) are in
 _Work actively being executed in the current session._
 
 - [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`: the stop request is latched from riders with one stop to go (`PAX_Exit<n>_Req` before the stop, met at the stop); rear-door interlocks and the in-game check open. [M-0153](../src/roadmap/phase-16/M-0153.md).
+- [~] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14) — started 2026-12-01 on `agent/m0154-alighting`: a rider on a timetable run gets off at a later stop of the run (coupled to the run's stop index); free drives and the last stop keep the ride length; in-game check open. [M-0154](../src/roadmap/phase-16/M-0154.md).
 - [~] 🟡 **M-0157 Breakdowns, failures and repair** — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice electrics on `agent/m0157-breakdowns`; in-game check (acceptance 3) open. [M-0157](../src/roadmap/phase-16/M-0157.md).
 
 > ⚠️ WIP is 2 items of one milestone (target ≤ 1): M-0141 with M-0100. M-0144 phase B (trees in the wind) was requested and finished on 2026-10-26. The Steam library detection (M-0062) was requested and finished on 2026-10-25. The five items listed here since the critical review of 2026-10-11 were reconciled on 2026-10-25: M-0047 was done (2026-10-12); M-0049, M-0050, M-0038 and M-0045 are paused in Backlog (no commits since 2026-10-10 … 10-17).
@@ -221,7 +222,6 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 - [~] 🟠 **M-0152 Free-drive boarding rule** — rule decided 2026-11-22; done 2026-11-22 on `agent/free-drive` (rule, commit 7e465ce7) and `agent/free-drive-rig` (boarding-path tests); in-game check (acceptance 3) open; kept in progress until it is done. Research 2026-11-22 (report section 5.2): the 2026-11-18 parity matrix row GAP-01 is stale (it says free drive boards nobody); the matrix is not edited; GAP-01 is partly closed, not closed.
 - [ ] 🟡 **M-0156 Cash desk and change** (GAP-06). Research 2026-11-22 (RG-12, [ISS-053](issues/ISS-053-stop-dependent-fares.md)): fare computation from the stop is proposed for this scope; owner decision.
 - [ ] 🟡 **M-0155 Timetable circuits by day type and night** (GAP-07).
-- [ ] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14).
 - [ ] 🟡 **M-0159 Passenger greetings and voices** (GAP-16).
 - [ ] 🟡 **M-0158 Depot wash and tanking** (GAP-19).
 
@@ -916,3 +916,4 @@ The agent should check these during P-001 audits:
 - `2026-11-25` — M-0103 near-vehicle scripts: design written into the milestone (hook `agent/step/accel.rs`, per-frame script acceleration for listed vehicles within 150 m, budget room needed in `opts-game` and `opts-traffic`). Not built; waiting for the budget route and a game-run slot.
 - `2026-11-25` — M-0103 near-vehicle scripts wired (no budget raises; crate splits first). Listed ordinary road vehicles get a script at spawn, and within 150 m their script sets the acceleration. Verified: opts-game 888 tests, opts-traffic (lane_change_statistics failure is M-0111's, unchanged). Open: the timed in-game run (criterion 1) under the game lock.
 - `2026-12-01` — M-0153 started (`agent/m0153-stop-request`): the item moved from Backlog to In Progress; the card status, the phase page, [ROADMAP.md](../../ROADMAP.md) and its book copy say in progress.
+- `2026-12-01` — M-0154 started (`agent/m0154-alighting`): the item moved from Backlog to In Progress; the card status, the phase page, [ROADMAP.md](../../ROADMAP.md) and its book copy say in progress.

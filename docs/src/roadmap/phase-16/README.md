@@ -53,8 +53,8 @@ Ranked by the parity gap rank (GAP number). Earlier rows first.
   - [ ] Circuit selection from `TTData` by day type and time; night lines only at night.
 - [~] **🛑 Stop request and stop-door interlocks** — [M-0153](M-0153.md) (GAP-08)
   - [ ] Stop request light and button; rear-door and baby-switch behaviour from the scripts, tested. In progress 2026-12-01 on `agent/m0153-stop-request`: the request is latched from riders; in-game check open.
-- [ ] **🗺️ Alighting on the real stop sequence** — [M-0154](M-0154.md) (GAP-14)
-  - [ ] Passengers alight at their stop, coupled to `bus.set_stop`.
+- [~] **🗺️ Alighting on the real stop sequence** — [M-0154](M-0154.md) (GAP-14)
+  - [~] Passengers on a timetable run alight at a later stop of the run, coupled to the run's stop index (`bus.set_stop`); free drives keep the ride length. Three-stop tests in `opts-sim-passengers`. In progress 2026-12-01 on `agent/m0154-alighting`; in-game check open.
 - [ ] **🔊 Passenger greetings and voices** — [M-0159](M-0159.md) (GAP-16)
   - [ ] Greeting on boarding, voice per ticket pack, through the audio system.
 - [ ] **🧽 Depot wash and tanking** — [M-0158](M-0158.md) (GAP-19)
