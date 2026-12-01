@@ -17,12 +17,6 @@ ignore = [
   { id = "RUSTSEC-2026-0371", reason = "zbus_names 4.3.4 is unmaintained; only via ashpd 0.11 (rfd); upstream zbus 6 migration" },
   { id = "RUSTSEC-2026-0370", reason = "zvariant 5.15.0 is unmaintained; only via zbus 5 (ashpd, rfd); upstream zbus 6 migration" },
   { id = "RUSTSEC-2026-0372", reason = "zvariant_derive 5.15.0 is unmaintained; only via zbus 5 (ashpd, rfd); upstream zbus 6 migration" },
-  # Vulnerability in the bundled SQLite of rusqlite 0.31 (libsqlite3-sys 0.28). The fix needs a
-  # rusqlite migration to 0.39+ (breaking API changes in opts-catalogue, opts-settings-io and
-  # opts-game). Exposure is local only: a crafted database with a sibling -wal file that a less
-  # trusted party wrote; the game opens only its own catalogue and settings databases.
-  # Open follow-up: migrate rusqlite, then remove this entry.
-  { id = "RUSTSEC-2026-0459", reason = "libsqlite3-sys 0.28 via rusqlite 0.31; breaking rusqlite migration needed; local-only exposure (see comment above)" },
 ]
 
 [licenses]
