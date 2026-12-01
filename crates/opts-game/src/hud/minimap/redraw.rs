@@ -17,6 +17,7 @@ use view::choose_view;
 
 pub use avoid::avoid_viewpoint_panel;
 pub use caption::update_caption;
+pub(in crate::hud::minimap) use inputs::bus_overlay;
 
 /// What the map is centred on and the markers on it, in OMSI metres.
 #[derive(Debug, Clone, Default)]
@@ -38,12 +39,13 @@ fn overlay_layers(
         Option<&crate::hud::route_path::PlayerRoutePath>,
         Option<&crate::hud::route_path::ScheduledVehicles>,
     ),
-    (pose, (centre, min_chord)): (Option<(DVec2, f32)>, (DVec2, f64)),
-) -> (RouteOverlay, Vec<MapLine>) {
+    (pose, (centre, min_chord, radius_m)): (Option<(DVec2, f32)>, (DVec2, f64, f64)),
+) -> (RouteOverlay, Vec<MapLine>, Vec<(Vec2, f32)>) {
     let course = follow_course(state, traffic.map(|t| t.lane_graph()), route, pose);
     (
         route_overlay(route, scheduled, centre, min_chord),
         course_overlay(&course, centre, min_chord),
+        bus_overlay(scheduled, centre, radius_m),
     )
 }
 
@@ -89,9 +91,9 @@ pub fn redraw(
     let markers = marker_pixels(&scene.markers, centre);
     let pose = (
         has_player.then_some((centre, scene.heading)),
-        (centre, min_chord),
+        (centre, min_chord, f64::from(view.radius_m)),
     );
-    let ((route_lines, route_stops, scheduled_px), course_px) = overlay_layers(
+    let ((route_lines, route_stops, scheduled_px), course_px, buses_px) = overlay_layers(
         &mut state,
         (
             sources.traffic.as_deref(),
@@ -109,6 +111,7 @@ pub fn redraw(
                 lines: &route_lines,
                 stops: &route_stops,
                 vehicles: &scheduled_px,
+                buses: &buses_px,
             },
             MapCourse {
                 lines: &course_px,

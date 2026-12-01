@@ -7,6 +7,7 @@
 //! and reported live by `hud.state`).
 
 use opts_minimap_zoom_canvas::canvas;
+mod bus;
 mod lines;
 mod render;
 mod shapes;
@@ -73,8 +74,11 @@ pub struct MapRoute<'a> {
     pub lines: &'a [MapLine],
     /// The stops of the run still ahead.
     pub stops: &'a [(Vec2, bool)],
-    /// The scheduled vehicles on the road: position and compass heading.
+    /// The scheduled vehicles on the road (trains): position and compass heading, drawn as arrows.
     pub vehicles: &'a [(Vec2, f32)],
+    /// The scheduled AI buses on the road: position and compass heading, drawn as dots with an
+    /// arrow inside (under the markers).
+    pub buses: &'a [(Vec2, f32)],
 }
 
 /// The timetable course of the player (M-0105): the chords of its resolved lanes, in their own

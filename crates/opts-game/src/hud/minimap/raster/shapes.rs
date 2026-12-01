@@ -1,4 +1,4 @@
-//! Filled triangles, rings and the vehicle arrow of the mini map.
+//! Filled triangles, discs, rings and the vehicle arrow of the mini map.
 
 use bevy::math::Vec2;
 
@@ -38,6 +38,18 @@ pub(super) fn draw_ring(canvas: &mut Canvas, c: Vec2, radius: f32, width: f32, c
             let q = Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
             let d = (q.distance(c) - radius).abs();
             canvas.blend(x, y, color, width / 2.0 + 0.5 - d);
+        }
+    }
+}
+
+/// Fills a disc (anti-aliased by the distance to its edge).
+pub(super) fn fill_disc(canvas: &mut Canvas, c: Vec2, radius: f32, color: [u8; 4]) {
+    let r = radius + 1.0;
+    let size = canvas.size as f32;
+    for y in (c.y - r).floor().max(0.0) as i32..=(c.y + r).ceil().min(size - 1.0) as i32 {
+        for x in (c.x - r).floor().max(0.0) as i32..=(c.x + r).ceil().min(size - 1.0) as i32 {
+            let q = Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
+            canvas.blend(x, y, color, radius + 0.5 - q.distance(c));
         }
     }
 }

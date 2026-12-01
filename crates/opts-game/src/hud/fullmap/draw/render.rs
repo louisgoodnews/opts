@@ -75,6 +75,7 @@ pub(super) fn draw_scene(
             lines: &route_lines,
             stops: &route_stops,
             vehicles: &scheduled_px,
+            buses: &[],
         },
         &drawn_markers,
         colors,
