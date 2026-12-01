@@ -1,0 +1,132 @@
+# Working rules for agents and humans
+
+This file is read by Claude Code at the start of every session, and by people
+before they touch the repository. Each rule gives its reason. The Definition of
+Ready and Definition of Done live in [docs/dev/BOARD.md](docs/dev/BOARD.md);
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full setup. If a rule here and one of
+those documents disagree, the disagreement is a defect: fix both in the same change.
+
+## 1. Work stations
+
+- Work in your own worktree on an `agent/<topic>` branch:
+  `scripts/agent-worktree.sh <topic> [base]`. Never edit or build in the main
+  checkout, and never check out a branch another worktree holds.
+  *Why:* on 2026-10-11 two sessions shared one tree and one committed the other's
+  unfinished hunks (`7f24124`, which did not compile).
+- **Never run `git stash`.** The stash list is shared by every worktree of the repo.
+  Commit work in progress on your branch; if an old stash must be applied, use its
+  commit hash, never `stash@{n}`.
+  *Why:* on 2026-10-17 one agent's `git stash pop` took another agent's stash.
+- Commit only the files your session changed. Check `git status` and
+  `git diff --cached` before committing.
+- When the work is done, hand the branch back. Remove the worktree afterwards
+  (`git worktree remove ../opts-wt-<topic>`), then touch the crate sources of the
+  remaining worktrees (see section 4).
+
+## 2. Merge and push
+
+- Agents do not push, and do not merge into `integration` or `master`, unless the
+  user asks for that step in so many words.
+- The flow is: the agent branch is merged into `integration`; `master` is then
+  fast-forwarded. Fast-forwards skip the commit hook, so run the gate first (section 4).
+  *Source:* [BOARD.md](docs/dev/BOARD.md) (fast-forward note) and CONTRIBUTING.md (hand back the branch).
+
+## 3. Scratch files, not `/tmp`
+
+- Never write scratch files, logs, screenshots or build outputs to `/tmp`. It is a
+  16 GB tmpfs; when it fills, the session dies.
+  Use `/home/louisgoodnews/nvme2n1/Dokumente/opts-scratch/work` (create subfolders below it).
+- Tests that need a temporary directory use `env!("CARGO_TARGET_TMPDIR")` with
+  `tempfile::tempdir_in(...)`, never the system temp folder.
+  *Source:* `crates/opts-benchmark/tests/*`, [crate-split-theme.md](docs/dev/crate-split-theme.md).
+
+## 4. Builds, gates and the commit hook
+
+- **Builds run one at a time.** Every `cargo` call goes through the lock wrapper
+  `cargo-seq.sh` (not tracked in git; locate it with `command -v cargo-seq.sh`).
+  Anything else that builds goes through `seq-run.sh`, for example
+  `seq-run.sh bash scripts/local-ci.sh`. Never run two Rust builds in parallel.
+  *Why:* on 2026-10-26 five parallel builds powered the machine off.
+- When another session (the rustrim project) is active, also follow its locks:
+  `cargo-lowmem.sh`, `heavy.lock` for builds and `game.lock` for game runs; message
+  that session before and after a build or a game run.
+- **Full test gate:** `cargo test --workspace --all-features --no-fail-fast`. Use
+  `--no-fail-fast` so every failing binary is listed. Structure, Clippy, rustdoc,
+  link and roadmap checks do not run tests; they are not evidence that tests pass.
+  `./scripts/local-ci.sh` runs the set of checks.
+  *Why:* master was called green for hours while about 34 tests failed.
+- A fix needs a test that fails on the parent commit of the fix; record the
+  failure and its assertion text in the commit body or work item (BOARD DoD 10, ISS-022).
+- **Never bypass the pre-commit hook** (no `--no-verify`, no other workaround).
+  If a gate is skipped for a real reason, log the reason in the commit body and run
+  the skipped gates by hand (BOARD DoD 11, ISS-023). CI always runs the tests.
+- Shared target directories hold test binaries built in another worktree, with that
+  worktree's `CARGO_MANIFEST_DIR`. After removing a worktree, run
+  `find crates -name '*.rs' -exec touch {} +` in the remaining ones before the test run,
+  or tests fail with NotFound on fixtures that exist.
+  *Why:* the failures look random and are not in the code (2026-10-25).
+
+## 5. Verify agent reports
+
+- A report that says "tests pass" is not proof. Before merging an agent branch,
+  run the full gate in its worktree and read the exit code yourself.
+- An idle or "waiting on background work" notice is not progress. Check the
+  worktree (`git -C <wt> status`); stop the agent if nothing changes.
+- Merge committed work only.
+  *Why:* on the M-0049 branch the test logs were empty and its tests had never run.
+
+## 6. Board and roadmap
+
+- Update the bookkeeping on the same branch **at the start** and **at completion**:
+  - [docs/dev/BOARD.md](docs/dev/BOARD.md): the item's `[ ]` / `[~]` / `[x]` line and a short note;
+  - the milestone file's `Status` line and checkboxes;
+  - the phase page (`docs/src/roadmap/phase-N/README.md`);
+  - `ROADMAP.md`, then `python3 scripts/gen_roadmap_copy.py` for the book copy;
+  - the status column of the field report row, when the item traces to one.
+- A `[x]` board line cites a commit hash that `git` resolves.
+  `scripts/roadmap_audit.py --check` fails a `[x]` line without one.
+  *Why:* drift between the board and the milestone files is a bug (2026-10-18, ISS-025).
+
+## 7. Attribution
+
+- Commit messages and pull request descriptions carry **no AI attribution and no
+  model names**: no `Co-Authored-By` lines for a model, no "Generated with" footers.
+  *Source:* the project's team rule.
+- Commit message format: `<type>(<scope>): <desc> (M-NNNN)` (BOARD DoD 8).
+
+## 8. Clean-room OMSI
+
+- The policy is [ADR-0002](docs/src/adr/0002-clean-room-policy.md). Do not decompile,
+  disassemble or reverse-engineer `OMSI.exe` or any of its binaries, and do not run
+  `strings` on the game executable.
+- Do not copy code from GPL projects, OMSI text, or OMSI assets (`.o3d`, `.sco`,
+  `.dds`, map files) into the repository or into pull requests.
+- Docs first: when an OMSI format or behaviour is unclear, search `docs/src/`
+  (specs, `formats/**`) before guessing or running experiments. Record new findings
+  back into the docs.
+- The vehicle `.osc` scripts and const files in an OMSI installation may be read to
+  infer unit and logic. Report the result in your own words with file and line
+  pointers; never paste script code into the repository.
+  *Source:* CONTRIBUTING.md (legal section), memory notes of 2026-10-11 and 2026-10-19.
+
+## 9. Layers and crate boundaries
+
+- Dependencies follow the layers and the crate table in CONTRIBUTING.md (L0 logging,
+  L1 types, L2 engine-agnostic crates, L3 executables). `opts-omsi` and
+  `opts-model` never depend on each other.
+- Bevy is a dependency only of `opts-bevy`, `opts-gui` and `opts-game`
+  ([standards.md](docs/src/contributing/standards.md), crate rules).
+- `opts-core` is a temporary facade with no code of its own. Do not add any.
+- Source files are at most 150 lines of code and functions at most 80, checked by
+  `scripts/structure_audit.py` (standards 3.7).
+
+## 10. Docs are part of the change
+
+- A wrong comment or a stale doc is a defect, not a cleanup for later.
+- A moved or split code path must be grepped everywhere it is named before merging:
+  help tables, `include_str!` in tests, allow-lists and the audit ratchets
+  (`docs/dev/structure-known.txt`, `docs/dev/function-known.txt`).
+  *Why:* the M-0151 splits left about 30 failing tests.
+- Every public item has rustdoc, and each new module has `//!` documentation (BOARD DoD 4, 5).
+- The Definition of Ready and Definition of Done are in
+  [docs/dev/BOARD.md](docs/dev/BOARD.md). They are the completion bar for every work item.
