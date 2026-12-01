@@ -27,15 +27,21 @@ pub(super) fn map_folder_name(raw: &str) -> Result<&str, String> {
     Err(format!("the map folder `{raw}` is not one folder name"))
 }
 
-/// Whether a `.bus` path names a place a save may point at. A relative path is always allowed
-/// (it is resolved below the installation). An absolute one must have no `..` and lie inside the
-/// save folder, or inside `maps` or `Vehicles` of the installation at `root`.
+/// Whether a `.bus` path names a place a save may point at. No path may contain a `..` segment.
+/// A relative path is then allowed (it is resolved below the installation). An absolute one must
+/// lie inside the save folder, or inside `maps` or `Vehicles` of the installation at `root`.
 #[must_use]
 pub(super) fn bus_path_allowed(saved: &Path, root: Option<&Path>) -> bool {
+    if saved.components().any(|c| c == Component::ParentDir) {
+        tracing::warn!(
+            saved = %saved.display(),
+            "save refused: a bus file path has a `..` segment"
+        );
+        return false;
+    }
     if !saved.is_absolute() {
         return true;
     }
-    let escapes = saved.components().any(|c| c == Component::ParentDir);
     let omsi = root
         .into_iter()
         .flat_map(|r| [r.join("maps"), r.join("Vehicles")]);
@@ -43,12 +49,56 @@ pub(super) fn bus_path_allowed(saved: &Path, root: Option<&Path>) -> bool {
         .into_iter()
         .chain(omsi)
         .any(|dir| saved.starts_with(dir));
-    let allowed = !escapes && inside;
-    if !allowed {
+    if !inside {
         tracing::warn!(
             saved = %saved.display(),
             "save refused: a bus file lies outside the save and OMSI folders"
         );
     }
-    allowed
+    inside
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_map_folder_must_be_one_plain_name() {
+        assert_eq!(map_folder_name("Spandau"), Ok("Spandau"));
+        for bad in ["", ".", "..", "../maps", "maps/../x", "a/b", "./x", "/etc"] {
+            assert!(map_folder_name(bad).is_err(), "{bad:?} must be refused");
+        }
+    }
+
+    #[test]
+    fn a_bus_path_with_a_parent_segment_is_refused_even_when_relative() {
+        let root = Path::new("/opt/omsi");
+        assert!(!bus_path_allowed(Path::new("../../etc/x.bus"), Some(root)));
+        assert!(!bus_path_allowed(
+            Path::new("/opt/omsi/maps/../../x.bus"),
+            Some(root)
+        ));
+        assert!(bus_path_allowed(
+            Path::new("Vehicles/Bus/bus.bus"),
+            Some(root)
+        ));
+    }
+
+    #[test]
+    fn an_absolute_bus_path_must_lie_inside_the_omsi_folders() {
+        let root = Path::new("/opt/omsi");
+        assert!(bus_path_allowed(
+            Path::new("/opt/omsi/Vehicles/Bus/bus.bus"),
+            Some(root)
+        ));
+        assert!(bus_path_allowed(
+            Path::new("/opt/omsi/maps/x/bus.bus"),
+            Some(root)
+        ));
+        assert!(!bus_path_allowed(Path::new("/etc/passwd"), Some(root)));
+        assert!(!bus_path_allowed(
+            Path::new("/opt/omsi-evil/x.bus"),
+            Some(root)
+        ));
+    }
 }

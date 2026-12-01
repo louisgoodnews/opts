@@ -1,10 +1,16 @@
 //! Track placement of the player's tram and its route choice at the points.
 
 use bevy::prelude::*;
+use opts_sim::pedestrian::{LaneId, PedestrianNet};
 use opts_sim::rail::{Branch, Train};
 
 use super::player::RailPlayer;
 use super::{RailNetwork, SWITCH_REACH_M};
+
+/// The track heading at arc length `s` of `lane`; `None` when the lane is not in the network.
+fn track_heading(net: &PedestrianNet, lane: LaneId, s: f32) -> Option<f32> {
+    net.lane(lane).map(|l| l.at(s).1)
+}
 
 /// Puts a rail vehicle that has no train yet on the nearest track; gives up (it stays a road
 /// vehicle) when none is near. Returns false when the vehicle is not on a track this frame.
@@ -19,8 +25,14 @@ pub(super) fn place_on_track(
     let p = Vec3::new(ch.position.x, ch.position.y, ch.elevation_z);
     match net.0.nearest(p, rail.snap_m) {
         Some((lane, s, dist)) => {
-            let l = net.0.lane(lane).expect("lane exists");
-            let (_, h) = l.at(s);
+            let Some(h) = track_heading(&net.0, lane, s) else {
+                tracing::error!(
+                    lane,
+                    "rail vehicle: the nearest track lane is not in the network; it stays a road vehicle"
+                );
+                rail.gave_up = true;
+                return false;
+            };
             let along = (h - ch.heading_rad).cos();
             let dir = if along >= 0.0 { 1 } else { -1 };
             tracing::info!(lane, s, dist, dir, "rail vehicle placed on the track");
@@ -74,5 +86,36 @@ pub(super) fn choose_branch(
                 .unwrap_or(0);
             train.branch = ahead.branches[(at + 1) % ahead.branches.len()];
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use opts_sim::pedestrian::{FootLane, Travel};
+
+    fn network_with_one_lane() -> PedestrianNet {
+        let lane = FootLane::new(
+            vec![Vec3::ZERO, Vec3::new(10.0, 0.0, 0.0)],
+            Travel::Both,
+            2.0,
+        )
+        .expect("a two-point lane");
+        let mut net = PedestrianNet::default();
+        net.insert_tile((0, 0), vec![lane]);
+        net
+    }
+
+    #[test]
+    fn the_heading_of_a_lane_in_the_network_is_found() {
+        let net = network_with_one_lane();
+        assert!(track_heading(&net, 0, 5.0).is_some());
+    }
+
+    #[test]
+    fn a_lane_missing_from_the_network_is_refused_without_a_panic() {
+        let net = network_with_one_lane();
+        assert_eq!(track_heading(&net, 99, 5.0), None);
+        assert_eq!(track_heading(&PedestrianNet::default(), 0, 0.0), None);
     }
 }
