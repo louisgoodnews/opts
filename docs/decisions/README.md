@@ -46,3 +46,4 @@ file stays, with its status updated and a link to the new one).
 | [0017](0017-settings-vehicle-tab-golden-update.md) | 2026-12-01 | The settings Vehicle tab is intended; its golden is updated | decided |
 | [0018](0018-disabled-reset-cue-restored.md) | 2026-12-01 | The disabled Reset cue is restored; the contrast fix stays | decided |
 | [0020](0020-m0159-voices-runtime-reference.md) | 2026-12-01 | Passenger greetings reference the user's own installed voice files at runtime | decided |
+| [0021](0021-iss002-headless-firefox.md) | 2026-12-01 | The ISS-002 browser check uses headless Firefox, not Playwright | decided |
