@@ -1,6 +1,6 @@
 //! Close-up views of the text-textured triangles of an object.
 
-use bevy::math::Vec3;
+use opts_bevy::bevy::math::Vec3;
 
 use super::{map_to_bevy, Bounds, Projection, View};
 

@@ -1,6 +1,6 @@
 //! Mask operations beyond the basic set: discs, dilation, bounding box and centroid.
 
-use bevy::math::Vec2;
+use opts_bevy::bevy::math::Vec2;
 
 use super::Mask;
 

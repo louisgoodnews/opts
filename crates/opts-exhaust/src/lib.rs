@@ -12,7 +12,7 @@
 
 use std::collections::HashMap;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 mod emit;
 mod nearest;
@@ -28,27 +28,75 @@ pub(crate) const PUFF_SIZE_M: f32 = 0.35;
 pub(crate) const DRIFT_M_PER_S: Vec3 = Vec3::new(0.0, 0.8, -0.6);
 
 /// One visible puff: its age and the point it left the outlet from.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct Puff {
     pub(crate) age: f32,
     pub(crate) origin: Vec3,
     pub(crate) drift: Vec3,
 }
 
+impl opts_bevy::bevy::ecs::component::Component for Puff {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::Table;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    fn clone_behavior() -> opts_bevy::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
 /// The carried fraction of each emitter (by entity) and the shared mesh and material of the puffs.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct ExhaustState {
     pub(crate) carry: HashMap<Entity, f32>,
     pub(crate) assets: Option<(Handle<Mesh>, Handle<StandardMaterial>)>,
 }
 
+impl opts_bevy::bevy::ecs::component::Component for ExhaustState {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy::bevy::ecs::component::ComponentCloneBehavior::Default
+    }
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for ExhaustState {}
+
 /// The exhaust settings of the session, copied in each frame by the game: whether the plume is
 /// drawn and the cap on the live puffs (`graphics.exhaust`, `graphics.exhaust_particles`).
-#[derive(Resource, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct ExhaustSettings {
     pub on: bool,
     pub cap: u32,
 }
+
+impl opts_bevy::bevy::ecs::component::Component for ExhaustSettings {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for ExhaustSettings {}
 
 impl Default for ExhaustSettings {
     fn default() -> Self {
@@ -59,8 +107,27 @@ impl Default for ExhaustSettings {
 /// The units behind each vehicle, front to rear, by its entity (its articulated chain's segments,
 /// else a rail consist's followers; ISS-038). The game fills it each frame; the outlet is the
 /// rear-most of them that has an emitter.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct RearUnits(pub HashMap<Entity, Vec<Entity>>);
+
+impl opts_bevy::bevy::ecs::component::Component for RearUnits {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy::bevy::ecs::component::ComponentCloneBehavior::Default
+    }
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for RearUnits {}
 
 /// Where a puff of age `age` is: it rises and drifts back with the wind direction `drift`.
 #[must_use]

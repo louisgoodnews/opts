@@ -5,7 +5,7 @@
 | **Issue** | ISS-127 (follow-up of ISS-126; owner decisions of 2026-11-27 and the facade decisions recorded below). ISS-126 is not changed by this issue |
 | **Severity** | major (architecture: 25 crates declare `bevy` directly against rule 4 of the crate graph) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress. Stage 0 done 2026-11-30 (owner chose option (a), decision 1 amended once). Stage 1 (the ten leaves) done on `agent/iss127-facade`, rebased on `integration` `63cd5bcf`. Gates: workspace tests 3425 passed, 1 failed (`opts-traffic` `lane_change_statistics`; `opts-traffic` does not reach any changed crate, so it is not caused by stage 1); clippy `-D warnings` clean; crate graph, structure, roadmap, OMSI and link checks pass. Stages 2 and 3 not started |
+| **Status** | in progress. Stage 0 done 2026-11-30 (owner chose option (a), decision 1 amended once). Stage 1 (the ten leaves) done on `agent/iss127-facade`, rebased on `integration` `63cd5bcf`. Gates: workspace tests 3425 passed, 1 failed (`opts-traffic` `lane_change_statistics`; `opts-traffic` does not reach any changed crate, so it is not caused by stage 1); clippy `-D warnings` clean; crate graph, structure, roadmap, OMSI and link checks pass. Stage 2, first half done on `agent/iss127-stage2` (from `integration` `f5a975bb`): the seven L3 crates `opts-app-args`, `opts-attachments`, `opts-benchmark`, `opts-catalogue-service`, `opts-consist-plan`, `opts-exhaust`, `opts-new-game-types` no longer declare `bevy`. Stage 3 (the other eight crates) not started |
 
 ## Owner decisions (binding)
 
@@ -106,6 +106,17 @@ through the sequential lock (`cargo-seq.sh`).
 2. **Layer 2, the rest (3 crates after stage 1):** `opts-consist-plan`, `opts-vehicle-script-texture`,
    `opts-world-stats`. (`opts-audio`, `opts-light-quality` and `opts-spatial-zones` were moved to stage 1,
    by the owner's stage 1 list of 2026-11-30.) After stage 1, 15 non-exempt crates still declare `bevy`.
+   **Stage 2, first half (in progress, branch `agent/iss127-stage2`):** the seven L3 crates
+   `opts-app-args`, `opts-attachments`, `opts-benchmark`, `opts-catalogue-service`, `opts-consist-plan`,
+   `opts-exhaust`, `opts-new-game-types` import Bevy through `opts-bevy` (not `opts-bevy-core`: none of them
+   is in the closure of `opts-bevy`, checked with `cargo metadata`). `opts-bevy` re-exports the resource
+   marker helper (`pub use opts_bevy_core::resource_marker`) so the hand-written resource impls reach it.
+   The derives are manual impls. The `SystemParam` derive of `opts-exhaust` (`ExhaustInputs`,
+   `ExhaustAssets`) became tuple type aliases of system parameters, destructured in `update_exhaust`
+   (the derive needs a direct `bevy` declaration; clippy's argument limit forced the grouping).
+   `opts-new-game-types` moved its three hand-written Bevy impls to `src/types/ecs.rs` (file size ratchet).
+   Derives removed: `Component` on `Puff`, `NewGameScreenRoot`; `Resource` on `AppArgs`, `CatalogueService`,
+   `ExhaustState`, `ExhaustSettings`, `RearUnits`, `GameCatalogue`, `NewGameSetup`, `Today`.
 3. **Layer 3 (12 crates):** `opts-app-args`, `opts-attachments`, `opts-benchmark`,
    `opts-catalogue-service`, `opts-exhaust`, `opts-new-game-types`, `opts-notification`,
    `opts-pause-report`, `opts-shell-calendar`, `opts-shell-dialog`, `opts-shell-nav`, `opts-world-load`.

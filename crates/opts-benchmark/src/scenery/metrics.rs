@@ -1,6 +1,6 @@
 //! Two-colour matting, expected masks and the per-view metrics.
 
-use bevy::math::Vec2;
+use opts_bevy::bevy::math::Vec2;
 
 use super::expected::{ExpectedTri, Placement};
 use super::framing::{map_to_bevy, View, IMAGE_SIZE};

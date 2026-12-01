@@ -4,11 +4,11 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use bevy::camera::{
+use opts_bevy::bevy::camera::{
     OrthographicProjection, PerspectiveProjection, Projection as BevyProjection, ScalingMode,
 };
-use bevy::prelude::*;
-use bevy::render::gpu_readback::{Readback, ReadbackComplete};
+use opts_bevy::bevy::prelude::*;
+use opts_bevy::bevy::render::gpu_readback::{Readback, ReadbackComplete};
 
 use super::framing::{Projection, View, IMAGE_SIZE};
 

@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 use std::time::Instant;
 
-use bevy::math::Vec3;
+use opts_bevy::bevy::math::Vec3;
 use opts_game::in_game::omsi_world::WorldStats;
 
 use super::capture::ViewPixels;

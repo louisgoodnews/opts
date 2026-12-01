@@ -51,7 +51,7 @@ fn changed_share_sees_moved_glyphs_and_ignores_empty_background() {
 #[test]
 fn back_faces_are_not_expected_and_billboards_are_two_sided() {
     use super::super::expected::TriFlags;
-    use bevy::math::Vec3;
+    use opts_bevy::bevy::math::Vec3;
     let view = super::super::framing::top_view(&super::super::framing::Bounds {
         min: Vec3::new(-2.0, -2.0, 0.0),
         max: Vec3::new(2.0, 2.0, 1.0),

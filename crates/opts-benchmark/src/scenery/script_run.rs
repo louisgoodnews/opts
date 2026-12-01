@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 use std::time::Instant;
 
 use anyhow::{anyhow, Result};
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::scenery_runtime::{SceneryLight, SceneryLightMap};
 use opts_bevy::{
     advance_scenery, SceneryClock, SceneryLodMode, SceneryMeshRule, SceneryObjectRuntime,

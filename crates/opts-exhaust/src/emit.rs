@@ -1,8 +1,7 @@
 //! The exhaust system: ages and moves the puffs, picks the emitters nearest the camera and spawns
 //! their puffs each frame. Driven by [`update_exhaust`]; the choice and the fade are in `nearest`.
 
-use bevy::ecs::system::SystemParam;
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::vehicle::ExhaustOutlet;
 use opts_bevy::{MainCamera, SessionEnvironment};
 use opts_sim::exhaust::{puffs_to_spawn, PUFF_LIFETIME_S};
@@ -13,59 +12,54 @@ use crate::{
 };
 
 /// The read-only inputs of the exhaust: the frame time, the settings, the session weather, the
-/// camera and the units behind each vehicle.
-#[derive(SystemParam)]
-pub struct ExhaustInputs<'w, 's> {
-    time: Res<'w, Time>,
-    settings: Res<'w, ExhaustSettings>,
-    env: Res<'w, SessionEnvironment>,
-    cameras: Query<'w, 's, &'static GlobalTransform, With<MainCamera>>,
-    rear: Res<'w, RearUnits>,
-}
+/// camera and the units behind each vehicle. A tuple of system parameters (not a derived
+/// `SystemParam`, ISS-127 stage 2: the derive needs a direct `bevy` dependency).
+pub type ExhaustInputs<'w, 's> = (
+    Res<'w, Time>,
+    Res<'w, ExhaustSettings>,
+    Res<'w, SessionEnvironment>,
+    Query<'w, 's, &'static GlobalTransform, With<MainCamera>>,
+    Res<'w, RearUnits>,
+);
 
 /// The mesh and material stores the puffs are built from.
-#[derive(SystemParam)]
-pub struct ExhaustAssets<'w> {
-    meshes: ResMut<'w, Assets<Mesh>>,
-    materials: ResMut<'w, Assets<StandardMaterial>>,
-}
+pub type ExhaustAssets<'w> = (
+    ResMut<'w, Assets<Mesh>>,
+    ResMut<'w, Assets<StandardMaterial>>,
+);
 
 /// Ages, moves and removes the puffs, then emits the new ones of the emitters nearest the camera.
 pub fn update_exhaust(
     inputs: ExhaustInputs,
     mut state: ResMut<ExhaustState>,
-    mut assets: ExhaustAssets,
+    assets: ExhaustAssets,
     vehicles: Vehicles,
     units: Query<(&GlobalTransform, Option<&ExhaustOutlet>)>,
     mut puffs: Query<(Entity, &mut Puff, &mut Transform)>,
     mut commands: Commands,
 ) {
-    let dt = inputs.time.delta_secs();
+    let (time, settings, env, cameras, rear) = inputs;
+    let (mut meshes, mut materials) = assets;
+    let dt = time.delta_secs();
     let mut live = age_puffs(dt, &mut puffs, &mut commands);
-    if !inputs.settings.on {
+    if !settings.on {
         return;
     }
-    let Ok(camera) = inputs.cameras.single() else {
+    let Ok(camera) = cameras.single() else {
         return;
     };
-    let temp_c = inputs.env.conditions().temperature_c;
-    let emitters = emitters(
-        camera.translation(),
-        temp_c,
-        &vehicles,
-        &inputs.rear,
-        &units,
-    );
+    let temp_c = env.conditions().temperature_c;
+    let emitters = emitters(camera.translation(), temp_c, &vehicles, &rear, &units);
     state
         .carry
         .retain(|e, _| emitters.iter().any(|m| m.entity == *e));
     let (mesh, material) = state
         .assets
-        .get_or_insert_with(|| puff_assets(&mut assets.meshes, &mut assets.materials))
+        .get_or_insert_with(|| puff_assets(&mut meshes, &mut materials))
         .clone();
     for emitter in emitters {
         let carry = state.carry.get(&emitter.entity).copied().unwrap_or(0.0);
-        let (count, carry) = puffs_to_spawn(emitter.rate, dt, live, inputs.settings.cap, carry);
+        let (count, carry) = puffs_to_spawn(emitter.rate, dt, live, settings.cap, carry);
         state.carry.insert(emitter.entity, carry);
         live += count;
         for _ in 0..count {

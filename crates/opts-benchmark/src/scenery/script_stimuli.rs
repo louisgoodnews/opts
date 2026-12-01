@@ -3,7 +3,7 @@
 //! in which its bound value differs and test that the pixels of its region changed
 //! (`docs/src/architecture/scenery-benchmark.md`, Script-effect check, checks 2 and 3).
 
-use bevy::math::Vec3;
+use opts_bevy::bevy::math::Vec3;
 
 use super::framing::IMAGE_SIZE;
 use super::metrics::Matte;

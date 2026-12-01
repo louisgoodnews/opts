@@ -1,7 +1,7 @@
 //! The emitters of a frame: the vehicles that put out puffs (the player's, and the nearest others
 //! with an outlet), each with its outlet and its faded rate.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::vehicle::ExhaustOutlet;
 use opts_bevy::{ArticulatedSegment, PlayerVehicle, VehicleController};
 use opts_sim::exhaust::puff_rate_per_s;

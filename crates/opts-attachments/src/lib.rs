@@ -16,7 +16,7 @@ use opts_core::formats::map::{
     MapObjectInstance, MapSplineAttachment, MapSplineInstance, TileGrid,
 };
 
-use bevy::math::Vec3;
+use opts_bevy::bevy::math::Vec3;
 
 mod index;
 mod sites;

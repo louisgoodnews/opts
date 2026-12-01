@@ -13,7 +13,7 @@ fn sprite_discs(j: &Judge<'_>, si: usize, v: usize) -> Mask {
         let view = &j.views[v];
         if let Some(c) = view.project(l.pos) {
             let edge = view
-                .project(l.pos + bevy::math::Vec3::X * l.size_m)
+                .project(l.pos + opts_bevy::bevy::math::Vec3::X * l.size_m)
                 .unwrap_or(c);
             // `size_m` is the sprite's diameter.
             discs.add_disc(c, (edge - c).length() * 0.6 + 3.0);

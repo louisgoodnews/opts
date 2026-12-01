@@ -9,13 +9,13 @@ use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use anyhow::{anyhow, Result};
-use bevy::app::SubApps;
-use bevy::prelude::*;
-use bevy::render::render_resource::PollType;
-use bevy::render::renderer::RenderDevice;
-use bevy::render::RenderPlugin;
-use bevy::window::ExitCondition;
-use bevy::winit::WinitPlugin;
+use opts_bevy::bevy::app::SubApps;
+use opts_bevy::bevy::prelude::*;
+use opts_bevy::bevy::render::render_resource::PollType;
+use opts_bevy::bevy::render::renderer::RenderDevice;
+use opts_bevy::bevy::render::RenderPlugin;
+use opts_bevy::bevy::window::ExitCondition;
+use opts_bevy::bevy::winit::WinitPlugin;
 use opts_bevy::{OmsiInstall, SceneryClock, SceneryLodMode, SceneryRuntimeSettings};
 use opts_game::in_game::omsi_world::{
     begin_world_load, load_next_tile, OmsiSessionConfig, WorldLoadJob, WorldStats,

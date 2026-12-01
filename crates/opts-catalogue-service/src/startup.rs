@@ -4,7 +4,7 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_catalogue::{Catalogue, Staleness};
 use opts_gui::components::toast::ToastBuilder;
 

@@ -11,7 +11,7 @@
 
 use std::path::{Path, PathBuf};
 
-use bevy::prelude::Vec3;
+use opts_bevy::bevy::prelude::Vec3;
 use opts_core::formats::vehicles::BusManifest;
 
 /// One car of a train formation behind the head: the vehicle file and whether it is turned

@@ -16,7 +16,6 @@ workspace = true
 test-support = []
 
 [dependencies]
-bevy = { workspace = true }
 opts-app-args = { workspace = true }
 opts-bevy = { workspace = true }
 opts-catalogue = { workspace = true }

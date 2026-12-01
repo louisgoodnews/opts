@@ -1,7 +1,5 @@
 //! The date and time arithmetic of the planner: the plan's date, the steppers and today.
 
-use bevy::prelude::*;
-
 use opts_bevy::CalendarDate;
 
 use crate::types::NewGameSetup;
@@ -42,8 +40,27 @@ pub fn clamp_date(setup: &mut NewGameSetup) {
 }
 
 /// A fixed "today" for the map default date (screenshots and tests); `None` uses the wall clock.
-#[derive(Resource, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Today(pub Option<CalendarDate>);
+
+impl opts_bevy::bevy::ecs::component::Component for Today {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy::bevy::ecs::component::ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for Today {}
 
 impl Today {
     /// The date this resource stands for.
