@@ -515,7 +515,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [ ] Passengers alight at their stop, coupled to `bus.set_stop`.
 - [ ] **🔊 Passenger greetings and voices** — [M-0159](docs/src/roadmap/phase-16/M-0159.md) (GAP-16)
   - [ ] Greeting on boarding, voice per ticket pack, through the audio system.
-- [ ] **🧽 Depot wash and tanking** — [M-0158](docs/src/roadmap/phase-16/M-0158.md) (GAP-19)
+- [~] **🧽 Depot wash and tanking** — [M-0158](docs/src/roadmap/phase-16/M-0158.md) (GAP-19) — in progress on `agent/m0158-depot-wash`: the depot wash and timed tanking model; no depot place in the map data yet, so the key and protocol wiring wait for it.
   - [ ] Wash in a depot zone (`veh_wash`); tanking takes a modelled time at a depot or station.
 
 ---

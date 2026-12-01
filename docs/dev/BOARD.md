@@ -1,6 +1,6 @@
 # 🗂️ OPTS Development Board
 
-_Last updated: 2026-12-01 by Agent (board completion, `agent/board-completion`, docs only; see the changelog). Before that, 2026-11-30 by Agent (records scope, `agent/iss025-scope`, docs only; see the changelog). Before that, 2026-11-30 by Agent (board sync batch, `agent/board-sync-batch`, docs only; see the changelog). Before that, 2026-11-29 by Agent (ISS-126 close-out status, `agent/iss126-closeout`, docs only; see the changelog). Before that, 2026-11-29 by Agent (ISS-109 and ISS-126 status, `agent/board-iss109-126`, docs only). Before that, 2026-11-24 by Agent (board sync, `agent/board-sync-today`): master at `fa9ca6d0` after the merges of `agent/m0123-feedback` (`438d4d2c`), `agent/gui-keyboard-flaky` (`706e25d5`) and `agent/m0122-run` (`84f608d4`); `docs/priority-list.md` added. Earlier 2026-11-24 work is in the changelog._
+_Last updated: 2026-12-01 by Agent (M-0158 started, `agent/m0158-depot-wash`; M-0158 moved from Backlog to In Progress; before that, board completion, `agent/board-completion`, docs only; see the changelog). Before that, 2026-11-30 by Agent (records scope, `agent/iss025-scope`, docs only; see the changelog). Before that, 2026-11-30 by Agent (board sync batch, `agent/board-sync-batch`, docs only; see the changelog). Before that, 2026-11-29 by Agent (ISS-126 close-out status, `agent/iss126-closeout`, docs only; see the changelog). Before that, 2026-11-29 by Agent (ISS-109 and ISS-126 status, `agent/board-iss109-126`, docs only). Before that, 2026-11-24 by Agent (board sync, `agent/board-sync-today`): master at `fa9ca6d0` after the merges of `agent/m0123-feedback` (`438d4d2c`), `agent/gui-keyboard-flaky` (`706e25d5`) and `agent/m0122-run` (`84f608d4`); `docs/priority-list.md` added. Earlier 2026-11-24 work is in the changelog._
 
 ---
 
@@ -97,6 +97,7 @@ _Work actively being executed in the current session._
 
 - [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`: the stop request is latched from riders with one stop to go (`PAX_Exit<n>_Req` before the stop, met at the stop); rear-door interlocks and the in-game check open. [M-0153](../src/roadmap/phase-16/M-0153.md).
 - [~] 🟡 **M-0157 Breakdowns, failures and repair** — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice electrics on `agent/m0157-breakdowns`; in-game check (acceptance 3) open. [M-0157](../src/roadmap/phase-16/M-0157.md).
+- [~] 🟡 **M-0158 Depot wash and tanking** (GAP-19) — started 2026-12-01 on `agent/m0158-depot-wash`: the depot wash and the timed depot tanking as a pure model in opts-sim; no depot place in the map data yet, so no key or protocol wiring; in-game check (acceptance 3) open. [M-0158](../src/roadmap/phase-16/M-0158.md).
 
 > ⚠️ WIP is 2 items of one milestone (target ≤ 1): M-0141 with M-0100. M-0144 phase B (trees in the wind) was requested and finished on 2026-10-26. The Steam library detection (M-0062) was requested and finished on 2026-10-25. The five items listed here since the critical review of 2026-10-11 were reconciled on 2026-10-25: M-0047 was done (2026-10-12); M-0049, M-0050, M-0038 and M-0045 are paused in Backlog (no commits since 2026-10-10 … 10-17).
 
@@ -223,7 +224,6 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 - [ ] 🟡 **M-0155 Timetable circuits by day type and night** (GAP-07).
 - [ ] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14).
 - [ ] 🟡 **M-0159 Passenger greetings and voices** (GAP-16).
-- [ ] 🟡 **M-0158 Depot wash and tanking** (GAP-19).
 
 #### M-0160–M-0164 — Phase 17: Feature parity: world, traffic and vehicle systems (proposed 2026-11-18, [phase page](../src/roadmap/phase-17/README.md))
 - [~] 🟠 **M-0160 Battery-off path test and cockpit script check** (GAP-05, ISS-014) — rig test done 2026-11-22 at `9e29cfb9` (on master, `agent/battery-off-2`); cockpit check open for the owner (the four files are unbalanced).
