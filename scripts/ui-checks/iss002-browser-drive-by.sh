@@ -138,7 +138,18 @@ echo "$RAW" | grep -q 'HTTP_LINE .*-32700' || { note "FAIL: the HTTP line did no
 echo "$RAW" | grep -q 'AUTH_PING .*"ok"' || { note "FAIL: the authenticated ping did not answer ok"; fail=1; }
 echo "$RAW" | grep -qi '<html' && { note "FAIL: a page was served"; fail=1; }
 
-# 5. The game log: every browser request was refused before auth at DEBUG.
+# 5a. The level took effect: the run set OPTS_LOG_LEVEL="info,opts_bevy::control=debug", so the
+#     control module must have written at least one DEBUG line. Without one the level setting did
+#     not reach the logger (or the game ran at another level), and the refusal check below
+#     cannot be read as evidence either way.
+control_debug="$(grep -rhE 'DEBUG[[:space:]]+opts_bevy::control([[:space:]]|::)' "$RUN/logs" "$RUN/game.out" 2>/dev/null | wc -l)"
+note "DEBUG lines from opts_bevy::control in the game log: $control_debug"
+if [ "$control_debug" -lt 1 ]; then
+  note "FAIL: the level did not take effect: no DEBUG line from opts_bevy::control in $RUN/logs or game.out (the run set OPTS_LOG_LEVEL=info,opts_bevy::control=debug; check game.out for an invalid logging configuration)"
+  fail=1
+fi
+
+# 5b. The game log: every browser request was refused before auth at DEBUG.
 refused="$(grep -rh "request refused: not authenticated" "$RUN/logs" "$RUN/game.out" 2>/dev/null | grep -c "method=ping")"
 note "refusals logged for method=ping: $refused"
 [ "$refused" -ge 1 ] || { note "FAIL: no DEBUG refusal line for the browser's ping"; fail=1; }

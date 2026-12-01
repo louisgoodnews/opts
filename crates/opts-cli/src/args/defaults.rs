@@ -16,7 +16,7 @@ impl Default for CliArgs {
             screenshot: None,
             screenshot_delay: 4.0,
             recent_map: None,
-            log_level: "info".to_string(),
+            log_level: None,
             log_file: None,
             fullscreen: false,
             windowed: false,

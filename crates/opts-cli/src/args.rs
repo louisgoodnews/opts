@@ -54,9 +54,10 @@ pub struct CliArgs {
     #[arg(long, value_name = "PATH")]
     pub recent_map: Option<PathBuf>,
 
-    /// Override the global log level (trace, debug, info, warn, error).
-    #[arg(long, value_name = "LEVEL", default_value = "info")]
-    pub log_level: String,
+    /// Override the log level: a level (off, error, warn, info, debug, trace) or a directive list
+    /// such as `info,opts_bevy::control=debug`. Without it, `OPTS_LOG_LEVEL` applies, else `info`.
+    #[arg(long, value_name = "LEVEL")]
+    pub log_level: Option<String>,
 
     /// Override the directory where subsystem log files are written.
     #[arg(long, value_name = "PATH")]

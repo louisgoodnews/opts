@@ -9,8 +9,12 @@ use crate::{build_app, CliArgs};
 /// closes, then ends the process. Does not return.
 pub fn run() {
     let args = CliArgs::parse_args();
-    let mut config = opts_logging::LogConfig::from_env();
-    config.level = args.log_level.clone();
+    let mut config = opts_logging::LogConfig::from_env().unwrap_or_else(|e| fail_start(&e));
+    if let Some(ref lvl) = args.log_level {
+        config
+            .set_level_from("--log-level", lvl)
+            .unwrap_or_else(|e| fail_start(&e));
+    }
     if let Some(ref dir) = args.log_file {
         config.files.directory = dir.clone();
     }
@@ -31,6 +35,12 @@ pub fn run() {
     tracing::info!("OPTS application exited cleanly");
     drop(_guard);
     end_process();
+}
+
+/// Reports a logging setting that does not parse and ends the process before the game starts.
+fn fail_start(error: &opts_logging::LogError) -> ! {
+    eprintln!("opts: {error}");
+    std::process::exit(2);
 }
 
 /// Ends the process once the app has shut down cleanly (settings saved, logs flushed) without

@@ -33,7 +33,7 @@ fn test_cli_parsing_custom_flags() {
         args.recent_map,
         Some(PathBuf::from("/home/user/maps/Berlin-Spandau"))
     );
-    assert_eq!(args.log_level, "debug");
+    assert_eq!(args.log_level.as_deref(), Some("debug"));
     assert_eq!(args.window_size, "1920x1080");
     assert!(args.fullscreen);
     assert!(!args.headless);
@@ -66,7 +66,7 @@ fn control_flags_parse_and_default_off() {
 fn test_cli_parsing_defaults() {
     let args = CliArgs::try_parse_from(["opts"]).expect("Defaults should parse");
 
-    assert_eq!(args.log_level, "info");
+    assert_eq!(args.log_level, None);
     assert_eq!(args.window_size, "1920x1080");
     assert!(!args.headless);
     assert!(!args.fullscreen);

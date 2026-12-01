@@ -5,6 +5,14 @@ use opts_logging::config::{
 };
 use opts_logging::error::LogError;
 use std::path::PathBuf;
+use std::sync::Mutex;
+
+/// Serialises the tests that set process environment variables (the test harness runs them in parallel).
+static ENV_LOCK: Mutex<()> = Mutex::new(());
+
+fn env_guard() -> std::sync::MutexGuard<'static, ()> {
+    ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
 
 #[test]
 fn test_parse_sample_toml() {
@@ -36,13 +44,14 @@ fn test_parse_sample_toml() {
 
 #[test]
 fn test_parse_environment_overrides() {
+    let _env = env_guard();
     // Set test env variables
     std::env::set_var("OPTS_LOG_LEVEL", "trace");
     std::env::set_var("OPTS_LOG_CONSOLE", "false");
     std::env::set_var("OPTS_LOG_DIR", "/custom/log/dir");
     std::env::set_var("OPTS_LOG_FORMAT", "json");
 
-    let config = LogConfig::from_env();
+    let config = LogConfig::from_env().expect("plain level trace is valid");
 
     assert_eq!(config.level, "trace");
     assert!(!config.console.enabled);
@@ -68,6 +77,21 @@ fn test_validate_rejects_empty_level() {
             assert!(msg.contains("level"));
         }
         _ => panic!("expected invalid config error"),
+    }
+}
+
+#[test]
+fn test_validate_rejects_unknown_level_value() {
+    let config = LogConfig {
+        level: "info,opts_bevy::control=loud".to_string(),
+        ..Default::default()
+    };
+
+    match config.validate() {
+        Err(LogError::InvalidConfig(msg)) => {
+            assert!(msg.contains("loud"), "message: {msg}");
+        }
+        other => panic!("expected invalid config error, got {other:?}"),
     }
 }
 
