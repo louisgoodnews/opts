@@ -6,9 +6,11 @@ use std::path::{Path, PathBuf};
 
 use crate::error::{LogError, LogResult};
 
+mod level;
 mod policy;
 mod sinks;
 
+pub use level::{parse_level, LevelSpec};
 pub use policy::{AnsiMode, ConsoleVerbosity, LogFormat, RetentionPolicy, RotationPolicy};
 pub use sinks::{ConsoleConfig, FilesConfig};
 
@@ -61,18 +63,36 @@ impl LogConfig {
         Ok(config)
     }
 
+    /// Returns the level setting parsed into a default level and per-target directives.
+    pub fn level_spec(&self) -> LogResult<LevelSpec> {
+        LevelSpec::parse(&self.level).map_err(|e| {
+            LogError::InvalidConfig(format!("log level \"{}\" is not valid: {e}", self.level))
+        })
+    }
+
+    /// Sets the level from a named source (for example `OPTS_LOG_LEVEL` or `--log-level`).
+    /// A value that does not parse is an error that names the source and the value.
+    pub fn set_level_from(&mut self, source: &str, value: &str) -> LogResult<()> {
+        LevelSpec::parse(value).map_err(|e| {
+            LogError::InvalidConfig(format!(
+                "{source}=\"{value}\" is not a valid log level: {e}"
+            ))
+        })?;
+        self.level = value.trim().to_string();
+        Ok(())
+    }
+
     /// Loads defaults and overrides from environment variables:
-    /// - `OPTS_LOG_LEVEL` or `RUST_LOG` overrides global level
+    /// - `OPTS_LOG_LEVEL` or `RUST_LOG` sets the level: a plain level or a directive list such as
+    ///   `info,opts_bevy::control=debug`. A value that does not parse is an error.
     /// - `OPTS_LOG_CONSOLE` overrides console enabled (true/false)
     /// - `OPTS_LOG_DIR` overrides the file logging directory
     /// - `OPTS_LOG_FORMAT` overrides format ("json" or "text")
-    pub fn from_env() -> Self {
+    pub fn from_env() -> LogResult<Self> {
         let mut config = Self::default();
 
-        if let Ok(lvl) = std::env::var("OPTS_LOG_LEVEL").or_else(|_| std::env::var("RUST_LOG")) {
-            if !lvl.trim().is_empty() {
-                config.level = lvl.trim().to_string();
-            }
+        if let Some((name, lvl)) = level_from_env() {
+            config.set_level_from(name, &lvl)?;
         }
 
         if let Ok(console_flag) = std::env::var("OPTS_LOG_CONSOLE") {
@@ -96,7 +116,7 @@ impl LogConfig {
             }
         }
 
-        config
+        Ok(config)
     }
 
     /// Validates the configuration to ensure invariants are upheld.
@@ -105,6 +125,14 @@ impl LogConfig {
             return Err(LogError::InvalidConfig(
                 "global log level cannot be empty".to_string(),
             ));
+        }
+        self.level_spec()?;
+        for (target, lvl) in &self.per_target {
+            parse_level(lvl).map_err(|e| {
+                LogError::InvalidConfig(format!(
+                    "log level for target `{target}` is not valid: {e}"
+                ))
+            })?;
         }
 
         if self.files.enabled {
@@ -128,4 +156,14 @@ impl LogConfig {
 
         Ok(())
     }
+}
+
+/// The first of `OPTS_LOG_LEVEL` and `RUST_LOG` that is set and not blank, with its name.
+fn level_from_env() -> Option<(&'static str, String)> {
+    for name in ["OPTS_LOG_LEVEL", "RUST_LOG"] {
+        if let Ok(value) = std::env::var(name) {
+            return (!value.trim().is_empty()).then_some((name, value));
+        }
+    }
+    None
 }
