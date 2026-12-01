@@ -35,7 +35,7 @@ A timetable run is a trip (its stops and times) started at a time of the day. Th
 * **Trams and trains.** They run on rails (`RailAiPool`, `.zug`), which have no lane graph: the same scheduler logic fits, the stop controller for rails does not exist.
 * **Doors and passengers** of scheduled vehicles stay closed and empty; the AI vehicle script gets no stop request.
 * **Destination and line text** are not fed to the vehicle's display variables.
-* **Day validity** of tours (weekday, holiday) is not read: every run of the timetable counts.
+* **Day validity** of tours: the weekday is read from the line file's and the tour's names (`tour_runs_on`, M-0155; `docs/src/formats/text/timetable.md`, *Day types and night runs*). Holidays and chrono dates are not read.
 * Vehicles appear only near the player and only for stops in loaded tiles; a run is not simulated beyond that.
 
 ## The player's schedule
@@ -65,7 +65,8 @@ from the hollow arrows of the session vehicles (`ScheduledVehicles`, `hud/route_
 
 ## Which runs run today
 
-Line files carry no calendar, so the file name decides (`line_runs_on`): `Mo-Do`, `Freitag`,
+Line files carry no calendar, so the file name decides (`line_runs_on`), and the tour name decides
+the tours within a file (`tour_runs_on`, M-0155: `Mo-Fr 6`, `Sa 4`, `So 2`): `Mo-Do`, `Freitag`,
 `Samstag`, `Sonn- und Feiertag` give the weekdays of the session's date; a name without a day runs
 every day. Files of the school holidays (`Ferien`) are not run, because the game knows no school
 calendar and the term-time file of the same days runs instead; `Feiertag` files run on Sundays

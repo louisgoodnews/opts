@@ -2,6 +2,8 @@
 use super::*;
 use opts_core::formats::timetable::ScheduledStop;
 
+mod day_types;
+
 fn stop(id: u32, arr: f32, dep: f32) -> ScheduledStop {
     ScheduledStop {
         station_id: id,

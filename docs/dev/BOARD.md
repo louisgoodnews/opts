@@ -95,6 +95,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _Work actively being executed in the current session._
 
+- [~] 🟡 **M-0155 Timetable circuits by day type and night** (GAP-07) — started 2026-12-01 on `agent/m0155-circuits`: the tour day rule (`Mo-Fr 6`, `Sa 4`, `So 2`) moves into the shared timetable logic and applies to scheduled traffic, not only to the player's trip list. [M-0155](../src/roadmap/phase-16/M-0155.md).
 - [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`; the stop request part is done (recorded in Recently Done, `7b945eb4`). Open: rear-door and baby-switch interlocks (script-driven, no host test), the in-game lamp check, and the rear button `door_haltewunsch_2` is not routed. [M-0153](../src/roadmap/phase-16/M-0153.md).
 - [~] 🟡 **M-0157 Breakdowns, failures and repair** — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice electrics on `agent/m0157-breakdowns`; in-game check (acceptance 3) open. [M-0157](../src/roadmap/phase-16/M-0157.md).
 
@@ -220,7 +221,6 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 #### M-0152–M-0159 — Phase 16: Feature parity with OMSI: bus operation (proposed 2026-11-18, [phase page](../src/roadmap/phase-16/README.md))
 - [~] 🟠 **M-0152 Free-drive boarding rule** — rule decided 2026-11-22; done 2026-11-22 on `agent/free-drive` (rule, commit 7e465ce7) and `agent/free-drive-rig` (boarding-path tests); in-game check (acceptance 3) open; kept in progress until it is done. Research 2026-11-22 (report section 5.2): the 2026-11-18 parity matrix row GAP-01 is stale (it says free drive boards nobody); the matrix is not edited; GAP-01 is partly closed, not closed.
 - [ ] 🟡 **M-0156 Cash desk and change** (GAP-06). Research 2026-11-22 (RG-12, [ISS-053](issues/ISS-053-stop-dependent-fares.md)): fare computation from the stop is proposed for this scope; owner decision.
-- [ ] 🟡 **M-0155 Timetable circuits by day type and night** (GAP-07).
 - [ ] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14).
 - [ ] 🟡 **M-0159 Passenger greetings and voices** (GAP-16).
 - [ ] 🟡 **M-0158 Depot wash and tanking** (GAP-19).
@@ -688,6 +688,7 @@ The agent should check these during P-001 audits:
 ---
 
 ## 📝 Changelog
+- `2026-12-01` — M-0155 started (`agent/m0155-circuits`): the item moved from Backlog to In Progress; the card status, the phase page, [ROADMAP.md](../../ROADMAP.md) and its book copy say in progress.
 - `2026-12-01` — Board completion (`agent/board-completion`, docs only): ISS-007 and ISS-008 recorded done in `23568fea` (on `integration`); ISS-009 kept partly done (helper only, `place_on_track` end to end untested). Register rows updated; no code changed.
 - `2026-12-01` — Texture chain and bump maps recorded (`agent/board-completion`, docs only): ISS-100 and ISS-101 partly done in `dfc7c169` (on `integration`): the chain and report-once rule, the bump-map binding, and the OMSI-rule versus OPTS-superset question (owner decision). Open: the in-game bump-map look and the in-game OMSI fallback test. Both stay `[~]`.
 - `2026-11-30` — Records scope (`agent/iss025-scope`, docs only): ISS-025 scope decided: the hash rule stays on the board; `09300cc8` (roadmap extension) is not merged. Counted on `d1cd0fdb`: 1,530 unexplained findings (1,526 checked lines without a hash, 4 with an unresolved one; the commit message said 1,529). The extension is deferred as ISS-129, open. Board split restored: ISS-025 `[x]` in Recently Done, ISS-027 `[~]` in In Progress (the combined line had come back on `d1cd0fdb`). No roadmap content changed.

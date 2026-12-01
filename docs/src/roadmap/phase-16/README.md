@@ -49,7 +49,7 @@ Ranked by the parity gap rank (GAP number). Earlier rows first.
   - [ ] Decision memo; if approved, one failure class with repair, off by default.
 - [ ] **💶 Cash desk and change** — [M-0156](M-0156.md) (GAP-06)
   - [ ] Money model, change action, `GivenTicket` and `GiveChangeCoin` acting on it.
-- [ ] **📅 Timetable circuits by day type and night** — [M-0155](M-0155.md) (GAP-07)
+- [~] **📅 Timetable circuits by day type and night** — [M-0155](M-0155.md) (GAP-07) — started 2026-12-01 on `agent/m0155-circuits`.
   - [ ] Circuit selection from `TTData` by day type and time; night lines only at night.
 - [~] **🛑 Stop request and stop-door interlocks** — [M-0153](M-0153.md) (GAP-08)
   - [~] Stop request light and button: done in `7b945eb4` (2026-12-01), the request is latched from riders with one stop to go and met at the stop; the in-game lamp check is open.

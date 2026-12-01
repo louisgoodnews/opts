@@ -2,34 +2,13 @@
 
 use super::*;
 
-/// Whether a tour runs on ISO weekday `weekday`: the line file's days (`line_runs_on`) and the
-/// days its own name gives in short form (`Mo-Fr 6`, `Sa 4`, `So 2`, `Sa+So`), as Berlin-Spandau
-/// names them in a line file without days. A name without days runs on every day of its file.
-#[must_use]
-pub fn tour_runs_on(name: &str, weekday: u32) -> bool {
-    let n = name.to_lowercase();
-    let mut days = Vec::new();
-    for word in n.split(|c: char| !c.is_alphanumeric() && c != '-') {
-        match word {
-            "mo-fr" => days.extend(1..=5),
-            "mo-do" => days.extend(1..=4),
-            "mo-sa" => days.extend(1..=6),
-            "fr" => days.push(5),
-            "sa" => days.push(6),
-            "so" => days.push(7),
-            _ => {}
-        }
-    }
-    if days.is_empty() {
-        line_runs_on(&n, weekday)
-    } else {
-        days.contains(&weekday)
-    }
-}
+// The day rule of a tour lives in the shared timetable logic (`opts_traffic_schedule`), so the
+// player's trip list and the scheduled traffic read the same days.
+pub use opts_traffic_schedule::tour_runs_on;
 
 /// The runs of `tt` the player may drive that depart within [`WINDOW_S`] after `clock_s` on ISO
-/// weekday `weekday` (1 = Monday; the days of the line file and the tour), earliest first. A run starting after midnight counts for a
-/// clock late in the evening.
+/// weekday `weekday` (1 = Monday; the days of the line file and the tour), earliest first. A run
+/// starting after midnight counts for a clock late in the evening.
 #[must_use]
 pub fn list_trips(tt: &Timetables, clock_s: u32, weekday: u32) -> Vec<TripOption> {
     let mut out = Vec::new();
