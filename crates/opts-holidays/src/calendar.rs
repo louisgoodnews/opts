@@ -50,7 +50,9 @@ impl Holidays {
     /// Whether `date` lies in a school holiday period (both ends included).
     #[must_use]
     pub fn is_school(&self, date: u32) -> bool {
-        self.school.iter().any(|h| (h.start..=h.end).contains(&date))
+        self.school
+            .iter()
+            .any(|h| (h.start..=h.end).contains(&date))
     }
 
     /// The day kind of `date`. A public holiday selects the Sunday schedule: the density

@@ -13,8 +13,8 @@ mod saves;
 pub use chrome::*;
 pub use firstrun::*;
 pub use home::*;
-pub use overlays::*;
 pub use opts_shell_keys_help::*;
+pub use overlays::*;
 pub use saves::*;
 
 const PARTS: &[&[&str]] = &[

@@ -5,10 +5,10 @@ mod checks;
 #[path = "passengers_trailer/fixtures.rs"]
 mod fixtures;
 
-use opts_sim_passengers::passengers::*;
 use checks::run_checked;
 use fixtures::{head, pack, rear};
 use glam::Vec3;
+use opts_sim_passengers::passengers::*;
 
 #[test]
 fn a_short_gap_in_the_paths_is_bridged_and_a_wide_one_is_not() {

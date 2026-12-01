@@ -28,7 +28,10 @@ fn crossing() -> FootLane {
 }
 
 fn sidewalk_b() -> FootLane {
-    lane([Vec3::new(10.0, 10.0, 0.0), Vec3::new(10.0, 20.0, 0.0)], 2.0)
+    lane(
+        [Vec3::new(10.0, 10.0, 0.0), Vec3::new(10.0, 20.0, 0.0)],
+        2.0,
+    )
 }
 
 fn net() -> PedestrianNet {

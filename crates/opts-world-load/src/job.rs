@@ -11,8 +11,8 @@ use opts_core::formats::map::{MapManifest, MapObjectInstance, MapSplineInstance,
 use opts_core::formats::scenery::{SceneryObject, SplineProfile};
 
 use super::vehicle::FormationCar;
-use opts_catalogue_service::CatalogueService;
 use opts_attachments::SplineIndex;
+use opts_catalogue_service::CatalogueService;
 use opts_new_game_types::types::GameCatalogue;
 use opts_steam::omsi_root::locate_omsi_root;
 
@@ -103,7 +103,7 @@ mod setup;
 #[cfg(test)]
 mod test_support;
 #[cfg(test)]
-pub(in crate) use test_support::job_for_tests;
+pub(crate) use test_support::job_for_tests;
 
 pub use load::{begin_world_load, begin_world_load_at};
 pub use resolve::resolve_session_config;

@@ -43,7 +43,7 @@ mod site;
 pub(super) use site::{notes, to_transform, Counters, Site};
 mod object;
 mod parents;
-pub(in crate) use object::object;
+pub(crate) use object::object;
 
 /// Opens a frame (no-op while the trace is off).
 pub(super) fn begin_frame() {

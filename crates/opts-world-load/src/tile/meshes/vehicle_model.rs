@@ -73,12 +73,7 @@ pub(in crate::tile) fn spawn_vehicle_model(
         .model_repaints
         .entry(cfg_path.clone())
         .or_insert_with(|| {
-            opts_repaints::discover_for_model(
-                &job.config.root,
-                sco_dir,
-                &model,
-                "",
-            )
+            opts_repaints::discover_for_model(&job.config.root, sco_dir, &model, "")
         });
     let replacements = repaints.replacements(repaints.pick(repaint_seed), &model.ctc_textures);
     job.cache.texture_replacements = replacements.into_iter().collect();

@@ -186,11 +186,11 @@ mod spawn;
 pub use spawn::spawn_traffic;
 
 mod ai_script;
-pub use opts_traffic_schedule as run_schedule;
 pub use ai_script::step_ai_scripts;
 pub(super) use ai_script::{
     engine_for, next_doors, Doors, DOORS_OPEN_SHARE, FRAME_S, SCRIPT_RADIUS_M,
 };
+pub use opts_traffic_schedule as run_schedule;
 pub use run_schedule::{active_runs, line_runs_on, run_phase, RunPhase, RunRef};
 mod scheduled;
 pub use scheduled::{plan_scheduled, ScheduledBus, ScheduledStats, ScheduledTraffic};

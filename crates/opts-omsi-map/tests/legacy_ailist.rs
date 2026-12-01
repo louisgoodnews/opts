@@ -18,7 +18,8 @@ fn legacy_group_names_rows_of_the_table_by_index() {
 #[test]
 fn out_of_range_indices_and_non_vehicle_rows_are_skipped() {
     // Table: A.bus, notes.txt. Index 0 is A.bus, 1 is not a vehicle, 9 is out of the table.
-    let text = b"[ailist]\n0\n-1\n2\nvehicles\\A.bus\nnotes.txt\n[aigroup]\nMix\n3\n0\n1\n9\nSpandau\n";
+    let text =
+        b"[ailist]\n0\n-1\n2\nvehicles\\A.bus\nnotes.txt\n[aigroup]\nMix\n3\n0\n1\n9\nSpandau\n";
     let lists = AiLists::parse(text);
     let g = lists.group("mix").expect("the legacy group");
     assert_eq!(g.entries.len(), 1);

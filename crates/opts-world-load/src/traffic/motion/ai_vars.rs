@@ -135,12 +135,14 @@ pub fn update_ai_variables(
         if let Some(hooks) = &sound {
             hooks.publish_sound_variables(
                 &mut vars,
-                agent.speed as f32,
-                agent.accel as f32,
-                command.brake,
-                v.wheel_radius,
-                wet,
-                agent.params.class != opts_traffic::VehicleClass::Car,
+                crate::sound_hooks::AiSoundInput {
+                    speed_ms: agent.speed as f32,
+                    accel_ms2: agent.accel as f32,
+                    brake: command.brake,
+                    wheel_radius: v.wheel_radius,
+                    wet,
+                    heavy: agent.params.class != opts_traffic::VehicleClass::Car,
+                },
             );
         }
         for i in 0..4 {

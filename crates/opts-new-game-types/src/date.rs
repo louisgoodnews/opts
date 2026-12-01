@@ -5,8 +5,8 @@ use bevy::prelude::*;
 use opts_bevy::CalendarDate;
 
 use crate::types::NewGameSetup;
-use opts_shell_calendar::Field;
 use opts_shell_calendar as calendar;
+use opts_shell_calendar::Field;
 
 /// Number of days of a month.
 pub fn days_in_month(year: i32, month: u32) -> u32 {

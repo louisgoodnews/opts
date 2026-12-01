@@ -72,7 +72,7 @@ impl TrafficState {
 
     /// Sets the obstacles of the next steps: `obstacles` and the parked vehicles within 400 m of
     /// the camera (the traffic lives within 320 m of it).
-    pub(in crate) fn set_obstacles_with_parked(
+    pub(crate) fn set_obstacles_with_parked(
         &mut self,
         mut obstacles: Vec<opts_traffic::Obstacle>,
         camera: Option<&GlobalTransform>,
@@ -128,12 +128,7 @@ impl Default for TrafficState {
 
 /// The mini map reads the road paths of the resident tiles (read-only, no copy of the lane graph).
 impl crate::map_source::MapSource for TrafficState {
-    fn roads_near(
-        &self,
-        centre: DVec2,
-        radius_m: f64,
-        out: &mut Vec<crate::map_source::MapRoad>,
-    ) {
+    fn roads_near(&self, centre: DVec2, radius_m: f64, out: &mut Vec<crate::map_source::MapRoad>) {
         for segment in self.segments.values().flatten() {
             if crate::map_source::may_touch(&segment.geometry, centre, radius_m) {
                 out.push(crate::map_source::MapRoad {

@@ -4,7 +4,7 @@ use super::*;
 
 /// Track lanes of a tile in the session frame: splines (rail `[path]` of their profile) and the
 /// rail paths of placed objects (points, crossings, junction plates).
-pub(in crate) fn tile_rail_lanes(
+pub(crate) fn tile_rail_lanes(
     job: &mut WorldLoadJob,
     tile: &MapTile,
     attached: &[(MapObjectInstance, f32)],
@@ -66,7 +66,7 @@ pub(in crate) fn tile_rail_lanes(
 }
 
 /// Cycle-path lanes of a tile's splines in the session frame.
-pub(in crate) fn tile_bike_lanes(
+pub(crate) fn tile_bike_lanes(
     job: &mut WorldLoadJob,
     tile: &MapTile,
     origin: (f32, f32),
@@ -83,11 +83,7 @@ pub(in crate) fn tile_bike_lanes(
 }
 
 /// Registers a tile's cycle-path lanes.
-pub(in crate) fn register_bike_tile(
-    commands: &mut Commands,
-    key: (i32, i32),
-    lanes: Vec<FootLane>,
-) {
+pub(crate) fn register_bike_tile(commands: &mut Commands, key: (i32, i32), lanes: Vec<FootLane>) {
     commands.queue(move |world: &mut World| {
         if let Some(mut net) = world.get_resource_mut::<BikeNetwork>() {
             net.0.insert_tile(key, lanes);
@@ -96,10 +92,7 @@ pub(in crate) fn register_bike_tile(
 }
 
 /// Removes an unloaded tile's cycle-path lanes.
-pub(in crate) fn unregister_bike_tile(
-    commands: &mut Commands,
-    key: (i32, i32),
-) {
+pub(crate) fn unregister_bike_tile(commands: &mut Commands, key: (i32, i32)) {
     commands.queue(move |world: &mut World| {
         if let Some(mut net) = world.get_resource_mut::<BikeNetwork>() {
             net.0.remove_tile(key);
@@ -108,11 +101,7 @@ pub(in crate) fn unregister_bike_tile(
 }
 
 /// Registers a tile's track lanes.
-pub(in crate) fn register_tile(
-    commands: &mut Commands,
-    key: (i32, i32),
-    lanes: Vec<FootLane>,
-) {
+pub(crate) fn register_tile(commands: &mut Commands, key: (i32, i32), lanes: Vec<FootLane>) {
     commands.queue(move |world: &mut World| {
         if let Some(mut net) = world.get_resource_mut::<RailNetwork>() {
             net.0.insert_tile(key, lanes);
@@ -121,7 +110,7 @@ pub(in crate) fn register_tile(
 }
 
 /// Removes an unloaded tile's track lanes.
-pub(in crate) fn unregister_tile(commands: &mut Commands, key: (i32, i32)) {
+pub(crate) fn unregister_tile(commands: &mut Commands, key: (i32, i32)) {
     commands.queue(move |world: &mut World| {
         if let Some(mut net) = world.get_resource_mut::<RailNetwork>() {
             net.0.remove_tile(key);

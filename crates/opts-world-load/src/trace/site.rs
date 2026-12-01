@@ -7,7 +7,7 @@ use super::*;
 
 /// Where in the map a placement came from.
 #[derive(Clone, Copy)]
-pub(in crate) struct Site<'a> {
+pub(crate) struct Site<'a> {
     /// `objects` or `attachments`.
     pub list: &'static str,
     /// Index in that list.
@@ -18,7 +18,7 @@ pub(in crate) struct Site<'a> {
 
 /// Counters before a placement, compared with the counters after it.
 #[derive(Clone, Copy, Default)]
-pub(in crate) struct Counters {
+pub(crate) struct Counters {
     pub(super) loaded: usize,
     pub(super) failed: usize,
     pub(super) no_geometry: usize,
@@ -39,7 +39,7 @@ impl Counters {
     }
 }
 
-pub(in crate) fn to_transform(t: &Transform) -> TraceTransform {
+pub(crate) fn to_transform(t: &Transform) -> TraceTransform {
     TraceTransform {
         t: t.translation.to_array(),
         q: t.rotation.to_array(),
@@ -47,6 +47,6 @@ pub(in crate) fn to_transform(t: &Transform) -> TraceTransform {
     }
 }
 
-pub(in crate) fn notes(frame: &Frame) -> Vec<MeshNote> {
+pub(crate) fn notes(frame: &Frame) -> Vec<MeshNote> {
     frame.meshes.iter().map(|p| st::note_for(p)).collect()
 }

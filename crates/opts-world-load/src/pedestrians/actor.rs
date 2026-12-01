@@ -9,12 +9,7 @@ pub fn advance_phase(human: &Human, phase: f32, speed: f32, dt: f32) -> f32 {
 }
 
 /// Poses the joints of a standing character in the walking gait at `phase`.
-pub fn apply_gait(
-    human: &Human,
-    leg_m: f32,
-    phase: f32,
-    transforms: &mut Query<&mut Transform>,
-) {
+pub fn apply_gait(human: &Human, leg_m: f32, phase: f32, transforms: &mut Query<&mut Transform>) {
     let g = gait(&human.profile.walk, leg_m, phase);
     let mut q = pose_rotations(&human.profile, HumanPose::Standing);
     q[3] = Quat::from_rotation_x(g.thigh[0]);
@@ -36,11 +31,7 @@ pub fn apply_gait(
 }
 
 /// Poses a character at rest: standing, or seated.
-pub fn apply_rest_pose(
-    human: &Human,
-    pose: HumanPose,
-    transforms: &mut Query<&mut Transform>,
-) {
+pub fn apply_rest_pose(human: &Human, pose: HumanPose, transforms: &mut Query<&mut Transform>) {
     apply_rotations(human, &pose_rotations(&human.profile, pose), transforms);
 }
 

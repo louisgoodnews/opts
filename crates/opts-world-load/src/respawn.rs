@@ -6,10 +6,10 @@
 
 use super::vehicle::load_player_vehicle;
 use super::{LoadAssets, WorldLoadJob, WorldStats};
-use opts_game_state::session_vehicles::{SessionVehicles, SpawnPoint, VehicleId};
 use bevy::prelude::*;
 use opts_bevy::{CameraMode, CameraState};
 use opts_core::formats::map::{MapEntryPoint, MapTile};
+use opts_game_state::session_vehicles::{SessionVehicles, SpawnPoint, VehicleId};
 use opts_gui::l10n::Localization;
 use opts_gui::prelude::ToastBuilder;
 use std::path::PathBuf;

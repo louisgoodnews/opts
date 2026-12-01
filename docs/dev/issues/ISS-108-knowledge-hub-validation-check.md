@@ -50,8 +50,8 @@ Built: `scripts/knowledge_check.py` (stdlib only, `--check` default, `--install 
 Not built in this pass: the Code home path, Spec anchor for glossary fields, Verified freshness, homonym line (strategy 5.4) and `docs/knowledge/README.md` step 5 items, and the report 04 `[map]` row (the scanner is not committed). These stay open.
 
 Findings on the current tree (`python3 scripts/knowledge_check.py --check`): 3 findings, all left unfixed.
-- link: `reports/03-terminology-audit.md:40` quotes the old glossary link `[Vision](vision.md)`, which is relative to `docs/src/`, not to the report.
-- link: `reports/03-terminology-audit.md:88` quotes `[roadmap](roadmap/README.md)` in the same way.
+- link: `reports/03-terminology-audit.md:40` quotes the old glossary link `[Vision] (vision.md)`, which is relative to `docs/src/`, not to the report.
+- link: `reports/03-terminology-audit.md:88` quotes `[roadmap] (roadmap/README.md)` in the same way.
 - source: `glossary/omsi-files.md` entry `.mp3` cites reports and ISS numbers but no link or `file:line`.
 
 The two link findings are quotations of audited text. Owner decision: exempt quoted links in the audit report, or keep them as findings and rewrite the quoted text.

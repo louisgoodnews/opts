@@ -27,7 +27,7 @@ fn placement_result(
 }
 
 /// Records one placed object (scenery, tree, parked vehicle, attachment).
-pub(in crate) fn object(
+pub(crate) fn object(
     job: &WorldLoadJob,
     stats: &WorldStats,
     (before, started): (Counters, Instant),

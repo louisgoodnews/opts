@@ -6,12 +6,7 @@ use super::RETIRE_FAR_M;
 
 /// Whether a scheduled train that has reached its last stop may be removed now: its time has
 /// come and the camera is far away.
-pub(crate) fn retired(
-    t: &AiTrain,
-    net: &PedestrianNet,
-    clock: f64,
-    cam: Option<Vec3>,
-) -> bool {
+pub(crate) fn retired(t: &AiTrain, net: &PedestrianNet, clock: f64, cam: Option<Vec3>) -> bool {
     let Some(at) = t.plan.as_ref().and_then(|p| p.retire_at) else {
         return false;
     };

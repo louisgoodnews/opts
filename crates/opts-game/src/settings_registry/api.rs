@@ -23,7 +23,7 @@ pub fn change_in(
     };
     if save && old != new {
         // Off the main thread: a click never waits for SQLite.
-        crate::settings::save_in_background(&settings);
+        crate::settings::save_in_background(settings);
     }
     Ok(SettingChanged {
         key: key.to_string(),

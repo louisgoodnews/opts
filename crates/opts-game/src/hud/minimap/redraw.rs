@@ -51,56 +51,53 @@ fn overlay_layers(
 pub fn redraw(
     time: Res<Time<Real>>,
     mut state: ResMut<MiniMapState>,
-    texture: super::params::MiniTexture,
+    mut texture: super::params::MiniTexture,
     look: super::params::MapLook,
     poses: super::params::MapPoses,
     sources: super::params::MiniSources,
 ) {
-    let super::params::MiniTexture {
-        mut canvas,
-        handle,
-        mut images,
-    } = texture;
-    let super::params::MapPoses { vehicles, cameras } = poses;
-    let super::params::MiniSources {
-        traffic,
-        route,
-        scheduled,
-        fixture,
-        hud,
-    } = sources;
     state.since += time.delta_secs();
     if !state.config.enabled || state.since < UPDATE_INTERVAL.as_secs_f32() {
         return;
     }
-    let (Some(canvas), Some(handle)) = (canvas.0.as_mut(), handle.0.as_ref()) else {
+    let (Some(canvas), Some(handle)) = (texture.canvas.0.as_mut(), texture.handle.0.as_ref())
+    else {
         return;
     };
     let started = std::time::Instant::now();
     let tick_dt = std::mem::take(&mut state.since);
 
-    let (scene, has_player) = gather_scene(&vehicles, &cameras);
-    let Some(centre) = scene.centre else { return; };
+    let (scene, has_player) = gather_scene(&poses.vehicles, &poses.cameras);
+    let Some(centre) = scene.centre else {
+        return;
+    };
 
     let view = choose_view(
         &mut state,
         (centre, scene.heading),
         has_player,
-        hud.as_deref(),
+        sources.hud.as_deref(),
         tick_dt,
     );
     let px_per_m = f64::from(canvas.size) / 2.0 / f64::from(view.radius_m);
     let min_chord = 3.0 / px_per_m;
     let lines = road_lines(
-        (traffic.as_deref(), fixture.as_deref()),
+        (sources.traffic.as_deref(), sources.fixture.as_deref()),
         centre,
         (f64::from(view.radius_m), min_chord),
     );
     let markers = marker_pixels(&scene.markers, centre);
-    let pose = (has_player.then_some((centre, scene.heading)), (centre, min_chord));
+    let pose = (
+        has_player.then_some((centre, scene.heading)),
+        (centre, min_chord),
+    );
     let ((route_lines, route_stops, scheduled_px), course_px) = overlay_layers(
         &mut state,
-        (traffic.as_deref(), route.as_deref(), scheduled.as_deref()),
+        (
+            sources.traffic.as_deref(),
+            sources.route.as_deref(),
+            sources.scheduled.as_deref(),
+        ),
         pose,
     );
     raster::render_course(
@@ -122,7 +119,7 @@ pub fn redraw(
         &look_colors(&look),
         (canvas.size as f32 / 176.0, true),
     );
-    upload(&mut images, handle, canvas);
+    upload(&mut texture.images, handle, canvas);
     record(
         &mut state,
         started,

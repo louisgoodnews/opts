@@ -6,8 +6,8 @@ use std::path::{Path, PathBuf};
 use bevy::prelude::Vec3;
 use opts_core::formats::vehicles::BusManifest;
 
-use crate::coupling_joint;
 use super::{Files, PlannedPart};
+use crate::coupling_joint;
 
 /// A part in a unit's own frame.
 #[derive(Debug, Clone)]

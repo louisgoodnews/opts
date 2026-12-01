@@ -38,13 +38,11 @@ pub(super) fn follow_course(
         .filter_map(|id| graph.lane(*id))
         .map(|l| l.kind)
         .collect();
-    let matched = state.matcher.update(
-        graph,
-        pos,
-        f64::from(heading),
-        lanes,
-        |l| kinds.contains(&l.kind),
-    );
+    let matched = state
+        .matcher
+        .update(graph, pos, f64::from(heading), lanes, |l| {
+            kinds.contains(&l.kind)
+        });
     state.lane = matched.map(|m| m.lane);
     state.on_course = state.progress.place(lanes, state.lane);
     state.course_index = Some(state.progress.index);

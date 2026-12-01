@@ -35,7 +35,7 @@ pub fn decode_text(bytes: &[u8]) -> Result<String, OlfError> {
 }
 
 fn decode_utf16le(bytes: &[u8]) -> Result<String, OlfError> {
-    if bytes.len() % 2 != 0 {
+    if !bytes.len().is_multiple_of(2) {
         return Err(OlfError::Truncated {
             byte_len: bytes.len(),
         });

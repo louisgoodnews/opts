@@ -10,7 +10,7 @@ use opts_bevy::AiVariables;
 use opts_core::formats::scenery::SceneryObject;
 use opts_core::formats::sound::SoundDef;
 use opts_core::formats::vehicles::BusManifest;
-use opts_world_load::sound_hooks::{AiSoundSet, SoundHooks};
+use opts_world_load::sound_hooks::{AiSoundInput, AiSoundSet, SoundHooks};
 
 use crate::in_game::omsi_world::WorldLoadJob;
 
@@ -87,24 +87,15 @@ impl SoundHooks for GameSoundHooks {
         crate::scenery_sound::attach(job, commands, root, sco, sco_dir);
     }
 
-    fn publish_sound_variables(
-        &self,
-        vars: &mut AiVariables,
-        speed_ms: f32,
-        accel_ms2: f32,
-        brake: f32,
-        wheel_radius: f32,
-        wet: bool,
-        heavy: bool,
-    ) {
+    fn publish_sound_variables(&self, vars: &mut AiVariables, input: AiSoundInput) {
         crate::vehicle_sound::publish_sound_variables(
             vars,
-            speed_ms,
-            accel_ms2,
-            brake,
-            wheel_radius,
-            wet,
-            heavy,
+            input.speed_ms,
+            input.accel_ms2,
+            input.brake,
+            input.wheel_radius,
+            input.wet,
+            input.heavy,
         );
     }
 }

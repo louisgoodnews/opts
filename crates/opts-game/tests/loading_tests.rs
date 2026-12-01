@@ -2,12 +2,12 @@
 //! session, seeded failures that must stay visible, and the three outcomes.
 
 mod common;
+#[path = "loading_tests/helpers.rs"]
+mod helpers;
 #[path = "common/loading.rs"]
 mod loading;
 #[path = "common/simple_map.rs"]
 mod simple_map;
-#[path = "loading_tests/helpers.rs"]
-mod helpers;
 
 use bevy::prelude::*;
 use opts_game::{
@@ -21,9 +21,9 @@ use opts_game::{
 use opts_gui::interaction::Activated;
 use opts_gui::ui_tree::find_entity;
 
+use common::{fresh_root, write_map, MiniMap};
 use helpers::{has, loading_app, outcome};
 use loading::{args_for, run, screen_count, texts};
-use common::{fresh_root, write_map, MiniMap};
 
 #[path = "loading_tests/accepted.rs"]
 mod accepted;

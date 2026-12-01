@@ -5,7 +5,7 @@ use super::*;
 /// Starts the next queued tile: reads it, spawns its root and registers it as resident. `None`
 /// when the queue holds nothing buildable (a tile that is resident already is skipped, one that
 /// cannot be read counts as missing).
-pub(in crate) fn begin(
+pub(crate) fn begin(
     job: &mut WorldLoadJob,
     stats: &mut WorldStats,
     commands: &mut Commands,

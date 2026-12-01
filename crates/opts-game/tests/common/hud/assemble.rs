@@ -5,8 +5,8 @@ use opts_bevy::{CameraMode, CameraState};
 use opts_game::hud::{build, HudProfiles, RaiseAlert, VehicleKind};
 use opts_game::AppState;
 
-use crate::layout::resize;
 use super::setup::{hud_base, spawn_drive, Extras};
+use crate::layout::resize;
 
 /// Raises the alert, camera label, toast and editor panel that `extras` asks for.
 fn apply_extras(app: &mut App, extras: Extras) {

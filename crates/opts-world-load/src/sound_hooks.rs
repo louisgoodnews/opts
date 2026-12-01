@@ -44,6 +44,23 @@ impl AiEvents {
     }
 }
 
+/// The inputs of one AI vehicle's sound variables (`vehicle_sound::publish_sound_variables`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct AiSoundInput {
+    /// Speed in m/s.
+    pub speed_ms: f32,
+    /// Longitudinal acceleration in m/s^2.
+    pub accel_ms2: f32,
+    /// Brake pedal position.
+    pub brake: f32,
+    /// Wheel radius in metres.
+    pub wheel_radius: f32,
+    /// Whether the road is wet.
+    pub wet: bool,
+    /// Whether the vehicle is heavy (not a car).
+    pub heavy: bool,
+}
+
 /// The calls the world load makes into the sound modules of `opts-game`. Each method forwards to
 /// one function there with the same arguments and in the same order as the load used to call it
 /// directly (ISS-064). The implementation is `opts-game`'s `world_sound_hooks::GameSoundHooks`.
@@ -115,16 +132,7 @@ pub trait SoundHooks: Send + Sync {
     );
 
     /// `vehicle_sound::publish_sound_variables`: writes one AI vehicle's sound variables.
-    fn publish_sound_variables(
-        &self,
-        vars: &mut AiVariables,
-        speed_ms: f32,
-        accel_ms2: f32,
-        brake: f32,
-        wheel_radius: f32,
-        wet: bool,
-        heavy: bool,
-    );
+    fn publish_sound_variables(&self, vars: &mut AiVariables, input: AiSoundInput);
 }
 
 mod no_hooks;

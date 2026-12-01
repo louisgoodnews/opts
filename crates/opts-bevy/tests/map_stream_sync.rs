@@ -66,7 +66,10 @@ fn in_flight_limit_holds_the_rest_in_the_queue() {
     assert_eq!(c.running_count(), 2);
     assert_eq!(c.queued_count(), 1);
     for x in 0..3 {
-        assert!(matches!(finish(&mut c, (x, 0)), Err(TileParseError::Read(_))));
+        assert!(matches!(
+            finish(&mut c, (x, 0)),
+            Err(TileParseError::Read(_))
+        ));
     }
     assert_eq!(c.queued_count(), 0);
     assert_eq!(c.running_count(), 0);

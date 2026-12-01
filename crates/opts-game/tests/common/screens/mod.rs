@@ -56,7 +56,8 @@ pub fn fixture_catalogue() -> opts_game::new_game_screen::types::GameCatalogue {
     GameCatalogue { maps, vehicles }
 }
 
-/// A screen under test.
+/// A shared screen under test. The first-run steps are not here: only the accessibility matrix
+/// builds them, so the other test binaries do not compile them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Screen {
     Home,
@@ -64,8 +65,6 @@ pub enum Screen {
     Settings,
     Wizard,
     Pause,
-    FirstRunChoose,
-    Welcome,
     Summary,
 }
 
@@ -77,13 +76,11 @@ impl Screen {
             Screen::Settings => "settings",
             Screen::Wizard => "wizard",
             Screen::Pause => "pause",
-            Screen::FirstRunChoose => "first-run-choose",
-            Screen::Welcome => "welcome",
             Screen::Summary => "summary",
         }
     }
 }
 
 mod input;
-mod setup;
+pub mod setup;
 pub use setup::build;

@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **ADR ID** | 0016 |
-| **Status** | ✅ Accepted 2026-11-27 (owner decision in [ISS-109](../dev/issues/ISS-109-epic-omsi-reader-foundation.md)); recorded 2026-11-29 |
+| **Status** | ✅ Accepted 2026-11-27 (owner decision in [ISS-109](../../dev/issues/ISS-109-epic-omsi-reader-foundation.md)); recorded 2026-11-29 |
 | **Date** | 2026-11-29 |
 | **Deciders** | Project owner (ISS-109 decision, 2026-11-27) |
 | **Supersedes** | None |
@@ -99,7 +99,7 @@ Clamping would therefore resolve 45 of the 66 references to a file the author di
 
 ## 🔗 References
 
-- [ISS-109: Epic: an OMSI reader foundation](../dev/issues/ISS-109-epic-omsi-reader-foundation.md)
+- [ISS-109: Epic: an OMSI reader foundation](../../dev/issues/ISS-109-epic-omsi-reader-foundation.md)
 - [ADR-0003: Layered, Highly Modular Crate Architecture](./0003-layered-crate-architecture.md)
 - [ADR-0005: Workspace Crate Architecture](./0005-crate-architecture.md)
 - [ADR-0014: Separate Legacy OMSI Data from the Native Model](./0014-data-model-separation.md)

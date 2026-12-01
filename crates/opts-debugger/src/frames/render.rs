@@ -20,10 +20,19 @@ pub(super) fn render_frames(
 
 fn render_summary(out: &mut String, s: &Summary) {
     let _ = writeln!(out, "frames:      {}", s.frames);
-    let _ = writeln!(out, "mean:        {:.3} ms ({:.1} fps)", s.mean_ms, 1000.0 / s.mean_ms);
+    let _ = writeln!(
+        out,
+        "mean:        {:.3} ms ({:.1} fps)",
+        s.mean_ms,
+        1000.0 / s.mean_ms
+    );
     let _ = writeln!(out, "median:      {:.3} ms", s.median_ms);
     let _ = writeln!(out, "p95:         {:.3} ms", s.p95_ms);
-    let _ = writeln!(out, "p99:         {:.3} ms (frame time at the 99th percentile rank)", s.p99_ms);
+    let _ = writeln!(
+        out,
+        "p99:         {:.3} ms (frame time at the 99th percentile rank)",
+        s.p99_ms
+    );
     let _ = writeln!(
         out,
         "1 % low:     {:.3} ms (mean of the slowest {} frames, ceil(1 % of {}))",
@@ -35,7 +44,11 @@ fn render_summary(out: &mut String, s: &Summary) {
 
 fn render_worst(out: &mut String, worst: &[Frame]) {
     let _ = writeln!(out, "\nworst {} frames:", worst.len());
-    let _ = writeln!(out, "  {:>8}  {:>10}  {:>10}", "index", "at (s)", "frame (ms)");
+    let _ = writeln!(
+        out,
+        "  {:>8}  {:>10}  {:>10}",
+        "index", "at (s)", "frame (ms)"
+    );
     for f in worst {
         let _ = writeln!(
             out,
@@ -48,7 +61,10 @@ fn render_worst(out: &mut String, worst: &[Frame]) {
 }
 
 fn render_windows(out: &mut String, windows: &[WindowRow], window: usize) {
-    let _ = writeln!(out, "\nwindows of {window} frames (the last may be shorter):");
+    let _ = writeln!(
+        out,
+        "\nwindows of {window} frames (the last may be shorter):"
+    );
     let _ = writeln!(
         out,
         "  {:>8}  {:>6}  {:>9}  {:>9}  {:>9}  {:>9}",

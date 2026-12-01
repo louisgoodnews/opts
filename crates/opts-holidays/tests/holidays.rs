@@ -33,10 +33,17 @@ fn public_and_school_records_are_read_and_malformed_dates_skipped() {
     let h = fixture();
     let names: Vec<(u32, &str)> = h.public.iter().map(|p| (p.date, p.name.as_str())).collect();
     // The month 13 record is dropped; the trailing comment lines are not names.
-    assert_eq!(names, vec![(20261225, "Weihnachten"), (20261226, "Zweiter Feiertag")]);
+    assert_eq!(
+        names,
+        vec![(20261225, "Weihnachten"), (20261226, "Zweiter Feiertag")]
+    );
     assert_eq!(h.school.len(), 1);
     assert_eq!(
-        (h.school[0].start, h.school[0].end, h.school[0].name.as_str()),
+        (
+            h.school[0].start,
+            h.school[0].end,
+            h.school[0].name.as_str()
+        ),
         (20260715, 20260731, "Sommer")
     );
 }

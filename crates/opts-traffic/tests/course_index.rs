@@ -16,7 +16,10 @@ fn spline(id: u64) -> MapSplineInstance {
         length_m: 10.0,
         radius_m: 0.0,
         gradient_start: 0.0,
-        name: String::new(),
+        gradient_end: 0.0,
+        has_height_profile: false,
+        mirrored: false,
+        raw_params: Vec::new(),
     }
 }
 

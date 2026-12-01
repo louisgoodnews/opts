@@ -1,7 +1,7 @@
 //! Unit tests for passenger boarding, ticket sales, seating, alighting and cabin path routing.
 
-use opts_sim_passengers::passengers::*;
 use glam::Vec3;
+use opts_sim_passengers::passengers::*;
 
 mod boarding;
 mod crowds;

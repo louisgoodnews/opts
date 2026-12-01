@@ -37,7 +37,7 @@ Entries are in glossary order. "Evidence" gives the file or line that contradict
 | **Left-Handed** | "OMSI uses this." True for mesh space only. World-space handedness is open (Q-M01). | `coordinates.md` line 16 (mesh space resolved), line 3 of the overview (world space blocked on Q-M01). |
 | **Y-up** | Notes say "coordinates.md *(planned; blocked on mutation tests)*". The file exists at `docs/src/architecture/coordinates.md` (🟡 Draft). Mesh space is resolved by mutation tests T01/T02; only world space is blocked. | `coordinates.md` header and lines 16–24. |
 | **Milestone (M-XXXX)** | Notes link path `docs/roadmap/` does not exist. The folder is `docs/src/roadmap/`. | `ls docs/roadmap` fails; roadmap at `docs/src/roadmap/phase-N/M-NNNN.md`. |
-| **DDD** | "See [Vision](vision.md)." The definition is in the introduction, not the vision. | `docs/src/introduction.md` line 63 defines DDD; `docs/src/vision.md` does not contain "driven" as a term. |
+| **DDD** | "See [Vision] (vision.md)." The definition is in the introduction, not the vision. | `docs/src/introduction.md` line 63 defines DDD; `docs/src/vision.md` does not contain "driven" as a term. |
 | **OMSI** | Expands OMSI as "Omnibus Simulator" and dates it 2011. The project's own docs name the target OMSI 2 "Omnibus Simulator 2" (ADR-0002), and the introduction says "OMSI 2 … released in 2011". The glossary has no OMSI 2 entry, although every format spec is about OMSI 2. | `docs/src/adr/0002-clean-room-policy.md` line 22 ("OMSI 2 (Omnibus Simulator 2)"); `docs/src/introduction.md` line 28. |
 | **Workspace** | "A Cargo feature." Wrong. A Cargo workspace is a manifest grouping (`[workspace] members`), not a feature. | Root `Cargo.toml` `[workspace]` with `members = [...]`. |
 | **Plugin** | "`opts-bevy` is a Plugin." The crate root has no `Plugin` type. Plugins are per module (`ArticulationPlugin`, `BloomPlugin`, `OptsCameraPlugin`, `ControlPlugin` …). | `crates/opts-bevy/src/lib.rs` has no `Plugin` match; `impl Plugin` in `articulation.rs:44`, `bloom.rs:93`. |
@@ -85,7 +85,7 @@ Every relative link in the glossary is listed. Paths are checked against the glo
 | 13 | 33 | `.osc` row has no link | — | Should link `formats/text/vehicles/osc.md` (exists) |
 | 14 | 64 | GTFS has no link | — | Should link `formats/map/gtfs.md` (exists) |
 | 15 | 81 | `coordinates.md` (plain text, italic) | `docs/src/coordinates.md` | ❌ **no** (file is `docs/src/architecture/coordinates.md`) |
-| 16 | 81 | `[roadmap](roadmap/README.md)` | `docs/src/roadmap/README.md` | ✅ yes |
+| 16 | 81 | `[roadmap] (roadmap/README.md)` | `docs/src/roadmap/README.md` | ✅ yes |
 
 Anchors: none are used in the glossary, so there are no anchor failures. The file itself is in `SUMMARY.md` line 5.
 

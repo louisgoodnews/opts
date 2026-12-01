@@ -12,8 +12,8 @@ use opts_game::{
     new_game_screen::types::{GameCatalogue, NewGameSetup, VehicleItem},
 };
 
-use loading::{args_for, catalogue, loading_app_with, run, screen_count, texts};
 use common::{fresh_root, write_map, MiniMap};
+use loading::{args_for, catalogue, loading_app_with, run, screen_count, texts};
 
 fn three_vehicles() -> GameCatalogue {
     let mut c = catalogue("Mini", "MiniBus");

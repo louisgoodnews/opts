@@ -65,11 +65,8 @@ fn type2_trip_takes_each_link_in_order() {
 
 #[test]
 fn a_link_stored_the_other_way_is_walked_backwards() {
-    let tt = Timetables::default().with_links(vec![link(
-        2,
-        1,
-        vec![entry(60, 0, 0), entry(61, 0, 1)],
-    )]);
+    let tt =
+        Timetables::default().with_links(vec![link(2, 1, vec![entry(60, 0, 0), entry(61, 0, 1)])]);
     let draft = course_from_trip(&tt, &trip(&[1, 2]));
     // Reverse order, each piece travelled against its direction.
     assert_eq!(draft.lanes, vec![cl(61, 1, true), cl(60, 0, true)]);

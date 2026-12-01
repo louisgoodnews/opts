@@ -7,15 +7,7 @@
 //! The modules that only consume the job (`ground_follow`, `overlay`, `overlay_info`,
 //! `spatial_zone_overlay`) stay in `opts-game` and import from here.
 
-use std::collections::{HashMap, HashSet, VecDeque};
-use std::path::PathBuf;
-use std::sync::Arc;
-
 use bevy::prelude::*;
-use opts_bevy::ground_material::GroundMaterial;
-use opts_bevy::{ContentCache, OmsiInstall};
-use opts_core::formats::map::{MapManifest, MapSplineInstance, TileGrid};
-use opts_core::formats::scenery::{SceneryObject, SplineProfile};
 
 pub use opts_attachments::SplineIndex;
 
@@ -25,8 +17,8 @@ pub mod map_source;
 pub mod chrono;
 pub mod collision;
 pub use opts_consist_plan as consist_plan;
-pub mod crossing;
 pub mod ai_weather;
+pub mod crossing;
 pub mod dev_look;
 pub mod formation;
 pub mod ground;
@@ -35,12 +27,12 @@ pub mod job;
 pub use opts_mesh_dir as mesh_dir;
 pub mod plate_surf;
 pub use opts_road_surf as road_surf;
-pub mod road_surf_load;
 pub mod passenger_hooks;
 pub mod pedestrians;
 pub mod rail;
 pub mod reload;
 pub mod respawn;
+pub mod road_surf_load;
 pub mod scenery_objects;
 pub mod session_ops;
 pub mod setvar_state;
@@ -77,8 +69,9 @@ pub use ground_height::GroundIndex;
 pub use job::{begin_world_load, begin_world_load_at, resolve_session_config};
 pub use pedestrians::{advance_phase, apply_gait, apply_rest_pose, apply_seated_pose};
 pub use pedestrians::{
-    configure_pedestrians, load_variants, move_pedestrians, set_crossing_aspects, spawn_pedestrians,
-    Pedestrian, PedestrianCrossings, PedestrianNetwork, PedestrianPool, PedestrianSettings,
+    configure_pedestrians, load_variants, move_pedestrians, set_crossing_aspects,
+    spawn_pedestrians, Pedestrian, PedestrianCrossings, PedestrianNetwork, PedestrianPool,
+    PedestrianSettings,
 };
 pub use rail::{
     click_points_system, configure_rail, is_rail, load_rail_variants, move_ai_trains, points_ahead,
@@ -107,8 +100,8 @@ pub use vehicle_text::update_vehicle_text_textures;
 pub use water::warn_vehicle_in_water;
 
 pub mod load_job;
+pub use load_job::{LoadAssets, WorldLoadJob};
 pub use opts_world_session as session;
 pub use opts_world_stats as stats;
-pub use load_job::{LoadAssets, WorldLoadJob};
 pub use session::{OmsiSessionConfig, SessionRequest};
 pub use stats::{CameraSetup, PositionReadout, WorldPos, WorldStats};

@@ -1,9 +1,9 @@
 //! Unit tests for neighbours.
 
+use glam::DVec2;
+use opts_traffic_lanes::graph::{ConnectParams, Direction, LaneKind, LaneSegment};
 use opts_traffic_lanes::graph::{LaneGraph, LaneId};
 use opts_traffic_lanes::neighbours::Side;
-use opts_traffic_lanes::graph::{ConnectParams, Direction, LaneKind, LaneSegment};
-use glam::DVec2;
 
 fn road(x: f64, y: f64, heading: f64, len: f64) -> LaneSegment {
     LaneSegment::straight(DVec2::new(x, y), heading, len, LaneKind::Road)

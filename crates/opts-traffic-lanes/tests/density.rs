@@ -1,6 +1,8 @@
 //! Unit tests for density.
 
-use opts_traffic_lanes::density::{group_targets, weighted_pick, DensityCurve, LaneDensity, MAX_DENSITY_GROUPS, MEDIUM_DENSITY};
+use opts_traffic_lanes::density::{
+    group_targets, weighted_pick, DensityCurve, LaneDensity, MAX_DENSITY_GROUPS, MEDIUM_DENSITY,
+};
 use opts_traffic_lanes::rng::Rng;
 
 #[test]

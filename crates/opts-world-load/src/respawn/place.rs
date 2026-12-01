@@ -65,9 +65,8 @@ pub(super) fn place_at_entry(
     let entry = match &rec.entry {
         opts_game_state::session_vehicles::EntrySel::Id(i) => job.entry_name(*i).map(|n| (*i, n)),
         opts_game_state::session_vehicles::EntrySel::Name(n) => job.entry_by_name(n),
-        opts_game_state::session_vehicles::EntrySel::Default | opts_game_state::session_vehicles::EntrySel::Stop(_) => {
-            job.configured_entry()
-        }
+        opts_game_state::session_vehicles::EntrySel::Default
+        | opts_game_state::session_vehicles::EntrySel::Stop(_) => job.configured_entry(),
     };
     let Some((entry_id, entry_name)) = entry else {
         registry.mark_failed(id, "no such entry point on this map".to_owned());

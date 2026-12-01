@@ -6,12 +6,7 @@ use super::super::*;
 /// Time factor of a group: its `unsched_trafficdens.txt` factor times its curve for the hour and
 /// day (`[set_day_of_week]`), or the map's `[trafficdensity_road]` curve when the group has no
 /// entry there. Unclamped: values above 1 mean denser traffic.
-pub fn time_factor(
-    group: &PoolGroup,
-    road_curve: &DensityProfile,
-    day_bit: u8,
-    hour: f32,
-) -> f64 {
+pub fn time_factor(group: &PoolGroup, road_curve: &DensityProfile, day_bit: u8, hour: f32) -> f64 {
     f64::from(match &group.density {
         Some(d) => d.density(day_bit, hour),
         None => road_curve.at(hour),

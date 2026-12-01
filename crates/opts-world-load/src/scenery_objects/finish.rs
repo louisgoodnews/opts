@@ -6,7 +6,7 @@ impl WorldLoadJob {
     /// Whether an object is flat static scenery: no script, light, animation, visibility rule,
     /// LOD group or driven light map, and no tree that moves in the wind (M-0144), so it is only
     /// ever drawn at its placement (`needs_runtime` would be false and nothing changes its parts).
-    pub(in crate) fn is_flat_static(
+    pub(crate) fn is_flat_static(
         sco: &SceneryObject,
         mesh_parts: &[Vec<ModelPart>],
         template: Option<&Arc<ScriptTemplate>>,
@@ -26,7 +26,7 @@ impl WorldLoadJob {
 
     /// Hangs a placed object's parts under `root`: flat as before, or as a runtime hierarchy
     /// when the object has LOD groups, rules, lights, light maps or scripts.
-    pub(in crate) fn finish_object(
+    pub(crate) fn finish_object(
         &mut self,
         commands: &mut Commands,
         (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),

@@ -9,9 +9,7 @@ mod register;
 mod source;
 
 pub use rebuild::update_traffic_graph;
-pub(crate) use register::{
-    register_parked_object, register_tile, reset_pool, unregister_tile,
-};
+pub(crate) use register::{register_parked_object, register_tile, reset_pool, unregister_tile};
 pub(crate) use source::tile_segments;
 
 /// Reads `--traffic` and resets the per-session state when a session starts.

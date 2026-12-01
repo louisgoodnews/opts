@@ -1,5 +1,7 @@
 //! Moving traffic vehicles and their script variables.
 
+use bevy::ecs::system::SystemParam;
+
 use super::ai_script::timing::Window;
 use super::*;
 
@@ -66,25 +68,22 @@ fn handle_events(
     }
 }
 
-/// Steps the agents, places the vehicle models and removes finished or distant ones.
-pub fn move_traffic(
-    time: Res<Time>,
-    mut commands: Commands,
-    weather: crate::ai_weather::AiWeather,
-    mut state: ResMut<TrafficState>,
-    mut sched: ResMut<ScheduledTraffic>,
-    mut incidents: ResMut<super::IncidentQueue>,
-    camera: Query<&GlobalTransform, With<opts_bevy::MainCamera>>,
-    mut vehicles: Query<(
-        Entity,
-        &mut TrafficVehicle,
-        &mut Transform,
-        &mut Visibility,
-        Option<&TrafficChain>,
-    )>,
-    mut timing: Local<Window>,
+/// The traffic state, its schedule and its incident queue, grouped to keep [`move_traffic`] within
+/// Bevy's parameter limit.
+#[derive(SystemParam)]
+pub struct TrafficMoveParams<'w> {
+    state: ResMut<'w, TrafficState>,
+    sched: ResMut<'w, ScheduledTraffic>,
+    incidents: ResMut<'w, super::IncidentQueue>,
+}
+
+/// Steps the agents by `dt` seconds, in sub-steps, and records the time the step took.
+fn step_agents(
+    state: &mut TrafficState,
+    weather: &crate::ai_weather::AiWeather,
+    dt: f64,
+    timing: &mut Window,
 ) {
-    let dt = f64::from(time.delta_secs().min(0.2));
     // The lights follow the session's time of day.
     if let Some(e) = &weather.env {
         state.world.set_clock(e.seconds_of_day());
@@ -102,6 +101,31 @@ pub fn move_traffic(
         ms,
         u32::try_from(state.world.agents().len()).unwrap_or(u32::MAX),
     );
+}
+
+/// Steps the agents, places the vehicle models and removes finished or distant ones.
+pub fn move_traffic(
+    time: Res<Time>,
+    mut commands: Commands,
+    weather: crate::ai_weather::AiWeather,
+    traffic: TrafficMoveParams,
+    camera: Query<&GlobalTransform, With<opts_bevy::MainCamera>>,
+    mut vehicles: Query<(
+        Entity,
+        &mut TrafficVehicle,
+        &mut Transform,
+        &mut Visibility,
+        Option<&TrafficChain>,
+    )>,
+    mut timing: Local<Window>,
+) {
+    let TrafficMoveParams {
+        mut state,
+        mut sched,
+        mut incidents,
+    } = traffic;
+    let dt = f64::from(time.delta_secs().min(0.2));
+    step_agents(&mut state, &weather, dt, &mut timing);
     handle_events(&mut state, &mut sched, &mut incidents);
     retire_scheduled(&mut state, &mut sched, &camera);
     log_obstacles(&state.world);

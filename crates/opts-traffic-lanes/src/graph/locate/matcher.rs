@@ -116,10 +116,11 @@ impl LaneMatcher {
             }
             scored.push(Scored { cand, score });
         }
-        let best = scored
-            .iter()
-            .copied()
-            .min_by(|a, b| a.score.total_cmp(&b.score).then(a.cand.lane.cmp(&b.cand.lane)));
+        let best = scored.iter().copied().min_by(|a, b| {
+            a.score
+                .total_cmp(&b.score)
+                .then(a.cand.lane.cmp(&b.cand.lane))
+        });
         let current_scored = self
             .current
             .and_then(|cur| scored.iter().copied().find(|s| s.cand.lane == cur));

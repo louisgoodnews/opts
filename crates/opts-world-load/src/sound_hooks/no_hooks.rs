@@ -76,15 +76,5 @@ impl SoundHooks for NoSoundHooks {
     ) {
     }
 
-    fn publish_sound_variables(
-        &self,
-        _vars: &mut AiVariables,
-        _speed_ms: f32,
-        _accel_ms2: f32,
-        _brake: f32,
-        _wheel_radius: f32,
-        _wet: bool,
-        _heavy: bool,
-    ) {
-    }
+    fn publish_sound_variables(&self, _vars: &mut AiVariables, _input: AiSoundInput) {}
 }

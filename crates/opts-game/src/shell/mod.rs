@@ -20,7 +20,9 @@ pub use opts_shell_dialog as dialog;
 pub use opts_shell_icons as icons;
 
 // Navigation split out as crate `opts-shell-nav` (ISS-068 stage 2); the old module paths stay.
-pub use opts_shell_nav::{banner, esc, frame, nav, registry, spawn_screen_root, ScreenRoot, ShellContent};
+pub use opts_shell_nav::{
+    banner, esc, frame, nav, registry, spawn_screen_root, ScreenRoot, ShellContent,
+};
 
 use bevy::prelude::*;
 

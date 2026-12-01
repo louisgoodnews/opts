@@ -1,5 +1,7 @@
 //! Vehicle view updates: the cockpit, passenger and external camera transforms each frame.
 
+use bevy::ecs::system::SystemParam;
+
 use super::*;
 use crate::head_track::{HeadTrackSettings, HeadTrackState};
 
@@ -10,6 +12,22 @@ type UnitFrame = (&'static Transform, &'static GlobalTransform, Has<ChildOf>);
 type UnitsOnly = (Without<PlayerVehicle>, Without<crate::MainCamera>);
 type PlayerNotCamera = (With<PlayerVehicle>, Without<crate::MainCamera>);
 
+/// The head tracker's look (ISS-045), zero when the tracker or its settings are absent.
+#[derive(SystemParam)]
+pub struct HeadLook<'w> {
+    head: Option<Res<'w, HeadTrackState>>,
+    settings: Option<Res<'w, HeadTrackSettings>>,
+}
+
+impl HeadLook<'_> {
+    fn angles(&self) -> (f32, f32) {
+        match (self.head.as_deref(), self.settings.as_deref()) {
+            (Some(h), Some(s)) => h.look(s),
+            _ => (0.0, 0.0),
+        }
+    }
+}
+
 /// Key 2: the active `[add_camera_driver]` preset, composed with the vehicle's world transform.
 pub fn update_cockpit_camera(
     state: Res<CameraState>,
@@ -17,18 +35,14 @@ pub fn update_cockpit_camera(
     units: Query<UnitFrame, UnitsOnly>,
     windows: Query<&Window, With<PrimaryWindow>>,
     mut viewpoint: ResMut<ViewpointState>,
-    head: Option<Res<HeadTrackState>>,
-    head_settings: Option<Res<HeadTrackSettings>>,
+    head: HeadLook,
     mut camera: Query<(&mut Transform, &mut Projection), With<crate::MainCamera>>,
 ) {
     if state.mode != CameraMode::Cockpit {
         return;
     }
     // The head's look (ISS-045) adds to the mouse look; zero when head tracking is off.
-    let (head_yaw, head_pitch) = match (head.as_deref(), head_settings.as_deref()) {
-        (Some(h), Some(s)) => h.look(s),
-        _ => (0.0, 0.0),
-    };
+    let (head_yaw, head_pitch) = head.angles();
     let (Ok((vehicle_tf, bus)), Ok((mut tf, mut proj))) = (vehicle.single(), camera.single_mut())
     else {
         return;

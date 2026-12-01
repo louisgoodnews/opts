@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 
+use bevy::ecs::system::SystemParam;
 use opts_pedestrian_rules::lod::{detail_at, Detail};
 use opts_pedestrian_rules::separation::separated_speeds;
 
@@ -50,6 +51,15 @@ pub(super) fn spawn_walker(
     ));
 }
 
+/// The pedestrian network, its crossings and the walker pool, grouped to keep
+/// [`move_pedestrians`] within Bevy's parameter limit.
+#[derive(SystemParam)]
+pub struct PedestrianWorldParams<'w> {
+    net: Res<'w, PedestrianNetwork>,
+    crossings: Res<'w, PedestrianCrossings>,
+    pool: ResMut<'w, PedestrianPool>,
+}
+
 /// Walks the pedestrians, poses them and removes finished or distant ones.
 ///
 /// A walker behind another walker keeps no faster than it ([`separated_speeds`]); a walker about
@@ -58,13 +68,16 @@ pub(super) fn spawn_walker(
 pub fn move_pedestrians(
     time: Res<Time>,
     mut commands: Commands,
-    net: Res<PedestrianNetwork>,
-    crossings: Res<PedestrianCrossings>,
-    mut pool: ResMut<PedestrianPool>,
+    world: PedestrianWorldParams,
     camera: Query<&GlobalTransform, With<opts_bevy::MainCamera>>,
     mut peds: Query<(Entity, &mut Pedestrian, &Human)>,
     mut transforms: Query<&mut Transform>,
 ) {
+    let PedestrianWorldParams {
+        net,
+        crossings,
+        mut pool,
+    } = world;
     let dt = time.delta_secs().min(0.1);
     let cam = camera.single().ok().map(|c| c.translation());
     let mut rng = pool.rng ^ 0x5bd1_e995;

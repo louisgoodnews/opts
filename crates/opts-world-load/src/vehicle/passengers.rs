@@ -55,9 +55,9 @@ pub(super) fn attach_passengers(
         return;
     };
     // The rig is built and inserted on `root` by `opts-game` (ISS-064); the counts are for the log.
-    let Some(counts) = job
-        .passenger_hooks
-        .attach_rig(commands, root, &cabin, &paths, ticket_pack(job), seed)
+    let Some(counts) =
+        job.passenger_hooks
+            .attach_rig(commands, root, &cabin, &paths, ticket_pack(job), seed)
     else {
         return;
     };

@@ -59,8 +59,7 @@ pub(super) fn attach_meshes(
     lod0: &opts_core::formats::vehicles::model::ModelLod,
     (cfg, model, dir): (&Path, &ModelConfig, &Path),
 ) -> (usize, usize) {
-    let model_dir =
-        crate::mesh_dir::model_mesh_dir(&job.install, dir, cfg, model);
+    let model_dir = crate::mesh_dir::model_mesh_dir(&job.install, dir, cfg, model);
     let tex_dirs = vec![
         job.install
             .find_in(dir, "texture")

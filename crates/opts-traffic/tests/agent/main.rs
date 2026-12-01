@@ -1,5 +1,12 @@
 //! Unit tests of `agent.rs` that use only the public API. Moved out of `src/` by ISS-094.
 
+mod conflicts;
+mod geometry;
+mod lane_change;
+mod scheduled;
+mod standing;
+mod weather;
+
 use std::collections::HashMap;
 
 use glam::DVec2;
@@ -44,10 +51,3 @@ fn same_seed_same_run() {
     };
     assert_eq!(run(), run());
 }
-
-mod conflicts;
-mod geometry;
-mod lane_change;
-mod scheduled;
-mod standing;
-mod weather;

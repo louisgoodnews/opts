@@ -51,5 +51,8 @@ fn the_polygon_master_switch_takes_four_presses_and_a_second_starter_try() {
     assert_eq!(r.name, "three-step key (master switch)");
     assert_eq!(r.steps.len(), 4);
     assert_eq!(r.steps[1].from, IGNITION);
-    assert!(r.steps[3].only_if_off, "a second try only while the engine is off");
+    assert!(
+        r.steps[3].only_if_off,
+        "a second try only while the engine is off"
+    );
 }

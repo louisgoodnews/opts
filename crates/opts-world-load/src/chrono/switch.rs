@@ -6,7 +6,7 @@ use super::*;
 impl WorldLoadJob {
     /// The live switch to `date`: plans and starts the rebuild (see the module docs). A date with
     /// the same active entries only moves the map date.
-    pub(in crate) fn switch_chrono(
+    pub(crate) fn switch_chrono(
         &mut self,
         date: ChronoDate,
         player: Option<(i32, i32)>,
@@ -61,7 +61,7 @@ impl WorldLoadJob {
 
     /// Tiles of the running switch still to rebuild (a tile is done once it is resident again or
     /// no longer queued, e.g. a tile that exists no more).
-    pub(in crate) fn chrono_pending(&mut self) -> usize {
+    pub(crate) fn chrono_pending(&mut self) -> usize {
         let (resident, queue) = (&self.resident, &self.queue);
         let building = self.building.as_ref().map(|b| b.key);
         self.chrono.rebuilding.retain(|k| {

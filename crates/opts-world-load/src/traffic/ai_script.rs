@@ -23,19 +23,19 @@ use super::*;
 
 mod engine;
 mod fallback;
-pub(in crate) use engine::engine_for;
+pub(crate) use engine::engine_for;
 pub(super) use fallback::{is_fallback, ScriptDrive};
 mod frame;
 pub use frame::step_ai_scripts;
 pub(super) mod timing;
 
 /// Scripts run within this distance (m) of the camera; farther vehicles keep their last state.
-pub(in crate) const SCRIPT_RADIUS_M: f64 = 150.0;
+pub(crate) const SCRIPT_RADIUS_M: f64 = 150.0;
 /// Seconds between two runs of the scripts' frame.
-pub(in crate) const FRAME_S: f32 = 0.1;
+pub(crate) const FRAME_S: f32 = 0.1;
 /// Share of the dwell (from the arrival) in which passengers want to get in and out, so the doors
 /// are open for that long and closed before the vehicle leaves.
-pub(in crate) const DOORS_OPEN_SHARE: f64 = 0.5;
+pub(crate) const DOORS_OPEN_SHARE: f64 = 0.5;
 /// Passenger doors the request flags are set for.
 const DOORS: usize = opts_sim::script::inputs::DOORS;
 
@@ -50,7 +50,7 @@ pub struct AiScript {
 /// door scripts open), to `-1` when the passengers are through (they close) and the scripts set
 /// it back to `0` once the doors are shut.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub(in crate) enum Doors {
+pub(crate) enum Doors {
     #[default]
     Away,
     Open,
@@ -60,11 +60,7 @@ pub(in crate) enum Doors {
 /// The doors' next phase and the value to write to `AI_Scheduled_AtStation` (`None`: leave it, the
 /// scripts own it once they have it): `at_stop` is whether the vehicle stands in a stop, `open`
 /// whether the passengers still want in and out.
-pub(in crate) fn next_doors(
-    doors: Doors,
-    at_stop: bool,
-    open: bool,
-) -> (Doors, Option<f32>) {
+pub(crate) fn next_doors(doors: Doors, at_stop: bool, open: bool) -> (Doors, Option<f32>) {
     match (at_stop, doors) {
         (false, Doors::Away) => (Doors::Away, None),
         (false, _) => (Doors::Away, Some(0.0)),

@@ -12,8 +12,7 @@ use bevy::prelude::*;
 use opts_gui::testing::rules;
 use opts_gui::theme::mode::ThemeKind;
 use opts_gui::theme::{AccentPreset, MaterialTheme};
-use screens::{build, Screen};
-use support::{set_locale, set_theme};
+use support::{build, set_locale, set_theme, Screen};
 
 const KINDS: [ThemeKind; 3] = [ThemeKind::Dark, ThemeKind::Light, ThemeKind::HighContrast];
 

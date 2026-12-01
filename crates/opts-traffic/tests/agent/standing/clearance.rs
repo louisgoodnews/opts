@@ -1,5 +1,7 @@
 //! Clearance: what blocks a lane and what may spawn on it.
 
+use opts_traffic::graph::SpawnError;
+
 use super::*;
 
 #[test]

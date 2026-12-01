@@ -22,13 +22,7 @@ pub use overlay::{
 };
 
 // Moved modules, kept under their old paths for the consumers.
-pub(crate) use opts_world_load::{
-    chrono, collision, consist_plan, crossing, dev_look, fleet_number, ground, ground_height, job,
-    load_job, mesh_dir, pedestrians, plate_surf, rail, reload, respawn, road_surf, road_surf_load,
-    scenery_objects, session, setvar_state, stats, tile, tile_build, tile_ground, tile_mode, trace,
-    traffic, traffic_chain, traffic_variant, trees, vehicle, vehicle_script_texture, vehicle_text,
-    water,
-};
+pub(crate) use opts_world_load::traffic;
 
 // Moved items, re-exported with their old paths.
 pub use opts_world_load::{

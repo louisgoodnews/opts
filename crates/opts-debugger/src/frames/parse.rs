@@ -72,7 +72,11 @@ pub fn parse_jsonl(text: &str) -> Result<Vec<Frame>, DebuggerError> {
     let mut at_ms = 0.0;
     for (line, row) in lines(text) {
         let (index, dt_ms) = jsonl_fields(row).ok_or_else(|| {
-            parse_error("jsonl", line, "expected {\"f\":<frame>,\"dt\":<ms>,\"s\":{...}}")
+            parse_error(
+                "jsonl",
+                line,
+                "expected {\"f\":<frame>,\"dt\":<ms>,\"s\":{...}}",
+            )
         })?;
         at_ms += dt_ms;
         frames.push(Frame {

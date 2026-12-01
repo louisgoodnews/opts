@@ -103,8 +103,14 @@ impl ElementIndex {
         if !self.tiles.insert(tile) {
             return 0;
         }
-        let splines = parsed.splines.iter().map(|s| (s.id_code, ElementKind::Spline));
-        let objects = parsed.objects.iter().map(|o| (o.id_code, ElementKind::Object));
+        let splines = parsed
+            .splines
+            .iter()
+            .map(|s| (s.id_code, ElementKind::Spline));
+        let objects = parsed
+            .objects
+            .iter()
+            .map(|o| (o.id_code, ElementKind::Object));
         let mut added = 0;
         for (id, kind) in splines.chain(objects) {
             let found = ElementRef { tile, kind };

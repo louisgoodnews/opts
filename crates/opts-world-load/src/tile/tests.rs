@@ -14,8 +14,16 @@ const PARKED: &str = "[LOD]\r\n0.025\r\n\r\n[mesh]\r\nbody.o3d\r\n\r\n[mesh]\r\n
 fn the_falkensee_crossing_arms_are_turned_ninety_degrees_on_berlin_spandau() {
     use super::placement::heading_with_override;
     let fixed = |id: u64, heading: f32| heading_with_override("Berlin-Spandau", id, heading);
-    assert!((fixed(128680, 107.0) - 17.0).abs() < 1e-3, "{}", fixed(128680, 107.0));
-    assert!((fixed(128681, 287.0) - 197.0).abs() < 1e-3, "{}", fixed(128681, 287.0));
+    assert!(
+        (fixed(128680, 107.0) - 17.0).abs() < 1e-3,
+        "{}",
+        fixed(128680, 107.0)
+    );
+    assert!(
+        (fixed(128681, 287.0) - 197.0).abs() < 1e-3,
+        "{}",
+        fixed(128681, 287.0)
+    );
     // Other objects and other maps keep their heading.
     assert_eq!(fixed(128682, 107.0), 107.0);
     assert_eq!(heading_with_override("Berlin-Other", 128680, 107.0), 107.0);

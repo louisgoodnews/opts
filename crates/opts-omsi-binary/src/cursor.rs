@@ -159,7 +159,7 @@ impl<'a> Cursor<'a> {
     /// [`CursorError::Eof`] if fewer than `byte_len` bytes remain.
     pub fn read_utf16_str(&mut self, byte_len: usize) -> Result<String, CursorError> {
         let offset = self.pos;
-        if byte_len % 2 != 0 {
+        if !byte_len.is_multiple_of(2) {
             return Err(CursorError::Utf16 {
                 offset,
                 reason: "odd byte count",

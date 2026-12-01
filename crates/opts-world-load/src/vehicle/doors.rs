@@ -10,10 +10,7 @@ use super::*;
 /// Entries come first, then exits, each in declaration order; an index without a pathpoint is
 /// left out.
 #[must_use]
-pub(crate) fn door_points(
-    cabin_text: &str,
-    paths: &PassengerPaths,
-) -> Vec<DoorPoint> {
+pub(crate) fn door_points(cabin_text: &str, paths: &PassengerPaths) -> Vec<DoorPoint> {
     let blocks = scan_blocks(cabin_text);
     let mut out = Vec::new();
     for (keyword, entry) in [("entry", true), ("exit", false)] {
@@ -44,10 +41,7 @@ pub(crate) fn door_points(
 
 /// [`door_points`] from the bytes of the two files (none when the paths file is unreadable).
 #[must_use]
-pub(crate) fn door_points_from_bytes(
-    cabin: &[u8],
-    paths: &[u8],
-) -> Vec<DoorPoint> {
+pub(crate) fn door_points_from_bytes(cabin: &[u8], paths: &[u8]) -> Vec<DoorPoint> {
     let Ok(paths) = PassengerPaths::parse(&decode_bytes(paths)) else {
         return Vec::new();
     };

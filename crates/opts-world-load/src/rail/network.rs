@@ -9,7 +9,7 @@ const PATH_TYPE_RAIL: u32 = 2;
 const MIN_HALF_SPAN: f32 = 1.0;
 
 mod lanes;
-pub(in crate) use lanes::{
+pub(crate) use lanes::{
     register_bike_tile, register_tile, tile_bike_lanes, tile_rail_lanes, unregister_bike_tile,
     unregister_tile,
 };

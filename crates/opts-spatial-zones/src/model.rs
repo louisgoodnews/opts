@@ -5,8 +5,8 @@
 use bevy::math::Vec2;
 use bevy::prelude::*;
 
-pub use opts_spatial_zones_core::model::{ZoneBox, ZoneId, ZoneKind};
 use opts_spatial_zones_core::model::{contains, ZoneShape};
+pub use opts_spatial_zones_core::model::{ZoneBox, ZoneId, ZoneKind};
 
 /// A zone in the world: an axis-aligned box in the ground plane, built at tile load and dropped at
 /// unload. The plane is the one the sampler reads: `x` is east and `y` is the Bevy `z` axis, which

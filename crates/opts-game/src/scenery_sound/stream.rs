@@ -17,14 +17,14 @@ use super::SceneryAudioStats;
 pub struct SceneryVoiceState<'w> {
     loader: ResMut<'w, ClipLoader>,
     stats: ResMut<'w, SceneryAudioStats>,
+    time: Res<'w, Time>,
+    clock: Res<'w, SceneryClock>,
 }
 
 /// Starts and stops the looping emitters of continuous voices by distance, four times a second,
 /// gates them by their conditions and plays the `[noloop]` voices whose conditions just turned
 /// true.
 pub fn stream_scenery_voices(
-    time: Res<Time>,
-    clock: Res<SceneryClock>,
     listener: Query<&GlobalTransform, With<MainCamera>>,
     camera: Option<Res<opts_bevy::CameraState>>,
     mut voices: VoiceQuery,
@@ -35,6 +35,8 @@ pub fn stream_scenery_voices(
     let SceneryVoiceState {
         mut loader,
         mut stats,
+        time,
+        clock,
     } = state;
     *since += time.delta_secs();
     if *since < 0.25 {

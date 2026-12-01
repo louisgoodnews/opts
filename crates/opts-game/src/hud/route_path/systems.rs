@@ -149,8 +149,7 @@ pub(super) fn update_route_path(
         .enumerate()
         .map(|(i, s)| (s.pos, i == 0 && first_known))
         .collect();
-    if drawn != path.stops || roads.len() != path.roads.len() || course.len() != path.course.len()
-    {
+    if drawn != path.stops || roads.len() != path.roads.len() || course.len() != path.course.len() {
         path.generation += 1;
     }
     path.course = course;

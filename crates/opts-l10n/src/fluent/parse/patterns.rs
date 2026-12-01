@@ -117,7 +117,9 @@ pub(super) fn parse_select(var: &str, body: &str) -> Result<Part, PatternError> 
             None => (false, t),
         };
         if let Some(r) = rest.strip_prefix('[') {
-            let (key, text) = r.split_once(']').ok_or_else(|| pattern_error("`[` without `]`"))?;
+            let (key, text) = r
+                .split_once(']')
+                .ok_or_else(|| pattern_error("`[` without `]`"))?;
             if star {
                 default = Some(variants.len());
             }

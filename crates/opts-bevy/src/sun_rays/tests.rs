@@ -2,9 +2,9 @@
 
 use super::*;
 use crate::light_quality::LightQuality;
-use opts_light_quality_core::Shafts;
 use bevy::camera::Hdr;
 use bevy::light::{FogVolume, VolumetricFog, VolumetricLight};
+use opts_light_quality_core::Shafts;
 
 fn app(shafts: Shafts, night: bool) -> App {
     let mut app = App::new();

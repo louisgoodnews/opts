@@ -4,8 +4,8 @@
 
 use bevy::prelude::*;
 
-use opts_game_state::app_state::AppState;
 use crate::WorldStats;
+use opts_game_state::app_state::AppState;
 use opts_game_state::in_game::types::InGameEntity;
 
 mod agent_id_overlay;

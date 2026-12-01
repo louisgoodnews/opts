@@ -9,9 +9,7 @@ pub(crate) const STOP_SPAWN_BACK_M: f32 = 6.0;
 /// The distance from a vehicle's origin to its front (m): the `.bus` bounding box's centre plus
 /// half its length along the vehicle (`y`). For an articulated bus that is the front unit.
 #[must_use]
-pub(crate) fn front_of(
-    bus: &opts_core::formats::vehicles::BusManifest,
-) -> Option<f32> {
+pub(crate) fn front_of(bus: &opts_core::formats::vehicles::BusManifest) -> Option<f32> {
     bus.bounding_box
         .map(|(size, centre)| centre.y + size.y * 0.5)
         .filter(|f| f.is_finite() && (0.5..30.0).contains(f))

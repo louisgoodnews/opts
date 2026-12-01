@@ -13,20 +13,20 @@
 //! `hud::minimap`), shadows, the focus ring, gradients. The loading screen needs an installation;
 //! it is an open item of `docs/src/roadmap/phase-9/accessibility-audit.md`.
 
+#[path = "../common/hud/mod.rs"]
+mod hud;
 #[path = "../common/layout.rs"]
 mod layout;
 #[path = "../common/screens/mod.rs"]
 mod screens;
-#[path = "../common/hud/mod.rs"]
-mod hud;
 
 use bevy::prelude::*;
-use screens::{build, Screen};
 use opts_gui::interaction::Activated;
 use opts_gui::testing::golden::{check, paint, Tolerance};
 use opts_gui::theme::mode::ThemeKind;
 use opts_gui::theme::{AccentPreset, ColorRole, MaterialTheme};
 use opts_gui::ui_tree::find_entity;
+use screens::{build, Screen};
 
 fn golden_dir() -> std::path::PathBuf {
     std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/golden")

@@ -36,7 +36,11 @@ fn incoherent(key: Option<u32>) -> O3d {
     for (i, v) in m.vertices.iter_mut().enumerate() {
         let a = i as f32 * 2.399;
         v.position = Vec3::new(a.sin() * 2.0, a.cos() * 2.0, (a * 0.37).sin() * 2.0);
-        v.normal = if i % 2 == 0 { Vec3::X } else { -Vec3::X };
+        v.normal = if i.is_multiple_of(2) {
+            Vec3::X
+        } else {
+            -Vec3::X
+        };
     }
     m.indices = (0..58).map(|i| [i, i + 1, i + 2]).collect();
     m.face_materials = vec![0; m.indices.len()];

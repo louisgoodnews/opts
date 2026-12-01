@@ -122,6 +122,5 @@ pub fn parse_unsched_vehgroups(bytes: &[u8]) -> Vec<UnschedGroup> {
 pub use density::*;
 mod density;
 
-
 #[cfg(test)]
 mod tests;

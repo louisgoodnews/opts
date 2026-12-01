@@ -38,13 +38,7 @@ impl WorldLoadJob {
     /// the full-size map): the installation root, the map folder and, for each listed tile, its
     /// key, its file name and its south-west corner in the session frame (OMSI axes, metres).
     #[must_use]
-    pub fn tile_listing(
-        &self,
-    ) -> (
-        PathBuf,
-        PathBuf,
-        Vec<ListedTile>,
-    ) {
+    pub fn tile_listing(&self) -> (PathBuf, PathBuf, Vec<ListedTile>) {
         let mut tiles: Vec<_> = self
             .tile_files
             .iter()
@@ -103,10 +97,7 @@ impl WorldLoadJob {
 
     /// The splines of a tile: kept from its last read, otherwise read now (`None` when the tile
     /// has no readable file).
-    pub fn splines_of(
-        &mut self,
-        key: (i32, i32),
-    ) -> Option<Arc<Vec<MapSplineInstance>>> {
+    pub fn splines_of(&mut self, key: (i32, i32)) -> Option<Arc<Vec<MapSplineInstance>>> {
         if let Some(s) = self.tile_splines.get(&key) {
             return Some(s.clone());
         }

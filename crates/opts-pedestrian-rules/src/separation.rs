@@ -37,12 +37,7 @@ pub fn separated_speeds(walkers: &[Walker], net: &PedestrianNet) -> Vec<f32> {
 }
 
 /// Whether `other` (at `theirs`) is a walker ahead of `w` (at `me`) that `w` follows.
-fn is_followed(
-    w: &Walker,
-    me: (Vec3, f32),
-    other: &Walker,
-    theirs: Option<(Vec3, f32)>,
-) -> bool {
+fn is_followed(w: &Walker, me: (Vec3, f32), other: &Walker, theirs: Option<(Vec3, f32)>) -> bool {
     let Some(theirs) = theirs else {
         return false;
     };

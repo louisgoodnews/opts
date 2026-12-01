@@ -4,21 +4,18 @@ use super::*;
 
 impl WorldLoadJob {
     /// The overlay files of a tile, in application order.
-    pub(in crate) fn chrono_overlays(&self, key: (i32, i32)) -> &[PathBuf] {
+    pub(crate) fn chrono_overlays(&self, key: (i32, i32)) -> &[PathBuf] {
         self.chrono.plan.overlays(key)
     }
 
     /// The overlay a tile without a base file comes from.
-    pub(in crate) fn chrono_new_tile(
-        &self,
-        key: (i32, i32),
-    ) -> Option<PathBuf> {
+    pub(crate) fn chrono_new_tile(&self, key: (i32, i32)) -> Option<PathBuf> {
         self.chrono.new_tiles.get(&key).cloned()
     }
 
     /// Applies the active overlays of `key` to its base tile; what could not be applied goes to
     /// the tile's `warnings` (the loader logs them).
-    pub(in crate) fn apply_chrono(&self, key: (i32, i32), tile: &mut MapTile) {
+    pub(crate) fn apply_chrono(&self, key: (i32, i32), tile: &mut MapTile) {
         for path in self.chrono_overlays(key) {
             let overlay = match std::fs::read(path) {
                 Ok(bytes) => TileOverlay::parse(&bytes),

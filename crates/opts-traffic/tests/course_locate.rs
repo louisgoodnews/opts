@@ -40,7 +40,9 @@ fn lanes_near_drops_lanes_beyond_the_radius() {
 fn kind_filter_keeps_rail_out_of_a_road_match() {
     let g = parallel_graph();
     let road = g.lanes_near(DVec2::new(1.5, 50.0), 4.0, road_only);
-    assert!(road.iter().all(|c| g.lane(c.lane).unwrap().kind == LaneKind::Road));
+    assert!(road
+        .iter()
+        .all(|c| g.lane(c.lane).unwrap().kind == LaneKind::Road));
     let rail = g.lanes_near(DVec2::new(1.5, 50.0), 4.0, |l| l.kind == LaneKind::Rail);
     assert_eq!(rail.len(), 1);
 }

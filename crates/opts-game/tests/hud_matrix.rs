@@ -4,10 +4,10 @@
 //! stay inside the window and never overlap, from 1024 x 640 to 2560 x 1440 at a UI scale of 75
 //! to 200 per cent, and the HUD passes the text rules.
 
-#[path = "common/hud/mod.rs"]
-mod hud;
 #[path = "hud_matrix/geometry.rs"]
 mod geometry;
+#[path = "common/hud/mod.rs"]
+mod hud;
 #[path = "common/layout.rs"]
 mod layout;
 

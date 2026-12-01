@@ -4,7 +4,7 @@
 use super::*;
 
 /// A job over the install at `root`, with no tiles resident and no splines read yet.
-pub(in crate) fn job_for_tests(root: &Path) -> WorldLoadJob {
+pub(crate) fn job_for_tests(root: &Path) -> WorldLoadJob {
     let config = OmsiSessionConfig {
         root: root.to_path_buf(),
         map_dir: root.join("maps").join("Test"),

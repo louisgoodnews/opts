@@ -4,7 +4,7 @@ use super::*;
 
 impl WorldLoadJob {
     /// The compiled script set of `sco` (`None` when it has no scripts or string lists).
-    pub(in crate) fn script_template(
+    pub(crate) fn script_template(
         &mut self,
         sco_path: &Path,
         sco: &SceneryObject,

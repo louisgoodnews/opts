@@ -4,10 +4,10 @@
 //! width is 1 m and a walker with lateral `L` stands `L` metres east of the centre line.
 //! Walkers are placed by arc length `s`; "ahead" is a larger `s` for direction `+1`.
 
+use glam::Vec3;
 use opts_pedestrian_rules::separation::separated_speeds;
 use opts_sim_pedestrian::pedestrian::lane::{FootLane, Travel};
 use opts_sim_pedestrian::pedestrian::net::{PedestrianNet, Walker};
-use glam::Vec3;
 
 fn net() -> PedestrianNet {
     let lane = FootLane::new(

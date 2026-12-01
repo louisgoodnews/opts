@@ -6,7 +6,7 @@ use std::collections::HashMap;
 
 use super::{
     parse_busstops, parse_line, parse_stn_links, parse_track, parse_trip, StnLink, Timetables,
-    TtBusStop, TtLine, TtTrackEntry, TtTrip,
+    TtBusStop, TtLine, TtTrip,
 };
 
 fn find_ci(dir: &Path, name: &str) -> Option<std::path::PathBuf> {

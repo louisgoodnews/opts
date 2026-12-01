@@ -62,6 +62,6 @@ fn tally(map: BTreeMap<String, u64>) -> Vec<Tally> {
         .into_iter()
         .map(|(key, count)| Tally { key, count })
         .collect();
-    rows.sort_by(|a, b| b.count.cmp(&a.count));
+    rows.sort_by_key(|row| std::cmp::Reverse(row.count));
     rows
 }

@@ -8,7 +8,6 @@ mod common;
 mod simple_map;
 
 use bevy::prelude::*;
-use opts_bevy::scene_trace as st;
 use opts_game::{
     app_state::AppState,
     in_game::InGamePlugin,

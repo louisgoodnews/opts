@@ -23,12 +23,7 @@ pub(crate) enum Ahead {
     Gone,
 }
 
-pub(crate) fn distance_to(
-    train: &Train,
-    net: &PedestrianNet,
-    lane: LaneId,
-    s: f32,
-) -> Ahead {
+pub(crate) fn distance_to(train: &Train, net: &PedestrianNet, lane: LaneId, s: f32) -> Ahead {
     if train.lane == lane {
         let d = (s - train.s) * f32::from(train.dir);
         return if d >= -3.0 {

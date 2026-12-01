@@ -5,8 +5,8 @@
 //! unchanged.
 
 mod about;
-mod credits;
 pub mod controls;
+mod credits;
 mod overlay;
 mod page;
 mod params;

@@ -25,13 +25,17 @@ fn resolve_trip(
 /// radius (M-0080).
 fn configure_job(env: &LoadEnv, job: &mut WorldLoadJob, no_vehicle: bool) {
     // The sound modules serve the load's calls through the hooks (ISS-064).
-    job.set_sound_hooks(std::sync::Arc::new(crate::world_sound_hooks::GameSoundHooks));
+    job.set_sound_hooks(std::sync::Arc::new(
+        crate::world_sound_hooks::GameSoundHooks,
+    ));
     // The passenger rig serves the load's attach and unit join through the hooks (ISS-064).
     job.set_passenger_hooks(std::sync::Arc::new(
         crate::world_passenger_hooks::GamePassengerHooks,
     ));
     // The session-vehicle operations the load calls (ISS-064).
-    job.set_session_ops(std::sync::Arc::new(crate::world_session_ops::GameSessionVehicleOps));
+    job.set_session_ops(std::sync::Arc::new(
+        crate::world_session_ops::GameSessionVehicleOps,
+    ));
     job.no_vehicle = no_vehicle;
     // The share of the parking bays that hold a vehicle (setting *Parked vehicles*).
     job.parked_permille = env

@@ -3,7 +3,7 @@ use super::input::escape;
 use super::*;
 
 /// The headless app with every screen plugin and fixture resource, before any layout.
-fn screens_base(screen: Screen, w: u32, kind: ThemeKind, accent: AccentPreset) -> App {
+fn screens_base(name: &str, w: u32, kind: ThemeKind, accent: AccentPreset) -> App {
     opts_game::isolation::isolate_user_dirs();
     let mut app = layout_base();
     let mut settings = GameSettings::default();
@@ -12,11 +12,7 @@ fn screens_base(screen: Screen, w: u32, kind: ThemeKind, accent: AccentPreset) -
         || std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")),
         std::path::PathBuf::from,
     );
-    let db = base.join(format!(
-        "opts-a11y-{}-{}-{w}",
-        std::process::id(),
-        screen.name()
-    ));
+    let db = base.join(format!("opts-a11y-{}-{}-{w}", std::process::id(), name));
     let _ = std::fs::remove_dir_all(&db);
     let _ = std::fs::create_dir_all(&db);
     settings.db_path_override = Some(db.join("settings.db"));
@@ -56,31 +52,6 @@ fn screens_base(screen: Screen, w: u32, kind: ThemeKind, accent: AccentPreset) -
     app
 }
 
-/// Puts the app into the state (first-run step, last session) that `screen` shows.
-fn prepare_screen(app: &mut App, screen: Screen) {
-    use opts_game::first_run::{FirstRun, Step};
-    let step = match screen {
-        Screen::FirstRunChoose => Some(Step::Choose),
-        Screen::Welcome => Some(Step::Welcome),
-        _ => None,
-    };
-    if step.is_some() {
-        app.world_mut().resource_mut::<FirstRun>().step = step;
-    }
-    if screen == Screen::Summary {
-        app.insert_resource(opts_game::session_summary::LastSession::new(
-            &Default::default(),
-            opts_game::pause::SessionStats {
-                duration_s: 90.0,
-                distance_m: 800.0,
-                max_speed_m_s: 9.0,
-                errors_at_start: 0,
-                errors_now: 2,
-            },
-        ));
-    }
-}
-
 /// Debug aid (`DBG_NEG`): reports nodes with a negative size or a radius on a collapsed node.
 fn debug_negative_sizes(app: &mut App, i: usize) {
     let mut q = app
@@ -101,30 +72,70 @@ fn debug_negative_sizes(app: &mut App, i: usize) {
     }
 }
 
+/// What a screen app shows: its database name, the state it enters and what it needs first.
+pub struct Setup<'a> {
+    /// Names the screen's database directory.
+    pub name: &'a str,
+    /// The app state the screen shows.
+    pub state: AppState,
+    /// The first-run step to show, for a first-run screen.
+    pub first_run: Option<opts_game::first_run::Step>,
+    /// Whether a last session is reported (the session summary).
+    pub summary: bool,
+    /// Whether the simulation is paused over the screen (the pause menu).
+    pub paused: bool,
+}
+
 /// Builds `screen` at `w` x `h` with `theme`.
 pub fn build(screen: Screen, w: u32, h: u32, kind: ThemeKind, accent: AccentPreset) -> App {
-    let mut app = screens_base(screen, w, kind, accent);
-    resize(&mut app, w, h);
-    app.update();
-    prepare_screen(&mut app, screen);
     let state = match screen {
-        Screen::Home | Screen::FirstRunChoose | Screen::Welcome => AppState::MainMenu,
-        Screen::Summary => AppState::MainMenu,
+        Screen::Home | Screen::Summary => AppState::MainMenu,
         Screen::Help => AppState::Help,
         Screen::Settings => AppState::Settings,
         Screen::Wizard => AppState::VehicleSelection,
         Screen::Pause => AppState::InGame,
     };
+    let setup = Setup {
+        name: screen.name(),
+        state,
+        first_run: None,
+        summary: screen == Screen::Summary,
+        paused: screen == Screen::Pause,
+    };
+    build_with(setup, w, h, kind, accent)
+}
+
+/// Builds the screen `setup` describes at `w` x `h` with `kind` and `accent`.
+pub fn build_with(setup: Setup, w: u32, h: u32, kind: ThemeKind, accent: AccentPreset) -> App {
+    use opts_game::first_run::FirstRun;
+    let mut app = screens_base(setup.name, w, kind, accent);
+    resize(&mut app, w, h);
+    app.update();
+    if let Some(step) = setup.first_run {
+        app.world_mut().resource_mut::<FirstRun>().step = Some(step);
+    }
+    if setup.summary {
+        app.insert_resource(opts_game::session_summary::LastSession::new(
+            &Default::default(),
+            opts_game::pause::SessionStats {
+                duration_s: 90.0,
+                distance_m: 800.0,
+                max_speed_m_s: 9.0,
+                errors_at_start: 0,
+                errors_now: 2,
+            },
+        ));
+    }
     app.world_mut()
         .resource_mut::<NextState<AppState>>()
-        .set(state);
+        .set(setup.state);
     for i in 0..8 {
         if std::env::var_os("DBG_NEG").is_some() {
             debug_negative_sizes(&mut app, i);
         }
         app.update();
     }
-    if screen == Screen::Pause {
+    if setup.paused {
         app.world_mut()
             .resource_mut::<opts_game::in_game::types::SimulationLoadState>()
             .is_complete = true;

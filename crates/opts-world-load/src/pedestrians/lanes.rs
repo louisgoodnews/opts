@@ -6,14 +6,14 @@ use super::*;
 /// light each one is governed by (`(object id_code, traffic_light_index)`, as the traffic signals
 /// are keyed).
 #[derive(Default)]
-pub(in crate) struct TileFootpaths {
-    pub(in crate) lanes: Vec<FootLane>,
-    pub(in crate) crossings: Vec<(SignalKey, FootLane)>,
+pub(crate) struct TileFootpaths {
+    pub(crate) lanes: Vec<FootLane>,
+    pub(crate) crossings: Vec<(SignalKey, FootLane)>,
 }
 
 /// Footpath lanes of a tile in the world frame: splines (`profile.paths`) and the paths of the
 /// placed scenery objects.
-pub(in crate) fn tile_lanes(
+pub(crate) fn tile_lanes(
     job: &mut WorldLoadJob,
     tile: &MapTile,
     attached: &[(MapObjectInstance, f32)],
@@ -66,7 +66,7 @@ pub(in crate) fn tile_lanes(
 }
 
 /// Registers a tile's lanes with the network, and its crossings with the crossing gates.
-pub(in crate) fn register_tile(commands: &mut Commands, key: (i32, i32), foot: TileFootpaths) {
+pub(crate) fn register_tile(commands: &mut Commands, key: (i32, i32), foot: TileFootpaths) {
     commands.queue(move |world: &mut World| {
         if let Some(mut net) = world.get_resource_mut::<PedestrianNetwork>() {
             net.0.insert_tile(key, foot.lanes);
@@ -78,7 +78,7 @@ pub(in crate) fn register_tile(commands: &mut Commands, key: (i32, i32), foot: T
 }
 
 /// Removes an unloaded tile's lanes and crossings.
-pub(in crate) fn unregister_tile(commands: &mut Commands, key: (i32, i32)) {
+pub(crate) fn unregister_tile(commands: &mut Commands, key: (i32, i32)) {
     commands.queue(move |world: &mut World| {
         if let Some(mut net) = world.get_resource_mut::<PedestrianNetwork>() {
             net.0.remove_tile(key);

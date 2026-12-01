@@ -4,7 +4,7 @@ use super::*;
 
 /// The script engine and route of one unit of a scheduled vehicle (a road vehicle's head, a unit
 /// of a train), `None` when the unit has no scripts or the run is unknown to its depot.
-pub(in crate) fn engine_for(
+pub(crate) fn engine_for(
     job: &mut WorldLoadJob,
     bus_path: &Path,
     canvases: Arc<RwLock<Vec<CpuScriptTexture>>>,
