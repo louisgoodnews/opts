@@ -36,6 +36,10 @@ pub struct TextureOverride {
     /// `[matl_nightmap]`: the night texture, drawn as it is (lit windows, a display's backlight)
     /// when the night switch (`NightlightA`) is on; used when the material has no light map.
     pub night_map: Option<String>,
+    /// `[matl_bumpmap]` texture of a vehicle material (ISS-101). Resolved through the same
+    /// lookup chain as the diffuse texture and bound as the normal map (see
+    /// [`ContentLoader::apply_bump_map`]); the bump factor is not applied.
+    pub bump_map: Option<String>,
     /// `[matl_texadress_clamp]`: the texture is sampled at its edges, not repeated.
     pub clamp: bool,
     /// `[matl_freetex]`: the string variable that names the texture to show instead of

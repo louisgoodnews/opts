@@ -28,6 +28,8 @@ pub(crate) type ComposedImages = (Handle<Image>, Option<Handle<Image>>);
 #[derive(Default)]
 pub struct ContentCache {
     pub(crate) textures: HashMap<PathBuf, Option<Handle<Image>>>,
+    /// Texture names (lower case) already reported as not found, so each is logged once.
+    pub reported_missing: std::collections::HashSet<String>,
     /// Textures without their alpha channel, by source image (see [`ContentLoader::opaque_variant`]).
     pub(crate) opaque: HashMap<bevy::asset::AssetId<Image>, Handle<Image>>,
     /// Textures sampled at their edges (`[matl_texadress_clamp]`), by source image.

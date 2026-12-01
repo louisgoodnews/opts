@@ -5,7 +5,7 @@
 | **Issue** | ISS-101 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (visual; the affected meshes still load) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, partly answered 2026-11-29 (research note written; runtime test open) |
+| **Status** | in progress 2026-11-30 on `agent/iss100-101-textures` (scenery texture fallback and missing-name reporting; bump maps are never loaded, so no bump-map fallback exists in code). Earlier: open, partly answered 2026-11-29 (research note written; runtime test open) |
 
 ## Problem
 

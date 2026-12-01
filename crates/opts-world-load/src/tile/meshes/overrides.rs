@@ -23,6 +23,7 @@ pub(super) fn texture_overrides(
             trans_map: None,
             light_map: super::super::super::scenery_objects::light_map_of(m),
             night_map: m.night_map.clone().filter(|t| !t.trim().is_empty()),
+            bump_map: None,
             free_texture: None,
             image: m.text_texture.and_then(|i| {
                 let tt = sco.text_textures.get(i)?;

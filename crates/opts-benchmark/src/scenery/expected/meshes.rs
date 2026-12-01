@@ -45,6 +45,7 @@ pub(super) fn overrides(sco: &SceneryObject, mesh: &ScoMesh) -> Vec<(TextureOver
                     light_map: None,
                     free_texture: None,
                     night_map: None,
+                    bump_map: None,
                 },
                 m.text_texture
                     .is_some_and(|i| sco.text_textures.get(i).is_some()),

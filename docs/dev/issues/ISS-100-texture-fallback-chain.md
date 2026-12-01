@@ -5,7 +5,7 @@
 | **Issue** | ISS-100 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which textures render, and where a missing texture is hidden) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27. Partly answered 2026-11-29: code path, install counts and log evidence recorded in `docs/dev/research/iss100-texture-chain-2026-11-29.md`; decision (c), evidence insufficient. Runtime test not run; no code changed. |
+| **Status** | in progress 2026-11-30 on `agent/iss100-101-textures`: the recorded chain (decision (c), `22deeb86`) is checked against the code; `find_texture` doc comment and tests in progress. Earlier: open, reported 2026-11-27. Partly answered 2026-11-29: code path, install counts and log evidence recorded in `docs/dev/research/iss100-texture-chain-2026-11-29.md`; decision (c), evidence insufficient. Runtime test not run; no code changed. |
 
 ## Problem
 

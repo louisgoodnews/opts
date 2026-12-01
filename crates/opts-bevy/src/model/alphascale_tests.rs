@@ -18,6 +18,7 @@ fn over_with(alpha: Option<u32>, trans: Option<&str>, scaled: bool, name: &str) 
         light_map: None,
         free_texture: None,
         night_map: None,
+        bump_map: None,
         image: None,
     }
 }

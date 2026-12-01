@@ -19,6 +19,7 @@ fn over(m: &opts_core::formats::vehicles::model::ModelMaterial) -> TextureOverri
         light_map: None,
         free_texture: None,
         night_map: None,
+        bump_map: None,
     }
 }
 

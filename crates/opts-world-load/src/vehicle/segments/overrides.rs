@@ -97,6 +97,11 @@ pub(crate) fn build_overrides(
                 }),
             light_map: m.light_map.clone(),
             night_map: m.night_map.clone().filter(|t| !t.trim().is_empty()),
+            bump_map: m
+                .bump_map
+                .as_ref()
+                .map(|b| b.texture.trim().to_owned())
+                .filter(|t| !t.is_empty()),
             // A texture named by a string variable (`[matl_freetex]`): the C2 display's
             // pages. Canvases follow theirs through the tint above.
             free_texture: m
