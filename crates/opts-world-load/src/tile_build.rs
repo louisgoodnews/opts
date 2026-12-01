@@ -9,7 +9,7 @@
 //! and the children are added to it after every call, so unloading a half-built tile (the camera
 //! moved on, a hot reload) despawns everything the build spawned so far.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::TileTerrain;
 use opts_core::formats::map::{MapObjectInstance, MapTile};

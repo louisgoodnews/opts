@@ -5,7 +5,7 @@
 | **Issue** | ISS-127 (follow-up of ISS-126; owner decisions of 2026-11-27 and the facade decisions recorded below). ISS-126 is not changed by this issue |
 | **Severity** | major (architecture: 25 crates declare `bevy` directly against rule 4 of the crate graph) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress. Stage 0 done 2026-11-30 (owner chose option (a), decision 1 amended once). Stage 1 (the ten leaves) done on `agent/iss127-facade`, rebased on `integration` `63cd5bcf`. Gates: workspace tests 3425 passed, 1 failed (`opts-traffic` `lane_change_statistics`; `opts-traffic` does not reach any changed crate, so it is not caused by stage 1); clippy `-D warnings` clean; crate graph, structure, roadmap, OMSI and link checks pass. Stages 2 and 3 not started |
+| **Status** | in progress. Stage 0 done 2026-11-30 (owner chose option (a), decision 1 amended once). Stage 1 (the ten leaves) done on `agent/iss127-facade`, rebased on `integration` `63cd5bcf`. Gates: workspace tests 3425 passed, 1 failed (`opts-traffic` `lane_change_statistics`; `opts-traffic` does not reach any changed crate, so it is not caused by stage 1); clippy `-D warnings` clean; crate graph, structure, roadmap, OMSI and link checks pass. Stage 3, second half (eight crates) done on `agent/iss127-stage3`, from `integration` `f5a975bb`: see the stage 3 entry below. Stage 2 (seven crates) is on its own branch, not in this change. Not closed |
 
 ## Owner decisions (binding)
 
@@ -103,12 +103,24 @@ through the sequential lock (`cargo-seq.sh`).
    **Deviation, owner to confirm:** `MainCamera` (`opts-main-camera`) lost `#[derive(Reflect)]` and
    `#[reflect(Component)]`. No code registers or reads its reflection (`grep` finds no `register_type` or
    type-registry lookup of it), and a hand-written `Reflect` impl for a unit marker was not justified.
-2. **Layer 2, the rest (3 crates after stage 1):** `opts-consist-plan`, `opts-vehicle-script-texture`,
-   `opts-world-stats`. (`opts-audio`, `opts-light-quality` and `opts-spatial-zones` were moved to stage 1,
-   by the owner's stage 1 list of 2026-11-30.) After stage 1, 15 non-exempt crates still declare `bevy`.
-3. **Layer 3 (12 crates):** `opts-app-args`, `opts-attachments`, `opts-benchmark`,
-   `opts-catalogue-service`, `opts-exhaust`, `opts-new-game-types`, `opts-notification`,
-   `opts-pause-report`, `opts-shell-calendar`, `opts-shell-dialog`, `opts-shell-nav`, `opts-world-load`.
+2. **Stage 2 (7 crates, in progress on its own branch, not in stage 3):** `opts-app-args`, `opts-attachments`,
+   `opts-benchmark`, `opts-catalogue-service`, `opts-consist-plan`, `opts-exhaust`, `opts-new-game-types`.
+   (`opts-audio`, `opts-light-quality` and `opts-spatial-zones` were moved to stage 1, by the owner's stage 1
+   list of 2026-11-30.) After stage 1, 15 non-exempt crates still declared `bevy`.
+3. **Stage 3 (8 crates, done on `agent/iss127-stage3`; the second half of the 15):** `opts-notification`,
+   `opts-pause-report`, `opts-shell-calendar`, `opts-shell-dialog`, `opts-shell-nav`,
+   `opts-vehicle-script-texture`, `opts-world-load`, `opts-world-stats`. Each removes its direct `bevy` line and
+   imports through `opts_bevy::bevy`. Derives replaced by hand-written impls: `Resource` as sparse-set with the
+   `IsResource` marker (`opts_bevy::resource_marker`, a re-export added to `opts-bevy`); `SystemParam` derives
+   replaced by tuple type aliases (`LoadAssetsParams` and similar) or a plain struct with a `From` impl. Six
+   files (`opts-shell-nav/src/{nav,frame,registry}.rs`, `opts-world-load/src/traffic.rs`,
+   `opts-world-load/src/traffic/scheduled.rs`, `opts-world-load/src/tile/streaming.rs`) moved their generated
+   impls to child modules `bevy_impls.rs` in a folder of the same name. Outside the eight crates, one
+   import line changed in `opts-game` (`in_game/loading_pipeline.rs`, `LoadAssetsParams`, and its re-export in
+   `in_game/omsi_world/mod.rs`). Still declaring `bevy` after stage 3 (12 crates): the exempt four (`opts-bevy`,
+   `opts-game`, `opts-game-state`, `opts-gui`), the facade `opts-bevy-core`, and the seven stage 2 crates.
+   Runtime check not done: the resource registration (`contains_resource::<T>()`) of the converted resources
+   needs a game run.
 4. **Rule text, last.** Only when a crate of the exempt list (`opts-gui`, `opts-game`, `opts-game-state`)
    no longer declares `bevy`, remove it from rule 4 in `docs/src/architecture/crate-graph.md`. The list is
    never extended.

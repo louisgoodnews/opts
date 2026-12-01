@@ -2,7 +2,7 @@
 
 use super::lanes::*;
 use super::*;
-use bevy::math::DVec2;
+use opts_bevy::bevy::math::DVec2;
 use opts_traffic::LaneKind;
 use opts_traffic::{ConnectParams, LaneGraph, LaneId, LaneSegment, PathGeometry};
 

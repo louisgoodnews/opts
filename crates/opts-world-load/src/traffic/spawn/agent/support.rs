@@ -1,6 +1,6 @@
 //! The log line, the trace frame and the fallback-list scripts of a spawned vehicle.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_traffic::{AgentId, IdmParams, LaneId};
 
 use super::{log_spawned, trace_spawned};

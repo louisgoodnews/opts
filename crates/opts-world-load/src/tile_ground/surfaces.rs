@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::{spline_cut_triangles, spline_ground_triangles, GroundTriangle};
 
 use super::super::WorldLoadJob;

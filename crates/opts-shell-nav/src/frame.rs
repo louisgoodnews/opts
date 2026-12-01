@@ -4,7 +4,7 @@
 //! the *Compact* layout class and 240 px with labels otherwise. While a drive runs the frame is
 //! hidden and [`ShellContent`] is `None`, so full-window overlays build as roots.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_gui::interaction::state::{Disabled, DisabledReason, Selected};
 use opts_gui::interaction::tooltip::Tooltip;
 use opts_gui::l10n::{L10nArgs, L10nKey, L10nTooltip};
@@ -22,24 +22,26 @@ pub const RAIL_COMPACT_PX: f32 = 72.0;
 pub const RAIL_WIDE_PX: f32 = 240.0;
 
 /// Root of the shell frame.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct ShellRoot;
+
 /// The navigation rail.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct ShellRail;
+
 /// Where banners go (top of the content column).
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct ShellBanners;
 
 /// A rail entry for a registered destination.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct RailItem {
     /// The destination id.
     pub id: &'static str,
 }
 
 /// The actions of the rail footer.
-#[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RailAction {
     /// Switch between the dark and the light theme (F2).
     ThemeToggle,
@@ -48,16 +50,19 @@ pub enum RailAction {
 }
 
 /// The icon of a rail entry.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct RailIcon;
+
 /// Text that is only shown when the rail is wide (labels, brand, version).
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct RailWideOnly;
+
 /// The red *Feature not available yet!* line of a rail entry.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct RailNotYet;
+
 /// What a rail entry offered when it was last updated.
-#[derive(Component, Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RailAvailability(pub Availability);
 
 /// Spawns the frame and publishes [`ShellContent`].
@@ -136,3 +141,5 @@ pub use rail::{
     hide_shell, rail_click_system, refresh_rail_availability, show_shell, sync_rail_layout,
     sync_rail_not_yet_labels, sync_rail_selection,
 };
+
+mod bevy_impls;

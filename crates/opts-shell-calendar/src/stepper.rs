@@ -1,6 +1,6 @@
 //! The `[-] value [+]` steppers: the label, the value box and the two step buttons.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_gui::icons::icon_text;
 use opts_gui::l10n::L10nKey;
 use opts_gui::patterns::glyphs;

@@ -1,7 +1,7 @@
 //! Ground stages of a tile: terrain mesh (carved under the drawn ground) and spline ribbons.
 //! The drawn ground and its neighbourhood are in [`surfaces`], the terrain stage in [`terrain`].
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::{ContentLoader, TileTerrain};
 
 use super::{WorldLoadJob, WorldStats};

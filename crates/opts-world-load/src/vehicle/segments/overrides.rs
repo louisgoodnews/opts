@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::TextureOverride;
 use opts_core::formats::vehicles::model::ModelMesh;
 

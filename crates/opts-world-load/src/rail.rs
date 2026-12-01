@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::omsi_to_bevy_pos;
 use opts_bevy::TileTerrain;
 use opts_bevy::VehicleController;
@@ -42,19 +42,73 @@ const AI_SPAWN_MAX_M: f32 = 400.0;
 const AI_DESPAWN_M: f32 = 600.0;
 
 /// The track network of the resident tiles.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct RailNetwork(pub PedestrianNet);
 
+impl Component for RailNetwork {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for RailNetwork {}
+
 /// The cycle-path network of the resident tiles (`LaneKind::Bike` lanes of splines).
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct BikeNetwork(pub PedestrianNet);
 
+impl Component for BikeNetwork {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for BikeNetwork {}
+
 /// Cap on riders (`--cyclists N`).
-#[derive(Resource, Clone, Copy)]
+#[derive(Clone, Copy)]
 pub struct BikeSettings {
     /// Cap on simultaneously riding cyclists.
     pub max_riders: usize,
 }
+
+impl Component for BikeSettings {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl Resource for BikeSettings {}
 
 impl Default for BikeSettings {
     fn default() -> Self {
@@ -63,11 +117,29 @@ impl Default for BikeSettings {
 }
 
 /// Number of AI trains (`--trains N`).
-#[derive(Resource, Clone, Copy)]
+#[derive(Clone, Copy)]
 pub struct RailSettings {
     /// Cap on AI trains.
     pub max_trains: usize,
 }
+
+impl Component for RailSettings {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl Resource for RailSettings {}
 
 impl Default for RailSettings {
     fn default() -> Self {
@@ -98,6 +170,12 @@ mod composition;
 pub use composition::{Part, VehicleComposition};
 mod body;
 use body::RailBody;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 mod points;
 mod points_click;
 pub use points::{points_visual_system, set_points_system};

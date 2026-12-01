@@ -1,7 +1,7 @@
 //! Helpers of the collision pass: the following parts' poses, the log of a push and the scrape of
 //! the velocity along the obstacles.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::ArticulatedSegment;
 use opts_collision::{respond, Obb};
 

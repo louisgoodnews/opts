@@ -5844,7 +5844,7 @@ dependencies = [
 name = "opts-notification"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy",
  "opts-gui",
  "opts-shell-keys",
  "opts-shell-nav",
@@ -6081,7 +6081,6 @@ dependencies = [
 name = "opts-pause-report"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-bevy",
 ]
 
@@ -6170,7 +6169,6 @@ dependencies = [
 name = "opts-shell-calendar"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-bevy",
  "opts-gui",
 ]
@@ -6179,7 +6177,7 @@ dependencies = [
 name = "opts-shell-dialog"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy",
  "opts-gui",
 ]
 
@@ -6202,7 +6200,6 @@ version = "0.1.0"
 name = "opts-shell-nav"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-bevy",
  "opts-game-state",
  "opts-gui",
@@ -6408,7 +6405,6 @@ version = "0.1.0"
 name = "opts-vehicle-script-texture"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-bevy",
  "opts-core",
 ]
@@ -6428,7 +6424,6 @@ version = "0.1.0"
 name = "opts-world-load"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-app-args",
  "opts-attachments",
  "opts-bevy",
@@ -6475,7 +6470,7 @@ dependencies = [
 name = "opts-world-stats"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "opts-bevy",
  "opts-core",
 ]
 

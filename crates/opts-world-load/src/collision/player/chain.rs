@@ -1,7 +1,7 @@
 //! The chain push of the collision pass: a push on a following part is spread along the chain,
 //! each joint taking what its limit allows and passing the rest ahead.
 
-use bevy::math::DVec2;
+use opts_bevy::bevy::math::DVec2;
 
 use super::SPREAD_MIN_M;
 

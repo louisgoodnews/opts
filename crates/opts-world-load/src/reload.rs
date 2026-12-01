@@ -2,7 +2,7 @@
 //! bookkeeping changes that make the streamer rebuild them (see `docs/src/architecture/hot-reload.md`).
 //! The planning of a reload is in [`plan`], the tile bookkeeping in [`bookkeeping`].
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 mod bookkeeping;
 mod plan;

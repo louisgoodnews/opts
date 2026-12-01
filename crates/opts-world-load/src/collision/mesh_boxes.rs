@@ -8,7 +8,7 @@
 //! height intervals its triangles occupy (a deck far above the road is one thin slab, an
 //! abutment wall or a pole a tall one), and equal neighbours are merged into one box.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 /// Meshes whose plan extent is below this stay one box (m).
 const SPLIT_MIN_EXTENT_M: f32 = 1.5;

@@ -1,6 +1,6 @@
 //! Where a placement came from, the counters around it and the transform and notes it records.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::scene_trace::{MeshNote, TraceTransform};
 
 use super::*;

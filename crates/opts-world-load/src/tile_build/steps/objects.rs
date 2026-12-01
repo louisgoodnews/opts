@@ -59,7 +59,7 @@ pub(in super::super) fn objects_step(
 /// Scene-frame ground positions of the tile's objects, then its attachments (the order of
 /// `TileBuild::next_object`).
 fn scene_points(b: &TileBuild) -> Vec<(f32, f32)> {
-    let at = |p: bevy::math::Vec3| (b.origin.0 + p.x, b.origin.1 + p.y);
+    let at = |p: opts_bevy::bevy::math::Vec3| (b.origin.0 + p.x, b.origin.1 + p.y);
     b.tile
         .objects
         .iter()

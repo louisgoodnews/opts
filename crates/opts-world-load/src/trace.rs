@@ -7,7 +7,7 @@ use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::omsi_to_bevy_pos;
 use opts_bevy::scene_trace::{self as st, kind, Probe, TraceRecord, TraceTransform};
 use opts_core::formats::map::{MapObjectInstance, MapTile};

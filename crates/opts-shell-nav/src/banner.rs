@@ -5,13 +5,15 @@
 //! de-duplicated by its id and disappears when its owning screen is left. Errors are never *only*
 //! a toast: the owner shows the durable banner as well.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_gui::interaction::activation::Activated;
 use opts_gui::l10n::{L10nArgs, L10nKey};
 use opts_gui::prelude::*;
 
 use super::frame::ShellBanners;
 use super::icons;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
+use opts_bevy::bevy::ecs::message::Message;
 use opts_game_state::app_state::AppState;
 
 /// How serious the problem is (colour and icon; the text always says what happened).
@@ -45,18 +47,36 @@ pub struct BannerSpec {
 }
 
 /// A banner in the tree.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct Banner {
     /// The banner id.
     pub id: &'static str,
 }
 
+impl Component for Banner {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
 /// The screen a banner belongs to.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct BannerOwner(pub AppState);
 
+impl Component for BannerOwner {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
 /// The action button of a banner.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct BannerActionButton {
     /// The banner id.
     pub banner: &'static str,
@@ -64,14 +84,25 @@ pub struct BannerActionButton {
     pub action: &'static str,
 }
 
+impl Component for BannerActionButton {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
 /// A banner's action was activated.
-#[derive(Message, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BannerAction {
     /// The banner id.
     pub banner: &'static str,
     /// The action id.
     pub action: &'static str,
 }
+
+impl Message for BannerAction {}
 
 mod spawn;
 pub use spawn::{dismiss_banner, show_banner};

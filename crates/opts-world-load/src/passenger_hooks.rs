@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_core::formats::ticketpack::TicketPack;
 use opts_sim::passengers::Unit;
 

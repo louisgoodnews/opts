@@ -16,6 +16,7 @@ use super::*;
 use crate::{Doors, RunRef, ScheduledTraffic};
 use opts_bevy::bus_stops::BusStopMarker;
 use opts_sim::pedestrian::LaneId;
+use types::TrainAssetsParams;
 
 /// Most scheduled trains at once.
 const MAX_RAIL: usize = 6;
@@ -36,8 +37,16 @@ const DWELL_MIN_S: f32 = 15.0;
 const DWELL_MAX_S: f32 = 60.0;
 
 /// Marks the head unit of a scheduled train (the maps draw it).
-#[derive(Component)]
 pub struct ScheduledTrain;
+
+impl Component for ScheduledTrain {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
 
 mod types;
 pub(super) use types::{RailPlan, RailStop};
@@ -46,6 +55,7 @@ pub use types::{TrainAssets, TrainLocals, TrainWorld};
 mod route;
 pub(super) use route::*;
 mod spawn;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
 use spawn::*;
 
 /// Spawns the train of the next run that is on the rails at the session clock and has none.
@@ -54,22 +64,12 @@ pub fn spawn_scheduled_trains(
     mut commands: Commands,
     markers: Query<(&BusStopMarker, &GlobalTransform)>,
     camera: Query<&GlobalTransform, With<opts_bevy::MainCamera>>,
-    mut train_assets: TrainAssets,
+    train_assets: TrainAssetsParams,
     mut locals: TrainLocals,
 ) {
-    let TrainWorld {
-        time,
-        job,
-        env,
-        net,
-        pool,
-        mut sched,
-    } = world;
-    let TrainLocals {
-        timer,
-        tries,
-        not_rail,
-    } = &mut locals;
+    let mut train_assets = TrainAssets::from(train_assets);
+    let (time, job, env, net, pool, mut sched) = world;
+    let (timer, tries, not_rail) = &mut locals;
     **timer += time.delta_secs();
     if **timer < 1.0 {
         return;

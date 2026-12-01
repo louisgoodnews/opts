@@ -72,7 +72,7 @@ pub struct ScheduledStats {
 }
 
 /// The scheduled traffic of the session.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct ScheduledTraffic {
     timer: f32,
     refresh: f32,
@@ -210,3 +210,5 @@ impl ScheduledTraffic {
 
 #[cfg(test)]
 mod tests;
+
+mod bevy_impls;

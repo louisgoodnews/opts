@@ -33,28 +33,42 @@ pub(in super::super) struct RailPlan {
     pub(in super::super) since: f32,
 }
 /// The resources and the world the scheduler reads and changes.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct TrainWorld<'w> {
-    pub(super) time: Res<'w, Time<Real>>,
-    pub(super) job: Option<ResMut<'w, WorldLoadJob>>,
-    pub(super) env: Option<Res<'w, opts_bevy::SessionEnvironment>>,
-    pub(super) net: Res<'w, RailNetwork>,
-    pub(super) pool: Res<'w, RailAiPool>,
-    pub(super) sched: ResMut<'w, ScheduledTraffic>,
-}
+pub type TrainWorld<'w> = (
+    Res<'w, Time<Real>>,
+    Option<ResMut<'w, WorldLoadJob>>,
+    Option<Res<'w, opts_bevy::SessionEnvironment>>,
+    Res<'w, RailNetwork>,
+    Res<'w, RailAiPool>,
+    ResMut<'w, ScheduledTraffic>,
+);
 
 /// The asset stores a new train's meshes go into.
-#[derive(bevy::ecs::system::SystemParam)]
 pub struct TrainAssets<'w> {
     pub(super) meshes: ResMut<'w, Assets<Mesh>>,
     pub(super) materials: ResMut<'w, Assets<StandardMaterial>>,
     pub(super) images: ResMut<'w, Assets<Image>>,
 }
 
-/// The scheduler's own memory between runs of the system.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct TrainLocals<'s> {
-    pub(super) timer: Local<'s, f32>,
-    pub(super) tries: Local<'s, HashMap<RunRef, u32>>,
-    pub(super) not_rail: Local<'s, HashSet<String>>,
+/// The `SystemParam` tuple of [`TrainAssets`]: the system takes this and builds the struct from it.
+pub type TrainAssetsParams<'w> = (
+    ResMut<'w, Assets<Mesh>>,
+    ResMut<'w, Assets<StandardMaterial>>,
+    ResMut<'w, Assets<Image>>,
+);
+
+impl<'w> From<TrainAssetsParams<'w>> for TrainAssets<'w> {
+    fn from((meshes, materials, images): TrainAssetsParams<'w>) -> Self {
+        Self {
+            meshes,
+            materials,
+            images,
+        }
+    }
 }
+
+/// The scheduler's own memory between runs of the system.
+pub type TrainLocals<'s> = (
+    Local<'s, f32>,
+    Local<'s, HashMap<RunRef, u32>>,
+    Local<'s, HashSet<String>>,
+);

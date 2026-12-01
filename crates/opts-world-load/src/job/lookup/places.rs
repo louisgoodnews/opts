@@ -61,7 +61,7 @@ impl WorldLoadJob {
 
     /// Absolute OMSI position (see `TileGrid::absolute`) of a session-frame point.
     #[must_use]
-    pub fn local_to_absolute(&self, local: Vec2) -> bevy::math::DVec2 {
+    pub fn local_to_absolute(&self, local: Vec2) -> opts_bevy::bevy::math::DVec2 {
         self.grid
             .local_to_absolute(local.as_dvec2(), self.start_tile)
     }

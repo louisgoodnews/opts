@@ -12,8 +12,8 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use bevy::math::DVec2;
-use bevy::prelude::*;
+use opts_bevy::bevy::math::DVec2;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::{omsi_euler_to_bevy_quat, omsi_to_bevy_pos};
 use opts_bevy::TileTerrain;
 use opts_core::formats::map::lists::day;
@@ -59,7 +59,7 @@ mod state;
 pub use state::TrafficState;
 
 /// Groups and vehicle types of the map's AI lists, loaded on demand.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct TrafficPool {
     started: bool,
     groups: Vec<PoolGroup>,
@@ -81,7 +81,6 @@ pub struct TrafficPool {
 }
 
 /// Component of a driving AI vehicle.
-#[derive(Component)]
 pub struct TrafficVehicle {
     id: AgentId,
     delta_height: f32,
@@ -207,3 +206,5 @@ pub use settings::TrafficSettings;
 
 #[cfg(test)]
 mod density_tests;
+
+mod bevy_impls;

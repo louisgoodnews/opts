@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::terrain::{build_cut_terrain_mesh_with, build_terrain_mesh_with};
 use opts_bevy::{carve_terrain, terrain_material, ContentLoader, TerrainCut, TileTerrain};

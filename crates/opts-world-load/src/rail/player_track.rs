@@ -1,6 +1,6 @@
 //! Track placement of the player's tram and its route choice at the points.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_sim::pedestrian::{LaneId, PedestrianNet};
 use opts_sim::rail::{Branch, Train};
 

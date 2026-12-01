@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use opts_bevy::hot_reload::cache::normalize;
 use opts_bevy::hot_reload::ReloadKind;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 use super::super::WorldLoadJob;
 use super::ReloadPlan;

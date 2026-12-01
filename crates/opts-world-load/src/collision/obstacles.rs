@@ -1,8 +1,8 @@
 //! The AI vehicles' boxes (measured once their meshes have bounds) and the player's footprints, handed
 //! to the AI traffic as obstacles.
 
-use bevy::camera::primitives::Aabb;
-use bevy::prelude::*;
+use opts_bevy::bevy::camera::primitives::Aabb;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::{ArticulatedChain, ArticulatedSegment, PlayerVehicle, VehicleController};
 
 use super::super::rail::VehicleComposition;
@@ -121,11 +121,11 @@ pub fn publish_traffic_obstacles(
             &followers,
         );
         obstacles.extend(boxes.into_iter().map(|b| opts_traffic::Obstacle {
-            centre: bevy::math::DVec2::new(f64::from(b.centre.x), f64::from(b.centre.y)),
+            centre: opts_bevy::bevy::math::DVec2::new(f64::from(b.centre.x), f64::from(b.centre.y)),
             heading: f64::from(b.heading),
             length: f64::from(b.half.y) * 2.0,
             width: f64::from(b.half.x) * 2.0,
-            velocity: bevy::math::DVec2::new(f64::from(v.x), f64::from(v.y)),
+            velocity: opts_bevy::bevy::math::DVec2::new(f64::from(v.x), f64::from(v.y)),
         }));
     }
     state.set_obstacles_with_parked(obstacles, camera.single().ok());

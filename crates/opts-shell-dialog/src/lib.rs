@@ -4,7 +4,9 @@
 //! dialog opens, so the order is *safe choice first*. Esc and the backdrop's cancel request
 //! answer with the choice [`CANCEL`]; the dialog closes itself in every case.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
+use opts_bevy::bevy::ecs::message::Message;
+use opts_bevy::bevy::prelude::*;
 use opts_gui::components::modal::{ModalEvent, ModalRoot};
 use opts_gui::interaction::activation::Activated;
 use opts_gui::l10n::{L10nArgs, L10nKey};
@@ -56,7 +58,7 @@ pub struct DialogSpec {
 }
 
 /// Marker on the backdrop of a dialog.
-#[derive(Component, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub struct ConfirmDialog {
     /// The dialog's tag.
     pub tag: &'static str,
@@ -64,8 +66,17 @@ pub struct ConfirmDialog {
     pub keep_open: Vec<&'static str>,
 }
 
+impl Component for ConfirmDialog {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
 /// A button of a dialog.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct DialogButton {
     /// The dialog backdrop.
     pub dialog: Entity,
@@ -73,14 +84,25 @@ pub struct DialogButton {
     pub choice: &'static str,
 }
 
+impl Component for DialogButton {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
 /// The user's answer; sent once, when the dialog closes.
-#[derive(Message, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct DialogChoice {
     /// The dialog's tag.
     pub tag: &'static str,
     /// The chosen button's id, or [`CANCEL`].
     pub choice: &'static str,
 }
+
+impl Message for DialogChoice {}
 
 mod answer;
 mod spawn;

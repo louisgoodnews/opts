@@ -4,7 +4,7 @@
 
 use std::path::PathBuf;
 
-use bevy::math::Vec2;
+use opts_bevy::bevy::math::Vec2;
 use opts_core::formats::constfile::ConstFile;
 use opts_core::formats::vehicles::model::ModelConfig;
 use opts_core::formats::vehicles::{AiKind, AiProfile, VehicleDomain};

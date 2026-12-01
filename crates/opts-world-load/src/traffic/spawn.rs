@@ -27,24 +27,9 @@ pub fn spawn_traffic(
     stores: SpawnStores,
     camera: Query<&GlobalTransform, With<opts_bevy::MainCamera>>,
 ) {
-    let SpawnLocals {
-        mut elapsed,
-        mut since_log,
-        mut rejected,
-    } = locals;
-    let SpawnContext {
-        mut state,
-        mut pool,
-        settings,
-        mut sched,
-        env,
-        chrono,
-    } = ctx;
-    let SpawnStores {
-        mut meshes,
-        mut materials,
-        mut images,
-    } = stores;
+    let (mut elapsed, mut since_log, mut rejected) = locals;
+    let (mut state, mut pool, settings, mut sched, env, chrono) = ctx;
+    let (mut meshes, mut materials, mut images) = stores;
     *elapsed += time.delta_secs();
     if *elapsed < SPAWN_INTERVAL_S || settings.baseline == 0 {
         return;

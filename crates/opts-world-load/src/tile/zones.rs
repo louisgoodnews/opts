@@ -8,7 +8,7 @@
 
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::scenery::spline_pose;
 use opts_bevy::spatial_zones::ceiling::{
     covered_zones, is_overhead_wire, SplineCandidate, MIN_COVERED_LENGTH_M,

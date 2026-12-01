@@ -12,7 +12,6 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-bevy = { workspace = true }
 opts-app-args = { workspace = true }
 opts-attachments = { workspace = true }
 opts-bevy = { workspace = true }

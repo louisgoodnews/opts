@@ -2,9 +2,15 @@
 //! successor arrows (`lanes`), Shift+F11 the agent ids (`agent_id_overlay`). Nothing is drawn
 //! unless the developer panel is on; the status line under the panel names the layers.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 use crate::WorldStats;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 use opts_game_state::app_state::AppState;
 use opts_game_state::in_game::types::InGameEntity;
 
@@ -14,13 +20,31 @@ mod lanes;
 mod tests;
 
 /// Which traffic debug layers are on (F11 and Shift+F11).
-#[derive(Resource, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct LaneOverlay {
     /// Lane centre lines and successor arrows.
     pub lanes: bool,
     /// Agent id markers and labels.
     pub agent_ids: bool,
 }
+
+impl Component for LaneOverlay {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl Resource for LaneOverlay {}
 
 fn on_off(on: bool) -> &'static str {
     if on {
@@ -53,8 +77,16 @@ pub fn toggle_lane_overlay(keyboard: Res<ButtonInput<KeyCode>>, mut overlay: Res
 }
 
 /// Marks the status line of the layers (spawned with the first frame of the overlay).
-#[derive(Component)]
 pub struct LayerStatusText;
+
+impl Component for LayerStatusText {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
 
 /// Keeps the layer status line under the developer panel up to date.
 pub fn update_layer_status(
@@ -113,6 +145,6 @@ pub fn add_lane_overlay(app: &mut App) {
             (lanes::draw_lanes, agent_id_overlay::update_agent_ids)
                 .run_if(in_state(AppState::InGame))
                 .run_if(opts_bevy::reporting::not_modal_active)
-                .run_if(resource_exists::<bevy::gizmos::config::GizmoConfigStore>),
+                .run_if(resource_exists::<opts_bevy::bevy::gizmos::config::GizmoConfigStore>),
         );
 }

@@ -5,8 +5,8 @@
 //! with the same rig as the player ([`opts_bevy::spawn_human`]). See
 //! `docs/src/simulation/pedestrians.md`.
 
-use bevy::mesh::skinning::SkinnedMeshInverseBindposes;
-use bevy::prelude::*;
+use opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::{omsi_euler_to_bevy_quat, omsi_to_bevy_pos};
 use opts_bevy::TileTerrain;
 use opts_bevy::{pose_rotations, rest_pivots, spawn_human, Human, HumanPose, ModelPart};
@@ -22,6 +22,12 @@ use opts_traffic::SignalKey;
 
 use super::vehicle::load_human_parts;
 use super::WorldLoadJob;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// Default baseline of pedestrians around the player (setting `gameplay.pedestrians`): how many
 /// there are when the map's passenger factor (`[trafficdensity_passenger]`) is 1. The footpaths
@@ -39,15 +45,51 @@ pub(super) const DESPAWN_M: f32 = 175.0;
 pub(super) const SPAWN_INTERVAL_S: f32 = 0.3;
 
 /// The footpath network of the resident tiles.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct PedestrianNetwork(pub PedestrianNet);
 
+impl Component for PedestrianNetwork {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for PedestrianNetwork {}
+
 /// Pedestrian settings.
-#[derive(Resource, Clone, Copy)]
+#[derive(Clone, Copy)]
 pub struct PedestrianSettings {
     /// Baseline of living pedestrians (`0` disables them).
     pub baseline: usize,
 }
+
+impl Component for PedestrianSettings {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl Resource for PedestrianSettings {}
 
 impl Default for PedestrianSettings {
     fn default() -> Self {
@@ -65,7 +107,7 @@ pub(super) struct Variant {
 }
 
 /// Character models of the map's `humans.txt`, loaded on demand.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct PedestrianPool {
     /// Entries of `humans.txt` (duplicates weight the draw).
     pub(super) entries: Vec<String>,
@@ -80,11 +122,37 @@ pub struct PedestrianPool {
     pub(super) holidays: Holidays,
 }
 
+impl Component for PedestrianPool {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for PedestrianPool {}
+
 /// Component of a living pedestrian.
-#[derive(Component)]
 pub struct Pedestrian {
     pub(super) walker: Walker,
     pub(super) leg_m: f32,
+}
+
+impl Component for Pedestrian {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
 }
 
 mod crossings;

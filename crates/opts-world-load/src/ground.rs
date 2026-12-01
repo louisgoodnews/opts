@@ -1,6 +1,6 @@
 //! Painted ground: layered tile materials.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::{terrain_material, ContentLoader};
 

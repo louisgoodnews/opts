@@ -2,8 +2,8 @@
 
 use std::collections::HashMap;
 
-use bevy::math::DVec2;
-use bevy::prelude::*;
+use opts_bevy::bevy::math::DVec2;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::bus_stops::BusStopMarker;
 use opts_traffic::{LaneId, LaneKind};
 
@@ -44,14 +44,13 @@ const DWELL_MIN_S: f64 = 15.0;
 const DWELL_MAX_S: f64 = 45.0;
 
 /// The clock, settings and scene queries the planner reads.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct PlanInputs<'w, 's> {
-    time: Res<'w, Time<Real>>,
-    env: Option<Res<'w, opts_bevy::SessionEnvironment>>,
-    settings: Res<'w, TrafficSettings>,
-    markers: Query<'w, 's, (&'static BusStopMarker, &'static GlobalTransform)>,
-    camera: Query<'w, 's, &'static GlobalTransform, With<opts_bevy::MainCamera>>,
-}
+pub type PlanInputs<'w, 's> = (
+    Res<'w, Time<Real>>,
+    Option<Res<'w, opts_bevy::SessionEnvironment>>,
+    Res<'w, TrafficSettings>,
+    Query<'w, 's, (&'static BusStopMarker, &'static GlobalTransform)>,
+    Query<'w, 's, &'static GlobalTransform, With<opts_bevy::MainCamera>>,
+);
 
 /// Plans the next scheduled vehicle.
 pub fn plan_scheduled(
@@ -61,13 +60,7 @@ pub fn plan_scheduled(
     mut sched: ResMut<ScheduledTraffic>,
     inputs: PlanInputs,
 ) {
-    let PlanInputs {
-        time,
-        env,
-        settings,
-        markers,
-        camera,
-    } = inputs;
+    let (time, env, settings, markers, camera) = inputs;
     sched.timer += time.delta_secs();
     if sched.timer < PLAN_EVERY_S {
         return;

@@ -35,9 +35,9 @@ use boxes::{obb_of, player_boxes};
 use obstacles::{GroundPlayer, PlayerCollide};
 
 #[cfg(test)]
-use bevy::prelude::*;
-#[cfg(test)]
 use obstacles::MAX_VEHICLE_HALF;
+#[cfg(test)]
+use opts_bevy::bevy::prelude::*;
 
 #[cfg(test)]
 mod tests;

@@ -14,7 +14,7 @@ fn bone_dummies_are_bone_underscore_letter() {
 }
 
 use super::skins::{joints_in_frame, pick_run};
-use bevy::prelude::Entity;
+use opts_bevy::bevy::prelude::Entity;
 
 fn bone(name: &str, index: i32) -> opts_core::formats::vehicles::model::MeshBone {
     opts_core::formats::vehicles::model::MeshBone {

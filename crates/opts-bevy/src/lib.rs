@@ -20,6 +20,8 @@
 // import Bevy through this crate and not on their own. The lower facade `opts-bevy-core`
 // (ISS-127) holds the re-export; the leaf crates below `opts-bevy` import it from there.
 pub use opts_bevy_core::bevy;
+// The `IsResource` marker helper of the hand-written resource impls (ISS-127 stage 3).
+pub use opts_bevy_core::resource_marker;
 
 pub mod action_keys;
 pub mod ai_variables;

@@ -5,13 +5,19 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::AiVariables;
 use opts_core::formats::scenery::SceneryObject;
 use opts_core::formats::sound::SoundDef;
 use opts_core::formats::vehicles::BusManifest;
 
 use crate::load_job::WorldLoadJob;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// The definitions of an AI vehicle type that can be played, with their sound files.
 #[derive(Debug, Clone, Default)]
@@ -32,8 +38,17 @@ pub struct AiSoundSet {
 
 /// An event the traffic model raises for an AI vehicle (`ev_AI_Horn`): it plays the one-shots of
 /// the configuration that name it.
-#[derive(Component, Debug, Clone, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct AiEvents(pub Vec<String>);
+
+impl Component for AiEvents {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
 
 impl AiEvents {
     /// Raises event `name`.
@@ -153,5 +168,23 @@ impl WorldLoadJob {
 
 /// The hooks as a Bevy resource, for the systems of the load that need them (`opts-game` inserts
 /// it next to the job).
-#[derive(Resource, Clone)]
+#[derive(Clone)]
 pub struct SoundHooksRes(pub std::sync::Arc<dyn SoundHooks>);
+
+impl Component for SoundHooksRes {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl Resource for SoundHooksRes {}

@@ -1,7 +1,7 @@
 //! Attaching the traffic components of a spawned agent to its root and its trailing units.
 
-use bevy::math::DVec2;
-use bevy::prelude::*;
+use opts_bevy::bevy::math::DVec2;
+use opts_bevy::bevy::prelude::*;
 use opts_traffic::Rng;
 
 use super::*;

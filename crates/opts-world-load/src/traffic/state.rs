@@ -1,9 +1,14 @@
 //! The lane network of the resident tiles and the agents on it: the state the traffic systems share.
 
 use super::*;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// The lane network of the resident tiles and the agents on it.
-#[derive(Resource)]
 pub struct TrafficState {
     pub(super) world: TrafficWorld,
     /// Road lane segments per resident tile.
@@ -17,6 +22,24 @@ pub struct TrafficState {
     /// drives round them like round the player's vehicle.
     pub(super) parked: HashMap<(i32, i32), Vec<opts_traffic::Obstacle>>,
 }
+
+impl Component for TrafficState {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for TrafficState {}
 
 impl TrafficState {
     /// The parked vehicles within `radius` metres of `centre` (session frame).

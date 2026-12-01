@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::{PlayerVehicle, VehicleController};
 use opts_core::formats::vehicles::model::ModelConfig;
 use opts_core::formats::vehicles::BusManifest;

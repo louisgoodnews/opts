@@ -12,7 +12,6 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-bevy = { workspace = true }
 opts-bevy = { workspace = true }
 opts-gui = { workspace = true }
 opts-game-state = { workspace = true }

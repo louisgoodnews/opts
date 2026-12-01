@@ -5,7 +5,7 @@
 //! the terrain on the first hill). The index itself is a state type in `opts-game-state`; this
 //! module keeps the systems that fill and drop it.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::TileTerrain;
 use opts_core::formats::map::{MapSplineInstance, TileGrid};
 use opts_core::formats::scenery::SplineProfile;

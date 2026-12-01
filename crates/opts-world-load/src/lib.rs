@@ -7,7 +7,7 @@
 //! The modules that only consume the job (`ground_follow`, `overlay`, `overlay_info`,
 //! `spatial_zone_overlay`) stay in `opts-game` and import from here.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 pub use opts_attachments::SplineIndex;
 
@@ -100,7 +100,7 @@ pub use vehicle_text::update_vehicle_text_textures;
 pub use water::warn_vehicle_in_water;
 
 pub mod load_job;
-pub use load_job::{LoadAssets, WorldLoadJob};
+pub use load_job::{LoadAssets, LoadAssetsParams, WorldLoadJob};
 pub use opts_world_session as session;
 pub use opts_world_stats as stats;
 pub use session::{OmsiSessionConfig, SessionRequest};

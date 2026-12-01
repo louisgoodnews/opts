@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_core::formats::scenery::BaseSurface;
 
 use super::super::WorldLoadJob;
@@ -46,16 +46,16 @@ impl WorldLoadJob {
                     return None;
                 }
                 let mesh = opts_bevy::o3d_to_bevy_mesh(m);
-                if let Some(bevy::mesh::VertexAttributeValues::Float32x3(pos)) =
+                if let Some(opts_bevy::bevy::mesh::VertexAttributeValues::Float32x3(pos)) =
                     mesh.attribute(Mesh::ATTRIBUTE_POSITION)
                 {
                     let base = positions.len() as u32;
                     positions.extend(pos.iter().map(|p| Vec3::from(*p)));
                     match mesh.indices() {
-                        Some(bevy::mesh::Indices::U32(ix)) => {
+                        Some(opts_bevy::bevy::mesh::Indices::U32(ix)) => {
                             indices.extend(ix.iter().map(|i| base + i));
                         }
-                        Some(bevy::mesh::Indices::U16(ix)) => {
+                        Some(opts_bevy::bevy::mesh::Indices::U16(ix)) => {
                             indices.extend(ix.iter().map(|i| base + u32::from(*i)));
                         }
                         None => indices.extend(base..base + pos.len() as u32),

@@ -34,7 +34,7 @@ pub(super) fn assemble_vehicle(
         &mut Assets<Mesh>,
         &mut Assets<StandardMaterial>,
         &mut Assets<Image>,
-        &mut Assets<bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
+        &mut Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
     ),
     root: Entity,
     (manifest, bus_path, bus_dir): (&BusManifest, &Path, &Path),

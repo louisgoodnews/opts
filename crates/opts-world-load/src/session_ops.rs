@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_game_state::session_vehicles::VehicleId;
 
 use crate::load_job::WorldLoadJob;

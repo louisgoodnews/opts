@@ -20,6 +20,7 @@ use opts_sim::script::inputs::{feed, HostInputs, WEARLIFESPAN_NO_BREAKDOWNS};
 
 use super::run_schedule::RunRef;
 use super::*;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
 
 mod engine;
 mod fallback;
@@ -40,10 +41,19 @@ pub(crate) const DOORS_OPEN_SHARE: f64 = 0.5;
 const DOORS: usize = opts_sim::script::inputs::DOORS;
 
 /// Marks a scheduled AI vehicle whose scripts run, and keeps the time since their last frame.
-#[derive(Component, Default)]
+#[derive(Default)]
 pub struct AiScript {
     since: f32,
     doors: Doors,
+}
+
+impl Component for AiScript {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
 }
 
 /// Where the doors are in the stop: the host sets `AI_Scheduled_AtStation` to `1` on arrival (the

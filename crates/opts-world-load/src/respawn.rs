@@ -6,7 +6,7 @@
 
 use super::vehicle::load_player_vehicle;
 use super::{LoadAssets, WorldLoadJob, WorldStats};
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::{CameraMode, CameraState};
 use opts_core::formats::map::{MapEntryPoint, MapTile};
 use opts_game_state::session_vehicles::{SessionVehicles, SpawnPoint, VehicleId};

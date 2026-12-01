@@ -101,10 +101,10 @@ pub(super) fn surf_of_texture(
 
 /// Hands the strips of a tile's road profiles to the ground index (before the tile's roads).
 pub(super) fn register(
-    commands: &mut bevy::prelude::Commands,
+    commands: &mut opts_bevy::bevy::prelude::Commands,
     strips: Vec<(String, Arc<Vec<TexStrip>>)>,
 ) {
-    commands.queue(move |world: &mut bevy::prelude::World| {
+    commands.queue(move |world: &mut opts_bevy::bevy::prelude::World| {
         if let Some(mut g) = world.get_resource_mut::<super::GroundIndex>() {
             for (sli, s) in strips {
                 g.set_surf_strips(&sli, s);

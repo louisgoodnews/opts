@@ -290,6 +290,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_model --> opts_types
     opts_new_game_types --> opts_bevy
     opts_new_game_types --> opts_shell_calendar
+    opts_notification --> opts_bevy
     opts_notification --> opts_gui
     opts_notification --> opts_shell_keys
     opts_notification --> opts_shell_nav
@@ -343,6 +344,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_settings_io --> opts_game_state
     opts_shell_calendar --> opts_bevy
     opts_shell_calendar --> opts_gui
+    opts_shell_dialog --> opts_bevy
     opts_shell_dialog --> opts_gui
     opts_shell_keys --> opts_shell_keys_help
     opts_shell_nav --> opts_bevy
@@ -417,6 +419,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_world_load --> opts_world_session
     opts_world_load --> opts_world_stats
     opts_world_session --> opts_bevy
+    opts_world_stats --> opts_bevy
     opts_world_stats --> opts_core
 ```
 
@@ -493,7 +496,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-challenge-scorer`** | L2 | The scorer of M-0172: applies run events to a challenge and produces its result, split out of `opts-challenge` (ISS-089) | `opts-challenge-model` (external: `tracing`) | `opts-challenge` | Pure Rust |
 | **`opts-stream-budget`** | L2 | Tile-streaming frame budget and prioritisation (M-0089): wanted and evictable tiles, spreading and motion policy, split out of `opts-game` (crate split) | *None* | `opts-game`, `opts-tile-loading`, `opts-world-load` | Pure Rust |
 | **`opts-traffic-weather`** | L2 | Weather for AI drivers: grip and fog visibility change the car-following parameters, split out of `opts-traffic` (M-0117) | `opts-car-following` | `opts-traffic` | Pure Rust |
-| **`opts-world-stats`** | L2 | Counters, positions and camera setup of the loaded world, split out of `opts-game` omsi_world (ISS-067 stage 1) | `opts-core` | `opts-game`, `opts-session-vehicles`, `opts-world-load` | Bevy Engine |
+| **`opts-world-stats`** | L2 | Counters, positions and camera setup of the loaded world, split out of `opts-game` omsi_world (ISS-067 stage 1) | `opts-bevy`, `opts-core` | `opts-game`, `opts-session-vehicles`, `opts-world-load` | Bevy Engine |
 | **`opts-world-load`** | L3 | The in-progress world load (ISS-067 stage 1, ISS-064 chain 3): `WorldLoadJob` and the closure it reaches, moved out of `opts-game` omsi_world in one atomic change; does not compile until the compile-fix phase | `opts-app-args`, `opts-attachments`, `opts-bevy`, `opts-catalogue-service`, `opts-collision`, `opts-consist-plan`, `opts-core`, `opts-fleet-number`, `opts-game-state`, `opts-gui`, `opts-holidays`, `opts-hud-keys`, `opts-logging`, `opts-mesh-dir`, `opts-new-game-types`, `opts-passenger-spec`, `opts-pedestrian-rules`, `opts-repaints`, `opts-road-surf`, `opts-scripted-drive`, `opts-shell-keys`, `opts-sim`, `opts-steam`, `opts-stream-budget`, `opts-tile-loading`, `opts-traffic`, `opts-traffic-schedule`, `opts-tree-foliage`, `opts-vehicle-script-texture`, `opts-world-session`, `opts-world-stats` | `opts-game` | Bevy Engine |
 | **`opts-vehicle-script-texture`** | L2 | Vehicle script texture canvases, colour maps and the per-frame GPU upload, split out of `opts-game` omsi_world (ISS-067 stage 1) | `opts-bevy`, `opts-core` | `opts-game`, `opts-world-load` | Bevy Engine |
 | **`opts-kinematic`** | L2 | Cheap kinematic acceleration of an AI vehicle from its measured drive torque over speed; the run-up law shared with the script census in `opts-sim` examples (M-0103) | *None* | *None* | Pure Rust |
@@ -548,11 +551,11 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-tree-foliage`** | L2 | The foliage rule of scenery trees: which texture is a leaf texture, and which tree is modelled as a mesh (split out of `opts-world-load`, ISS-093 step 2) | `opts-core` | `opts-world-load` | Pure Rust |
 | **`opts-world-session`** | L3 | Resolved content paths and the menu's request for a world session (split out of `opts-game`'s `omsi_world`, ISS-067 stage 1) | `opts-bevy` | `opts-game`, `opts-world-load` | Bevy Engine (via `opts-bevy`) |
 | **`opts-game`** | L3 | Game application: menus, world loading (tiles, traffic, pedestrians), state machine | `opts-bevy`, `opts-catalogue`, `opts-cli`, `opts-collision`, `opts-core`, `opts-exhaust`, `opts-fleet-number`, `opts-gui`, `opts-hardware`, `opts-l10n`, `opts-logging`, `opts-map-advice`, `opts-mesh-dir`, `opts-road-surf`, `opts-sim`, `opts-steam`, `opts-theme-files`, `opts-traffic`, `opts-traffic-schedule`, `opts-world-session` | `opts`, `opts-benchmark` | Bevy Engine |
-| **`opts-bevy`** | L2 | Bevy loaders, materials, coordinates, vehicle/script/articulation bridges, control server, hot reload | `opts-audio`, `opts-bevy-bus-stops`, `opts-bevy-core`, `opts-bevy-ground`, `opts-bevy-instancing`, `opts-bevy-moon-material`, `opts-bevy-season`, `opts-bevy-texture-sentinel`, `opts-cli`, `opts-core`, `opts-debounce`, `opts-gui`, `opts-light-quality`, `opts-light-quality-core`, `opts-logging`, `opts-main-camera`, `opts-omsi-reader`, `opts-position-tag`, `opts-scene-trace`, `opts-sim`, `opts-spatial-zones`, `opts-terrain-core`, `opts-traffic` | `opts-attachments`, `opts-benchmark`, `opts-catalogue-service`, `opts-exhaust`, `opts-fleet-number`, `opts-game`, `opts-game-settings`, `opts-ground-height`, `opts-hud-widgets`, `opts-in-game-types`, `opts-mesh-dir`, `opts-new-game-types`, `opts-pause-report`, `opts-rail-state`, `opts-repaints`, `opts-session-vehicles`, `opts-shell-calendar`, `opts-shell-nav`, `opts-vehicle-script-texture`, `opts-world-load`, `opts-world-session` | Bevy Engine |
+| **`opts-bevy`** | L2 | Bevy loaders, materials, coordinates, vehicle/script/articulation bridges, control server, hot reload | `opts-audio`, `opts-bevy-bus-stops`, `opts-bevy-core`, `opts-bevy-ground`, `opts-bevy-instancing`, `opts-bevy-moon-material`, `opts-bevy-season`, `opts-bevy-texture-sentinel`, `opts-cli`, `opts-core`, `opts-debounce`, `opts-gui`, `opts-light-quality`, `opts-light-quality-core`, `opts-logging`, `opts-main-camera`, `opts-omsi-reader`, `opts-position-tag`, `opts-scene-trace`, `opts-sim`, `opts-spatial-zones`, `opts-terrain-core`, `opts-traffic` | `opts-attachments`, `opts-benchmark`, `opts-catalogue-service`, `opts-exhaust`, `opts-fleet-number`, `opts-game`, `opts-game-settings`, `opts-ground-height`, `opts-hud-widgets`, `opts-in-game-types`, `opts-mesh-dir`, `opts-new-game-types`, `opts-notification`, `opts-pause-report`, `opts-rail-state`, `opts-repaints`, `opts-session-vehicles`, `opts-shell-calendar`, `opts-shell-dialog`, `opts-shell-nav`, `opts-vehicle-script-texture`, `opts-world-load`, `opts-world-session`, `opts-world-stats` | Bevy Engine |
 | **`opts-shell-calendar`** | L3 | Date and time steppers, their arithmetic and the frame of a choice chip (split out of `opts-game`, ISS-068 stage 1) | `opts-bevy`, `opts-gui` | `opts-game`, `opts-new-game-types` | Bevy UI |
-| **`opts-shell-dialog`** | L3 | Confirmation dialogs: the spec, the card and the answer systems (split out of `opts-game`, ISS-068 stage 1) | `opts-gui` | `opts-game` | Bevy UI |
+| **`opts-shell-dialog`** | L3 | Confirmation dialogs: the spec, the card and the answer systems (split out of `opts-game`, ISS-068 stage 1) | `opts-bevy`, `opts-gui` | `opts-game` | Bevy UI |
 | **`opts-shell-nav`** | L3 | Shell navigation: the screen registry, the rail frame, the back stack, Esc and banners (split out of `opts-game`, ISS-068 stage 2) | `opts-bevy`, `opts-game-state`, `opts-gui`, `opts-shell-icons`, `opts-shell-keys` | `opts-game`, `opts-notification` | Bevy UI |
-| **`opts-notification`** | L3 | Notification service: toasts, errors with their durable place, and the refused-navigation toast (split out of `opts-game`'s `shell/notify`, ISS-068 remainder) | `opts-gui`, `opts-shell-keys`, `opts-shell-nav` (external: `bevy`, `tracing`) | `opts-game` | Bevy UI |
+| **`opts-notification`** | L3 | Notification service: toasts, errors with their durable place, and the refused-navigation toast (split out of `opts-game`'s `shell/notify`, ISS-068 remainder) | `opts-bevy`, `opts-gui`, `opts-shell-keys`, `opts-shell-nav` (external: `bevy`, `tracing`) | `opts-game` | Bevy UI |
 | **`opts-settings-io`** | L3 | Settings file I/O: `settings.toml`, `settings.db` and the background writer (split out of `opts-game`'s `settings`, ISS-068 remainder) | `opts-game-state` (external: `directories`, `rusqlite`, `toml`, `tracing`) | `opts-catalogue-service`, `opts-game` | Pure Rust |
 | **`opts-attachments`** | L3 | Spline attachments: placements of street furniture, fences and parking bays along splines, and the map-wide spline index (split out of `opts-game`, ISS-067 stage 1) | `opts-bevy`, `opts-core` | `opts-game`, `opts-world-load` | Bevy Engine |
 | **`opts-tile-loading`** | L3 | Tile loading controls (M-0080): the load-all and tile-radius decisions, the streaming budget and residency as pure functions (split out of `opts-game`, ISS-067 stage 1) | `opts-game-state`, `opts-hardware`, `opts-stream-budget` | `opts-game`, `opts-world-load` | Pure Rust |

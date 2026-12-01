@@ -1,7 +1,7 @@
 //! What an AI train must not run into: the footprints of the player's vehicle (every unit of a
 //! traction, head to the last unit's rear) and of every unit of the other trains.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 use super::super::BodyBox;
 

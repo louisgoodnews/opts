@@ -29,7 +29,7 @@ pub(super) fn seat_driver(
         &mut Assets<Mesh>,
         &mut Assets<StandardMaterial>,
         &mut Assets<Image>,
-        &mut Assets<bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
+        &mut Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
     ),
     root: Entity,
     (bus_dir, manifest, cockpit_offset): (&Path, &BusManifest, Vec3),

@@ -1,9 +1,12 @@
 //! Streaming the tiles of the world: loading the next tile, advancing a tile build and streaming around the player.
 
 use super::*;
+use crate::load_job::LoadAssetsParams;
 
+mod bevy_impls;
 mod hybrid;
 
+pub use bevy_impls::StreamViewpointParams;
 use hybrid::{evictions, plan_frame, refill, HybridState};
 
 /// The first queued tiles whose file is parsed on the async pool ahead of their build (M-0024).
@@ -91,12 +94,11 @@ pub fn advance_tile_loading(
 }
 
 /// Marks the root entity of a streamed tile.
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct TileRoot(pub (i32, i32));
 
 /// The camera and the vehicle the tile streamer follows, and the frame time (grouped to stay
 /// within Bevy's parameter limit).
-#[derive(bevy::ecs::system::SystemParam)]
 pub struct StreamViewpoint<'w, 's> {
     /// The 3D camera (the observer).
     camera: Query<'w, 's, &'static GlobalTransform, With<opts_bevy::MainCamera>>,
@@ -117,12 +119,14 @@ pub struct StreamViewpoint<'w, 's> {
 pub fn stream_world_tiles(
     job: Option<ResMut<WorldLoadJob>>,
     state: Res<opts_game_state::in_game::types::SimulationLoadState>,
-    viewpoint: StreamViewpoint,
+    viewpoint: StreamViewpointParams,
     mut hybrid: Local<HybridState>,
     mut stats: ResMut<WorldStats>,
     mut commands: Commands,
-    mut assets: LoadAssets,
+    assets: LoadAssetsParams,
 ) {
+    let viewpoint = StreamViewpoint::from(viewpoint);
+    let mut assets = LoadAssets::from(assets);
     let Some(mut job) = job else { return };
     if !state.is_complete {
         return;

@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 use super::super::road_surf::SurfMap;
 use super::super::WorldLoadJob;
@@ -61,13 +61,13 @@ pub(super) fn local_triangles(
 
 /// The triangles of `mesh` whose face points up (either winding: flat enough to drive on).
 fn upward_triangles(mesh: &Mesh, map: &Arc<SurfMap>, period: Option<f32>) -> Vec<LocalTri> {
-    let Some(bevy::mesh::VertexAttributeValues::Float32x3(pos)) =
+    let Some(opts_bevy::bevy::mesh::VertexAttributeValues::Float32x3(pos)) =
         mesh.attribute(Mesh::ATTRIBUTE_POSITION)
     else {
         return Vec::new();
     };
     let uvs = match mesh.attribute(Mesh::ATTRIBUTE_UV_0) {
-        Some(bevy::mesh::VertexAttributeValues::Float32x2(uv)) => uv.clone(),
+        Some(opts_bevy::bevy::mesh::VertexAttributeValues::Float32x2(uv)) => uv.clone(),
         _ => vec![[0.0, 0.0]; pos.len()],
     };
     let index: Vec<u32> = match mesh.indices() {
