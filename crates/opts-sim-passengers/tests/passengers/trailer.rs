@@ -48,3 +48,31 @@ fn a_oneway_link_can_be_walked_in_its_direction_only() {
     assert!(g.route(3, 0).is_none());
     assert!(g.route(3, 5).is_some());
 }
+
+#[test]
+fn a_rider_in_the_unit_behind_asks_for_the_rear_exit_and_not_the_first_one() {
+    let head = Unit {
+        cabin: {
+            let mut c = cabin();
+            c.places.clear();
+            c
+        },
+        paths: paths(),
+        link_to_prev: Some(5),
+        link_to_next: None,
+    };
+    let (cab, graph) = chain(&[head, trailer_unit()]);
+    let mut s = PassengerSim::new(cab, &graph, pack(0.0, 0.0), 4);
+    s.board(30, 1, 0);
+    let doors = Doors {
+        entries: vec![true],
+        exits: vec![true, true],
+    };
+    run(&mut s, 40.0, &doors);
+    assert_eq!(s.on_place(0), 1, "the rider sits in the unit behind");
+    assert_eq!(
+        s.stop_requests(),
+        vec![false, true],
+        "the request goes to the rear exit (index 1), so the script lights the rear button"
+    );
+}

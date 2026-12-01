@@ -95,7 +95,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _Work actively being executed in the current session._
 
-- [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`; the stop request part is done (recorded in Recently Done, `7b945eb4`). Open: rear-door and baby-switch interlocks (script-driven, no host test), the in-game lamp check, and the rear button `door_haltewunsch_2` is not routed. [M-0153](../src/roadmap/phase-16/M-0153.md).
+- [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`; the stop request part is done (recorded in Recently Done, `7b945eb4`). Rear button routing and the door-lock cases for the rear button and baby switch are done in `892097cc` (on `agent/m0153-rear-doors`). Open: the in-game lamp check, the in-game rear-door and baby-switch interlock check (script-driven, no host test), and the rear button lamp in game. [M-0153](../src/roadmap/phase-16/M-0153.md).
 - [~] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14) — started 2026-12-01 on `agent/m0154-alighting`: a rider on a timetable run gets off at a later stop of the run (coupled to the run's stop index); free drives and the last stop keep the ride length; slice in `b7944581`, gate 3541 passed / 2 pre-existing failures; in-game check open (kept In Progress until it is done). [M-0154](../src/roadmap/phase-16/M-0154.md).
 - [~] 🟡 **M-0157 Breakdowns, failures and repair** — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice electrics on `agent/m0157-breakdowns`; in-game check (acceptance 3) open. [M-0157](../src/roadmap/phase-16/M-0157.md).
 

@@ -65,6 +65,11 @@ mod tests {
         for no in [
             "bus_doorfront0_lock",
             "door_haltewunsch_1",
+            "door_haltewunsch_2",
+            "door_haltewunsch_2_off",
+            "door_kinderwagenwunsch",
+            "cp_schalter_kinderwagen",
+            "bus_dooraft",
             "door_aussenoeffner",
             "cp_Fahrertuer",
             "door_halt_inw",
@@ -82,5 +87,13 @@ mod tests {
         assert!(held_back("bus_doorfront0", -5.0));
         assert!(!held_back("door0", 1.0));
         assert!(!held_back("door_haltewunsch_1", 50.0));
+        assert!(
+            !held_back("door_haltewunsch_2", 50.0),
+            "the rear button is a request, not a door"
+        );
+        assert!(
+            !held_back("cp_schalter_kinderwagen", 50.0),
+            "the baby switch is not a door"
+        );
     }
 }
