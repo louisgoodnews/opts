@@ -6,19 +6,19 @@
 /// The Noto Sans licence covers its three weights.
 pub const LICENCE_TEXTS: &[(&str, &str)] = &[
     (
-        "Noto Sans",
+        "Noto Sans", // l10n-ok: proper name of the font family, not translated
         include_str!("../../assets/fonts/LICENSE-OFL-NotoSans.txt"),
     ),
     (
-        "JetBrains Mono",
+        "JetBrains Mono", // l10n-ok: proper name of the font family, not translated
         include_str!("../../assets/fonts/LICENSE-OFL-JetBrainsMono.txt"),
     ),
     (
-        "DejaVu Sans",
+        "DejaVu Sans", // l10n-ok: proper name of the font family, not translated
         include_str!("../../assets/fonts/LICENSE-DejaVu.txt"),
     ),
     (
-        "Material Icons",
+        "Material Icons", // l10n-ok: proper name of the font family, not translated
         include_str!("../../assets/fonts/LICENSE-MaterialIcons.txt"),
     ),
 ];
