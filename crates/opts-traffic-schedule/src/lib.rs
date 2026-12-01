@@ -9,6 +9,10 @@
 
 use opts_core::formats::timetable::{ActiveSchedule, Timetables};
 
+mod days;
+
+pub use days::tour_runs_on;
+
 /// Seconds of a day.
 pub const DAY_S: f64 = 86_400.0;
 
@@ -120,8 +124,9 @@ pub fn line_runs_on(stem: &str, weekday: u32) -> bool {
 
 /// The runs that are on the road at `now_s`, or start within `lead_s`: those whose start lies in
 /// `[now - horizon_s, now + lead_s]` (a run never lasts longer than `horizon_s`) and whose
-/// schedule has not finished. Each with its schedule. Day offsets: the clock is tried as
-/// itself and as `now + 86,400` for runs that cross midnight.
+/// schedule has not finished. Each with its schedule. With a weekday, the line file's days and
+/// the tour's days (its name, [`tour_runs_on`]) must hold too. Day offsets: the clock is tried
+/// as itself and as `now + 86,400` for runs that cross midnight.
 #[must_use]
 pub fn active_runs(
     tt: &Timetables,
@@ -136,6 +141,9 @@ pub fn active_runs(
             continue;
         }
         for (t, tour) in line.tours.iter().enumerate() {
+            if weekday.is_some_and(|d| !tour_runs_on(&tour.name, d)) {
+                continue;
+            }
             for (r, run) in tour.trips.iter().enumerate() {
                 let start = f64::from(run.start_min) * 60.0;
                 let clock = [now_s, now_s + DAY_S]

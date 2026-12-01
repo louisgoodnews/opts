@@ -46,6 +46,13 @@ pub const ANNOUNCE_S: f64 = 3.0;
 /// Seconds between the gap re-checks while the indicator is on (the gap is evaluated
 /// continuously, not only when the change is due).
 pub const ANNOUNCE_RECHECK_S: f64 = 0.5;
+/// Seconds after a lane change during which the resume rule applies (the recovery window of the
+/// acceptance criteria, M-0111 criterion 4: back to 90 % of the desired speed within 8 s).
+pub const RESUME_S: f64 = 8.0;
+/// Acceleration limit (m/s²) of a changer below 90 % of its desired speed in the resume window.
+/// At the car's own 1.4 m/s² a change made at the speed floor needs about 8.0 s to get back to
+/// 90 %; at 1.6 m/s² it needs about 7.0 s.
+pub const RESUME_MAX_ACCEL: f64 = 1.6;
 /// Seconds without a new lane change after one.
 pub const COOLDOWN_S: f64 = 8.0;
 /// Slowest speed (m/s) at which vehicles change lanes.
@@ -178,6 +185,7 @@ impl TrafficWorld {
         a.begin_lane_change(offset, c.side);
         a.lc_due = None;
         a.lc_cooldown_until = time + COOLDOWN_S;
+        a.resume_until = time + RESUME_S;
         a.lc_next_check = time + CHECK_INTERVAL_S;
         let id = a.id;
         self.push_event(TrafficEvent::LaneChanged { id, side: c.side });

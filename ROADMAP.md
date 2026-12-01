@@ -507,16 +507,17 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [ ] Decision memo; if approved, one failure class with repair, off by default.
 - [ ] **💶 Cash desk and change** — [M-0156](docs/src/roadmap/phase-16/M-0156.md) (GAP-06)
   - [ ] Money model, change action, `GivenTicket` and `GiveChangeCoin` acting on it.
-- [ ] **📅 Timetable circuits by day type and night** — [M-0155](docs/src/roadmap/phase-16/M-0155.md) (GAP-07)
-  - [ ] Circuit selection from `TTData` by day type and time; night lines only at night.
+- [x] **📅 Timetable circuits by day type and night** — [M-0155](docs/src/roadmap/phase-16/M-0155.md) (GAP-07) — done 2026-12-01 in `4cd96cd1` on `agent/m0155-circuits`.
+  - [x] Circuit selection from `TTData` by day type and time; night lines only at night (scheduled traffic, `4cd96cd1`). Open: holidays, chrono dates, passenger weights, and the in-game check of a night line.
 - [~] **🛑 Stop request and stop-door interlocks** — [M-0153](docs/src/roadmap/phase-16/M-0153.md) (GAP-08)
   - [~] Stop request light and button: done in `7b945eb4` (2026-12-01), the request is latched from riders with one stop to go and met at the stop; the in-game lamp check is open.
-  - [ ] Rear-door and baby-switch interlocks from the scripts, tested (script-driven, no host test). The rear button `door_haltewunsch_2` is not routed.
+  - [~] Rear button `door_haltewunsch_2` (`892097cc`): the rear rider's request reaches exit 2 and 3 and the script's rear lamp (test in `opts-sim-passengers`, `door-3.osc:319-320`); the in-game lamp is open.
+  - [~] Rear-door and baby-switch interlocks: the host holds back door openers above 3 km/h and not the rear button or the baby switch (test in `opts-bevy`). The script interlocks (`door-3.osc:73-76, 104-106, 407-413`) are open for a game check; no host test.
 - [~] **🗺️ Alighting on the real stop sequence** — [M-0154](docs/src/roadmap/phase-16/M-0154.md) (GAP-14)
   - [~] Passengers on a timetable run alight at a later stop of the run, coupled to the run's stop index (`bus.set_stop`); free drives keep the ride length. Three-stop tests in `opts-sim-passengers`. Slice in `b7944581` on `agent/m0154-alighting`; in-game check open.
 - [ ] **🔊 Passenger greetings and voices** — [M-0159](docs/src/roadmap/phase-16/M-0159.md) (GAP-16)
   - [ ] Greeting on boarding, voice per ticket pack, through the audio system.
-- [ ] **🧽 Depot wash and tanking** — [M-0158](docs/src/roadmap/phase-16/M-0158.md) (GAP-19)
+- [~] **🧽 Depot wash and tanking** — [M-0158](docs/src/roadmap/phase-16/M-0158.md) (GAP-19) — in progress on `agent/m0158-depot-wash`: the depot wash and timed tanking model; no depot place in the map data yet, so the key and protocol wiring wait for it.
   - [ ] Wash in a depot zone (`veh_wash`); tanking takes a modelled time at a depot or station.
 
 ---

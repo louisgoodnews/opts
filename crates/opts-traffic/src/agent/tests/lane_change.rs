@@ -4,6 +4,7 @@ use super::*;
 
 mod announce;
 mod overtake;
+mod resume;
 mod rules;
 
 /// Two parallel north-bound lanes 3.5 m apart: lane 0 (left) and lane 1 (right, east).

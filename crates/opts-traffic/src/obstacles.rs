@@ -180,6 +180,7 @@ impl Agent {
             lc_due: None,
             lc_cooldown_until: f64::INFINITY,
             lc_next_check: time + 1.0e9,
+            resume_until: f64::NEG_INFINITY,
             foreign: true,
             external_accel: None,
             desired_accel: 0.0,

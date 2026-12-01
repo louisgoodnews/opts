@@ -57,6 +57,7 @@ impl TrafficWorld {
             lc_due: None,
             lc_cooldown_until: 0.0,
             lc_next_check: self.time + (id.0 % 10) as f64 * 0.1,
+            resume_until: f64::NEG_INFINITY,
             foreign: false,
             external_accel: None,
             desired_accel: 0.0,

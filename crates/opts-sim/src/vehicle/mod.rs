@@ -10,6 +10,7 @@ pub mod brakes;
 pub mod breakdown;
 pub mod chassis;
 pub mod consist;
+pub mod depot;
 pub mod drivetrain;
 pub mod fuel;
 pub mod ground;
