@@ -20,3 +20,7 @@ Option 1. Run `UPDATE_GOLDEN=1 cargo test -p opts-game --test golden_screens` th
 
 ## Consequences
 The commit cites the source commits (81bb738c's neighbours, 0be322cb).
+
+## Notes
+- 2026-12-01: done in commit `ed220fba` (eight goldens: help and settings-interface at 1280x720, and settings-graphics at 1280x720 and 1920x1080, dark and light). The scope grew by the decisions in 0017, 0018, 0024 and 0025; the plan goldens were not regenerated (their only change was the footer clock, pinned in `ed7b4e74`, decision 0025). Golden tests: 6 passed, 0 failed.
+- Open: a visual check of the disabled Reset labels on the dark theme (decision 0018).
