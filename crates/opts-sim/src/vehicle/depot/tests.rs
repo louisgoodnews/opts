@@ -109,3 +109,30 @@ fn a_slow_creep_below_the_stopped_speed_still_counts_as_stopped() {
     };
     assert_eq!(ctx.check(), Ok(()));
 }
+
+#[test]
+fn a_bus_at_a_placed_depot_object_is_at_a_depot() {
+    let places = [Vec2::new(100.0, 200.0)];
+    let ctx = DepotContext::at_places(&places, Vec2::new(103.0, 198.0), 0.0);
+    assert!(ctx.at_depot);
+    assert_eq!(ctx.check(), Ok(()));
+}
+
+#[test]
+fn a_bus_away_from_every_depot_place_is_not_at_a_depot() {
+    let places = [Vec2::new(100.0, 200.0), Vec2::new(-50.0, 0.0)];
+    let ctx = DepotContext::at_places(&places, Vec2::new(160.0, 200.0), 0.0);
+    assert!(!ctx.at_depot);
+    assert_eq!(ctx.check(), Err(DepotRefusal::NotAtDepot));
+    assert!(
+        !at_depot_place(&[], Vec2::ZERO),
+        "no depot places on the map"
+    );
+}
+
+#[test]
+fn a_moving_bus_at_a_depot_place_is_still_refused() {
+    let places = [Vec2::new(0.0, 0.0)];
+    let ctx = DepotContext::at_places(&places, Vec2::ZERO, 3.0);
+    assert_eq!(ctx.check(), Err(DepotRefusal::Moving));
+}

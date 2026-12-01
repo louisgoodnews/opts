@@ -35,8 +35,7 @@ pub(super) fn spawn_object_inner(
         (obj, placement, terrain, origin),
         site.marker.is_some(),
     );
-    if sco.only_editor && sco.sound.is_none() {
-        spawn_map_lights_only(commands, children, (obj, &sco, &sco_path), transform);
+    if spawn_editor_only_parts(commands, children, (obj, &sco, &sco_path, transform)) {
         return;
     }
     let bend = finish::register_placed(
@@ -82,4 +81,36 @@ pub(super) fn spawn_object_inner(
         (obj, &sco, &sco_dir),
         (transform, mesh_parts, template, children),
     );
+}
+
+/// The parts of an object that draws no mesh of its own: the depot place (`[depot]`, a marker of its
+/// own, M-0158, `docs/decisions/0013`) and the `[maplight]`s of an editor-only object. Returns
+/// whether the object is done (an editor-only object, which is not drawn).
+fn spawn_editor_only_parts(
+    commands: &mut Commands,
+    children: &mut Vec<Entity>,
+    (obj, sco, sco_path, transform): (
+        &MapObjectInstance,
+        &opts_core::formats::scenery::SceneryObject,
+        &Path,
+        Transform,
+    ),
+) -> bool {
+    if sco.depot {
+        let marker = commands
+            .spawn((
+                transform,
+                opts_bevy::bus_stops::depot::DepotPlaceMarker {
+                    id_code: obj.id_code,
+                },
+                Name::new("DepotPlace"),
+            ))
+            .id();
+        children.push(marker);
+    }
+    if sco.only_editor && sco.sound.is_none() {
+        spawn_map_lights_only(commands, children, (obj, sco, sco_path), transform);
+        return true;
+    }
+    false
 }

@@ -107,7 +107,7 @@ Parameter lines are shown as observed in the files; "(tutorial)" marks keywords 
 | `[newfont]` | 1 | 5 | `<name>`, `<bitmap>`, `<alpha bitmap>`, `<size>`, `<n>`: user-defined bitmap font. |
 | `[viewpoint]` | 1 | 1 | `0`. |
 | `[nolightmapmapping]` | 60 | — | Flag; inverse of `[LightMapMapping]`. |
-| `[petrolstation]`, `[depot]`, `[busstop]`, `[carpark_p]`, `[entrypoint]`, `[signal]` | 58 / 54 / 46 / 3 / 1 / 17 | — | Bare flags that classify the object for the editor/AI (fuel stop, depot, stop, parking, …). Several occurrences are inside tutorial text. ❓ |
+| `[petrolstation]`, `[depot]`, `[busstop]`, `[carpark_p]`, `[entrypoint]`, `[signal]` | 58 / 54 / 46 / 3 / 1 / 17 | — | Bare flags that classify the object for the editor/AI (fuel stop, depot, stop, parking, …). Several occurrences are inside tutorial text. ❓ OPTS reads `[depot]` as the depot-place flag (M-0158, [decision 0013](../../../decisions/0013-depot-places-from-map-objects.md)); the corpus check found non-depot objects with it (dummies, a crossing). |
 | `[moisture]`, `[puddles]` | 16 / 6 | — | Occur inside embedded tutorials (surface-type tables), not as directives in `.sco`. (They are real in texture `.cfg` files — see the name-based files pass.) |
 
 ### Misspelled and alias keywords

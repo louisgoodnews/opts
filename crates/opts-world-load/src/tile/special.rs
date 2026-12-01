@@ -64,7 +64,7 @@ pub(super) fn special_object(
         return true;
     }
     // An editor-only object draws no mesh; its `[maplight]`s are placed below.
-    if sco.only_editor && sco.map_lights.is_empty() && !sco.bus_stop {
+    if sco.only_editor && sco.map_lights.is_empty() && !sco.bus_stop && !sco.depot {
         tracing::debug!(sco = %sco_path.display(), "editor-only object skipped");
         return true;
     }

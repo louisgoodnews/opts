@@ -1,9 +1,12 @@
-//! Bus stops of the map (M-0101): the objects whose `.sco` says `[busstop]`.
+//! Bus stops of the map (M-0101): the objects whose `.sco` says `[busstop]`. The depot places
+//! (M-0158, [`depot`]) are read the same way, from the objects whose `.sco` says `[depot]`.
 //!
 //! The marker's position and heading are where a bus stops: the heading is the direction of the
 //! road, the kerb is on its right. Waiting passengers stand beside it ([`BusStopMarker::waiting_area`]).
 
 use opts_bevy_core::bevy::prelude::*;
+
+pub mod depot;
 
 /// A bus stop placed in a tile.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

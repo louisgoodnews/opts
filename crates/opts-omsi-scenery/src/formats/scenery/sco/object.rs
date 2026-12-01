@@ -9,6 +9,7 @@ fn apply_flags(obj: &mut SceneryObject, keyword: &str) -> bool {
     match keyword {
         "carpark_p" => obj.carpark_p = true,
         "busstop" => obj.bus_stop = true,
+        "depot" => obj.depot = true,
         "joinable" => obj.joinable = true,
         "helparrow" => obj.is_help_arrow = true,
         "fixed" => obj.fixed = true,
