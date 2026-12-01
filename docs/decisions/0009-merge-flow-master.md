@@ -15,3 +15,6 @@ Agent branches merge into master; integration is left where it is (it is an ance
 
 ## Consequences
 `CLAUDE.md` and BOARD.md describe the old flow and need an update; until that is done, this record is the rule.
+
+## Notes
+- docs updated 2026-12-01 in commit d8340047 (`CLAUDE.md` section 2, BOARD changelog).

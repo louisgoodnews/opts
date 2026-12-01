@@ -20,3 +20,6 @@ Option B. Fix the docs now: the timetable and scheduled-traffic pages say holida
 
 ## Consequences
 A holiday run appears on the day until the rule is known. Option A is a small change to make once OMSI's behaviour is confirmed, with a test.
+
+## Notes
+- docs updated 2026-12-01 in commit d8340047 (timetable and scheduled-traffic pages, Q-TT-09, M-0050 line).
