@@ -63,6 +63,28 @@ mod tests {
         }
     }
 
+    /// A disabled Reset must read as disabled by a measured contrast step (decision 0018), not only
+    /// by a colour inequality: the disabled label keeps the text minimum and sits clearly below
+    /// the enabled label.
+    #[test]
+    fn disabled_text_label_steps_down_from_the_enabled_label() {
+        for kind in [ThemeKind::Light, ThemeKind::Dark, ThemeKind::HighContrast] {
+            let scheme = ColorScheme::for_kind(kind, AccentPreset::TransitBlue.color());
+            let surface = scheme.get(ColorRole::Surface);
+            let enabled = contrast_ratio(drawn_label(&scheme, false), surface);
+            let disabled = contrast_ratio(drawn_label(&scheme, true), surface);
+            let min = text_min(kind);
+            assert!(
+                disabled >= min,
+                "{kind:?}: disabled label {disabled:.2}:1, needs {min}:1"
+            );
+            assert!(
+                enabled >= disabled * 1.25,
+                "{kind:?}: enabled {enabled:.2}:1 vs disabled {disabled:.2}:1, the step must be at least 1.25x"
+            );
+        }
+    }
+
     #[test]
     fn only_non_text_buttons_keep_the_scrim_over_a_disabled_control() {
         assert!(!scrim_drawn(Some(ButtonVariant::Text), true));
