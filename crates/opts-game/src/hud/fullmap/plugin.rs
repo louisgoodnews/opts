@@ -36,6 +36,7 @@ impl Plugin for FullMapPlugin {
                     follow.run_if(open),
                     redraw.run_if(open),
                     overlay,
+                    hover,
                 )
                     .chain()
                     .run_if(in_state(AppState::InGame)),

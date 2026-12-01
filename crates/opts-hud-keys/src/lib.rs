@@ -96,6 +96,12 @@ keys! {
     FULLMAP_SCALE_M = "hud-fullmap-scale-m",
     /// Full-size map: the scale bar in kilometres (`km`).
     FULLMAP_SCALE_KM = "hud-fullmap-scale-km",
+    /// Full-size map hover: the field name of a scheduled bus's line.
+    FULLMAP_BUS_LINE = "hud-fullmap-bus-line",
+    /// Full-size map hover: the field name of a scheduled bus's destination.
+    FULLMAP_BUS_DESTINATION = "hud-fullmap-bus-destination",
+    /// Full-size map hover: the field name of a scheduled bus's course (its stops with times).
+    FULLMAP_BUS_COURSE = "hud-fullmap-bus-course",
     /// Widget name.
     WIDGET_MINIMAP = "hud-widget-minimap",
     /// The pause button of the HUD.
