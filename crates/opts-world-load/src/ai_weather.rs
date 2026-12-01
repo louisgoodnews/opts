@@ -3,7 +3,7 @@
 //! parameter that hands both to the traffic. The player's grip system and the surface materials
 //! stay in `opts-game` (`in_game::weather`), which re-exports these.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::reflections::Wetness;
 use opts_bevy::weather::{surface_state_for, SurfaceState};
 use opts_bevy::{SessionEnvironment, WeatherEffects};
@@ -39,11 +39,27 @@ pub fn next_road_friction(current: f32, wet: f32, snow_road: f32, dt: f32) -> f3
 }
 
 /// The weather inputs of the AI drivers: the session's conditions and the surface state.
-#[derive(bevy::ecs::system::SystemParam)]
 pub struct AiWeather<'w> {
     pub env: Option<Res<'w, SessionEnvironment>>,
     effects: Option<Res<'w, WeatherEffects>>,
     wetness: Option<Res<'w, Wetness>>,
+}
+
+/// The `SystemParam` tuple of [`AiWeather`]: the system takes this, and builds the struct from it.
+pub type AiWeatherParams<'w> = (
+    Option<Res<'w, SessionEnvironment>>,
+    Option<Res<'w, WeatherEffects>>,
+    Option<Res<'w, Wetness>>,
+);
+
+impl<'w> From<AiWeatherParams<'w>> for AiWeather<'w> {
+    fn from((env, effects, wetness): AiWeatherParams<'w>) -> Self {
+        Self {
+            env,
+            effects,
+            wetness,
+        }
+    }
 }
 
 impl AiWeather<'_> {

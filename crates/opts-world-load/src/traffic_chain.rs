@@ -2,12 +2,13 @@
 //! follows the unit ahead through the same kinematic joint the player's consist uses
 //! ([`TrailerKinematics`]), pulled behind the lead vehicle that the lane model drives.
 
-use bevy::math::{DVec2, Vec2};
-use bevy::prelude::*;
+use opts_bevy::bevy::math::{DVec2, Vec2};
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::{omsi_euler_to_bevy_quat, omsi_to_bevy_pos};
 use opts_sim::vehicle::trailer::TrailerKinematics;
 
 use super::traffic::TrafficVehicle;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
 
 /// One trailing unit.
 pub struct ChainUnit {
@@ -45,9 +46,17 @@ impl ChainUnit {
 }
 
 /// The trailing units of a lead vehicle, in order.
-#[derive(Component)]
 pub struct TrafficChain {
     pub(super) units: Vec<ChainUnit>,
+}
+
+impl Component for TrafficChain {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
 }
 
 /// Despawns a lead vehicle together with its trailing units.

@@ -1,6 +1,12 @@
 //! Counters, positions and camera parameters of the loaded world.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::bevy::prelude::*;
+use opts_bevy::resource_marker;
 use opts_core::formats::map::TileGrid;
 
 /// Counters for the diagnostic overlay and the final report.
@@ -24,7 +30,7 @@ pub struct PositionReadout {
     pub vehicle: Option<(WorldPos, f32)>,
 }
 
-#[derive(Resource, Debug, Clone, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct WorldStats {
     pub map_name: String,
     pub start_tile: (i32, i32),
@@ -57,6 +63,24 @@ pub struct WorldStats {
     pub water_tiles: usize,
     pub overlay_visible: bool,
 }
+
+impl Component for WorldStats {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl Resource for WorldStats {}
 
 /// Vehicle-derived camera parameters handed from vehicle loading to camera setup.
 #[derive(Debug, Clone, Copy)]

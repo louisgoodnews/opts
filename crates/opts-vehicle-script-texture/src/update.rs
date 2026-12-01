@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_core::formats::script_texture::ScriptTextureCanvas;
 
 use super::colour::colour_map;

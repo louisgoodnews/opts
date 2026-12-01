@@ -16,7 +16,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::{CalendarDate, ChronoRebuild, MapDateChanged};
 use opts_core::formats::chrono::{ActiveSet, ChronoDate, ChronoPlan, ChronoSet, TileOverlay};
 use opts_core::formats::map::MapTile;
@@ -29,6 +29,12 @@ pub use live::{apply_map_date_changes, track_chrono_rebuild};
 
 use super::reload::TileUnload;
 use super::{TrafficPool, WorldLoadJob, WorldStats};
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// The Chrono state of the job: the scanned entries and what is active on the map date.
 #[derive(Debug, Clone, Default)]
@@ -52,7 +58,7 @@ pub fn chrono_date(d: CalendarDate) -> ChronoDate {
 
 /// What the active Chrono entries set besides tiles (deactivated lines, ticket pack, money
 /// system). Exposed for later consumers (timetables, ticket sales); nothing reads it yet.
-#[derive(Resource, Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ChronoState {
     /// The map date.
     pub date: Option<ChronoDate>,
@@ -67,6 +73,24 @@ pub struct ChronoState {
     /// Money system in force.
     pub moneysystem: Option<String>,
 }
+
+impl Component for ChronoState {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl Resource for ChronoState {}
 
 /// What a live switch did.
 #[derive(Debug, Default)]

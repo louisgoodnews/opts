@@ -4,7 +4,7 @@
 //! lane graph of the traffic state implements it here; `opts-game` re-exports these items as
 //! `hud::minimap::{MapSource, MapRoad, may_touch}`.
 
-use bevy::math::DVec2;
+use opts_bevy::bevy::math::DVec2;
 use opts_traffic::PathGeometry;
 
 /// One road path in the world frame (x east, y north, metres; compass headings).

@@ -22,6 +22,7 @@
 pub use opts_bevy_core::bevy;
 // The `IsResource` marker of hand-written resource impls (ISS-127 stage 2): the crates above
 // `opts-bevy` in the graph use it through this path.
+// Stage 3 uses the same helper for its resource impls.
 pub use opts_bevy_core::resource_marker;
 
 pub mod action_keys;

@@ -9,7 +9,7 @@
 
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::terrain::{apply_field_normals, TileBeyond};
 use opts_core::formats::map::MapTerrain;
 

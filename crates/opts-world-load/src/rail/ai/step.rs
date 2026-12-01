@@ -39,21 +39,19 @@ fn place_units(
 }
 
 /// The networks, clock and schedule the AI trains move by.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct AiMoveWorld<'w> {
-    rail_net: Res<'w, RailNetwork>,
-    bike_net: Res<'w, BikeNetwork>,
-    env: Option<Res<'w, opts_bevy::SessionEnvironment>>,
-    sched: ResMut<'w, crate::ScheduledTraffic>,
-}
+pub type AiMoveWorld<'w> = (
+    Res<'w, RailNetwork>,
+    Res<'w, BikeNetwork>,
+    Option<Res<'w, opts_bevy::SessionEnvironment>>,
+    ResMut<'w, crate::ScheduledTraffic>,
+);
 
 /// The queries around the AI trains: the camera, the player, and the units to pose.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct AiMoveViews<'w, 's> {
-    camera: Query<'w, 's, &'static GlobalTransform, With<opts_bevy::MainCamera>>,
-    players: Query<'w, 's, PlayerFootprint, With<opts_bevy::PlayerVehicle>>,
-    globals: Query<'w, 's, &'static GlobalTransform>,
-    units: Query<
+pub type AiMoveViews<'w, 's> = (
+    Query<'w, 's, &'static GlobalTransform, With<opts_bevy::MainCamera>>,
+    Query<'w, 's, PlayerFootprint, With<opts_bevy::PlayerVehicle>>,
+    Query<'w, 's, &'static GlobalTransform>,
+    Query<
         'w,
         's,
         (
@@ -62,7 +60,7 @@ pub struct AiMoveViews<'w, 's> {
             &'static mut opts_bevy::AiVariables,
         ),
     >,
-}
+);
 
 /// Runs the AI trains along their track and poses every unit by its distance behind the head.
 pub fn move_ai_trains(
@@ -72,18 +70,8 @@ pub fn move_ai_trains(
     views: AiMoveViews,
     mut trains: Query<(Entity, &mut AiTrain)>,
 ) {
-    let AiMoveWorld {
-        rail_net,
-        bike_net,
-        env,
-        mut sched,
-    } = world;
-    let AiMoveViews {
-        camera,
-        players,
-        globals,
-        mut units,
-    } = views;
+    let (rail_net, bike_net, env, mut sched) = world;
+    let (camera, players, globals, mut units) = views;
     let clock = env.as_ref().map_or(0.0, |e| e.seconds_of_day());
     let dt = time.delta_secs().min(0.1);
     let cam = camera.single().ok().map(|c| c.translation());

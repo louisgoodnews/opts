@@ -83,7 +83,7 @@ pub(crate) fn load_driver_human(
         &mut Assets<Mesh>,
         &mut Assets<StandardMaterial>,
         &mut Assets<Image>,
-        &mut Assets<bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
+        &mut Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
     ),
     vehicle_root: Entity,
     (bus_dir, cabin_rel, eye_target): (&Path, Option<&str>, Vec3),

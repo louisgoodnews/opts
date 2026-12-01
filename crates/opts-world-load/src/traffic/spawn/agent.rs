@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
-use bevy::math::DVec2;
-use bevy::prelude::*;
+use opts_bevy::bevy::math::DVec2;
+use opts_bevy::bevy::prelude::*;
 use opts_traffic::{Calibration, IdmParams, LaneId, Rng};
 
 use crate::trace;

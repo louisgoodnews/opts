@@ -1,7 +1,7 @@
 //! The colour textures of script textures: a canvas that takes its colours from a picture (a
 //! screen) or a single bright colour (an LED's texture).
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 /// A decoded colour texture (RGBA8).
 #[derive(Debug, Clone, PartialEq, Eq)]

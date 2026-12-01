@@ -1,6 +1,6 @@
 //! The trailer link of an articulated head: the coupling pair its bellow's trailer end follows.
 
-use bevy::math::Vec3;
+use opts_bevy::bevy::math::Vec3;
 use opts_core::formats::vehicles::BusManifest;
 use std::path::Path;
 

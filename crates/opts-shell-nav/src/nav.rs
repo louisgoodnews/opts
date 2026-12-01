@@ -4,7 +4,7 @@
 //! [`Navigate`]; the shell checks the destination's availability, keeps the back stack and sets
 //! the [`AppState`] that hosts the page. No screen re-implements "Escape returns to the menu".
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_gui::not_yet::Availability;
 
 use super::registry::ScreenRegistry;
@@ -23,7 +23,7 @@ pub enum NavMode {
 }
 
 /// Request to open a destination: `home`, `settings`, `settings/graphics`, `screen:help`.
-#[derive(Message, Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Navigate {
     /// Destination id with an optional deep-link part after the first `/`.
     pub target: String,
@@ -50,11 +50,11 @@ impl Navigate {
 }
 
 /// One step back: pops the stack, or goes Home when it is empty (Home itself stays).
-#[derive(Message, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct NavigateBack;
 
 /// A destination the shell refused (not available yet, disabled, unknown).
-#[derive(Message, Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NavigationRefused {
     /// The requested id.
     pub screen: String,
@@ -63,12 +63,12 @@ pub struct NavigationRefused {
 }
 
 /// The screens *Back* returns to, innermost last.
-#[derive(Resource, Debug, Default, Clone, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct BackStack(pub Vec<String>);
 
 /// The deep-link part (`graphics` of `settings/graphics`) for the page that opens next; the page
 /// reads and clears it.
-#[derive(Resource, Debug, Default, Clone, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct PendingDeepLink(pub Option<String>);
 
 /// Splits `screen:settings/graphics` or `settings/graphics` into id and deep-link part.
@@ -83,7 +83,7 @@ pub fn parse_target(target: &str) -> (&str, Option<&str>) {
 
 /// Navigation requests collected this frame, applied by [`apply_navigation`] (which needs the
 /// whole world to ask a destination about its availability).
-#[derive(Resource, Debug, Default)]
+#[derive(Debug, Default)]
 pub struct NavQueue(Vec<Navigate>);
 
 /// Moves [`Navigate`] and [`NavigateBack`] messages into the queue (back becomes a pop).
@@ -174,3 +174,5 @@ mod tests {
         );
     }
 }
+
+mod bevy_impls;

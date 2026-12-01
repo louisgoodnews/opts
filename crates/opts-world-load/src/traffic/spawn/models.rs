@@ -2,8 +2,8 @@
 
 use std::sync::{Arc, RwLock};
 
-use bevy::math::DVec2;
-use bevy::prelude::*;
+use opts_bevy::bevy::math::DVec2;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::omsi_to_bevy_pos;
 use opts_core::formats::map::FleetEntry;
 use opts_core::formats::script_texture::CpuScriptTexture;

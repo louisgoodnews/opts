@@ -5,19 +5,19 @@
 //! instead of their (non-existent) placeholder texture. The image is redrawn when the text
 //! changes.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::text_texture::{RedrawnImages, TextSpec};
 use opts_bevy::VehicleScripts;
 use opts_core::formats::vehicles::model::TextTexture;
 
 use super::WorldLoadJob;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
 
 /// Redraws at most this many text textures per frame (rendering is cheap but a freshly started
 /// vehicle has dozens).
 const MAX_REDRAWS_PER_FRAME: usize = 8;
 
 /// One text texture of a vehicle model.
-#[derive(Component)]
 pub struct VehicleTextTexture {
     owner: Entity,
     variable: String,
@@ -25,6 +25,15 @@ pub struct VehicleTextTexture {
     image: Handle<Image>,
     /// The text currently drawn (`None` before the first draw).
     shown: Option<String>,
+}
+
+impl Component for VehicleTextTexture {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
 }
 
 impl VehicleTextTexture {

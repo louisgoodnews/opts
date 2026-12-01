@@ -18,7 +18,7 @@ use crate::in_game::loading_ui::{
 };
 use crate::in_game::omsi_world::{
     advance_tile_loading, begin_world_load_at, chrono_date, load_player_vehicle,
-    resolve_session_config, spawn_debug_overlay, LoadAssets, SessionRequest, WorldLoadJob,
+    resolve_session_config, spawn_debug_overlay, LoadAssetsParams, SessionRequest, WorldLoadJob,
     WorldStats,
 };
 use crate::in_game::stream_budget::FrameBudget;
@@ -42,7 +42,7 @@ pub struct LoadEnv<'w, 's> {
     args: Option<Res<'w, AppArgs>>,
     catalogue: Option<Res<'w, GameCatalogue>>,
     service: Option<Res<'w, CatalogueService>>,
-    assets: LoadAssets<'w>,
+    assets: LoadAssetsParams<'w>,
     job: Option<ResMut<'w, WorldLoadJob>>,
     stats: ResMut<'w, WorldStats>,
     camera_state: ResMut<'w, CameraState>,

@@ -23,15 +23,48 @@ pub mod registry;
 pub use opts_shell_icons as icons;
 pub use opts_shell_keys as keys;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::bevy::prelude::*;
+use opts_bevy::resource_marker;
 
 /// The shell's content area, once the shell has been spawned.
-#[derive(Resource, Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct ShellContent(pub Option<Entity>);
 
+impl Component for ShellContent {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
+
+impl Resource for ShellContent {}
+
 /// Marker on the root node of a screen built by [`spawn_screen_root`].
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct ScreenRoot;
+
+impl Component for ScreenRoot {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
+}
 
 /// Spawns the root node of a screen and returns it; attach the screen's children to it and
 /// despawn it (recursively) when the screen is left.

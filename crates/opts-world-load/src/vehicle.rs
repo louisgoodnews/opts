@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::{
     camera_preset_to_bevy_transform, omsi_euler_to_bevy_quat, omsi_to_bevy_pos,
 };
@@ -65,7 +65,7 @@ pub fn load_player_vehicle(
         &mut Assets<Mesh>,
         &mut Assets<StandardMaterial>,
         &mut Assets<Image>,
-        &mut Assets<bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
+        &mut Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
     ),
     (session_id, activate): (opts_game_state::session_vehicles::VehicleId, bool),
 ) -> Result<SpawnedVehicle, String> {

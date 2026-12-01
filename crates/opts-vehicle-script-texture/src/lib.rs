@@ -4,7 +4,8 @@
 //! When a script unlocks the texture (`STUnlock`), the updated canvas is uploaded
 //! into the Bevy GPU `Image` used by the model meshes.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
+use opts_bevy::bevy::prelude::*;
 use opts_core::formats::script_texture::CpuScriptTexture;
 use std::sync::{Arc, RwLock};
 
@@ -15,7 +16,6 @@ pub use colour::{bright_colour, ColourMap, ColourSource};
 pub use update::update_vehicle_script_textures;
 
 /// One script texture of a vehicle model.
-#[derive(Component)]
 pub struct VehicleScriptTexture {
     /// Slot index of the script texture (`0..N`).
     pub index: usize,
@@ -33,6 +33,15 @@ pub struct VehicleScriptTexture {
     /// The string variable that names the colour texture (`[matl_freetex]`) and where to look
     /// for the file; the tint follows it.
     pub colour_source: Option<ColourSource>,
+}
+
+impl Component for VehicleScriptTexture {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
 }
 
 impl VehicleScriptTexture {

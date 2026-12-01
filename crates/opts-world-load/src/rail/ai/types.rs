@@ -1,9 +1,15 @@
 //! The AI pools, the AI train and the spawn inputs: the records the AI traffic keeps.
 
 use super::*;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// Rail vehicles found in the map's AI lists.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct RailAiPool {
     pub(in super::super) started: bool,
     pub(in super::super) specs: Vec<TrainSpec>,
@@ -16,12 +22,47 @@ pub struct RailAiPool {
     pub(in super::super) rail_files: std::collections::HashSet<String>,
 }
 
+impl Component for RailAiPool {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for RailAiPool {}
+
 /// Riders found in the map's AI lists (light `[type] 2` vehicles: bicycles, e-scooters).
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct BikeAiPool(pub(super) RailAiPool);
 
+impl Component for BikeAiPool {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for BikeAiPool {}
+
 /// A running AI train.
-#[derive(Component)]
 pub struct AiTrain {
     pub(in super::super) bike: bool,
     pub(in super::super) train: Train,
@@ -33,24 +74,31 @@ pub struct AiTrain {
     pub(in super::super) plan: Option<super::scheduled::RailPlan>,
 }
 
-/// The settings, networks and spec pools of AI trains and cyclists.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct AiFleet<'w> {
-    pub(in super::super) settings: Res<'w, RailSettings>,
-    pub(in super::super) bike_settings: Res<'w, BikeSettings>,
-    pub(in super::super) net: Res<'w, RailNetwork>,
-    pub(in super::super) bike_net: Res<'w, BikeNetwork>,
-    pub(in super::super) pool: ResMut<'w, RailAiPool>,
-    pub(in super::super) bike_pool: ResMut<'w, BikeAiPool>,
+impl Component for AiTrain {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
 }
 
+/// The settings, networks and spec pools of AI trains and cyclists.
+pub type AiFleet<'w> = (
+    Res<'w, RailSettings>,
+    Res<'w, BikeSettings>,
+    Res<'w, RailNetwork>,
+    Res<'w, BikeNetwork>,
+    ResMut<'w, RailAiPool>,
+    ResMut<'w, BikeAiPool>,
+);
+
 /// The asset stores the AI vehicles' meshes are added to.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct AiAssets<'w> {
-    pub(in super::super) meshes: ResMut<'w, Assets<Mesh>>,
-    pub(in super::super) materials: ResMut<'w, Assets<StandardMaterial>>,
-    pub(in super::super) images: ResMut<'w, Assets<Image>>,
-}
+pub type AiAssets<'w> = (
+    ResMut<'w, Assets<Mesh>>,
+    ResMut<'w, Assets<StandardMaterial>>,
+    ResMut<'w, Assets<Image>>,
+);
 
 /// The canvases of a unit's script textures.
 pub(in super::super) type ScriptCanvases =

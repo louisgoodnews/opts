@@ -1,6 +1,6 @@
 //! Routing of a scheduled vehicle: its route, its stops and, with canvases, its scripts.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 
 use super::*;
 

@@ -8,7 +8,7 @@
 //!   error is never only a toast. A banner is shown by the service; for an inline message or a
 //!   dialog the owner has already put it there and says so.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_gui::components::toast::{ToastBuilder, ToastSeverity};
 use opts_gui::l10n::fluent::Arg;
 use opts_gui::l10n::Localization;

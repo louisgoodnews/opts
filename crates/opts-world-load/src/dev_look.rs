@@ -3,7 +3,7 @@
 //! (case-insensitive), e.g. a signal head for the traffic-light screenshots of
 //! `docs/src/architecture/scenery-runtime.md`. Use with `--camera free`.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::{CameraMode, CameraState};
 
 /// The object found for `OPTS_DEV_LOOK_AT` and whether the camera was placed.

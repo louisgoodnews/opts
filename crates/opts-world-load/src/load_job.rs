@@ -4,7 +4,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::{ContentCache, OmsiInstall};
 use opts_core::formats::map::{MapManifest, MapSplineInstance, TileGrid};
@@ -14,12 +14,17 @@ use super::{chrono, collision, crossing, plate_surf, road_surf, scenery_objects}
 use super::{tile_build, tile_ground, vehicle};
 use super::{CameraSetup, GroundArray, GroundIndex, OmsiSessionConfig};
 use opts_attachments::SplineIndex;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// Tile parse jobs the prefetch runs on the async pool at once (M-0024, ISS-070).
 pub(crate) const PREFETCH_IN_FLIGHT: usize = 2;
 
 /// Asset stores the loading systems write to (grouped to stay within Bevy's parameter limit).
-#[derive(bevy::ecs::system::SystemParam)]
 pub struct LoadAssets<'w> {
     /// Meshes.
     pub meshes: ResMut<'w, Assets<Mesh>>,
@@ -30,11 +35,33 @@ pub struct LoadAssets<'w> {
     /// Layered ground materials (absent when the renderer lacks the material plugin).
     pub ground_materials: Option<ResMut<'w, Assets<GroundMaterial>>>,
     /// Skin inverse bind poses.
-    pub bindposes: ResMut<'w, Assets<bevy::mesh::skinning::SkinnedMeshInverseBindposes>>,
+    pub bindposes: ResMut<'w, Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>>,
+}
+
+/// The `SystemParam` tuple of [`LoadAssets`]: the system takes this and builds the struct from it.
+pub type LoadAssetsParams<'w> = (
+    ResMut<'w, Assets<Mesh>>,
+    ResMut<'w, Assets<StandardMaterial>>,
+    ResMut<'w, Assets<Image>>,
+    Option<ResMut<'w, Assets<GroundMaterial>>>,
+    ResMut<'w, Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>>,
+);
+
+impl<'w> From<LoadAssetsParams<'w>> for LoadAssets<'w> {
+    fn from(
+        (meshes, materials, images, ground_materials, bindposes): LoadAssetsParams<'w>,
+    ) -> Self {
+        Self {
+            meshes,
+            materials,
+            images,
+            ground_materials,
+            bindposes,
+        }
+    }
 }
 
 /// In-progress world load, advanced one tile per frame.
-#[derive(Resource)]
 pub struct WorldLoadJob {
     pub(super) install: OmsiInstall,
     pub(super) cache: ContentCache,
@@ -170,3 +197,21 @@ pub struct WorldLoadJob {
     /// The entry the session started at (`None`: the start fell back to a road spline).
     pub(super) start_entry: Option<(u32, String)>,
 }
+
+impl Component for WorldLoadJob {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for WorldLoadJob {}

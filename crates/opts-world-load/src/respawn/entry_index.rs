@@ -1,6 +1,12 @@
 //! Background worker and resource indexing the map's `[entrypoints]` records to world positions.
 
 use super::*;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// An `[entrypoints]` record resolved to the position of its placed `entrypoint_*.sco`.
 #[derive(Debug, Clone)]
@@ -30,13 +36,31 @@ type SharedEntries = Arc<Mutex<Found>>;
 /// tile is read to find the placed entry objects, nearest tiles first). Results are published as
 /// they are found, so the entries near the player can be checked long before the last tile is
 /// read.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct EntryIndex {
     shared: Option<SharedEntries>,
     found: Vec<ResolvedEntry>,
     done: bool,
     map: Option<PathBuf>,
 }
+
+impl Component for EntryIndex {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for EntryIndex {}
 
 impl EntryIndex {
     /// Forgets everything (a new session starts).

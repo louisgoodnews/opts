@@ -5,7 +5,7 @@
 //! screen's own `OnEnter` system of the [`AppState`] named in the descriptor, with
 //! [`crate::spawn_screen_root`].
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_gui::not_yet::{self, Availability};
 
 use super::{icons, keys};
@@ -44,7 +44,7 @@ pub struct ScreenDescriptor {
 }
 
 /// The registered destinations.
-#[derive(Resource, Debug, Default, Clone)]
+#[derive(Debug, Default, Clone)]
 pub struct ScreenRegistry {
     screens: Vec<ScreenDescriptor>,
 }
@@ -175,3 +175,5 @@ pub fn builtin_screens() -> [ScreenDescriptor; 6] {
 }
 #[cfg(test)]
 mod tests;
+
+mod bevy_impls;

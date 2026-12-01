@@ -8,7 +8,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::{load_decoded_meshes, GroundTriangle};
 use opts_core::formats::map::MapObjectInstance;
 use opts_core::formats::scenery::{crossing_ground_faces, BaseSurface, SceneryObject};

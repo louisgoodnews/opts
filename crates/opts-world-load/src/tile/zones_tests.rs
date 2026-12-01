@@ -5,7 +5,7 @@
 use std::cell::Cell;
 use std::sync::Arc;
 
-use bevy::math::{Vec2, Vec3};
+use opts_bevy::bevy::math::{Vec2, Vec3};
 use opts_core::formats::map::MapSplineInstance;
 use opts_core::formats::scenery::{SplineGraphicalProfile, SplineProfile, SplineProfilePoint};
 

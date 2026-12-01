@@ -4,7 +4,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_core::formats::scenery::BaseSurface;
 
 use super::super::ground_height::GroundIndex;

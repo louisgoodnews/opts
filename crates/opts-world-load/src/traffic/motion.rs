@@ -1,7 +1,5 @@
 //! Moving traffic vehicles and their script variables.
 
-use bevy::ecs::system::SystemParam;
-
 use super::ai_script::timing::Window;
 use super::*;
 
@@ -70,12 +68,11 @@ fn handle_events(
 
 /// The traffic state, its schedule and its incident queue, grouped to keep [`move_traffic`] within
 /// Bevy's parameter limit.
-#[derive(SystemParam)]
-pub struct TrafficMoveParams<'w> {
-    state: ResMut<'w, TrafficState>,
-    sched: ResMut<'w, ScheduledTraffic>,
-    incidents: ResMut<'w, super::IncidentQueue>,
-}
+pub type TrafficMoveParams<'w> = (
+    ResMut<'w, TrafficState>,
+    ResMut<'w, ScheduledTraffic>,
+    ResMut<'w, super::IncidentQueue>,
+);
 
 /// Steps the agents by `dt` seconds, in sub-steps, and records the time the step took.
 fn step_agents(
@@ -107,7 +104,7 @@ fn step_agents(
 pub fn move_traffic(
     time: Res<Time>,
     mut commands: Commands,
-    weather: crate::ai_weather::AiWeather,
+    weather: crate::ai_weather::AiWeatherParams,
     traffic: TrafficMoveParams,
     camera: Query<&GlobalTransform, With<opts_bevy::MainCamera>>,
     mut vehicles: Query<(
@@ -119,11 +116,8 @@ pub fn move_traffic(
     )>,
     mut timing: Local<Window>,
 ) {
-    let TrafficMoveParams {
-        mut state,
-        mut sched,
-        mut incidents,
-    } = traffic;
+    let weather = crate::ai_weather::AiWeather::from(weather);
+    let (mut state, mut sched, mut incidents) = traffic;
     let dt = f64::from(time.delta_secs().min(0.2));
     step_agents(&mut state, &weather, dt, &mut timing);
     handle_events(&mut state, &mut sched, &mut incidents);

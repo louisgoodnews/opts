@@ -1,7 +1,7 @@
 //! Binding skinned meshes to their bones: the skin binding and the joints it is assigned.
 
 use super::*;
-use bevy::math::{DVec3, Vec3};
+use opts_bevy::bevy::math::{DVec3, Vec3};
 
 /// A skinned mesh waiting for its bones: its entities, its `[setbone]` list, the run of
 /// `bone_<letter>` dummies declared before it and the frame its parts hang in (the vehicle root,
@@ -141,18 +141,18 @@ pub(in super::super) fn bind_skins(
                 joints.push(joint);
             }
             let handle = world
-                .resource_mut::<Assets<bevy::mesh::skinning::SkinnedMeshInverseBindposes>>()
-                .add(bevy::mesh::skinning::SkinnedMeshInverseBindposes::from(
+                .resource_mut::<Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>>()
+                .add(opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes::from(
                     vec![Mat4::IDENTITY; joints.len()],
                 ));
             for e in entities {
                 if let Ok(mut entity) = world.get_entity_mut(e) {
                     entity.insert((
-                        bevy::mesh::skinning::SkinnedMesh {
+                        opts_bevy::bevy::mesh::skinning::SkinnedMesh {
                             inverse_bindposes: handle.clone(),
                             joints: joints.clone(),
                         },
-                        bevy::camera::visibility::NoFrustumCulling,
+                        opts_bevy::bevy::camera::visibility::NoFrustumCulling,
                     ));
                 }
             }

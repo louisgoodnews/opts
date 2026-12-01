@@ -12,7 +12,7 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-bevy = { workspace = true }
+opts-bevy = { workspace = true }
 opts-gui = { workspace = true }
 opts-shell-keys = { workspace = true }
 opts-shell-nav = { workspace = true }

@@ -4,7 +4,7 @@
 
 use std::collections::HashMap;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::ArticulatedSegment;
 use opts_collision::Obb;
 

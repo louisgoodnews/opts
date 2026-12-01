@@ -19,6 +19,7 @@ pub(super) fn stage_vehicle(env: &mut LoadEnv, state: &mut SimulationLoadState) 
             registry,
             ..
         } = env;
+        let (meshes, materials, images, _, bindposes) = assets;
         if let Some(job) = job.as_deref_mut().filter(|j| !j.no_vehicle) {
             // A train composed in the wizard: the cars behind the chosen vehicle.
             let formation = crate::new_game_screen::apply_formation_at_start(setup, job);
@@ -43,12 +44,7 @@ pub(super) fn stage_vehicle(env: &mut LoadEnv, state: &mut SimulationLoadState) 
             let id = registry.request_spawn(params);
             match load_player_vehicle(
                 (job, stats, commands),
-                (
-                    &mut assets.meshes,
-                    &mut assets.materials,
-                    &mut assets.images,
-                    &mut assets.bindposes,
-                ),
+                (meshes, materials, images, bindposes),
                 (id, true),
             ) {
                 Ok(spawned) => {

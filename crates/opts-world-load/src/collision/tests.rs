@@ -1,7 +1,7 @@
 //! Unit tests for `super` (`collision.rs`).
 
 use super::*;
-use bevy::camera::primitives::Aabb;
+use opts_bevy::bevy::camera::primitives::Aabb;
 
 /// A car whose meshes include helper geometry far out of the body (8 m headlight cones used
 /// to) still gets a box of vehicle size: the AI car that measured 29 by 34 m pushed the
@@ -13,7 +13,7 @@ fn a_vehicle_box_is_never_larger_than_a_vehicle() {
     let root = app
         .world_mut()
         .spawn((
-            super::super::traffic::TrafficVehicle::at(bevy::math::DVec2::ZERO, 0.0, 0.0),
+            super::super::traffic::TrafficVehicle::at(opts_bevy::bevy::math::DVec2::ZERO, 0.0, 0.0),
             GlobalTransform::default(),
         ))
         .id();

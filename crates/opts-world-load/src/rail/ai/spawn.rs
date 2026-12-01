@@ -16,19 +16,8 @@ pub fn spawn_ai_trains(
     camera: Query<&GlobalTransform, With<opts_bevy::MainCamera>>,
     living: Query<&AiTrain>,
 ) {
-    let AiFleet {
-        settings,
-        bike_settings,
-        net,
-        bike_net,
-        mut pool,
-        mut bike_pool,
-    } = fleet;
-    let AiAssets {
-        mut meshes,
-        mut materials,
-        mut images,
-    } = store;
+    let (settings, bike_settings, net, bike_net, mut pool, mut bike_pool) = fleet;
+    let (mut meshes, mut materials, mut images) = store;
     let (Some(mut job), Ok(cam)) = (job, camera.single()) else {
         return;
     };

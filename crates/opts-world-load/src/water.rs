@@ -5,7 +5,7 @@
 //! is a log line when the player's vehicle sinks below the surface, so a drive into a lake does not
 //! pass unnoticed.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::PlayerVehicle;
 
 use super::WorldLoadJob;

@@ -1,7 +1,7 @@
 //! Per-frame step of the player's tram: pedals and direction, script forces, and the
 //! longitudinal dynamics along the track.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_sim::rail::{Moved, RailInput};
 use opts_sim::GearPosition;
 

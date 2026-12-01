@@ -11,7 +11,7 @@
 
 use std::collections::{HashMap, VecDeque};
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_traffic::{AgentId, LaneId, StopPoint};
 
 use super::{ScheduledTraffic, TrafficPool, TrafficState};
@@ -20,6 +20,12 @@ mod events;
 mod kind;
 use kind::nearest_responder;
 pub use kind::{service_kind, ServiceKind};
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// The station of the stop at an incident; no timetable station has this id.
 pub const INCIDENT_STATION: u32 = u32::MAX;
@@ -66,12 +72,30 @@ struct Queued {
 }
 
 /// The incidents waiting for a responder and the responders on their way.
-#[derive(Resource, Default)]
+#[derive(Default)]
 pub struct IncidentQueue {
     pending: VecDeque<Queued>,
     /// The incident each dispatched vehicle drives to.
     responding: HashMap<AgentId, Incident>,
 }
+
+impl Component for IncidentQueue {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for IncidentQueue {}
 
 impl IncidentQueue {
     /// Queues an incident; the next [`dispatch_responders`] pass sends a vehicle to it.

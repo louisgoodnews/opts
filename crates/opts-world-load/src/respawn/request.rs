@@ -1,18 +1,42 @@
 //! The vehicle requests of a running session: the request, its context and the handler.
 
 use super::*;
+use crate::load_job::LoadAssetsParams;
+use opts_bevy::bevy::ecs::component::{
+    Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
+    StorageType,
+};
+use opts_bevy::bevy::ecs::resource::Resource;
+use opts_bevy::resource_marker;
 
 /// The spawn request being worked on: it is built on the next frame. One at a time; the others
 /// wait in the registry as [`Lifecycle::Spawning`] records.
 ///
 /// [`Lifecycle::Spawning`]: opts_game_state::session_vehicles::Lifecycle::Spawning
-#[derive(Resource)]
 pub struct SpawnVehicleRequest {
     /// The registry id of the vehicle being built.
     pub id: VehicleId,
     pub(super) entry: (u32, String),
     pub(super) point: SpawnPoint,
 }
+
+impl Component for SpawnVehicleRequest {
+    const STORAGE_TYPE: StorageType = StorageType::SparseSet;
+    type Mutability = Mutable;
+
+    fn register_required_components(
+        _component_id: ComponentId,
+        required_components: &mut RequiredComponentsRegistrator,
+    ) {
+        resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
+
+impl Resource for SpawnVehicleRequest {}
 
 /// Traffic and session vehicles (what makes a bus stop occupied).
 pub(super) type VehicleFilter = Or<(
@@ -21,15 +45,14 @@ pub(super) type VehicleFilter = Or<(
 )>;
 
 /// What the spawn-request system reads and writes besides the world-load state.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct RequestContext<'w, 's> {
-    registry: ResMut<'w, SessionVehicles>,
-    flight: Option<Res<'w, SpawnVehicleRequest>>,
-    entries: Res<'w, EntryIndex>,
-    camera: ResMut<'w, CameraState>,
-    loc: Option<Res<'w, Localization>>,
-    vehicles: Query<'w, 's, &'static GlobalTransform, VehicleFilter>,
-}
+pub type RequestContext<'w, 's> = (
+    ResMut<'w, SessionVehicles>,
+    Option<Res<'w, SpawnVehicleRequest>>,
+    Res<'w, EntryIndex>,
+    ResMut<'w, CameraState>,
+    Option<Res<'w, Localization>>,
+    Query<'w, 's, &'static GlobalTransform, VehicleFilter>,
+);
 
 /// Works down the spawn requests of the registry: places the vehicle at its entry point, builds it
 /// and makes it the active vehicle.
@@ -37,17 +60,11 @@ pub fn handle_vehicle_requests(
     mut commands: Commands,
     job: Option<ResMut<WorldLoadJob>>,
     mut stats: ResMut<WorldStats>,
-    mut assets: LoadAssets,
+    assets: LoadAssetsParams,
     ctx: RequestContext,
 ) {
-    let RequestContext {
-        mut registry,
-        flight,
-        entries,
-        mut camera,
-        loc,
-        vehicles,
-    } = ctx;
+    let mut assets = LoadAssets::from(assets);
+    let (mut registry, flight, entries, mut camera, loc, vehicles) = ctx;
     let Some(mut job) = job else {
         return;
     };

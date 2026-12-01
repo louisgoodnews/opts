@@ -1,16 +1,26 @@
 //! The frame of a choice chip: the outlined button, its check mark and the chosen look.
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_gui::patterns::glyphs;
 use opts_gui::prelude::*;
 
 use super::stepper::glyph;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
 
 /// A choice chip; `mark` is its check mark node (shown when chosen).
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub struct ChoiceMark {
     /// The check mark.
     pub mark: Entity,
+}
+
+impl Component for ChoiceMark {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::clone::<Self>()
+    }
 }
 
 /// Spawns the empty frame of a choice button (outlined, check mark first); the caller inserts its
@@ -50,7 +60,7 @@ pub fn spawn_choice_frame(commands: &mut Commands, id: String, node: Node) -> En
 
 /// Gives a choice frame the chosen or the plain look (container fill plus check mark, never
 /// colour alone).
-pub fn show_chosen<F: bevy::ecs::query::QueryFilter>(
+pub fn show_chosen<F: opts_bevy::bevy::ecs::query::QueryFilter>(
     commands: &mut Commands,
     nodes: &mut Query<&mut Node, F>,
     entity: Entity,

@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::scenery_runtime::{
     build_scenery_object, needs_runtime, SceneryBuildAssets, SceneryClock, SceneryLightAssets,
     SceneryObjectInput, SceneryScripts,

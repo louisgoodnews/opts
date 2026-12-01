@@ -2,14 +2,15 @@
 //! its id as a label at the vehicle's screen position. The labels are a fixed pool of UI text
 //! nodes; nothing is spawned or drawn while the layer is off.
 
-use bevy::math::DVec2;
-use bevy::prelude::*;
+use opts_bevy::bevy::math::DVec2;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::MainCamera;
 
 use super::super::TrafficState;
 use super::lanes::{bevy_point, session_xy};
 use super::LaneOverlay;
 use crate::WorldStats;
+use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
 use opts_game_state::in_game::types::InGameEntity;
 
 /// Vehicles further than this from the camera (m) get no marker or label.
@@ -21,8 +22,16 @@ const MARKER_M: f32 = 4.0;
 const MARKER_COLOUR: Color = Color::srgb(1.0, 0.95, 0.6);
 
 /// One label of the pool; the index is the rank of the vehicle it shows.
-#[derive(Component)]
 pub struct AgentLabel(pub usize);
+
+impl Component for AgentLabel {
+    const STORAGE_TYPE: StorageType = StorageType::Table;
+    type Mutability = Mutable;
+
+    fn clone_behavior() -> ComponentCloneBehavior {
+        ComponentCloneBehavior::Default
+    }
+}
 
 /// The text of a vehicle's label.
 #[must_use]

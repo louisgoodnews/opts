@@ -58,7 +58,7 @@ impl<'a> SegmentState<'a> {
     pub(super) fn grow_bounds(&mut self, meshes: &Assets<Mesh>, parts: &[opts_bevy::ModelPart]) {
         for part in parts {
             if let Some(mesh) = meshes.get(&part.mesh) {
-                if let Some(bevy::mesh::VertexAttributeValues::Float32x3(pos)) =
+                if let Some(opts_bevy::bevy::mesh::VertexAttributeValues::Float32x3(pos)) =
                     mesh.attribute(Mesh::ATTRIBUTE_POSITION)
                 {
                     let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));

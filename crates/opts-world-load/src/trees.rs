@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use bevy::prelude::*;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::{omsi_euler_to_bevy_quat, omsi_to_bevy_pos};
 use opts_bevy::{tree_billboard_material, tree_billboard_mesh, ContentLoader, TileTerrain};
 use opts_core::formats::map::MapObjectInstance;

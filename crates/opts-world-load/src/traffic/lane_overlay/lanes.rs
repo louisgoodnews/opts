@@ -1,8 +1,8 @@
 //! Lanes as gizmo lines: the centre line of each lane near the camera and an arrow from each
 //! lane's end to the start of each successor.
 
-use bevy::math::DVec2;
-use bevy::prelude::*;
+use opts_bevy::bevy::math::DVec2;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::MainCamera;
 use opts_traffic::{Lane, LaneKind};
 

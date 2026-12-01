@@ -78,15 +78,14 @@ fn walking_speed(age: Option<u32>, rng: &mut u32) -> f32 {
 }
 
 /// The network, settings, pool and session facts the pedestrian spawner uses.
-#[derive(bevy::ecs::system::SystemParam)]
-pub struct PedestrianWorld<'w> {
-    net: Res<'w, PedestrianNetwork>,
-    settings: Res<'w, PedestrianSettings>,
-    pool: ResMut<'w, PedestrianPool>,
-    bindposes: ResMut<'w, Assets<SkinnedMeshInverseBindposes>>,
-    job: Option<Res<'w, super::super::WorldLoadJob>>,
-    env: Option<Res<'w, opts_bevy::SessionEnvironment>>,
-}
+pub type PedestrianWorld<'w> = (
+    Res<'w, PedestrianNetwork>,
+    Res<'w, PedestrianSettings>,
+    ResMut<'w, PedestrianPool>,
+    ResMut<'w, Assets<SkinnedMeshInverseBindposes>>,
+    Option<Res<'w, super::super::WorldLoadJob>>,
+    Option<Res<'w, opts_bevy::SessionEnvironment>>,
+);
 
 /// Spawns pedestrians on lanes around the camera up to the density-derived target.
 pub fn spawn_pedestrians(
@@ -97,14 +96,7 @@ pub fn spawn_pedestrians(
     camera: Query<&GlobalTransform, With<opts_bevy::MainCamera>>,
     living: Query<(), With<Pedestrian>>,
 ) {
-    let PedestrianWorld {
-        net,
-        settings,
-        mut pool,
-        mut bindposes,
-        job,
-        env,
-    } = world;
+    let (net, settings, mut pool, mut bindposes, job, env) = world;
     *elapsed += time.delta_secs();
     if *elapsed < SPAWN_INTERVAL_S || settings.baseline == 0 {
         return;
