@@ -105,7 +105,7 @@ Berlin-Spandau keeps all days in one line file (`92.ttl`) and gives its tours th
 **Night runs.** A run has no night flag. A run is a night run because its start is at night: `active_runs` and `list_trips` take a run only when its start lies in the window around the clock. A line whose runs all start at night (e.g. `13N` with starts at 00:10 and 23:30) is therefore absent in the day and present at night. OMSI's own rule for the night lines (name, profile `Nachtbus`) is not known (Q-TT-08).
 
 **Fallbacks and limits.**
-- Holidays are not read: a public holiday runs as its weekday. The game has the `Holidays.txt` of the map for pedestrians only.
+- Holidays are not applied to the day rule yet ([decision 0015](../../../decisions/0015-holidays-deferred-in-day-rule.md)): a public holiday runs as its weekday. The game reads the map's `Holidays.txt` for pedestrians; the Berlin-Spandau file ends in 2015, so the rule changes nothing on that map today.
 - Only the map's own `TTData` is read. The chrono variants of `Chrono/<NNNN>/` (their dates in `Chrono.cfg`) are not selected yet, so their runs are not added or removed by date.
 - A map without calendar data needs none: the day comes from the session's date and the names alone.
 - Passenger weights are not split by day type (`passengers.md` §4).
@@ -134,3 +134,4 @@ Berlin-Spandau keeps all days in one line file (`92.ttl`) and gives its tours th
 | Q-TT-05 | The delay definition of `GetTTDelay` (arrival at the current stop? departure of the last stop?) | script use: read what the scripts do with the sign and the stop index (they compare the delay with -30 s and 240-3600 s) |
 | Q-TT-06 | How OMSI detects that the bus is at a stop (the stop objects, the door state) | the `[busstop]` records of the maps' scenery objects; a drive with the debug overlay |
 | Q-TT-08 | OMSI's rule for night lines (`13N`, `5N`): a name, a profile (`Nachtbus`), or only the start times. | `Nachtbus` profile and `N` lines in the editor's tour dialog; the in-game timetable of a night line |
+| Q-TT-09 | Does OMSI run Mo-Fr tours on a public holiday, or only Sunday tours? Until it is known, the day rule ignores holidays ([decision 0015](../../../decisions/0015-holidays-deferred-in-day-rule.md)). | the in-game day of a public holiday with a `Mo-Fr` tour in the Berlin-Spandau map (or another map with a `Holidays.txt` in range); the editor's tour dialog for the holiday rule |

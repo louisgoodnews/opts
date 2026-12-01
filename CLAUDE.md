@@ -25,11 +25,14 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
 
 ## 2. Merge and push
 
-- Agents do not push, and do not merge into `integration` or `master`, unless the
-  user asks for that step in so many words.
-- The flow is: the agent branch is merged into `integration`; `master` is then
-  fast-forwarded. Fast-forwards skip the commit hook, so run the gate first (section 4).
-  *Source:* [BOARD.md](docs/dev/BOARD.md) (fast-forward note) and CONTRIBUTING.md (hand back the branch).
+- Agents do not push, and do not merge into `master` unless the user asks for that
+  step in so many words.
+- The flow is: the agent branch is merged straight into `master`. `integration` is no
+  longer the merge target; it stays where it is (an ancestor of `master`). Merges that
+  fast-forward skip the commit hook, so run the gate first (section 4).
+  *Why:* merging through `integration` duplicated the merges and caused repeated
+  conflicts in the board and roadmap files.
+  *Source:* [decision 0009](docs/decisions/0009-merge-flow-master.md) and CONTRIBUTING.md (hand back the branch).
 
 ## 3. Scratch files, not `/tmp`
 
