@@ -31,11 +31,11 @@ pub(super) fn handle_service_callback(
         }
         "givechangecoin" => {
             let idx = st.numbers.pop().unwrap_or(0.0).round() as i64;
-            let value = usize::try_from(idx)
+            // Only the coin the desk's rule wants next is given; anything else is refused.
+            let given = usize::try_from(idx)
                 .ok()
-                .and_then(|i| ctx.coins.get(i))
-                .copied();
-            if let (Some(v), Ok(mut log)) = (value, ctx.change_given.write()) {
+                .and_then(|i| ctx.desk.write().ok().and_then(|mut d| d.give_coin(i).ok()));
+            if let (Some(v), Ok(mut log)) = (given, ctx.change_given.write()) {
                 if log.len() < 64 {
                     log.push(v);
                 }

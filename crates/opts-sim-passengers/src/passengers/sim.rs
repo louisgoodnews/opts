@@ -1,5 +1,6 @@
 //! The passenger simulation of one unit.
 
+use super::cash::{SaleError, SharedCashDesk};
 use super::destination::Destination;
 use super::graph::CabinGraph;
 use super::rng::Rng;
@@ -40,6 +41,8 @@ pub struct PassengerSim {
     pub(super) run: Option<(usize, usize)>,
     /// Money taken for tickets so far.
     pub revenue: f32,
+    /// The cash desk that takes the money and gives change; `None` sells at the price, no change.
+    pub desk: Option<SharedCashDesk>,
 }
 
 impl PassengerSim {
@@ -72,7 +75,13 @@ impl PassengerSim {
             next_id: 1,
             run: None,
             revenue: 0.0,
+            desk: None,
         }
+    }
+
+    /// Sells the tickets through `desk` (the money of the sales and the change go there).
+    pub fn set_cash_desk(&mut self, desk: SharedCashDesk) {
+        self.desk = Some(desk);
     }
 
     /// Adds the standing room of [`standing_room`](super::standing_room) to the cabin: the

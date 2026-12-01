@@ -47,7 +47,7 @@ Ranked by the parity gap rank (GAP number). Earlier rows first.
   - [x] Rule: a free drive boards anyone whose destination the stop serves; implemented, with an `admits` test for a bus with no timetable run.
 - [~] **🔧 Breakdowns, failures and repair** — [M-0157](M-0157.md) — owner decided 2026-11-30 that breakdowns are wanted (setting default Off); first slice: electrics, with a repair control (GAP-03). In progress on `agent/m0157-breakdowns`.
   - [ ] Decision memo; if approved, one failure class with repair, off by default.
-- [ ] **💶 Cash desk and change** — [M-0156](M-0156.md) (GAP-06)
+- [~] **💶 Cash desk and change** — [M-0156](M-0156.md) (GAP-06): sales, change and `givechangecoin` built with an OPTS rule (decision 0028); the Help keys, the printer and the in-game check are open
   - [ ] Money model, change action, `GivenTicket` and `GiveChangeCoin` acting on it.
 - [x] **📅 Timetable circuits by day type and night** — [M-0155](M-0155.md) (GAP-07) — done 2026-12-01 in `4cd96cd1` on `agent/m0155-circuits`.
   - [x] Circuit selection from `TTData` by day type and time; night lines only at night (scheduled traffic, `4cd96cd1`). Open: holidays, chrono dates, passenger weights, and the in-game check of a night line.

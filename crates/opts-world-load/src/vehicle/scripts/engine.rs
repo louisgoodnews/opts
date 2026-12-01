@@ -27,13 +27,21 @@ fn log_diagnostics(manifest: &BusManifest, diags: &[opts_sim::script::Diagnostic
     );
 }
 
-/// What the host callbacks of the vehicle's scripts need: passenger counts, tickets, coins, fonts
-/// and the texture folder.
+/// The coin values of the map's currency, in the order the money file lists them.
+fn coin_values(job: &WorldLoadJob) -> Vec<f32> {
+    super::super::passengers::money_system(job)
+        .map(|m| m.coins.iter().map(|c| c.value as f32).collect())
+        .unwrap_or_default()
+}
+
+/// What the host callbacks of the vehicle's scripts need: passenger counts, tickets, the cash
+/// desk, fonts and the texture folder.
 fn host_context(
     job: &WorldLoadJob,
     (bus_dir, seed): (&Path, u64),
     route: &opts_bevy::route::RouteHandle,
     counts: &opts_bevy::host_callbacks::PassengerCountsHandle,
+    desk: &opts_bevy::host_callbacks::CashDeskHandle,
 ) -> opts_bevy::host_callbacks::VehicleHostContext {
     opts_bevy::host_callbacks::VehicleHostContext {
         passengers: counts.0.clone(),
@@ -49,11 +57,7 @@ fn host_context(
         tickets: std::sync::Arc::new(opts_passenger_spec::ticket_book(
             &super::super::passengers::ticket_pack(job),
         )),
-        coins: std::sync::Arc::new(
-            super::super::passengers::money_system(job)
-                .map(|m| m.coins.iter().map(|c| c.value as f32).collect())
-                .unwrap_or_default(),
-        ),
+        desk: desk.0.clone(),
         ..Default::default()
     }
 }
@@ -131,10 +135,11 @@ pub(in super::super) fn attach_scripts(
         engine.set_string("number", &n);
     }
     let counts = opts_bevy::host_callbacks::PassengerCountsHandle::default();
+    let desk = opts_bevy::host_callbacks::CashDeskHandle::new(&coin_values(job));
     if part.is_none() {
-        commands.entity(root).insert(counts.clone());
+        commands.entity(root).insert((counts.clone(), desk.clone()));
     }
-    let ctx = host_context(job, (bus_dir, seed), &route, &counts);
+    let ctx = host_context(job, (bus_dir, seed), &route, &counts, &desk);
     engine.set_external_handler(opts_bevy::host_callbacks::vehicle_callbacks_with_context(
         ctx,
     ));

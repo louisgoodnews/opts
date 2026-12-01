@@ -107,6 +107,17 @@ pub enum Event {
         ticket: usize,
         /// Price.
         price: f32,
+        /// Money handed over (the tender).
+        paid: f32,
+        /// Change given back for the sale.
+        change: f32,
+    },
+    /// A sale was refused: the tender was below the price, so no ticket was given.
+    SaleRefused {
+        /// Passenger.
+        id: u32,
+        /// Price of the ticket asked for.
+        price: f32,
     },
     /// A ticket was stamped.
     Stamped {

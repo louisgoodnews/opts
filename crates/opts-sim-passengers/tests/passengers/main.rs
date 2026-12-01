@@ -4,6 +4,7 @@ use glam::Vec3;
 use opts_sim_passengers::passengers::*;
 
 mod boarding;
+mod cash;
 mod crowds;
 mod journey;
 mod run_stops;

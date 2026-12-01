@@ -36,6 +36,21 @@ pub type SharedPassengerCounts = Arc<RwLock<PassengerCounts>>;
 #[derive(bevy::prelude::Component, Debug, Clone, Default)]
 pub struct PassengerCountsHandle(pub SharedPassengerCounts);
 
+/// The cash desk on the vehicle's root: the scripts give change from it, the passenger system
+/// sells tickets through it (M-0156).
+#[derive(bevy::prelude::Component, Debug, Clone, Default)]
+pub struct CashDeskHandle(pub opts_sim::passengers::SharedCashDesk);
+
+impl CashDeskHandle {
+    /// A desk for the coin values `coin_values` (main currency unit, the map's order).
+    #[must_use]
+    pub fn new(coin_values: &[f32]) -> Self {
+        Self(std::sync::Arc::new(RwLock::new(
+            opts_sim::passengers::CashDesk::new(coin_values),
+        )))
+    }
+}
+
 /// Context for vehicle script callbacks (`(M.V.name)`).
 #[derive(Clone, Default)]
 pub struct VehicleHostContext {
@@ -56,8 +71,9 @@ pub struct VehicleHostContext {
     pub install_root: Option<PathBuf>,
     /// The map's ticket system (`GetTicketName`, `GetTicketValue`); empty: the stub answers.
     pub tickets: Arc<opts_sim::passengers::TicketBook>,
-    /// The values of the coins of the map's currency (`GiveChangeCoin` names one by index).
-    pub coins: Arc<Vec<f32>>,
+    /// The cash desk of the vehicle: the coins of the map's currency (`GiveChangeCoin` names one
+    /// by index) and the change owed by the sales (M-0156).
+    pub desk: opts_sim::passengers::SharedCashDesk,
     /// People per place and link (`GetHumanCountOn*`).
     pub passengers: SharedPassengerCounts,
     /// The coins the scripts gave as change, by value, since the last read.
