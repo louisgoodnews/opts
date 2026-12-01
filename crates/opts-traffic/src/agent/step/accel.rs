@@ -35,7 +35,12 @@ impl TrafficWorld {
                 }
             }
             let (cap, brake) = self.speed_cap(i);
-            let p = self.driver(&a.params);
+            let mut p = self.driver(&a.params);
+            // Resume phase after a lane change: a changer that is still below 90 % of its desired
+            // speed may accelerate harder, so a change made at the speed floor recovers in time.
+            if self.time < a.resume_until && a.speed < 0.9 * p.desired_speed {
+                p.max_accel = p.max_accel.max(crate::lanechange::RESUME_MAX_ACCEL);
+            }
             let acc = p
                 .acceleration(a.speed, cap, ahead)
                 .min(brake)

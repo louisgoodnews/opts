@@ -122,6 +122,9 @@ pub struct Agent {
     /// No new lane change before this world time; next evaluation time.
     pub(crate) lc_cooldown_until: f64,
     pub(crate) lc_next_check: f64,
+    /// World time until which the resume rule applies after a lane change (see
+    /// [`crate::lanechange::RESUME_S`]); the rule itself is inactive below 90 % of the desired speed.
+    pub(crate) resume_until: f64,
     /// A phantom standing for a vehicle outside the traffic ([`crate::obstacles`]): only exists
     /// during a step.
     pub(crate) foreign: bool,
