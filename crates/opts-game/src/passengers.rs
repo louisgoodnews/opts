@@ -43,6 +43,7 @@ mod crowd;
 mod destinations;
 mod draw;
 mod feed;
+pub mod greeting;
 mod protocol;
 mod rig;
 mod stop_flags;

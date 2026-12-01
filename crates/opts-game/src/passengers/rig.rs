@@ -13,6 +13,22 @@ use opts_sim::passengers::{
 
 use super::{ticket_book, unit_spec};
 
+/// The frame of each unit of the chain, head first (the vehicle's own where a unit has none).
+pub(super) fn unit_frames(
+    rig: &PassengerRig,
+    globals: &Query<&GlobalTransform>,
+    to_world: bevy::math::Affine3A,
+) -> Vec<bevy::math::Affine3A> {
+    rig.units
+        .iter()
+        .map(|u| {
+            globals
+                .get(u.root)
+                .map_or(to_world, GlobalTransform::affine)
+        })
+        .collect()
+}
+
 mod doors;
 
 /// The passengers of a vehicle.

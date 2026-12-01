@@ -77,6 +77,7 @@ fn every_cabin_holds_all_its_seats_and_a_standing_crowd() {
     let book = TicketBook {
         behaviour: Behaviour::default(),
         tickets: Vec::new(),
+        voice: None,
     };
     let mut rows: Vec<(usize, usize, usize, usize, String)> = Vec::new();
     for f in files {

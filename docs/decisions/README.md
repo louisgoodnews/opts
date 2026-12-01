@@ -52,3 +52,4 @@ file stays, with its status updated and a link to the new one).
 | [0024](0024-accept-goldens-for-disabled-label-fix.md) | 2026-12-01 | The disabled text-label fix may update every golden it changes, once each diff is shown to be only that change | decided |
 | [0025](0025-golden-harness-pins-the-clock.md) | 2026-12-01 | The golden harness pins the clock; plan goldens are not regenerated for the clock | decided |
 | [0026](0026-iss010-closed-known-failures-tracked.md) | 2026-12-01 | ISS-010 is closed; the known gate failures stay on their own items | decided |
+| [0029](0029-m0159-voice-rule.md) | 2026-12-01 | The greeting clip is the lowest hello of the first voice folder; a tone cue otherwise | decided |

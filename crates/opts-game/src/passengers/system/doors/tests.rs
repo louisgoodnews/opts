@@ -45,6 +45,7 @@ fn cabin() -> Cabin {
 
 fn tickets() -> TicketBook {
     TicketBook {
+        voice: None,
         behaviour: Behaviour {
             stamper_prop: 0.0,
             ticketbuy_prop: 0.0,

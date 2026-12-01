@@ -9,7 +9,8 @@ impl PassengerSim {
             let p = &self.passengers[i];
             (p.id, p.age, p.stops_left)
         };
-        self.events.push(Event::Boarded { id, entry });
+        let voice = self.tickets.voice.clone();
+        self.events.push(Event::Boarded { id, entry, voice });
         let b = self.tickets.behaviour;
         let entry_sells = !self
             .cabin

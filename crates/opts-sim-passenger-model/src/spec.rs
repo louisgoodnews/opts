@@ -122,6 +122,9 @@ pub struct TicketBook {
     pub behaviour: Behaviour,
     /// The tickets in the order scripts and meshes index them.
     pub tickets: Vec<Ticket>,
+    /// The voice folder of the pack (`[voicepath]`, as written in the file, relative to the
+    /// installation); `None` when the pack has none.
+    pub voice: Option<std::sync::Arc<str>>,
 }
 
 impl TicketBook {

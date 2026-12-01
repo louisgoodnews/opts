@@ -13,7 +13,7 @@ use crate::in_game::omsi_world::{advance_phase, apply_gait, apply_rest_pose, Ped
 use super::alight::board_passenger;
 use super::crowd::{StopCrowds, ACTOR_BUDGET, UNSEEN_BOARD_S};
 use super::destinations::sync_destinations;
-use super::rig::{PassengerRig, Shown};
+use super::rig::{unit_frames, PassengerRig, Shown};
 use super::{
     draw, facing, feed, AT_STOP_M, LEFT_M, MOVING_KMH, OUTSIDE_SPEED_M_S, SETTING, STOPPED_KMH,
 };
@@ -29,6 +29,8 @@ use walk::walk_to_doors;
 #[derive(bevy::ecs::system::SystemParam)]
 pub struct PassengerEnv<'w, 's> {
     commands: Commands<'w, 's>,
+    clips: Option<ResMut<'w, crate::audio_content::ClipCache>>,
+    clip_assets: Option<ResMut<'w, Assets<opts_bevy::audio::PcmClip>>>,
     pool: ResMut<'w, PedestrianPool>,
     bindposes: ResMut<'w, Assets<SkinnedMeshInverseBindposes>>,
     engines: Query<'w, 's, &'static VehicleScripts>,
@@ -56,20 +58,25 @@ type RigRow = (
     Option<&'static VehicleRoute>,
 );
 
-/// The frame of each unit of the chain, head first (the vehicle's own where a unit has none).
-fn unit_frames(
-    rig: &PassengerRig,
-    globals: &Query<&GlobalTransform>,
+/// Applies the simulation's events, with a greeting for each boarding when the audio is there.
+fn apply_events(
+    rig: &mut PassengerRig,
+    frames: &[Affine3A],
     to_world: Affine3A,
-) -> Vec<Affine3A> {
-    rig.units
-        .iter()
-        .map(|u| {
-            globals
-                .get(u.root)
-                .map_or(to_world, GlobalTransform::affine)
-        })
-        .collect()
+    e: &mut PassengerEnv<'_, '_>,
+) {
+    let mut greeter = match (e.clips.as_deref_mut(), e.clip_assets.as_deref_mut()) {
+        (Some(clips), Some(assets)) => Some(super::greeting::Greeter { clips, assets }),
+        _ => None,
+    };
+    feed::apply_sim_events(
+        rig,
+        frames,
+        to_world,
+        &mut e.commands,
+        &mut e.transforms,
+        greeter.as_mut(),
+    );
 }
 
 /// Runs the passengers of the player's vehicle.
@@ -142,7 +149,7 @@ pub fn update_passengers(
         board_unseen(rig, &doors, dt, bus.as_ref());
         // The passengers.
         rig.sim.step(dt, &doors);
-        feed::apply_sim_events(rig, &frames, to_world, &mut e.commands, &mut e.transforms);
+        apply_events(rig, &frames, to_world, &mut e);
         // Draw the passengers inside.
         draw::draw_inside(rig, &mut e.commands, &e.humans, &mut e.transforms, dt);
         // Those who got off walk away and vanish.

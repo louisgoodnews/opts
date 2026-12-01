@@ -7,6 +7,7 @@ pub(super) const DT: f32 = 0.05;
 
 pub(super) fn pack() -> TicketBook {
     TicketBook {
+        voice: None,
         behaviour: Behaviour {
             stamper_prop: 0.0,
             ticketbuy_prop: 0.0,

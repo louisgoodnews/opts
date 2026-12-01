@@ -54,6 +54,7 @@ pub fn unit_spec(c: &PassengerCabin, p: &PassengerPaths) -> Unit {
 #[must_use]
 pub fn ticket_book(t: &TicketPack) -> TicketBook {
     TicketBook {
+        voice: t.voice_path.as_deref().map(std::sync::Arc::from),
         behaviour: Behaviour {
             stamper_prop: t.behaviour.stamper_prop,
             ticketbuy_prop: t.behaviour.ticketbuy_prop,

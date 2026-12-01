@@ -9,6 +9,7 @@ use opts_sim::passengers::Event;
 
 use crate::in_game::omsi_world::{advance_phase, apply_gait};
 
+use super::greeting::Greeter;
 use super::rig::{self, PassengerRig, Walker};
 use super::stop_flags::exit_flags;
 use super::{facing, LEAVE_DISTANCE_M, OUTSIDE_SPEED_M_S};
@@ -107,9 +108,15 @@ pub(super) fn apply_sim_events(
     to_world: Affine3A,
     commands: &mut Commands,
     transforms: &mut Query<&mut Transform>,
+    mut greeter: Option<&mut Greeter<'_>>,
 ) {
     for e in rig.sim.take_events() {
         match e {
+            Event::Boarded { voice, .. } => {
+                if let Some(g) = greeter.as_deref_mut() {
+                    g.greet(commands, voice.as_deref());
+                }
+            }
             Event::Settled { id, place, seated } => {
                 if let Some(s) = rig.actors.get_mut(&id) {
                     let pl = rig.sim.cabin.places[place];

@@ -58,6 +58,7 @@ pub(super) fn cabin() -> Cabin {
 
 fn book() -> TicketBook {
     TicketBook {
+        voice: None,
         behaviour: Behaviour {
             stamper_prop: 0.0,
             ticketbuy_prop: 0.0,

@@ -98,6 +98,8 @@ pub enum Event {
         id: u32,
         /// Index into the cabin's entries.
         entry: usize,
+        /// The voice folder of the ticket pack (`None` when the pack has none).
+        voice: Option<std::sync::Arc<str>>,
     },
     /// A ticket was bought.
     Sold {

@@ -53,6 +53,7 @@ fn cabin() -> Cabin {
 
 fn pack(buy: f32, stamp: f32) -> TicketBook {
     TicketBook {
+        voice: None,
         behaviour: Behaviour {
             stamper_prop: stamp,
             ticketbuy_prop: buy,
