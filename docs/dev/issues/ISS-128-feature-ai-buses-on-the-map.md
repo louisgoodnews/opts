@@ -5,7 +5,7 @@
 | **Issue** | ISS-128 (owner story, 2026-11-30) |
 | **Severity** | feature (player-visible; no change to the simulation) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, design; stage 1 is in `integration` (`feat(opts-world-load, ISS-128)` caf982db and `docs(ISS-128)` 10b892d3) |
+| **Status** | in progress 2026-12-01 on `agent/iss128-buses`: stage 2 (mini map); stage 1 is in `integration` (`feat(opts-world-load, ISS-128)` caf982db and `docs(ISS-128)` 10b892d3) |
 
 ## Story (owner, verbatim)
 
@@ -80,6 +80,20 @@ order once stage 1 is merged.
    (`cargo test --workspace --no-fail-fast`).
 6. **Docs.** Correct `docs/src/architecture/ai-traffic.md:265` (scheduled AI is implemented, not a
    later extension) and `docs/src/architecture/scheduled-traffic.md:63` (the new dots and the hover).
+
+## Stage 2 as built (branch `agent/iss128-buses`)
+
+- `ScheduledVehicles` (`hud/route_path/scheduled.rs`) keeps `buses` (the stage 1 records at the planner
+  clock, `SessionEnvironment::seconds_of_day`) and `trains` apart; `poses` is unchanged for the full-size
+  map and the control server (stage 3 moves the full-size map to `buses`).
+- The mini map draws each scheduled bus within the visible radius as a dot in the route colour with a
+  ground-coloured halo and the heading arrow inside (`raster/bus.rs`, `MapRoute::buses`). Trains stay
+  plain arrows. The owner's Q4 (heading only), Q5 (dot size fixed in pixels, the cull is the visible
+  radius) and Q6 (the existing route colour) are taken at their defaults; the owner has not confirmed them.
+- Tests: `minimap/tests/buses.rs` (dot and arrow pixels, arrow direction, the radius cull and the heading
+  of a bus).
+- Not run by a test: the look of the dot and arrow at phone and desktop size, and the redraw budget
+  (`minimap/config.rs:22`); both need a game run.
 
 ## Decisions and blockers (owner)
 

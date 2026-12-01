@@ -2,6 +2,7 @@
 
 use bevy::math::Vec2;
 
+use super::bus::draw_bus;
 use super::canvas::Canvas;
 use super::lines::{draw_line, Projection};
 use super::shapes::{arrow, draw_ring, fill_triangle};
@@ -93,6 +94,9 @@ pub fn render_course(
         let t = arrow(proj.point(*p), *h - view.up_heading, 6.0 * unit);
         fill_triangle(canvas, t, colors.ground, 2.0 * unit);
         fill_triangle(canvas, t, colors.route, 0.0);
+    }
+    for (p, h) in route.buses {
+        draw_bus(canvas, proj.point(*p), *h - view.up_heading, unit, colors);
     }
     for (p, next) in route.stops {
         let c = proj.point(*p);

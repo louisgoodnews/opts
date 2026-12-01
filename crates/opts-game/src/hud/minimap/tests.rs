@@ -43,6 +43,7 @@ fn line_w(a: (f32, f32), b: (f32, f32), width_m: f32) -> MapLine {
 }
 
 mod budget;
+mod buses;
 mod config;
 mod draw;
 mod palette;

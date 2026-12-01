@@ -71,7 +71,7 @@ pub(super) fn route_overlay(
         }));
     }
     let scheduled_px: Vec<(Vec2, f32)> = scheduled.map_or_else(Vec::new, |s| {
-        s.poses
+        s.trains
             .iter()
             .map(|(p, h)| {
                 (
@@ -82,6 +82,25 @@ pub(super) fn route_overlay(
             .collect()
     });
     (route_lines, route_stops, scheduled_px)
+}
+
+/// The scheduled AI buses inside the visible radius, in metres from the centre: (position,
+/// heading). A bus beyond the radius is not drawn; the player's own bus is never one of them.
+pub(in crate::hud::minimap) fn bus_overlay(
+    scheduled: Option<&crate::hud::route_path::ScheduledVehicles>,
+    centre: DVec2,
+    radius_m: f64,
+) -> Vec<(Vec2, f32)> {
+    scheduled.map_or_else(Vec::new, |s| {
+        s.buses
+            .iter()
+            .filter_map(|b| {
+                let d = DVec2::from(b.position) - centre;
+                (d.length() <= radius_m)
+                    .then(|| (Vec2::new(d.x as f32, d.y as f32), b.heading as f32))
+            })
+            .collect()
+    })
 }
 
 /// The road chords around the centre: the lane graph's paths, then the fixture (tests).
