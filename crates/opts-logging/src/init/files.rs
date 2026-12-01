@@ -4,7 +4,7 @@ use super::*;
 
 pub(super) fn build_file_layers(
     config: &LogConfig,
-    default_level: LevelFilter,
+    spec: &LevelSpec,
     layers: &mut Vec<Box<dyn Layer<Registry> + Send + Sync>>,
     worker_guards: &mut Vec<tracing_appender::non_blocking::WorkerGuard>,
 ) -> LogResult<()> {
@@ -27,7 +27,7 @@ pub(super) fn build_file_layers(
     let (agg_writer, agg_guard) = tracing_appender::non_blocking(agg_appender);
     worker_guards.push(agg_guard);
 
-    let agg_filter = Targets::new().with_default(default_level);
+    let agg_filter = spec.targets();
     match config.format {
         LogFormat::Json => {
             let layer = tracing_subscriber::fmt::layer()
@@ -46,14 +46,14 @@ pub(super) fn build_file_layers(
     }
 
     if config.files.per_subsystem {
-        build_subsystem_files(config, default_level, dir, layers, worker_guards);
+        build_subsystem_files(config, spec, dir, layers, worker_guards);
     }
     Ok(())
 }
 
 pub(super) fn build_subsystem_files(
     config: &LogConfig,
-    default_level: LevelFilter,
+    spec: &LevelSpec,
     dir: &std::path::Path,
     layers: &mut Vec<Box<dyn Layer<Registry> + Send + Sync>>,
     worker_guards: &mut Vec<tracing_appender::non_blocking::WorkerGuard>,
@@ -66,7 +66,7 @@ pub(super) fn build_subsystem_files(
         };
         let (writer, guard) = tracing_appender::non_blocking(appender);
         worker_guards.push(guard);
-        let sub_filter = build_subsystem_filter(route, default_level);
+        let sub_filter = build_subsystem_filter(route, spec);
         match config.format {
             LogFormat::Json => {
                 let layer = tracing_subscriber::fmt::layer()

@@ -6,6 +6,7 @@
 //! `GetHumanCountOnPathLink`, `PAX_*_Req`) and shows the positions. Specification:
 //! `docs/src/simulation/passengers.md`.
 
+mod cash;
 mod crowd;
 mod destination;
 mod fare;
@@ -15,6 +16,7 @@ mod state;
 // The pure data, graph and random source live in `opts-sim-passenger-model` (ISS-086).
 use opts_sim_passenger_model::{graph, rng, spec};
 
+pub use cash::{CashDesk, GiveError, Ledger, SaleError, SharedCashDesk};
 pub use crowd::standing_room;
 pub use destination::{admits, pick, Destination, DestinationTable};
 pub use fare::{fare_for_ride, Fare, FareRule, FareStop, COUNT_DAY_TICKETS, ZONE_TICKET_INDEX};

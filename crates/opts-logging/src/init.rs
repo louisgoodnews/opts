@@ -3,7 +3,6 @@
 use std::fs;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{OnceLock, RwLock};
-use tracing::level_filters::LevelFilter;
 use tracing::Level;
 use tracing_subscriber::filter::Targets;
 use tracing_subscriber::layer::SubscriberExt;
@@ -11,12 +10,12 @@ use tracing_subscriber::reload::Handle;
 use tracing_subscriber::util::SubscriberInitExt;
 use tracing_subscriber::{Layer, Registry};
 
-use crate::config::{LogConfig, LogFormat, RotationPolicy};
+use crate::config::{LevelSpec, LogConfig, LogFormat, RotationPolicy};
 use crate::error::{LogError, LogResult};
 use crate::guard::LogGuard;
 use crate::layer::console::ConsoleFormatter;
 use crate::layer::file::FileTextFormatter;
-use crate::layer::router::{build_subsystem_filter, parse_level_filter, SUBSYSTEM_ROUTES};
+use crate::layer::router::{build_subsystem_filter, SUBSYSTEM_ROUTES};
 use crate::panic::install_panic_hook;
 use crate::rotation::apply_retention;
 
@@ -34,7 +33,7 @@ pub fn init_default() -> LogResult<LogGuard> {
 
 /// Initializes OPTS logging from environment variables (`OPTS_LOG_*`, `RUST_LOG`).
 pub fn init_from_env() -> LogResult<LogGuard> {
-    init(LogConfig::from_env())
+    init(LogConfig::from_env()?)
 }
 
 /// Initializes the global logging subsystem with the specified configuration.
@@ -52,12 +51,15 @@ pub fn init(config: LogConfig) -> LogResult<LogGuard> {
     config.validate()?;
 
     let mut worker_guards = Vec::new();
-    let default_level = parse_level_filter(&config.level);
+    let spec = config.level_spec()?;
 
-    // Build base Targets filter
-    let mut initial_targets = Targets::new().with_default(default_level);
+    // Build base Targets filter: the default level and every directive of the setting
+    let mut initial_targets = spec.targets();
     for (target, lvl) in &config.per_target {
-        initial_targets = initial_targets.with_target(target, parse_level_filter(lvl));
+        initial_targets = initial_targets.with_target(
+            target,
+            crate::config::parse_level(lvl).map_err(LogError::InvalidConfig)?,
+        );
     }
 
     let (reload_filter, handle) = tracing_subscriber::reload::Layer::new(initial_targets.clone());
@@ -84,12 +86,12 @@ pub fn init(config: LogConfig) -> LogResult<LogGuard> {
 
     // 2. File Layers
     if config.files.enabled {
-        build_file_layers(&config, default_level, &mut layers, &mut worker_guards)?;
+        build_file_layers(&config, &spec, &mut layers, &mut worker_guards)?;
     }
 
     // In-memory ring of recent events for the control protocol (`log.tail`).
     layers.push(Box::new(
-        crate::layer::ring::RingLayer.with_filter(Targets::new().with_default(default_level)),
+        crate::layer::ring::RingLayer.with_filter(spec.targets()),
     ));
 
     // Optional per-system timing for profiling (needs Bevy's `trace` spans).

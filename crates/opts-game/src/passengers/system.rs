@@ -20,6 +20,7 @@ use super::{
 
 mod board;
 mod doors;
+mod events;
 mod walk;
 use board::{board_unseen, send_everybody_home};
 use doors::read_doors;
@@ -56,27 +57,21 @@ type RigRow = (
     &'static VehicleController,
     Option<&'static opts_bevy::host_callbacks::PassengerCountsHandle>,
     Option<&'static VehicleRoute>,
+    Option<&'static opts_bevy::host_callbacks::CashDeskHandle>,
 );
 
-/// Applies the simulation's events, with a greeting for each boarding when the audio is there.
-fn apply_events(
-    rig: &mut PassengerRig,
-    frames: &[Affine3A],
-    to_world: Affine3A,
-    e: &mut PassengerEnv<'_, '_>,
-) {
-    let mut greeter = match (e.clips.as_deref_mut(), e.clip_assets.as_deref_mut()) {
-        (Some(clips), Some(assets)) => Some(super::greeting::Greeter { clips, assets }),
-        _ => None,
-    };
-    feed::apply_sim_events(
-        rig,
-        frames,
-        to_world,
-        &mut e.commands,
-        &mut e.transforms,
-        greeter.as_mut(),
-    );
+use events::apply_events;
+
+/// Sells the rig's tickets through the vehicle's cash desk, the one its scripts give change from
+/// (M-0156). Once only: a rig that has a desk keeps it. Returns the rig.
+fn attach_cash_desk<'a>(
+    rig: &'a mut PassengerRig,
+    desk: Option<&opts_bevy::host_callbacks::CashDeskHandle>,
+) -> &'a mut PassengerRig {
+    if let (Some(d), None) = (desk, rig.sim.desk.as_ref()) {
+        rig.sim.set_cash_desk(d.0.clone());
+    }
+    rig
 }
 
 /// Runs the passengers of the player's vehicle.
@@ -96,8 +91,8 @@ pub fn update_passengers(
         .as_ref()
         .and_then(|s| s.raw(SETTING))
         .is_none_or(|v| v.trim() != "false");
-    for (vehicle, mut rig, vgt, controller, handle, route) in &mut rigs {
-        let rig = &mut *rig;
+    for (vehicle, mut rig, vgt, controller, handle, route, desk) in &mut rigs {
+        let rig = attach_cash_desk(&mut rig, desk);
         if !on {
             send_everybody_home(&mut e, rig);
             continue;

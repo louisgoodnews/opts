@@ -19,6 +19,7 @@ pub mod viewport;
 mod tests;
 
 mod draw;
+mod hover;
 mod input;
 mod open;
 mod overlay;
@@ -26,6 +27,7 @@ mod params;
 mod plugin;
 mod state;
 pub use draw::{redraw, FullMapCanvas, FullMapImage};
+pub use hover::hover;
 pub use input::input;
 pub use open::{follow, toggle};
 pub use plugin::FullMapPlugin;

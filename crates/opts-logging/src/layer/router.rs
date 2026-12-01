@@ -1,7 +1,6 @@
 //! Subsystem definitions and routing filters for directed log dispatch.
 
-use std::str::FromStr;
-use tracing::level_filters::LevelFilter;
+use crate::config::LevelSpec;
 use tracing_subscriber::filter::Targets;
 
 /// Description of a target subsystem and its output file.
@@ -41,16 +40,8 @@ pub const SUBSYSTEM_ROUTES: &[SubsystemRoute] = &[
     },
 ];
 
-/// Builds a [`Targets`] filter for a specific subsystem based on the default level.
-pub fn build_subsystem_filter(route: &SubsystemRoute, default_level: LevelFilter) -> Targets {
-    let mut targets = Targets::new();
-    for prefix in route.target_prefixes {
-        targets = targets.with_target(*prefix, default_level);
-    }
-    targets
-}
-
-/// Parses a string level into [`LevelFilter`].
-pub fn parse_level_filter(s: &str) -> LevelFilter {
-    LevelFilter::from_str(s.trim()).unwrap_or(LevelFilter::INFO)
+/// Builds the [`Targets`] filter of one subsystem file: its prefixes at the level the setting gives
+/// them, and the directives that fall under them.
+pub fn build_subsystem_filter(route: &SubsystemRoute, spec: &LevelSpec) -> Targets {
+    spec.route_filter(route.target_prefixes)
 }

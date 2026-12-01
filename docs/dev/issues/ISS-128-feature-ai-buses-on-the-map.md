@@ -5,7 +5,7 @@
 | **Issue** | ISS-128 (owner story, 2026-11-30) |
 | **Severity** | feature (player-visible; no change to the simulation) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress 2026-12-01 on `agent/iss128-stage3`: stages 1 (`feat(opts-world-load, ISS-128)` caf982db), 2 (ca4f8e64, mini map) and 3 (846cea3f, map menu) are done; stages 4 to 6 open |
+| **Status** | in progress 2026-12-01 on `agent/iss128-hover`: stages 1 (`feat(opts-world-load, ISS-128)` caf982db), 2 (ca4f8e64, mini map), 3 (846cea3f, map menu) and 4 (`8f7c9ebf`, hover, map menu) are done; stages 5 and 6 open |
 
 ## Story (owner, verbatim)
 
@@ -68,7 +68,8 @@ order once stage 1 is merged.
 3. **Map menu dots and arrows.** The same drawing on the full-size map
    (`crates/opts-game/src/hud/fullmap/draw/render.rs:45`), with the bus list of
    `fullmap/draw/inputs.rs:61` carrying the agent id. Limit as the owner decides (Q7).
-4. **Hover panel (map menu only).** Pick the nearest bus within a pixel radius of the cursor
+4. **Hover panel (map menu only). Done** in `8f7c9ebf` (see "Stage 4 as built").
+   Original scope: Pick the nearest bus within a pixel radius of the cursor
    (`crates/opts-game/src/hud/fullmap/input.rs:23`; `viewport.rs:59` `screen_to_world`). Show a label
    in the pattern of `crates/opts-game/src/hud/control_label.rs:64`: line, destination, and the course
    (the stops with their scheduled times, next stop marked). Text as the map file gives it (Q9). The
@@ -117,6 +118,27 @@ order once stage 1 is merged.
   it still fails on this tree). `structure_audit`, `crate_graph` and `roadmap_audit` pass.
 - Not run by a test: the look of the dots and arrows on the full-size map at the real screen size, and
   the full-map redraw cost with the buses (budget `minimap.md:120`). Both need a game run.
+
+## Stage 4 as built (hover, map menu only; commit `8f7c9ebf`)
+
+- `fullmap/hover.rs` (system `hover`, run after `overlay` in `fullmap/plugin.rs`): the scheduled bus
+  under the cursor (within `PICK_RADIUS_PX` = 12 logical px of its dot, the nearest one) shows a label
+  beside the cursor, a child of the overlay root. The label is removed when no bus is under the cursor
+  or the map is shut. Unscheduled buses have no record and no hover (Q3 moot).
+- `fullmap/hover/pick.rs`: `nearest_bus`, the pure hit test (`Viewport::world_to_screen` of each record).
+- `fullmap/hover/text.rs`: `bus_label`, the text from the record: line, destination, then the whole course
+  (Q8 default taken: every stop with its scheduled arrival, `HH:MM`, the next stop marked `>`; a stop
+  without a map-file name shows `#<station id>`). Names as the map files give them (Q9, untranslated);
+  only the three field names are localised (`hud-fullmap-bus-line`, `-destination`, `-course`, en and de).
+- Q10 (per-bus delay) is not in the label: the record does not carry it.
+- Tests: `fullmap/hover/tests.rs` (hit test: on a bus, away from every bus, nearest of two; label text:
+  rows and next-stop mark, past the last stop, no course, an unnamed stop, a run past midnight; clock text).
+- Gate: `cargo test --workspace --no-fail-fast --all-features` 3569 passed, 2 failed, 8 ignored. The failures:
+  `scenes::screens_match_their_goldens_at_1280x720` (known) and `burst::a_burst_writes_n_frames_at_the_requested_interval`
+  (frame spacing under machine load; it passes on rerun). `structure_audit`, `crate_graph`, `roadmap_audit`, clippy pass.
+- Acceptance checks that need a game run: the look of the label (size, the panel, the text colour), the
+  placement near the screen edges (the overlay root clips it), and a long course (many stops make the
+  label tall; the root clips it at the bottom edge; Q8 may need a limit).
 
 ## Decisions and blockers (owner)
 

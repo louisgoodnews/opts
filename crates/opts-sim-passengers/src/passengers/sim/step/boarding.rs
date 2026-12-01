@@ -53,16 +53,40 @@ impl PassengerSim {
         };
         if let Some(t) = t {
             let price = self.tickets.price(t).unwrap_or(0.0);
-            self.revenue += price;
-            self.events.push(Event::Sold {
-                id,
-                ticket: t,
-                price,
-            });
-            // A bought ticket is validated by the machine itself.
-            self.passengers[i].stamped = true;
+            match self.take_payment(price) {
+                Ok((paid, change)) => {
+                    self.revenue += price;
+                    self.events.push(Event::Sold {
+                        id,
+                        ticket: t,
+                        price,
+                        paid,
+                        change,
+                    });
+                    // A bought ticket is validated by the machine itself.
+                    self.passengers[i].stamped = true;
+                }
+                Err(_) => {
+                    self.passengers[i].ticket = None;
+                    self.events.push(Event::SaleRefused { id, price });
+                }
+            }
         }
         self.go_to_place(i);
+    }
+
+    /// The passenger pays `price` at the desk: returns the tender and the change. Without a desk
+    /// the price is taken and no change is given.
+    fn take_payment(&mut self, price: f32) -> Result<(f32, f32), SaleError> {
+        let Some(desk) = self.desk.clone() else {
+            return Ok((price, 0.0));
+        };
+        let Ok(mut desk) = desk.write() else {
+            return Ok((price, 0.0));
+        };
+        let tendered = desk.tender(price);
+        let change = desk.sale(price, tendered)?;
+        Ok((tendered, change))
     }
 
     pub(super) fn go_to_place(&mut self, i: usize) {

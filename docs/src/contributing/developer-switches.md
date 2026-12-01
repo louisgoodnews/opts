@@ -21,7 +21,7 @@ Environment variables and flags that change behaviour for development, tests and
 
 ## Logging (`opts-logging`)
 
-`OPTS_LOG_LEVEL` or `RUST_LOG` (global level), `OPTS_LOG_CONSOLE` (`true`/`false`), `OPTS_LOG_DIR` (log files), `OPTS_LOG_FORMAT` (`text`/`json`). Command-line logging options are in the `opts-game --help` output.
+`OPTS_LOG_LEVEL` or `RUST_LOG` sets the level. It takes a plain level (`off`, `error`, `warn`, `info`, `debug`, `trace`) or a comma-separated directive list: a bare level sets the default for every target, and `target=level` overrides one target and its submodules, so `OPTS_LOG_LEVEL="info,opts_bevy::control=debug"` gives DEBUG for `opts_bevy::control` and INFO elsewhere. The directives also apply to the per-subsystem log files (`opts-bevy.log` receives the `opts_bevy::control` lines). A value that does not parse stops the game at start with an error that names the variable and the value; it is not replaced by a default. `--log-level` on the command line overrides the variable and takes the same syntax. `OPTS_LOG_CONSOLE` (`true`/`false`), `OPTS_LOG_DIR` (log files), `OPTS_LOG_FORMAT` (`text`/`json`). Command-line logging options are in the `opts-game --help` output.
 
 ## Control protocol
 

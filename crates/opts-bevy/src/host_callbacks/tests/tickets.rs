@@ -19,9 +19,15 @@ fn the_ticket_callbacks_answer_from_the_maps_pack_and_the_change_is_logged() {
             tickets: vec![ticket("Kurz@strecke", 1.10), ticket("Einzel", 2.25)],
             ..Default::default()
         }),
-        coins: std::sync::Arc::new(vec![0.10, 0.50]),
+        desk: CashDeskHandle::new(&[0.10, 0.50]).0,
         ..Default::default()
     };
+    // A sale of 1.00 tendered with 1.20 owes 0.20: two 0.10 coins, index 0.
+    ctx.desk
+        .write()
+        .expect("desk")
+        .sale(1.00, 1.20)
+        .expect("sold");
     let log = ctx.change_given.clone();
     let mut h = vehicle_callbacks_with_context(ctx);
     let mut st = Stacks::default();
@@ -39,12 +45,13 @@ fn the_ticket_callbacks_answer_from_the_maps_pack_and_the_change_is_logged() {
     st.numbers.push(9.0);
     assert!(h("getticketvalue", &mut st));
     assert_eq!(st.numbers.pop(), Some(2.5));
-    // Change: coin 1 is 0.50; a coin that does not exist is not logged.
-    for coin in [1.0, 0.0, 7.0] {
+    // Change: the 0.10 coins are the rule's next ones; coin 1 (0.50) is out of order, a coin
+    // that does not exist is refused, and only the given coins are logged.
+    for coin in [1.0, 7.0, 0.0, 0.0, 0.0] {
         st.numbers.push(coin);
         assert!(h("givechangecoin", &mut st));
     }
-    assert_eq!(*log.read().expect("log"), vec![0.5, 0.1]);
+    assert_eq!(*log.read().expect("log"), vec![0.1, 0.1]);
 }
 
 #[test]
