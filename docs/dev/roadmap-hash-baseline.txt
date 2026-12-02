@@ -16,17 +16,6 @@ ROADMAP.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-an
 ROADMAP.md	- [x] **🖼️ Texture Formats** — drafted
 ROADMAP.md	- [x] **🗺️ Map & Scenario Files** — drafted
 ROADMAP.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-ROADMAP.md	- [x] Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
-ROADMAP.md	- [x] Create or retire the milestone IDs M-0001 to M-0005 referenced by `docs/dev/BOARD.md` but absent from `docs/src/roadmap/` (M-0006) — done in M-0007
-ROADMAP.md	- [x] Execute link normalization sweep across `docs/src/roadmap/README.md` and meta reports (F-011) — check_links.py: 0 broken links in 519 files
-ROADMAP.md	- [x] Fill the empty root `README.md` and the empty phase README stubs under `docs/src/roadmap/` (M-0006) — done in M-0007
-ROADMAP.md	- [x] Reconcile the BOARD's Ready/Backlog items with the specs already drafted (`.o3d`, `.x`, `.sco`, `.sli`, `.hof`, `.osc`, varlist, constfile, `org`, textures, map tiles) (M-0006) — done in M-0007
-ROADMAP.md	- [x] Remove or replace the 0-byte `docs/crates/book.toml` (populated in M-0007)
-ROADMAP.md	- [x] Rename `docs/src/roadmap/phase N/` folders to the `phase-N` form used by `PROMPTS.md` and `SUMMARY.md`, then fix the 48 broken `SUMMARY.md` links (M-0006) — done in M-0007
-ROADMAP.md	- [x] Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts-omsi/src/formats/x/parse.rs:388`) (F-001) — no .unwrap() left in crates/opts-omsi/src/formats/x/ (2026-10-25)
-ROADMAP.md	- [x] Set a real date in ADR-0002 (`2026-10-04`) (M-0007 / freeze pass)
-ROADMAP.md	- [x] Tick the Phase 0 items that exist on disk (ADR-0001/0002, GitHub workflows) or document why they stay open (M-0006) — done in M-0007
-ROADMAP.md	- [x] Write the 36 chapters that `SUMMARY.md` lists as mdBook *draft chapters* — reconciled in freeze pass: 9 stubs created in Architecture/Contributing, 5 unwritten sections commented out (2026-10-06)
 docs/src/roadmap/README.md	- [x] **⚖️ Project Governance**
 docs/src/roadmap/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
@@ -43,17 +32,6 @@ docs/src/roadmap/README.md	- [x] **🕳️ Documentation Gap Closure** — from 
 docs/src/roadmap/README.md	- [x] **🖼️ Texture Formats** — drafted
 docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
 docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-docs/src/roadmap/README.md	- [x] Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
-docs/src/roadmap/README.md	- [x] Create or retire the milestone IDs M-0001 to M-0005 referenced by `docs/dev/BOARD.md` but absent from `docs/src/roadmap/` (M-0006) — done in M-0007
-docs/src/roadmap/README.md	- [x] Execute link normalization sweep across `docs/src/roadmap/README.md` and meta reports (F-011) — check_links.py: 0 broken links in 519 files
-docs/src/roadmap/README.md	- [x] Fill the empty root `README.md` and the empty phase README stubs under `docs/src/roadmap/` (M-0006) — done in M-0007
-docs/src/roadmap/README.md	- [x] Reconcile the BOARD's Ready/Backlog items with the specs already drafted (`.o3d`, `.x`, `.sco`, `.sli`, `.hof`, `.osc`, varlist, constfile, `org`, textures, map tiles) (M-0006) — done in M-0007
-docs/src/roadmap/README.md	- [x] Remove or replace the 0-byte `docs/crates/book.toml` (populated in M-0007)
-docs/src/roadmap/README.md	- [x] Rename `docs/src/roadmap/phase N/` folders to the `phase-N` form used by `PROMPTS.md` and `SUMMARY.md`, then fix the 48 broken `SUMMARY.md` links (M-0006) — done in M-0007
-docs/src/roadmap/README.md	- [x] Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts-omsi/src/formats/x/parse.rs:388`) (F-001) — no .unwrap() left in crates/opts-omsi/src/formats/x/ (2026-10-25)
-docs/src/roadmap/README.md	- [x] Set a real date in ADR-0002 (`2026-10-04`) (M-0007 / freeze pass)
-docs/src/roadmap/README.md	- [x] Tick the Phase 0 items that exist on disk (ADR-0001/0002, GitHub workflows) or document why they stay open (M-0006) — done in M-0007
-docs/src/roadmap/README.md	- [x] Write the 36 chapters that `SUMMARY.md` lists as mdBook *draft chapters* — reconciled in freeze pass: 9 stubs created in Architecture/Contributing, 5 unwritten sections commented out (2026-10-06)
 docs/src/roadmap/phase-0/M-0000.md	- [x] Configure GitHub Pages to serve the built documentation. *(status sync 2026-10-25: live at https://louisgoodnews.github.io/opts/, HTTP 200; deploys green since 2026-10-13)*
 docs/src/roadmap/phase-0/M-0000.md	- [x] Create `docs/book.toml` and `docs/src/SUMMARY.md`. *(book.toml was empty until M-0007)*
 docs/src/roadmap/phase-0/M-0000.md	- [x] Set up GitHub Actions workflow (`.github/workflows/deploy-docs.yml`) to build `mdBook` on push to `main`. *(file present; the empty duplicate `docs.yml` was removed in M-0007; status sync 2026-10-25: it now triggers on `[main, master]`)*
