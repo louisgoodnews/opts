@@ -1,4 +1,4 @@
-# 0037: A bus stop's display shows the next departures from the timetable
+# 0043: A bus stop's display shows the next departures from the timetable
 
 | Field | Value |
 | :--- | :--- |

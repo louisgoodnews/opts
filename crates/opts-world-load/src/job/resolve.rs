@@ -119,7 +119,16 @@ pub(in super::super) fn pick_driver_human(
     root: &Path,
     service: Option<&CatalogueService>,
 ) -> Option<PathBuf> {
-    let list = service?.catalogue.human_markers().ok()?;
+    // The catalogue lists the profiles; without it (no catalogue, or it failed to open) the
+    // install's `Humans` folder is walked instead, so the driver does not depend on it.
+    let catalogued = service
+        .and_then(|s| s.catalogue.human_markers().ok())
+        .unwrap_or_default();
+    let list = if catalogued.is_empty() {
+        super::driver_human::installed_human_profiles(root)
+    } else {
+        catalogued
+    };
     let rel = list
         .iter()
         .find(|p| p.to_lowercase().contains("driver"))

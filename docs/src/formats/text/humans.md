@@ -363,7 +363,7 @@ Plain text, one `.hum` path per line, backslash-separated and relative to the OM
 - `.o3d` chunk `0x54` is decoded (`O3d::bone_influences`); skinning tables keep the four strongest influences per vertex and index the 13 bones in the canonical order `Hip, Main, Head, OS_L, OS_R, US_L, US_R, OA_L, OA_R, UA_L, UA_R, Hand_L, Hand_R` regardless of the order in the file.
 - `opts_bevy::human::spawn_human` builds the joint hierarchy from `[links]` (right-side pivots mirrored for the left), bind poses as pure translations, the eye anchor, and Bevy `SkinnedMesh` parts.
 - The rest pose of the meshes is a **T-pose** (hands at ±0.69–0.91 m). Poses are joint rotations: *standing* swings the arms down by `upper_arm_beta`; *seated* rotates the thighs 90° forward and the shins 90° back down.
-- The player's character is the first `Humans/**/*driver*.hum` of the catalogue, seated at the vehicle's `[drivpos]` (`x` lateral, `y` forward, `z` seat contact point). Walking, boarding and the procedural gait (Q-HUM01) are not implemented.
+- The player's character is the first `Humans/**/*driver*.hum` of the catalogue (without a usable catalogue, the first one found by walking the install's `Humans` folder), seated at the vehicle's `[drivpos]` (`x` lateral, `y` forward, `z` seat contact point). Walking, boarding and the procedural gait (Q-HUM01) are not implemented.
 
 ### Still open
 

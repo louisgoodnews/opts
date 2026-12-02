@@ -6,6 +6,7 @@ use std::fs;
 use std::time::Duration;
 
 mod discovery;
+mod locking;
 mod references;
 
 fn fixture() -> PathBuf {

@@ -150,6 +150,9 @@ pub fn load_menu_lists(cat: &Catalogue) -> GameCatalogue {
     GameCatalogue { maps, vehicles }
 }
 
+mod open_retry;
+pub use open_retry::open_catalogue_with_retry;
+
 mod startup;
 pub use startup::{poll_catalogue_discovery, start_catalogue_service};
 
