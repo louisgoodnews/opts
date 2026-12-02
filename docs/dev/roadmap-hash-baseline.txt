@@ -13,7 +13,6 @@ ROADMAP.md	- [x] **🌟 Rendering OMSI Assets & Material Bridge** — [M-0019](d
 ROADMAP.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](docs/src/roadmap/phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 ROADMAP.md	- [x] **🎓 Tutorials & Examples**
 ROADMAP.md	- [x] **🎛️ Remote Control & Live Editing** — [M-0043](docs/src/roadmap/phase-5/M-0043.md)
-ROADMAP.md	- [x] **🎛️ Setvar Runtime Editor and CTI Value Types** — [M-0110](docs/src/roadmap/phase-11/M-0110.md) — ✅ done 2026-10-30
 ROADMAP.md	- [x] **🎥 Viewpoint Editor** — [M-0084](docs/src/roadmap/phase-4/M-0084.md) — ✅ done 2026-10-29
 ROADMAP.md	- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](docs/src/roadmap/phase-3/M-0021.md)
 ROADMAP.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
@@ -43,7 +42,6 @@ ROADMAP.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-w
 ROADMAP.md	- [x] **🕗 Start Time Defaults from the Map** — [M-0070](docs/src/roadmap/phase-9/M-0070.md)
 ROADMAP.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](docs/src/formats/gap-analysis.md) (all complete 2026-10-04)
 ROADMAP.md	- [x] **🖼️ Texture Formats** — drafted
-ROADMAP.md	- [x] **🗺️ Full-Size In-Game Map and Map Switching** — [M-0108](docs/src/roadmap/phase-11/M-0108.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🗺️ HUD Layout Rework** — [M-0071](docs/src/roadmap/phase-9/M-0071.md)
 ROADMAP.md	- [x] **🗺️ Map & Scenario Files** — drafted
 ROADMAP.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](docs/src/roadmap/phase-9/M-0130.md)
@@ -53,17 +51,14 @@ ROADMAP.md	- [x] **🚌 Consist script state: part engines, script share and con
 ROADMAP.md	- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](docs/src/roadmap/phase-4/M-0099.md)
 ROADMAP.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](docs/src/roadmap/phase-4/M-0096.md)
 ROADMAP.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](docs/src/roadmap/phase-9/M-0145.md)
-ROADMAP.md	- [x] **🚏 Scheduled AI Traffic** — [M-0112](docs/src/roadmap/phase-11/M-0112.md) — ✅ done 2026-10-23
 ROADMAP.md	- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](docs/src/roadmap/phase-5/M-0072.md)
 ROADMAP.md	- [x] **🛡️ Structure Audit v2 & Pre-Commit Ratchet Gates** — [M-0147](docs/src/roadmap/phase-15/M-0147.md) — ✅ done 2026-10-28
-ROADMAP.md	- [x] **🛤️ Track Switch Interaction** — [M-0113](docs/src/roadmap/phase-11/M-0113.md) — ✅ done 2026-10-30 (`agent/m0113-click`): census, points state, HUD hint, `rail.switch`, tongue animation, scenario verification and the player's tongue click
 ROADMAP.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](docs/src/roadmap/phase-9/M-0088.md)
 ROADMAP.md	- [x] **🧩 Batch 3: Function Size Ratchet (< 80 Lines) & ECS `SystemParam` Bundling** — [M-0150](docs/src/roadmap/phase-15/M-0150.md) — ✅ done 2026-10-30: `function-known.txt` empty, 0 functions over 80 lines, 0 signature allows.
 ROADMAP.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](docs/src/roadmap/phase-999/M-0129.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🧪 Batch 1: Inline Test Extraction Above 250 Lines** — [M-0148](docs/src/roadmap/phase-15/M-0148.md) — ✅ done 2026-10-28
 ROADMAP.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 ROADMAP.md	- [x] **🧬 Mesh Instancing Research** — [M-0082](docs/src/roadmap/phase-5/M-0082.md)
-ROADMAP.md	- [x] **🧰 QoL Suite** — [M-0109](docs/src/roadmap/phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed
 ROADMAP.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](docs/src/roadmap/phase-999/M-0128.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🪞 Reflections Research** — [M-0085](docs/src/roadmap/phase-5/M-0085.md)
 ROADMAP.md	- [x] Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
@@ -91,7 +86,6 @@ docs/src/roadmap/README.md	- [x] **🌟 Rendering OMSI Assets & Material Bridge*
 docs/src/roadmap/README.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/README.md	- [x] **🎛️ Remote Control & Live Editing** — [M-0043](phase-5/M-0043.md)
-docs/src/roadmap/README.md	- [x] **🎛️ Setvar Runtime Editor and CTI Value Types** — [M-0110](phase-11/M-0110.md) — ✅ done 2026-10-30
 docs/src/roadmap/README.md	- [x] **🎥 Viewpoint Editor** — [M-0084](phase-4/M-0084.md) — ✅ done 2026-10-29
 docs/src/roadmap/README.md	- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](phase-3/M-0021.md)
 docs/src/roadmap/README.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](phase-13/M-0132.md) — ✅ done 2026-10-19
@@ -121,7 +115,6 @@ docs/src/roadmap/README.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(pa
 docs/src/roadmap/README.md	- [x] **🕗 Start Time Defaults from the Map** — [M-0070](phase-9/M-0070.md)
 docs/src/roadmap/README.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](../formats/gap-analysis.md) (all complete 2026-10-04)
 docs/src/roadmap/README.md	- [x] **🖼️ Texture Formats** — drafted
-docs/src/roadmap/README.md	- [x] **🗺️ Full-Size In-Game Map and Map Switching** — [M-0108](phase-11/M-0108.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🗺️ HUD Layout Rework** — [M-0071](phase-9/M-0071.md)
 docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
 docs/src/roadmap/README.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](phase-9/M-0130.md)
@@ -131,17 +124,14 @@ docs/src/roadmap/README.md	- [x] **🚌 Consist script state: part engines, scri
 docs/src/roadmap/README.md	- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](phase-4/M-0099.md)
 docs/src/roadmap/README.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](phase-4/M-0096.md)
 docs/src/roadmap/README.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](phase-9/M-0145.md)
-docs/src/roadmap/README.md	- [x] **🚏 Scheduled AI Traffic** — [M-0112](phase-11/M-0112.md) — ✅ done 2026-10-23
 docs/src/roadmap/README.md	- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](phase-5/M-0072.md)
 docs/src/roadmap/README.md	- [x] **🛡️ Structure Audit v2 & Pre-Commit Ratchet Gates** — [M-0147](phase-15/M-0147.md) — ✅ done 2026-10-28
-docs/src/roadmap/README.md	- [x] **🛤️ Track Switch Interaction** — [M-0113](phase-11/M-0113.md) — ✅ done 2026-10-30 (`agent/m0113-click`): census, points state, HUD hint, `rail.switch`, tongue animation, scenario verification and the player's tongue click
 docs/src/roadmap/README.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](phase-9/M-0088.md)
 docs/src/roadmap/README.md	- [x] **🧩 Batch 3: Function Size Ratchet (< 80 Lines) & ECS `SystemParam` Bundling** — [M-0150](phase-15/M-0150.md) — ✅ done 2026-10-30: `function-known.txt` empty, 0 functions over 80 lines, 0 signature allows.
 docs/src/roadmap/README.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](phase-999/M-0129.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🧪 Batch 1: Inline Test Extraction Above 250 Lines** — [M-0148](phase-15/M-0148.md) — ✅ done 2026-10-28
 docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 docs/src/roadmap/README.md	- [x] **🧬 Mesh Instancing Research** — [M-0082](phase-5/M-0082.md)
-docs/src/roadmap/README.md	- [x] **🧰 QoL Suite** — [M-0109](phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed
 docs/src/roadmap/README.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](phase-999/M-0128.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🪞 Reflections Research** — [M-0085](phase-5/M-0085.md)
 docs/src/roadmap/README.md	- [x] Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)

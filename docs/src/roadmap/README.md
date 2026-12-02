@@ -416,16 +416,16 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [~] Event taxonomy, dispatch, base event set, parameter formats, ordering, then a consolidation design (documents).
 - [ ] **🔁 Dev Agent Roadmap Review Process** — [M-0119](phase-11/M-0119.md) — 🟡 delivered (`2c7a03a`), dry run 2026-10-20, awaiting the project lead's review
   - [x] Prompt P-1010, CONTRIBUTING note, workflow reference and cadence (process).
-- [x] **🧰 QoL Suite** — [M-0109](phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed
+- [x] **🧰 QoL Suite** — [M-0109](phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed (`bf27bccd`)
   - [x] Door camera (done 2026-10-20).
   - [x] Smooth driver view (done 2026-10-29: measured, 1.9 mm of 2 mm, no smoothing needed).
   - [x] UI scale presets 100/125/150/200 %, UI font and base font size.
-- [x] **🗺️ Full-Size In-Game Map and Map Switching** — [M-0108](phase-11/M-0108.md) — ✅ done 2026-10-19
+- [x] **🗺️ Full-Size In-Game Map and Map Switching** — [M-0108](phase-11/M-0108.md) — ✅ done 2026-10-19 (`c933a330`)
   - [x] Full-size map on F6 (pan, zoom, the whole map, position and heading); builds on the mini map (M-0071).
   - [x] Map switching from the Alt menu (builds on sessions M-0068/M-0069).
 - [~] **🚇 Tunnel Detection and Spatial Zones** — [M-0115](phase-11/M-0115.md) — 🚧 in progress 2026-11-16, partial (zone model, tracker, per-tile registry wired to tile load and unload, sampler, `zones.query`, the debug overlay and the tile-loader feed of splines (ISS-012, 2026-11-22) done; census, real-data check, detector prototypes and measurement open). 2026-11-23: the `sync_tile_zones` call-site test and the 15 m decision merged (`694239fd`). 2026-11-24: labelled set merged (`91e67c6a`); the 15 m rule fails the 95 % recall criterion; the threshold awaits an owner decision. 2026-11-24: threshold decided, keep 15 m; the 95 % recall criterion stays open.
   - [~] Tunnel detection and a `SpatialZone` abstraction as the precursor for reverb and light-room ambience.
-- [x] **🎛️ Setvar Runtime Editor and CTI Value Types** — [M-0110](phase-11/M-0110.md) — ✅ done 2026-10-30
+- [x] **🎛️ Setvar Runtime Editor and CTI Value Types** — [M-0110](phase-11/M-0110.md) — ✅ done 2026-10-30 (`24d49bbb`)
   - [x] Alt-menu setvar editor (2026-10-20); ints, choices and numbers beyond binary exist since M-0078 and are carried by configurations; the per-option "needs respawn" marker and group headings are done 2026-10-30 (only documented restarts are marked; Q-SV02 stays open for the rest).
 - [~] **🚦 AI Traffic Depth** — [M-0111](phase-11/M-0111.md) — 🟡 in progress since 2026-10-24 (audit, density-group routing, yellow by rowdiness, counters, parked obstacles)
   - [~] Audit, then obstacle braking, conservative lane change and traffic lights with `[rowdy_factor]` on top of M-0095/M-0049.
@@ -435,9 +435,9 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [ ] Providers, licensing, offline policy, mapping to `.owt` presets, location source, go/no-go (research only).
 - [~] **🌧️ Weather Effects on Driving and Exhaust** — [M-0117](phase-11/M-0117.md) — 🚧 in progress 2026-11-16 (grip, AI, HUD hint and exhaust puffs with the setting and cap done; outlet from the vehicle data and on-screen checks open). 2026-11-23: `weather-2` merged (`28f16a6b`): the model's `[smoke]` emitter drives the exhaust outlet; a short block is a model warning (`fdb3508b`); `opts-wav` and `opts-debounce` split out. 2026-11-24: the trailer's own `[smoke]` emitter sets the outlet (`c09f37c0`), and the German `auspuff` names count as exhaust (`d43c1cf5`, ISS-038); rail consists not covered. 2026-11-24: the trailer emitter fix is merged (`d43c1cf5`); rail consists remain open.
   - [~] Wet and snow grip, fog visibility hint, exhaust particles.
-- [x] **🚏 Scheduled AI Traffic** — [M-0112](phase-11/M-0112.md) — ✅ done 2026-10-23
+- [x] **🚏 Scheduled AI Traffic** — [M-0112](phase-11/M-0112.md) — ✅ done 2026-10-23 (`93ef14aa`)
   - [x] Buses, trams and trains that spawn at the route start, follow the timetable and despawn at the end (needs M-0099/M-0098).
-- [x] **🛤️ Track Switch Interaction** — [M-0113](phase-11/M-0113.md) — ✅ done 2026-10-30 (`agent/m0113-click`): census, points state, HUD hint, `rail.switch`, tongue animation, scenario verification and the player's tongue click
+- [x] **🛤️ Track Switch Interaction** — [M-0113](phase-11/M-0113.md) — ✅ done 2026-10-30 (`agent/m0113-click`): census, points state, HUD hint, `rail.switch`, tongue animation, scenario verification and the player's tongue click (`29898c3f`)
   - [x] Switch census from tiles, switch state, route announcement and lock rule for AI and player.
 
 ## 🎨 Phase 12: Visual Fidelity & Advanced Physics
