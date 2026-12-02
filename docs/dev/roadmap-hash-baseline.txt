@@ -1,51 +1,15 @@
 # Roadmap hash baseline (ISS-129, decision 0032): checked roadmap lines with no commit hash
 # git resolves. Shrink only: `python3 scripts/roadmap_audit.py --write-roadmap-baseline`.
-ROADMAP.md	- [x] **⚖️ Project Governance**
-ROADMAP.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](docs/src/formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 ROADMAP.md	- [x] **🎓 Tutorials & Examples**
-ROADMAP.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 ROADMAP.md	- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
-ROADMAP.md	- [x] **📐 Coordinate Systems & Math**
-ROADMAP.md	- [x] **📖 Core Documentation**
 ROADMAP.md	- [x] **📚 Format specification milestones** — [M-0001](docs/src/roadmap/phase-1/M-0001.md), [M-0002](docs/src/roadmap/phase-1/M-0002.md), [M-0003](docs/src/roadmap/phase-1/M-0003.md) and [M-0005](docs/src/roadmap/phase-1/M-0005.md) are complete
 ROADMAP.md	- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](docs/src/roadmap/phase-13/M-0133.md) — ✅ done 2026-10-19
-ROADMAP.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
-ROADMAP.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](docs/src/formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](docs/src/formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
-ROADMAP.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*
-ROADMAP.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](docs/src/formats/gap-analysis.md) (all complete 2026-10-04)
-ROADMAP.md	- [x] **🖼️ Texture Formats** — drafted
-ROADMAP.md	- [x] **🗺️ Map & Scenario Files** — drafted
-ROADMAP.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-docs/src/roadmap/README.md	- [x] **⚖️ Project Governance**
-docs/src/roadmap/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
-docs/src/roadmap/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 docs/src/roadmap/README.md	- [x] **📋 Milestone file** — [M-0000](phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
-docs/src/roadmap/README.md	- [x] **📐 Coordinate Systems & Math**
-docs/src/roadmap/README.md	- [x] **📖 Core Documentation**
 docs/src/roadmap/README.md	- [x] **📚 Format specification milestones** — [M-0001](phase-1/M-0001.md), [M-0002](phase-1/M-0002.md), [M-0003](phase-1/M-0003.md) and [M-0005](phase-1/M-0005.md) are complete
 docs/src/roadmap/README.md	- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](phase-13/M-0133.md) — ✅ done 2026-10-19
-docs/src/roadmap/README.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
-docs/src/roadmap/README.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](../formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](../formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
-docs/src/roadmap/README.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*
-docs/src/roadmap/README.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](../formats/gap-analysis.md) (all complete 2026-10-04)
-docs/src/roadmap/README.md	- [x] **🖼️ Texture Formats** — drafted
-docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
-docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-docs/src/roadmap/phase-0/README.md	- [x] **⚖️ Project Governance**
 docs/src/roadmap/phase-0/README.md	- [x] **📋 Milestone file** — [M-0000](M-0000.md) (🟢 complete 2026-10-25: Pages live)
-docs/src/roadmap/phase-0/README.md	- [x] **📖 Core Documentation**
-docs/src/roadmap/phase-0/README.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
-docs/src/roadmap/phase-1/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
-docs/src/roadmap/phase-1/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
-docs/src/roadmap/phase-1/README.md	- [x] **📐 Coordinate Systems & Math**
 docs/src/roadmap/phase-1/README.md	- [x] **📚 Format specification milestones** — [M-0001](M-0001.md), [M-0002](M-0002.md), [M-0003](M-0003.md) and [M-0005](M-0005.md) are complete
-docs/src/roadmap/phase-1/README.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](../../formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](../../formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
-docs/src/roadmap/phase-1/README.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*
-docs/src/roadmap/phase-1/README.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](../../formats/gap-analysis.md) (all complete 2026-10-04)
-docs/src/roadmap/phase-1/README.md	- [x] **🖼️ Texture Formats** — drafted
-docs/src/roadmap/phase-1/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
-docs/src/roadmap/phase-1/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 docs/src/roadmap/phase-3/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/phase-5/M-0081.md	- [x] **Privacy charter first** (`docs/src/architecture/hardware-probe.md`, ADR): collect only *capability* facts needed for a decision; **never** serial numbers, MAC addresses, user or host names, installed software lists, file listings, network configuration, location or any persistent unique identifier; **no network access** in the crate (enforced by a dependency check in CI: no HTTP/socket crates); results are kept in memory and in an optional local profile file the user can inspect and delete; **no telemetry**; the *Report an issue* dialog may attach the profile only after showing it to the user and with a checkbox; document exactly which fields exist (a generated reference page) so the surface is auditable. *Done.*
 docs/src/roadmap/phase-5/M-0081.md	- [x] Crate structure: `HardwareProfile` (versioned, serialisable) with sections `cpu` (model class, physical/logical cores, ISA features relevant to us, cache sizes), `memory` (total/available RAM), `gpu` (vendor class, device class/tier, VRAM, driver capability level, supported wgpu features and limits, ray tracing/DLSS/FSR capability flags), `display` (resolution, refresh rate, scale factor, HDR support, count — no EDID serials), `storage` (class of the content drive: SSD/HDD/unknown by measured throughput, free space), `audio` (device present, channel layout), `input` (gamepad/wheel present as yes/no and kind), `os` (family and version class, display server, container/VM hint). Every field is `Option` with a reason when unknown. *Done.* GPU limits and features, monitors and gamepads come from the renderer through plain-data inputs (`GpuInput`, ...); audio device layout and wheels are `Unknown(needs_renderer)` until an audio/input layer supplies them (a Linux sound-card count and `js*` count exist as fallbacks).
