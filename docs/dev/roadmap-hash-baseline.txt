@@ -2,7 +2,6 @@
 # git resolves. Shrink only: `python3 scripts/roadmap_audit.py --write-roadmap-baseline`.
 ROADMAP.md	- [x] **⏳ Loading Screen Vehicle** — [M-0076](docs/src/roadmap/phase-9/M-0076.md)
 ROADMAP.md	- [x] **⚖️ Project Governance**
-ROADMAP.md	- [x] **✂️ Batch 2: Production File Splits to the 350-Line Ceiling** — [M-0149](docs/src/roadmap/phase-15/M-0149.md) — ✅ done 2026-10-28
 ROADMAP.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](docs/src/roadmap/phase-999/M-0127.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **⬆️ Bevy 0.20** — [M-0047](docs/src/roadmap/phase-5/M-0047.md) (plan: [strategy](docs/src/architecture/bevy-0-20-dlss.md))
 ROADMAP.md	- [x] **⬆️ Engine Upgrade** — [M-0044](docs/src/roadmap/phase-5/M-0044.md)
@@ -20,7 +19,6 @@ ROADMAP.md	- [x] **💾 Binary Mesh Parsers** — [M-0013](docs/src/roadmap/phas
 ROADMAP.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 ROADMAP.md	- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
 ROADMAP.md	- [x] **📍 HUD Place Label** — [M-0075](docs/src/roadmap/phase-9/M-0075.md)
-ROADMAP.md	- [x] **📏 Batch 4: Source Files to the 150-Line Rule** — [M-0151](docs/src/roadmap/phase-15/M-0151.md) — 🟢 Complete (2026-11-16): all files under the 150-line limit; acceptance 3 (`//!` module doc, enforced by `structure_audit.py`) and G1 (`./scripts/local-ci.sh` passes on the final tree) met
 ROADMAP.md	- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](docs/src/roadmap/phase-999/M-0125.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📐 Coordinate Systems & Math**
 ROADMAP.md	- [x] **📐 Model Configuration Parser** — [M-0017](docs/src/roadmap/phase-2/M-0017.md)
@@ -50,11 +48,8 @@ ROADMAP.md	- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](docs
 ROADMAP.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](docs/src/roadmap/phase-4/M-0096.md)
 ROADMAP.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](docs/src/roadmap/phase-9/M-0145.md)
 ROADMAP.md	- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](docs/src/roadmap/phase-5/M-0072.md)
-ROADMAP.md	- [x] **🛡️ Structure Audit v2 & Pre-Commit Ratchet Gates** — [M-0147](docs/src/roadmap/phase-15/M-0147.md) — ✅ done 2026-10-28
 ROADMAP.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](docs/src/roadmap/phase-9/M-0088.md)
-ROADMAP.md	- [x] **🧩 Batch 3: Function Size Ratchet (< 80 Lines) & ECS `SystemParam` Bundling** — [M-0150](docs/src/roadmap/phase-15/M-0150.md) — ✅ done 2026-10-30: `function-known.txt` empty, 0 functions over 80 lines, 0 signature allows.
 ROADMAP.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](docs/src/roadmap/phase-999/M-0129.md) — ✅ done 2026-10-19
-ROADMAP.md	- [x] **🧪 Batch 1: Inline Test Extraction Above 250 Lines** — [M-0148](docs/src/roadmap/phase-15/M-0148.md) — ✅ done 2026-10-28
 ROADMAP.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 ROADMAP.md	- [x] **🧬 Mesh Instancing Research** — [M-0082](docs/src/roadmap/phase-5/M-0082.md)
 ROADMAP.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](docs/src/roadmap/phase-999/M-0128.md) — ✅ done 2026-10-19
@@ -73,7 +68,6 @@ ROADMAP.md	- [x] Tick the Phase 0 items that exist on disk (ADR-0001/0002, GitHu
 ROADMAP.md	- [x] Write the 36 chapters that `SUMMARY.md` lists as mdBook *draft chapters* — reconciled in freeze pass: 9 stubs created in Architecture/Contributing, 5 unwritten sections commented out (2026-10-06)
 docs/src/roadmap/README.md	- [x] **⏳ Loading Screen Vehicle** — [M-0076](phase-9/M-0076.md)
 docs/src/roadmap/README.md	- [x] **⚖️ Project Governance**
-docs/src/roadmap/README.md	- [x] **✂️ Batch 2: Production File Splits to the 350-Line Ceiling** — [M-0149](phase-15/M-0149.md) — ✅ done 2026-10-28
 docs/src/roadmap/README.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](phase-999/M-0127.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **⬆️ Bevy 0.20** — [M-0047](phase-5/M-0047.md) (plan: [strategy](../architecture/bevy-0-20-dlss.md))
 docs/src/roadmap/README.md	- [x] **⬆️ Engine Upgrade** — [M-0044](phase-5/M-0044.md)
@@ -91,7 +85,6 @@ docs/src/roadmap/README.md	- [x] **💾 Binary Mesh Parsers** — [M-0013](phase
 docs/src/roadmap/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 docs/src/roadmap/README.md	- [x] **📋 Milestone file** — [M-0000](phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
 docs/src/roadmap/README.md	- [x] **📍 HUD Place Label** — [M-0075](phase-9/M-0075.md)
-docs/src/roadmap/README.md	- [x] **📏 Batch 4: Source Files to the 150-Line Rule** — [M-0151](phase-15/M-0151.md) — 🟢 Complete (2026-11-16): all files under the 150-line limit; acceptance 3 (`//!` module doc, enforced by `structure_audit.py`) and G1 (`./scripts/local-ci.sh` passes on the final tree) met
 docs/src/roadmap/README.md	- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](phase-999/M-0125.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📐 Coordinate Systems & Math**
 docs/src/roadmap/README.md	- [x] **📐 Model Configuration Parser** — [M-0017](phase-2/M-0017.md)
@@ -121,11 +114,8 @@ docs/src/roadmap/README.md	- [x] **🚌 Route, timetable and IBIS data layer** �
 docs/src/roadmap/README.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](phase-4/M-0096.md)
 docs/src/roadmap/README.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](phase-9/M-0145.md)
 docs/src/roadmap/README.md	- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](phase-5/M-0072.md)
-docs/src/roadmap/README.md	- [x] **🛡️ Structure Audit v2 & Pre-Commit Ratchet Gates** — [M-0147](phase-15/M-0147.md) — ✅ done 2026-10-28
 docs/src/roadmap/README.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](phase-9/M-0088.md)
-docs/src/roadmap/README.md	- [x] **🧩 Batch 3: Function Size Ratchet (< 80 Lines) & ECS `SystemParam` Bundling** — [M-0150](phase-15/M-0150.md) — ✅ done 2026-10-30: `function-known.txt` empty, 0 functions over 80 lines, 0 signature allows.
 docs/src/roadmap/README.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](phase-999/M-0129.md) — ✅ done 2026-10-19
-docs/src/roadmap/README.md	- [x] **🧪 Batch 1: Inline Test Extraction Above 250 Lines** — [M-0148](phase-15/M-0148.md) — ✅ done 2026-10-28
 docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 docs/src/roadmap/README.md	- [x] **🧬 Mesh Instancing Research** — [M-0082](phase-5/M-0082.md)
 docs/src/roadmap/README.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](phase-999/M-0128.md) — ✅ done 2026-10-19
