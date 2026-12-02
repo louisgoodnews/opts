@@ -40,3 +40,4 @@ Whichever is chosen, a known-exceptions file of this size is not the way to do i
 - If option 2 or 3 is chosen: `python3 scripts/roadmap_audit.py --check` passes with the new codes, and any exception is explained per line in `docs/dev/roadmap-audit-known.txt`.
 - Step 2 progress (2026-12-02): baseline 1,079 -> 946 unhashed lines after the per-phase backfill of decision 0032 (eleven commits, `73e399b9` to `9c045f03`). Remaining lines are for step 3 (the coordinator's per-phase decision).
 - Step 1 (2026-12-02, branch agent/roadmap-036): own-id and multi-id sub-items backfilled (M-0063 `7a864214`, M-0102 `4f9ed6a7`, M-0120 `55e3803c`, M-0023/M-0037 `3405f4fe`). Baseline 946 -> 940 unhashed lines.
+- Step 2 (2026-12-02): scaffold or partial items backfilled: M-0018 `662ff481` (16 lines), M-0085 `6cdbd055` (8, a merge whose subject lists the reflections branch), M-0129 `e1e3a682` (9), M-0015 `438d6225` (7; subject names the scenery parsers). Baseline 940 -> 900.

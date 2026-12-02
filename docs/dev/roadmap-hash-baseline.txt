@@ -17,12 +17,8 @@ ROADMAP.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-w
 ROADMAP.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](docs/src/formats/gap-analysis.md) (all complete 2026-10-04)
 ROADMAP.md	- [x] **🖼️ Texture Formats** — drafted
 ROADMAP.md	- [x] **🗺️ Map & Scenario Files** — drafted
-ROADMAP.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](docs/src/roadmap/phase-2/M-0015.md)
-ROADMAP.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](docs/src/roadmap/phase-999/M-0129.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-ROADMAP.md	- [x] **🪞 Reflections Research** — [M-0085](docs/src/roadmap/phase-5/M-0085.md)
 ROADMAP.md	- [x] Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
-ROADMAP.md	- [x] Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — reviewed in M-0129, ADR-0015 keeps every crate
 ROADMAP.md	- [x] Create or retire the milestone IDs M-0001 to M-0005 referenced by `docs/dev/BOARD.md` but absent from `docs/src/roadmap/` (M-0006) — done in M-0007
 ROADMAP.md	- [x] Execute link normalization sweep across `docs/src/roadmap/README.md` and meta reports (F-011) — check_links.py: 0 broken links in 519 files
 ROADMAP.md	- [x] Fill the empty root `README.md` and the empty phase README stubs under `docs/src/roadmap/` (M-0006) — done in M-0007
@@ -50,12 +46,8 @@ docs/src/roadmap/README.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(pa
 docs/src/roadmap/README.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](../formats/gap-analysis.md) (all complete 2026-10-04)
 docs/src/roadmap/README.md	- [x] **🖼️ Texture Formats** — drafted
 docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
-docs/src/roadmap/README.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](phase-2/M-0015.md)
-docs/src/roadmap/README.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](phase-999/M-0129.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-docs/src/roadmap/README.md	- [x] **🪞 Reflections Research** — [M-0085](phase-5/M-0085.md)
 docs/src/roadmap/README.md	- [x] Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
-docs/src/roadmap/README.md	- [x] Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — reviewed in M-0129, ADR-0015 keeps every crate
 docs/src/roadmap/README.md	- [x] Create or retire the milestone IDs M-0001 to M-0005 referenced by `docs/dev/BOARD.md` but absent from `docs/src/roadmap/` (M-0006) — done in M-0007
 docs/src/roadmap/README.md	- [x] Execute link normalization sweep across `docs/src/roadmap/README.md` and meta reports (F-011) — check_links.py: 0 broken links in 519 files
 docs/src/roadmap/README.md	- [x] Fill the empty root `README.md` and the empty phase README stubs under `docs/src/roadmap/` (M-0006) — done in M-0007
@@ -359,10 +351,6 @@ docs/src/roadmap/phase-2/M-0014.md	- [x] Parse registration mode precedence (`[n
 docs/src/roadmap/phase-2/M-0014.md	- [x] Support large registration files and single-entry variants observed in the corpus.
 docs/src/roadmap/phase-2/M-0014.md	- [x] Unit tests for each parser covering standard syntax and edge cases.
 docs/src/roadmap/phase-2/M-0014.md	- [x] Zero `unsafe` blocks, zero `unwrap()`, strict `thiserror` error handling.
-docs/src/roadmap/phase-2/M-0015.md	- [x] Activate milestone once Mutation Kit 2 tests are executed and specs are promoted (completed 2026-10-08).
-docs/src/roadmap/phase-2/M-0015.md	- [x] Define parser modules in `opts_core::formats::map` and `opts_core::formats::scenery`.
-docs/src/roadmap/phase-2/M-0015.md	- [x] Implement robust parsers for scenery and spline definitions.
-docs/src/roadmap/phase-2/M-0015.md	- [x] Validate against full OMSI install corpus (tested against Grundorf, Berlin-Spandau, real `.sco` and `.sli` files).
 docs/src/roadmap/phase-2/M-0016.md	- [x] Comment-tolerant tokenizer (`//` and `#` to end of line).
 docs/src/roadmap/phase-2/M-0016.md	- [x] Export public types through `opts_core::formats::x`.
 docs/src/roadmap/phase-2/M-0016.md	- [x] Face buffer decoder supporting 3-vertex triangles and 4-vertex quads.
@@ -408,23 +396,6 @@ docs/src/roadmap/phase-2/M-0017.md	- [x] Strict compliance with `docs/src/contri
 docs/src/roadmap/phase-2/M-0017.md	- [x] Strongly typed `ModelParseError` using `thiserror`.
 docs/src/roadmap/phase-2/M-0017.md	- [x] Unit tests for LOD partitioning, mesh properties, viewpoint bitmasks, and animation parameters.
 docs/src/roadmap/phase-2/M-0017.md	- [x] Update `docs/crates/opts-core.md`.
-docs/src/roadmap/phase-2/README.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](M-0015.md)
-docs/src/roadmap/phase-3/M-0018.md	- [x] Complete rustdoc for all public types, structs, and methods.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Create `docs/crates/opts-bevy.md` documenting usage, architecture, and coordinate conversion principles.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Define `O3dAssetLoader` implementing `bevy::asset::AssetLoader`.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Define `OptsMeshPlugin` implementing `bevy::app::Plugin`.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Define `XAssetLoader` implementing `bevy::asset::AssetLoader`.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Define strongly typed `O3dLoaderError` and `XLoaderError` wrapping `opts-core` errors and I/O failures.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Headless Bevy integration test running an `App` with `OptsMeshPlugin` and loading mesh assets.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Implement `o3d_to_bevy_mesh(o3d: &O3d) -> Result<Mesh, MeshConversionError>` constructing a `PrimitiveTopology::TriangleList` Bevy `Mesh`. *(status sync 2026-10-25: the function returns `Mesh` directly and `MeshConversionError` does not exist (`crates/opts-bevy/src/mesh.rs`); per-material variants `o3d_to_bevy_meshes_by_material(_slots)` were added later)*
-docs/src/roadmap/phase-3/M-0018.md	- [x] Implement `x_submesh_to_bevy_mesh(submesh: &XSubMesh) -> Result<Mesh, MeshConversionError>`. *(status sync 2026-10-25: returns `Mesh`, `crates/opts-bevy/src/mesh/xfile.rs`)*
-docs/src/roadmap/phase-3/M-0018.md	- [x] Implement index buffer transformer with reversed triangle winding order ($[i_0, i_2, i_1]$).
-docs/src/roadmap/phase-3/M-0018.md	- [x] Implement vertex attribute populator with $Z$-negation for `ATTRIBUTE_POSITION` and `ATTRIBUTE_NORMAL`.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Re-export public loaders, bridge functions, and plugin in `opts_bevy`.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Register `O3dAssetLoader` and `XAssetLoader` with Bevy's asset registry.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Strict compliance with `docs/src/contributing/standards.md` (zero `unsafe`, zero `unwrap()`).
-docs/src/roadmap/phase-3/M-0018.md	- [x] Unit tests converting valid `O3d` and `XMesh` fixtures from `opts-core` test suites into Bevy `Mesh`.
-docs/src/roadmap/phase-3/M-0018.md	- [x] Unit tests for coordinate negation and winding inversion against hand-crafted vertices and triangles.
 docs/src/roadmap/phase-3/M-0019.md	- [x] Configure `AlphaMode` based on material properties and texture alpha channels.
 docs/src/roadmap/phase-3/M-0019.md	- [x] Define `OptsMaterialPlugin` registering texture loaders and material helpers.
 docs/src/roadmap/phase-3/M-0019.md	- [x] Define strongly typed `TextureLoaderError` wrapping I/O, DDS, and image decoding errors.
@@ -755,11 +726,6 @@ docs/src/roadmap/phase-5/M-0082.md	- [x] **Measurements** before/after on at lea
 docs/src/roadmap/phase-5/M-0082.md	- [x] **Prototype on the branch** `research/mesh-instancing`: (a) asset de-duplication so equal meshes and materials share handles across objects and tiles (keyed by content hash); (b) verify Bevy's automatic batching kicks in (draw call counts via the diagnostics / `render.stats`); (c) a manual instancing path for static scenery (instance buffer with transform and per-instance tint/light-map index) for the most repeated objects; (d) handling of animated or script-driven objects (excluded or per-instance animation data).
 docs/src/roadmap/phase-5/M-0082.md	- [x] **Report** `docs/src/architecture/instancing-research.md`: findings with numbers, options compared, recommendation, estimated effort, implementation milestone proposal (to be added to the roadmap).
 docs/src/roadmap/phase-5/M-0082.md	- [x] **Risks and compatibility:** per-object variation (repaints, light maps `.LM`, seasonal switches, alpha scale), culling and LOD interplay (see tile eviction), Windows/macOS/GPU driver differences, DLSS.
-docs/src/roadmap/phase-5/M-0085.md	- [x] **Approach survey** with Bevy 0.20: screen-space reflections (SSR), light probes / environment map and reflection probes, planar reflections with a mirrored camera and render-to-texture (for rear-view mirrors), cube-map capture, ray-tracing options (hardware requirements), specular occlusion, transmission/clearcoat in `StandardMaterial` for glass; cost per technique; interplay with MSAA, tonemapping and the Phase 8 looks; DLSS.
-docs/src/roadmap/phase-5/M-0085.md	- [x] **Content facts first:** how mirrors and glass are defined in the OMSI model/material data (mirror materials, `[mirror]`-type keys or dedicated meshes, alpha-blended glass, environment-map keys, `[matl_envmap]`-style entries; check docs/src/formats); corpus statistics: how many vehicles and objects use them; what the original does (planar mirror textures rendered per frame, cubemaps).
-docs/src/roadmap/phase-5/M-0085.md	- [x] **Measurements:** frame time and memory per technique on three scenes (cockpit with mirrors, city street, rain), visual evidence outside the repository; quality versus cost table.
-docs/src/roadmap/phase-5/M-0085.md	- [x] **Prototype (branch `research/reflections`):** (a) planar mirror render for a vehicle's rear-view mirrors at reduced resolution and rate; (b) glass with environment reflections and transmission on a bus windscreen and a building window; (c) a wet-surface material parameter set (roughness drop, darkening, puddle mask) on road materials driven by a `Wetness` resource, with SSR or probe-based reflections; each switchable and measured.
-docs/src/roadmap/phase-5/M-0085.md	- [x] **Report** `docs/src/architecture/reflections-research.md`: findings with numbers, recommendation, phased plan (mirrors first, glass next, wet surfaces with the weather milestone), settings (quality levels, reflections off), and proposed implementation milestones.
 docs/src/roadmap/phase-5/M-0087.md	- [x] **Design page** `docs/src/architecture/scene-trace.md`: record schema, modes, cost, privacy (paths are relative to the OMSI folder; no user names), output formats, how it relates to the content issue registry, the mesh issue registry and the UV incident files.
 docs/src/roadmap/phase-5/M-0087.md	- [x] **Docs for agents:** recipe 'screenshot defect → asset reference' and the link to issue registries; tests: record completeness for a synthetic map, zero-cost-when-off check, filters, JSONL schema, pick.
 docs/src/roadmap/phase-5/M-0087.md	- [x] **In-world overlay (developer panel):** labels or colour-coding by kind/decode quality, highlight the picked object; off by default.
@@ -767,7 +733,6 @@ docs/src/roadmap/phase-5/M-0087.md	- [x] **Log output:** JSON Lines per run next
 docs/src/roadmap/phase-5/M-0087.md	- [x] **Modes:** `off` (default, zero cost: no allocation, no per-object work), `summary` (counts per tile and kind, issues only), `full` (every record); filters by tile, radius around the camera, kind, file pattern; enabled by *Settings → Advanced → Developer tools → Scene trace*, by the command line flag `--trace-scene[=summary|full]`, and by the protocol (`trace.set`).
 docs/src/roadmap/phase-5/M-0087.md	- [x] **Query by view:** control protocol `trace.pick` (what is under the screen point or the crosshair: the full record plus parents), `trace.tile`, `trace.find` (by file or kind), `trace.region`, `trace.export`; works with screenshots (`snapshot` + `trace.pick` at a pixel).
 docs/src/roadmap/phase-5/M-0087.md	- [x] **Trace record per placed thing** (scenery object, spline segment/attachment, terrain tile mesh, parked/AI/session vehicle and its parts, humans): tile id and tile file, record index in the `.map`, kind, source file (`.sco`/`.o3d`/`.x`/`.bus`), part and LOD, world position/rotation/scale, material and texture references, ECS entity, decode stage and `UvQuality`, load warnings, time of loading.
-docs/src/roadmap/phase-5/README.md	- [x] **🪞 Reflections Research** — [M-0085](M-0085.md)
 docs/src/roadmap/phase-6/M-0032.md	- [x] Repaint selection in the new-game screen (`repaint_selector.rs`) and `[setvar]` equipment modal (`setvars_modal.rs`, `setvars_discovery.rs`).
 docs/src/roadmap/phase-6/M-0032.md	- [x] `.cti` and `[CTC]`/`[CTCTexture]` chain specified from the corpus: [repaints.md](../../formats/text/repaints.md) (🟡 Draft; Q-RP01–Q-RP05 open).
 docs/src/roadmap/phase-6/M-0051.md	- [x] E0: specification and ADR.
@@ -917,7 +882,6 @@ docs/src/roadmap/phase-999/M-0125.md	- [x] `docs/dev/structure-known.txt` seeded
 docs/src/roadmap/phase-999/M-0125.md	- [x] `docs/src/meta/structure-audit-<date>.md`: the baseline (every file over 400 lines, every function over 60, the module and crate tables, the standards violations, the test files) and the five largest of each.
 docs/src/roadmap/phase-999/M-0125.md	- [x] `scripts/local-ci.sh` runs `structure_audit.py check` as a step of its own; `docs/src/contributing/setup.md` and the CI description mention it.
 docs/src/roadmap/phase-999/M-0125.md	- [x] `scripts/structure_audit.py` with sub-commands `report` (writes the Markdown report), `check` (the ratchet, exit 1 on a regression) and `json` (machine readable for the cycle comparison).
-docs/src/roadmap/phase-999/M-0126.md	- [x] A BOARD convention paragraph (how a cycle is announced, which files are frozen during a batch) and the first backlog entries for M-0127 to M-0129.
 docs/src/roadmap/phase-999/M-0126.md	- [x] A dry run: the audit of M-0125 and a one-file refactoring (the smallest file over the limit) done by following the prompt literally, to find what the protocol leaves unclear; the findings corrected in the prompt.
 docs/src/roadmap/phase-999/M-0126.md	- [x] Release gate section in `docs/src/contributing/release-process.md` with the checklist and who signs off; the rest of that page stays a stub.
 docs/src/roadmap/phase-999/M-0126.md	- [x] `CONTRIBUTING.md` and `standards.md` notes: the cycle exists, the exception rule for generated code points to the ratchet file.
@@ -936,7 +900,3 @@ docs/src/roadmap/phase-999/M-0128.md	- [x] Batch 3 executed one file per commit;
 docs/src/roadmap/phase-999/M-0128.md	- [x] Batch 4: test and example files split by concern with the same test names (2161 before and after); the A3 module findings (flattening, consolidating) stay with the plan, none were needed in this batch.
 docs/src/roadmap/phase-999/M-0128.md	- [x] Functions over 80 lines of code that the splits exposed are split by concern in their own commits, or listed with a reason.
 docs/src/roadmap/phase-999/M-0128.md	- [x] `docs/crates/*.md` and architecture pages updated for moved paths; `check_links.py` and `mdbook build` pass.
-docs/src/roadmap/phase-999/M-0129.md	- [x] For approved proposals (none: every decision is keep): the change, the compile-time comparison (clean and incremental build of the workspace before and after), the updated crate graph check.
-docs/src/roadmap/phase-999/M-0129.md	- [x] One ADR per merge, split or rename proposal; the project lead's decision recorded in each.
-docs/src/roadmap/phase-999/M-0129.md	- [x] The crate anomaly table of the cycle-1 audit with a proposed decision per crate (default keep).
-docs/src/roadmap/phase-999/M-0129.md	- [x] `CONTRIBUTING.md`, `docs/crates/*.md` and the layer table updated; downstream code migrated with no behaviour change.

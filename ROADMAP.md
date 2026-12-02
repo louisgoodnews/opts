@@ -127,7 +127,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
 - [x] **📐 Model Configuration Parser** — [M-0017](docs/src/roadmap/phase-2/M-0017.md) (`7da3a2aa`)
   - [x] `model.cfg` vehicle rendering manifest parser (`opts_core::formats::vehicles::model`)
   - [x] LOD tiers, viewpoint camera masks, interactive click events, variable-driven animations, and material modifiers
-- [x] **🗺️ World & Scenery Parsers** — [M-0015](docs/src/roadmap/phase-2/M-0015.md)
+- [x] **🗺️ World & Scenery Parsers** — [M-0015](docs/src/roadmap/phase-2/M-0015.md) (`438d6225`)
   - [x] Scenery object parser (`opts_core::formats::scenery::sco`)
   - [x] Spline profile parser (`opts_core::formats::scenery::sli`)
   - [x] Map manifest parser (`opts_core::formats::map::global`)
@@ -267,7 +267,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [ ] Report dialog preview with checkbox; GPU benchmark.
 - [x] **🧬 Mesh Instancing Research** — [M-0082](docs/src/roadmap/phase-5/M-0082.md) (`0eb7fb87`)
   - [x] Research branch `research/mesh-instancing`: inventory, Bevy mechanisms, prototype, measurements, recommendation (R-23). (merged 2026-10-17; follow-up milestone of report §9 not yet added)
-- [x] **🪞 Reflections Research** — [M-0085](docs/src/roadmap/phase-5/M-0085.md)
+- [x] **🪞 Reflections Research** — [M-0085](docs/src/roadmap/phase-5/M-0085.md) (`6cdbd055`)
   - [x] Research branch `research/reflections`: mirrors, glass, later wet surfaces; prototype, measurements, recommendation (R-27). (merged 2026-10-17; mirrors, glass and wet ground implemented)
 
 ---
@@ -575,7 +575,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [x] Plan, then split the clean and the somewhat tangled oversized files along concerns, API paths kept.
 - [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](docs/src/roadmap/phase-999/M-0128.md) — ✅ done 2026-10-19 (`b5ce877d`)
   - [x] The hot and widely used files, misplaced files, oversized test files.
-- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](docs/src/roadmap/phase-999/M-0129.md) — ✅ done 2026-10-19
+- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](docs/src/roadmap/phase-999/M-0129.md) — ✅ done 2026-10-19 (`e1e3a682`)
   - [x] An ADR per crate merge, split or rename; default keep; execute only what is approved.
 
 ---
@@ -598,7 +598,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
 - [x] Remove or replace the 0-byte `docs/crates/book.toml` (populated in M-0007)
 - [ ] Install `mdbook` and run `mdbook build docs` once to confirm the book builds with `create-missing = false` (M-0007)
 - [x] Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts-omsi/src/formats/x/parse.rs:388`) (F-001) — no .unwrap() left in crates/opts-omsi/src/formats/x/ (2026-10-25)
-- [x] Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — reviewed in M-0129, ADR-0015 keeps every crate
+- [x] Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — reviewed in M-0129, ADR-0015 keeps every crate (`e1e3a682`)
 - [ ] Provide `opts_bevy::testing::TestAppBuilder` helper for headless `FixedUpdate` time stepping (F-003)
 - [ ] Decompose monolithic parser (1,061 lines) and 546-line `from_text` function in `crates/opts-omsi/src/formats/scenery/sco.rs` (F-004) — file split 2026-10-19 (sco.rs 396 code lines plus 5 submodules, 2838b021); the per-family apply functions are still 100–201 code lines
 - [ ] Refactor monolithic parsing functions (>80 lines) in `bus.rs`, `sli.rs`, `global.rs`, `tile.rs`, `model/parse.rs`, `paths.rs` (F-005)

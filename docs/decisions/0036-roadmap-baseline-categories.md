@@ -24,3 +24,4 @@ Per-line evidence is weaker for sub-items and id-less lines; the label says so. 
 
 ## Notes
 - Step 1 (2026-12-02, branch agent/roadmap-036): own-id and multi-id sub-items backfilled (M-0063 `7a864214`, M-0102 `4f9ed6a7`, M-0120 `55e3803c`, M-0023/M-0037 `3405f4fe`). Baseline 946 -> 940 unhashed lines.
+- Step 2 (2026-12-02): scaffold or partial items backfilled: M-0018 `662ff481` (16 lines), M-0085 `6cdbd055` (8, a merge whose subject lists the reflections branch), M-0129 `e1e3a682` (9), M-0015 `438d6225` (7; subject names the scenery parsers). Baseline 940 -> 900.
