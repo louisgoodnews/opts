@@ -65,4 +65,8 @@ file stays, with its status updated and a link to the new one).
 | [0037](0037-worktree-cleanup-merged-clean-only.md) | 2026-12-02 | Worktree cleanup removes only merged and clean worktrees and their branch references | decided |
 | [0038](0038-roadmap-baseline-remaining-27.md) | 2026-12-02 | How the remaining 27 unhashed roadmap lines are closed | decided |
 | [0039](0039-worktree-decisions-iss-024.md) | 2026-12-02 | Worktree decisions for ISS-024: merged and clean worktrees removed, the rest kept with reasons | decided |
-| [0042](0042-catalogue-open-retry-notice.md) | 2026-12-02 | A locked catalogue is retried twice at startup (about 11 s), then the player gets a notice | decided |
+| [0040](0040-catalogue-locked-first-run.md) | 2026-12-02 | The catalogue "database is locked" at first run is a concurrent writer; no instance guard; the missing driver profile was a consequence (fixed) | decided |
+| [0041](0041-missing-texture-texchange-masters.md) | 2026-12-02 | The "texture not found" errors at the player's tile name texchange masters (an OPTS gap, ISS-130) and one absent band texture | decided |
+| [0042](0042-dirty-worktrees-iss-024.md) | 2026-12-02 | Dirty worktrees after the ISS-024 cleanup: clean ones removed, the iss033 tree archived, the rest kept where the pre-commit hook refuses the archive | decided |
+| [0043](0043-stop-display-next-departures.md) | 2026-12-02 | A bus stop's display shows the next departures from the timetable | decided |
+| [0044](0044-catalogue-open-retry-notice.md) | 2026-12-02 | A locked catalogue is retried twice at startup (about 11 s), then the player gets a notice | decided |

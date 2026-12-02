@@ -1,4 +1,4 @@
-# 0042: A locked catalogue is retried a bounded number of times at startup, then the player gets a notice
+# 0044: A locked catalogue is retried a bounded number of times at startup, then the player gets a notice
 
 | Field | Value |
 | :--- | :--- |

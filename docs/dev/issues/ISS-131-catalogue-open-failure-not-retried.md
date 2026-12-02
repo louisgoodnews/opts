@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-131 (first-run log review, 2026-12-02) |
 | **Severity** | minor (the game runs; menus and the driver lookup lose the catalogue for the session) |
-| **Milestone** | none fits; closest phase 9 ([M-0088](../../src/roadmap/phase-9/M-0088.md)), see [decision 0042](../../decisions/0042-catalogue-open-retry-notice.md) |
+| **Milestone** | none fits; closest phase 9 ([M-0088](../../src/roadmap/phase-9/M-0088.md)), see [decision 0044](../../decisions/0044-catalogue-open-retry-notice.md) |
 | **Status** | in progress on `agent/iss-131-retry` (implemented, awaiting the coordinator's gate and merge) |
 
 ## Problem
@@ -19,7 +19,7 @@ The driver profile now falls back to a walk of `Humans/` (commit `63c3d28c`), bu
 
 ## Decision and approach
 
-Decision [0042](../../decisions/0042-catalogue-open-retry-notice.md):
+Decision [0044](../../decisions/0044-catalogue-open-retry-notice.md):
 
 1. A locked open (SQLite `DatabaseBusy` or `DatabaseLocked` only) is retried: 2 attempts, 1 s backoff, each with rusqlite's 5 s busy wait. Worst case about 11 s. Constants `CATALOGUE_OPEN_ATTEMPTS` and `CATALOGUE_OPEN_RETRY_BACKOFF` in `crates/opts-catalogue-service/src/open_retry.rs`.
 2. Other open errors return at once.
