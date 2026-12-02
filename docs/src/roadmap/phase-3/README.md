@@ -19,21 +19,21 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 
 *Goal: Bridge the gap between `opts-core` data and Bevy's ECS and rendering pipeline.*
 
-- [x] **📥 Bevy Asset Loaders & Mesh Bridge** — [M-0018](M-0018.md)
+- [x] **📥 Bevy Asset Loaders & Mesh Bridge** — [M-0018](M-0018.md) (`662ff481`)
   - [x] Implement custom `AssetLoader` for `.o3d` files.
   - [x] Implement custom `AssetLoader` for `.x` files (discovered in M-0016).
   - [x] Implement custom `AssetLoader` for `.sco` and `.sli` files (`OptsSceneryPlugin`).
   - [x] Register the loaders with the `AssetServer` via `OptsMeshPlugin` and `OptsSceneryPlugin`.
   - [x] Mesh Conversion Bridge: convert `opts_core::formats::o3d::O3d` and `XMesh` to Bevy `Mesh` primitives with left-to-right handed coordinate conversion ($Z \to -Z$, winding inversion).
-- [x] **🔄 Coordinate Conversion Systems** — [M-0020](M-0020.md)
+- [x] **🔄 Coordinate Conversion Systems** — [M-0020](M-0020.md) (`14e9d431`)
   - [x] Write systems to convert OMSI Z-up coordinates to Bevy Y-up coordinates.
   - [x] Implement camera preset projection bridge for vehicle view definitions (`[add_camera_driver]`, etc.) (`camera_preset_to_bevy_transform`) (M-0020)
-- [x] **🌟 Rendering OMSI Assets & Material Bridge** — [M-0019](M-0019.md)
+- [x] **🌟 Rendering OMSI Assets & Material Bridge** — [M-0019](M-0019.md) (`ba0339e8`)
   - [x] Implement texture format sniffing and decoding for `.dds`, `.bmp`, `.tga`, `.png`, `.jpg`.
   - [x] Implement custom `AssetLoader` for `.dds` textures in `opts-bevy`.
   - [x] Create Bevy `StandardMaterial` assets from parsed OMSI `Material` and `XMaterial` properties.
   - [x] Spawn parsed `.sco` objects as Bevy entities with `Mesh` and `Transform` components (`spawn_scenery_object`).
-- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](M-0021.md)
+- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](M-0021.md) (`0d621422`)
   - [x] Implement token architecture (`theme/`, `tokens/`) with WCAG 2.1 AA luminance contrast verification.
   - [x] Implement layout builders: `StackBuilder`, `RowBuilder`, `GridBuilder`.
   - [x] Implement Tier 1 components: `Button`, `Label`, `Icon`, `Card`, `Divider`, `TextField`, `Checkbox`, `Switch`, `Radio`.

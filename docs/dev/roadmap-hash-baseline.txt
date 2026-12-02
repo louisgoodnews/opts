@@ -8,12 +8,10 @@ ROADMAP.md	- [x] **⬆️ Engine Upgrade** — [M-0044](docs/src/roadmap/phase-5
 ROADMAP.md	- [x] **🌀 Tile Streaming Performance** — [M-0089](docs/src/roadmap/phase-4/M-0089.md)
 ROADMAP.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](docs/src/formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 ROADMAP.md	- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](docs/src/roadmap/phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
-ROADMAP.md	- [x] **🌟 Rendering OMSI Assets & Material Bridge** — [M-0019](docs/src/roadmap/phase-3/M-0019.md)
 ROADMAP.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](docs/src/roadmap/phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 ROADMAP.md	- [x] **🎓 Tutorials & Examples**
 ROADMAP.md	- [x] **🎛️ Remote Control & Live Editing** — [M-0043](docs/src/roadmap/phase-5/M-0043.md)
 ROADMAP.md	- [x] **🎥 Viewpoint Editor** — [M-0084](docs/src/roadmap/phase-4/M-0084.md) — ✅ done 2026-10-29
-ROADMAP.md	- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](docs/src/roadmap/phase-3/M-0021.md)
 ROADMAP.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 ROADMAP.md	- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
@@ -22,12 +20,10 @@ ROADMAP.md	- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](docs/sr
 ROADMAP.md	- [x] **📐 Coordinate Systems & Math**
 ROADMAP.md	- [x] **📖 Core Documentation**
 ROADMAP.md	- [x] **📚 Format specification milestones** — [M-0001](docs/src/roadmap/phase-1/M-0001.md), [M-0002](docs/src/roadmap/phase-1/M-0002.md), [M-0003](docs/src/roadmap/phase-1/M-0003.md) and [M-0005](docs/src/roadmap/phase-1/M-0005.md) are complete
-ROADMAP.md	- [x] **📥 Bevy Asset Loaders & Mesh Bridge** — [M-0018](docs/src/roadmap/phase-3/M-0018.md)
 ROADMAP.md	- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](docs/src/roadmap/phase-4/M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed.
 ROADMAP.md	- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](docs/src/roadmap/phase-13/M-0133.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
 ROADMAP.md	- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](docs/src/roadmap/phase-999/M-0126.md) — ✅ done 2026-10-19
-ROADMAP.md	- [x] **🔄 Coordinate Conversion Systems** — [M-0020](docs/src/roadmap/phase-3/M-0020.md)
 ROADMAP.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](docs/src/formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](docs/src/formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
 ROADMAP.md	- [x] **🔎 Scene Trace** — [M-0087](docs/src/roadmap/phase-5/M-0087.md)
 ROADMAP.md	- [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](docs/src/roadmap/phase-9/M-0086.md)
@@ -71,12 +67,10 @@ docs/src/roadmap/README.md	- [x] **⬆️ Engine Upgrade** — [M-0044](phase-5/
 docs/src/roadmap/README.md	- [x] **🌀 Tile Streaming Performance** — [M-0089](phase-4/M-0089.md)
 docs/src/roadmap/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 docs/src/roadmap/README.md	- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
-docs/src/roadmap/README.md	- [x] **🌟 Rendering OMSI Assets & Material Bridge** — [M-0019](phase-3/M-0019.md)
 docs/src/roadmap/README.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/README.md	- [x] **🎛️ Remote Control & Live Editing** — [M-0043](phase-5/M-0043.md)
 docs/src/roadmap/README.md	- [x] **🎥 Viewpoint Editor** — [M-0084](phase-4/M-0084.md) — ✅ done 2026-10-29
-docs/src/roadmap/README.md	- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](phase-3/M-0021.md)
 docs/src/roadmap/README.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](phase-13/M-0132.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 docs/src/roadmap/README.md	- [x] **📋 Milestone file** — [M-0000](phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
@@ -85,12 +79,10 @@ docs/src/roadmap/README.md	- [x] **📏 Structure Audit Tool and Baseline** — 
 docs/src/roadmap/README.md	- [x] **📐 Coordinate Systems & Math**
 docs/src/roadmap/README.md	- [x] **📖 Core Documentation**
 docs/src/roadmap/README.md	- [x] **📚 Format specification milestones** — [M-0001](phase-1/M-0001.md), [M-0002](phase-1/M-0002.md), [M-0003](phase-1/M-0003.md) and [M-0005](phase-1/M-0005.md) are complete
-docs/src/roadmap/README.md	- [x] **📥 Bevy Asset Loaders & Mesh Bridge** — [M-0018](phase-3/M-0018.md)
 docs/src/roadmap/README.md	- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](phase-4/M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed.
 docs/src/roadmap/README.md	- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](phase-13/M-0133.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
 docs/src/roadmap/README.md	- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](phase-999/M-0126.md) — ✅ done 2026-10-19
-docs/src/roadmap/README.md	- [x] **🔄 Coordinate Conversion Systems** — [M-0020](phase-3/M-0020.md)
 docs/src/roadmap/README.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](../formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](../formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
 docs/src/roadmap/README.md	- [x] **🔎 Scene Trace** — [M-0087](phase-5/M-0087.md)
 docs/src/roadmap/README.md	- [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](phase-9/M-0086.md)
@@ -536,11 +528,7 @@ docs/src/roadmap/phase-3/M-0021.md	- [x] Layout builders (`layout/`): `StackBuil
 docs/src/roadmap/phase-3/M-0021.md	- [x] Runnable examples: `examples/gallery.rs`, `examples/buttons_and_text.rs`, `examples/layout_demo.rs`.
 docs/src/roadmap/phase-3/M-0021.md	- [x] Selection controls: `CheckboxBuilder`, `SwitchBuilder`, `RadioBuilder`.
 docs/src/roadmap/phase-3/M-0021.md	- [x] Theme & Token system (`theme/`, `tokens/`): full M3 scale definitions with WCAG 2.1 AA mathematical verification ($\ge 4.5:1$).
-docs/src/roadmap/phase-3/README.md	- [x] **🌟 Rendering OMSI Assets & Material Bridge** — [M-0019](M-0019.md)
 docs/src/roadmap/phase-3/README.md	- [x] **🎓 Tutorials & Examples**
-docs/src/roadmap/phase-3/README.md	- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](M-0021.md)
-docs/src/roadmap/phase-3/README.md	- [x] **📥 Bevy Asset Loaders & Mesh Bridge** — [M-0018](M-0018.md)
-docs/src/roadmap/phase-3/README.md	- [x] **🔄 Coordinate Conversion Systems** — [M-0020](M-0020.md)
 docs/src/roadmap/phase-4/M-0022.md	- [x] Assemble `VehicleSimulation` controller in `crates/opts-sim/src/vehicle/mod.rs` and export in `lib.rs`.
 docs/src/roadmap/phase-4/M-0022.md	- [x] Author `docs/crates/opts-sim.md` and `docs/crates/opts-sim/README.md`.
 docs/src/roadmap/phase-4/M-0022.md	- [x] Author `docs/src/simulation/vehicle_physics.md` covering vehicle dynamics math and algorithms.
