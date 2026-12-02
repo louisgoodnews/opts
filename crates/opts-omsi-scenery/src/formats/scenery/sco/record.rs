@@ -25,8 +25,8 @@ pub struct SceneryObject {
     /// Bus stop marker (`[busstop]`): the object is a bus stop; its position and heading are
     /// where the bus stops (the generic `bus_stop.sco` is such a marker, hidden in the game).
     pub bus_stop: bool,
-    /// Depot marker (`[depot]`): the object is a depot place, where a bus can wash and tank. The
-    /// placed objects with this flag are the depot places of the map (`docs/decisions/0013`).
+    /// Depot marker (`[depot]`): the object may be a depot place, where a bus can wash and tank.
+    /// [`SceneryObject::is_depot_place`] is the filtered test (`docs/decisions/0013`, `0031`).
     pub depot: bool,
     /// Vehicle-style model config (`[model]`, e.g. `model\model_parked.cfg`) of a parked/static
     /// vehicle object.

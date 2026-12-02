@@ -14,6 +14,7 @@ use crate::formats::text::{decode_bytes, parse_float, scan_blocks, OmsiBlock};
 use crate::formats::vehicles::model::{parse_newanim, ModelAnim};
 
 mod data;
+mod depot;
 mod material;
 mod meshes;
 mod object;
