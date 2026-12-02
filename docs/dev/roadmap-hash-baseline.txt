@@ -1,6 +1,5 @@
 # Roadmap hash baseline (ISS-129, decision 0032): checked roadmap lines with no commit hash
 # git resolves. Shrink only: `python3 scripts/roadmap_audit.py --write-roadmap-baseline`.
-ROADMAP.md	- [x] **⏳ Loading Screen Vehicle** — [M-0076](docs/src/roadmap/phase-9/M-0076.md)
 ROADMAP.md	- [x] **⚖️ Project Governance**
 ROADMAP.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](docs/src/roadmap/phase-999/M-0127.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](docs/src/formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
@@ -9,7 +8,6 @@ ROADMAP.md	- [x] **🎓 Tutorials & Examples**
 ROADMAP.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 ROADMAP.md	- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
-ROADMAP.md	- [x] **📍 HUD Place Label** — [M-0075](docs/src/roadmap/phase-9/M-0075.md)
 ROADMAP.md	- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](docs/src/roadmap/phase-999/M-0125.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📐 Coordinate Systems & Math**
 ROADMAP.md	- [x] **📖 Core Documentation**
@@ -19,17 +17,11 @@ ROADMAP.md	- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](do
 ROADMAP.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
 ROADMAP.md	- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](docs/src/roadmap/phase-999/M-0126.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](docs/src/formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](docs/src/formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
-ROADMAP.md	- [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](docs/src/roadmap/phase-9/M-0086.md)
 ROADMAP.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*
-ROADMAP.md	- [x] **🕗 Start Time Defaults from the Map** — [M-0070](docs/src/roadmap/phase-9/M-0070.md)
 ROADMAP.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](docs/src/formats/gap-analysis.md) (all complete 2026-10-04)
 ROADMAP.md	- [x] **🖼️ Texture Formats** — drafted
-ROADMAP.md	- [x] **🗺️ HUD Layout Rework** — [M-0071](docs/src/roadmap/phase-9/M-0071.md)
 ROADMAP.md	- [x] **🗺️ Map & Scenario Files** — drafted
-ROADMAP.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](docs/src/roadmap/phase-9/M-0130.md)
 ROADMAP.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](docs/src/roadmap/phase-2/M-0015.md)
-ROADMAP.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](docs/src/roadmap/phase-9/M-0145.md)
-ROADMAP.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](docs/src/roadmap/phase-9/M-0088.md)
 ROADMAP.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](docs/src/roadmap/phase-999/M-0129.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 ROADMAP.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](docs/src/roadmap/phase-999/M-0128.md) — ✅ done 2026-10-19
@@ -46,7 +38,6 @@ ROADMAP.md	- [x] Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts
 ROADMAP.md	- [x] Set a real date in ADR-0002 (`2026-10-04`) (M-0007 / freeze pass)
 ROADMAP.md	- [x] Tick the Phase 0 items that exist on disk (ADR-0001/0002, GitHub workflows) or document why they stay open (M-0006) — done in M-0007
 ROADMAP.md	- [x] Write the 36 chapters that `SUMMARY.md` lists as mdBook *draft chapters* — reconciled in freeze pass: 9 stubs created in Architecture/Contributing, 5 unwritten sections commented out (2026-10-06)
-docs/src/roadmap/README.md	- [x] **⏳ Loading Screen Vehicle** — [M-0076](phase-9/M-0076.md)
 docs/src/roadmap/README.md	- [x] **⚖️ Project Governance**
 docs/src/roadmap/README.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](phase-999/M-0127.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
@@ -55,7 +46,6 @@ docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/README.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](phase-13/M-0132.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 docs/src/roadmap/README.md	- [x] **📋 Milestone file** — [M-0000](phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
-docs/src/roadmap/README.md	- [x] **📍 HUD Place Label** — [M-0075](phase-9/M-0075.md)
 docs/src/roadmap/README.md	- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](phase-999/M-0125.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📐 Coordinate Systems & Math**
 docs/src/roadmap/README.md	- [x] **📖 Core Documentation**
@@ -65,17 +55,11 @@ docs/src/roadmap/README.md	- [x] **📦 Move the OMSI Parsers into `opts-omsi`**
 docs/src/roadmap/README.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
 docs/src/roadmap/README.md	- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](phase-999/M-0126.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](../formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](../formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
-docs/src/roadmap/README.md	- [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](phase-9/M-0086.md)
 docs/src/roadmap/README.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*
-docs/src/roadmap/README.md	- [x] **🕗 Start Time Defaults from the Map** — [M-0070](phase-9/M-0070.md)
 docs/src/roadmap/README.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](../formats/gap-analysis.md) (all complete 2026-10-04)
 docs/src/roadmap/README.md	- [x] **🖼️ Texture Formats** — drafted
-docs/src/roadmap/README.md	- [x] **🗺️ HUD Layout Rework** — [M-0071](phase-9/M-0071.md)
 docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
-docs/src/roadmap/README.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](phase-9/M-0130.md)
 docs/src/roadmap/README.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](phase-2/M-0015.md)
-docs/src/roadmap/README.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](phase-9/M-0145.md)
-docs/src/roadmap/README.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](phase-9/M-0088.md)
 docs/src/roadmap/README.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](phase-999/M-0129.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 docs/src/roadmap/README.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](phase-999/M-0128.md) — ✅ done 2026-10-19
@@ -940,14 +924,6 @@ docs/src/roadmap/phase-9/M-0145.md	- [x] Berlin-Spandau, MAN NG272, Saturday 31 
 docs/src/roadmap/phase-9/M-0145.md	- [x] Tests: runs offered by window, weekday and `[userallowed]`, a run after midnight, the short day names of tours, the step skipped without runs, `parse_trip`.
 docs/src/roadmap/phase-9/M-0145.md	- [x] Without runs (another time, a tram, *Drive without a vehicle*) the wizard has its four steps as before.
 docs/src/roadmap/phase-9/M-0145.md	- [x] `scene.load_map {trip: "92:6:10"}` on Friday 30 December 1994 12:00 starts the articulated bus at Freudstr. with its front at the stop sign, the board shows `92 HEERSTR. / STADTGRENZE`, the mini map the route.
-docs/src/roadmap/phase-9/README.md	- [x] **⏳ Loading Screen Vehicle** — [M-0076](M-0076.md)
-docs/src/roadmap/phase-9/README.md	- [x] **📍 HUD Place Label** — [M-0075](M-0075.md)
-docs/src/roadmap/phase-9/README.md	- [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](M-0086.md)
-docs/src/roadmap/phase-9/README.md	- [x] **🕗 Start Time Defaults from the Map** — [M-0070](M-0070.md)
-docs/src/roadmap/phase-9/README.md	- [x] **🗺️ HUD Layout Rework** — [M-0071](M-0071.md)
-docs/src/roadmap/phase-9/README.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](M-0130.md)
-docs/src/roadmap/phase-9/README.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](M-0145.md)
-docs/src/roadmap/phase-9/README.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](M-0088.md)
 docs/src/roadmap/phase-999/M-0125.md	- [x] Function sizing: a brace-matching scan for `fn` items including those in `impl` and `mod tests`; the blind spots (macros, closures) listed.
 docs/src/roadmap/phase-999/M-0125.md	- [x] Tests: the script on a fixture tree (a 600-line file, a 100-line function, a single-file module) reports exactly these; `check` fails when a known file grows and passes when one shrinks.
 docs/src/roadmap/phase-999/M-0125.md	- [x] The measurement rules written into the script header: what counts as code, comments, blanks; which files are excluded as generated or fixture, and how they are marked.
