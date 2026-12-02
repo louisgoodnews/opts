@@ -5,7 +5,7 @@
 | **Issue** | ISS-129 (split from [ISS-025](ISS-025-roadmap-hash-check.md), scope decision 2026-11-30) |
 | **Severity** | minor (records) |
 | **Milestone** | none: a records and tooling question for the owner |
-| **Status** | open. Step 1 of [decision 0032](../../decisions/0032-roadmap-hash-ratchet.md) done in `ee3a8ddf`; the extension of `09300cc8` stays unmerged. |
+| **Status** | done (2026-12-02): the baseline is zero (decisions [0036](../../decisions/0036-roadmap-baseline-categories.md) and [0038](../../decisions/0038-roadmap-baseline-remaining-27.md)). The extension of `09300cc8` stays unmerged. |
 
 ## Problem
 
@@ -61,3 +61,4 @@ Whichever is chosen, a known-exceptions file of this size is not the way to do i
 - Step 6, phase 15 (2026-12-02): id-less milestone lines of this phase cite a file-level hash (the milestone's completion commit, else the freeze or the crate-separation commit where none names the milestone; counts: phase 15 {'named': 37}). Baseline 117 -> 80.
 - Step 6, phase 999 (2026-12-02): id-less milestone lines of this phase cite a file-level hash (the milestone's completion commit, else the freeze or the crate-separation commit where none names the milestone; counts: phase 999 {'named': 17}). Baseline 80 -> 63.
 - Step 6, phase 0 and 1 index lines (2026-12-02): the 12 index items of phases 0 and 1 (ROADMAP and the book copy, phase-0 and phase-1 READMEs) have no commit by subject (keyword search of the log), so they are notes. The Milestone file, Format specification and Move OMSI rows stay checklist lines (roadmap_audit R01). Baseline 63 -> 27 (remaining: M-0032, M-0070, M-0081, M-0128 milestone rows, no completion commit; index Tutorials row, phase 3; both out of the phase 0/1 review).
+- Step 7 (2026-12-02, decision 0038, branch agent/roadmap-038): the last 27 unhashed lines closed. 8 R01 rows take the file-level freeze hash `9d8771ad` (label `(file: ...)`); 3 Tutorials & Examples index rows and 16 milestone rows (M-0032, M-0070, M-0081, M-0128) with no completion commit become notes. Baseline 27 -> 0. Commit hash: see the BOARD line.

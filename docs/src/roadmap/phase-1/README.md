@@ -68,5 +68,5 @@ Note: **📐 Coordinate Systems & Math**
   - [x] Add the missing index pages referenced by `SUMMARY.md` (`formats/overview.md`, `formats/text/README.md`, `formats/binary/README.md`) — done in M-0007.
   - [ ] Confirm the drafts' provenance sections against [ADR-0002](../../adr/0002-clean-room-policy.md) (clean-room policy).
 - [ ] **📚 Only shallowly covered:** `.osn` field meanings (only the `[time]` block is specified and read, M-0070), the purpose of `.rra`/`.surf`/`.prt` caches, and vehicle `.dsc` fragments. Tool files (`.pdn`, `.sfk`, `.blend`, …) and `.dll` plug-ins are intentionally not specified.
-- [x] **📚 Format specification milestones** — [M-0001](M-0001.md), [M-0002](M-0002.md), [M-0003](M-0003.md) and [M-0005](M-0005.md) are complete
+- [x] **📚 Format specification milestones** — [M-0001](M-0001.md), [M-0002](M-0002.md), [M-0003](M-0003.md) and [M-0005](M-0005.md) are complete (file: `9d8771ad`)
 - [ ] **🚏 Transit data specifications** — [M-0004](M-0004.md) (in progress; only the low-priority GTFS notes are open; timetable fields now measured in `formats/text/timetable.md`, M-0099)

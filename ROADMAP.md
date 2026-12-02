@@ -59,7 +59,7 @@ Note: **⚖️ Project Governance**
 Note: **📖 Core Documentation**
   - [x] Write `docs/src/introduction.md` and `docs/src/vision.md`.
   - [X] Write `docs/src/glossary.md` (OMSI terms, Bevy terms, transit terminology).
-- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
+- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live) (file: `9d8771ad`)
 
 ---
 
@@ -105,7 +105,7 @@ Note: **📐 Coordinate Systems & Math**
   - [x] Add the missing index pages referenced by `SUMMARY.md` (`formats/overview.md`, `formats/text/README.md`, `formats/binary/README.md`) — done in M-0007.
   - [ ] Confirm the drafts' provenance sections against [ADR-0002](docs/src/adr/0002-clean-room-policy.md) (clean-room policy).
 - [ ] **📚 Only shallowly covered:** `.osn` field meanings (only the `[time]` block is specified and read, M-0070), the purpose of `.rra`/`.surf`/`.prt` caches, and vehicle `.dsc` fragments. Tool files (`.pdn`, `.sfk`, `.blend`, …) and `.dll` plug-ins are intentionally not specified.
-- [x] **📚 Format specification milestones** — [M-0001](docs/src/roadmap/phase-1/M-0001.md), [M-0002](docs/src/roadmap/phase-1/M-0002.md), [M-0003](docs/src/roadmap/phase-1/M-0003.md) and [M-0005](docs/src/roadmap/phase-1/M-0005.md) are complete
+- [x] **📚 Format specification milestones** — [M-0001](docs/src/roadmap/phase-1/M-0001.md), [M-0002](docs/src/roadmap/phase-1/M-0002.md), [M-0003](docs/src/roadmap/phase-1/M-0003.md) and [M-0005](docs/src/roadmap/phase-1/M-0005.md) are complete (file: `9d8771ad`)
 - [ ] **🚏 Transit data specifications** — [M-0004](docs/src/roadmap/phase-1/M-0004.md) (in progress; only the low-priority GTFS notes are open; timetable fields now measured in `formats/text/timetable.md`, M-0099)
 
 ---
@@ -161,7 +161,7 @@ Note: **📐 Coordinate Systems & Math**
   - [x] Implement advanced components: `Combobox`, `Notebook`, `Toast`, `Toplevel`, `Treeview`, `DateSelect`, `DateTimeSelect`.
   - [x] Implement interaction & focus navigation system (`Focusable`, `FocusEvent`, `FocusPlugin`).
   - [x] Build comprehensive interactive gallery application (`examples/gallery.rs`).
-- [x] **🎓 Tutorials & Examples**
+Note: **🎓 Tutorials & Examples**
   - [x] Write `docs/src/tutorials/first-sco.md`: "Loading a single OMSI scenery object in Bevy."
   - [x] Write `docs/src/tutorials/first-bus.md`: "Loading a full OMSI bus model with textures."
   - [x] Create runnable `examples/` in the `opts-bevy` crate matching the tutorials (`load_sco.rs`, `load_bus.rs`).
@@ -463,7 +463,7 @@ Note: **📐 Coordinate Systems & Math**
   - [x] Audit of `opts-core` (math, parsers, OMSI data, domain model), three crate-graph options with a recommendation, dependency lists, importer location; checkpoint 1.
 - [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] Scaffolding, workspace members, shared domain types moved with `git mv`, `opts-core` re-exports.
-- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](docs/src/roadmap/phase-13/M-0133.md) — ✅ done 2026-10-19
+- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](docs/src/roadmap/phase-13/M-0133.md) — ✅ done 2026-10-19 (file: `9d8771ad`)
   - [x] Format modules moved, corpus tests identical, no engine crate depends on `opts-omsi`.
 - [x] **📚 Native Model, Importer, Workspace Wiring and Documentation** — [M-0134](docs/src/roadmap/phase-13/M-0134.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] `opts-model` stubs, importer, workspace updated, ADR-0014 accepted, crate graph and CONTRIBUTING updated, merge `--no-ff`.
