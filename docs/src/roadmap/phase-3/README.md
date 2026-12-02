@@ -40,7 +40,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
   - [x] Implement advanced components: `Combobox`, `Notebook`, `Toast`, `Toplevel`, `Treeview`, `DateSelect`, `DateTimeSelect`.
   - [x] Implement interaction & focus navigation system (`Focusable`, `FocusEvent`, `FocusPlugin`).
   - [x] Build comprehensive interactive gallery application (`examples/gallery.rs`).
-- [x] **🎓 Tutorials & Examples**
+Note: **🎓 Tutorials & Examples**
   - [x] Write `docs/src/tutorials/first-sco.md`: "Loading a single OMSI scenery object in Bevy."
   - [x] Write `docs/src/tutorials/first-bus.md`: "Loading a full OMSI bus model with textures."
   - [x] Create runnable `examples/` in the `opts-bevy` crate matching the tutorials (`load_sco.rs`, `load_bus.rs`).

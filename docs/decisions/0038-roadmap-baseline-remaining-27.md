@@ -23,4 +23,5 @@ Decision 0036 took the unhashed roadmap baseline from 946 to 27 lines (`3f17aa31
 After these changes the baseline is zero and ISS-129 can close. The only hashes that rest on a file-level proxy are the 8 R01 rows, and their line labels say so. If a later review finds a completion commit for M-0032, M-0070, M-0081 or M-0128, the note can take that hash and the milestone's status can move to done in the same change.
 
 ## Notes
-- Implementation is pending on `agent/roadmap-038`: the 16 milestone rows and 3 tutorial rows become notes; the 8 R01 rows gain the `9d8771ad` label; the baseline file is shrunk with `--write-roadmap-baseline`; ROADMAP.md is regenerated into the book copy with `gen_roadmap_copy.py`. Then `roadmap_audit.py --check`, `test_roadmap_audit.py` and `check_links.py` must pass, and ISS-129 closes.
+- Implemented on `agent/roadmap-038` (2026-12-02): see the ISS-129 step 7 note for the commit; the baseline is zero.
+- Implementation was pending on `agent/roadmap-038`: the 16 milestone rows and 3 tutorial rows become notes; the 8 R01 rows gain the `9d8771ad` label; the baseline file is shrunk with `--write-roadmap-baseline`; ROADMAP.md is regenerated into the book copy with `gen_roadmap_copy.py`. Then `roadmap_audit.py --check`, `test_roadmap_audit.py` and `check_links.py` must pass, and ISS-129 closes.

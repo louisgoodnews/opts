@@ -35,4 +35,4 @@ Note: **⚖️ Project Governance**
 Note: **📖 Core Documentation**
   - [x] Write `docs/src/introduction.md` and `docs/src/vision.md`.
   - [X] Write `docs/src/glossary.md` (OMSI terms, Bevy terms, transit terminology).
-- [x] **📋 Milestone file** — [M-0000](M-0000.md) (🟢 complete 2026-10-25: Pages live)
+- [x] **📋 Milestone file** — [M-0000](M-0000.md) (🟢 complete 2026-10-25: Pages live) (file: `9d8771ad`)
