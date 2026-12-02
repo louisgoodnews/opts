@@ -5500,6 +5500,8 @@ dependencies = [
  "opts-repaints",
  "opts-settings-io",
  "opts-steam",
+ "rusqlite",
+ "tempfile",
 ]
 
 [[package]]

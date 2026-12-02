@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use opts_bevy::bevy::prelude::*;
-use opts_catalogue::{Catalogue, Staleness};
+use opts_catalogue::Staleness;
 use opts_gui::components::toast::ToastBuilder;
 
 use opts_app_args::AppArgs;
@@ -14,8 +14,8 @@ use opts_new_game_types::types::{GameCatalogue, NewGameSetup};
 use opts_steam::omsi_root::locate_omsi_root;
 
 use super::{
-    catalogue_db_path, load_menu_lists, reconcile_selection, spawn_discovery, CatalogueService,
-    DiscoveryStatus,
+    catalogue_db_path, load_menu_lists, open_catalogue_with_retry, reconcile_selection,
+    spawn_discovery, CatalogueService, DiscoveryStatus,
 };
 
 /// Startup: open the catalogue, fill the menus from it, and start discovery if it is stale.
@@ -44,10 +44,18 @@ pub fn start_catalogue_service(
         warn!("no config directory available; catalogue disabled");
         return;
     };
-    let catalogue = match Catalogue::open(&db_path) {
+    let catalogue = match open_catalogue_with_retry(&db_path) {
         Ok(c) => Arc::new(c),
         Err(e) => {
-            error!("cannot open catalogue database {}: {e}", db_path.display());
+            error!(
+                path = %db_path.display(),
+                "cannot open catalogue database after retries; menus stay empty this session: {e}"
+            );
+            ToastBuilder::new(
+                "The OMSI catalogue is in use by another process; the menus stay empty this session.",
+            )
+            .with_duration(8.0)
+            .spawn(&mut commands);
             return;
         }
     };
