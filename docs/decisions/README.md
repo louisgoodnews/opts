@@ -56,3 +56,4 @@ file stays, with its status updated and a link to the new one).
 | [0028](0028-m0156-change-rule.md) | 2026-12-01 | M-0156 uses an OPTS tender and change rule until the OMSI rule is known | decided |
 | [0029](0029-m0159-voice-rule.md) | 2026-12-01 | The greeting clip is the lowest hello of the first voice folder; a tone cue otherwise | decided |
 | [0030](0030-opts-gui-test-support-feature.md) | 2026-12-02 | opts-gui's test helpers move behind a test-support feature, not into a new crate | decided |
+| [0031](0031-depot-filter-onlyeditor-and-crossings.md) | 2026-12-02 | The depot-place filter drops editor-only dummies and crossing objects | decided |
