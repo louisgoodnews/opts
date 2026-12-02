@@ -21,3 +21,6 @@ After step 2 (decision 0032), 946 checked roadmap lines have no resolvable commi
 
 ## Consequences
 Per-line evidence is weaker for sub-items and id-less lines; the label says so. The baseline shrinks to zero only when every category above is closed; then ISS-129 closes.
+
+## Notes
+- Step 1 (2026-12-02, branch agent/roadmap-036): own-id and multi-id sub-items backfilled (M-0063 `7a864214`, M-0102 `4f9ed6a7`, M-0120 `55e3803c`, M-0023/M-0037 `3405f4fe`). Baseline 946 -> 940 unhashed lines.
