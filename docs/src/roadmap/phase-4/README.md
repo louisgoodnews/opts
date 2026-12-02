@@ -33,7 +33,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 - [M-0096 — Script Rig, Input Table and Callback Safety Net](M-0096.md) — 🟢 Complete 2026-10-18, 🔴 critical
 - [M-0097 — Script Physics Contract: Torque, Brakes and Wheels](M-0097.md) — 🟡 Implemented 2026-10-18, units from the scripts 2026-10-19, SD200 acceleration range open, 🔴 critical
 - [M-0098 — Consist Script State: Per-Part Engines, Script Share and Control Cables](M-0098.md) — ✅ Done 2026-10-21
-- [M-0099 — Route, Timetable and IBIS Data Layer](M-0099.md) — 🟢 done 2026-10-19
+- [M-0099 — Route, Timetable and IBIS Data Layer](M-0099.md) — 🟢 done 2026-10-19; bus-stop display from the timetable 2026-12-02 (`f16375bc`)
 - [M-0100 — Script Textures: Canvas, Fonts and the `ST*` API](M-0100.md) — 🟡 Partly built; glyph text 2026-10-21; NG272 and HH109 destination boards show 2026-10-26
 - [M-0101 — Doors, Passengers, Tickets and Cash](M-0101.md) — 🟡 First slice 2026-10-21; free drive boarded nobody until 2026-11-22 (ISS-036, [M-0152](../phase-16/M-0152.md), done on `agent/free-drive`)
 - [M-0146 — Interior Rattling: the Road Shakes the Bus](M-0146.md) — ✅ Implemented 2026-10-26 (project lead's request): `A_Trans_Z`, `.surf` height maps and surface types under every wheel
@@ -97,6 +97,6 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 - [x] **🌀 Tile Streaming Performance** — [M-0089](M-0089.md) (`48720cb7`)
   - [x] Measure where the frame time goes at tile borders, rank and implement the improvements (R-32, R-36). (complete 2026-10-18: no frame above 50 ms, worst 36.9 ms on Berlin-Spandau)
 - [x] **🚌 Script rig and callback safety net** — [M-0096](M-0096.md) (`037cfb04`)
-- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](M-0099.md) (`318b2fbd`)
+- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](M-0099.md) (`318b2fbd`); the bus-stop display shows the next departures from the timetable (`f16375bc`, decision 0037; the display on screen is open for a game run)
 - [x] **🚌 Consist script state: part engines, script share and control cables** — [M-0098](M-0098.md) (`23916c4c`)
 - [~] **🚌 Script chain and course geometry** (proposed 2026-10-14; M-0097 implemented, M-0100/M-0101/M-0102 first slices, M-0103 started through M-0112 (2026-11-26 code check: near-vehicle scripts wired as a cap on car following; the kinematic model is a census check; open: gate tests, scheduled listed vehicles, inert .ovh entries, in-game criteria), M-0105 code written 2026-11-26 (deliverables 3 to 5, 6 partial; not compiled or tested)) — [M-0097](M-0097.md) physics contract, [M-0100](M-0100.md) script textures, [M-0101](M-0101.md) doors, passengers, tickets and cash, [M-0102](M-0102.md) sound events and force feedback, [M-0103](M-0103.md) AI scripts near the player, [M-0105](M-0105.md) course geometry (research)
