@@ -38,3 +38,4 @@ Whichever is chosen, a known-exceptions file of this size is not the way to do i
 
 - The owner chooses one of the options above, recorded here and on the board.
 - If option 2 or 3 is chosen: `python3 scripts/roadmap_audit.py --check` passes with the new codes, and any exception is explained per line in `docs/dev/roadmap-audit-known.txt`.
+- Step 2 progress (2026-12-02): baseline 1,079 -> 946 unhashed lines after the per-phase backfill of decision 0032 (eleven commits, `73e399b9` to `9c045f03`). Remaining lines are for step 3 (the coordinator's per-phase decision).
