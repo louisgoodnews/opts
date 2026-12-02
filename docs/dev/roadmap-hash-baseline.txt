@@ -208,56 +208,6 @@ docs/src/roadmap/phase-15/M-0151.md	- [x] B9 `opts-traffic` (24 entries), with i
 docs/src/roadmap/phase-15/M-0151.md	- [x] G1 `./scripts/local-ci.sh` passes after each batch, and once more on the final tree.
 docs/src/roadmap/phase-15/M-0151.md	- [x] R1 After every batch, `structure-known.txt` shrinks and `python3 scripts/structure_audit.py check` reports no regression; no entry is added or grown.
 docs/src/roadmap/phase-15/M-0151.md	- [x] R2 `docs/dev/structure-known.txt` is empty and `python3 scripts/structure_audit.py check` reports 0 files over 150 LOC.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Configure `AlphaMode` based on material properties and texture alpha channels.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Define `OptsMaterialPlugin` registering texture loaders and material helpers.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Define strongly typed `TextureLoaderError` wrapping I/O, DDS, and image decoding errors.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Full rustdoc on all public functions, structs, and error types.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Handle extension mismatch transparently via format sniffing.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Headless Bevy integration test loading `.dds` textures via `AssetServer`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Implement `DdsAssetLoader` for `.dds` files implementing `bevy::asset::AssetLoader`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Implement `dds_to_bevy_image(bytes: &[u8]) -> Result<Image, TextureError>` using `ddsfile` / BC block translation.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Implement `image_to_bevy_image(bytes: &[u8]) -> Result<Image, TextureError>` using the `image` crate.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Implement `o3d_material_to_standard_material(mat: &Material, texture_handle: Option<Handle<Image>>) -> StandardMaterial`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Implement `sniff_image_format(bytes: &[u8]) -> ImageFormat` detecting DDS, BMP, PNG, JPEG, and TGA.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Implement `x_material_to_standard_material(mat: &XMaterial, texture_handle: Option<Handle<Image>>) -> StandardMaterial`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Implement unified `load_bevy_image(bytes: &[u8]) -> Result<Image, TextureError>` combining sniffing and decoding.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Map diffuse RGBA, specular/roughness approximation, and emissive RGB.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Re-export public texture and material types in `opts_bevy`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Strict adherence to zero `unsafe` and zero `unwrap()`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Unit tests decoding synthetic BMP, TGA, and PNG buffers into Bevy `Image`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Unit tests decoding synthetic DXT1, DXT5, and uncompressed DDS buffers into Bevy `Image`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Unit tests for format sniffing on valid/mismatched magic bytes.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Unit tests mapping `O3d` and `XMaterial` structs into Bevy `StandardMaterial`.
-docs/src/roadmap/phase-3/M-0019.md	- [x] Update `docs/crates/opts-bevy.md` documenting texture loading and material bridge.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Define `OmsiTransform` component with translation, rotation (Euler), and scale.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Define `OptsCoordsPlugin` registering transformation systems in Bevy `App`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Full rustdoc for all public functions, components, and plugin types.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Headless Bevy integration test spawning entities with `OmsiTransform` and checking resulting `Transform`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Implement `bevy_quat_to_omsi_euler(quat: Quat) -> (f32, f32, f32)`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Implement `bevy_to_omsi_pos(pos: Vec3) -> Vec3`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Implement `omsi_euler_to_bevy_quat(yaw_deg: f32, pitch_deg: f32, roll_deg: f32) -> Quat`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Implement `omsi_to_bevy_pos(pos: Vec3) -> Vec3`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Implement `omsi_to_bevy_transform(pos: Vec3, rot_deg: Vec3, scale: Vec3) -> Transform`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Implement `sync_bevy_to_omsi_transforms` system.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Implement `sync_omsi_to_bevy_transforms` system.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Include `OptsCoordsPlugin` in unified `OptsAssetPlugin` / `OptsPlugins`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Re-export conversion functions and components in `opts_bevy`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Strict adherence to zero `unsafe` and zero `unwrap()`.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Unit tests for cardinal rotations (0°, 90°, 180° yaw/pitch/roll).
-docs/src/roadmap/phase-3/M-0020.md	- [x] Unit tests for positional round-trip conversions ($pos \to bevy \to pos$).
-docs/src/roadmap/phase-3/M-0020.md	- [x] Update `docs/crates/opts-bevy.md` with coordinate conversion reference.
-docs/src/roadmap/phase-3/M-0020.md	- [x] Update `docs/src/architecture/coordinates.md` with resolved vehicle/world coordinate formulas.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Advanced simulation widgets: `ComboboxBuilder`, `NotebookBuilder`, `ToastBuilder`, `ToplevelBuilder`, `TreeviewBuilder`, `DateSelectBuilder`, `DateTimeSelectBuilder`.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Author `docs/src/architecture/gui-design-system.md` covering token architecture, component specs, and integration rules.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Core widgets: `ButtonBuilder`, `LabelBuilder`, `IconBuilder`, `CardBuilder`, `DividerBuilder`, `TextFieldBuilder`.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Crate setup: `Cargo.toml` with strict lints (`#![deny(unsafe_code)]`, etc.) and clean module tree.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Documentation: `docs/crates/opts-gui.md`.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Integrate specification into `docs/src/SUMMARY.md`.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Interaction & focus system: `Focusable`, `FocusEvent`, `FocusPlugin`, semantic widget events.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Layout builders (`layout/`): `StackBuilder`, `RowBuilder`, `GridBuilder`.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Runnable examples: `examples/gallery.rs`, `examples/buttons_and_text.rs`, `examples/layout_demo.rs`.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Selection controls: `CheckboxBuilder`, `SwitchBuilder`, `RadioBuilder`.
-docs/src/roadmap/phase-3/M-0021.md	- [x] Theme & Token system (`theme/`, `tokens/`): full M3 scale definitions with WCAG 2.1 AA mathematical verification ($\ge 4.5:1$).
 docs/src/roadmap/phase-3/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/phase-4/M-0022.md	- [x] Assemble `VehicleSimulation` controller in `crates/opts-sim/src/vehicle/mod.rs` and export in `lib.rs`.
 docs/src/roadmap/phase-4/M-0022.md	- [x] Author `docs/crates/opts-sim.md` and `docs/crates/opts-sim/README.md`.
