@@ -5,7 +5,7 @@
 | **Issue** | ISS-053. Research item RG-12 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0170](../../src/roadmap/phase-18/M-0170.md) Stop-Dependent Fares (proposed 2026-11-22), kept separate from [M-0156](../../src/roadmap/phase-16/M-0156.md) Cash Desk and Change, which is not extended |
-| **Status** | owner decision 2026-11-22: kept separate, milestone M-0170 (not approved to start) |
+| **Status** | in progress 2026-12-02 (M-0170, `agent/m0170-bystops`): first slice `bf4401a4` builds stop-dependent fares by stops; zone fares are not built ([decision 0035](../../decisions/0035-m0170-bystops-only.md)). Open: game run, price-rise claim |
 
 ## Problem
 

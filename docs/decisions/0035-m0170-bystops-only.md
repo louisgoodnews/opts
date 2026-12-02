@@ -20,3 +20,7 @@ Option A. `FareRule::ByZones` and `ZONE_TICKET_INDEX` are removed from any rule 
 
 ## Consequences
 Unknown until a game run: whether OMSI picks the cheapest covering ticket, and whether `max_stations` counts stops or segments. The Busstops.cfg fourth numeric field is unexplained.
+
+## Notes
+- Implemented in `bf4401a4` (`crates/opts-sim-passengers/src/passengers/fare.rs`, `tests/fare.rs`): `fare_for_ride` returns `Result<Fare, FareError>`; `FareRule::ByZones` returns `FareError::ZonesNotBuilt`; `ZONE_TICKET_INDEX`, `COUNT_DAY_TICKETS` and `FareStop.zone` are removed. A day ticket is a `[ticket_2]` with `dayticket` set (`Ticket.day_ticket`); it never prices a single ride.
+- Tests: six in `tests/fare.rs`, all pass on the branch. The first run on the parent code failed on the ByZones assertion (`left: Some(..)`, expected `None`); the ByStops tests already passed there because the rule existed.
