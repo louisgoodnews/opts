@@ -57,23 +57,6 @@ docs/src/roadmap/phase-9/M-0070.md	- [x] Check docs first (`docs/src/formats/map
 docs/src/roadmap/phase-9/M-0070.md	- [x] Map reader exposes `default_start: Option<(date, time)>`; add fields to the catalogue schema if cached.
 docs/src/roadmap/phase-9/M-0070.md	- [x] Tests: map with and without defaults; map switch; user override stays.
 docs/src/roadmap/phase-9/M-0070.md	- [x] Wizard *When*: preselect map default when present, else the device's current local date and time; show the source ("Map default" / "Now") next to the value; changing the map updates the preselection unless the user already edited the fields.
-docs/src/roadmap/phase-999/M-0125.md	- [x] Function sizing: a brace-matching scan for `fn` items including those in `impl` and `mod tests`; the blind spots (macros, closures) listed.
-docs/src/roadmap/phase-999/M-0125.md	- [x] Tests: the script on a fixture tree (a 600-line file, a 100-line function, a single-file module) reports exactly these; `check` fails when a known file grows and passes when one shrinks.
-docs/src/roadmap/phase-999/M-0125.md	- [x] The measurement rules written into the script header: what counts as code, comments, blanks; which files are excluded as generated or fixture, and how they are marked.
-docs/src/roadmap/phase-999/M-0125.md	- [x] `docs/dev/structure-known.txt` seeded from the baseline, each entry with the planned cycle or a justification (a long lookup table, a golden file).
-docs/src/roadmap/phase-999/M-0125.md	- [x] `docs/src/meta/structure-audit-<date>.md`: the baseline (every file over 400 lines, every function over 60, the module and crate tables, the standards violations, the test files) and the five largest of each.
-docs/src/roadmap/phase-999/M-0125.md	- [x] `scripts/local-ci.sh` runs `structure_audit.py check` as a step of its own; `docs/src/contributing/setup.md` and the CI description mention it.
-docs/src/roadmap/phase-999/M-0125.md	- [x] `scripts/structure_audit.py` with sub-commands `report` (writes the Markdown report), `check` (the ratchet, exit 1 on a regression) and `json` (machine readable for the cycle comparison).
-docs/src/roadmap/phase-999/M-0126.md	- [x] Release gate section in `docs/src/contributing/release-process.md` with the checklist and who signs off; the rest of that page stays a stub.
-docs/src/roadmap/phase-999/M-0126.md	- [x] `CONTRIBUTING.md` and `standards.md` notes: the cycle exists, the exception rule for generated code points to the ratchet file.
-docs/src/roadmap/phase-999/M-0126.md	- [x] `CYCLE-TEMPLATE.md`: objective, the audit table before, the batch list with targets and line-count goals, the acceptance criteria, the after table, the reverted refactorings and the reasons, the follow-up list.
-docs/src/roadmap/phase-999/M-0126.md	- [x] `P-1015-refactoring-cycle.md` (the prompt, with inputs, the phases, the checkpoints, the guardrails), added to `docs/dev/prompts/README.md` (Process) and `workflow.md`.
-docs/src/roadmap/phase-999/M-0127.md	- [x] Batch 1: every file of the batch split along its concerns; `git mv` where a file keeps its main concern, the rest as new files; re-exports at the old paths; before and after line counts in each commit message.
-docs/src/roadmap/phase-999/M-0127.md	- [x] Batch 2: the same, one file per commit, with the tests of each file moved with their code.
-docs/src/roadmap/phase-999/M-0127.md	- [x] Every new module has a `//!` document and no `mod.rs` is a bare list of re-exports.
-docs/src/roadmap/phase-999/M-0127.md	- [x] The after table in the cycle milestone notes: files over 500 lines before and after, the largest file, functions over 80 lines (unchanged unless a split exposed one).
-docs/src/roadmap/phase-999/M-0127.md	- [x] The public-API diff (`cargo public-api` or the manual diff) shows no removed items; changed paths listed with how callers keep compiling.
-docs/src/roadmap/phase-999/M-0127.md	- [x] The ratchet file updated: entries removed for the files that now comply.
 docs/src/roadmap/phase-999/M-0128.md	- [x] A per-file plan for batch 3 with the call graph of the public items, the re-export list and the tests to run (several per file), approved before the first move.
 docs/src/roadmap/phase-999/M-0128.md	- [x] After table and batch reports; the ratchet updated.
 docs/src/roadmap/phase-999/M-0128.md	- [x] Batch 3 executed one file per commit; the determinism and golden tests (rig goldens, golden screens, replay tests) run and unchanged.
