@@ -5,7 +5,6 @@ ROADMAP.md	- [x] **⚖️ Project Governance**
 ROADMAP.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](docs/src/roadmap/phase-999/M-0127.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](docs/src/formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 ROADMAP.md	- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](docs/src/roadmap/phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
-ROADMAP.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](docs/src/roadmap/phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 ROADMAP.md	- [x] **🎓 Tutorials & Examples**
 ROADMAP.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
@@ -52,7 +51,6 @@ docs/src/roadmap/README.md	- [x] **⚖️ Project Governance**
 docs/src/roadmap/README.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](phase-999/M-0127.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 docs/src/roadmap/README.md	- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
-docs/src/roadmap/README.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/README.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](phase-13/M-0132.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
@@ -837,7 +835,6 @@ docs/src/roadmap/phase-8/M-0144.md	- [x] The same bend in the shadow and depth p
 docs/src/roadmap/phase-8/M-0144.md	- [x] Trees modelled as `.o3d` meshes (trunk plus foliage cards): an object is a tree when it has no `[tree]` and all its cut-out or blended materials (`[matl_alpha]` 1 or 2) have foliage textures (a word of the name is a foliage word such as `laub`, `branch`, `tanne`, `hecke`; only the generic German words may end a compound). Its non-opaque parts get the tree material with a height-only bend; the opaque trunk stays.
 docs/src/roadmap/phase-8/M-0144.md	- [x] Wind direction and strength from the weather (`[wind]`), with a gentle breeze as the minimum; updated when the weather changes, not per frame on the CPU.
 docs/src/roadmap/phase-8/M-0144.md	- [x] [Vegetation wind](../../architecture/vegetation-wind.md): what OMSI does (nothing), the sway model, wind source (the weather's `[wind]`), setting, performance budget, what is out of scope.
-docs/src/roadmap/phase-8/README.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 docs/src/roadmap/phase-9/M-0061.md	- [x] **One theme everywhere**: loading screen, HUD chrome and stubs use roles; the instrument token set is separate and documented. Dark default (D-UI-02), High-contrast theme, *System* and *Auto (clock)* modes ([investigation](theme-auto-switch.md)): the pure `theme_for` function, hours settings, no switch during modal, loading or a drive.
 docs/src/roadmap/phase-9/M-0061.md	- [x] **`NotAvailableYet` component and registry** (red "Feature not available yet!" text in one style, `NotYet{milestone}` availability, generated list, test) used by every placeholder in later milestones.
 docs/src/roadmap/phase-9/M-0061.md	- [x] Accent presets generated with an automatic contrast guard; per-widget colour overrides removed (D-UI-05); a contrast test over every theme and preset (89 pairs × 3 themes × 5 presets); RON theme files with the same checker.
