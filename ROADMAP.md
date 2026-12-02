@@ -115,16 +115,16 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
 
 *Status sync 2026-10-25: the modules below live in `crates/opts-omsi` since the Phase 13 split (`3f22ff2e`); the `opts_core::formats::*` paths still resolve through the `opts-core` facade. Later parsers (hof, timetable, chrono, humans, envir, weather, ticketpack, trains, `.osn`, AI lists, …) were delivered under Phase 4 and later milestones.*
 
-- [x] **💾 Binary Mesh Parsers** — [M-0013](docs/src/roadmap/phase-2/M-0013.md) & [M-0016](docs/src/roadmap/phase-2/M-0016.md)
+- [x] **💾 Binary Mesh Parsers** — [M-0013](docs/src/roadmap/phase-2/M-0013.md) & [M-0016](docs/src/roadmap/phase-2/M-0016.md) (`663d7e2b`)
   - [x] `.o3d` 3D mesh parser (`opts_core::formats::o3d`)
   - [x] `.x` legacy DirectX mesh parser, text and binary (`opts_core::formats::x`) — [M-0016](docs/src/roadmap/phase-2/M-0016.md)
   - [x] Clean-room mutation fixtures integration tests (`t01`–`t07`, `t10`–`t12`)
-- [x] **📝 Vehicle & Operational Data Parsers** — [M-0014](docs/src/roadmap/phase-2/M-0014.md)
+- [x] **📝 Vehicle & Operational Data Parsers** — [M-0014](docs/src/roadmap/phase-2/M-0014.md) (`c0095781`)
   - [x] `.bus` vehicle manifest parser (`opts_core::formats::vehicles::bus`)
   - [x] `paths.cfg` passenger paths parser (`opts_core::formats::vehicles::paths`)
   - [x] `.org` registration & fleet lists parser (`opts_core::formats::org`)
   - [x] `Money/<pack>/*.cfg` currency denominations parser (`opts_core::formats::money`)
-- [x] **📐 Model Configuration Parser** — [M-0017](docs/src/roadmap/phase-2/M-0017.md)
+- [x] **📐 Model Configuration Parser** — [M-0017](docs/src/roadmap/phase-2/M-0017.md) (`7da3a2aa`)
   - [x] `model.cfg` vehicle rendering manifest parser (`opts_core::formats::vehicles::model`)
   - [x] LOD tiers, viewpoint camera masks, interactive click events, variable-driven animations, and material modifiers
 - [x] **🗺️ World & Scenery Parsers** — [M-0015](docs/src/roadmap/phase-2/M-0015.md)
