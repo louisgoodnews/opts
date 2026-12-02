@@ -62,3 +62,4 @@ file stays, with its status updated and a link to the new one).
 | [0034](0034-depot-groups-top-category.md) | 2026-12-02 | The depot filter matches [groups] on the top category only | decided |
 | [0035](0035-m0170-bystops-only.md) | 2026-12-02 | M-0170 builds stop-dependent fares by stops only; zone fares are not built | decided |
 | [0036](0036-roadmap-baseline-categories.md) | 2026-12-02 | How the remaining 946 unhashed roadmap lines are closed | decided |
+| [0037](0037-worktree-cleanup-merged-clean-only.md) | 2026-12-02 | Worktree cleanup removes only merged and clean worktrees and their branch references | decided |
