@@ -70,7 +70,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 - [~] **🎮 The Game Binary** *(status corrected 2026-10-11, critical review F-014)*
   - [x] Assemble `opts-game/src/main.rs` by adding the `opts-bevy` and game plugins to the Bevy `App` (`crates/opts-game/src/app.rs:129-130`); `opts-sim` is Bevy-free and has no plugin.
   - [~] Implement the main menu, loading screens, and basic HUD — menu (`menu/`), new-game screen, loading pipeline and in-game HUD exist; Load game opens the saves overlay (M-0069); there is no Credits screen.
-- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed.
+- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed. (`3405f4fe`)
   - [x] Workspace modularisation, `opts-catalogue` (map/vehicle catalogue) and `opts-logging` — `07de1b0`, [report](../../meta/modularization-2026-10-09.md).
   - [x] Real OMSI asset loading, tile streaming (`stream_world_tiles`), terrain mesh, data-driven sky, layered ground shader, spline attachments, camera system, humans/ego perspective — `69e94b2`, `780cae4` (crates `opts-bevy`, `opts-game`).
   - [x] Map, scenery, humans and envir parsers; `.o3d`/`.x` robustness; scrambled-mesh decoder (partial, see [M-0038](M-0038.md)) — `438d622` (`opts-core`).

@@ -73,5 +73,5 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
   - [ ] Report dialog preview with checkbox; GPU benchmark.
 - [x] **🧬 Mesh Instancing Research** — [M-0082](M-0082.md) (`0eb7fb87`)
   - [x] Research branch `research/mesh-instancing`: inventory, Bevy mechanisms, prototype, measurements, recommendation (R-23). (merged 2026-10-17; follow-up milestone of report §9 not yet added)
-- [x] **🪞 Reflections Research** — [M-0085](M-0085.md)
+- [x] **🪞 Reflections Research** — [M-0085](M-0085.md) (`6cdbd055`)
   - [x] Research branch `research/reflections`: mirrors, glass, later wet surfaces; prototype, measurements, recommendation (R-27). (merged 2026-10-17; mirrors, glass and wet ground implemented)

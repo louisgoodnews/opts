@@ -38,7 +38,7 @@ The checklist for this phase lives in the [roadmap](../../../../ROADMAP.md); thi
 - [x] **📐 Model Configuration Parser** — [M-0017](M-0017.md) (`7da3a2aa`)
   - [x] `model.cfg` vehicle rendering manifest parser (`opts_core::formats::vehicles::model`)
   - [x] LOD tiers, viewpoint camera masks, interactive click events, variable-driven animations, and material modifiers
-- [x] **🗺️ World & Scenery Parsers** — [M-0015](M-0015.md)
+- [x] **🗺️ World & Scenery Parsers** — [M-0015](M-0015.md) (`438d6225`)
   - [x] Scenery object parser (`opts_core::formats::scenery::sco`)
   - [x] Spline profile parser (`opts_core::formats::scenery::sli`)
   - [x] Map manifest parser (`opts_core::formats::map::global`)
