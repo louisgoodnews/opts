@@ -46,43 +46,6 @@ docs/src/roadmap/phase-1/README.md	- [x] **🕳️ Documentation Gap Closure** �
 docs/src/roadmap/phase-1/README.md	- [x] **🖼️ Texture Formats** — drafted
 docs/src/roadmap/phase-1/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
 docs/src/roadmap/phase-1/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-docs/src/roadmap/phase-15/M-0147.md	- [x] A1 Lower `FILE_LIMIT` in `scripts/structure_audit.py` from `500` to `350` lines of code, and add the **inline-test rule**: any production file (`crates/*/src/**/*.rs`, excluding `tests.rs`) with `code > 250` and `test_code > 0` is reported and ratcheted in `docs/dev/structure-known.txt`.
-docs/src/roadmap/phase-15/M-0147.md	- [x] A2 Add a function-size ratchet (`docs/dev/function-known.txt`) to `scripts/structure_audit.py`: any function over `FN_LIMIT = 80` lines of code not listed in `function-known.txt` (or that grew beyond its recorded line count) fails `structure_audit.py check`; `structure_audit.py seed` populates and shrinks the ratchet.
-docs/src/roadmap/phase-15/M-0147.md	- [x] A3 Add a signature-complexity ratchet to `scripts/structure_audit.py`: count `#[allow(clippy::too_many_arguments)]` and `#[allow(clippy::type_complexity)]` per file and fail `check` if any file adds a new allow.
-docs/src/roadmap/phase-15/M-0147.md	- [x] A4 Extend `scripts/test_structure_audit.py` with unit tests for the 350-line limit, the 250-line inline-test rule, the function ratchet, and the allow ratchet.
-docs/src/roadmap/phase-15/M-0147.md	- [x] A5 Seed `docs/dev/structure-known.txt` and `docs/dev/function-known.txt` from the current tree so `python3 scripts/structure_audit.py check` exits `0` on `master`.
-docs/src/roadmap/phase-15/M-0147.md	- [x] A6 Add `python3 scripts/structure_audit.py check` and `python3 scripts/omsi_uses.py --check` to `scripts/pre-commit` and to the `docs-links` job in `.github/workflows/ci.yml`.
-docs/src/roadmap/phase-15/M-0148.md	- [x] B1 Extract inline tests in `opts-game` (35 files > 250 code lines with inline tests) and shrink `docs/dev/structure-known.txt`.
-docs/src/roadmap/phase-15/M-0148.md	- [x] B2 Extract inline tests in `opts-bevy` (23 files) and `opts-gui` (18 files) and shrink `docs/dev/structure-known.txt`.
-docs/src/roadmap/phase-15/M-0148.md	- [x] B3 Extract inline tests in `opts-omsi` (8 files), `opts-sim` (6 files), `opts-benchmark` (6 files), `opts-hardware` (2 files), `opts-cli` (1 file), `opts-traffic` (1 file), and `opts-types` (1 file).
-docs/src/roadmap/phase-15/M-0148.md	- [x] B4 Verify every extracted `tests.rs` starts with a `//!` module doc comment and that the workspace `#[test]` multiset is unchanged (2,630 `#[test]` attributes before and after; `docs/dev/structure-known.txt` shrank from 210 to 121 entries).
-docs/src/roadmap/phase-15/M-0149.md	- [x] C1 Split the 10 oversized files in `opts-omsi`, 6 in `opts-sim`, 4 in `opts-l10n`, 2 in `opts-traffic`, 2 in `opts-benchmark`, 1 in `opts-catalogue`, and 1 in `opts-tools` (26 files total).
-docs/src/roadmap/phase-15/M-0149.md	- [x] C2 Split the 16 oversized production files in `opts-bevy` and 8 in `opts-gui` (24 files total).
-docs/src/roadmap/phase-15/M-0149.md	- [x] C3 Split the 52 oversized production files in `opts-game` in two sub-batches (in-game world/vehicle systems, then UI/menu/session modules).
-docs/src/roadmap/phase-15/M-0149.md	- [x] C4 Split the 18 oversized test and example files over 350 code lines into concern-named test/example submodules.
-docs/src/roadmap/phase-15/M-0150.md	- [x] D1 Decompose the 25 production functions over 200 lines of code (e.g., `vehicle_callbacks_with_context`, `spawn_traffic`, `bus::parse`, `o3d_parts_core`, `load_segment_meshes_for`, `menu_actions`) into ≤ 40-line helpers.
-docs/src/roadmap/phase-15/M-0150.md	- [x] D2 Decompose the 55 production functions in the 121–200 line band across `opts-game`, `opts-bevy`, `opts-omsi`, and `opts-sim`.
-docs/src/roadmap/phase-15/M-0150.md	- [x] D3 Decompose the remaining 111 production functions in the 81–120 line band (and 51 oversized test/example functions) until `docs/dev/function-known.txt` is empty.
-docs/src/roadmap/phase-15/M-0150.md	- [x] D4 Bundle multi-query/resource Bevy system parameters into `#[derive(SystemParam)]` structs across `opts-game` (94 allows), `opts-bevy` (49 allows), `opts-gui` (8 allows), `opts-sim` (2 allows), and `opts-benchmark` (2 allows), removing the `#[allow(clippy::too_many_arguments)]` and `#[allow(clippy::type_complexity)]` attributes.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B1 `opts-game` sub-batch 1: in-game world, vehicle and scenery systems (largest files first); their entries leave `structure-known.txt`.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B10 `opts-cli` (10 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B11 `opts-hardware` (9 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B12 `opts-l10n` (8 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B13 `opts-catalogue` (6 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B14 `opts-tools` (4 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B15 `opts-logging` (4 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B16 `opts-types` (2 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B2 `opts-game` sub-batch 2: UI, menu and session modules.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B3 `opts-game` sub-batch 3: settings, passengers, save and the remaining modules, with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B4 `opts-bevy` (172 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B5 `opts-omsi` (67 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B6 `opts-gui` (63 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B7 `opts-sim` (36 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B8 `opts-benchmark` (26 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] B9 `opts-traffic` (24 entries), with its test and example files.
-docs/src/roadmap/phase-15/M-0151.md	- [x] G1 `./scripts/local-ci.sh` passes after each batch, and once more on the final tree.
-docs/src/roadmap/phase-15/M-0151.md	- [x] R1 After every batch, `structure-known.txt` shrinks and `python3 scripts/structure_audit.py check` reports no regression; no entry is added or grown.
-docs/src/roadmap/phase-15/M-0151.md	- [x] R2 `docs/dev/structure-known.txt` is empty and `python3 scripts/structure_audit.py check` reports 0 files over 150 LOC.
 docs/src/roadmap/phase-3/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/phase-5/M-0081.md	- [x] **Privacy charter first** (`docs/src/architecture/hardware-probe.md`, ADR): collect only *capability* facts needed for a decision; **never** serial numbers, MAC addresses, user or host names, installed software lists, file listings, network configuration, location or any persistent unique identifier; **no network access** in the crate (enforced by a dependency check in CI: no HTTP/socket crates); results are kept in memory and in an optional local profile file the user can inspect and delete; **no telemetry**; the *Report an issue* dialog may attach the profile only after showing it to the user and with a checkbox; document exactly which fields exist (a generated reference page) so the surface is auditable. *Done.*
 docs/src/roadmap/phase-5/M-0081.md	- [x] Crate structure: `HardwareProfile` (versioned, serialisable) with sections `cpu` (model class, physical/logical cores, ISA features relevant to us, cache sizes), `memory` (total/available RAM), `gpu` (vendor class, device class/tier, VRAM, driver capability level, supported wgpu features and limits, ray tracing/DLSS/FSR capability flags), `display` (resolution, refresh rate, scale factor, HDR support, count — no EDID serials), `storage` (class of the content drive: SSD/HDD/unknown by measured throughput, free space), `audio` (device present, channel layout), `input` (gamepad/wheel present as yes/no and kind), `os` (family and version class, display server, container/VM hint). Every field is `Option` with a reason when unknown. *Done.* GPU limits and features, monitors and gamepads come from the renderer through plain-data inputs (`GpuInput`, ...); audio device layout and wheels are `Unknown(needs_renderer)` until an audio/input layer supplies them (a Linux sound-card count and `js*` count exist as fallbacks).
