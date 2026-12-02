@@ -215,7 +215,6 @@ docs/src/roadmap/phase-5/M-0081.md	- [x] Probes via platform APIs and `wgpu` ada
 docs/src/roadmap/phase-5/M-0081.md	- [x] Tests: schema round trip, redaction test (a scan of the serialised profile for forbidden patterns: MAC, UUID, hostname, username), no-network dependency check, timing budget, unknown-field handling. *Done.*
 docs/src/roadmap/phase-6/M-0032.md	- [x] Repaint selection in the new-game screen (`repaint_selector.rs`) and `[setvar]` equipment modal (`setvars_modal.rs`, `setvars_discovery.rs`).
 docs/src/roadmap/phase-6/M-0032.md	- [x] `.cti` and `[CTC]`/`[CTCTexture]` chain specified from the corpus: [repaints.md](../../formats/text/repaints.md) (🟡 Draft; Q-RP01–Q-RP05 open).
-docs/src/roadmap/phase-6/M-0051.md	- [x] E0: specification and ADR.
 docs/src/roadmap/phase-7/M-0142.md	- [x] Migrated systems (14 actions): help (F1), theme (F2), door camera (F4), quick save (F5), full map (F6), mini map (F7, Shift+F7, Ctrl+F7, = and -), next and previous vehicle (F8, Shift+F8), quick load (F9), developer panel (F10), parking brake (.).
 docs/src/roadmap/phase-7/M-0142.md	- [x] Reset of one binding (existing), of a group and of all, from the page and the protocol.
 docs/src/roadmap/phase-7/M-0142.md	- [x] Tests: defaults are valid and unique; a rebinding takes effect in the system that reads it; a hint follows a rebinding; reset restores defaults; conflicts name the action.
