@@ -55,3 +55,4 @@ file stays, with its status updated and a link to the new one).
 | [0027](0027-iss002-closed-after-logger-fix.md) | 2026-12-01 | ISS-002 is closed after the browser drive-by passed on the logger fix | decided |
 | [0028](0028-m0156-change-rule.md) | 2026-12-01 | M-0156 uses an OPTS tender and change rule until the OMSI rule is known | decided |
 | [0029](0029-m0159-voice-rule.md) | 2026-12-01 | The greeting clip is the lowest hello of the first voice folder; a tone cue otherwise | decided |
+| [0030](0030-opts-gui-test-support-feature.md) | 2026-12-02 | opts-gui's test helpers move behind a test-support feature, not into a new crate | decided |
