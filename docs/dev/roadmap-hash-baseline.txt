@@ -5,13 +5,11 @@ ROADMAP.md	- [x] **⚖️ Project Governance**
 ROADMAP.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](docs/src/roadmap/phase-999/M-0127.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **⬆️ Bevy 0.20** — [M-0047](docs/src/roadmap/phase-5/M-0047.md) (plan: [strategy](docs/src/architecture/bevy-0-20-dlss.md))
 ROADMAP.md	- [x] **⬆️ Engine Upgrade** — [M-0044](docs/src/roadmap/phase-5/M-0044.md)
-ROADMAP.md	- [x] **🌀 Tile Streaming Performance** — [M-0089](docs/src/roadmap/phase-4/M-0089.md)
 ROADMAP.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](docs/src/formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 ROADMAP.md	- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](docs/src/roadmap/phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
 ROADMAP.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](docs/src/roadmap/phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 ROADMAP.md	- [x] **🎓 Tutorials & Examples**
 ROADMAP.md	- [x] **🎛️ Remote Control & Live Editing** — [M-0043](docs/src/roadmap/phase-5/M-0043.md)
-ROADMAP.md	- [x] **🎥 Viewpoint Editor** — [M-0084](docs/src/roadmap/phase-4/M-0084.md) — ✅ done 2026-10-29
 ROADMAP.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 ROADMAP.md	- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
@@ -34,11 +32,7 @@ ROADMAP.md	- [x] **🖼️ Texture Formats** — drafted
 ROADMAP.md	- [x] **🗺️ HUD Layout Rework** — [M-0071](docs/src/roadmap/phase-9/M-0071.md)
 ROADMAP.md	- [x] **🗺️ Map & Scenario Files** — drafted
 ROADMAP.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](docs/src/roadmap/phase-9/M-0130.md)
-ROADMAP.md	- [x] **🗺️ Tile Loading Controls** — [M-0080](docs/src/roadmap/phase-4/M-0080.md) — ✅ done 2026-10-29
 ROADMAP.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](docs/src/roadmap/phase-2/M-0015.md)
-ROADMAP.md	- [x] **🚌 Consist script state: part engines, script share and control cables** — [M-0098](docs/src/roadmap/phase-4/M-0098.md)
-ROADMAP.md	- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](docs/src/roadmap/phase-4/M-0099.md)
-ROADMAP.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](docs/src/roadmap/phase-4/M-0096.md)
 ROADMAP.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](docs/src/roadmap/phase-9/M-0145.md)
 ROADMAP.md	- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](docs/src/roadmap/phase-5/M-0072.md)
 ROADMAP.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](docs/src/roadmap/phase-9/M-0088.md)
@@ -64,13 +58,11 @@ docs/src/roadmap/README.md	- [x] **⚖️ Project Governance**
 docs/src/roadmap/README.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](phase-999/M-0127.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **⬆️ Bevy 0.20** — [M-0047](phase-5/M-0047.md) (plan: [strategy](../architecture/bevy-0-20-dlss.md))
 docs/src/roadmap/README.md	- [x] **⬆️ Engine Upgrade** — [M-0044](phase-5/M-0044.md)
-docs/src/roadmap/README.md	- [x] **🌀 Tile Streaming Performance** — [M-0089](phase-4/M-0089.md)
 docs/src/roadmap/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 docs/src/roadmap/README.md	- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
 docs/src/roadmap/README.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension)
 docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/README.md	- [x] **🎛️ Remote Control & Live Editing** — [M-0043](phase-5/M-0043.md)
-docs/src/roadmap/README.md	- [x] **🎥 Viewpoint Editor** — [M-0084](phase-4/M-0084.md) — ✅ done 2026-10-29
 docs/src/roadmap/README.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](phase-13/M-0132.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 docs/src/roadmap/README.md	- [x] **📋 Milestone file** — [M-0000](phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
@@ -93,11 +85,7 @@ docs/src/roadmap/README.md	- [x] **🖼️ Texture Formats** — drafted
 docs/src/roadmap/README.md	- [x] **🗺️ HUD Layout Rework** — [M-0071](phase-9/M-0071.md)
 docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
 docs/src/roadmap/README.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](phase-9/M-0130.md)
-docs/src/roadmap/README.md	- [x] **🗺️ Tile Loading Controls** — [M-0080](phase-4/M-0080.md) — ✅ done 2026-10-29
 docs/src/roadmap/README.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](phase-2/M-0015.md)
-docs/src/roadmap/README.md	- [x] **🚌 Consist script state: part engines, script share and control cables** — [M-0098](phase-4/M-0098.md)
-docs/src/roadmap/README.md	- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](phase-4/M-0099.md)
-docs/src/roadmap/README.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](phase-4/M-0096.md)
 docs/src/roadmap/README.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](phase-9/M-0145.md)
 docs/src/roadmap/README.md	- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](phase-5/M-0072.md)
 docs/src/roadmap/README.md	- [x] **🧊 No Blocking Work on the Main Thread** — [M-0088](phase-9/M-0088.md)
@@ -736,13 +724,7 @@ docs/src/roadmap/phase-4/M-0146.md	- [x] Berlin-Spandau (spline textures with au
 docs/src/roadmap/phase-4/M-0146.md	- [x] Hamburg 109 at Rathausmarkt (surface plates), HH109 at 20 km/h: light rattling, `A_Trans_Z` about ±0.1 m/s², `klappern_vol` up to 0.04.
 docs/src/roadmap/phase-4/M-0146.md	- [x] Standing still gives no rattle (the wheels sample the same place).
 docs/src/roadmap/phase-4/M-0146.md	- [x] Tests: decoding a `.surf`, repeating and interpolating, the strip at the road's surface (not the kerb face), the contact patch smoothing ridges, the synthetic maps per surface type, reading `[surface]`, the `.surf` names.
-docs/src/roadmap/phase-4/README.md	- [x] **🌀 Tile Streaming Performance** — [M-0089](M-0089.md)
-docs/src/roadmap/phase-4/README.md	- [x] **🎥 Viewpoint Editor** — [M-0084](M-0084.md) — ✅ done 2026-10-29
 docs/src/roadmap/phase-4/README.md	- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed.
-docs/src/roadmap/phase-4/README.md	- [x] **🗺️ Tile Loading Controls** — [M-0080](M-0080.md) — ✅ done 2026-10-29
-docs/src/roadmap/phase-4/README.md	- [x] **🚌 Consist script state: part engines, script share and control cables** — [M-0098](M-0098.md)
-docs/src/roadmap/phase-4/README.md	- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](M-0099.md)
-docs/src/roadmap/phase-4/README.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](M-0096.md)
 docs/src/roadmap/phase-5/M-0028.md	- [x] *(2026-10-29, `agent/bench-configs`)* `benches/configs.rs`: the map manifest (`global.cfg`, 100 and 2,000 tiles) and the vehicle model configuration (`model.cfg`, 30 and 300 meshes with a material, a visibility rule and an animation each).
 docs/src/roadmap/phase-5/M-0028.md	- [x] *(2026-10-29, `agent/bench-mesh`)* `benches/meshes.rs`: the `.o3d` parser on a synthetic plain version-1 mesh of 1,000, 10,000 and 40,000 faces (the layout of the parser's own self-authored sample, scaled). It is the plain path only: most installed meshes are newer versions and many are keyed (scrambled) and take the exact decoder, so this is a lower bound, not the cost of a real vehicle.
 docs/src/roadmap/phase-5/M-0028.md	- [x] *(2026-10-29, `agent/criterion-bench`)* Criterion as a development dependency of `opts-benchmark` with default features off (no plotting stack); `cargo-deny` passes.

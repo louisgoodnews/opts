@@ -90,13 +90,13 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
   - [x] Script textures (`[scripttexture]`, `ST*` callbacks) for dash TFTs, tachographs, printers — [M-0094](M-0094.md) (complete 2026-10-14).
   - [~] Articulated vehicle completion: one articulation model with one serialised state in `opts-sim`, consist mass in the longitudinal dynamics, β/γ in the fixed step ([design](../../architecture/articulation-physics.md); scope proposed 2026-10-14), `[couple_front]`, trailers for AI and parked vehicles — [M-0053](M-0053.md) (F-002, F-003). (Parts 1–4 done; `[couple_front]`/parked trailers have no data path, 2026-10-31; trailer-front joint stages 1–3 on `master` 2026-11-17, trailer-end seam not yet verified at all angles; yaw, render pivot and sim elevation fixed on `master` by `17473f64`, `914edeec` and `3f614abe` (2026-11-18), pitch and roll seam open). 2026-11-23: seam sweep passes on master (`6ab7ff80`).
   - [~] Move traffic, pedestrian, articulation and repaint loading out of `opts-game` with the world loader (partly: the code now sits in `crates/opts-world-load` (traffic, pedestrians, vehicle segments) and the `opts-repaints` crate, not in `opts-bevy`; appended to [M-0046](M-0046.md); F-009).
-- [x] **🗺️ Tile Loading Controls** — [M-0080](M-0080.md) — ✅ done 2026-10-29
+- [x] **🗺️ Tile Loading Controls** — [M-0080](M-0080.md) — ✅ done 2026-10-29 (`314362d3`)
   - [x] *Load all tiles on start* (force-loaded and kept resident), exposed in the wizard summary; *Tile radius* around the centre tile with a hardware-derived default (R-20, R-21). — done 2026-10-29 (settings, live streaming and `scene.tiles` 2026-10-18; wizard switch with estimate, memory guard and "Automatic (currently N)" 2026-10-29).
-- [x] **🎥 Viewpoint Editor** — [M-0084](M-0084.md) — ✅ done 2026-10-29
+- [x] **🎥 Viewpoint Editor** — [M-0084](M-0084.md) — ✅ done 2026-10-29 (`9d377b13`)
   - [x] Shift + Tab (Tab until 2026-10-22) opens an editor in the driver's view (height, X/Y/Z, FOV), saved per vehicle or per model; `graphics.default_fov`; Shift + Space resets each view (R-26, R-33). Export and import of viewpoints through `camera.viewpoint.export` / `.import` (2026-10-29).
-- [x] **🌀 Tile Streaming Performance** — [M-0089](M-0089.md)
+- [x] **🌀 Tile Streaming Performance** — [M-0089](M-0089.md) (`48720cb7`)
   - [x] Measure where the frame time goes at tile borders, rank and implement the improvements (R-32, R-36). (complete 2026-10-18: no frame above 50 ms, worst 36.9 ms on Berlin-Spandau)
-- [x] **🚌 Script rig and callback safety net** — [M-0096](M-0096.md)
-- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](M-0099.md)
-- [x] **🚌 Consist script state: part engines, script share and control cables** — [M-0098](M-0098.md)
+- [x] **🚌 Script rig and callback safety net** — [M-0096](M-0096.md) (`037cfb04`)
+- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](M-0099.md) (`318b2fbd`)
+- [x] **🚌 Consist script state: part engines, script share and control cables** — [M-0098](M-0098.md) (`23916c4c`)
 - [~] **🚌 Script chain and course geometry** (proposed 2026-10-14; M-0097 implemented, M-0100/M-0101/M-0102 first slices, M-0103 started through M-0112 (2026-11-26 code check: near-vehicle scripts wired as a cap on car following; the kinematic model is a census check; open: gate tests, scheduled listed vehicles, inert .ovh entries, in-game criteria), M-0105 code written 2026-11-26 (deliverables 3 to 5, 6 partial; not compiled or tested)) — [M-0097](M-0097.md) physics contract, [M-0100](M-0100.md) script textures, [M-0101](M-0101.md) doors, passengers, tickets and cash, [M-0102](M-0102.md) sound events and force feedback, [M-0103](M-0103.md) AI scripts near the player, [M-0105](M-0105.md) course geometry (research)
