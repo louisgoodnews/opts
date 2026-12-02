@@ -146,7 +146,7 @@ impl ContentLoader<'_> {
             return None;
         }
         let snow = crate::season::snow_cover();
-        // ISS-130: a texchange master with no file of its own shows its default entry (decision 0042).
+        // ISS-130: a texchange master with no file of its own shows its default entry (decision 0046).
         let entry = self.texchange_entry(name, dirs, snow);
         let file = entry.as_deref().unwrap_or(name);
         let Some(path) = self.find_texture(file, dirs, snow) else {

@@ -22,7 +22,7 @@ The chain:
 2. the model's materials name a master as their texture (`[matl_change]` lines, and the mesh material itself);
 3. the chtex master with that name gives the entry to show.
 
-OPTS reads step 1 and the master table of step 3 (ISS-130, decision [0042](../../../decisions/0042-texchange-default-entry.md)). It does not read the variable; it always uses the default entry (see [Selection](#selection)). Evidence tags: **[H]** seen in the installed files (read-only; the files are not copied here), **[I]** inferred, ❓ unknown.
+OPTS reads step 1 and the master table of step 3 (ISS-130, decision [0046](../../../decisions/0046-texchange-default-entry.md)). It does not read the variable; it always uses the default entry (see [Selection](#selection)). Evidence tags: **[H]** seen in the installed files (read-only; the files are not copied here), **[I]** inferred, ❓ unknown.
 
 ## Model reference: `[texchanges]`
 

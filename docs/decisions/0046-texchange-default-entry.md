@@ -1,4 +1,4 @@
-# 0042: A texchange master with no variable value in scope shows its first entry; the masters are resolved at vehicle load
+# 0046: A texchange master with no variable value in scope shows its first entry; the masters are resolved at vehicle load
 
 | Field | Value |
 | :--- | :--- |

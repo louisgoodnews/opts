@@ -2,7 +2,7 @@
 //!
 //! A model names a master, not a file, in `[matl_change]`; the master lists the texture files it
 //! can show and the variable that picks one. The format and the selection rule are recorded in
-//! `docs/src/formats/text/texchange.md` and decision 0042.
+//! `docs/src/formats/text/texchange.md` and decision 0046.
 
 /// One `[newtexchangemaster]` block.
 #[derive(Debug, Clone, PartialEq, Eq)]

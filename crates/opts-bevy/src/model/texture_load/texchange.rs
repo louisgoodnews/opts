@@ -7,7 +7,7 @@ use super::ContentLoader;
 
 impl ContentLoader<'_> {
     /// The default entry of `name` when it is a texchange master with no file of its own and the
-    /// entry is a file (decision 0042). `None` when `name` is no master, has a file, or its entry
+    /// entry is a file (decision 0046). `None` when `name` is no master, has a file, or its entry
     /// is missing.
     pub(super) fn texchange_entry(
         &self,
