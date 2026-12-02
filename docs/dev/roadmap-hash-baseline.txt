@@ -2,7 +2,6 @@
 # git resolves. Shrink only: `python3 scripts/roadmap_audit.py --write-roadmap-baseline`.
 ROADMAP.md	- [x] **⏳ Loading Screen Vehicle** — [M-0076](docs/src/roadmap/phase-9/M-0076.md)
 ROADMAP.md	- [x] **⚖️ Project Governance**
-ROADMAP.md	- [x] **⚙️ Vehicle Dynamics** — [M-0073](docs/src/roadmap/phase-10/M-0073.md)
 ROADMAP.md	- [x] **✂️ Batch 2: Production File Splits to the 350-Line Ceiling** — [M-0149](docs/src/roadmap/phase-15/M-0149.md) — ✅ done 2026-10-28
 ROADMAP.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](docs/src/roadmap/phase-999/M-0127.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **⬆️ Bevy 0.20** — [M-0047](docs/src/roadmap/phase-5/M-0047.md) (plan: [strategy](docs/src/architecture/bevy-0-20-dlss.md))
@@ -15,12 +14,10 @@ ROADMAP.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](docs/src/roadmap/p
 ROADMAP.md	- [x] **🎓 Tutorials & Examples**
 ROADMAP.md	- [x] **🎛️ Remote Control & Live Editing** — [M-0043](docs/src/roadmap/phase-5/M-0043.md)
 ROADMAP.md	- [x] **🎛️ Setvar Runtime Editor and CTI Value Types** — [M-0110](docs/src/roadmap/phase-11/M-0110.md) — ✅ done 2026-10-30
-ROADMAP.md	- [x] **🎛️ Setvars** — [M-0078](docs/src/roadmap/phase-10/M-0078.md)
 ROADMAP.md	- [x] **🎥 Viewpoint Editor** — [M-0084](docs/src/roadmap/phase-4/M-0084.md) — ✅ done 2026-10-29
 ROADMAP.md	- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](docs/src/roadmap/phase-3/M-0021.md)
 ROADMAP.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **💾 Binary Mesh Parsers** — [M-0013](docs/src/roadmap/phase-2/M-0013.md) & [M-0016](docs/src/roadmap/phase-2/M-0016.md)
-ROADMAP.md	- [x] **💾 Session Save and Restore** — [M-0069](docs/src/roadmap/phase-10/M-0069.md)
 ROADMAP.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 ROADMAP.md	- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
 ROADMAP.md	- [x] **📍 HUD Place Label** — [M-0075](docs/src/roadmap/phase-9/M-0075.md)
@@ -52,11 +49,9 @@ ROADMAP.md	- [x] **🗺️ Map & Scenario Files** — drafted
 ROADMAP.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](docs/src/roadmap/phase-9/M-0130.md)
 ROADMAP.md	- [x] **🗺️ Tile Loading Controls** — [M-0080](docs/src/roadmap/phase-4/M-0080.md) — ✅ done 2026-10-29
 ROADMAP.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](docs/src/roadmap/phase-2/M-0015.md)
-ROADMAP.md	- [x] **🚆 Train Formation Editor v1** — [M-0106](docs/src/roadmap/phase-10/M-0106.md) — ✅ done 2026-10-15
 ROADMAP.md	- [x] **🚌 Consist script state: part engines, script share and control cables** — [M-0098](docs/src/roadmap/phase-4/M-0098.md)
 ROADMAP.md	- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](docs/src/roadmap/phase-4/M-0099.md)
 ROADMAP.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](docs/src/roadmap/phase-4/M-0096.md)
-ROADMAP.md	- [x] **🚌 Session Vehicles** — [M-0068](docs/src/roadmap/phase-10/M-0068.md)
 ROADMAP.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](docs/src/roadmap/phase-9/M-0145.md)
 ROADMAP.md	- [x] **🚏 Scheduled AI Traffic** — [M-0112](docs/src/roadmap/phase-11/M-0112.md) — ✅ done 2026-10-23
 ROADMAP.md	- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](docs/src/roadmap/phase-5/M-0072.md)
@@ -68,7 +63,6 @@ ROADMAP.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](d
 ROADMAP.md	- [x] **🧪 Batch 1: Inline Test Extraction Above 250 Lines** — [M-0148](docs/src/roadmap/phase-15/M-0148.md) — ✅ done 2026-10-28
 ROADMAP.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 ROADMAP.md	- [x] **🧬 Mesh Instancing Research** — [M-0082](docs/src/roadmap/phase-5/M-0082.md)
-ROADMAP.md	- [x] **🧰 Bus Configurations** — [M-0077](docs/src/roadmap/phase-10/M-0077.md) — 🟢 complete 2026-10-30
 ROADMAP.md	- [x] **🧰 QoL Suite** — [M-0109](docs/src/roadmap/phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed
 ROADMAP.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](docs/src/roadmap/phase-999/M-0128.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🪞 Reflections Research** — [M-0085](docs/src/roadmap/phase-5/M-0085.md)
@@ -86,7 +80,6 @@ ROADMAP.md	- [x] Tick the Phase 0 items that exist on disk (ADR-0001/0002, GitHu
 ROADMAP.md	- [x] Write the 36 chapters that `SUMMARY.md` lists as mdBook *draft chapters* — reconciled in freeze pass: 9 stubs created in Architecture/Contributing, 5 unwritten sections commented out (2026-10-06)
 docs/src/roadmap/README.md	- [x] **⏳ Loading Screen Vehicle** — [M-0076](phase-9/M-0076.md)
 docs/src/roadmap/README.md	- [x] **⚖️ Project Governance**
-docs/src/roadmap/README.md	- [x] **⚙️ Vehicle Dynamics** — [M-0073](phase-10/M-0073.md)
 docs/src/roadmap/README.md	- [x] **✂️ Batch 2: Production File Splits to the 350-Line Ceiling** — [M-0149](phase-15/M-0149.md) — ✅ done 2026-10-28
 docs/src/roadmap/README.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](phase-999/M-0127.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **⬆️ Bevy 0.20** — [M-0047](phase-5/M-0047.md) (plan: [strategy](../architecture/bevy-0-20-dlss.md))
@@ -99,12 +92,10 @@ docs/src/roadmap/README.md	- [x] **🌳 Trees Move in the Wind** — [M-0144](ph
 docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/README.md	- [x] **🎛️ Remote Control & Live Editing** — [M-0043](phase-5/M-0043.md)
 docs/src/roadmap/README.md	- [x] **🎛️ Setvar Runtime Editor and CTI Value Types** — [M-0110](phase-11/M-0110.md) — ✅ done 2026-10-30
-docs/src/roadmap/README.md	- [x] **🎛️ Setvars** — [M-0078](phase-10/M-0078.md)
 docs/src/roadmap/README.md	- [x] **🎥 Viewpoint Editor** — [M-0084](phase-4/M-0084.md) — ✅ done 2026-10-29
 docs/src/roadmap/README.md	- [x] **🎨 Material Design 3 GUI Widget Library (`opts-gui`)** — [M-0021](phase-3/M-0021.md)
 docs/src/roadmap/README.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](phase-13/M-0132.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **💾 Binary Mesh Parsers** — [M-0013](phase-2/M-0013.md) & [M-0016](phase-2/M-0016.md)
-docs/src/roadmap/README.md	- [x] **💾 Session Save and Restore** — [M-0069](phase-10/M-0069.md)
 docs/src/roadmap/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 docs/src/roadmap/README.md	- [x] **📋 Milestone file** — [M-0000](phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
 docs/src/roadmap/README.md	- [x] **📍 HUD Place Label** — [M-0075](phase-9/M-0075.md)
@@ -136,11 +127,9 @@ docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
 docs/src/roadmap/README.md	- [x] **🗺️ Per-Map Configuration Profiles and Load Profiler** — [M-0130](phase-9/M-0130.md)
 docs/src/roadmap/README.md	- [x] **🗺️ Tile Loading Controls** — [M-0080](phase-4/M-0080.md) — ✅ done 2026-10-29
 docs/src/roadmap/README.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](phase-2/M-0015.md)
-docs/src/roadmap/README.md	- [x] **🚆 Train Formation Editor v1** — [M-0106](phase-10/M-0106.md) — ✅ done 2026-10-15
 docs/src/roadmap/README.md	- [x] **🚌 Consist script state: part engines, script share and control cables** — [M-0098](phase-4/M-0098.md)
 docs/src/roadmap/README.md	- [x] **🚌 Route, timetable and IBIS data layer** — [M-0099](phase-4/M-0099.md)
 docs/src/roadmap/README.md	- [x] **🚌 Script rig and callback safety net** — [M-0096](phase-4/M-0096.md)
-docs/src/roadmap/README.md	- [x] **🚌 Session Vehicles** — [M-0068](phase-10/M-0068.md)
 docs/src/roadmap/README.md	- [x] **🚏 Plan a Drive: Choose a Trip** — [M-0145](phase-9/M-0145.md)
 docs/src/roadmap/README.md	- [x] **🚏 Scheduled AI Traffic** — [M-0112](phase-11/M-0112.md) — ✅ done 2026-10-23
 docs/src/roadmap/README.md	- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](phase-5/M-0072.md)
@@ -152,7 +141,6 @@ docs/src/roadmap/README.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions*
 docs/src/roadmap/README.md	- [x] **🧪 Batch 1: Inline Test Extraction Above 250 Lines** — [M-0148](phase-15/M-0148.md) — ✅ done 2026-10-28
 docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
 docs/src/roadmap/README.md	- [x] **🧬 Mesh Instancing Research** — [M-0082](phase-5/M-0082.md)
-docs/src/roadmap/README.md	- [x] **🧰 Bus Configurations** — [M-0077](phase-10/M-0077.md) — 🟢 complete 2026-10-30
 docs/src/roadmap/README.md	- [x] **🧰 QoL Suite** — [M-0109](phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed
 docs/src/roadmap/README.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](phase-999/M-0128.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🪞 Reflections Research** — [M-0085](phase-5/M-0085.md)
@@ -292,12 +280,6 @@ docs/src/roadmap/phase-10/M-0090.md	- [x] **R-37 parked cars** (MI-0029, MI-0046
 docs/src/roadmap/phase-10/M-0090.md	- [x] **R-38 driving cars** (implemented 2026-10-11 by M-0049, verified live 2026-10-18, MI-0061): AI cars have no wheel animation — wheel rotation from `[newanim]` / script variables for AI vehicles (speed to wheel rotation), same path as player vehicles.
 docs/src/roadmap/phase-10/M-0090.md	- [x] **R-39 Wuppertal driving cars transparent** (re-checked 2026-10-18, MI-0061) — same family as R-37; verify on Wuppertal.
 docs/src/roadmap/phase-10/M-0090.md	- [x] **R-41 Schwebebahn stations (Wuppertal)** (re-checked 2026-10-18, MI-0062): stations do not load entirely — find missing parts (scenery objects, splines, attachments, spline-attached objects).
-docs/src/roadmap/phase-10/README.md	- [x] **⚙️ Vehicle Dynamics** — [M-0073](M-0073.md)
-docs/src/roadmap/phase-10/README.md	- [x] **🎛️ Setvars** — [M-0078](M-0078.md)
-docs/src/roadmap/phase-10/README.md	- [x] **💾 Session Save and Restore** — [M-0069](M-0069.md)
-docs/src/roadmap/phase-10/README.md	- [x] **🚆 Train Formation Editor v1** — [M-0106](M-0106.md) — ✅ done 2026-10-15
-docs/src/roadmap/phase-10/README.md	- [x] **🚌 Session Vehicles** — [M-0068](M-0068.md)
-docs/src/roadmap/phase-10/README.md	- [x] **🧰 Bus Configurations** — [M-0077](M-0077.md) — 🟢 complete 2026-10-30
 docs/src/roadmap/phase-11/M-0108.md	- [x] Alt menu page *Change map*: map list from the catalogue with the current map marked; confirmation dialog.
 docs/src/roadmap/phase-11/M-0108.md	- [x] Carry-over rules: same vehicle catalogue id and repaint respawned at a chosen entry point; session environment kept; other session vehicles dropped with a listed notice; if the vehicle cannot be spawned, the player is asked (choose vehicle or drive without one).
 docs/src/roadmap/phase-11/M-0108.md	- [x] Headless tests for viewport maths (viewport, system, protocol call, carry-over rules and `session.change_map`; the leak check ran live, not in CI) (pan, zoom toward cursor), carry-over rules, and the protocol call.

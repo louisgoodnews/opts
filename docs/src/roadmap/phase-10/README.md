@@ -37,19 +37,19 @@ Suggested order: M-0068 (sessions) before M-0069 (save needs the registry); M-00
   - [ ] Decode every keyed `.o3d` of an installation, coverage report with the per-mesh table and the known-broken list, `opts-cli validate-uvs`, visual spot-checks, CI item. The heuristic decoder (P-1013 phases A–C) was retired 2026-10-16 (exact decoding, o3d.md Addendum 15), so this validation has no subject; candidate for retirement.
 - [ ] **🧪 UV Decoder Texture Evidence** — [M-0104](M-0104.md) — ⛔ obsolete since 2026-10-16 (exact decoding, o3d.md Addendum 14)
   - [ ] Feasibility first: does the plain texture atlas rank the true scrambler offset on the twin truth set; integrate into the smooth stage only on a go ([design](../../architecture/uv-decoder-texture-evidence.md)).
-- [x] **🚆 Train Formation Editor v1** — [M-0106](M-0106.md) — ✅ done 2026-10-15
+- [x] **🚆 Train Formation Editor v1** — [M-0106](M-0106.md) — ✅ done 2026-10-15 (`911fbad0`)
   - [x] `.zug` parser and presets, formation editor in the spawn menu, consist spawner with summed mass, TOML store ([design](../../architecture/train-formation-editor.md)).
 - [ ] **🌊 Water Rendering** — [M-0067](M-0067.md) — 🟡 drawn since 2026-10-16, depth tint 2026-10-18; Q-M07 (marker rule, interpolation) and Q-M08 (water textures) open
   - [ ] Resolve the `.water` format semantics, parse the 1,485 corpus files, render water per tile without seams, reality-calibrated material (R-02).
-- [x] **🚌 Session Vehicles** — [M-0068](M-0068.md)
+- [x] **🚌 Session Vehicles** — [M-0068](M-0068.md) (`f36b04c2`)
   - [x] Start with the map only; session vehicle registry; switch the active vehicle; despawn any session vehicle (R-03, R-04).
-- [x] **💾 Session Save and Restore** — [M-0069](M-0069.md)
+- [x] **💾 Session Save and Restore** — [M-0069](M-0069.md) (`5fb809fd`)
   - [x] Versioned, section-based save format with a registry so weather, timetables and more can be added; Load game becomes real (R-05).
-- [x] **🧰 Bus Configurations** — [M-0077](M-0077.md) — 🟢 complete 2026-10-30
+- [x] **🧰 Bus Configurations** — [M-0077](M-0077.md) — 🟢 complete 2026-10-30 (`9189f044`)
   - [x] Named, quick-loadable configurations of bus, repaint and setvars (R-15).
-- [x] **🎛️ Setvars** — [M-0078](M-0078.md)
+- [x] **🎛️ Setvars** — [M-0078](M-0078.md) (`34715ef9`)
   - [x] Per-bus setvar lists derived from `.cti`, varnamelists and the Add-on PDFs (facts only, ADR-0002), editor and apply (R-16).
-- [x] **⚙️ Vehicle Dynamics** — [M-0073](M-0073.md)
+- [x] **⚙️ Vehicle Dynamics** — [M-0073](M-0073.md) (`5bc4a7cb`)
   - [x] World physics plus per-vehicle dynamics specs from vehicle data: mass, axle loads, per-wheel suspension, brake system; validated by measurable differences between vehicles (R-11).
 - [ ] **🚌 BRT C2 Full Fix** — [M-0138](M-0138.md) — requested 2026-10-20, ⏸ deferred the same day (first slice unmerged on `agent/c2-full-fix`)
   - [ ] Complete part census of `C2_2T.bus`, every part built, bound and drawn as authored or registered as a content defect; regression gate; the project lead's look.
