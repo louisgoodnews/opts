@@ -17,18 +17,25 @@ Checks (each finding has a code):
   F01  every field-report row names a milestone
   H01  every checked board line (`- [x]`) cites a commit hash that git resolves to a commit
        (ISS-025); the target is the line's slug (its bold title, lowercased, dashes)
+  H02  a checked roadmap line (ROADMAP.md, docs/src/roadmap/**) with no resolving hash that the
+       baseline `docs/dev/roadmap-hash-baseline.txt` does not list (ISS-129, decision 0032)
+  H03  a baseline line that now has a resolving hash, or is gone: remove it from the baseline
 
 `--check` exits 1 for any finding that is not explained in `docs/dev/roadmap-audit-known.txt`
 (`CODE target: reason`, one per line); a stale explanation fails too. Without `--check` it prints
-every finding and the counts.
+every finding and the counts. `--write-roadmap-baseline` rewrites the H02/H03 baseline without
+the lines that now have a hash (it never adds a line).
 
-Usage: python3 scripts/roadmap_audit.py [--check] [--json]
+Usage: python3 scripts/roadmap_audit.py [--check] [--json] [--write-roadmap-baseline]
 """
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from commit_hash import HEX_TOKEN, resolved_commits as _resolved
+from roadmap_hash_ratchet import checked_lines, compare, read_baseline, unhashed, write_baseline, BASELINE
 
 ROOT = Path(__file__).resolve().parent.parent
 PHASES = ROOT / "docs/src/roadmap"
@@ -89,8 +96,7 @@ def milestones() -> list[Milestone]:
 
 
 # H01 (ISS-025): a checked board line must cite a commit. A hash counts only if git resolves it,
-# so an invented or mistyped hash fails like a missing one.
-HEX_TOKEN = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{7,40}(?![0-9A-Za-z])")
+# so an invented or mistyped hash fails like a missing one (the rule lives in commit_hash.py).
 CHECKED = re.compile(r"^- \[x\] ")
 
 
@@ -102,13 +108,8 @@ def slug(line: str) -> str:
 
 
 def resolved_commits(tokens: list[str]) -> set[str]:
-    """The tokens that git resolves to a commit (`cat-file --batch-check` answers each input once)."""
-    if not tokens:
-        return set()
-    proc = subprocess.run(["git", "cat-file", "--batch-check"], cwd=ROOT,
-                          input="\n".join(tokens) + "\n", capture_output=True, text=True)
-    answers = proc.stdout.splitlines()
-    return {t for t, a in zip(tokens, answers) if a.split()[1:2] == ["commit"]}
+    """The tokens that git resolves to a commit in this repository."""
+    return _resolved(tokens, ROOT)
 
 
 def unhashed_board_lines(board_lines: list[str]) -> list[tuple[str, str]]:
@@ -227,6 +228,20 @@ def audit() -> list[tuple[str, str, str]]:
                 out.append(("F01", f"{fr.name}:{m.group(1)}", "row names no milestone"))
     for key, line in unhashed_board_lines(board_lines):
         out.append(("H01", key, f"checked board line cites no commit hash git resolves: {line[:90]}"))
+    out += roadmap_ratchet_findings()
+    return out
+
+
+def roadmap_ratchet_findings() -> list[tuple[str, str, str]]:
+    """H02 (a new unhashed roadmap line) and H03 (a baseline line to remove), ISS-129."""
+    entries = checked_lines(ROOT)
+    new, stale = compare(unhashed(entries, ROOT), read_baseline(ROOT / BASELINE))
+    present = set(entries)
+    out = [("H02", p, f"checked roadmap line cites no commit hash git resolves and is not in "
+                      f"{BASELINE}: {l[:90]}") for p, l in new]
+    out += [("H03", p, f"{BASELINE} lists a line that is now "
+                       f"{'hashed' if (p, l) in present else 'gone'}; remove it: {l[:90]}")
+            for p, l in stale]
     return out
 
 
@@ -242,6 +257,10 @@ def known() -> dict[tuple[str, str], str]:
 
 
 def main() -> int:
+    if "--write-roadmap-baseline" in sys.argv:
+        kept, refused = write_baseline(ROOT)
+        print(f"{BASELINE}: {kept} lines kept; {refused} new unhashed roadmap lines refused")
+        return 1 if refused else 0
     findings = audit()
     ms = milestones()
     counts: dict[str, int] = {}
