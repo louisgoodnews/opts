@@ -20,3 +20,6 @@ Option a, in steps: (1) add a roadmap check that fails only on new unhashed `- [
 
 ## Consequences
 The baseline file records today's 1,079 lines once; it only shrinks.
+
+## Notes
+- Step 1 implemented in `ee3a8ddfab32331fd2400954f40c87856e01c2c0` (`agent/roadmap-ratchet`): H02 and H03 in `scripts/roadmap_audit.py`, the ratchet in `scripts/roadmap_hash_ratchet.py`, the shared hash rule in `scripts/commit_hash.py`, tests in `scripts/test_roadmap_audit.py`. Baseline: `docs/dev/roadmap-hash-baseline.txt`, 1,079 unhashed lines of 1,129 checked (50 cite a hash git resolves).

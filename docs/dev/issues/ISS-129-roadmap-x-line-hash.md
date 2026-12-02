@@ -5,7 +5,7 @@
 | **Issue** | ISS-129 (split from [ISS-025](ISS-025-roadmap-hash-check.md), scope decision 2026-11-30) |
 | **Severity** | minor (records) |
 | **Milestone** | none: a records and tooling question for the owner |
-| **Status** | open, deferred 2026-11-30. The extension is not merged; `09300cc8` on `agent/iss025-hash` stays unmerged. |
+| **Status** | open. Step 1 of [decision 0032](../../decisions/0032-roadmap-hash-ratchet.md) done in `ee3a8ddf`; the extension of `09300cc8` stays unmerged. |
 
 ## Problem
 
@@ -20,6 +20,11 @@ The board rule ([ISS-025](ISS-025-roadmap-hash-check.md), H01) is enforced: each
 ## Why it is deferred
 
 See the scope decision in ISS-025. In short: extending the check now needs about 1,530 explanations or hashes; `ROADMAP.md` is canonical and its copies (the book's README and the phase checklists, made by `scripts/gen_roadmap_copy.py`) repeat its checked lines; and many roadmap lines are dated summaries, not one commit.
+
+## Progress (decision 0032)
+
+- Step 1 done in `ee3a8ddfab32331fd2400954f40c87856e01c2c0`: `roadmap_audit.py` H02 fails a checked roadmap line (`ROADMAP.md`, `docs/src/roadmap/**`) that cites no commit git resolves and is not in `docs/dev/roadmap-hash-baseline.txt`; H03 fails a baseline line that now has a hash or is gone. The baseline records 1,079 of 1,129 checked lines. `--write-roadmap-baseline` only shrinks it. The hash rule is shared with the board (`scripts/commit_hash.py`).
+- Steps 2 to 5 (per-milestone backfill, the id-less lines per phase, strict phases, closing) are open.
 
 ## Options for a later decision
 
