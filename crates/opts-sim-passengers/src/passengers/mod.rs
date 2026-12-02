@@ -19,7 +19,7 @@ use opts_sim_passenger_model::{graph, rng, spec};
 pub use cash::{CashDesk, GiveError, Ledger, SaleError, SharedCashDesk};
 pub use crowd::standing_room;
 pub use destination::{admits, pick, Destination, DestinationTable};
-pub use fare::{fare_for_ride, Fare, FareRule, FareStop, COUNT_DAY_TICKETS, ZONE_TICKET_INDEX};
+pub use fare::{fare_for_ride, Fare, FareError, FareRule, FareStop};
 pub use graph::CabinGraph;
 pub use rng::Rng;
 pub use sim::{Doors, Event, Passenger, PassengerSim, Phase, WALK_SPEED_M_S};
