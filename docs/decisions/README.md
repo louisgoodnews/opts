@@ -59,3 +59,4 @@ file stays, with its status updated and a link to the new one).
 | [0031](0031-depot-filter-onlyeditor-and-crossings.md) | 2026-12-02 | The depot-place filter drops editor-only dummies and crossing objects | decided |
 | [0032](0032-roadmap-hash-ratchet.md) | 2026-12-02 | The commit-hash rule extends to the roadmap as a ratchet, then is backfilled per milestone | decided |
 | [0033](0033-bus-stop-definition.md) | 2026-12-02 | A bus stop is a station id that a placed [busstop] object carries (Q-T08) | decided |
+| [0034](0034-depot-groups-top-category.md) | 2026-12-02 | The depot filter matches [groups] on the top category only | decided |
