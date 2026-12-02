@@ -83,9 +83,10 @@ pub(super) fn spawn_object_inner(
     );
 }
 
-/// The parts of an object that draws no mesh of its own: the depot place (`[depot]`, a marker of its
-/// own, M-0158, `docs/decisions/0013`) and the `[maplight]`s of an editor-only object. Returns
-/// whether the object is done (an editor-only object, which is not drawn).
+/// The parts of an object that draws no mesh of its own: the depot place (a `[depot]` object that
+/// passes the filter of decision 0031; a marker of its own, M-0158, `docs/decisions/0013`) and the
+/// `[maplight]`s of an editor-only object. Returns whether the object is done (an editor-only
+/// object, which is not drawn).
 fn spawn_editor_only_parts(
     commands: &mut Commands,
     children: &mut Vec<Entity>,
@@ -96,7 +97,7 @@ fn spawn_editor_only_parts(
         Transform,
     ),
 ) -> bool {
-    if sco.depot {
+    if sco.is_depot_place(&obj.sco_file) {
         let marker = commands
             .spawn((
                 transform,
