@@ -1,21 +1,18 @@
 # Roadmap hash baseline (ISS-129, decision 0032): checked roadmap lines with no commit hash
 # git resolves. Shrink only: `python3 scripts/roadmap_audit.py --write-roadmap-baseline`.
 ROADMAP.md	- [x] **⚖️ Project Governance**
-ROADMAP.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](docs/src/roadmap/phase-999/M-0127.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](docs/src/formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 ROADMAP.md	- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](docs/src/roadmap/phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
 ROADMAP.md	- [x] **🎓 Tutorials & Examples**
 ROADMAP.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 ROADMAP.md	- [x] **📋 Milestone file** — [M-0000](docs/src/roadmap/phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
-ROADMAP.md	- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](docs/src/roadmap/phase-999/M-0125.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📐 Coordinate Systems & Math**
 ROADMAP.md	- [x] **📖 Core Documentation**
 ROADMAP.md	- [x] **📚 Format specification milestones** — [M-0001](docs/src/roadmap/phase-1/M-0001.md), [M-0002](docs/src/roadmap/phase-1/M-0002.md), [M-0003](docs/src/roadmap/phase-1/M-0003.md) and [M-0005](docs/src/roadmap/phase-1/M-0005.md) are complete
 ROADMAP.md	- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](docs/src/roadmap/phase-4/M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed.
 ROADMAP.md	- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](docs/src/roadmap/phase-13/M-0133.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
-ROADMAP.md	- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](docs/src/roadmap/phase-999/M-0126.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](docs/src/formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](docs/src/formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
 ROADMAP.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*
 ROADMAP.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](docs/src/formats/gap-analysis.md) (all complete 2026-10-04)
@@ -24,7 +21,6 @@ ROADMAP.md	- [x] **🗺️ Map & Scenario Files** — drafted
 ROADMAP.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](docs/src/roadmap/phase-2/M-0015.md)
 ROADMAP.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](docs/src/roadmap/phase-999/M-0129.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-ROADMAP.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](docs/src/roadmap/phase-999/M-0128.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🪞 Reflections Research** — [M-0085](docs/src/roadmap/phase-5/M-0085.md)
 ROADMAP.md	- [x] Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
 ROADMAP.md	- [x] Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — reviewed in M-0129, ADR-0015 keeps every crate
@@ -39,21 +35,18 @@ ROADMAP.md	- [x] Set a real date in ADR-0002 (`2026-10-04`) (M-0007 / freeze pas
 ROADMAP.md	- [x] Tick the Phase 0 items that exist on disk (ADR-0001/0002, GitHub workflows) or document why they stay open (M-0006) — done in M-0007
 ROADMAP.md	- [x] Write the 36 chapters that `SUMMARY.md` lists as mdBook *draft chapters* — reconciled in freeze pass: 9 stubs created in Architecture/Contributing, 5 unwritten sections commented out (2026-10-06)
 docs/src/roadmap/README.md	- [x] **⚖️ Project Governance**
-docs/src/roadmap/README.md	- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](phase-999/M-0127.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 docs/src/roadmap/README.md	- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
 docs/src/roadmap/README.md	- [x] **🎓 Tutorials & Examples**
 docs/src/roadmap/README.md	- [x] **🏗️ New Crates and Shared Types** — [M-0132](phase-13/M-0132.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 docs/src/roadmap/README.md	- [x] **📋 Milestone file** — [M-0000](phase-0/M-0000.md) (🟢 complete 2026-10-25: Pages live)
-docs/src/roadmap/README.md	- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](phase-999/M-0125.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📐 Coordinate Systems & Math**
 docs/src/roadmap/README.md	- [x] **📖 Core Documentation**
 docs/src/roadmap/README.md	- [x] **📚 Format specification milestones** — [M-0001](phase-1/M-0001.md), [M-0002](phase-1/M-0002.md), [M-0003](phase-1/M-0003.md) and [M-0005](phase-1/M-0005.md) are complete
 docs/src/roadmap/README.md	- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](phase-4/M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed.
 docs/src/roadmap/README.md	- [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](phase-13/M-0133.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
-docs/src/roadmap/README.md	- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](phase-999/M-0126.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](../formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](../formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
 docs/src/roadmap/README.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*
 docs/src/roadmap/README.md	- [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](../formats/gap-analysis.md) (all complete 2026-10-04)
@@ -62,7 +55,6 @@ docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
 docs/src/roadmap/README.md	- [x] **🗺️ World & Scenery Parsers** — [M-0015](phase-2/M-0015.md)
 docs/src/roadmap/README.md	- [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](phase-999/M-0129.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-docs/src/roadmap/README.md	- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](phase-999/M-0128.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🪞 Reflections Research** — [M-0085](phase-5/M-0085.md)
 docs/src/roadmap/README.md	- [x] Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
 docs/src/roadmap/README.md	- [x] Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — reviewed in M-0129, ADR-0015 keeps every crate

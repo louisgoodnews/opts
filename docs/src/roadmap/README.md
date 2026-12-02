@@ -567,13 +567,13 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
 ## ♾️ Phase 999: Refactoring Taskforce (continuous)
 *Goal: keep the code navigable by running a structural cleanup (no behaviour change) at the end of every development cycle, before each versioned public release; the phase never closes. Baseline 2026-10-19: 846 `.rs` files, 87 over 500 total lines, 19 over 1,000 ([Phase 999 README](phase-999/README.md)).*
 
-- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](phase-999/M-0125.md) — ✅ done 2026-10-19
+- [x] **📏 Structure Audit Tool and Baseline** — [M-0125](phase-999/M-0125.md) — ✅ done 2026-10-19 (`9fde9d2c`)
   - [x] `scripts/structure_audit.py` (files, functions, modules, crates, standards, tests), the baseline report and a ratchet checked by `local-ci.sh`.
-- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](phase-999/M-0126.md) — ✅ done 2026-10-19
+- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](phase-999/M-0126.md) — ✅ done 2026-10-19 (`dfb31b20`)
   - [x] Cycle template, process prompt P-1015, release-gate checklist in the release process, a dry run.
-- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](phase-999/M-0127.md) — ✅ done 2026-10-19
+- [x] **✂️ Cycle 1, Batches 1 and 2: Low- and Medium-Risk Splits** — [M-0127](phase-999/M-0127.md) — ✅ done 2026-10-19 (`8695a409`)
   - [x] Plan, then split the clean and the somewhat tangled oversized files along concerns, API paths kept.
-- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](phase-999/M-0128.md) — ✅ done 2026-10-19
+- [x] **🧱 Cycle 1, Batches 3 and 4: High-Risk Splits and Structural Cleanup** — [M-0128](phase-999/M-0128.md) — ✅ done 2026-10-19 (`b5ce877d`)
   - [x] The hot and widely used files, misplaced files, oversized test files.
 - [x] **🧩 Cycle 1, Batch 5: Crate-Level Decisions** — [M-0129](phase-999/M-0129.md) — ✅ done 2026-10-19
   - [x] An ADR per crate merge, split or rename; default keep; execute only what is approved.
