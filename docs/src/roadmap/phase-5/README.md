@@ -43,12 +43,12 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
   - [ ] Document CLI command specifications in `docs/src/reference/opts-tools.md`.
   - [x] Implement `opts inspect <file>` to validate OMSI asset syntax and detect corrupt files (M-0030). — delivered as `opts-tools inspect <file>...` (`28249ea8`, 2026-10-10).
   - [ ] Implement `opts convert <file> --output <gltf>` to export legacy meshes to standard formats.
-- [x] **🎛️ Remote Control & Live Editing** — [M-0043](M-0043.md)
+- [x] **🎛️ Remote Control & Live Editing** — [M-0043](M-0043.md) (`9758e137`)
   - [x] Design documents and ADRs: [Control Protocol](../../architecture/control-protocol.md), [Hot Reload](../../architecture/hot-reload.md), ADR-0006, ADR-0007.
   - [x] `opts-cli` client, `opts-bevy::control` server and `opts-bevy::hot_reload` ([final report](../../meta/control-protocol-2026-10-10.md)).
-- [x] **⬆️ Engine Upgrade** — [M-0044](M-0044.md)
+- [x] **⬆️ Engine Upgrade** — [M-0044](M-0044.md) (`fb7e0ff8`)
   - [x] Migrate Bevy 0.14 → 0.19.1 (done in one step; see [M-0044](M-0044.md)).
-- [x] **⬆️ Bevy 0.20** — [M-0047](M-0047.md) (plan: [strategy](../../architecture/bevy-0-20-dlss.md))
+- [x] **⬆️ Bevy 0.20** — [M-0047](M-0047.md) (plan: [strategy](../../architecture/bevy-0-20-dlss.md)) (`178b166c`)
 - [ ] **🎞️ DLSS upscaling (optional feature)** — [M-0048](M-0048.md)
 - [ ] **🧹 Audit-Driven Hardening (audit 5037f89a, 2026-10-10)**
   - [x] Code-quality debt (rustdoc, panics, fixtures, stubs, Bevy bundle links and file splits done — 0 files over 500 lines of code; function splits and `SystemParam` grouping done by M-0150; done 2026-11-05): size limits, panics in library code, stubs, rustdoc — [M-0040](M-0040.md) (F-005, F-006, F-009–F-012).
@@ -64,14 +64,14 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
   - [x] Implement the harness with static checks and calibrate thresholds (Phase B). (done 2026-10-12)
   - [~] Script-effect checks; audio recorded only (Phase C: runtime, scenarios, judgement and tests done 2026-10-12; corpus calibration open).
   - [~] Full corpus run and triage report (Phase D, done 2026-10-12, [triage](../../meta/scenery-benchmark-triage-2026-10-12.md)); fixes by failure category (Phase E: E1 done, E2/E5 fixed without corpus re-run).
-- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](M-0072.md)
+- [x] **🛠️ Settings and Configuration through the Control Protocol** — [M-0072](M-0072.md) (`8a337bee`)
   - [x] Reproduce the reported gap; confirm/revert and restart-required handling, batch set, export/import, registry-wide coverage test (R-10).
 - [ ] **🧭 Roadmap Adherence and Expansion** — [M-0074](M-0074.md)
   - [~] Drift audit, intake rule and automated consistency checks; gap analysis proposing the next milestones (R-06). (audit and checks done 2026-10-18; regular review moved to M-0119; intake rule open)
 - [~] **🖥️ `opts-hardware`** — [M-0081](M-0081.md)
   - [x] Privacy-respecting hardware capability probe crate (no identifiers, no network, auditable field list) and recommendation functions for tile radius, filtering, look, UI scale (R-22). Linux verified; macOS and Windows compile-checked in CI, untested on real hardware.
   - [ ] Report dialog preview with checkbox; GPU benchmark.
-- [x] **🧬 Mesh Instancing Research** — [M-0082](M-0082.md)
+- [x] **🧬 Mesh Instancing Research** — [M-0082](M-0082.md) (`0eb7fb87`)
   - [x] Research branch `research/mesh-instancing`: inventory, Bevy mechanisms, prototype, measurements, recommendation (R-23). (merged 2026-10-17; follow-up milestone of report §9 not yet added)
 - [x] **🪞 Reflections Research** — [M-0085](M-0085.md)
   - [x] Research branch `research/reflections`: mirrors, glass, later wet surfaces; prototype, measurements, recommendation (R-27). (merged 2026-10-17; mirrors, glass and wet ground implemented)
