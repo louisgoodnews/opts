@@ -32,8 +32,6 @@ docs/src/roadmap/README.md	- [x] **🕳️ Documentation Gap Closure** — from 
 docs/src/roadmap/README.md	- [x] **🖼️ Texture Formats** — drafted
 docs/src/roadmap/README.md	- [x] **🗺️ Map & Scenario Files** — drafted
 docs/src/roadmap/README.md	- [x] **🧪 Mutation-Test Round (needs OMSI)** — binary mesh round complete (2026-10-05); map-side round complete (2026-10-08)
-docs/src/roadmap/phase-0/M-0000.md	- [x] Configure GitHub Pages to serve the built documentation. *(status sync 2026-10-25: live at https://louisgoodnews.github.io/opts/, HTTP 200; deploys green since 2026-10-13)*
-docs/src/roadmap/phase-0/M-0000.md	- [x] Verify `cargo check` passes without errors on the empty workspace. *(verified 2026-10-04: `cargo check --workspace --offline` finished)*
 docs/src/roadmap/phase-0/README.md	- [x] **⚖️ Project Governance**
 docs/src/roadmap/phase-0/README.md	- [x] **📋 Milestone file** — [M-0000](M-0000.md) (🟢 complete 2026-10-25: Pages live)
 docs/src/roadmap/phase-0/README.md	- [x] **📖 Core Documentation**
