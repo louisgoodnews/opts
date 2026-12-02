@@ -26,7 +26,6 @@ ROADMAP.md	- [x] **📐 Coordinate Systems & Math**
 ROADMAP.md	- [x] **📐 Model Configuration Parser** — [M-0017](docs/src/roadmap/phase-2/M-0017.md)
 ROADMAP.md	- [x] **📖 Core Documentation**
 ROADMAP.md	- [x] **📚 Format specification milestones** — [M-0001](docs/src/roadmap/phase-1/M-0001.md), [M-0002](docs/src/roadmap/phase-1/M-0002.md), [M-0003](docs/src/roadmap/phase-1/M-0003.md) and [M-0005](docs/src/roadmap/phase-1/M-0005.md) are complete
-ROADMAP.md	- [x] **📚 Native Model, Importer, Workspace Wiring and Documentation** — [M-0134](docs/src/roadmap/phase-13/M-0134.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **📝 Vehicle & Operational Data Parsers** — [M-0014](docs/src/roadmap/phase-2/M-0014.md)
 ROADMAP.md	- [x] **📥 Bevy Asset Loaders & Mesh Bridge** — [M-0018](docs/src/roadmap/phase-3/M-0018.md)
 ROADMAP.md	- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](docs/src/roadmap/phase-4/M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed.
@@ -35,7 +34,6 @@ ROADMAP.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` 
 ROADMAP.md	- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](docs/src/roadmap/phase-999/M-0126.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🔄 Coordinate Conversion Systems** — [M-0020](docs/src/roadmap/phase-3/M-0020.md)
 ROADMAP.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](docs/src/formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](docs/src/formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
-ROADMAP.md	- [x] **🔎 Data-Model Separation: Audit, Options and ADR-0014** — [M-0131](docs/src/roadmap/phase-13/M-0131.md) — ✅ done 2026-10-19
 ROADMAP.md	- [x] **🔎 Scene Trace** — [M-0087](docs/src/roadmap/phase-5/M-0087.md)
 ROADMAP.md	- [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](docs/src/roadmap/phase-9/M-0086.md)
 ROADMAP.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*
@@ -99,7 +97,6 @@ docs/src/roadmap/README.md	- [x] **📐 Coordinate Systems & Math**
 docs/src/roadmap/README.md	- [x] **📐 Model Configuration Parser** — [M-0017](phase-2/M-0017.md)
 docs/src/roadmap/README.md	- [x] **📖 Core Documentation**
 docs/src/roadmap/README.md	- [x] **📚 Format specification milestones** — [M-0001](phase-1/M-0001.md), [M-0002](phase-1/M-0002.md), [M-0003](phase-1/M-0003.md) and [M-0005](phase-1/M-0005.md) are complete
-docs/src/roadmap/README.md	- [x] **📚 Native Model, Importer, Workspace Wiring and Documentation** — [M-0134](phase-13/M-0134.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **📝 Vehicle & Operational Data Parsers** — [M-0014](phase-2/M-0014.md)
 docs/src/roadmap/README.md	- [x] **📥 Bevy Asset Loaders & Mesh Bridge** — [M-0018](phase-3/M-0018.md)
 docs/src/roadmap/README.md	- [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](phase-4/M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed.
@@ -108,7 +105,6 @@ docs/src/roadmap/README.md	- [x] **📦 Workspace Setup** *(`cargo check --works
 docs/src/roadmap/README.md	- [x] **🔁 Refactoring Cycle Protocol and Release Gate** — [M-0126](phase-999/M-0126.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🔄 Coordinate Conversion Systems** — [M-0020](phase-3/M-0020.md)
 docs/src/roadmap/README.md	- [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](../formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](../formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
-docs/src/roadmap/README.md	- [x] **🔎 Data-Model Separation: Audit, Options and ADR-0014** — [M-0131](phase-13/M-0131.md) — ✅ done 2026-10-19
 docs/src/roadmap/README.md	- [x] **🔎 Scene Trace** — [M-0087](phase-5/M-0087.md)
 docs/src/roadmap/README.md	- [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](phase-9/M-0086.md)
 docs/src/roadmap/README.md	- [x] **🔢 Binary Formats** — 🟢 Specified *(parsers are hand-written; `binrw` is declared but unused)*

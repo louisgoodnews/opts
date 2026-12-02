@@ -459,13 +459,13 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
 ## 🏗️ Phase 13: Crate Architecture: Legacy vs. Native Separation
 *Goal: a strict boundary between legacy OMSI data (`opts-omsi`, a leaf adapter) and native OPTS data (`opts-model`, TOML), with shared types in a base crate so there is no circular dependency; `opts-bevy`, `opts-sim` and `opts-game` never depend on `opts-omsi`. Status: delivered 2026-10-19 (the migration of the consumers to the native model is the follow-up; not started as of 2026-10-25, no milestone yet). Documents: [phase page](docs/src/roadmap/phase-13/README.md).*
 
-- [x] **🔎 Data-Model Separation: Audit, Options and ADR-0014** — [M-0131](docs/src/roadmap/phase-13/M-0131.md) — ✅ done 2026-10-19
+- [x] **🔎 Data-Model Separation: Audit, Options and ADR-0014** — [M-0131](docs/src/roadmap/phase-13/M-0131.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] Audit of `opts-core` (math, parsers, OMSI data, domain model), three crate-graph options with a recommendation, dependency lists, importer location; checkpoint 1.
 - [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
   - [x] Scaffolding, workspace members, shared domain types moved with `git mv`, `opts-core` re-exports.
 - [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](docs/src/roadmap/phase-13/M-0133.md) — ✅ done 2026-10-19
   - [x] Format modules moved, corpus tests identical, no engine crate depends on `opts-omsi`.
-- [x] **📚 Native Model, Importer, Workspace Wiring and Documentation** — [M-0134](docs/src/roadmap/phase-13/M-0134.md) — ✅ done 2026-10-19
+- [x] **📚 Native Model, Importer, Workspace Wiring and Documentation** — [M-0134](docs/src/roadmap/phase-13/M-0134.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] `opts-model` stubs, importer, workspace updated, ADR-0014 accepted, crate graph and CONTRIBUTING updated, merge `--no-ff`.
 
 ---
