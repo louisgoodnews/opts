@@ -194,7 +194,7 @@ _Work that cannot proceed until a dependency is resolved._
 
 _Work that is planned but not yet ready — dependencies unmet, scope unclear, or lower priority than Ready items._
 
-- [ ] 🟢 **ISS-129: roadmap checked lines cite no commit hash (H01 extension, deferred)** ([issue file](issues/ISS-129-roadmap-x-line-hash.md)) — open, deferred 2026-11-30 from ISS-025: 1,530 findings on `d1cd0fdb` if the rule were extended to `ROADMAP.md` and the milestone pages; the owner chooses whether to extend. `09300cc8` stays unmerged.
+- [ ] 🟢 **ISS-129: roadmap checked lines cite no commit hash (H01 extension, deferred)** ([issue file](issues/ISS-129-roadmap-x-line-hash.md)) — open, deferred 2026-11-30 from ISS-025: 1,530 findings on `d1cd0fdb` if the rule were extended to `ROADMAP.md` and the milestone pages; the owner chooses whether to extend. `09300cc8` stays unmerged. Decision [0032](../decisions/0032-roadmap-hash-ratchet.md) (ratchet): step 1 done in `ee3a8ddf` (H02/H03, baseline of 1,079 unhashed lines); steps 2 to 5 open.
 
 #### Issue epics without a milestone (owner decisions 2026-11-27; milestone not yet assigned)
 - [~] 🟠 **ISS-109: OMSI reader foundation — file lookup and reading base, text branch, binary branch, docs** ([issue file](issues/ISS-109-epic-omsi-reader-foundation.md)). Issue file status: done, stages 1 to 4. Stage 1 `opts-omsi-reader` (`c433a8bd`, `06525acd`); stage 4 ADR decision `c7a669a0`. One *Done when* item open: `opts-omsi-binary` does not depend on `opts-omsi-reader` (ADR-0016). Owner question: confirm ADR-0016 (this item is the stage 4 "binary depends on reader" mismatch); milestone.
@@ -705,6 +705,7 @@ The agent should check these during P-001 audits:
 ---
 
 ## 📝 Changelog
+- `2026-12-02` — ISS-129 step 1 (`agent/roadmap-ratchet`): decision 0032 implemented. `roadmap_audit.py` H02/H03 fail a new unhashed `- [x] ` roadmap line and a baseline line that now has a hash; baseline `docs/dev/roadmap-hash-baseline.txt` (1,079 lines) in `ee3a8ddf`. ISS-129 stays open for steps 2 to 5.
 - `2026-12-01` — Docs follow the decisions (`agent/decisions-docs`, docs only): the merge flow is agent branch to `master`, not through `integration` ([decision 0009](../decisions/0009-merge-flow-master.md); the fast-forward entry of 2026-11-24 below is history); the M-0156 line states the flat-fare scope and points to M-0170 ([decision 0011](../decisions/0011-m0156-cash-desk-scope.md)); holidays are not applied to the day rule yet ([decision 0015](../decisions/0015-holidays-deferred-in-day-rule.md)). No milestone status or ROADMAP line changed.
 - `2026-12-01` — M-0155 done in `4cd96cd1` (`agent/m0155-circuits`): tour day types apply to scheduled traffic; recorded in Recently Done; holidays, chrono dates, passenger weights and the in-game night check stay open.
 - `2026-12-01` — M-0155 started (`agent/m0155-circuits`): the item moved from Backlog to In Progress; the card status, the phase page, [ROADMAP.md](../../ROADMAP.md) and its book copy say in progress.
