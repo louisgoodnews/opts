@@ -94,6 +94,8 @@ profile = ["bevy/trace", "bevy/debug"]
 stream-trace = ["opts-bevy/stream-trace", "opts-logging/stream-trace"]
 
 [dev-dependencies]
+# Test helpers of opts-gui (`testing` module); not in production builds.
+opts-gui = { workspace = true, features = ["test-support"] }
 # Add test-specific dependencies here
 
 # Integration tests that use the fixtures of `test-support` (run with --features test-support).

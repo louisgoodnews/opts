@@ -24,14 +24,43 @@ arboard = { workspace = true }
 chrono = { workspace = true }
 # AccessKit node types; same version as `bevy_a11y` (Bevy does not re-export them)
 accesskit = "0.24"
-# PNG goldens of the testing module
-image = { workspace = true, features = ["png"] }
+# PNG goldens of the testing module (enabled by `test-support`)
+image = { workspace = true, features = ["png"], optional = true }
 serde = { workspace = true, optional = true }
 ron = { workspace = true, optional = true }
 
 [features]
 default = []
 serde = ["dep:serde", "dep:ron"]
+# Test helpers (`testing` module: headless apps, golden PNGs, rule checks). Not part of the
+# production library; dependents enable it under [dev-dependencies].
+test-support = ["dep:image"]
 
 [dev-dependencies]
 ab_glyph = "0.2"
+
+# Integration tests that use the `testing` helpers (run with --features test-support).
+[[test]]
+name = "ci_rules"
+path = "tests/ci_rules.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "keyboard_combobox"
+path = "tests/keyboard_combobox.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "keyboard_operability"
+path = "tests/keyboard_operability.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "text_field"
+path = "tests/text_field.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "ui_tree"
+path = "tests/ui_tree.rs"
+required-features = ["test-support"]

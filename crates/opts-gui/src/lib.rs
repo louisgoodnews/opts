@@ -22,6 +22,7 @@ pub mod patterns;
 pub mod plugin;
 pub mod prelude;
 pub mod showcase;
+#[cfg(any(test, feature = "test-support"))]
 pub mod testing;
 pub mod theme;
 pub mod tokens;
