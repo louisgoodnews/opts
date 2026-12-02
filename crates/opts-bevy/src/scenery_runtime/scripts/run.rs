@@ -1,6 +1,7 @@
 //! One tick of a scenery object's script: the host values, the overrides, `{init}` and `{frame}`.
 
 use super::*;
+use crate::environment::CalendarDate;
 
 impl SceneryScripts {
     /// Feeds the host values, runs `{init}` on the first call and `{frame}` with step `dt_s`.
@@ -17,6 +18,19 @@ impl SceneryScripts {
         let first = !self.initialised;
         self.initialised = true;
         self.ticks += 1;
+        if let Some(clock) = &self.stop_clock {
+            if let Ok(mut c) = clock.lock() {
+                *c = StopClock {
+                    time_s: host.time_s,
+                    weekday: CalendarDate::new(
+                        host.year as i32,
+                        host.month as u32,
+                        host.day as u32,
+                    )
+                    .weekday(),
+                };
+            }
+        }
         let Ok(e) = self.engine.get_mut() else {
             return 0;
         };

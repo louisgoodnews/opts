@@ -21,6 +21,7 @@ use super::WorldLoadJob;
 
 mod finish;
 mod signal;
+mod stop_board;
 mod template;
 
 /// A `.sco`'s script set, compiled once and forked per placed object.

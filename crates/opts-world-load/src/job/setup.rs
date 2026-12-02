@@ -51,6 +51,7 @@ pub(super) fn new_job(
         tile_objects: HashMap::new(),
         tile_surfaces: HashMap::new(),
         timetables: None,
+        stop_boards: None,
         collision_bounds: HashMap::new(),
         scenery: super::super::scenery_objects::SceneryObjectCache::new(),
         parklists: HashMap::new(),

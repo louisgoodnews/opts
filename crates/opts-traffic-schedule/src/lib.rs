@@ -10,8 +10,10 @@
 use opts_core::formats::timetable::{ActiveSchedule, Timetables};
 
 mod days;
+mod departures;
 
 pub use days::tour_runs_on;
+pub use departures::{Departure, StopBoards};
 
 /// Seconds of a day.
 pub const DAY_S: f64 = 86_400.0;

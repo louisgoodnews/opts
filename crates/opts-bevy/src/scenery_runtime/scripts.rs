@@ -1,12 +1,13 @@
 //! One script engine per placed scenery object and the host values it is fed every tick.
 
 use std::collections::HashMap;
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 use bevy::prelude::*;
 use opts_sim::script::{Diagnostic, ScriptEngine};
 
 use super::clock::SceneryClock;
+use crate::host_callbacks::stop_board::StopClock;
 
 mod methods;
 mod run;
@@ -132,4 +133,7 @@ pub struct SceneryScripts {
     pub ticks: u64,
     /// Events the script raised since the last [`Self::take_raised`] (lower case).
     raised: Vec<String>,
+    /// The clock a bus stop's display reads (`GetArrBus*`), written each tick; `None` for
+    /// every other object.
+    stop_clock: Option<Arc<Mutex<StopClock>>>,
 }
