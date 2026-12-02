@@ -32,6 +32,8 @@ pub struct ModelConfig {
     pub warnings: Vec<String>,
     /// Global unrecognized keywords.
     pub unknown_fields: BTreeMap<String, Vec<Vec<String>>>,
+    /// Texchange files from `[texchanges]`, as written (relative to the vehicle folder).
+    pub texchanges: Vec<String>,
 }
 
 impl ModelConfig {

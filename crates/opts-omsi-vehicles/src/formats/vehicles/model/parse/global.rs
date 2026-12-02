@@ -16,6 +16,7 @@ pub(super) fn handle_global_directive(
             let params = require_params(block, 1)?;
             config.tex_detail_factor = Some(parse_number::<f32>(&params[0], block.line_number)?);
         }
+        "texchanges" => config.texchanges.extend(block.parameters.first().cloned()),
         "ctc" => {
             // The default-index line is absent in some human manifests (e.g. Busfahrer_Bremen).
             let params = require_params(block, 2)?;

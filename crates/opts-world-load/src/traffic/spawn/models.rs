@@ -1,5 +1,6 @@
 //! Building Bevy model meshes and repaints for traffic vehicle units.
 
+use std::path::Path;
 use std::sync::{Arc, RwLock};
 
 use opts_bevy::bevy::math::DVec2;
@@ -86,6 +87,8 @@ pub(crate) fn build_unit_models(
             .replacements(&pick_repaint(&unit.repaints), &unit.model.ctc_textures)
             .into_iter()
             .collect();
+        let vehicle_dir = unit.bus_path.parent().unwrap_or(Path::new(""));
+        job.cache.texchange = crate::texchange::texchange_map(job, vehicle_dir, &unit.model);
         let (count, _, min, max) = load_segment_meshes_for(
             job,
             commands,
@@ -96,6 +99,7 @@ pub(crate) fn build_unit_models(
             &unit.tex_dirs.clone(),
         );
         job.cache.texture_replacements.clear();
+        job.cache.texchange.clear();
         if count == 0 {
             failed = Some(false);
             break;

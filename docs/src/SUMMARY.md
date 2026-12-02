@@ -311,6 +311,7 @@
   - [Chrono Overlays & Map Variants](formats/map/chrono.md)
   - [Map Tiles](formats/map/tiles.md)
 - [Texture Property Files (`*.bmp.cfg`)](formats/text/texture-cfg.md)
+- [Texchange Masters (`chtex`, `[newtexchangemaster]`)](formats/text/texchange.md)
 - [Texture Formats](formats/textures.md)
 - [Community Documentation Cross-Check](formats/community-crosscheck.md)
 - [Documentation Gap Analysis](formats/gap-analysis.md)

@@ -70,7 +70,7 @@ impl ModelParserState {
                 Err(e) => self.config.warnings.push(e.to_string()),
             },
             "tex_detail_factor" | "ctc" | "ctctexture" | "texttexture" | "texttexture_enh"
-            | "scripttexture" => {
+            | "scripttexture" | "texchanges" => {
                 handle_global_directive(&mut self.config, block)?;
             }
             _ => {

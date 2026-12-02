@@ -13,6 +13,7 @@ use super::season_refresh;
 
 mod bump;
 mod clamped;
+mod texchange;
 
 /// `load_bevy_image` under the `tex.decode` stream-trace span (M-0089).
 fn decode_traced(bytes: &[u8]) -> Result<Image, crate::texture::TextureError> {
@@ -145,7 +146,10 @@ impl ContentLoader<'_> {
             return None;
         }
         let snow = crate::season::snow_cover();
-        let Some(path) = self.find_texture(name, dirs, snow) else {
+        // ISS-130: a texchange master with no file of its own shows its default entry (decision 0042).
+        let entry = self.texchange_entry(name, dirs, snow);
+        let file = entry.as_deref().unwrap_or(name);
+        let Some(path) = self.find_texture(file, dirs, snow) else {
             // Not real files: `\S:n` style names are script/slot references and `Textfeld_*`
             // textures are text fields OMSI renders at run time.
             if name.starts_with('\\') || name.to_lowercase().starts_with("textfeld") {
@@ -166,7 +170,7 @@ impl ContentLoader<'_> {
             }
             return None;
         };
-        self.note_moisture(name, &path);
+        self.note_moisture(file, &path);
         let handle = match self.cache.textures.get(&path) {
             Some(cached) => cached.clone(),
             None => {
@@ -177,7 +181,7 @@ impl ContentLoader<'_> {
         };
         if let Some(h) = &handle {
             if !season_refresh::is_recorded(h.id()) {
-                let other = self.find_texture(name, dirs, !snow);
+                let other = self.find_texture(file, dirs, !snow);
                 let (snow_path, dry_path) = if snow {
                     (Some(path), other)
                 } else {

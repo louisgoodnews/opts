@@ -37,6 +37,7 @@ pub mod scenery_objects;
 pub mod session_ops;
 pub mod setvar_state;
 pub mod sound_hooks;
+mod texchange;
 pub mod tile;
 pub mod tile_build;
 pub mod tile_ground;

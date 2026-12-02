@@ -67,6 +67,7 @@ pub(super) fn attach_meshes(
         model_dir.join("texture"),
     ];
     job.cache.texture_replacements = repaint_map(job, model);
+    job.cache.texchange = crate::texchange::texchange_map(job, dir, model);
     let (count, verts, _, _) = load_segment_meshes_for(
         job,
         commands,

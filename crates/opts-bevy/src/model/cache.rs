@@ -56,6 +56,9 @@ pub struct ContentCache {
     /// Repaint: texture file name (lower case) → replacement file, applied to the meshes loaded
     /// next (see `docs/src/formats/text/repaints.md`).
     pub texture_replacements: HashMap<String, PathBuf>,
+    /// Texchange masters of the vehicle being loaded (ISS-130): master name (lower case) → the
+    /// file of its default entry. A material that names a master with no file of its own uses it.
+    pub texchange: HashMap<String, String>,
     /// `[moisture]` of each texture name (lower case) from its property file (see
     /// [`super::moisture`]).
     pub(crate) moisture: HashMap<String, bool>,
