@@ -97,6 +97,7 @@ impl WorldLoadJob {
     }
 }
 
+mod driver_human;
 mod load;
 mod resolve;
 mod setup;
