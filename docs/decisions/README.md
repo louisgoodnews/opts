@@ -67,3 +67,5 @@ file stays, with its status updated and a link to the new one).
 | [0039](0039-worktree-decisions-iss-024.md) | 2026-12-02 | Worktree decisions for ISS-024: merged and clean worktrees removed, the rest kept with reasons | decided |
 | [0040](0040-catalogue-locked-first-run.md) | 2026-12-02 | The catalogue "database is locked" at first run is a concurrent writer; no instance guard; the missing driver profile was a consequence (fixed) | decided |
 | [0041](0041-missing-texture-texchange-masters.md) | 2026-12-02 | The "texture not found" errors at the player's tile name texchange masters (an OPTS gap, ISS-130) and one absent band texture | decided |
+| [0042](0042-dirty-worktrees-iss-024.md) | 2026-12-02 | Dirty worktrees after the ISS-024 cleanup: clean ones removed, the iss033 tree archived, the rest kept where the pre-commit hook refuses the archive | decided |
+| [0043](0043-stop-display-next-departures.md) | 2026-12-02 | A bus stop's display shows the next departures from the timetable | decided |
