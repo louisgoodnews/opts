@@ -57,3 +57,4 @@ file stays, with its status updated and a link to the new one).
 | [0029](0029-m0159-voice-rule.md) | 2026-12-01 | The greeting clip is the lowest hello of the first voice folder; a tone cue otherwise | decided |
 | [0030](0030-opts-gui-test-support-feature.md) | 2026-12-02 | opts-gui's test helpers move behind a test-support feature, not into a new crate | decided |
 | [0031](0031-depot-filter-onlyeditor-and-crossings.md) | 2026-12-02 | The depot-place filter drops editor-only dummies and crossing objects | decided |
+| [0032](0032-roadmap-hash-ratchet.md) | 2026-12-02 | The commit-hash rule extends to the roadmap as a ratchet, then is backfilled per milestone | decided |
