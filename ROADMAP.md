@@ -86,7 +86,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
   - [x] [`formats/binary/x.md`](docs/src/formats/binary/x.md): legacy DirectX `.x` (text and binary variants); frame matrix, material ref, and quad triangulation confirmed by mutation testing [M]. 🟢 Specified.
 - [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](docs/src/formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](docs/src/formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
 - [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](docs/src/formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
-- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](docs/src/roadmap/phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
+Note: **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](docs/src/roadmap/phase-1/M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
 - [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](docs/src/formats/gap-analysis.md) (all complete 2026-10-04)
   - [x] [M-0008](docs/src/roadmap/phase-1/M-0008.md) Script Reference — predefined variables and callbacks (`program/`), script sets, scenery scripts, manual review
   - [x] [M-0009](docs/src/roadmap/phase-1/M-0009.md) Repaint System — `.cti` / `[CTC]` chain
@@ -461,7 +461,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
 
 - [x] **🔎 Data-Model Separation: Audit, Options and ADR-0014** — [M-0131](docs/src/roadmap/phase-13/M-0131.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] Audit of `opts-core` (math, parsers, OMSI data, domain model), three crate-graph options with a recommendation, dependency lists, importer location; checkpoint 1.
-- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19
+- [x] **🏗️ New Crates and Shared Types** — [M-0132](docs/src/roadmap/phase-13/M-0132.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] Scaffolding, workspace members, shared domain types moved with `git mv`, `opts-core` re-exports.
 - [x] **📦 Move the OMSI Parsers into `opts-omsi`** — [M-0133](docs/src/roadmap/phase-13/M-0133.md) — ✅ done 2026-10-19
   - [x] Format modules moved, corpus tests identical, no engine crate depends on `opts-omsi`.

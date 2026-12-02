@@ -49,7 +49,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
   - [x] [`formats/binary/x.md`](../../formats/binary/x.md): legacy DirectX `.x` (text and binary variants); frame matrix, material ref, and quad triangulation confirmed by mutation testing [M]. 🟢 Specified.
 - [x] **🔊 Format inventory & audio analysis** — [`formats/inventory.md`](../../formats/inventory.md) (619,821 files, 122 extensions, coverage per extension), full [`.wav` analysis`](../../formats/wav.md) (42,375 files: variants, chunks, robustness findings, config references) and nine small stubs (`.dat`, `.xsli`, `.itx`, `.ipr`, `.kyb`, `.kennz`, `.html`, `.off`, `.sichtbar`/`.unsichtbar`) (2026-10-04)
 - [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
-- [x] **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
+Note: **🌐 Wiki Cross-Check & Spec Overhaul** — milestone [M-0006](M-0006.md) (complete 2026-10-04; 31 pages, 19 specs updated)
 - [x] **🕳️ Documentation Gap Closure** — from [`formats/gap-analysis.md`](../../formats/gap-analysis.md) (all complete 2026-10-04)
   - [x] [M-0008](M-0008.md) Script Reference — predefined variables and callbacks (`program/`), script sets, scenery scripts, manual review
   - [x] [M-0009](M-0009.md) Repaint System — `.cti` / `[CTC]` chain
