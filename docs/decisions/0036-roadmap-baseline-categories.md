@@ -1,0 +1,23 @@
+# 0036: How the remaining 946 unhashed roadmap lines are closed
+
+| Field | Value |
+| :--- | :--- |
+| **Status** | decided |
+| **Date** | 2026-12-02 |
+| **Decided by** | coordinator, on the step 3 classification (decision 0032) |
+| **Scope** | `docs/dev/roadmap-hash-baseline.txt`; ROADMAP.md and `docs/src/roadmap/**` |
+
+## Context
+After step 2 (decision 0032), 946 checked roadmap lines have no resolvable commit hash. They fall into categories: milestone sub-items that mention another milestone (62); own-id sub-items (3); non-bold index lines (22); lines whose item has only a scaffold or partial commit (40); multi-id lines (3); bold index lines whose id has no commit (13); and id-less lines (764 in milestone pages, 39 in index and phase READMEs).
+
+## Options and decision, per category
+- Milestone sub-items citing another milestone (62): they are references, not the item's completion. The sub-item takes its own milestone's completion hash. No per-line lookup. Chosen.
+- Own-id sub-items (3): backfill with the commit that names the id. Chosen.
+- Non-bold index lines (22): 14 cite ids that no commit names; rewrite as notes without a checkbox. The other 8 are reviewed by hand. Chosen.
+- Scaffold or partial commits (40): backfill with the named feature commit (M-0018 `662ff481`, M-0085 `6cdbd055`, M-0129 `e1e3a682`); M-0015 `438d6225` after a check. Chosen.
+- Multi-id lines (3): backfill with `3405f4fe`, the commit that names both ids. Chosen.
+- Bold index lines whose id has no commit (13): a hash by hand where a commit clearly describes the item, otherwise a note. Chosen.
+- Id-less lines (803): per milestone page, one completion hash from the file's own id where a commit names it (703 lines in 108 files). This is a file-level proxy, labelled as such in the line. Phases 0, 1 and 13 files without a commit are reviewed by hand. Chosen.
+
+## Consequences
+Per-line evidence is weaker for sub-items and id-less lines; the label says so. The baseline shrinks to zero only when every category above is closed; then ISS-129 closes.

@@ -61,3 +61,4 @@ file stays, with its status updated and a link to the new one).
 | [0033](0033-bus-stop-definition.md) | 2026-12-02 | A bus stop is a station id that a placed [busstop] object carries (Q-T08) | decided |
 | [0034](0034-depot-groups-top-category.md) | 2026-12-02 | The depot filter matches [groups] on the top category only | decided |
 | [0035](0035-m0170-bystops-only.md) | 2026-12-02 | M-0170 builds stop-dependent fares by stops only; zone fares are not built | decided |
+| [0036](0036-roadmap-baseline-categories.md) | 2026-12-02 | How the remaining 946 unhashed roadmap lines are closed | decided |
