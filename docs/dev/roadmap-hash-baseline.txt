@@ -36,56 +36,6 @@ docs/src/roadmap/phase-0/README.md	- [x] **⚖️ Project Governance**
 docs/src/roadmap/phase-0/README.md	- [x] **📋 Milestone file** — [M-0000](M-0000.md) (🟢 complete 2026-10-25: Pages live)
 docs/src/roadmap/phase-0/README.md	- [x] **📖 Core Documentation**
 docs/src/roadmap/phase-0/README.md	- [x] **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
-docs/src/roadmap/phase-1/M-0001.md	- [x] [`.bus`](../../formats/text/vehicles/bus.md)
-docs/src/roadmap/phase-1/M-0001.md	- [x] [`.org`](../../formats/text/org.md) — written later in the same phase
-docs/src/roadmap/phase-1/M-0001.md	- [x] [`model_cfg`](../../formats/text/vehicles/model_cfg.md)
-docs/src/roadmap/phase-1/M-0001.md	- [x] [`passengercabin_cfg`](../../formats/text/vehicles/passengercabin_cfg.md)
-docs/src/roadmap/phase-1/M-0001.md	- [x] [`paths_cfg`](../../formats/text/vehicles/paths_cfg.md)
-docs/src/roadmap/phase-1/M-0001.md	- [x] [`sound_cfg`](../../formats/text/vehicles/sound_cfg.md)
-docs/src/roadmap/phase-1/M-0002.md	- [x] Run the mutation-test kit in OMSI and fold the results into `o3d.md` and `x.md` (completed 2026-10-05)
-docs/src/roadmap/phase-1/M-0002.md	- [x] [Texture formats](../../formats/textures.md)
-docs/src/roadmap/phase-1/M-0002.md	- [x] [`.o3d`](../../formats/binary/o3d.md) and [chunk reference](../../formats/binary/o3d-chunks.md) — layout confirmed on 165,695 files; semantics confirmed by mutation testing [M]
-docs/src/roadmap/phase-1/M-0002.md	- [x] [`.x`](../../formats/binary/x.md) — text/binary survey complete; frame matrix, material ref, and quad triangulation confirmed by mutation testing [M]
-docs/src/roadmap/phase-1/M-0002.md	- [x] [`architecture/coordinates.md`](../../architecture/coordinates.md) — mesh coordinates, handedness, and Bevy conversions documented (with Q-M01 blocker noted)
-docs/src/roadmap/phase-1/M-0003.md	- [x] Mutation tests for `[spline]` / `[object]` fields, texture fallback chain, and coordinates (Q-M01, Q-M02, Q-M03, Q-TX01 resolved by Mutation Kit 2)
-docs/src/roadmap/phase-1/M-0003.md	- [x] [Map tiles](../../formats/map/tiles.md), [`global.cfg` and friends](../../formats/map/global-cfg.md), [lists](../../formats/map/lists.md), [texture property files](../../formats/text/texture-cfg.md)
-docs/src/roadmap/phase-1/M-0003.md	- [x] [`.sco`](../../formats/text/sco.md) and [`.sli`](../../formats/text/sli.md), plus the [corpus audit](../../formats/text/sco-sli-audit.md)
-docs/src/roadmap/phase-1/M-0003.md	- [x] `tutorials/first-sco.md` — moved to Phase 3 tutorial track (dependent on Bevy entity spawning) *(status sync 2026-10-25: delivered there — `docs/src/tutorials/first-sco.md` and `crates/opts-bevy/examples/load_sco.rs` exist; BOARD 2026-10-08 Phase 3 entry)*
-docs/src/roadmap/phase-1/M-0004.md	- [x] GTFS compatibility notes (docs, low priority): [gtfs](../../formats/map/gtfs.md), 2026-11-14 (Draft; the GTFS field names are not checked against the current reference)
-docs/src/roadmap/phase-1/M-0004.md	- [x] [Timetable files](../../formats/map/timetables.md) and [map lists & calendars](../../formats/map/lists.md)
-docs/src/roadmap/phase-1/M-0004.md	- [x] [`.hof`](../../formats/text/vehicles/hof.md) and the [vehicle-side audit](../../formats/text/vehicles/vehicle-corpus-audit.md)
-docs/src/roadmap/phase-1/M-0005.md	- [x] Constant files: [`const.md`](../../formats/text/vehicles/const.md) (the BOARD called it `constfile.md`)
-docs/src/roadmap/phase-1/M-0005.md	- [x] Variable lists: [`varnamelist.md`](../../formats/text/vehicles/varnamelist.md) (the BOARD called it `varlist.md`)
-docs/src/roadmap/phase-1/M-0005.md	- [x] [`.osc`](../../formats/text/vehicles/osc.md)
-docs/src/roadmap/phase-1/M-0006.md	- [x] Already read on 2026-10-04 (see `community-crosscheck.md`): `13-dateiformate`, `14-hofdatei`, `8-objekt`, `1-scriptsystem`, `7-oberflaechenstrukturen`, `15-font`, `62-konfigurationsdateien`, `11-textur`, `3-system-und-vordefinierte-lokalen-variablen`, `59-kollisionen`.
-docs/src/roadmap/phase-1/M-0006.md	- [x] Batch A — formats and structure pages: `92-animationen`, `9-splinedateien-sli`, `10-fahrzeuge-in-omsi-ordnerstruktur`, `17-licht`, `12-kreuzungsbau`, `4-liste-aller-originalen-objekte-und-splines`, `18-auskommentieren`.
-docs/src/roadmap/phase-1/M-0006.md	- [x] Batch B — transit/AI pages: `16-fahrgastwege`, `75-fahrkarten`, `19-fahrtzielanzeiger-an-bussen`, `93-haltestellenansagen`, `22-chronologiefunktion`, `23-tracks-vs-stationlinks`, `122-zugverkehr-in-omsi-2`.
-docs/src/roadmap/phase-1/M-0006.md	- [x] Batch C — traffic/world pages: `20-ki-verkehr-von-ailists-pkw-und-menschen`, `141-ki-menschen`, `69-verkehrsregeln`, `70-radverkehr-gestaltung-und-implementierung`, `81-debug-modus`.
-docs/src/roadmap/phase-1/M-0006.md	- [x] Batch D — assets: `21-bildbearbeitung-mit-alphakanal`, `5-blender-import-export-von-3d-modellen`.
-docs/src/roadmap/phase-1/M-0006.md	- [x] Correct known errors found by the audit (e.g. `[matl_alpha]` value distribution in `sco.md`).
-docs/src/roadmap/phase-1/M-0006.md	- [x] Extend `docs/src/formats/community-crosscheck.md` with a section per wiki topic and an updated Open Questions table.
-docs/src/roadmap/phase-1/M-0006.md	- [x] For each extracted claim record: **new / confirms / conflicts**, and the corpus check (script outside the repo) where applicable.
-docs/src/roadmap/phase-1/M-0006.md	- [x] Re-run corpus counts for every number that is changed in a spec.
-docs/src/roadmap/phase-1/M-0006.md	- [x] Update each affected spec with a "Community cross-check" subsection (facts marked 📚) and update its Open Questions/Resolved Questions: `sco.md`, `sli.md`, `sco-sli-audit.md`, `hof.md`, `osc.md`, `varnamelist.md`, `paths_cfg.md`, `passengercabin_cfg.md`, `model_cfg.md`, `bus.md`, `misc-types.md`, `timetables.md`, `lists.md`, `tiles.md`, `textures.md`, `o3d.md`, `x.md`.
-docs/src/roadmap/phase-1/M-0007.md	- [x] Format index pages: `formats/overview.md`, `formats/text/README.md`, `formats/binary/README.md`.
-docs/src/roadmap/phase-1/M-0007.md	- [x] Link check of the whole book.
-docs/src/roadmap/phase-1/M-0007.md	- [x] Reconcile BOARD.
-docs/src/roadmap/phase-1/M-0007.md	- [x] Rename phase folders; create phase-5; fix inbound links.
-docs/src/roadmap/phase-1/M-0007.md	- [x] Rewrite `SUMMARY.md` (paths, specs, draft chapters).
-docs/src/roadmap/phase-1/M-0007.md	- [x] Write phase READMEs (0–5).
-docs/src/roadmap/phase-1/M-0007.md	- [x] Write the root `README.md`.
-docs/src/roadmap/phase-1/M-0008.md	- [x] Manual review: extract format-relevant facts from `docs/Manual_OMSI2_*.pdf` and `OMSI2_QuickRef.pdf`; record in the specs they affect (paraphrased).
-docs/src/roadmap/phase-1/M-0008.md	- [x] `formats/text/scenery-scripts.md`: catalogue and conventions of the scenery script library.
-docs/src/roadmap/phase-1/M-0008.md	- [x] `formats/text/vehicles/predefined-variables.md`: variables (vehicle, system, scenery, human, string), callbacks (vehicle, scenery, script-texture), accessor syntax, controller axes; usage counts from the corpus.
-docs/src/roadmap/phase-1/M-0008.md	- [x] `formats/text/vehicles/script-sets.md`: standard subsystem scripts, companion varlists/constfiles, `[script]` order, folder variants, `Scripts/AI_Cars/`.
-docs/src/roadmap/phase-1/M-0009.md	- [x] `formats/text/repaints.md`: chain, folder conventions, slot naming, `[setvar]` use, assignment, templates, statistics.
-docs/src/roadmap/phase-1/M-0010.md	- [x] `formats/text/engine-config.md` (keyboard, controllers, options).
-docs/src/roadmap/phase-1/M-0010.md	- [x] `formats/text/environment.md` (envir, weather, clouds, ICAO, scenarios).
-docs/src/roadmap/phase-1/M-0010.md	- [x] `formats/text/opl.md`.
-docs/src/roadmap/phase-1/M-0011.md	- [x] `formats/text/fonts.md`.
-docs/src/roadmap/phase-1/M-0011.md	- [x] `formats/text/money.md`.
-docs/src/roadmap/phase-1/M-0011.md	- [x] `formats/text/ticketpacks.md`.
-docs/src/roadmap/phase-1/M-0012.md	- [x] `formats/map/chrono.md`.
 docs/src/roadmap/phase-1/README.md	- [x] **🌐 Community cross-check** — [`formats/community-crosscheck.md`](../../formats/community-crosscheck.md): reconciles the drafts with the public OMSI community wiki (facts only, CC BY-SA attribution); resolves several open questions (`$msg`, `[rendertype]`, surface types 0–16, `.surf`) and records conflicts (`[matl_alpha]` value distribution differs from `sco.md`, UTF-16 hofs, keyword case).
 docs/src/roadmap/phase-1/README.md	- [x] **📄 Text Config Formats** — drafted *(parsers are hand-written; `nom` is declared in the workspace but unused)*
 docs/src/roadmap/phase-1/README.md	- [x] **📐 Coordinate Systems & Math**
