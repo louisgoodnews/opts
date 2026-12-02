@@ -18,6 +18,7 @@ opts-terrain-core = { workspace = true }
 opts-omsi-reader = { workspace = true }
 opts-sim = { workspace = true }
 opts-traffic = { workspace = true }
+opts-traffic-schedule = { workspace = true }
 opts-gui = { workspace = true }
 opts-cli = { workspace = true }
 opts-logging = { workspace = true }

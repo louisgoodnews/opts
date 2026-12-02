@@ -2,6 +2,8 @@
 
 use super::*;
 
+use opts_bevy::host_callbacks::stop_board::stop_board_callbacks;
+
 impl WorldLoadJob {
     /// Whether an object is flat static scenery: no script, light, animation, visibility rule,
     /// LOD group or driven light map, and no tree that moves in the wind (M-0144), so it is only
@@ -51,14 +53,26 @@ impl WorldLoadJob {
         }
         // `[maplight]` ground lights: markers the map light pool hands its point lights to.
         opts_bevy::scenery_runtime::spawn_map_lights(commands, root, sco);
+        let board = if template.as_ref().is_some_and(|t| t.has_scripts) {
+            self.stop_board_for(sco, obj)
+        } else {
+            None
+        };
         let scripts = template.filter(|t| t.has_scripts).and_then(|t| {
-            let engine = t.engine.lock().ok()?.fork();
-            Some(SceneryScripts::new(
+            let mut engine = t.engine.lock().ok()?.fork();
+            if let Some(b) = &board {
+                engine.set_external_handler(stop_board_callbacks(b.clone()));
+            }
+            let mut scripts = SceneryScripts::new(
                 engine,
                 &t.string_names,
                 &obj.string_vars,
                 t.diagnostics.clone(),
-            ))
+            );
+            if let Some(b) = &board {
+                scripts.set_stop_clock(b.clock.clone());
+            }
+            Some(scripts)
         });
         let mut input = SceneryObjectInput {
             sco,

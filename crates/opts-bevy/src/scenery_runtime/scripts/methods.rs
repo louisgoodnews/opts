@@ -25,7 +25,13 @@ impl SceneryScripts {
             diagnostics,
             ticks: 0,
             raised: Vec::new(),
+            stop_clock: None,
         }
+    }
+
+    /// Makes this object the display of a bus stop: each tick writes its clock to `clock`.
+    pub fn set_stop_clock(&mut self, clock: Arc<Mutex<StopClock>>) {
+        self.stop_clock = Some(clock);
     }
 
     /// Runs `f` on the engine (to read or write variables); `None` if the lock is poisoned.

@@ -96,7 +96,7 @@ script: read TrafficLightPhase  ->  write red / yellow / green
 | ID | Question | Priority |
 | :--- | :--- | :--- |
 | Q-SC01 | Exact phase → lamp mapping per script variant (the `ampel*` scripts differ: arrows, blinking, auxiliary heads). Needs a per-script read-through. | 🟡 Medium |
-| Q-SC02 | Who sets `Refresh_Strings` and the per-object string variables for `busstopdisplay.osc`, and how do `GetArrBus*` callbacks pick the bus line? | 🟡 Medium |
+| Q-SC02 | Who sets `Refresh_Strings` and the per-object string variables for `busstopdisplay.osc`, and how do `GetArrBus*` callbacks pick the bus line? *Partly answered 2026-12-02 (decision [0037](../../../decisions/0037-stop-display-next-departures.md)):* a `[busstop]` display's callbacks answer from the map's timetable at the stop's station id, by position in the list of next departures (0 soonest); the argument meaning, the signatures and the text layout are assumed, to check in a game run. | 🟡 Medium |
 | Q-SC03 | Are shared script folders resolved relative to the `.sco` only, or also searched globally? | 🟢 Low |
 | Q-SC04 | Should near-duplicate scripts be normalised in OPTS, or loaded verbatim? (Design question for the interpreter.) | 🟢 Low |
 

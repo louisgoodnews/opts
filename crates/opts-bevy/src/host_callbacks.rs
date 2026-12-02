@@ -14,6 +14,7 @@ use opts_sim::script::{ExternalHandler, Stacks};
 mod route_callbacks;
 mod script_texture;
 mod services;
+pub mod stop_board;
 
 use route_callbacks::{handle_route_callback, handle_timetable_callback};
 use script_texture::handle_script_texture_callback;

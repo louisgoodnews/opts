@@ -129,6 +129,9 @@ pub struct WorldLoadJob {
     /// The map's timetable files, read when the first vehicle needs them (`None` inside: the map
     /// has none).
     pub(super) timetables: Option<Option<Arc<opts_core::formats::timetable::Timetables>>>,
+    /// The departures of the map's bus stops, indexed when the first bus stop display needs
+    /// them (`None` inside: the map has no timetable).
+    pub(super) stop_boards: Option<Option<Arc<opts_traffic_schedule::StopBoards>>>,
     /// Bounding boxes of collision meshes in Bevy's local axes, by file.
     pub(super) collision_bounds: collision::BoundsCache,
     /// Compiled scenery scripts, light assets and `[varparent]` links (scenery runtime).
