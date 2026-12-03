@@ -26,10 +26,10 @@ this page is the order in which the open work should be taken.
 1. ~~**`opts-traffic` lane-change test (`lane_change_statistics`).**~~ Checked 2026-12-03 on master `0a700f9b`:
    `cargo test -p opts-traffic --test lane_change_statistics` passes (`one_hundred_seeded_lane_changes_meet_the_gentleness_criteria`,
    0.59 s). The failure recorded in the M-0111 notes (2026-11-25) no longer reproduces. Card: [M-0111](src/roadmap/phase-11/M-0111.md).
-2. **Control server browser drive-by check (ISS-002).** The board records a PASS on 2026-11-24 and cites
-   `docs/dev/ui-checks/ISS-002-browser-drive-by.md`, but that file is not in the repository on any branch,
-   and the issue file still says the check is open. Run the check again and record it, or correct the board.
-   Card: [ISS-002](dev/issues/ISS-002-control-loopback-token.md).
+2. ~~**Control server browser drive-by check (ISS-002).**~~ Run again 2026-12-03 on master `2283b200` with
+   `scripts/ui-checks/iss002-browser-drive-by.sh`: PASS (3 DEBUG refusals of the browser's `ping` before `auth`;
+   the raw HTTP line got a parse error; authenticated `auth` and `ping` answered). ISS-002 closed; see
+   [ISS-002](dev/issues/ISS-002-control-loopback-token.md).
 3. **M-0122 graphics: frame times on an idle machine.** The loaded run (`84f608d4`, merged) does not
    separate the bloom settings from the run-to-run spread, and the 16.7 ms criterion is not met.
    Rerun the baseline and bloom off/low/natural/high at fixed quality with the machine idle, before

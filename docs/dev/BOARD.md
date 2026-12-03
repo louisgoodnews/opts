@@ -706,6 +706,7 @@ The agent should check these during P-001 audits:
 ---
 
 ## 📝 Changelog
+- `2026-12-03` — ISS-002 closed (`agent/iss002-close`, docs only): the browser drive-by check (`scripts/ui-checks/iss002-browser-drive-by.sh`) PASS on master `2283b200`; the issue file's Status and Outcome record it.
 - `2026-12-02` — ISS-130 (`agent/iss-130-texchange`): texchange masters resolve to their default entry (decision [0046](../decisions/0046-texchange-default-entry.md), format [texchange](../src/formats/text/texchange.md)); variable-driven choice open.
 - `2026-12-02` — M-0170 first slice (`agent/m0170-bystops`): stop-dependent fares by stops from the active pack, in `bf4401a4`; zone fares not built (`ByZones` returns a not-built error; `ZONE_TICKET_INDEX` and `FareStop.zone` removed); day tickets never price a single ride. Card, phase page, ROADMAP, ISS-053 and decision 0035 updated; M-0170 stays In Progress until the game run.
 - `2026-12-02` — ISS-129 step 1 (`agent/roadmap-ratchet`): decision 0032 implemented. `roadmap_audit.py` H02/H03 fail a new unhashed `- [x] ` roadmap line and a baseline line that now has a hash; baseline `docs/dev/roadmap-hash-baseline.txt` (1,079 lines) in `ee3a8ddf`. ISS-129 stays open for steps 2 to 5.
