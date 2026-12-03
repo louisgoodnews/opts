@@ -30,12 +30,7 @@ pub(super) fn set_vehicle_dirs(
 /// Components, scripts, trailers and driver of the vehicle; returns the driver's eye point.
 pub(super) fn assemble_vehicle(
     (job, commands): (&mut WorldLoadJob, &mut Commands),
-    (meshes, materials, images, bindposes): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-        &mut Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
-    ),
+    (meshes, materials, images, bindposes, glass): crate::stores::VehicleStores<'_>,
     root: Entity,
     (manifest, bus_path, bus_dir): (&BusManifest, &Path, &Path),
     (session_id, activate, pose): (
@@ -57,7 +52,7 @@ pub(super) fn assemble_vehicle(
     attach_trailers(
         job,
         commands,
-        (&mut *meshes, &mut *materials, &mut *images),
+        (&mut *meshes, &mut *materials, &mut *images, glass),
         root,
         (bus_dir, manifest),
     );

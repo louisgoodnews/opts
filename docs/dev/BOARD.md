@@ -194,6 +194,8 @@ _Work that cannot proceed until a dependency is resolved._
 
 _Work that is planned but not yet ready — dependencies unmet, scope unclear, or lower priority than Ready items._
 
+- [ ] 🟠 **Glass ignores ambient occlusion (M-0175)** — proposed 2026-12-03: window glass shades without screen-space occlusion (design A: glass material extension, no depth prepass change); blocks the AO deliverable of M-0122. Epics [ISS-132](issues/ISS-132-glass-ao-extension.md), [ISS-133](issues/ISS-133-glass-ao-classification.md), [ISS-134](issues/ISS-134-glass-ao-interplay.md), [ISS-135](issues/ISS-135-glass-ao-visual-check.md). Depends on branch `agent/m0122-aa-rebased` (`opts-ambient-occlusion`), not yet on master.
+
 - [x] 🟢 **ISS-129: roadmap checked lines cite no commit hash (H01 extension, deferred)** — closed: baseline 0 lines (decision 0038, commit `311e3588`). ([issue file](issues/ISS-129-roadmap-x-line-hash.md)) — open, deferred 2026-11-30 from ISS-025: 1,530 findings on `d1cd0fdb` if the rule were extended to `ROADMAP.md` and the milestone pages; the owner chooses whether to extend. `09300cc8` stays unmerged. Decision [0032](../decisions/0032-roadmap-hash-ratchet.md) (ratchet): step 1 done in `ee3a8ddf` (H02/H03, baseline of 1,079 unhashed lines); steps 2 to 5 open.
 
 #### Issue epics without a milestone (owner decisions 2026-11-27; milestone not yet assigned)

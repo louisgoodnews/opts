@@ -60,6 +60,7 @@ pub(super) fn spawn_tree(
             cache: &mut job.cache,
             meshes,
             materials,
+            glass_materials: None,
             images,
         };
         loader.texture(&texture, &dirs)

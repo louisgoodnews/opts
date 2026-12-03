@@ -31,6 +31,8 @@ use bevy::prelude::*;
 
 use crate::light_quality::{LightQuality, LightQualitySet};
 
+use ext::GlassMaterial;
+
 /// Perceptual roughness of glass with reflections on.
 pub const GLASS_ROUGHNESS: f32 = 0.06;
 /// Reflectance (Fresnel `F0` scale) of glass with reflections on.
@@ -82,6 +84,8 @@ struct Entry {
     original: GlassOriginal,
     /// Whether the glass look is applied now.
     applied: bool,
+    /// The glass copy with the occlusion override (ISS-132), when the loader built one.
+    extension: Option<AssetId<GlassMaterial>>,
 }
 
 type Registry = HashMap<AssetId<StandardMaterial>, Entry>;
@@ -104,6 +108,8 @@ use look::*;
 
 mod sync;
 pub use sync::*;
+
+pub mod ext;
 
 /// Registers [`sync_glass`].
 #[derive(Default)]

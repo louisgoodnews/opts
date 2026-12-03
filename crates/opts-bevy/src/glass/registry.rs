@@ -58,8 +58,20 @@ pub(super) fn insert(
                     texture: m.base_color_texture.clone(),
                 },
                 applied: false,
+                extension: None,
             });
         REVISION.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+/// Records the glass copy with the occlusion override (ISS-132) that the loader built for
+/// `base`, so [`super::sync_glass`] keeps its look in step with the standard material.
+pub fn register_extension(base: AssetId<StandardMaterial>, ext: AssetId<GlassMaterial>) {
+    if let Ok(mut g) = REGISTRY.lock() {
+        if let Some(entry) = g.as_mut().and_then(|map| map.get_mut(&base)) {
+            entry.extension = Some(ext);
+            REVISION.fetch_add(1, Ordering::Relaxed);
+        }
     }
 }
 

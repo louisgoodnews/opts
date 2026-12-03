@@ -56,6 +56,7 @@ fn app() -> App {
                 .iter()
                 .map(|_| {
                     vec![ModelPart {
+                        glass_ext: None,
                         mesh: meshes.add(Cuboid::new(1.0, 1.0, 1.0)),
                         material: material.clone(),
                         vertices: 24,

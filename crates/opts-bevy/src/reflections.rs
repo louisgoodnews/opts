@@ -54,6 +54,7 @@ impl Plugin for ReflectionsPlugin {
         app.add_plugins((
             crate::sky_cube::SkyCubePlugin,
             crate::glass::GlassReflectionsPlugin,
+            crate::glass::ext::GlassExtPlugin,
             crate::mirrors::MirrorPlugin,
         ));
     }

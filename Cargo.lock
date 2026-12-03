@@ -5324,6 +5324,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "opts-ambient-occlusion"
+version = "0.1.0"
+dependencies = [
+ "bevy",
+ "opts-anti-alias",
+ "opts-bevy",
+]
+
+[[package]]
+name = "opts-anti-alias"
+version = "0.1.0"
+dependencies = [
+ "bevy",
+ "opts-bevy",
+]
+
+[[package]]
 name = "opts-app-args"
 version = "0.1.0"
 dependencies = [
@@ -5596,6 +5613,8 @@ dependencies = [
  "directories",
  "image",
  "libc",
+ "opts-ambient-occlusion",
+ "opts-anti-alias",
  "opts-app-args",
  "opts-attachments",
  "opts-bevy",

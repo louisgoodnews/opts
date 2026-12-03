@@ -10,6 +10,7 @@ use bevy::mesh::Mesh;
 use bevy::pbr::StandardMaterial;
 
 use super::BaseSurface;
+use crate::glass::ext::GlassMaterial;
 
 use crate::install::OmsiInstall;
 
@@ -79,6 +80,9 @@ pub struct ContentLoader<'a> {
     pub meshes: &'a mut Assets<Mesh>,
     /// Material store.
     pub materials: &'a mut Assets<StandardMaterial>,
+    /// Glass material store (ISS-132). `None` where no glass part can be built (the loader then
+    /// keeps every part on the standard material, as before).
+    pub glass_materials: Option<&'a mut Assets<GlassMaterial>>,
     /// Image store.
     pub images: &'a mut Assets<Image>,
 }

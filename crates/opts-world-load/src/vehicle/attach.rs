@@ -24,20 +24,14 @@ pub(super) fn attach_vehicle_parts(
 pub(super) fn attach_trailers(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
     root: Entity,
     (bus_dir, manifest): (&Path, &BusManifest),
 ) {
     let (trailer_cams, trailer_driver_cams) = spawn_trailer_chain(
         job,
         commands,
-        meshes,
-        materials,
-        images,
+        (meshes, materials, images, glass),
         root,
         (bus_dir, manifest),
     );

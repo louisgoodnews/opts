@@ -82,7 +82,7 @@ pub(in crate::tile) fn spawn_vehicle_model(
         let (c, v, _, _) = super::super::super::vehicle::load_segment_meshes(
             job,
             commands,
-            (&mut *meshes, &mut *materials, &mut *images),
+            (&mut *meshes, &mut *materials, &mut *images, None),
             root,
             lod,
             &model_dir,

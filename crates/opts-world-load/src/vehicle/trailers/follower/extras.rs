@@ -54,7 +54,7 @@ pub(super) fn attach_unit_extras(
 pub(super) fn attach_meshes(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
-    (meshes, materials, images): MeshAssets,
+    (meshes, materials, images, glass): MeshAssets,
     (seg, owner): (Entity, Entity),
     lod0: &opts_core::formats::vehicles::model::ModelLod,
     (cfg, model, dir): (&Path, &ModelConfig, &Path),
@@ -71,7 +71,7 @@ pub(super) fn attach_meshes(
     let (count, verts, _, _) = load_segment_meshes_for(
         job,
         commands,
-        (&mut *meshes, &mut *materials, &mut *images),
+        (&mut *meshes, &mut *materials, &mut *images, glass),
         (seg, owner),
         lod0,
         &model_dir,

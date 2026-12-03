@@ -101,6 +101,7 @@ pub use vehicle_text::update_vehicle_text_textures;
 pub use water::warn_vehicle_in_water;
 
 pub mod load_job;
+pub(crate) mod stores;
 pub use load_job::{LoadAssets, LoadAssetsParams, WorldLoadJob};
 pub use opts_world_session as session;
 pub use opts_world_stats as stats;

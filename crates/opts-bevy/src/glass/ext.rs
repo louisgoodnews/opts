@@ -1,0 +1,93 @@
+//! The glass material extension (M-0175, ISS-132): window glass shades without screen-space
+//! ambient occlusion.
+//!
+//! Bevy's SSAO is applied to every PBR fragment, and blended glass writes no depth, so the
+//! occlusion at a pane is read from whatever is behind it and shows as speckle. The extension's
+//! fragment shader sets the PBR occlusion terms to 1 after the standard material is built, so a
+//! pane is lit as if no occlusion applied. Nothing about the depth buffer changes.
+//!
+//! [`GlassExtension::ao_ignore`] switches the override (1.0 on, 0.0 off). The shader is
+//! registered by [`GlassExtPlugin`]; routing the registered glass to [`GlassMaterial`] is ISS-132
+//! story 1.2 and is not done here.
+
+use bevy::asset::{load_internal_asset, uuid_handle, Asset};
+use bevy::pbr::{ExtendedMaterial, MaterialExtension, StandardMaterial};
+use bevy::prelude::*;
+use bevy::reflect::TypePath;
+use bevy::render::render_resource::AsBindGroup;
+use bevy::shader::ShaderRef;
+
+/// The glass shader's handle (the extension's fragment shader).
+const SHADER: Handle<Shader> = uuid_handle!("6f707473-676c-6173-7361-6f0000000001");
+
+/// The extension data: a switch the shader reads.
+#[derive(Asset, AsBindGroup, TypePath, Debug, Clone)]
+pub struct GlassExtension {
+    /// `x` is 1.0 when the pane ignores screen-space ambient occlusion, 0.0 to keep it.
+    /// A `Vec4` to match the shader's `vec4` uniform (as the ground material does).
+    #[uniform(120)]
+    pub ao_ignore: Vec4,
+}
+
+impl Default for GlassExtension {
+    fn default() -> Self {
+        Self {
+            ao_ignore: Vec4::new(1.0, 0.0, 0.0, 0.0),
+        }
+    }
+}
+
+impl MaterialExtension for GlassExtension {
+    fn fragment_shader() -> ShaderRef {
+        SHADER.into()
+    }
+}
+
+/// Window glass: a standard PBR material with the occlusion override.
+pub type GlassMaterial = ExtendedMaterial<StandardMaterial, GlassExtension>;
+
+/// Registers the glass shader and the glass material type (its `Assets` store exists from now on;
+/// no part uses it until the routing story lands).
+#[derive(Default)]
+pub struct GlassExtPlugin;
+
+impl Plugin for GlassExtPlugin {
+    fn build(&self, app: &mut App) {
+        load_internal_asset!(app, SHADER, "../shaders/glass_ao.wesl", Shader::from_wesl);
+        app.add_plugins(bevy::pbr::MaterialPlugin::<GlassMaterial>::default());
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The shader source, as compiled in.
+    const SOURCE: &str = include_str!("../shaders/glass_ao.wesl");
+
+    #[test]
+    fn the_default_switches_the_override_on() {
+        assert_eq!(GlassExtension::default().ao_ignore.x, 1.0);
+    }
+
+    #[test]
+    fn the_shader_sets_both_occlusion_terms_to_one_when_switched_on() {
+        assert!(
+            SOURCE.contains("diffuse_occlusion = vec3<f32>(1.0)"),
+            "diffuse term"
+        );
+        assert!(SOURCE.contains("specular_occlusion = 1.0"), "specular term");
+        assert!(SOURCE.contains("glass_ao.x > 0.5"), "the switch is read");
+    }
+
+    #[test]
+    fn the_shader_runs_the_override_after_the_standard_input() {
+        let input = SOURCE
+            .find("pbr_input_from_standard_material(in")
+            .expect("input call");
+        let set = SOURCE
+            .find("diffuse_occlusion = vec3<f32>(1.0)")
+            .expect("override");
+        assert!(input < set, "the override must follow the standard input");
+    }
+}

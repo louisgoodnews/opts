@@ -5,6 +5,7 @@ use super::*;
 mod texture_and_material;
 use texture_and_material::ResolvedTextures;
 mod assemble;
+mod glass_copy;
 mod materials;
 mod trace;
 

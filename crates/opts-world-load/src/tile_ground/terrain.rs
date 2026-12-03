@@ -71,6 +71,7 @@ pub(in super::super) fn load_terrain(
                 cache: &mut job.cache,
                 meshes,
                 materials,
+                glass_materials: None,
                 images,
             };
             loader.texture(&name, &dirs)

@@ -33,6 +33,7 @@ fn spline_material(
                 cache: &mut job.cache,
                 meshes,
                 materials,
+                glass_materials: None,
                 images,
             };
             loader.texture(&t.file, tex_dirs)

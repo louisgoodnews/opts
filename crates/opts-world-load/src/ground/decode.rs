@@ -29,6 +29,7 @@ pub(super) fn decode_layers(
             cache: &mut job.cache,
             meshes,
             materials,
+            glass_materials: None,
             images,
         };
         let img = loader

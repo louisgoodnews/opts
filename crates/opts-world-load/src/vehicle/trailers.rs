@@ -43,12 +43,11 @@ pub(crate) type CabCameras = Vec<(Entity, opts_core::formats::vehicles::bus::Bus
 pub(crate) fn spawn_trailer_chain(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
-    meshes: &mut Assets<Mesh>,
-    materials: &mut Assets<StandardMaterial>,
-    images: &mut Assets<Image>,
+    stores: crate::stores::SegmentStores<'_>,
     root: Entity,
     (bus_dir, tractor): (&Path, &BusManifest),
 ) -> (CabCameras, CabCameras) {
+    let (meshes, materials, images, mut glass_materials) = stores;
     let formation: Vec<FormationCar> = std::mem::take(&mut job.formation_cars);
     let rail = super::super::is_rail(tractor);
     let plan = super::super::consist_plan::plan(
@@ -63,7 +62,12 @@ pub(crate) fn spawn_trailer_chain(
         if !follower::spawn_follower(
             job,
             commands,
-            (&mut *meshes, &mut *materials, &mut *images),
+            (
+                &mut *meshes,
+                &mut *materials,
+                &mut *images,
+                glass_materials.as_deref_mut(),
+            ),
             root,
             (part, rail),
             &mut st,

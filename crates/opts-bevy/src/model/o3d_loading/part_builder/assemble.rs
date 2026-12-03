@@ -62,13 +62,11 @@ impl ContentLoader<'_> {
         }
         tracing::debug!(path = %ctx.o3d_path.display(), slot, vertices, textured, diffuse_alpha = base.diffuse[3], alpha = ?material.alpha_mode, texture = ?res.tex_name, "model part");
         Self::trace_slot_material(sc, slot, res.tex_name.as_deref(), &material, textured);
-        let pivot = model
-            .transform
-            .filter(|_| model.version != 0)
-            .map(crate::vehicle_anim::MeshPivot::from_o3d_transform);
+        let pivot = pivot_of(model);
         let material = self.cache.pool.material(self.materials, material);
         self.note_part_material(&material, res.tex_name.as_deref());
         let part = ModelPart {
+            glass_ext: None,
             mesh: self.cache.pool.mesh(self.meshes, mesh),
             material,
             vertices,
@@ -108,19 +106,31 @@ impl ContentLoader<'_> {
         tex_name: Option<&str>,
         parts: &mut Vec<ModelPart>,
     ) {
+        let part = self.with_glass_copy(part);
         if let Some(glass) = glass_material {
             self.cache.stats.transmap_splits += 1;
-            let glass_part = ModelPart {
+            let mut glass_part = ModelPart {
+                glass_ext: None,
                 material: self.cache.pool.material(self.materials, glass),
                 ..part.clone()
             };
             if let Some(g) = self.materials.get(&glass_part.material) {
                 crate::glass::note_surface(&glass_part.material, tex_name, g, true);
             }
+            let base = glass_part.material.clone();
+            glass_part.glass_ext = self.glass_copy_of(&base, &glass_part);
             parts.push(part);
             parts.push(glass_part);
         } else {
             parts.push(part);
         }
     }
+}
+
+/// The mesh file's own pivot (its `0x79` matrix), `None` for version-0 files.
+fn pivot_of(model: &O3d) -> Option<crate::vehicle_anim::MeshPivot> {
+    model
+        .transform
+        .filter(|_| model.version != 0)
+        .map(crate::vehicle_anim::MeshPivot::from_o3d_transform)
 }

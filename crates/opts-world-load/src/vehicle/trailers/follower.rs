@@ -16,6 +16,7 @@ pub(super) type MeshAssets<'a> = (
     &'a mut Assets<Mesh>,
     &'a mut Assets<StandardMaterial>,
     &'a mut Assets<Image>,
+    Option<&'a mut Assets<opts_bevy::glass::ext::GlassMaterial>>,
 );
 
 /// What the chain collects while its units are spawned one after the other.

@@ -19,6 +19,7 @@ pub(super) fn complete_flight(
             &mut assets.materials,
             &mut assets.images,
             &mut assets.bindposes,
+            assets.glass_materials.as_deref_mut(),
         ),
         (id, false),
     ) {

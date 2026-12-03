@@ -62,6 +62,7 @@ pub(crate) fn load_human_parts(
             cache: &mut job.cache,
             meshes,
             materials,
+            glass_materials: None,
             images,
         };
         super::super::trace::mesh_used(&o3d_path);

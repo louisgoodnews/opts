@@ -1,0 +1,16 @@
+[package]
+name = "opts-anti-alias"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Anti-aliasing setting of the main camera (off, MSAA 4x, SMAA) for the graphics overhaul (M-0122)."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy = { workspace = true }
+opts-bevy = { workspace = true }

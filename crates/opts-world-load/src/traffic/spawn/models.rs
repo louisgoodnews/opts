@@ -92,7 +92,7 @@ pub(crate) fn build_unit_models(
         let (count, _, min, max) = load_segment_meshes_for(
             job,
             commands,
-            (&mut *meshes, &mut *materials, &mut *images),
+            (&mut *meshes, &mut *materials, &mut *images, None),
             (entity, root),
             &lod,
             &unit.model_dir.clone(),

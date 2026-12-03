@@ -6,6 +6,8 @@ use bevy::image::Image;
 use bevy::mesh::Mesh;
 use bevy::pbr::StandardMaterial;
 
+use crate::glass::ext::GlassMaterial;
+
 /// One renderable submesh of a model: geometry bound to a single material.
 #[derive(Debug, Clone)]
 pub struct ModelPart {
@@ -30,6 +32,11 @@ pub struct ModelPart {
     /// `None` for files without one and for `.x` meshes (whose frames are applied).
     /// `[newanim] origin_from_mesh` rotates about it.
     pub pivot: Option<crate::vehicle_anim::MeshPivot>,
+    /// Window glass only (ISS-132): the glass material that shades this part with the
+    /// ambient-occlusion override. `material` still holds the standard glass material, which the
+    /// registry, the glass look and the mirror classification read. When this is `Some`, the spawn
+    /// binds it instead of `material`. `None` for every other part.
+    pub glass_ext: Option<bevy::asset::Handle<GlassMaterial>>,
 }
 
 /// Counters collected while loading, shown in the diagnostic overlay and logs.
