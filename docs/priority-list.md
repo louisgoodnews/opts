@@ -23,9 +23,9 @@ this page is the order in which the open work should be taken.
 
 ## 2. Open verifications and ready work (take in this order)
 
-1. **`opts-traffic` lane-change test (`lane_change_statistics`).** The M-0111 notes (2026-11-25) record this
-   failure as unchanged on integration. An agent is investigating it now; no decision is needed yet.
-   Card: [M-0111](src/roadmap/phase-11/M-0111.md).
+1. ~~**`opts-traffic` lane-change test (`lane_change_statistics`).**~~ Checked 2026-12-03 on master `0a700f9b`:
+   `cargo test -p opts-traffic --test lane_change_statistics` passes (`one_hundred_seeded_lane_changes_meet_the_gentleness_criteria`,
+   0.59 s). The failure recorded in the M-0111 notes (2026-11-25) no longer reproduces. Card: [M-0111](src/roadmap/phase-11/M-0111.md).
 2. **Control server browser drive-by check (ISS-002).** The board records a PASS on 2026-11-24 and cites
    `docs/dev/ui-checks/ISS-002-browser-drive-by.md`, but that file is not in the repository on any branch,
    and the issue file still says the check is open. Run the check again and record it, or correct the board.
