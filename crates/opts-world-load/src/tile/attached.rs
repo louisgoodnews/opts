@@ -32,11 +32,7 @@ pub(super) fn attachment_transform(
 /// parent never appears or whose parent has no such attachment point is logged at WARN.
 pub(crate) fn place_attached_objects(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (tile, terrain, key, origin): (
         &opts_core::formats::map::MapTile,
         Option<&TileTerrain>,
@@ -82,7 +78,7 @@ pub(crate) fn place_attached_objects(
             };
             spawn_object(
                 (job, stats, commands),
-                (meshes, materials, images),
+                (meshes, materials, images, glass.as_deref_mut()),
                 (&obj, Placement::OnParent(transform), terrain, key, origin),
                 (
                     children,

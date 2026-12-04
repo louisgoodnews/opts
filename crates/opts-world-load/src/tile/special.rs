@@ -8,11 +8,7 @@ use super::*;
 /// handled.
 pub(super) fn special_object(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (obj, placement, terrain, key, origin): ObjSpot<'_>,
     (children, tile, site): (
         &mut Vec<Entity>,
@@ -26,7 +22,7 @@ pub(super) fn special_object(
         let _t = opts_logging::stream_trace::span("obj.tree");
         children.extend(spawn_tree(
             (job, stats, commands),
-            (meshes, materials, images),
+            (meshes, materials, images, glass.as_deref_mut()),
             (tree, obj, origin, terrain),
         ));
         return true;
@@ -49,7 +45,7 @@ pub(super) fn special_object(
             }
             spawn_object(
                 (job, stats, commands),
-                (meshes, materials, images),
+                (meshes, materials, images, glass),
                 (&replaced, placement, terrain, key, origin),
                 (
                     children,

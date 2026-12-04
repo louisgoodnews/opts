@@ -4,11 +4,7 @@ use super::*;
 
 pub(super) fn spawn_object_inner(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (obj, placement, terrain, key, origin): ObjSpot<'_>,
     (children, tile, site): (
         &mut Vec<Entity>,
@@ -21,7 +17,7 @@ pub(super) fn spawn_object_inner(
     };
     if special_object(
         (job, stats, commands),
-        (meshes, materials, images),
+        (meshes, materials, images, glass.as_deref_mut()),
         (obj, placement, terrain, key, origin),
         (children, tile, site),
         (&sco_path, &sco),
@@ -46,7 +42,7 @@ pub(super) fn spawn_object_inner(
     if let Some(cfg_rel) = &sco.model_cfg {
         finish::spawn_cfg_object(
             (job, stats, commands),
-            (meshes, materials, images),
+            (meshes, materials, images, glass.as_deref_mut()),
             (obj, key, transform),
             (&sco_path, &sco_dir, cfg_rel),
             children,
@@ -58,7 +54,7 @@ pub(super) fn spawn_object_inner(
     let (template, string_names) = finish::template_and_names(job, (&sco_path, &sco));
     let Some(mesh_parts) = load_sco_meshes(
         job,
-        (meshes, materials, images),
+        (meshes, materials, images, glass),
         (&sco, &sco_path, &model_dir, &tex_dirs),
         (obj, key, &string_names, bend.as_ref()),
     ) else {

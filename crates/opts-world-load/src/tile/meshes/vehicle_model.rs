@@ -38,11 +38,7 @@ fn read_model_config(
 /// level of detail of [`lod_preference`] that loads anything is drawn.
 pub(in crate::tile) fn spawn_vehicle_model(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, _): crate::stores::SegmentStores<'_>,
     (sco_path, sco_dir, cfg_rel): (&Path, &Path, &str),
     (transform, repaint_seed): (Transform, u64),
     children: &mut Vec<Entity>,

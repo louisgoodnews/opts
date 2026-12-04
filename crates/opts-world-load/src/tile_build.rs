@@ -101,11 +101,7 @@ impl TileBuild {
 /// Returns `true` when the tile is finished (or there was nothing to build).
 pub(super) fn advance(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     mut ground_materials: Option<&mut Assets<GroundMaterial>>,
     budget: &mut FrameBudget,
 ) -> bool {
@@ -123,7 +119,7 @@ pub(super) fn advance(
             Phase::TerrainRead => terrain_read_step(
                 &mut b,
                 job,
-                (meshes, materials, images),
+                (meshes, materials, images, glass.as_deref_mut()),
                 ground_materials.as_deref_mut(),
             ),
             Phase::TerrainSurfaces => terrain_surfaces_step(&mut b, job),
@@ -136,7 +132,7 @@ pub(super) fn advance(
                 if objects_step(
                     &mut b,
                     (job, stats, commands),
-                    (meshes, materials, images),
+                    (meshes, materials, images, glass.as_deref_mut()),
                     budget,
                 ) {
                     b.phase = Phase::Attached;
@@ -145,7 +141,7 @@ pub(super) fn advance(
             Phase::Attached => {
                 place_attached_objects(
                     (job, stats, commands),
-                    (meshes, materials, images),
+                    (meshes, materials, images, glass.as_deref_mut()),
                     (&b.tile, b.terrain.as_ref(), b.key, b.origin),
                     &mut b.children,
                 );

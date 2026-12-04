@@ -22,11 +22,7 @@ use super::{WorldLoadJob, WorldStats};
 /// `[texture, height, width/height ratio]`; the `.sco` ranges are the fallback.
 pub(super) fn spawn_tree(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, _): crate::stores::SegmentStores<'_>,
     (tree, obj, origin, terrain): (
         &ScoTree,
         &MapObjectInstance,

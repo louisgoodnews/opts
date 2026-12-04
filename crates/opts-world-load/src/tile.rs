@@ -60,11 +60,7 @@ pub(super) use attached::place_attached_objects;
 /// Places one scenery object (or tree) of a tile; the scene trace sees what came of it.
 pub(super) fn spawn_object(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (obj, placement, terrain, key, origin): ObjSpot<'_>,
     (children, tile, site): (
         &mut Vec<Entity>,
@@ -75,7 +71,7 @@ pub(super) fn spawn_object(
     if !opts_bevy::scene_trace::enabled() {
         spawn_object_inner(
             (job, stats, commands),
-            (meshes, materials, images),
+            (meshes, materials, images, glass.as_deref_mut()),
             (obj, placement, terrain, key, origin),
             (children, tile, site),
         );
@@ -87,7 +83,7 @@ pub(super) fn spawn_object(
     super::trace::begin_frame();
     spawn_object_inner(
         (job, stats, commands),
-        (meshes, materials, images),
+        (meshes, materials, images, glass),
         (obj, placement, terrain, key, origin),
         (children, tile, site),
     );

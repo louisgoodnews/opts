@@ -9,11 +9,7 @@ use opts_stream_budget::order::build_order;
 pub(in super::super) fn objects_step(
     b: &mut TileBuild,
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     budget: &mut FrameBudget,
 ) -> bool {
     let _t = opts_logging::stream_trace::span("tile.objects");
@@ -39,7 +35,7 @@ pub(in super::super) fn objects_step(
         };
         spawn_object(
             (job, stats, commands),
-            (meshes, materials, images),
+            (meshes, materials, images, glass.as_deref_mut()),
             (obj, placement, b.terrain.as_ref(), b.key, b.origin),
             (
                 &mut b.children,

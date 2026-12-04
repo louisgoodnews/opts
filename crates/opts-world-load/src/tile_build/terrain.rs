@@ -6,11 +6,7 @@ use super::*;
 pub(super) fn terrain_read_step(
     b: &mut TileBuild,
     job: &mut WorldLoadJob,
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, _): crate::stores::SegmentStores<'_>,
     ground_materials: Option<&mut Assets<GroundMaterial>>,
 ) {
     let _t = opts_logging::stream_trace::span("tile.terrain");

@@ -10,7 +10,7 @@ pub(super) fn stage_terrain(env: &mut LoadEnv, state: &mut SimulationLoadState) 
         stats,
         ..
     } = env;
-    let (meshes, materials, images, ground_materials, _, _) = assets;
+    let (meshes, materials, images, ground_materials, _, glass) = assets;
     let Some(job) = job.as_deref_mut() else {
         state.stage = LoadStage::SetupAtmosphere;
         return;
@@ -21,7 +21,7 @@ pub(super) fn stage_terrain(env: &mut LoadEnv, state: &mut SimulationLoadState) 
         let mut budget = FrameBudget::new(tile_loading::LOADING_BUDGET);
         advance_tile_loading(
             (job, stats, commands),
-            (meshes, materials, images),
+            (meshes, materials, images, glass.as_deref_mut()),
             ground_materials.as_deref_mut(),
             (&mut budget, usize::MAX),
         );

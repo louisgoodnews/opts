@@ -72,11 +72,7 @@ fn spawn_root(
 /// Places an object that is a vehicle model (`[model_cfg]`) instead of a mesh list.
 pub(in super::super) fn spawn_cfg_object(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
     (obj, key, transform): (&MapObjectInstance, (i32, i32), Transform),
     (sco_path, sco_dir, cfg_rel): (&Path, &Path, &str),
     children: &mut Vec<Entity>,
@@ -90,7 +86,7 @@ pub(in super::super) fn spawn_cfg_object(
     ]);
     spawn_vehicle_model(
         (job, stats, commands),
-        (meshes, materials, images),
+        (meshes, materials, images, glass),
         (sco_path, sco_dir, cfg_rel),
         (transform, seed),
         children,

@@ -46,9 +46,10 @@ pub fn load_next_tile(
     ground_materials: Option<&mut Assets<GroundMaterial>>,
 ) {
     let mut budget = FrameBudget::new(std::time::Duration::MAX);
+    // The loading screen's and the benchmark's way: no glass copies (the game streams with `advance_tile_loading`).
     advance_tile_loading(
         (job, stats, commands),
-        (meshes, materials, images),
+        (meshes, materials, images, None),
         ground_materials,
         (&mut budget, 1),
     );
@@ -59,11 +60,7 @@ pub fn load_next_tile(
 /// finished. With an unlimited budget this is [`load_next_tile`].
 pub fn advance_tile_loading(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     mut ground_materials: Option<&mut Assets<GroundMaterial>>,
     (budget, max_tiles): (&mut FrameBudget, usize),
 ) -> usize {
@@ -81,7 +78,7 @@ pub fn advance_tile_loading(
         }
         let done = tile_build::advance(
             (job, stats, commands),
-            (meshes, materials, images),
+            (meshes, materials, images, glass.as_deref_mut()),
             ground_materials.as_deref_mut(),
             budget,
         );
@@ -155,10 +152,11 @@ pub fn stream_world_tiles(
         refill(&mut job, centre, track, &plan);
     }
     if job.has_tile_work() {
-        let (meshes, materials, images) = (
+        let (meshes, materials, images, glass) = (
             &mut assets.meshes,
             &mut assets.materials,
             &mut assets.images,
+            assets.glass_materials.as_deref_mut(),
         );
         // A budget of zero is the old behaviour: one whole tile per frame.
         let (mut budget, max_tiles) = if job.stream_budget.is_zero() {
@@ -168,7 +166,7 @@ pub fn stream_world_tiles(
         };
         advance_tile_loading(
             (&mut job, &mut stats, &mut commands),
-            (meshes, materials, images),
+            (meshes, materials, images, glass),
             assets.ground_materials.as_deref_mut(),
             (&mut budget, max_tiles),
         );

@@ -20,11 +20,7 @@ pub(super) use vehicle_model::spawn_vehicle_model;
 /// is missing.
 pub(super) fn load_sco_meshes(
     job: &mut WorldLoadJob,
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (sco, sco_path, model_dir, tex_dirs): (&SceneryObject, &Path, &Path, &[PathBuf]),
     (obj, key, string_names, bend): (
         &MapObjectInstance,
@@ -66,7 +62,7 @@ pub(super) fn load_sco_meshes(
             cache: &mut job.cache,
             meshes,
             materials,
-            glass_materials: None,
+            glass_materials: glass.as_deref_mut(),
             images,
         };
         mesh_parts.push(loader.o3d_parts_bent(
