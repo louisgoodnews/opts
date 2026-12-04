@@ -46,12 +46,19 @@ Each step uses one variable. Steps 1 and 2 need no rebuild.
 - **The first debug attempt broke the glass shader.** It imported an SSAO binding that is only declared when the SSAO define is on, so the glass pipeline failed to compile and the windows vanished. Its image was not evidence about the design.
 - **Opaque surfaces darken normally** with AO on (dashboard -20 %, seats -23 %, ceiling -9 %).
 
-So the brightening happens in how the glass composes with what is behind it, or in the pass setup that AO adds (the camera's depth and normal prepasses). Neither can be fixed by a glass-only shader. Next: compare the glass pass with the prepasses on and off, which needs a change to the camera setup, not the material.
+**Cause found (2026-12-04): the normal prepass.** With AO on, the camera has a normal prepass (which SSAO requires). When a normal prepass is present, Bevy takes each pixel's shading normal from that prepass (`bevy_pbr-0.20.0`, `mesh.rs:3607-3608`, `pbr_fragment.wesl:61-62`). A pane is blended, so the prepass holds the normal of the opaque surface behind it, and the pane is lit as if it were that surface. The AO term was never the cause, which is why the occlusion override could not fix it.
 
-1. Run the cabin pose with `smaa`, `ao=on`, and `glass_reflections=false`. **Result (2026-12-03):** the setting applied, and the windshield is unchanged (luma 0.645, sharpness 0.1625, against 0.644 and 0.1626 with reflections on). The glass look path is ruled out as the cause (candidate 1).
-2. Run with `ao=on` and the glass material removed from the windshield (standard material, the current setup). Already done: no change, so the glass copy is not the cause.
-3. Compare the windshield with the AO depth buffer visualised (debug view, if Bevy 0.20 exposes it) to see the depth value at glass pixels.
-4. If the brightening comes from the prepass or post-processing, the fix is in how the transparent pass sees depth, not in the material. That is a render-internals change, to be scoped separately.
+**Confirmed by a fix:** the glass shader sets the pane's shading normal to its own world normal (`glass_ao.wesl`, after `pbr_input_from_standard_material`). Cabin pose, `smaa`, `ao=on`:
+
+| Windshield | Luma | Sharpness |
+| :--- | :--- | :--- |
+| AO off (`smaa`) | 0.503 | 0.143 |
+| AO on, before the fix | 0.643 | 0.163 |
+| AO on, normal override | 0.499 | 0.145 |
+
+The speckle and the haze are gone, the opaque surfaces still darken, and the frame reads cleanly.
+
+AO off with the same override: the windshield is unchanged (luma 0.5030 against 0.5031; sharpness 0.1429 against 0.1429), and the whole-frame difference is 0.2 to 0.55 %, inside the run-to-run noise of 0.45 to 0.81 %. This is a glass-only fix, so it contradicts the earlier conclusion that a glass-only shader cannot help.
 
 ## Acceptance
 
