@@ -30,13 +30,15 @@ impl ContentLoader<'_> {
         {
             return None;
         }
-        let standard = self.materials.get(base)?.clone();
-        let store = self.glass_materials.as_deref_mut()?;
-        let handle = store.add(bevy::pbr::ExtendedMaterial {
-            base: standard,
-            extension: crate::glass::ext::GlassExtension::default(),
-        });
-        crate::glass::register_extension(base.id(), handle.id());
-        Some(handle)
+        self.cache.glass_copies.get_or_add(base.id(), || {
+            let standard = self.materials.get(base)?.clone();
+            let store = self.glass_materials.as_deref_mut()?;
+            let handle = store.add(bevy::pbr::ExtendedMaterial {
+                base: standard,
+                extension: crate::glass::ext::GlassExtension::default(),
+            });
+            crate::glass::register_extension(base.id(), handle.id());
+            Some(handle)
+        })
     }
 }

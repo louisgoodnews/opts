@@ -66,6 +66,40 @@ impl Plugin for GlassExtPlugin {
     }
 }
 
+/// The glass copies already made, by the id of their standard base material (ISS-137): a base
+/// that several parts share gets one copy, and a respawn reuses it.
+#[derive(Default, Debug)]
+pub struct GlassCopyPool(
+    std::collections::HashMap<AssetId<StandardMaterial>, Handle<GlassMaterial>>,
+);
+
+impl GlassCopyPool {
+    /// The copy of `base`: the pooled one, or the one `make` builds (and pools) when there is none.
+    /// `make` returning `None` pools nothing.
+    pub fn get_or_add(
+        &mut self,
+        base: AssetId<StandardMaterial>,
+        make: impl FnOnce() -> Option<Handle<GlassMaterial>>,
+    ) -> Option<Handle<GlassMaterial>> {
+        if let Some(copy) = self.0.get(&base) {
+            return Some(copy.clone());
+        }
+        let copy = make()?;
+        self.0.insert(base, copy.clone());
+        Some(copy)
+    }
+
+    /// How many copies are pooled.
+    pub fn len(&self) -> usize {
+        self.0.len()
+    }
+
+    /// Whether no copy is pooled.
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -97,5 +131,37 @@ mod tests {
             .find("diffuse_occlusion = vec3<f32>(1.0)")
             .expect("override");
         assert!(input < set, "the override must follow the standard input");
+    }
+
+    #[test]
+    fn the_pool_makes_one_copy_per_base_and_reuses_it() {
+        use bevy::asset::uuid::Uuid;
+        let mut pool = GlassCopyPool::default();
+        let base = AssetId::<StandardMaterial>::Uuid {
+            uuid: Uuid::from_u128(7),
+        };
+        let mut made = 0;
+        let mut make = || {
+            made += 1;
+            Some(Handle::<GlassMaterial>::Uuid(
+                Uuid::from_u128(100 + made as u128),
+                Default::default(),
+            ))
+        };
+        let first = pool.get_or_add(base, &mut make).expect("first copy");
+        let second = pool.get_or_add(base, &mut make).expect("pooled copy");
+        assert_eq!(first, second);
+        assert_eq!(made, 1, "the second part must not build a copy");
+        assert_eq!(pool.len(), 1);
+    }
+
+    #[test]
+    fn a_failed_make_pools_nothing() {
+        let mut pool = GlassCopyPool::default();
+        let base = AssetId::<StandardMaterial>::Uuid {
+            uuid: bevy::asset::uuid::Uuid::from_u128(8),
+        };
+        assert!(pool.get_or_add(base, || None).is_none());
+        assert!(pool.is_empty());
     }
 }

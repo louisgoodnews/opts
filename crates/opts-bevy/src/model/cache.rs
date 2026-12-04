@@ -28,6 +28,8 @@ pub(crate) type ComposedImages = (Handle<Image>, Option<Handle<Image>>);
 /// Caches shared across a loading session.
 #[derive(Default)]
 pub struct ContentCache {
+    /// Glass copies with the occlusion override, by base material (ISS-137): one per base, reused.
+    pub glass_copies: crate::glass::ext::GlassCopyPool,
     pub(crate) textures: HashMap<PathBuf, Option<Handle<Image>>>,
     /// Texture names (lower case) already reported as not found, so each is logged once.
     pub reported_missing: std::collections::HashSet<String>,

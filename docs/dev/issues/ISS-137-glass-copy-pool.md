@@ -13,8 +13,8 @@ Each glass part currently adds a new copy to the glass store (`glass_copy_of` ha
 
 ## Story 1.1: the pool
 
-- [ ] Add a pool in the glass copy module, keyed by the base material id, returning the existing copy handle. Verified by: a unit test that two parts with the same base get one handle.
-- [ ] Keep the registry link (`register_extension`) on the first copy only. Verified by: the glass tests stay green.
+- [x] Add a pool (`GlassCopyPool`, `crates/opts-bevy/src/glass/ext.rs`) keyed by the base material id, held in the session cache (`ContentCache.glass_copies`). Done: unit tests `the_pool_makes_one_copy_per_base_and_reuses_it` and `a_failed_make_pools_nothing` pass.
+- [x] Keep the registry link (`register_extension`) on the first copy only. Done: the link is made inside the pool's `make` closure; the 17 glass tests pass.
 
 ## Done when
 
