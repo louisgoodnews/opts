@@ -48,11 +48,7 @@ pub(super) fn pick_place(
 pub(super) fn finish_spawn(
     (commands, job): (&mut Commands, &mut WorldLoadJob),
     (state, pool, sched): (&mut TrafficState, &mut TrafficPool, &mut ScheduledTraffic),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
     (chrono, request): (
         Option<&crate::chrono::ChronoState>,
         Option<super::super::scheduled::ScheduledRequest>,
@@ -71,7 +67,7 @@ pub(super) fn finish_spawn(
     let fleet = &pool.slots[slot].fleet;
     let models = match build_unit_models(
         (commands, job),
-        (meshes, materials, images),
+        (meshes, materials, images, glass),
         (variant, at, fleet),
         (repaint_seed, chrono, request.is_some()),
     ) {

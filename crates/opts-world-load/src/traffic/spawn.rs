@@ -29,7 +29,7 @@ pub fn spawn_traffic(
 ) {
     let (mut elapsed, mut since_log, mut rejected) = locals;
     let (mut state, mut pool, settings, mut sched, env, chrono) = ctx;
-    let (mut meshes, mut materials, mut images) = stores;
+    let (mut meshes, mut materials, mut images, mut glass) = stores;
     *elapsed += time.delta_secs();
     if *elapsed < SPAWN_INTERVAL_S || settings.baseline == 0 {
         return;
@@ -79,7 +79,12 @@ pub fn spawn_traffic(
     finish_spawn(
         (&mut commands, &mut job),
         (&mut state, &mut pool, &mut sched),
-        (&mut meshes, &mut materials, &mut images),
+        (
+            &mut meshes,
+            &mut materials,
+            &mut images,
+            glass.as_deref_mut(),
+        ),
         (chrono.as_deref(), request),
         ((lane_id, s, slot, at), rng),
     );

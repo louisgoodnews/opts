@@ -22,4 +22,5 @@ pub type SpawnStores<'w> = (
     ResMut<'w, Assets<Mesh>>,
     ResMut<'w, Assets<StandardMaterial>>,
     ResMut<'w, Assets<Image>>,
+    Option<ResMut<'w, Assets<opts_bevy::glass::ext::GlassMaterial>>>,
 );

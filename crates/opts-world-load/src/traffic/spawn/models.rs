@@ -48,11 +48,7 @@ fn spawn_unit_roots(commands: &mut Commands, variant: &Variant, origin: Transfor
 
 pub(crate) fn build_unit_models(
     (commands, job): (&mut Commands, &mut WorldLoadJob),
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (variant, at, fleet): (&Variant, DVec2, &[FleetEntry]),
     (repaint_seed, chrono, is_scheduled): (u64, Option<&ChronoState>, bool),
 ) -> Result<SpawnedModels, bool> {
@@ -92,7 +88,12 @@ pub(crate) fn build_unit_models(
         let (count, _, min, max) = load_segment_meshes_for(
             job,
             commands,
-            (&mut *meshes, &mut *materials, &mut *images, None),
+            (
+                &mut *meshes,
+                &mut *materials,
+                &mut *images,
+                glass.as_deref_mut(),
+            ),
             (entity, root),
             &lod,
             &unit.model_dir.clone(),

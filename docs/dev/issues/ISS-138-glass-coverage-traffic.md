@@ -13,7 +13,7 @@ AI traffic vehicles load through the segment path with `None` for the glass stor
 
 ## Story 2.1: pass the store to traffic
 
-- [ ] Add the glass store to the traffic spawn tuple (`traffic/spawn/params.rs`) and pass it at `traffic/spawn/models.rs` (no new top-level system parameter). Verified by: compile and the traffic tests.
+- [x] Add the glass store to the traffic spawn tuple (`traffic/spawn/params.rs`) and pass it at `traffic/spawn/models.rs` (no new top-level system parameter). Done: the store goes through `SpawnStores`, `spawn.rs`, `place.rs` (`finish_spawn`) and `models.rs` (`build_unit_models`), as `crate::stores::SegmentStores`; clippy clean; 112 world-load tests pass.
 - [ ] Check the names of glass parts on traffic vehicles against `is_glass_name`. Verified by: a list recorded in this issue.
 
 ## Story 2.2: check traffic
