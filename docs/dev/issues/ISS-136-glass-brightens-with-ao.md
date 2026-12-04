@@ -5,7 +5,7 @@
 | **Issue** | ISS-136 (visual check of M-0122 ambient occlusion, 2026-12-03) |
 | **Severity** | major (blocks the ambient occlusion deliverable of [M-0122](../../src/roadmap/phase-12/M-0122.md)) |
 | **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) (proposed fix that did not work) and [M-0122](../../src/roadmap/phase-12/M-0122.md) |
-| **Status** | open, under investigation |
+| **Status** | cause found and fixed in `a9a5f0f9` (on master); owner's visual sign-off open, see M-0175 |
 
 ## Problem
 
