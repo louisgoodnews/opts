@@ -47,6 +47,8 @@ pub struct TrainAssets<'w> {
     pub(super) meshes: ResMut<'w, Assets<Mesh>>,
     pub(super) materials: ResMut<'w, Assets<StandardMaterial>>,
     pub(super) images: ResMut<'w, Assets<Image>>,
+    /// Glass copies of the trains' window glass (ISS-132); absent without the glass plugin.
+    pub(super) glass_materials: Option<ResMut<'w, Assets<opts_bevy::glass::ext::GlassMaterial>>>,
 }
 
 /// The `SystemParam` tuple of [`TrainAssets`]: the system takes this and builds the struct from it.
@@ -54,14 +56,16 @@ pub type TrainAssetsParams<'w> = (
     ResMut<'w, Assets<Mesh>>,
     ResMut<'w, Assets<StandardMaterial>>,
     ResMut<'w, Assets<Image>>,
+    Option<ResMut<'w, Assets<opts_bevy::glass::ext::GlassMaterial>>>,
 );
 
 impl<'w> From<TrainAssetsParams<'w>> for TrainAssets<'w> {
-    fn from((meshes, materials, images): TrainAssetsParams<'w>) -> Self {
+    fn from((meshes, materials, images, glass_materials): TrainAssetsParams<'w>) -> Self {
         Self {
             meshes,
             materials,
             images,
+            glass_materials,
         }
     }
 }

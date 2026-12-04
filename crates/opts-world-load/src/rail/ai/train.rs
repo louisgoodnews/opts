@@ -44,7 +44,12 @@ pub(in super::super) fn build_train(
         let (count, ..) = load_segment_meshes(
             job,
             commands,
-            (&mut *meshes, &mut *materials, &mut *images, None),
+            (
+                &mut *meshes,
+                &mut *materials,
+                &mut *images,
+                assets.3.as_deref_mut(),
+            ),
             root,
             &u.lod,
             &u.model_dir,

@@ -92,6 +92,7 @@ pub fn spawn_scheduled_trains(
         &mut train_assets.meshes,
         &mut train_assets.materials,
         &mut train_assets.images,
+        train_assets.glass_materials.as_deref_mut(),
     );
     let mut seen = [0_u32; 6];
     for (run, schedule) in sched.active_list().to_vec() {

@@ -17,7 +17,7 @@ pub fn spawn_ai_trains(
     living: Query<&AiTrain>,
 ) {
     let (settings, bike_settings, net, bike_net, mut pool, mut bike_pool) = fleet;
-    let (mut meshes, mut materials, mut images) = store;
+    let (mut meshes, mut materials, mut images, mut glass) = store;
     let (Some(mut job), Ok(cam)) = (job, camera.single()) else {
         return;
     };
@@ -28,7 +28,12 @@ pub fn spawn_ai_trains(
         .count();
     let riders = living.iter().filter(|t| t.bike).count();
     let dt = time.delta_secs();
-    let mut assets = (&mut *meshes, &mut *materials, &mut *images);
+    let mut assets = (
+        &mut *meshes,
+        &mut *materials,
+        &mut *images,
+        glass.as_deref_mut(),
+    );
     try_spawn(
         (
             false,

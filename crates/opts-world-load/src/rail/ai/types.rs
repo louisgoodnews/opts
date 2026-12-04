@@ -98,14 +98,11 @@ pub type AiAssets<'w> = (
     ResMut<'w, Assets<Mesh>>,
     ResMut<'w, Assets<StandardMaterial>>,
     ResMut<'w, Assets<Image>>,
+    Option<ResMut<'w, Assets<opts_bevy::glass::ext::GlassMaterial>>>,
 );
 
 /// The canvases of a unit's script textures.
 pub(in super::super) type ScriptCanvases =
     std::sync::Arc<std::sync::RwLock<Vec<opts_core::formats::script_texture::CpuScriptTexture>>>;
 
-pub(in super::super) type SpawnAssets<'a> = (
-    &'a mut Assets<Mesh>,
-    &'a mut Assets<StandardMaterial>,
-    &'a mut Assets<Image>,
-);
+pub(in super::super) type SpawnAssets<'a> = crate::stores::SegmentStores<'a>;
