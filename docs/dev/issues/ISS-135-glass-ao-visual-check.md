@@ -20,7 +20,7 @@ The speckle must be gone at the cabin pose, and the interior must still be shade
 ## Story 4.2: bookkeeping
 
 - [ ] Record the result in M-0122 Notes and the board. Verified by: the roadmap and board checks pass.
-- [ ] Ask the project lead for the before and after look before closing. Verified by: the lead's answer in the card.
+- [x] Ask the project lead for the before and after look before closing. Done 2026-12-04: the owner accepted the images (artifact https://claude.ai/artifact/E7ABSXQ98K66Yg3n2BfLmn).
 
 ## Done when
 
