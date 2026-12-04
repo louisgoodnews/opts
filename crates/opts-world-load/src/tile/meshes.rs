@@ -66,6 +66,7 @@ pub(super) fn load_sco_meshes(
             cache: &mut job.cache,
             meshes,
             materials,
+            glass_materials: None,
             images,
         };
         mesh_parts.push(loader.o3d_parts_bent(

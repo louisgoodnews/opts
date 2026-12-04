@@ -36,6 +36,9 @@ pub struct LoadAssets<'w> {
     pub ground_materials: Option<ResMut<'w, Assets<GroundMaterial>>>,
     /// Skin inverse bind poses.
     pub bindposes: ResMut<'w, Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>>,
+    /// Window glass with the occlusion override (ISS-132). Absent when the renderer lacks the
+    /// glass material plugin; the loader then builds no glass copies.
+    pub glass_materials: Option<ResMut<'w, Assets<opts_bevy::glass::ext::GlassMaterial>>>,
 }
 
 /// The `SystemParam` tuple of [`LoadAssets`]: the system takes this and builds the struct from it.
@@ -45,11 +48,14 @@ pub type LoadAssetsParams<'w> = (
     ResMut<'w, Assets<Image>>,
     Option<ResMut<'w, Assets<GroundMaterial>>>,
     ResMut<'w, Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>>,
+    Option<ResMut<'w, Assets<opts_bevy::glass::ext::GlassMaterial>>>,
 );
 
 impl<'w> From<LoadAssetsParams<'w>> for LoadAssets<'w> {
     fn from(
-        (meshes, materials, images, ground_materials, bindposes): LoadAssetsParams<'w>,
+        (meshes, materials, images, ground_materials, bindposes, glass_materials): LoadAssetsParams<
+            'w,
+        >,
     ) -> Self {
         Self {
             meshes,
@@ -57,6 +63,7 @@ impl<'w> From<LoadAssetsParams<'w>> for LoadAssets<'w> {
             images,
             ground_materials,
             bindposes,
+            glass_materials,
         }
     }
 }

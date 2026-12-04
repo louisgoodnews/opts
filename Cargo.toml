@@ -78,6 +78,8 @@ members = [
     "crates/opts-l10n",
     "crates/opts-model",
     "crates/opts-omsi",
+    "crates/opts-anti-alias",
+    "crates/opts-ambient-occlusion",
     "crates/opts-omsi-text",
     "crates/opts-omsi-scan",
     "crates/opts-omsi-timetable",
@@ -206,6 +208,8 @@ opts-importer = { path = "crates/opts-importer" }
 opts-l10n = { path = "crates/opts-l10n" }
 opts-model = { path = "crates/opts-model" }
 opts-omsi = { path = "crates/opts-omsi" }
+opts-anti-alias = { path = "crates/opts-anti-alias" }
+opts-ambient-occlusion = { path = "crates/opts-ambient-occlusion" }
 opts-omsi-text = { path = "crates/opts-omsi-text" }
 opts-omsi-scan = { path = "crates/opts-omsi-scan" }
 opts-omsi-timetable = { path = "crates/opts-omsi-timetable" }
@@ -281,7 +285,7 @@ opts-challenge-scorer = { path = "crates/opts-challenge-scorer" }
 # --- Bevy Ecosystem ---
 # Bevy moves fast. Check the latest version before starting. 
 # As of mid-2024, 0.14 is stable, but 0.15 might be out.
-bevy = { version = "0.20", features = ["file_watcher", "system_font_discovery"] }
+bevy = { version = "0.20", features = ["file_watcher", "system_font_discovery", "smaa_luts"] }
 
 # --- Parsing & Serialization ---
 serde = { version = "1.0", features = ["derive"] }

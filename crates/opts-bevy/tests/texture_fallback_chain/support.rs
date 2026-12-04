@@ -65,6 +65,7 @@ pub fn load_width(
         cache,
         meshes: &mut meshes,
         materials: &mut materials,
+        glass_materials: None,
         images: &mut images,
     };
     let handle = loader.texture(name, dirs)?;

@@ -1,0 +1,25 @@
+# ISS-133: Pure mapping and classification of the AO override
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-133 (Epic 2 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
+| **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
+| **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
+| **Status** | proposed 2026-12-03 |
+
+## Goal
+
+Only glass receives the occlusion override, and the decision is a pure function that can be tested without a GPU.
+
+## Story 2.1: which materials get the override
+
+- [ ] Add a pure function in `glass/look.rs` that returns whether a material gets the override. Verified by: a unit test that glass gets it.
+- [ ] Make the function read only the registry kind (Glass or Mirror). Verified by: a unit test over all kinds.
+
+## Story 2.2: non-glass never gets it
+
+- [ ] Add tests in `glass/tests` that a plain material, a mirror and a water surface never get the override. Verified by: the tests.
+
+## Done when
+
+- All stories above are checked, and the gates pass.

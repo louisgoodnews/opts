@@ -66,6 +66,7 @@ fn spawn_heads(
             .iter()
             .map(|_| {
                 vec![ModelPart {
+                    glass_ext: None,
                     mesh: meshes.add(Cuboid::new(0.2, 0.2, 0.2)),
                     material: material.clone(),
                     vertices: 24,

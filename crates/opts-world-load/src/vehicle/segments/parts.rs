@@ -31,6 +31,7 @@ impl<'a> SegmentState<'a> {
             cache: &mut job.cache,
             meshes: assets.meshes,
             materials: assets.materials,
+            glass_materials: assets.glass_materials.as_deref_mut(),
             images: assets.images,
         };
         super::super::super::trace::mesh_used(&o3d_path);

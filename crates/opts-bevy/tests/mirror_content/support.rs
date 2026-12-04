@@ -68,6 +68,7 @@ pub(super) fn load_mirror_parts(
             cache: &mut cache,
             meshes: &mut meshes,
             materials: &mut materials,
+            glass_materials: None,
             images: &mut images,
         };
         parts.extend(loader.o3d_parts(&dir.join(file), &[], &[]));

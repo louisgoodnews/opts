@@ -61,12 +61,7 @@ pub struct SpawnedVehicle {
 /// as a parked session vehicle and the caller switches to it when it wants to.
 pub fn load_player_vehicle(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
-    (meshes, materials, images, bindposes): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-        &mut Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>,
-    ),
+    (meshes, materials, images, bindposes, mut glass): crate::stores::VehicleStores<'_>,
     (session_id, activate): (opts_game_state::session_vehicles::VehicleId, bool),
 ) -> Result<SpawnedVehicle, String> {
     let (bus_path, manifest, cfg_path, model) = read_vehicle_files(job)?;
@@ -92,7 +87,12 @@ pub fn load_player_vehicle(
     let (mesh_count, vertex_count, min, max) = load_head_segment_meshes(
         job,
         commands,
-        (&mut *meshes, &mut *materials, &mut *images),
+        (
+            &mut *meshes,
+            &mut *materials,
+            &mut *images,
+            glass.as_deref_mut(),
+        ),
         root,
         lod0,
         (&model_dir, &tex_dirs),
@@ -106,7 +106,7 @@ pub fn load_player_vehicle(
 
     let cockpit_offset = assemble_vehicle(
         (job, commands),
-        (meshes, materials, images, bindposes),
+        (meshes, materials, images, bindposes, glass),
         root,
         (&manifest, &bus_path, &bus_dir),
         (session_id, activate, (spawn_world, heading_deg)),

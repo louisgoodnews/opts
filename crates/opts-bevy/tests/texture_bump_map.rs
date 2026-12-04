@@ -30,6 +30,7 @@ fn bump_width(
         cache,
         meshes: &mut meshes,
         materials: &mut materials,
+        glass_materials: None,
         images: &mut images,
     };
     loader.apply_bump_map(&mut material, bump, dirs);

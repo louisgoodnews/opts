@@ -13,6 +13,7 @@ pub fn descriptors() -> Vec<D> {
         super::governor::descriptors(),
         super::overlays::descriptors(),
         super::exhaust::descriptors(),
+        super::ambient::descriptors(),
     ]
     .concat()
 }
@@ -142,6 +143,15 @@ fn mirrors_glass_bloom() -> Vec<D> {
             "set-bloom",
             "set-bloom-desc",
             &["glow", "hdr", "lights"],
+        ),
+        d(
+            AA_KEY,
+            K::Enum(AA_MODES),
+            "msaa4",
+            111,
+            "set-aa",
+            "set-aa-desc",
+            &["anti-aliasing", "msaa", "smaa", "edges", "jagged"],
         ),
     ]
 }

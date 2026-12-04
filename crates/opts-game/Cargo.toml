@@ -19,6 +19,8 @@ path = "src/main.rs"
 # Internal Crates
 opts-core = { workspace = true }
 opts-l10n = { workspace = true }
+opts-anti-alias = { workspace = true }
+opts-ambient-occlusion = { workspace = true }
 opts-bevy = { workspace = true }
 opts-stream-budget = { workspace = true }
 opts-scripted-drive = { workspace = true }

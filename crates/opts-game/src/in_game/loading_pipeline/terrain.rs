@@ -10,7 +10,7 @@ pub(super) fn stage_terrain(env: &mut LoadEnv, state: &mut SimulationLoadState) 
         stats,
         ..
     } = env;
-    let (meshes, materials, images, ground_materials, _) = assets;
+    let (meshes, materials, images, ground_materials, _, _) = assets;
     let Some(job) = job.as_deref_mut() else {
         state.stage = LoadStage::SetupAtmosphere;
         return;
@@ -56,7 +56,7 @@ pub(super) fn stage_atmosphere(env: &mut LoadEnv, state: &mut SimulationLoadStat
             job,
             ..
         } = env;
-        let (meshes, materials, images, _, _) = assets;
+        let (meshes, materials, images, _, _, _) = assets;
         let sky = job.as_deref().map(|j| {
             super::super::sky::spawn_sky(commands, meshes, materials, images, j.omsi_root())
         });

@@ -16,6 +16,7 @@ pub struct GlassStats {
 pub fn sync_glass(
     quality: Res<LightQuality>,
     mut materials: ResMut<Assets<StandardMaterial>>,
+    mut glass: Option<ResMut<Assets<GlassMaterial>>>,
     mut images: Option<ResMut<Assets<Image>>>,
     mut stats: ResMut<GlassStats>,
     mut seen: Local<(u64, Option<bool>)>,
@@ -54,9 +55,19 @@ pub fn sync_glass(
             continue;
         };
         if want {
-            apply_look(&mut m, &entry.original, texture);
+            apply_look(&mut m, &entry.original, texture.clone());
         } else {
             restore(&mut m, &entry.original);
+        }
+        // ISS-132: the glass copy that shades with the occlusion override gets the same look.
+        if let (Some(ext), Some(store)) = (entry.extension, glass.as_deref_mut()) {
+            if let Some(mut g) = store.get_mut(ext) {
+                if want {
+                    apply_look(&mut g.base, &entry.original, texture);
+                } else {
+                    restore(&mut g.base, &entry.original);
+                }
+            }
         }
         entry.applied = want;
         changed += 1;

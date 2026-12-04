@@ -1,0 +1,27 @@
+# ISS-135: Visual check of glass with ambient occlusion
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-135 (Epic 4 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
+| **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
+| **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
+| **Status** | proposed 2026-12-03 |
+
+## Goal
+
+The speckle must be gone at the cabin pose, and the interior must still be shaded.
+
+## Story 4.1: the cabin pose comparison
+
+- [ ] Run the game at `bus_interior` with `graphics.aa=smaa` and `graphics.ao=on`, and with `ao=off`, using the scratch harness under `opts-scratch/work/m0122/`. Verified by: the screenshots.
+- [ ] Compare the pane crop with `r1-smaa-ao_bus_interior.png`: no speckle. Verified by: image metrics on the same crop as the M-0122 notes.
+- [ ] Check the seats stay darker than with `ao=off`. Verified by: the cabin crop metric and a look at the image.
+
+## Story 4.2: bookkeeping
+
+- [ ] Record the result in M-0122 Notes and the board. Verified by: the roadmap and board checks pass.
+- [ ] Ask the project lead for the before and after look before closing. Verified by: the lead's answer in the card.
+
+## Done when
+
+- All stories above are checked, and the gates pass.

@@ -65,11 +65,7 @@ pub(super) fn repaint_map(
 pub(crate) fn load_segment_meshes(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
-    stores: (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    stores: crate::stores::SegmentStores<'_>,
     root: Entity,
     lod0: &opts_core::formats::vehicles::model::ModelLod,
     model_dir: &Path,
@@ -91,11 +87,7 @@ pub(crate) fn load_segment_meshes(
 pub(crate) fn load_segment_meshes_for(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
     (root, owner): (Entity, Entity),
     lod0: &opts_core::formats::vehicles::model::ModelLod,
     model_dir: &Path,
@@ -104,7 +96,7 @@ pub(crate) fn load_segment_meshes_for(
     load_segment_linked(
         job,
         commands,
-        (meshes, materials, images),
+        (meshes, materials, images, glass),
         (root, owner),
         lod0,
         (model_dir, tex_dirs),
@@ -117,11 +109,7 @@ pub(crate) fn load_segment_meshes_for(
 pub(crate) fn load_head_segment_meshes(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
-    stores: (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    stores: crate::stores::SegmentStores<'_>,
     root: Entity,
     lod0: &opts_core::formats::vehicles::model::ModelLod,
     (model_dir, tex_dirs): (&Path, &[PathBuf]),
@@ -141,11 +129,7 @@ pub(crate) fn load_head_segment_meshes(
 fn load_segment_linked(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
-    (meshes, materials, images): (
-        &mut Assets<Mesh>,
-        &mut Assets<StandardMaterial>,
-        &mut Assets<Image>,
-    ),
+    (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
     (root, owner): (Entity, Entity),
     lod0: &opts_core::formats::vehicles::model::ModelLod,
     (model_dir, tex_dirs): (&Path, &[PathBuf]),
@@ -155,6 +139,7 @@ fn load_segment_linked(
         meshes,
         materials,
         images,
+        glass_materials: glass,
     };
     let vehicle_part = std::mem::replace(&mut job.cache.vehicle_part, true);
     let mut state = SegmentState::new(commands, (root, owner), lod0, (model_dir, tex_dirs));

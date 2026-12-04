@@ -17,6 +17,8 @@ pub(super) fn add_lifecycle(app: &mut App) {
         moon::MoonPlugin,
         opts_bevy::sun_rays::SunRaysPlugin,
         opts_bevy::bloom::BloomPlugin,
+        opts_anti_alias::AntiAliasPlugin,
+        opts_ambient_occlusion::AmbientOcclusionPlugin,
         opts_bevy::reflections::ReflectionsPlugin,
     ));
     app.add_message::<crate::pause::PauseRequest>();

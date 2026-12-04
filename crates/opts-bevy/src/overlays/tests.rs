@@ -5,6 +5,7 @@ use crate::model::ModelPart;
 
 fn part(variable: Option<&str>) -> ModelPart {
     ModelPart {
+        glass_ext: None,
         mesh: Handle::default(),
         material: Handle::default(),
         vertices: 0,

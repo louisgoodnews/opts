@@ -1,0 +1,25 @@
+# ISS-134: Interplay with the ambient occlusion setting
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-134 (Epic 3 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
+| **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
+| **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
+| **Status** | proposed 2026-12-03 |
+
+## Goal
+
+The override must not change behaviour when ambient occlusion is off or the anti-aliasing is MSAA.
+
+## Story 3.1: the override is independent of the AO enablement
+
+- [ ] Check that `ao_for` in `crates/opts-ambient-occlusion/src/lib.rs` is unchanged by the glass work. Verified by: its existing tests stay green.
+- [ ] Add a test that the override applies with AO off too, so the glass look does not depend on the setting. Verified by: the test.
+
+## Story 3.2: no effect with MSAA
+
+- [ ] Add a test that with `msaa4` nothing about the picture changes. Verified by: the test, plus the byte comparison in ISS-135.
+
+## Done when
+
+- All stories above are checked, and the gates pass.

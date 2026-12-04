@@ -14,6 +14,30 @@ pub fn sync_light_input(settings: Res<GameSettings>, mut input: ResMut<LightQual
     }
 }
 
+/// Keeps the anti-aliasing mode equal to the setting, live (the mode exists once
+/// `AntiAliasPlugin` runs; without it there is nothing to keep).
+pub fn sync_aa_mode(settings: Res<GameSettings>, mode: Option<ResMut<AaMode>>) {
+    let Some(mut mode) = mode else {
+        return;
+    };
+    let want = aa_of(&settings);
+    if *mode != want {
+        *mode = want;
+    }
+}
+
+/// Keeps the ambient occlusion mode equal to the setting, live (the mode exists once
+/// `AmbientOcclusionPlugin` runs).
+pub fn sync_ao_mode(settings: Res<GameSettings>, mode: Option<ResMut<AoMode>>) {
+    let Some(mut mode) = mode else {
+        return;
+    };
+    let want = ao_of(&settings);
+    if *mode != want {
+        *mode = want;
+    }
+}
+
 /// Keeps the governor's target frame rate equal to the setting, live.
 pub fn sync_governor_target(settings: Res<GameSettings>, mut fps: ResMut<GovernorTargetFps>) {
     let want = target_fps_of(&settings);
@@ -88,17 +112,26 @@ impl Plugin for LightQualityGamePlugin {
             app.add_plugins(opts_bevy::light_quality::LightQualityPlugin);
         }
         app.add_systems(Update, super::overlays::sync_overlay_level);
-        app.init_resource::<CopyLevelPending>().add_systems(
-            Update,
-            ((
-                notice_switch_to_custom,
-                copy_level_to_custom,
-                sync_light_input,
-                sync_governor_target,
-                update_governor_gate,
+        app.init_resource::<CopyLevelPending>()
+            .add_systems(
+                Update,
+                ((
+                    notice_switch_to_custom,
+                    copy_level_to_custom,
+                    sync_light_input,
+                    sync_governor_target,
+                    update_governor_gate,
+                )
+                    .chain()
+                    .before(LightQualitySet),),
             )
-                .chain()
-                .before(LightQualitySet),),
-        );
+            .add_systems(
+                Update,
+                sync_aa_mode.before(opts_anti_alias::sync_anti_alias),
+            )
+            .add_systems(
+                Update,
+                sync_ao_mode.before(opts_ambient_occlusion::sync_ambient_occlusion),
+            );
     }
 }

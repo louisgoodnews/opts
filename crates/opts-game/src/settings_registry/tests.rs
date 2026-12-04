@@ -64,8 +64,8 @@ fn every_enum_option_round_trips_through_the_loader_for_legacy_keys() {
 }
 
 mod descriptors;
+mod lighting_quality;
 mod storage;
 mod validation;
 
-mod lighting_quality;
 mod live_effects;
