@@ -13,7 +13,7 @@ Scenery objects (`tile/meshes.rs`) and tile vehicle models (`tile/meshes/vehicle
 
 ## Story 4.1: pass the store to scenery and tile models
 
-- [x] Thread the store from `stream_world_tiles` through `tile/object.rs`, `tile/meshes.rs`, `tile/special.rs`, `tile/attached.rs`, `tile/finish/spawn.rs`, `tile_build.rs` and its steps. Done: scenery objects get the store in `load_sco_meshes`; the tile model and terrain paths take it and do not use it; the loading-screen entry `load_next_tile` builds no glass copies (the game streams through `advance_tile_loading`). Clippy clean; 112 world-load tests pass. Not done: the tile models (`meshes/vehicle_model.rs`) do not use the store yet.
+- [x] Thread the store from `stream_world_tiles` through `tile/object.rs`, `tile/meshes.rs`, `tile/special.rs`, `tile/attached.rs`, `tile/finish/spawn.rs`, `tile_build.rs` and its steps. Done: scenery objects get the store in `load_sco_meshes`; the tile model and terrain paths take it and do not use it; the loading-screen entry `load_next_tile` builds no glass copies (the game streams through `advance_tile_loading`). Clippy clean; 112 world-load tests pass. Done (2026-12-04): the tile vehicle models (`meshes/vehicle_model.rs`) pass the store to their segment loader.
 - [ ] Check scenery light maps and their systems before enabling the copy on scenery. Verified by: a note in this issue.
 
 ## Story 4.2: visual checks
