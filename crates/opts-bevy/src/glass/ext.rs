@@ -53,6 +53,14 @@ pub struct GlassExtPlugin;
 
 impl Plugin for GlassExtPlugin {
     fn build(&self, app: &mut App) {
+        // Headless apps (no shader assets, as in the loader's unit tests) build no glass copies:
+        // the loader keeps every part on the standard material, as it does without a glass store.
+        if !app
+            .world()
+            .contains_resource::<bevy::asset::Assets<Shader>>()
+        {
+            return;
+        }
         load_internal_asset!(app, SHADER, "../shaders/glass_ao.wesl", Shader::from_wesl);
         app.add_plugins(bevy::pbr::MaterialPlugin::<GlassMaterial>::default());
     }
