@@ -38,6 +38,16 @@ The speckle is visible on the windshield and the side windows, and not on the sk
 
 Each step uses one variable. Steps 1 and 2 need no rebuild.
 
+### Results so far (2026-12-03 and 2026-12-04)
+
+- **SMAA is not the cause.** With `graphics.aa=off` and `ao=on`, the windshield is still brighter (luma 0.642, against 0.503 with AO off).
+- **Glass look is not the cause.** Step 1 above: unchanged with `glass_reflections=false`.
+- **The AO term at glass pixels is 1.** A debug build (temporary, reverted) that outputs the diffuse occlusion Bevy computes at each glass pixel shows white on every pane: no occlusion there. So the SSAO texture is clean at the glass, and neither the speckle nor the brightening comes from the AO term at glass pixels.
+- **The first debug attempt broke the glass shader.** It imported an SSAO binding that is only declared when the SSAO define is on, so the glass pipeline failed to compile and the windows vanished. Its image was not evidence about the design.
+- **Opaque surfaces darken normally** with AO on (dashboard -20 %, seats -23 %, ceiling -9 %).
+
+So the brightening happens in how the glass composes with what is behind it, or in the pass setup that AO adds (the camera's depth and normal prepasses). Neither can be fixed by a glass-only shader. Next: compare the glass pass with the prepasses on and off, which needs a change to the camera setup, not the material.
+
 1. Run the cabin pose with `smaa`, `ao=on`, and `glass_reflections=false`. **Result (2026-12-03):** the setting applied, and the windshield is unchanged (luma 0.645, sharpness 0.1625, against 0.644 and 0.1626 with reflections on). The glass look path is ruled out as the cause (candidate 1).
 2. Run with `ao=on` and the glass material removed from the windshield (standard material, the current setup). Already done: no change, so the glass copy is not the cause.
 3. Compare the windshield with the AO depth buffer visualised (debug view, if Bevy 0.20 exposes it) to see the depth value at glass pixels.
