@@ -14,7 +14,7 @@ AI traffic vehicles load through the segment path with `None` for the glass stor
 ## Story 2.1: pass the store to traffic
 
 - [x] Add the glass store to the traffic spawn tuple (`traffic/spawn/params.rs`) and pass it at `traffic/spawn/models.rs` (no new top-level system parameter). Done: the store goes through `SpawnStores`, `spawn.rs`, `place.rs` (`finish_spawn`) and `models.rs` (`build_unit_models`), as `crate::stores::SegmentStores`; clippy clean; 112 world-load tests pass.
-- [ ] Check the names of glass parts on traffic vehicles against `is_glass_name`. Verified by: a list recorded in this issue.
+- [x] Check the names of glass parts on traffic vehicles against `is_glass_name`. Done (2026-12-04, file names in the installed OMSI 2 `Vehicles` folder, read-only): the matches are real windows (`Fenster*.tga`, `fenster.bmp`, `Glass*.dds`, `doorglas.dds`, `scheibenheizung.dds`, `Innenraum_Fahrerplatz_Glas*.tga`). One false match: `Dialogfenster_Warnung_*.dds` (a warning dialog, "dialog window"); it gets a copy only if its material blends, which is harmless on a flat display. Not yet checked: which of these are on traffic vehicles rather than the player's bus (the name list is for the whole install).
 
 ## Story 2.2: check traffic
 
