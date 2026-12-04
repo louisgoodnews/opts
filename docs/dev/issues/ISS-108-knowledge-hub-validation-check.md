@@ -5,7 +5,7 @@
 | **Issue** | ISS-108 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (process; gates the glossary phase) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress, 2026-11-29: check and tests built on `agent/iss108-validation`, now in `integration` (commit 8c606a58); the three quoted-count and bar items below are partly done |
+| **Status** | in progress, 2026-11-29: check and tests built on `agent/iss108-validation`, now on `master` (commit 8c606a58, decision [0052](../../decisions/0052-issue-status-and-adr-0016-corrections.md)); the three quoted-count and bar items below are partly done |
 
 ## Problem
 

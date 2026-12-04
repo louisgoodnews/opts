@@ -25,13 +25,14 @@ If nothing is decided, the duplicated lookup keeps drifting, and each new file-t
 
 ## 🎯 Decision
 
-**We will put OMSI file reading on one shared base, `opts-omsi-reader`, with two branches above it: `opts-omsi-scan` for text and `opts-omsi-binary` for binary. Every file-type crate depends on the base and on one branch.**
+**We will put OMSI file reading on one shared base, `opts-omsi-reader`, with two branches above it: `opts-omsi-scan` for text and `opts-omsi-binary` for binary. Every file-type crate depends on the base and on one branch, except `opts-omsi-binary`, which depends only on `opts-omsi-text` (decision [0052](../../decisions/0052-issue-status-and-adr-0016-corrections.md)).**
 
 ```
 opts-omsi-reader          install-relative lookup and reading (base; no Bevy, no format knowledge)
-   ├── opts-omsi-scan     text branch: decoding, keyword blocks, value parsing
-   └── opts-omsi-binary   binary branch: bounds-checked byte cursor (opts_omsi_binary::cursor)
-file-type crates          depend on the base and on one branch
+   └── opts-omsi-scan     text branch: decoding, keyword blocks, value parsing
+opts-omsi-binary          binary branch: bounds-checked byte cursor (opts_omsi_binary::cursor);
+                          depends on opts-omsi-text, NOT on the base (decision 0052)
+file-type crates          depend on the base and on one branch (the binary branch is the exception above)
 ```
 
 The base owns:

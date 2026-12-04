@@ -71,3 +71,9 @@ file stays, with its status updated and a link to the new one).
 | [0043](0043-stop-display-next-departures.md) | 2026-12-02 | A bus stop's display shows the next departures from the timetable | decided |
 | [0044](0044-catalogue-open-retry-notice.md) | 2026-12-02 | A locked catalogue is retried twice at startup (about 11 s), then the player gets a notice | decided |
 | [0046](0046-texchange-default-entry.md) | 2026-12-02 | A texchange master with no variable value in scope shows its first entry; masters resolve to their default entry | decided |
+| [0047](0047-m0122-aa-ao-and-reference-targets.md) | 2026-12-03 | M-0122: MSAA 4x stays the anti-aliasing default (smaa and off as options; the setting's Off is msaa4); AO only with a non-MSAA anti-aliasing mode; starting targets for the image checks | decided |
+| [0048](0048-golden-screens-1280-regenerated.md) | 2026-12-03 | The 1280x720 help and settings goldens are treated as regenerated (0014); the golden test is re-run before any further change | decided |
+| [0049](0049-iss100-wider-fallback-chain-kept.md) | 2026-12-03 | The wider texture fallback chain stays as an OPTS superset; no narrowing until a runtime test shows what OMSI does | decided |
+| [0050](0050-iss129-closed-by-the-roadmap-ratchet.md) | 2026-12-03 | ISS-129 is closed as extended through the roadmap hash ratchet; the parallel rule in 09300cc8 is not merged | decided |
+| [0051](0051-m0135-excludes-displays-and-ticket-printers.md) | 2026-12-03 | Displays, on-board computers and ticket printers stay out of M-0135; they are the separate proposed milestone M-0169 | decided |
+| [0052](0052-issue-status-and-adr-0016-corrections.md) | 2026-12-03 | Stale issue status lines are corrected to master; ADR-0016's diagram is redrawn to match the code | decided |

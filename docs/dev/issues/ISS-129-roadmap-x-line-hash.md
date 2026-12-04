@@ -24,7 +24,7 @@ See the scope decision in ISS-025. In short: extending the check now needs about
 ## Progress (decision 0032)
 
 - Step 1 done in `ee3a8ddfab32331fd2400954f40c87856e01c2c0`: `roadmap_audit.py` H02 fails a checked roadmap line (`ROADMAP.md`, `docs/src/roadmap/**`) that cites no commit git resolves and is not in `docs/dev/roadmap-hash-baseline.txt`; H03 fails a baseline line that now has a hash or is gone. The baseline records 1,079 of 1,129 checked lines. `--write-roadmap-baseline` only shrinks it. The hash rule is shared with the board (`scripts/commit_hash.py`).
-- Steps 2 to 5 (per-milestone backfill, the id-less lines per phase, strict phases, closing) are open.
+- Steps 2 to 7 are done (decisions [0036](../../decisions/0036-roadmap-baseline-categories.md) and [0038](../../decisions/0038-roadmap-baseline-remaining-27.md)). The ratchet is global, so the per-phase strict flag of step 4 was not needed. Closed by decision [0050](../../decisions/0050-iss129-closed-by-the-roadmap-ratchet.md).
 
 ## Options for a later decision
 
