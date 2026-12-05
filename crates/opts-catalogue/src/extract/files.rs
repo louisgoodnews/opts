@@ -2,12 +2,14 @@
 
 use std::collections::HashSet;
 
+use opts_importer::scenery::scenery_from_bytes;
+use opts_importer::spline::spline_from_bytes;
 use rayon::prelude::*;
 
 use crate::scan::FileRec;
 
 use super::refs::{scenery_refs, spline_refs, FILE_ENTITIES};
-use super::{friendly_name, stem, EntityDraft, Info, SceneryObject, SplineProfile};
+use super::{friendly_name, stem, EntityDraft, Info};
 
 /// Constructs a basic draft with empty reference list.
 pub(super) fn simple(
@@ -63,10 +65,10 @@ fn parse_file_entity_refs(
 ) -> (String, Vec<FileRef>) {
     let mut refs = Vec::new();
     let name = match (cat, bytes) {
-        ("sceneryobject", Some(b)) => match SceneryObject::parse(b) {
-            Ok(sco) => {
-                refs = scenery_refs(&f.dir, &sco);
-                sco.friendly_name
+        ("sceneryobject", Some(b)) => match scenery_from_bytes(b) {
+            Ok(rec) => {
+                refs = scenery_refs(&f.dir, &rec);
+                rec.friendly_name
                     .clone()
                     .filter(|n| !n.trim().is_empty())
                     .unwrap_or_else(|| stem(&f.name))
@@ -74,8 +76,8 @@ fn parse_file_entity_refs(
             Err(_) => stem(&f.name),
         },
         ("spline", Some(b)) => {
-            if let Ok(sli) = SplineProfile::parse(b) {
-                refs = spline_refs(&f.dir, &sli);
+            if let Ok(rec) = spline_from_bytes(b) {
+                refs = spline_refs(&f.dir, &rec);
             }
             stem(&f.name)
         }

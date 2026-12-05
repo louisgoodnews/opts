@@ -8,7 +8,6 @@ use std::fs;
 use std::path::Path;
 
 use opts_core::formats::map::MapManifest;
-use opts_core::formats::scenery::{SceneryObject, SplineProfile};
 use opts_core::formats::text::{decode_bytes, scan_blocks};
 use opts_core::formats::vehicles::BusManifest;
 use rayon::prelude::*;
@@ -145,5 +144,7 @@ pub fn detect_entities(root: &Path, files: &[FileRec], dirs: &[DirRec]) -> Vec<E
     out
 }
 
+#[cfg(test)]
+mod refs_tests;
 #[cfg(test)]
 mod tests;

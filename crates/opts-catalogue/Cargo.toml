@@ -15,6 +15,7 @@ workspace = true
 opts-core = { workspace = true }
 opts-types = { workspace = true }
 opts-model = { workspace = true }
+opts-importer = { workspace = true }
 rusqlite = { workspace = true }
 rayon = { workspace = true }
 thiserror = { workspace = true }

@@ -1,5 +1,7 @@
 //! Reference and candidate path extraction for scenery objects and splines.
 
+use opts_model::{SceneryRecord, SplineRecord};
+
 use super::*;
 
 /// File-entity categories: `(root folder, extensions, category)`.
@@ -45,9 +47,10 @@ pub(super) fn texture_candidates(dir: &str, name: &str) -> Vec<String> {
     out
 }
 
+/// References of a scenery object in `dir`, in the order the catalogue stores them.
 pub(super) fn scenery_refs(
     dir: &str,
-    sco: &SceneryObject,
+    sco: &SceneryRecord,
 ) -> Vec<(&'static str, String, Vec<String>)> {
     let mut refs = Vec::new();
     for mesh in &sco.meshes {
@@ -63,7 +66,7 @@ pub(super) fn scenery_refs(
             let named = [Some(&m.texture), m.light_map.as_ref(), m.night_map.as_ref()]
                 .into_iter()
                 .flatten()
-                .chain(m.env_map.as_ref().map(|(t, _)| t));
+                .chain(m.env_map_texture.as_ref());
             for t in named.filter(|t| !t.is_empty()) {
                 refs.push(("texture", t.clone(), texture_candidates(dir, t)));
             }
@@ -76,12 +79,8 @@ pub(super) fn scenery_refs(
             vec![under(&format!("{dir}/model"), c), under(dir, c)],
         ));
     }
-    for h in &sco.spline_helpers {
-        refs.push((
-            "spline",
-            h.profile_file.clone(),
-            vec![norm(&h.profile_file), under(dir, &h.profile_file)],
-        ));
+    for p in &sco.spline_profiles {
+        refs.push(("spline", p.clone(), vec![norm(p), under(dir, p)]));
     }
     for (role, list) in [
         ("script", &sco.scripts),
@@ -94,23 +93,20 @@ pub(super) fn scenery_refs(
     if let Some(s) = &sco.sound {
         refs.push(("sound", s.clone(), vec![under(dir, s)]));
     }
-    if let Some(t) = &sco.tree {
-        refs.push((
-            "texture",
-            t.texture.clone(),
-            texture_candidates(dir, &t.texture),
-        ));
+    if let Some(t) = &sco.tree_texture {
+        refs.push(("texture", t.clone(), texture_candidates(dir, t)));
     }
     refs
 }
 
+/// Texture references of a spline profile in `dir`, empty names skipped.
 pub(super) fn spline_refs(
     dir: &str,
-    sli: &SplineProfile,
+    sli: &SplineRecord,
 ) -> Vec<(&'static str, String, Vec<String>)> {
     sli.textures
         .iter()
-        .filter(|t| !t.file.is_empty())
-        .map(|t| ("texture", t.file.clone(), texture_candidates(dir, &t.file)))
+        .filter(|t| !t.is_empty())
+        .map(|t| ("texture", t.clone(), texture_candidates(dir, t)))
         .collect()
 }
