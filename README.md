@@ -2,20 +2,23 @@
 
 OPTS is a free, open-source public transport simulator written in **Rust** on the **Bevy** engine. Its first goal is to load, natively and from files you already own, the assets of the bus simulator **OMSI 2** — vehicles, scenery, maps and timetables — and run them in a modern engine.
 
-> 🚧 **Status: early development — a runnable prototype, not a release.** `opts-game` starts, finds your OMSI 2 installation (or asks for it), lists your maps and vehicles, loads a map with terrain, roads, scenery, sky and parked vehicles, and lets you drive a vehicle whose original OMSI scripts run: animations, lights, doors, indicators and the cockpit's clickable controls respond. AI cars drive along the road lanes around you in a simple form (they stop at red lights, take turns at crossings and change lanes), pedestrians walk the footpaths, articulated buses bend through curves, and you can pick a vehicle's repaint. Passengers, timetables and sound are not implemented yet, and some OMSI meshes whose vertex data is scrambled still cannot be shown. Format specifications remain drafts. See the [roadmap](ROADMAP.md) and the [BOARD](docs/dev/BOARD.md) for what is in flight.
+> 🚧 **Status: early development — a runnable prototype, not a release.** `opts-game` starts, finds your OMSI 2 installation (or asks for it), lists your maps and vehicles, loads a map with terrain, roads, scenery, sky and parked vehicles, and lets you drive a vehicle whose original OMSI scripts run: animations, lights, doors, indicators and the cockpit's clickable controls respond. AI cars drive along the road lanes around you in a simple form (they stop at red lights, take turns at crossings and change lanes), pedestrians walk the footpaths, articulated buses bend through curves, and you can pick a vehicle's repaint. Passengers board and alight at stops (first slice, M-0101), bus stops show timetable departures (M-0099), and sound runs in first slices (M-0027, M-0139, M-0140, M-0102); the cash desk, passenger journey routing and sound announcements are still open, and some OMSI meshes whose vertex data is scrambled still cannot be shown. Format specifications remain drafts. See the [roadmap](ROADMAP.md) and the [BOARD](docs/dev/BOARD.md) for what is in flight.
 
 ## ✅ What works today
 
 | Area | State |
 | :--- | :--- |
-| **Parsers** (`opts-core`) | `.o3d`, `.x`, `.sco`, `.sli`, map tiles, terrain, water, `.bus`, `model.cfg`, `paths.cfg`, `.org`, money, humans, `.cti`, `keyboard.cfg`, constfiles and varlists |
+| **Parsers** (`opts-omsi`, re-exported by `opts-core`) | `.o3d`, `.x`, `.sco`, `.sli`, map tiles, terrain, water, `.bus`, `model.cfg`, `paths.cfg`, `.org`, money, humans, `.cti`, `keyboard.cfg`, constfiles and varlists |
 | **World** | tile streaming, terrain with layered ground shader, roads and spline attachments, sky from the map's environment, text textures on signs and stops, parked vehicles |
 | **Vehicles** | kinematic/dynamic driving, wheels, cockpit/chase/passenger/free-roam cameras, driver character, articulated buses (trailing segments follow the leader, joint angle drives the bellows), repaint selection (`.cti`, `--livery`) |
 | **Scripts** (`opts-sim`) | OMSI `.osc` script VM (compiles all 6,062 scripts of the reference corpus), driving mesh animation, lights, light maps, OMSI key bindings and cockpit hot-spots |
 | **Tooling** | `opts-cli` remote control of a running game, hot reload of changed assets, F1 bug reporting, `opts-tools inspect` |
 | **AI traffic** | cars from the map's AI list follow the road lanes and keep their distance (`--traffic N`); vehicles stop at traffic lights, follow priority rules and right before left, and change lanes gently |
-| **Pedestrians** | walkers on the footpath lanes of splines and objects, with gait animation (`--pedestrians N`); crossings and stops not yet |
-| **Not yet** | passengers and routing, timetables, animated signal heads, spatial audio, night maps, in-game settings, packaged releases |
+| **Pedestrians** | walkers on the footpath lanes of splines and objects, with gait animation (`--pedestrians N`); boarding at stops is a first slice (M-0101); crossings and signals not yet |
+| **Timetables** | route, timetable and IBIS data layer; bus-stop displays show the next departures; circuits by day type and night (M-0099, `f16375bc`; M-0155, `4cd96cd1`) |
+| **Passengers** | first slice (M-0101): door state, boarding and alighting at stops, tickets; a free drive boards anyone whose destination the stop serves (M-0152, `7e465ce7`); cash desk open |
+| **Sound** | sound engine with buses and the Audio settings (M-0027); scenery and AI sounds and the player's engine loops are first slices (M-0139, M-0140, M-0102); announcements and force feedback open |
+| **Not yet** | passenger journey routing, the cash desk, sound announcements and force feedback, tile mesh LOD, packaged releases |
 
 ## 🚀 Running it
 
@@ -26,7 +29,7 @@ cargo run -p opts-game                          # asks for the OMSI folder on fi
 cargo run -p opts-game -- --omsi-path "/path/to/OMSI 2"
 ```
 
-The installation is also found through `$OMSI_PATH` and the default Steam folders. Developer switches are listed in the [developer switches reference](docs/src/contributing/developer-switches.md). The Rust toolchain is pinned in [`rust-toolchain.toml`](rust-toolchain.toml); the engine is **Bevy 0.20** (on `master` since 2026-10-11, [M-0047](docs/src/roadmap/phase-5/M-0047.md)). The CI workflows in `.github/workflows/` have not run yet: the repository is not hosted ([M-0052](docs/src/roadmap/phase-5/M-0052.md)).
+The installation is also found through `$OMSI_PATH` and the default Steam folders. Developer switches are listed in the [developer switches reference](docs/src/contributing/developer-switches.md). The Rust toolchain is pinned in [`rust-toolchain.toml`](rust-toolchain.toml); the engine is **Bevy 0.20** (on `master` since 2026-10-11, [M-0047](docs/src/roadmap/phase-5/M-0047.md)). The repository is hosted on GitHub, and the CI workflows in `.github/workflows/` run on it: the hosted run on `8893c9f5` (2026-10-25) had every job green ([M-0042](docs/src/roadmap/phase-5/M-0042.md)), and the docs site is live on GitHub Pages ([M-0052](docs/src/roadmap/phase-5/M-0052.md), [M-0000](docs/src/roadmap/phase-0/M-0000.md)).
 
 ## 📖 Documentation first
 
