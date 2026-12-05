@@ -452,11 +452,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-save-error`** | L0 | Save container error type (split out of `opts-game`, ISS-062 stage 1) | *None* | `opts-game` | Pure Rust |
 | **`opts-load-problem`** | L0 | Load problem type and its severity table (split out of `opts-game`, ISS-062 stage 1) | *None* | `opts-game` | Pure Rust |
 | **`opts-vehicle-gears`** | L0 | AI engine RPM and gear model of the vehicle sound stream (split out of `opts-game`, ISS-062 stage 1) | *None* | `opts-game` | Pure Rust |
-<<<<<<< HEAD
-| **`opts-types`** | L1 | Shared geometry, tile-grid maths and the spline height profile both the legacy readers and the native model need ([ADR-0014](../adr/0014-data-model-separation.md)) | *None* | `opts-model`, `opts-omsi-map`, `opts-traffic`, `opts-traffic-lanes` | Pure Rust |
-=======
 | **`opts-types`** | L1 | Shared geometry, tile-grid maths and the spline height profile both the legacy readers and the native model need ([ADR-0014](../adr/0014-data-model-separation.md)) | *None* | `opts-catalogue`, `opts-model`, `opts-omsi-map`, `opts-omsi-reader`, `opts-traffic`, `opts-traffic-lanes` | Pure Rust |
->>>>>>> agent/m0180-s6-paths
 | **`opts-l10n`** | L1 | Localisation without the engine: Fluent-subset parser, language packs, checks, JSON interchange | *None* | `opts-core`, `opts-game`, `opts-gui`, `opts-tools` | Pure Rust |
 | **`opts-omsi`** | L1 | Facade over the OMSI reader crates (`opts-omsi-text`, `-binary`, `-vehicles`, `-map`, `-scenery`): re-exports them at the old `opts_omsi::formats::...` paths, so callers are unchanged ([plan](../../dev/crate-split-omsi.md)); a leaf adapter | `opts-omsi-binary`, `opts-omsi-map`, `opts-omsi-scenery`, `opts-omsi-text`, `opts-omsi-vehicles`, `opts-wav` | `opts-core`, `opts-importer` | Pure Rust |
 | **`opts-omsi-reader`** | L1 | Base of every OMSI reader (ISS-109 stage 1): install-relative path resolution (backslash and slash equivalent, case-insensitive, no escape above the root) and reading a resolved file into bytes, with one error type; no decoding, no format knowledge, no Bevy | `opts-types` | `opts-bevy`, `opts-omsi-scan` | Pure Rust (external: `thiserror`) |
