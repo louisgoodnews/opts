@@ -34,7 +34,7 @@ Planned 2026-12-05 under GitHub issue #6. Nothing in these milestones has starte
 | Milestone | Consumer | Uses (2026-12-05) | Ratchet in `docs/dev/omsi-uses-known.txt` |
 | :--- | :--- | ---: | ---: |
 | [M-0177](M-0177.md) | `opts-bevy` | 136 | 136 |
-| [M-0178](M-0178.md) | `opts-sim` | 25 | 31 (can be lowered) |
+| [M-0178](M-0178.md) | `opts-sim` | 25 | 25 |
 | [M-0179](M-0179.md) | `opts-traffic` (+ `opts-traffic-lanes`: 0) | 0 (+0) | 0 (done; `opts-traffic-lanes` 0 since S1) |
 | [M-0180](M-0180.md) | `opts-catalogue` | 0 (done in S7, 3f45b1db) | 0 |
 

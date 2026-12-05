@@ -471,7 +471,7 @@ Note: **🎓 Tutorials & Examples**
   - [x] `opts-model` stubs, importer, workspace updated, ADR-0014 accepted, crate graph and CONTRIBUTING updated, merge `--no-ff`.
 - [ ] **🧭 Migrate `opts-bevy` off the `opts-core` OMSI facade** — [M-0177](docs/src/roadmap/phase-13/M-0177.md) — 📝 proposed 2026-12-05 (issue #6): 136 uses, planning only
   - [ ] Replace `opts_core` OMSI imports in `opts-bevy` with `opts-omsi` or `opts-model` paths; ratchet in `docs/dev/omsi-uses-known.txt` falls as uses go.
-- [ ] **🧭 Migrate `opts-sim` off the `opts-core` OMSI facade** — [M-0178](docs/src/roadmap/phase-13/M-0178.md) — 📝 proposed 2026-12-05 (issue #6): 25 uses, planning only
+- [~] **🧭 Migrate `opts-sim` off the `opts-core` OMSI facade** — [M-0178](docs/src/roadmap/phase-13/M-0178.md) — 🔄 in progress 2026-12-05 (issue #6): 25 uses; S0 ratchet done; S1 to S6 not started
   - [ ] Replace `opts_core` OMSI imports in `opts-sim`; lower the ratchet from 31.
 - [x] **🧭 Migrate `opts-traffic` and `opts-traffic-lanes` off the `opts-core` OMSI facade** — [M-0179](docs/src/roadmap/phase-13/M-0179.md) — ✅ done 2026-12-05 (issue #6): S1 (`94e1daea`), S2 (`95b0ad25`) and S3 (`33392c2d`) done; opts-traffic 0 uses, opts-traffic-lanes 0
   - [x] Replace `opts_core` OMSI imports in both crates; ratchet lowered to 0 and 0.
