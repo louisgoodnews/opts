@@ -337,8 +337,8 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 - [~] 🟡 **Read `Weather/*.owt` fog and `clouds.cfg`; remove hard-coded fallback lighting** (M-0025, code) — F-008. Reading done 2026-10-17; the hard-coded fallback lighting stays.
 
 #### M-0032 — Repaints & Liveries
-- [ ] 🟡 **Move repaint discovery out of `new_game_screen` into `opts-core`/`opts-bevy`** (M-0032, refactor) — critical review F-009.
-- [ ] 🟢 **Runtime repaint switching; repaints for AI and parked vehicles** (M-0032, code)
+- [x] 🟡 **Move repaint discovery out of `new_game_screen`; world loading imports `opts_repaints`** (M-0032, refactor) — critical review F-009. Narrowed per decision 0057: discovery stays in `opts-repaints` (it depends on `opts-bevy`); boundary test `repaint_boundary_tests`. `fc699b98`
+- [~] 🟢 **Runtime repaint switching; repaints for AI and parked vehicles** (M-0032, code) — material swap `swap_base_textures` in `opts-bevy` shipped (`fc699b98`); wiring into the Alt vehicle menu and the world-loading menu imports move to M-0046 (decision 0057).
 
 #### M-0038 — Scrambled-Mesh Completion
 - [x] 🟡 **State-chain research on the twin corpus; record negatives in o3d.md** (M-0038, research) — F-001. Done 2026-10-16 (`c3d10946`, [report](../src/meta/scramble-chain-2026-10-16.md), o3d.md Addendum 14).
