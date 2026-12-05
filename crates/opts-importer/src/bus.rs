@@ -7,7 +7,10 @@ use opts_omsi::formats::vehicles::BusManifest;
 
 use crate::ScanError;
 
+mod input;
 mod raw;
+
+pub use input::vehicle_input_from_manifest;
 
 /// Decodes the bytes of a `.bus` file and parses them into a [`BusRecord`].
 ///
