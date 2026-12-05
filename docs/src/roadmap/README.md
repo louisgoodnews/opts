@@ -469,6 +469,14 @@ Note: **🎓 Tutorials & Examples**
   - [x] Format modules moved, corpus tests identical, no engine crate depends on `opts-omsi`.
 - [x] **📚 Native Model, Importer, Workspace Wiring and Documentation** — [M-0134](phase-13/M-0134.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] `opts-model` stubs, importer, workspace updated, ADR-0014 accepted, crate graph and CONTRIBUTING updated, merge `--no-ff`.
+- [ ] **🧭 Migrate `opts-bevy` off the `opts-core` OMSI facade** — [M-0177](phase-13/M-0177.md) — 📝 proposed 2026-12-05 (issue #6): 136 uses, planning only
+  - [ ] Replace `opts_core` OMSI imports in `opts-bevy` with `opts-omsi` or `opts-model` paths; ratchet in `docs/dev/omsi-uses-known.txt` falls as uses go.
+- [ ] **🧭 Migrate `opts-sim` off the `opts-core` OMSI facade** — [M-0178](phase-13/M-0178.md) — 📝 proposed 2026-12-05 (issue #6): 25 uses, planning only
+  - [ ] Replace `opts_core` OMSI imports in `opts-sim`; lower the ratchet from 31.
+- [ ] **🧭 Migrate `opts-traffic` and `opts-traffic-lanes` off the `opts-core` OMSI facade** — [M-0179](phase-13/M-0179.md) — 📝 proposed 2026-12-05 (issue #6): 15 + 2 uses, planning only
+  - [ ] Replace `opts_core` OMSI imports in both crates; lower the ratchet from 15 and 3.
+- [ ] **🧭 Migrate `opts-catalogue` off the `opts-core` OMSI facade** — [M-0180](phase-13/M-0180.md) — 📝 proposed 2026-12-05 (issue #6): 5 uses, planning only
+  - [ ] Replace `opts_core` OMSI imports in `opts-catalogue`; the smallest consumer, a trial of the pattern.
 
 ---
 
