@@ -5417,6 +5417,7 @@ dependencies = [
  "opts-core",
  "opts-debounce",
  "opts-gui",
+ "opts-importer",
  "opts-light-quality",
  "opts-light-quality-core",
  "opts-logging",
