@@ -106,6 +106,21 @@ impl ActionKeys {
             .is_some_and(|c| keys.pressed(c.key) && modifiers_match(keys, c))
     }
 
+    /// Whether the key of `id` went down this frame, whatever Ctrl or Shift is held. For the keys
+    /// that take Shift as a step size (the driving pedals, the viewpoint editor's arrows), as they
+    /// did before the registry.
+    #[must_use]
+    pub fn just_pressed_any_modifier(&self, keys: &ButtonInput<KeyCode>, id: &str) -> bool {
+        self.chord(id).is_some_and(|c| keys.just_pressed(c.key))
+    }
+
+    /// Whether the key of `id` is held, whatever Ctrl or Shift is held (see
+    /// [`Self::just_pressed_any_modifier`]).
+    #[must_use]
+    pub fn pressed_any_modifier(&self, keys: &ButtonInput<KeyCode>, id: &str) -> bool {
+        self.chord(id).is_some_and(|c| keys.pressed(c.key))
+    }
+
     /// The id of the action that has `chord`, other than `except`.
     #[must_use]
     pub fn holder_of(&self, chord: KeyChord, except: &str) -> Option<&'static str> {

@@ -1,0 +1,42 @@
+# Every `KeyCode::` read in the production sources of the crates (`crates/*/src`, test modules
+# and test files excluded) is listed here, or the file is a registry table. One line per file:
+#   path | keys (comma separated, or * for a file that only defines or names keys) | reason
+# A key read that is not a registry action (`ActionKeys`) must be listed here with its reason.
+# Keys that move to the registry leave this file; the audit in main.rs fails on any stale line.
+
+# Tables and parsers: they define or name keys, they do not read the keyboard for a drive.
+crates/opts-bevy/src/action_keys/layout.rs | * | glyphs of the keys (registry layout table)
+crates/opts-bevy/src/control/keys/parse.rs | * | key-name parser of the chord settings
+crates/opts-bevy/src/control/keys/tables.rs | * | key-name tables of the chord settings
+crates/opts-bevy/src/vehicle_triggers/bindings.rs | * | DirectInput mapping and OPTS_RESERVED_KEYS
+crates/opts-game/src/help/controls/driving.rs | * | help rows: the default keys the rows show (reads go through the registry)
+crates/opts-game/src/help/controls/panels.rs | * | help rows: the default keys the rows show (reads go through the registry)
+crates/opts-bevy/src/action_keys.rs | KeyY, KeyZ | the letters a German keyboard prints on the Z and Y keys (layout guess)
+crates/opts-bevy/src/control/handlers/input/keyboard.rs | Unidentified | key events of a key without a code
+crates/opts-bevy/src/control/handlers/ui_ext/keys.rs | Unidentified | key events of a key without a code
+crates/opts-bevy/src/control/handlers/ui_ext/text_input/text.rs | * | synthesised key events of the text field
+crates/opts-gui/src/components/text_area/input.rs | * | editing keys of the text field (interface widget, fixed by design)
+crates/opts-gui/src/actions/keys.rs | * | navigation keys of dialogs and lists (interface, fixed by design)
+# Fixed keys: the interface, the modifiers, and the keys that are open items of M-0142.
+crates/opts-bevy/src/camera/mode/ego.rs | AltLeft | the vehicle menu hold key (open item of M-0142)
+crates/opts-bevy/src/camera/mode/free_roam.rs | AltLeft, KeyA, KeyD, KeyE, KeyQ, KeyS, KeyW, ShiftLeft, ShiftRight | free camera movement and look (open item of M-0142)
+crates/opts-bevy/src/camera/mode/vehicle_views/input.rs | ShiftLeft, ShiftRight | modifiers of the camera keys
+crates/opts-bevy/src/camera/viewpoint/keys.rs | NumpadEnter, Escape, ShiftLeft, ShiftRight, Tab | Esc cancels (interface); Tab is the mirrors' key and also saves; NumpadEnter is a second save key; Shift is a modifier
+crates/opts-bevy/src/mirrors/virtual_view.rs | ShiftLeft, ShiftRight, Tab | the virtual mirrors' Tab (fixed) and the modifiers
+crates/opts-bevy/src/vehicle_triggers/keys.rs | ControlLeft, ControlRight, ShiftLeft, ShiftRight | modifiers of the vehicle trigger chords
+crates/opts-game/src/control_drive/camera/movement.rs | KeyW | a no-op placeholder (`let _ = KeyCode::KeyW`), not an input read
+crates/opts-game/src/hud/fullmap/input.rs | End, Home | full map scroll and fit (open item of M-0142)
+crates/opts-game/src/hud/fullmap/open.rs | Escape | interface cancel
+crates/opts-game/src/in_game/vehicle_menu/plugin.rs | AltLeft | the vehicle menu (open item of M-0142)
+crates/opts-game/src/pause/input.rs | Backspace, Escape | Esc opens the pause menu (interface); Backspace is the UI's Back
+crates/opts-game/src/help/scroll.rs | End, Home, PageDown, PageUp | scrolling the help (interface)
+crates/opts-game/src/save/quick.rs | F5, F9 | default constants of the quick save and load actions
+crates/opts-game/src/session_vehicles/mod.rs | F8 | default constant of the switch_vehicle action
+crates/opts-game/src/settings_screen/input/rebind.rs | AltLeft, AltRight, ControlLeft, ControlRight, Escape, ShiftLeft, ShiftRight, SuperLeft, SuperRight | the key capture of the settings page (the key being bound)
+crates/opts-game/src/settings_screen/overlay.rs | Escape | interface cancel
+crates/opts-gui/src/actions/devices.rs | ControlLeft, ControlRight, ShiftLeft, ShiftRight | modifiers of the interface
+crates/opts-gui/src/components/modal.rs | Escape | interface cancel
+crates/opts-gui/src/patterns/master_detail_input/keys.rs | ControlLeft, ControlRight | modifiers of the interface
+crates/opts-world-load/src/traffic/lane_overlay.rs | F11, ShiftLeft, ShiftRight | the lane overlay, hard-wired on F11
+crates/opts-game/src/help/controls/menus.rs | * | help rows: the default keys the rows show (reads go through the registry)
+crates/opts-game/src/help/controls/viewpoint.rs | * | help rows: the default keys the rows show (reads go through the registry)

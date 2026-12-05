@@ -4,8 +4,10 @@ use bevy::prelude::*;
 use opts_gui::components::toast::ToastBuilder;
 use opts_gui::l10n::Localization;
 use opts_sim::vehicle::inputs::GearPosition;
+use opts_sim::VehicleInputs;
 
 use super::controller::{PlayerVehicle, VehicleController, VehicleInputConfig};
+use crate::action_keys::ActionKeys;
 
 /// What the keyboard input system reads and writes of the player's vehicle.
 type PlayerInput<'a> = (
@@ -59,57 +61,73 @@ pub fn vehicle_input_system(
             continue;
         }
 
-        // 1. Throttle pedal (W or ArrowUp)
-        let throttle_pressed =
-            keyboard.pressed(KeyCode::KeyW) || keyboard.pressed(KeyCode::ArrowUp);
-        let current_throttle = inputs.throttle();
-        if throttle_pressed {
-            inputs.set_throttle((current_throttle + config.throttle_rate * dt).min(1.0));
-        } else {
-            inputs.set_throttle((current_throttle - config.throttle_rate * 2.5 * dt).max(0.0));
-        }
-
-        // 2. Service brake pedal (S or ArrowDown)
-        let brake_pressed = keyboard.pressed(KeyCode::KeyS) || keyboard.pressed(KeyCode::ArrowDown);
-        let current_brake = inputs.service_brake();
-        if brake_pressed {
-            inputs.set_service_brake((current_brake + config.brake_rate * dt).min(1.0));
-        } else {
-            inputs.set_service_brake((current_brake - config.brake_rate * 2.5 * dt).max(0.0));
-        }
-
-        // 3. Steering wheel (ArrowLeft/ArrowRight; A and D belong to the gear selector)
-        let steer_left = keyboard.pressed(KeyCode::ArrowLeft);
-        let steer_right = keyboard.pressed(KeyCode::ArrowRight);
-        let current_steer = inputs.steering();
-
-        if steer_left && !steer_right {
-            inputs.set_steering((current_steer - config.steering_rate * dt).max(-1.0));
-        } else if steer_right && !steer_left {
-            inputs.set_steering((current_steer + config.steering_rate * dt).min(1.0));
-        } else if current_steer > 0.0 {
-            inputs.set_steering((current_steer - config.steering_return_rate * dt).max(0.0));
-        } else if current_steer < 0.0 {
-            inputs.set_steering((current_steer + config.steering_return_rate * dt).min(0.0));
-        }
+        let reg = crate::action_keys::resolve(&action_keys);
+        // 1 to 3. Pedals and steering wheel, from the driving actions.
+        apply_pedals_and_steering(inputs, config, &keyboard, reg, dt);
 
         // 4. Parking brake toggle (the `parking_brake` action, `.` by default)
-        if crate::action_keys::resolve(&action_keys).just_pressed(&keyboard, "parking_brake") {
+        if reg.just_pressed(&keyboard, "parking_brake") {
             let current_park = inputs.is_parking_brake_engaged();
             inputs.set_parking_brake(!current_park);
         }
 
-        // 5. Gear selector (D = Drive, N = Neutral, R = Reverse; digits belong to the camera modes)
-        if keyboard.just_pressed(KeyCode::KeyD) {
-            inputs.set_gear(GearPosition::Drive);
-        } else if keyboard.just_pressed(KeyCode::KeyN) {
-            inputs.set_gear(GearPosition::Neutral);
-        } else if keyboard.just_pressed(KeyCode::KeyR) {
-            inputs.set_gear(GearPosition::Reverse);
-        }
+        // 5. Gear selector (the gear actions; digits belong to the camera modes)
+        apply_gear_keys(inputs, &keyboard, reg);
 
         // 6. Remote controls (control protocol `drive.*`): held pedals override the keyboard on
         // their axis, gear and parking brake requests are applied once. Same system, same gates.
         remote.apply(inputs, dt);
+    }
+}
+
+/// The pedals and the steering wheel of a bus. The throttle, the service brake and the steering
+/// take their keys from the registry, each with its second key (the arrows by default).
+fn apply_pedals_and_steering(
+    inputs: &mut VehicleInputs,
+    config: &VehicleInputConfig,
+    keyboard: &ButtonInput<KeyCode>,
+    reg: &ActionKeys,
+    dt: f32,
+) {
+    let throttle_pressed = reg.pressed_any_modifier(keyboard, "throttle")
+        || reg.pressed_any_modifier(keyboard, "throttle_alt");
+    let current_throttle = inputs.throttle();
+    if throttle_pressed {
+        inputs.set_throttle((current_throttle + config.throttle_rate * dt).min(1.0));
+    } else {
+        inputs.set_throttle((current_throttle - config.throttle_rate * 2.5 * dt).max(0.0));
+    }
+
+    let brake_pressed = reg.pressed_any_modifier(keyboard, "brake")
+        || reg.pressed_any_modifier(keyboard, "brake_alt");
+    let current_brake = inputs.service_brake();
+    if brake_pressed {
+        inputs.set_service_brake((current_brake + config.brake_rate * dt).min(1.0));
+    } else {
+        inputs.set_service_brake((current_brake - config.brake_rate * 2.5 * dt).max(0.0));
+    }
+
+    let steer_left = reg.pressed_any_modifier(keyboard, "steer_left");
+    let steer_right = reg.pressed_any_modifier(keyboard, "steer_right");
+    let current_steer = inputs.steering();
+    if steer_left && !steer_right {
+        inputs.set_steering((current_steer - config.steering_rate * dt).max(-1.0));
+    } else if steer_right && !steer_left {
+        inputs.set_steering((current_steer + config.steering_rate * dt).min(1.0));
+    } else if current_steer > 0.0 {
+        inputs.set_steering((current_steer - config.steering_return_rate * dt).max(0.0));
+    } else if current_steer < 0.0 {
+        inputs.set_steering((current_steer + config.steering_return_rate * dt).min(0.0));
+    }
+}
+
+/// The gear selector: the `gear_drive`, `gear_neutral` and `gear_reverse` actions (D, N and R).
+fn apply_gear_keys(inputs: &mut VehicleInputs, keyboard: &ButtonInput<KeyCode>, reg: &ActionKeys) {
+    if reg.just_pressed_any_modifier(keyboard, "gear_drive") {
+        inputs.set_gear(GearPosition::Drive);
+    } else if reg.just_pressed_any_modifier(keyboard, "gear_neutral") {
+        inputs.set_gear(GearPosition::Neutral);
+    } else if reg.just_pressed_any_modifier(keyboard, "gear_reverse") {
+        inputs.set_gear(GearPosition::Reverse);
     }
 }

@@ -99,6 +99,32 @@ pub const ACTIONS: &[ActionDef] = &[
     def("ui", "developer_panel_detail", "Shift+F10"),
     // The spatial-zone debug overlay (M-0115). F11 is the lane overlay (hard-wired), Shift+F12 is free.
     def("ui", "spatial_zone_overlay", "Shift+F12"),
+    // The driving keys of a bus. The second pedal keys are actions of their own (one chord per
+    // action): the viewpoint editor takes the steering keys and the second pedal keys as its arrows.
+    road("drive", "throttle", "W"),
+    road("drive", "throttle_alt", "ArrowUp"),
+    road("drive", "brake", "S"),
+    road("drive", "brake_alt", "ArrowDown"),
+    road("drive", "steer_left", "ArrowLeft"),
+    road("drive", "steer_right", "ArrowRight"),
+    road("drive", "gear_drive", "D"),
+    road("drive", "gear_neutral", "N"),
+    road("drive", "gear_reverse", "R"),
+    // Pauses and resumes the simulation (virtual time); ignored while a modal is open.
+    def("drive", "pause", "P"),
+    // The camera modes: 0 is the previous mode, Shift+Space resets the view.
+    def("camera", "camera_previous", "0"),
+    def("camera", "camera_ego", "1"),
+    def("camera", "camera_cockpit", "2"),
+    def("camera", "camera_external", "3"),
+    def("camera", "camera_passenger", "4"),
+    def("camera", "camera_free", "5"),
+    def("camera", "camera_reset", "Shift+Space"),
+    // The viewpoint editor of the driver's view. Ctrl+M: plain M is the bus's engine start.
+    road("camera", "viewpoint_open", "Shift+Tab"),
+    road("camera", "viewpoint_save", "Enter"),
+    road("camera", "viewpoint_scope", "Ctrl+M"),
+    road("camera", "viewpoint_reset", "Home"),
 ];
 
 /// The setting that holds the chord of an action.

@@ -2,15 +2,16 @@
 
 use bevy::prelude::KeyCode;
 
-use super::table::{bind, rebindable, CAB_SWITCH, RAIL_CONTROLS, RAIL_TRACK, SIM};
+use super::table::{rebindable, CAB_SWITCH, RAIL_CONTROLS, RAIL_TRACK, SIM};
 use super::Group;
 use crate::shell::keys;
 
 pub(super) const DRIVING_GROUP: Group = (
     keys::HELP_GROUP_DRIVING,
     &[
-        bind(
-            "W / S · ↑ / ↓",
+        rebindable(
+            &["throttle", "throttle_alt", "brake", "brake_alt"],
+            "W / S / ↑ / ↓",
             &[
                 KeyCode::KeyW,
                 KeyCode::KeyS,
@@ -20,7 +21,8 @@ pub(super) const DRIVING_GROUP: Group = (
             keys::HELP_KEY_THROTTLE,
             SIM,
         ),
-        bind(
+        rebindable(
+            &["steer_left", "steer_right"],
             "← / →",
             &[KeyCode::ArrowLeft, KeyCode::ArrowRight],
             keys::HELP_KEY_STEER,
@@ -40,7 +42,8 @@ pub(super) const DRIVING_GROUP: Group = (
             keys::HELP_KEY_REFUEL,
             SIM,
         ),
-        bind(
+        rebindable(
+            &["gear_drive", "gear_neutral", "gear_reverse"],
             "D / N / R",
             &[KeyCode::KeyD, KeyCode::KeyN, KeyCode::KeyR],
             keys::HELP_KEY_GEARS,

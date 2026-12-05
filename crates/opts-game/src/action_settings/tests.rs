@@ -80,7 +80,7 @@ fn a_built_in_action_is_rebound_and_the_conflicts_name_the_holder() {
     // The key help left is free for another action now.
     assert!(reg.set(&mut s, &caps, "controls.ui.theme", "F1").is_ok());
     // And a vehicle action may take a function key a built-in action does not hold any more.
-    reg.set(&mut s, &caps, "controls.map.full_map", "Ctrl+M")
+    reg.set(&mut s, &caps, "controls.map.full_map", "Ctrl+K")
         .unwrap();
     assert!(reg
         .set(&mut s, &caps, "controls.vehicle.hazard", "F6")
@@ -116,7 +116,7 @@ fn reset_puts_one_group_or_everything_back() {
     let (reg, caps, mut s) = parts();
     reg.set(&mut s, &caps, "controls.ui.help", "Ctrl+H")
         .unwrap();
-    reg.set(&mut s, &caps, "controls.map.full_map", "Ctrl+M")
+    reg.set(&mut s, &caps, "controls.map.full_map", "Ctrl+K")
         .unwrap();
     reg.set(&mut s, &caps, "controls.vehicle.lights", "Ctrl+G")
         .unwrap();
@@ -143,7 +143,7 @@ fn reset_puts_one_group_or_everything_back() {
 fn a_reset_can_swap_keys_that_conflict_in_between() {
     let (reg, caps, mut s) = parts();
     // help takes F6's chord after full_map moved away; the reset must restore both.
-    reg.set(&mut s, &caps, "controls.map.full_map", "Ctrl+M")
+    reg.set(&mut s, &caps, "controls.map.full_map", "Ctrl+K")
         .unwrap();
     reg.set(&mut s, &caps, "controls.ui.help", "F6").unwrap();
     reset_bindings(&reg, &mut s, None);

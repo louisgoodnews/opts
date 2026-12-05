@@ -42,6 +42,8 @@ keys! {
     HELP_COCKPIT_NONE = "help-cockpit-none",
     /// Message `help-group-camera`.
     HELP_GROUP_CAMERA = "help-group-camera",
+    /// Message `help-group-viewpoint`.
+    HELP_GROUP_VIEWPOINT = "help-group-viewpoint",
     /// Message `help-group-menus`.
     HELP_GROUP_MENUS = "help-group-menus",
     /// Message `help-group-map`.

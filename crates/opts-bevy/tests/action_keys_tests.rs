@@ -8,15 +8,28 @@ use opts_bevy::vehicle_triggers::KeyChord;
 #[test]
 fn defaults_parse_and_are_unique() {
     let keys = ActionKeys::default();
-    let mut seen = std::collections::HashSet::new();
+    let mut seen: Vec<&ActionDef> = Vec::new();
     for a in ACTIONS {
         let chord = keys
             .chord(a.id)
             .unwrap_or_else(|| panic!("{} parses", a.id));
         assert_eq!(chord.to_text().as_deref(), Some(a.default), "{}", a.id);
-        assert!(seen.insert(a.default), "{} duplicates {}", a.id, a.default);
+        // A road key and a rail key may share a default (W is the bus throttle and the tram's
+        // direction); only actions for the same kind of vehicle must differ.
+        if let Some(other) = seen
+            .iter()
+            .find(|b| b.default == a.default && scopes_overlap(a.scope, b.scope))
+        {
+            panic!("{} duplicates {}", a.id, other.id);
+        }
+        seen.push(a);
         assert!(!a.id.is_empty() && !a.group.is_empty());
     }
+}
+
+/// Whether two action scopes name a vehicle in common.
+fn scopes_overlap(a: ActionScope, b: ActionScope) -> bool {
+    a == ActionScope::All || b == ActionScope::All || a == b
 }
 
 #[test]

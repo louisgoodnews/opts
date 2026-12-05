@@ -2,9 +2,11 @@
 //! Help prints. A test checks every listed key against the input systems' source files.
 
 mod driving;
+mod menus;
 mod panels;
 mod spawn;
 mod table;
+mod viewpoint;
 
 use bevy::prelude::*;
 

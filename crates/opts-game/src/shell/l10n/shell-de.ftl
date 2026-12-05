@@ -105,6 +105,7 @@ help-group-cockpit = Bedienelemente im Cockpit
 help-cockpit-note = Diese Bedienelemente des Fahrzeugs klicken Sie in der Fahrer- oder Fahrgastansicht mit der Maus an; Drehknöpfe und Hebel drehen sich, wenn Sie mit gedrückter Taste ziehen. Der Name des Elements unter dem Zeiger erscheint am unteren Bildrand.
 help-cockpit-none = Im Moment gibt es kein Fahrzeug mit Mausbedienung.
 help-group-camera = Kamera
+help-group-viewpoint = Blickpunkt-Editor
 help-group-map = Minikarte
 help-key-minimap = Minikarte ein- oder ausblenden (mit Umschalt: Norden oder Fahrtrichtung oben; mit Strg: Geschwindigkeitszoom ein oder aus)
 help-key-minimap-zoom = Minikarte: hinein- oder herauszoomen (100 m bis 1 km)

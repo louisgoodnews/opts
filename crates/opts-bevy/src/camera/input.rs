@@ -9,12 +9,13 @@ use crate::human::PlayerHead;
 use crate::vehicle::BusVehicle;
 use crate::vehicle_sim::{PlayerVehicle, VehicleCameraMode, VehicleCameraRig};
 
-const MODE_KEYS: [(KeyCode, CameraMode); 5] = [
-    (KeyCode::Digit1, CameraMode::Ego),
-    (KeyCode::Digit2, CameraMode::Cockpit),
-    (KeyCode::Digit3, CameraMode::External),
-    (KeyCode::Digit4, CameraMode::Passenger),
-    (KeyCode::Digit5, CameraMode::FreeRoam),
+/// The camera actions of the registry and the mode each selects (the keys 1 to 5 by default).
+const MODE_ACTIONS: [(&str, CameraMode); 5] = [
+    ("camera_ego", CameraMode::Ego),
+    ("camera_cockpit", CameraMode::Cockpit),
+    ("camera_external", CameraMode::External),
+    ("camera_passenger", CameraMode::Passenger),
+    ("camera_free", CameraMode::FreeRoam),
 ];
 
 /// Refreshes which modes can be entered. Modes without a backing implementation stay unavailable.
@@ -49,21 +50,23 @@ fn enter_free_roam(state: &mut CameraState, camera: &Transform) {
 /// Handles 0 (previous mode) and 1–5 (select mode), honouring availability.
 pub fn handle_camera_key_input(
     keys: Res<ButtonInput<KeyCode>>,
+    action_keys: Option<Res<crate::action_keys::ActionKeys>>,
     avail: Res<CameraAvailability>,
     mut state: ResMut<CameraState>,
     camera: Query<&Transform, With<crate::MainCamera>>,
     vehicle: Query<&BusVehicle, With<PlayerVehicle>>,
     mut warned: Local<[bool; 2]>,
 ) {
+    let reg = crate::action_keys::resolve(&action_keys);
     let mut requested = None;
-    let mut trigger = KeyCode::Digit0;
-    if keys.just_pressed(KeyCode::Digit0) {
+    let mut trigger = "camera_previous";
+    if reg.just_pressed(&keys, "camera_previous") {
         requested = Some(state.previous_mode);
     }
-    for (key, mode) in MODE_KEYS {
-        if keys.just_pressed(key) {
+    for (id, mode) in MODE_ACTIONS {
+        if reg.just_pressed(&keys, id) {
             requested = Some(mode);
-            trigger = key;
+            trigger = id;
         }
     }
     let Some(mode) = requested else { return };
@@ -123,12 +126,12 @@ pub fn sync_vehicle_rig_mode(state: Res<CameraState>, mut rigs: Query<&mut Vehic
 /// the sub camera (see [`crate::camera::reset`]).
 pub fn handle_camera_reset_input(
     keys: Res<ButtonInput<KeyCode>>,
+    action_keys: Option<Res<crate::action_keys::ActionKeys>>,
     mut state: ResMut<CameraState>,
     mut viewpoint: ResMut<crate::camera::viewpoint::ViewpointState>,
     mut camera: Query<&mut Transform, With<crate::MainCamera>>,
 ) {
-    let shift = keys.pressed(KeyCode::ShiftLeft) || keys.pressed(KeyCode::ShiftRight);
-    if !(shift && keys.just_pressed(KeyCode::Space)) {
+    if !crate::action_keys::resolve(&action_keys).just_pressed(&keys, "camera_reset") {
         return;
     }
     let mut tf = camera.single_mut().ok();

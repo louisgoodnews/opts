@@ -105,6 +105,7 @@ help-group-cockpit = Cockpit controls
 help-cockpit-note = Click these controls of the vehicle with the mouse in the driver's or passenger view; knobs and levers turn when you drag with the button held. The name of the control under the cursor shows at the bottom of the screen.
 help-cockpit-none = There is no vehicle with mouse controls at the moment.
 help-group-camera = Camera
+help-group-viewpoint = Viewpoint editor
 help-group-map = Mini map
 help-key-minimap = Show or hide the mini map (with Shift: north up or heading up; with Ctrl: speed zoom on or off)
 help-key-minimap-zoom = Mini map: zoom in or out (100 m to 1 km)

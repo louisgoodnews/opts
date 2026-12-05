@@ -4,7 +4,9 @@
 use bevy::prelude::KeyCode;
 
 use super::driving::{DRIVING_GROUP, RAIL_GROUP};
-use super::panels::{CAMERA_GROUP, MAP_GROUP, MENUS_GROUP};
+use super::menus::MENUS_GROUP;
+use super::panels::{CAMERA_GROUP, MAP_GROUP};
+use super::viewpoint::VIEWPOINT_GROUP;
 use super::{Binding, Group};
 
 /// Shorthand for [`Binding`] rows.
@@ -44,6 +46,7 @@ pub(super) const SIM: &str = "crates/opts-bevy/src/vehicle_sim/input.rs";
 pub(super) const RAIL_TRACK: &str = "crates/opts-world-load/src/rail/player_track.rs";
 pub(super) const RAIL_CONTROLS: &str = "crates/opts-bevy/src/rail_controls.rs";
 pub(super) const CAMERA: &str = "crates/opts-bevy/src/camera/input.rs";
+pub(super) const VIEWPOINT: &str = "crates/opts-bevy/src/camera/viewpoint/keys.rs";
 pub(super) const VIRTUAL_MIRRORS: &str = "crates/opts-bevy/src/mirrors/virtual_view.rs";
 pub(super) const EGO: &str = "crates/opts-bevy/src/camera/mode/ego.rs";
 pub(super) const PAUSE: &str = "crates/opts-game/src/pause/input.rs";
@@ -69,6 +72,7 @@ pub const GROUPS: &[Group] = &[
     DRIVING_GROUP,
     RAIL_GROUP,
     CAMERA_GROUP,
+    VIEWPOINT_GROUP,
     MAP_GROUP,
     MENUS_GROUP,
 ];

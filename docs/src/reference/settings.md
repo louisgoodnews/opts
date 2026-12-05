@@ -126,6 +126,27 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.ui.developer_panel` | Developer panel | input binding | `F10` | at once | available | Shows or hides the developer panel. |
 | `controls.ui.developer_panel_detail` | Developer panel detail | input binding | `Shift+F10` | at once | available | Switches the developer panel between the short page (frame rate, position, road, bus stop, traffic) and the detailed page (adds loading statistics and vehicle dynamics). |
 | `controls.ui.spatial_zone_overlay` | Spatial zone overlay | input binding | `Shift+F12` | at once | available | Draws the zones (tunnels) of the loaded tiles and the membership of the tracked subjects, for debugging. |
+| `controls.drive.throttle` | Throttle | input binding | `W` | at once | available | Bus: the throttle pedal (W by default). |
+| `controls.drive.throttle_alt` | Throttle, second key | input binding | `ArrowUp` | at once | available | Bus: the second key of the throttle pedal (the up arrow by default); also moves up a row in the viewpoint editor. |
+| `controls.drive.brake` | Service brake | input binding | `S` | at once | available | Bus: the service brake pedal (S by default). |
+| `controls.drive.brake_alt` | Service brake, second key | input binding | `ArrowDown` | at once | available | Bus: the second key of the brake pedal (the down arrow by default); also moves down a row in the viewpoint editor. |
+| `controls.drive.steer_left` | Steer left | input binding | `ArrowLeft` | at once | available | Bus: turns the steering wheel to the left; adjusts the value left in the viewpoint editor. |
+| `controls.drive.steer_right` | Steer right | input binding | `ArrowRight` | at once | available | Bus: turns the steering wheel to the right; adjusts the value right in the viewpoint editor. |
+| `controls.drive.gear_drive` | Gear: drive | input binding | `D` | at once | available | Bus: selects drive (D by default). |
+| `controls.drive.gear_neutral` | Gear: neutral | input binding | `N` | at once | available | Bus: selects neutral (N by default). |
+| `controls.drive.gear_reverse` | Gear: reverse | input binding | `R` | at once | available | Bus: selects reverse (R by default). |
+| `controls.drive.pause` | Pause the simulation | input binding | `P` | at once | available | Pauses and resumes the simulation (virtual time); the camera and the HUD keep running. |
+| `controls.camera.camera_previous` | Camera: previous mode | input binding | `0` | at once | available | Switches back to the camera mode used before. |
+| `controls.camera.camera_ego` | Camera: ego perspective | input binding | `1` | at once | available | Switches to the ego perspective (needs a player human). |
+| `controls.camera.camera_cockpit` | Camera: cockpit | input binding | `2` | at once | available | Switches to the cockpit view of the driver. |
+| `controls.camera.camera_external` | Camera: external | input binding | `3` | at once | available | Switches to the external chase view. |
+| `controls.camera.camera_passenger` | Camera: passenger | input binding | `4` | at once | available | Switches to the passenger views (when available). |
+| `controls.camera.camera_free` | Camera: free roam | input binding | `5` | at once | available | Switches to the free camera. |
+| `controls.camera.camera_reset` | Camera: reset the view | input binding | `Shift+Space` | at once | available | Resets the current view to its default, without changing the mode. |
+| `controls.camera.viewpoint_open` | Viewpoint editor: open | input binding | `Shift+Tab` | at once | available | Opens the viewpoint editor in the driver's view. |
+| `controls.camera.viewpoint_save` | Viewpoint editor: save | input binding | `Enter` | at once | available | Saves the viewpoint being edited (Esc cancels). |
+| `controls.camera.viewpoint_scope` | Viewpoint editor: this model only | input binding | `Ctrl+M` | at once | available | Switches the saved viewpoint between this vehicle model and all vehicles. |
+| `controls.camera.viewpoint_reset` | Viewpoint editor: reset | input binding | `Home` | at once | available | Resets the viewpoint being edited to the vehicle's view. |
 | `controls.rail.battery` | Battery switch (trams, trains) | input binding | `E` | at once | available | Batterietrennschalter |
 | `controls.rail.engine_start` | Start engine (trams, trains) | input binding | `M` | at once | available | Motor starten |
 | `controls.rail.lights` | Headlights (trams, trains) | input binding | `L` | at once | available | Scheinwerfer |
