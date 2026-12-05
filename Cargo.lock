@@ -5385,6 +5385,7 @@ dependencies = [
  "opts-catalogue",
  "opts-core",
  "opts-game",
+ "opts-importer",
  "opts-sim",
  "serde",
  "serde_json",
