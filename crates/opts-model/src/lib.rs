@@ -19,6 +19,7 @@ pub mod scenery;
 pub mod source;
 pub mod spline;
 pub mod vehicle;
+pub mod vehicle_input;
 
 pub use bus::{BusIdentity, BusRecord};
 pub use map::{MapEntryPointRecord, MapRecord};
@@ -26,3 +27,4 @@ pub use scenery::{MaterialRef, MeshRef, SceneryRecord};
 pub use source::{ContentError, ContentSource};
 pub use spline::SplineRecord;
 pub use vehicle::{AxleDefinition, VehicleDefinition};
+pub use vehicle_input::{AxleInput, VehicleInput};
