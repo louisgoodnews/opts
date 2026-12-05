@@ -34,6 +34,7 @@ use GpuClass::{Discrete, Integrated};
 use GpuVendor::{Amd, Intel, Nvidia};
 use StorageClass::{Hdd, Ssd};
 
+mod shadows;
 mod tiers;
 mod tile_radius;
 

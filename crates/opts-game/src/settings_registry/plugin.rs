@@ -58,6 +58,7 @@ impl Plugin for SettingsRegistryPlugin {
             .init_resource::<SettingsCapabilities>()
             .add_message::<SettingChanged>()
             .insert_resource(display::DisplayBackend(Box::new(display::WindowDisplay)))
+            .init_resource::<live::ShadowSwitch>()
             .add_systems(
                 Startup,
                 (migrate_registered, display::apply_saved_display).chain(),
@@ -76,6 +77,7 @@ impl Plugin for SettingsRegistryPlugin {
                     live::sync_view_distance,
                     live::sync_detail_distances,
                     live::sync_shadow_detail,
+                    live::sync_shadow_quality,
                     live::sync_audio,
                     crate::vehicle_setup_settings::sync_vehicle_setup,
                     crate::vehicle_fuel_settings::sync_fuel_mode,

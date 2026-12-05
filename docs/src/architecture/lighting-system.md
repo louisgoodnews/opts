@@ -277,6 +277,19 @@ Code: `opts_bevy::moon` (pure model and illuminance), `opts_bevy::environment` (
 * **Moon disc:** `MoonMaterial` (additive, premultiplied pipeline with alpha 0). The shader cuts a circle (`DISC_RADIUS` 0.94 of the quad half-width, soft rim) so the grey background of `mond.bmp` never shows, shades a sphere with the terminator for `phase_angle` and `bright_limb`, `EARTHSHINE` 0.03. Brightness: `MOON_DISC_DAY_BRIGHTNESS` 0.35 by day rising to 1 at night, times `LightAttenuation::moon`. The quad faces the viewer (its +Z towards the camera, so the back face is not seen and the phase is not mirrored), sits at the model direction on the dome and is scaled to zero below about −2.9°. `MoonMaterialPlugin` is registered with the ground material (windowed runs); headless runs keep the disc without a mesh.
 * **Weather hook (5.6):** `light_attenuation(&WeatherSky)`: `direct`/`ambient` from `weather::light_scales_for_cover` (the rule of `light_scales`: 0.55 / 0.8 at full cover, so existing behaviour is unchanged), `moon = 1 − 0.65·cover`, `shafts = direct² × (1 − cover)`. **Deviation:** the design's `clamp(1 − cover, 0.15, 1)` is a plain `1 − cover` so a solid overcast has no beam at all (the test plan asks for 0). `WeatherSky::from_conditions` takes `cloud_cover = effective_cover(c)` (clouds, precipitation and thick fog), `visibility_m`, `precip` and `wet` (reserved, no rule reads it). `SessionEnvironment::attenuation()` is a thin wrapper returning `direct`; `update_sky` reads `light_attenuation()`.
 
+### 5.9 Shadow quality presets (M-0091)
+
+`graphics.shadows` (`auto` by default, `off`, `low`, `medium`, `high`) sets the sun's shadow map:
+the cascade count, the texels per cascade and the edge filter (`ShadowFilteringMethod` on the
+cameras). Low is 2 cascades of 1024 texels with the hardware 2x2 filter, medium 3 of 2048 and high
+4 of 4096, both with the Gaussian filter. `auto` takes `recommended_shadow_quality` from
+`opts-hardware`: software rendering gets `off`, a low GPU tier `low`, an unknown or mid tier
+`medium` and a high tier `high`. The cascade count follows the shadow distance
+(`graphics.shadow_distance`) in `sync_detail_distances`, and the map size and filter are set by
+`sync_shadow_quality` (`opts-game/src/settings_registry/live/shadow_quality.rs`). `off` sets
+`ShadowSwitch` to false, and the shadow carrier then keeps no light casting shadows. The
+before-and-after comparison on three scenes and the cost per preset are not part of this change.
+
 ## 6. Sun god rays with `VolumetricFog`
 
 ### 6.1 How Bevy 0.20 does it (read from the source)

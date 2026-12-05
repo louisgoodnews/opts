@@ -4,6 +4,7 @@
 mod apply;
 mod render;
 mod scenery;
+mod shadow_quality;
 mod tiles;
 
 pub use apply::{
@@ -17,6 +18,9 @@ pub use scenery::{
     sync_view_distance, DETAIL_DISTANCE_DEFAULT_PERCENT, LIGHT_DISTANCE_DEFAULT_M,
     SHADOW_DETAIL_DEFAULT, SHADOW_DISTANCE_DEFAULT_M, VIEW_DISTANCE_STEP_M,
     VIEW_DISTANCE_UNLIMITED,
+};
+pub use shadow_quality::{
+    preset_for, sync_shadow_quality, ShadowPreset, ShadowSwitch, FALLBACK_CASCADES, SHADOWS_KEY,
 };
 pub use tiles::{sync_tile_loading, sync_water};
 

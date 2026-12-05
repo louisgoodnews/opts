@@ -2,6 +2,7 @@
 
 use bevy::prelude::*;
 
+use super::shadow_quality::{preset_for, profile_of, FALLBACK_CASCADES, SHADOWS_KEY};
 use crate::settings::GameSettings;
 
 /// Metres of draw distance per step of `graphics.view_distance`.
@@ -78,12 +79,15 @@ fn number(settings: &GameSettings, key: &str, default: i64, lo: i64, hi: i64) ->
         .clamp(lo, hi) as f32
 }
 
-/// The shadow cascade configuration for a maximum distance: four cascades, the first reaching a
-/// little farther the farther the last one does.
+/// The shadow cascade configuration for a maximum distance and a cascade count: the first cascade
+/// reaches a little farther the farther the last one does.
 #[must_use]
-pub fn shadow_cascades(maximum_distance: f32) -> bevy::light::CascadeShadowConfig {
+pub fn shadow_cascades(
+    maximum_distance: f32,
+    num_cascades: usize,
+) -> bevy::light::CascadeShadowConfig {
     bevy::light::CascadeShadowConfigBuilder {
-        num_cascades: 4,
+        num_cascades,
         minimum_distance: 0.1,
         maximum_distance,
         first_cascade_far_bound: 5.0 * (maximum_distance / 150.0).sqrt().max(1.0),
@@ -99,6 +103,7 @@ pub fn sync_detail_distances(
     settings: Res<GameSettings>,
     lod: Option<ResMut<opts_bevy::SceneryLodBias>>,
     lights: Option<ResMut<opts_bevy::scenery_runtime::MapLightSettings>>,
+    hardware: Option<Res<crate::hardware::HardwareState>>,
     mut cascades: Query<&mut bevy::light::CascadeShadowConfig, With<DirectionalLight>>,
 ) {
     let shadow = number(
@@ -108,9 +113,12 @@ pub fn sync_detail_distances(
         50,
         2000,
     );
+    let text = settings.raw(SHADOWS_KEY).unwrap_or_default();
+    let count = preset_for(&text, profile_of(hardware.as_deref()))
+        .map_or(FALLBACK_CASCADES, |p| p.cascades);
     for mut c in &mut cascades {
-        if c.bounds.last().is_none_or(|b| (*b - shadow).abs() > 0.5) {
-            *c = shadow_cascades(shadow);
+        if c.bounds.len() != count || c.bounds.last().is_none_or(|b| (*b - shadow).abs() > 0.5) {
+            *c = shadow_cascades(shadow, count);
         }
     }
     if let Some(mut lights) = lights {

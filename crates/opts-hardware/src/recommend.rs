@@ -26,10 +26,12 @@ pub use load_all::{estimate_load_all, LoadAllEstimate, MemoryVerdict, SECONDS_PE
 
 mod dlss;
 mod settings;
+mod shadows;
 mod tier;
 
 pub use dlss::*;
 pub use settings::*;
+pub use shadows::*;
 pub use tier::*;
 
 #[cfg(test)]

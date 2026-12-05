@@ -51,7 +51,9 @@ pub fn shadow_carrier_system(
     env: Res<SessionEnvironment>,
     mut carrier: ResMut<ShadowCarrier>,
     mut lights: Query<(&LightRole, &mut DirectionalLight, &mut Visibility)>,
+    switch: Option<Res<crate::settings_registry::live::ShadowSwitch>>,
 ) {
+    let drawn = switch.as_deref().is_none_or(|s| s.0);
     let score = |role: LightRole, light: &DirectionalLight| {
         let up = match role {
             LightRole::Sun => env.sun_alt_deg() > 0.0,
@@ -75,7 +77,7 @@ pub fn shadow_carrier_system(
         carrier.0 = next;
     }
     for (role, mut light, mut visibility) in &mut lights {
-        let shadows = next == Some(*role);
+        let shadows = drawn && next == Some(*role);
         if light.shadow_maps_enabled != shadows {
             light.shadow_maps_enabled = shadows;
         }

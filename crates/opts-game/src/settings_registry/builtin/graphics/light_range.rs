@@ -2,9 +2,36 @@
 
 use super::*;
 
-/// The sun's shadows: how far they reach and how far small parts cast (M-0029).
+/// The shadow quality presets: `auto` (the hardware profile decides), `off`, `low`, `medium`, `high`.
+const SHADOW_QUALITY: &[crate::settings_registry::EnumOption] = &[
+    crate::settings_registry::descriptor::opt("auto", "set-opt-shadows-auto"),
+    crate::settings_registry::descriptor::opt("off", "set-opt-shadows-off"),
+    crate::settings_registry::descriptor::opt("low", "set-opt-shadows-low"),
+    crate::settings_registry::descriptor::opt("medium", "set-opt-shadows-medium"),
+    crate::settings_registry::descriptor::opt("high", "set-opt-shadows-high"),
+];
+
+/// The sun's shadows: the quality preset, how far they reach and how far small parts cast (M-0029).
 pub(super) fn shadows() -> Vec<D> {
     vec![
+        D::new(
+            "graphics.shadows",
+            K::Enum(SHADOW_QUALITY),
+            "auto",
+            C::Graphics,
+            65,
+            "set-shadows",
+            "set-shadows-desc",
+        )
+        .keywords(&[
+            "shadows",
+            "quality",
+            "preset",
+            "cascades",
+            "resolution",
+            "sun",
+        ])
+        .since("0.5"),
         D::new(
             "graphics.shadow_distance",
             K::Int {
