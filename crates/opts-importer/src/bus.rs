@@ -31,6 +31,10 @@ pub fn bus_from_manifest(m: &BusManifest) -> BusRecord {
         cabin: m.passengercabin_cfg.clone(),
         sound: m.sound_cfg.clone(),
         has_driver_cam: !m.driver_cameras.is_empty(),
+        vehicle_type: m.vehicle_type,
+        script_share: m.script_share,
+        couple_back: m.couple_back.clone(),
+        couple_front: m.couple_front.clone(),
     }
 }
 
@@ -39,6 +43,27 @@ mod tests {
     use super::*;
 
     const BUS: &str = "[friendlyname]\nMAN\nSD202\nBVG\n\n[description]\nCity bus\n[end]\n\n[mass]\n11.5\n\n[sound]\nsound.cfg\n\n[passengercabin]\npax.cfg\n\n[add_camera_driver]\n0.3\n1.0\n1.2\n60\n0\n0\n0\n";
+
+    #[test]
+    fn a_rail_unit_yields_type_script_share_and_couplings() {
+        let r = bus_from_bytes(
+            b"[type]\n2\n[scriptshare]\n[couple_back]\nTrailer.bus\n0\n[couple_front]\nFront.ovh\ntrue\n",
+        )
+        .unwrap();
+        assert_eq!(r.vehicle_type, Some(2));
+        assert!(r.script_share);
+        assert_eq!(r.couple_back.as_deref(), Some("Trailer.bus"));
+        assert_eq!(r.couple_front.as_deref(), Some("Front.ovh"));
+    }
+
+    #[test]
+    fn a_plain_bus_has_no_type_coupling_or_script_share() {
+        let r = bus_from_bytes(BUS.as_bytes()).unwrap();
+        assert_eq!(r.vehicle_type, None);
+        assert!(!r.script_share);
+        assert_eq!(r.couple_back, None);
+        assert_eq!(r.couple_front, None);
+    }
 
     #[test]
     fn a_bus_manifest_yields_identity_mass_files_and_driver_camera() {

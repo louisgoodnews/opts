@@ -27,4 +27,12 @@ pub struct BusRecord {
     pub sound: Option<String>,
     /// Whether the manifest declares at least one driver camera.
     pub has_driver_cam: bool,
+    /// Vehicle type from `[type]`: `None`, `0` or `1` road, `2` rail-bound, `3` aircraft.
+    pub vehicle_type: Option<u32>,
+    /// Whether the manifest declares `[scriptshare]` (inherits scripts from the leading unit).
+    pub script_share: bool,
+    /// File name of the trailer coupled behind this vehicle (`[couple_back]`), as written.
+    pub couple_back: Option<String>,
+    /// File name of the unit coupled in front of this vehicle (`[couple_front]`), as written.
+    pub couple_front: Option<String>,
 }

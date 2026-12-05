@@ -24,4 +24,7 @@ pub struct MapRecord {
     pub years: Option<(i32, i32)>,
     /// Entry points, in file order.
     pub entry_points: Vec<MapEntryPointRecord>,
+    /// Vehicle files named in `ailists.cfg` (`.bus` or `.ovh`, first column), as written, in file
+    /// order. Duplicates are kept.
+    pub ailist_vehicles: Vec<String>,
 }
