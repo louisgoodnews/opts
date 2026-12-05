@@ -137,3 +137,6 @@ fn transition_to_main_menu(
     tracing::info!("Core game systems ready; transitioning from Loading to MainMenu");
     next_state.set(AppState::MainMenu);
 }
+
+#[cfg(test)]
+mod repaint_boundary_tests;

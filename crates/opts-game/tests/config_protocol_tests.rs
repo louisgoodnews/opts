@@ -11,9 +11,9 @@ use opts_game::bus_config::BusConfigurations;
 use opts_game::control_configs::BusConfigFile;
 use opts_game::new_game_screen::livery::LiveryState;
 use opts_game::new_game_screen::planner::PlannerState;
-use opts_game::new_game_screen::repaints::VehicleRepaints;
 use opts_game::new_game_screen::types::{GameCatalogue, NewGameSetup, VehicleItem};
 use opts_game::session_vehicles::{EntrySel, SessionVehicles, SpawnParams};
+use opts_repaints::VehicleRepaints;
 use serde_json::{json, Value};
 
 fn reps() -> VehicleRepaints {

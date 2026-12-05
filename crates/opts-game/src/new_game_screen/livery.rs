@@ -6,10 +6,10 @@ use opts_gui::prelude::*;
 
 use super::choice::{spawn_choice, ChoiceStep};
 use super::planner::PlannerStep;
-use super::repaints::{vehicle_repaints, VehicleRepaints};
 use super::setvars_discovery::setvars_from;
 use super::types::{GameCatalogue, NewGameSetup, VehicleItem};
 use super::ui::{action_button, column, keyed, keyed_args, plain, row, Emphasis, PlannerAction};
+use opts_repaints::{vehicle_repaints, VehicleRepaints};
 mod fill;
 mod section;
 mod state;

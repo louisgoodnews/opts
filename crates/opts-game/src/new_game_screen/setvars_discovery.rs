@@ -8,8 +8,8 @@ use opts_core::formats::cti::CtiSetvar;
 use opts_core::setvars::{family_of_folder, Respawn, SetvarCatalogue, SetvarKind};
 use opts_gui::l10n::Localization;
 
-use super::repaints::{vehicle_repaints, VehicleRepaints};
 use super::types::VehicleItem;
+use opts_repaints::{vehicle_repaints, VehicleRepaints};
 
 /// A configurable equipment option of a vehicle.
 #[derive(Debug, Clone, PartialEq, Eq)]

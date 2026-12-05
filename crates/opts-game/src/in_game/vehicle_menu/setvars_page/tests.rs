@@ -1,8 +1,8 @@
 //! Tests of the Setvars page: the options of the active vehicle and their toggles.
 
 use super::*;
-use crate::new_game_screen::repaints::VehicleRepaints;
 use crate::session_vehicles::SpawnParams;
+use opts_repaints::VehicleRepaints;
 use std::collections::BTreeMap;
 
 /// Repaint `Red`: `Heater` is a switch (0 or 1), `Seats` a choice of 1 to 3.

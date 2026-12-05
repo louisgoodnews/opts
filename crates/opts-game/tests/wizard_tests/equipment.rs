@@ -8,8 +8,8 @@ fn open_equipment_dialog(app: &mut App) {
     use bevy::ecs::system::RunSystemOnce;
     use opts_game::new_game_screen::livery::LiveryState;
     use opts_game::new_game_screen::options::open_options;
-    use opts_game::new_game_screen::repaints::VehicleRepaints;
     use opts_gui::l10n::Localization;
+    use opts_repaints::VehicleRepaints;
 
     let mut reps = VehicleRepaints {
         default_name: "Red".into(),

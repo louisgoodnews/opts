@@ -6,8 +6,8 @@ use opts_bevy::control::channel::dispatch;
 use opts_bevy::control::state::{ControlRegistry, Outcome};
 use opts_cli::protocol::{code, RpcError};
 use opts_game::new_game_screen::livery::LiveryState;
-use opts_game::new_game_screen::repaints::VehicleRepaints;
 use opts_game::new_game_screen::types::NewGameSetup;
+use opts_repaints::VehicleRepaints;
 use serde_json::{json, Value};
 
 fn reps() -> VehicleRepaints {

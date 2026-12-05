@@ -11,8 +11,8 @@ use serde_json::{json, Map, Value};
 
 use crate::bus_config::{BusConfiguration, Checked};
 use crate::new_game_screen::livery::LiveryState;
-use crate::new_game_screen::repaints::{vehicle_repaints, VehicleRepaints};
 use crate::new_game_screen::types::{GameCatalogue, VehicleItem};
+use opts_repaints::{vehicle_repaints, VehicleRepaints};
 
 use super::open;
 

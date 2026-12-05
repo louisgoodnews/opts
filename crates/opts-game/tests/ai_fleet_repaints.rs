@@ -57,9 +57,7 @@ fn check(map: &str) {
                 .as_ref()
                 .map(|f| f.livery.clone())
                 .unwrap_or_default();
-            let repaints = opts_game::new_game_screen::repaints::discover_for_model(
-                &root, &vdir, &model, &default,
-            );
+            let repaints = opts_repaints::discover_for_model(&root, &vdir, &model, &default);
             rows += 1;
             if repaints.named(&e.repaint).is_some() {
                 found += 1;

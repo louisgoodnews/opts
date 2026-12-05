@@ -5,9 +5,9 @@ use bevy::prelude::*;
 use opts_gui::prelude::*;
 
 use crate::in_game::omsi_world::{EntryIndex, WorldLoadJob};
-use crate::new_game_screen::repaints::vehicle_repaints;
 use crate::new_game_screen::types::{GameCatalogue, NewGameSetup};
 use crate::session_vehicles::SessionVehicles;
+use opts_repaints::vehicle_repaints;
 
 use super::super::build::{build_config, build_main, build_select};
 use super::super::change_map_page::{build_change_map_confirm, draft_plan};

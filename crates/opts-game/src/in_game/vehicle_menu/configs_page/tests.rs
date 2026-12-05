@@ -1,7 +1,7 @@
 //! Unit tests for `super` (`configs_page.rs`).
 
 use super::*;
-use crate::new_game_screen::repaints::VehicleRepaints;
+use opts_repaints::VehicleRepaints;
 
 fn cat() -> GameCatalogue {
     GameCatalogue {

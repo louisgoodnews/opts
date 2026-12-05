@@ -35,6 +35,7 @@ mod cache;
 mod moisture;
 mod o3d_loading;
 mod overrides;
+pub mod repaint_swap;
 mod season_refresh;
 mod texture_load;
 mod types;

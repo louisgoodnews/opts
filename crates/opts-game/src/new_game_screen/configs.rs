@@ -16,10 +16,10 @@ use opts_gui::prelude::*;
 
 use super::choice::{spawn_choice, ChoiceStep};
 use super::planner::PlannerStep;
-use super::repaints::VehicleRepaints;
 use super::types::{GameCatalogue, NewGameSetup, VehicleItem};
 use super::ui::{action_button, column, keyed, keyed_args, plain, row, Emphasis, PlannerAction};
 use crate::bus_config::{BusConfiguration, BusConfigurations, Problem, StoreProblem};
+use opts_repaints::VehicleRepaints;
 
 mod parts;
 use parts::{name_row, problem_lines, row_buttons};

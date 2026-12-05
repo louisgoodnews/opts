@@ -7,9 +7,9 @@ use bevy::prelude::*;
 
 use crate::in_game::omsi_world::WorldLoadJob;
 use crate::new_game_screen::livery::LiveryState;
-use crate::new_game_screen::repaints::{vehicle_repaints, VehicleRepaints};
 use crate::new_game_screen::types::{GameCatalogue, NewGameSetup};
 use crate::session_vehicles::SessionVehicles;
+use opts_repaints::{vehicle_repaints, VehicleRepaints};
 
 /// Where the options are read from and written to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
