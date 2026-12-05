@@ -6,7 +6,7 @@
 
 The checklist for this phase lives in the [roadmap](../README.md); this page lists its milestones.
 
-- [M-0091 — Shadow Quality and Realism](M-0091.md) — 📝 Planned (R-40)
+- [M-0091 — Shadow Quality and Realism](M-0091.md) — 🟡 In progress (R-40): presets and setting in `3d37663e`
 - [M-0144 — Trees Move in the Wind](M-0144.md) — ✅ `[tree]` billboards and mesh trees sway since 2026-10-26 (project lead request)
 
 ## Decisions (project lead, 2026-10-12)

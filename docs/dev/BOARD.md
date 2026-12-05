@@ -304,7 +304,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 - [~] 🟠 **Coverage-preserving alpha mips and alpha-to-coverage** (M-0059, code) — coverage-preserving mips partly in place (the coverage mode of `generate_mip_chain`, `2e8e2338`; DXT chains `23f669cd`); alpha-to-coverage open.
 - [ ] 🟠 **Physical light calibration with cited reference values; reference-surface test; a stronger *Vivid* grade and a calibrated *Natural* look** (M-0060 step 2, spec + code) — the step 1 review (2026-10-25) found the colour effect too weak.
 - [ ] 🟡 **Cold-cache first-run measurement on the three reference maps** (M-0058, test) — Köln measured 2026-10-25 (about 4 s cold, 0.2 s from the cache); the other two reference maps open.
-- [ ] 🟠 **Shadow quality and realism** (M-0091, research + code) — R-40; the shadow-distance setting exists since 2026-10-24 (`4d2a4955`).
+- [~] 🟠 **Shadow quality and realism** (M-0091, research + code) — R-40; code in `3d37663e`: `graphics.shadows` presets (auto, off, low, medium, high) set the sun's cascades, map size and edge filter, and `auto` follows the hardware profile. Open: the before/after comparison on three scenes (left to the project lead, visual) and the cost per preset.
 
 #### M-0053 — Articulated Vehicle Completion (🟡 in progress; the trailer-front seam card is under In Progress)
 - [ ] 🟡 **Q-ART-01 sign check (screenshot in a right-hand curve)** (M-0053, test) — **owner decision 2026-11-17 (`03a9306e`): the published `articulation_<k>_alpha` is counter-clockwise positive** (right-hand curve: α > 0), so the bellows turn with the follower body; the simulation's joint angle stays clockwise. Rail consists flipped too. Open: the comparison with OMSI needs a person with OMSI.
