@@ -3,13 +3,31 @@
 //! crate allowed to know both; the engine crates ask the model's `ContentSource` and the game (the
 //! composition root) plugs an OMSI-backed source in.
 //!
-//! Skeleton: one vehicle (`.bus`) with its names, mass and axles.
+//! Skeleton: one vehicle (`.bus`) with its names, mass and axles. The scan functions of
+//! [`scenery`], [`spline`], [`map`] and [`bus`] return the native scan records of `opts-model`.
 
 #![warn(missing_docs)]
 #![deny(unsafe_code)]
 
+pub mod bus;
+pub mod map;
+pub mod scenery;
+pub mod spline;
+
 use opts_model::{AxleDefinition, VehicleDefinition};
 use opts_omsi::formats::vehicles::BusManifest;
+
+/// Why an OMSI file could not be scanned into a native record.
+#[derive(Debug)]
+pub struct ScanError(pub String);
+
+impl std::fmt::Display for ScanError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "cannot scan the file: {}", self.0)
+    }
+}
+
+impl std::error::Error for ScanError {}
 
 /// Why a vehicle could not be imported.
 #[derive(Debug)]
