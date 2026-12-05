@@ -8,7 +8,7 @@
 #   unstaged fix cannot hide a broken commit. That check builds the workspace again from the new
 #   path (dependencies stay cached).
 #
-# Checks: formatting, Clippy with `-D warnings`, the roadmap copies, the relative links, the
+# Checks: conflict markers, formatting, Clippy with `-D warnings`, the roadmap copies, the relative links, the
 # roadmap audit and the crate graph (the `docs-links` job of CI). Tests are slower: set
 # `OPTS_PRECOMMIT_TESTS=1` to run `cargo test --workspace --all-features` too (CI always does).
 #
@@ -26,6 +26,10 @@ fail() {
 }
 
 echo "=== Running pre-commit checks ==="
+
+echo "0. Conflict markers..."
+python3 scripts/check_conflict_markers.py \
+    || fail "a staged file still holds git conflict markers (<<<<<<< / >>>>>>>). Resolve them and stage the result."
 
 WORK="$ROOT_DIR"
 if ! git diff --quiet; then
