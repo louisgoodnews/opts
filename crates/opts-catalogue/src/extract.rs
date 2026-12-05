@@ -7,7 +7,6 @@ use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::Path;
 
-use opts_core::formats::text::{decode_bytes, scan_blocks};
 use rayon::prelude::*;
 
 use crate::scan::{DirRec, FileRec};
@@ -96,15 +95,6 @@ fn under(dir: &str, rel: &str) -> String {
     norm(&format!("{dir}/{rel}"))
 }
 
-fn first_param(blocks: &[opts_core::formats::text::OmsiBlock], key: &str) -> Option<String> {
-    blocks
-        .iter()
-        .find(|b| b.keyword.eq_ignore_ascii_case(key))
-        .and_then(|b| b.parameters.first())
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-}
-
 pub(super) fn stem(name: &str) -> String {
     name.rsplit_once('.').map_or(name, |(s, _)| s).to_string()
 }
@@ -117,11 +107,6 @@ mod vehicle;
 use files::{detect_file_entities, detect_money};
 use maps::detect_maps;
 use vehicle::detect_vehicles;
-
-pub(super) fn friendly_name(bytes: &[u8]) -> Option<String> {
-    let blocks = scan_blocks(&decode_bytes(bytes));
-    first_param(&blocks, "friendlyname")
-}
 
 /// Detects all entities and extracts their metadata. `root` is read for marker contents.
 #[must_use]

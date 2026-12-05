@@ -5496,7 +5496,6 @@ version = "0.1.0"
 name = "opts-catalogue"
 version = "0.1.0"
 dependencies = [
- "opts-core",
  "opts-importer",
  "opts-model",
  "opts-types",

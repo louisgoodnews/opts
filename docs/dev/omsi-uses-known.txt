@@ -2,7 +2,7 @@
 # (ADR-0014). The numbers may only fall; regenerate with scripts/omsi_uses.py --write.
 opts-bevy 149
 opts-car-following 0
-opts-catalogue 5
+opts-catalogue 0
 opts-gui 0
 opts-sim 25
 opts-traffic 0

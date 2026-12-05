@@ -12,7 +12,6 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-opts-core = { workspace = true }
 opts-types = { workspace = true }
 opts-model = { workspace = true }
 opts-importer = { workspace = true }

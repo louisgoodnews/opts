@@ -2,6 +2,7 @@
 
 use std::collections::HashSet;
 
+use opts_importer::friendly::friendly_name;
 use opts_importer::scenery::scenery_from_bytes;
 use opts_importer::spline::spline_from_bytes;
 use rayon::prelude::*;
@@ -9,7 +10,7 @@ use rayon::prelude::*;
 use crate::scan::FileRec;
 
 use super::refs::{scenery_refs, spline_refs, FILE_ENTITIES};
-use super::{friendly_name, stem, EntityDraft, Info};
+use super::{stem, EntityDraft, Info};
 
 /// Constructs a basic draft with empty reference list.
 pub(super) fn simple(
