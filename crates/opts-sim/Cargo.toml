@@ -32,5 +32,6 @@ bincode = { workspace = true }
 tracing = { workspace = true }
 
 [dev-dependencies]
+opts-importer = { workspace = true }
 opts-kinematic = { workspace = true }
 serde_json = { workspace = true }
