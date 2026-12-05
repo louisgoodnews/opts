@@ -1,5 +1,6 @@
 //! The bus record: the manifest fields of a vehicle file (`.bus`) that the catalogue and the
-//! importer read: identity, description, mass, cabin, sound and driver camera.
+//! importer read: identity, description, mass, cabin, sound, driver camera, couplings and the
+//! file references (model, paths, cabin, sound, scripts, constants and variable lists).
 
 /// The friendly identity of a vehicle, as the manifest names it.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -35,4 +36,20 @@ pub struct BusRecord {
     pub couple_back: Option<String>,
     /// File name of the unit coupled in front of this vehicle (`[couple_front]`), as written.
     pub couple_front: Option<String>,
+    /// 3D model configuration file (`model.cfg`), as written.
+    pub model_cfg: Option<String>,
+    /// Passenger path network file (`paths.cfg`), as written.
+    pub paths_cfg: Option<String>,
+    /// Passenger cabin layout file (`passengercabin.cfg`), as written.
+    pub passengercabin_cfg: Option<String>,
+    /// AI audio configuration file (`sound_ai.cfg`), as written.
+    pub sound_ai_cfg: Option<String>,
+    /// OMSI bytecode script files (`.osc`), in file order.
+    pub scripts: Vec<String>,
+    /// Constant parameter files, in file order.
+    pub constfiles: Vec<String>,
+    /// Float variable definition files (`.txt` / `.var`), in file order.
+    pub varnamelists: Vec<String>,
+    /// String variable definition files, in file order.
+    pub stringvarnamelists: Vec<String>,
 }
