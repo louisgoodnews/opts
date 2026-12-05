@@ -30,4 +30,6 @@ Chords are `Ctrl+`, `Shift+` and a physical key (`KeyChord`): `F7`, `Shift+F7`, 
 
 ## Not yet moved to the registry
 
-Throttle, brake, steering, the gear keys, the camera keys (1 to 5, 0, Shift+Space), the viewpoint editor (Shift + Tab) and the virtual mirrors (Tab), simulation pause (P), the vehicle menu (Alt), the tram keys (Z, X, C) and Esc: they need several keys per action (axes) and are the next slice of M-0142. They are still in `OPTS_RESERVED_KEYS`, so no vehicle action can take them.
+The Alt vehicle menu, the free-camera keys (W A S D Q E), the virtual mirrors' Tab and the Esc and Enter keys of dialogs stay fixed: they are listed with their reasons in `crates/opts-game/tests/key_registry_audit/fixed_keys.txt`. The audit test there scans the production sources for `KeyCode::` reads and fails on any read that is neither a registry table nor listed. Moving a fixed key means removing its line (or the key from it) in the same change; the audit fails on a stale line.
+
+Bus driving (throttle, brake, steering, gears), the camera keys, the viewpoint editor and pause (P) are registry actions since `c488b3fc`. Two keys per pedal are two actions; the viewpoint editor's scope switch is Ctrl+M, because plain M is the engine start.

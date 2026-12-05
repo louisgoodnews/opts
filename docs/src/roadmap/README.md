@@ -302,7 +302,7 @@ Note: **🎓 Tutorials & Examples**
   - [x] In-game settings dialog for graphics preferences: delivered by the settings page of M-0063 (2026-10-12); audio volume appears with M-0027.
   - [ ] Input rebinding (M-0035): the *Controls* page shows it as "Feature not available yet!"; the keyboard part moved to [M-0142](phase-7/M-0142.md).
 - [~] **🖱️ Driving with the Mouse** — [M-0143](phase-7/M-0143.md) — first slice 2026-10-20 (cursor height pedals, width steering, wheel press switches, right click frees the mouse)
-- [~] **⌨️ Rebind Every Key** — [M-0142](phase-7/M-0142.md) — first slice 2026-10-20 (one registry of built-in actions, hints follow the binding, reset); rail keys and per-vehicle-kind layouts 2026-10-22 (26 actions); road driving, gears, cameras, pause still fixed
+- [~] **⌨️ Rebind Every Key** — [M-0142](phase-7/M-0142.md) — first slice 2026-10-20 (one registry of built-in actions, hints follow the binding, reset); rail keys and per-vehicle-kind layouts 2026-10-22 (26 actions); bus driving keys, cameras, viewpoint editor and pause in the registry 2026-12-05 (`c488b3fc`); Alt menu and free-camera keys still fixed
 - [ ] **🏁 Milestone Release** — [M-0036](phase-7/README.md)
   - [ ] Publish `v0.1.0-alpha` public release milestone on GitHub Releases (M-0036).
 
