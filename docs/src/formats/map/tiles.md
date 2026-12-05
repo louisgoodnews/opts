@@ -414,7 +414,7 @@ attachments have at least one blank string value; no record has a blank fixed fi
   footpaths of `opts-sim` negate the offset only (they are mostly two-way) ❓.
 - **Lane geometry of splines** follows the mesh: a spline's lanes arc for every radius (no
   "straight" cut-off; `-999.99` is the straight marker of `.sco` `[path]` records only), and
-  their height follows the `[spline_h]` Hermite ramp below (`spline_height_offset` (`crates/opts-omsi-map/src/formats/map/tile/spline.rs`),
+  their height follows the `[spline_h]` Hermite ramp below (`spline_height_offset` (`crates/opts-types/src/height.rs`, re-exported by `crates/opts-omsi-map/src/formats/map/tile/spline.rs`),
   shared by the mesh, footpaths and AI lanes).
 - An `[object]` whose `.sco` carries `[absheight]` stores an **absolute** elevation in its z
   field; all other objects store z relative to the terrain under them. Evidence: on X10 Berlin,

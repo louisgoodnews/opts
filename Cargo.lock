@@ -6367,9 +6367,9 @@ version = "0.1.0"
 dependencies = [
  "glam",
  "opts-car-following",
- "opts-core",
  "opts-signals",
  "opts-traffic-density",
+ "opts-types",
  "thiserror 1.0.69",
 ]
 

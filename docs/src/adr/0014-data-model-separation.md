@@ -141,3 +141,13 @@ The workspace now has 18 crates; the crate graph is in [crate-graph](../architec
 * **Behaviour is unchanged:** the corpus tests of the whole installation (`OMSI_PATH`) give the same results in `opts-omsi` as they did in `opts-core`; no parser file changed except the import paths and the one trait implementation.
 * **The ratchet** (`scripts/omsi_uses.py`, step of `local-ci.sh` and `local-ci.ps1`) starts at the numbers of the audit, counted as **uses** (occurrences; a first version counted files and a refactoring that moved tests into their own files raised it without any new reach into OMSI): `opts-bevy` 130, `opts-sim` 31, `opts-traffic` 14, `opts-catalogue` 5, `opts-gui` 0. The 55, 20, 7 and 1 files of the audit are the files that hold these uses. Only `opts-game` (the composition root), `opts-benchmark` and `opts-tools` are not counted.
 * **Not done, by design:** no engine crate uses `opts-model` yet, and `opts-game` does not use `opts-importer`; migrating the consumers (suggested order: `weather`, `humans`, `map`, `scenery`, `vehicles`, `o3d`/`x`, then the script seam) is the follow-up of this phase.
+
+---
+
+## 🔁 Amendment (2026-12-05, decision 0055)
+
+"`opts-omsi` is a leaf adapter" still holds, but engine crates may now also take **plain inputs**
+instead of OMSI types. Pure geometry that the engine and the readers share lives in `opts-types`
+(first case: `spline_height_offset`, slice S1 of [M-0179](../roadmap/phase-13/M-0179.md)). The
+composition root (`opts-world-load`) converts OMSI data into the engine's own input structs, so the
+engine crate's public API carries no OMSI type ([decision 0055](../../decisions/0055-native-input-boundary-for-traffic-and-sim.md)).

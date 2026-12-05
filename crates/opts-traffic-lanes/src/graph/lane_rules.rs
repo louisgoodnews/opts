@@ -45,7 +45,7 @@ impl LaneRules {
 /// Height profile along a lane: start height and the gradients (rise over run) at both ends.
 /// Between them the gradient changes linearly (`[spline]` records:
 /// `rise = length · (g0 + g1) / 2`) or, when `rise` is given (`[spline_h]`), the height follows
-/// the cubic Hermite ramp of the road mesh (`opts_core::formats::map::spline_height_offset`,
+/// the cubic Hermite ramp of the road mesh (`opts_types::spline_height_offset`,
 /// `docs/src/formats/map/tiles.md`).
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Elevation {
@@ -67,13 +67,7 @@ impl Elevation {
             return self.z0;
         }
         self.z0
-            + opts_core::formats::map::spline_height_offset(
-                self.grad_start,
-                self.grad_end,
-                self.rise,
-                s,
-                length,
-            )
+            + opts_types::spline_height_offset(self.grad_start, self.grad_end, self.rise, s, length)
     }
 
     /// The same profile walked backwards.
