@@ -36,7 +36,7 @@ Planned 2026-12-05 under GitHub issue #6. Nothing in these milestones has starte
 | [M-0177](M-0177.md) | `opts-bevy` | 136 | 136 |
 | [M-0178](M-0178.md) | `opts-sim` | 25 | 31 (can be lowered) |
 | [M-0179](M-0179.md) | `opts-traffic` (+ `opts-traffic-lanes`: 0) | 0 (+0) | 0 (done; `opts-traffic-lanes` 0 since S1) |
-| [M-0180](M-0180.md) | `opts-catalogue` | 5 (ratchet; grep: 19 names; 0 `opts_omsi_reader` lines after S6) | 5 |
+| [M-0180](M-0180.md) | `opts-catalogue` | 0 (done in S7, 3f45b1db) | 0 |
 
 `opts-gui` and `opts-car-following` count 0 and need no milestone. The order is free, but `opts-catalogue` is the smallest and a good first trial of the pattern. When all four are done, the `opts-core` re-exports (`crates/opts-core/src/lib.rs`) and the `opts-core` dependency of the engine crates can be removed; that final step has no milestone yet.
 
@@ -59,6 +59,6 @@ The Phase 13 numbers in ROADMAP.md (bevy 130, traffic 14) were stale; the script
 ## Open points for the migration
 
 1. Lower the `opts-sim` (31 to 25) and `opts-traffic-lanes` (3 to 2) ratchets with `--write` in the first change that touches those crates; the other crates stay at their numbers until their milestone.
-2. `opts-bevy` (`crates/opts-bevy/Cargo.toml:18`) and `opts-catalogue` (`crates/opts-catalogue/Cargo.toml:16`) depend directly on `opts-omsi-reader`, a legacy OMSI reader crate. It is not `opts-omsi` by name, so the rule in CONTRIBUTING (section 9, "must never depend on `opts-omsi`") is not broken on the letter, but the spirit is: the project lead must decide whether these reads move behind `opts-importer` or whether `opts-omsi-reader` is allowed. Decide in M-0177 and M-0180.
+2. `opts-bevy` (`crates/opts-bevy/Cargo.toml:18`) depends directly on `opts-omsi-reader`, a legacy OMSI reader crate (`opts-catalogue` has not depended on it since M-0180 S7). It is not `opts-omsi` by name, so the rule in CONTRIBUTING (section 9, "must never depend on `opts-omsi`") is not broken on the letter, but the spirit is: the project lead must decide whether these reads move behind `opts-importer` or whether `opts-omsi-reader` is allowed. Decide in M-0177 and M-0180.
 3. The rule is checked by the count only: `scripts/omsi_uses.py` counts uses, not Cargo edges. A direct Cargo dependency on `opts-omsi` in an engine crate would pass the ratchet and must be caught by review, or by a new check (not part of this plan).
 
