@@ -475,7 +475,7 @@ Note: **🎓 Tutorials & Examples**
   - [ ] Replace `opts_core` OMSI imports in `opts-sim`; lower the ratchet from 31.
 - [x] **🧭 Migrate `opts-traffic` and `opts-traffic-lanes` off the `opts-core` OMSI facade** — [M-0179](phase-13/M-0179.md) — ✅ done 2026-12-05 (issue #6): S1 (`94e1daea`), S2 (`95b0ad25`) and S3 (`33392c2d`) done; opts-traffic 0 uses, opts-traffic-lanes 0
   - [x] Replace `opts_core` OMSI imports in both crates; ratchet lowered to 0 and 0.
-- [~] **🧭 Migrate `opts-catalogue` off the `opts-core` OMSI facade** — [M-0180](phase-13/M-0180.md) — 🚧 In progress (decision 0056, option B, medium): S1 native records and ADR done (4a291bbf); S2 importer scan functions done (be1b9f41); S6 path helpers done (1f5bf4f0)
+- [~] **🧭 Migrate `opts-catalogue` off the `opts-core` OMSI facade** — [M-0180](phase-13/M-0180.md) — 🚧 In progress (decision 0056, option B, medium): S1 native records and ADR done (4a291bbf); S2 importer scan functions done (be1b9f41); S3 scenery and spline read importer records (e396d56a); S6 path helpers done (1f5bf4f0)
   - [ ] Replace `opts_core` OMSI imports in `opts-catalogue`; the smallest consumer, a trial of the pattern.
 
 ---
