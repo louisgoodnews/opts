@@ -1,14 +1,19 @@
 //! Map entity detection from `global.cfg` and `ailists.cfg`.
 
+use opts_importer::map::{ailist_vehicles, map_from_bytes};
+use opts_model::MapRecord;
 use rayon::prelude::*;
 
 use crate::scan::FileRec;
 
-use super::{decode_bytes, norm, under, EntityDraft, Info, MapManifest};
+use super::{norm, under, EntityDraft, Info};
 
-/// Extracts display metadata and name from an optional map manifest.
-fn extract_map_info(manifest: Option<&MapManifest>, folder: &str) -> (String, Info) {
-    if let Some(m) = manifest {
+/// Vehicle references of a map: `(role, raw reference, candidate paths)`.
+type Refs = Vec<(&'static str, String, Vec<String>)>;
+
+/// Extracts display metadata and name from an optional map record.
+fn extract_map_info(record: Option<&MapRecord>, folder: &str) -> (String, Info) {
+    if let Some(m) = record {
         let mut eps: Vec<String> = Vec::new();
         for e in &m.entry_points {
             if !eps.contains(&e.name) {
@@ -26,7 +31,7 @@ fn extract_map_info(manifest: Option<&MapManifest>, folder: &str) -> (String, In
             Info::Map {
                 friendly_name: display_name,
                 description: m.description.join("\n"),
-                tile_count: i64::try_from(m.tiles.len()).unwrap_or(0),
+                tile_count: i64::try_from(m.tile_count).unwrap_or(0),
                 standard_depot: m.standard_depot.clone().unwrap_or_default(),
                 years: m
                     .years
@@ -50,19 +55,29 @@ fn extract_map_info(manifest: Option<&MapManifest>, folder: &str) -> (String, In
     }
 }
 
-/// Parses vehicle references from `ailists.cfg`.
-fn extract_ailist_refs(bytes: Option<Vec<u8>>) -> Vec<(&'static str, String, Vec<String>)> {
-    let mut refs = Vec::new();
-    if let Some(b) = bytes {
-        for line in decode_bytes(&b).lines() {
-            let first = line.split('\t').next().unwrap_or("").trim();
-            let l = first.to_lowercase();
-            if l.ends_with(".bus") || l.ends_with(".ovh") {
-                refs.push(("ai_vehicle", first.to_string(), vec![norm(first)]));
-            }
-        }
-    }
-    refs
+/// Turns the vehicle files of a map into references, in order, with the catalogue's normalised
+/// candidate path. Duplicates are kept, as the record has them.
+fn ailist_refs(vehicles: &[String]) -> Refs {
+    vehicles
+        .iter()
+        .map(|v| ("ai_vehicle", v.clone(), vec![norm(v)]))
+        .collect()
+}
+
+/// Builds the map info and the vehicle references of one map folder. A `global.cfg` that does not
+/// parse leaves the folder name as the only metadata, and its `ailists.cfg` vehicles still count.
+fn map_draft_parts(
+    global: Option<&[u8]>,
+    ailists: Option<&[u8]>,
+    folder: &str,
+) -> (String, Info, Refs) {
+    let record = global.and_then(|b| map_from_bytes(b, ailists).ok());
+    let (name, info) = extract_map_info(record.as_ref(), folder);
+    let vehicles = match &record {
+        Some(r) => r.ailist_vehicles.clone(),
+        None => ailists.map(ailist_vehicles).unwrap_or_default(),
+    };
+    (name, info, ailist_refs(&vehicles))
 }
 
 /// Detects map entities from `global.cfg` marker files.
@@ -83,9 +98,10 @@ pub(super) fn detect_maps(
         .par_iter()
         .map(|f| {
             let folder = f.dir.rsplit('/').next().unwrap_or("").to_string();
-            let manifest = read(&f.rel_path).and_then(|b| MapManifest::parse(&b).ok());
-            let (name, info) = extract_map_info(manifest.as_ref(), &folder);
-            let refs = extract_ailist_refs(read(&under(&f.dir, "ailists.cfg")));
+            let global = read(&f.rel_path);
+            let ailists = read(&under(&f.dir, "ailists.cfg"));
+            let (name, info, refs) =
+                map_draft_parts(global.as_deref(), ailists.as_deref(), &folder);
             EntityDraft {
                 category: "map",
                 mode: "folder",
@@ -102,3 +118,7 @@ pub(super) fn detect_maps(
         })
         .collect()
 }
+
+#[cfg(test)]
+#[path = "maps_tests.rs"]
+mod tests;
