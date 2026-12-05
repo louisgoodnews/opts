@@ -1,0 +1,24 @@
+# ISS-143: Visual check: scenery facade with glass windows at street level, with and without AO
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
+| **Status** | open, 2026-12-04 |
+
+## Problem
+
+The glass copies on scenery objects (ISS-140) have no visual check. A building with glass windows, seen from the street.
+
+## Story 3.1: the view
+
+- [ ] Find a building facade with glass windows near the bus route (the map's scenery objects). Verified by: a screenshot with the windows in view.
+- [ ] Compare AO on and off on the window crop. Verified by: the numbers in the issue.
+
+## Story 3.2: sign-off
+
+- [ ] The owner's look before closing. Verified by: the owner's answer.
+
+## Done when
+
+- All stories above are checked, the owner has looked, and the gates pass.
