@@ -87,7 +87,5 @@ glam = { workspace = true }
 [dev-dependencies]
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 tempfile = "3"
-# The physics bench builds its vehicles from plain inputs (M-0178 S3).
-opts-importer = { workspace = true }
 # M-0058 phase A: the BC encoder measured by `examples/dxt_mips.rs`.
 texpresso = "2.0"
