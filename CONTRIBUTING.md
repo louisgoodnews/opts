@@ -49,7 +49,7 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
 | Crate | Layer | Purpose | Dependencies Allowed |
 | :--- | :---: | :--- | :--- |
 | `opts-logging` | L0 | Structured logging, non-blocking writers, subsystem routing, panic hook. | Zero internal OPTS dependencies |
-| `opts-types` | L1 | Shared geometry and tile-grid types used by both the legacy readers and the native model. No file formats. | `glam` |
+| `opts-types` | L1 | Shared geometry, tile-grid and install-relative path rules used by both the legacy readers and the native model. No file formats. | `glam`, `tracing` |
 | `opts-l10n` | L1 | Localisation without the engine: Fluent-subset parser, language packs, checks. | `serde_json`, `directories` |
 | `opts-omsi` | L1 | **Leaf adapter**: the legacy OMSI readers and the OMSI-shaped data they fill. Zero Bevy, zero file I/O. | `opts-types`, `serde`, `glam`, `thiserror`, `image`, `tracing` |
 | `opts-model` | L1 | The native content model and its TOML form. Knows nothing of OMSI. | `opts-types`, `serde`, `toml`, `thiserror` |
@@ -57,7 +57,7 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
 | `opts-core` | L1 | **Temporary facade** re-exporting `opts-omsi` and `opts-l10n` at the old paths. No code of its own; do not add any. | `opts-omsi`, `opts-l10n` |
 | `opts-sim` | L2 | Engine-agnostic vehicle simulation logic, kinematics, drivetrain, script VM. Zero Bevy. | `opts-core` (facade, ratcheted), `petgraph`, `rayon`, `opts-logging` |
 | `opts-traffic` | L2 | AI road traffic, lane graph from OMSI paths, car following, conflict zones. Zero Bevy. | `opts-core`, `opts-logging`, `glam`, `petgraph` |
-| `opts-catalogue` | L2 | Scans local OMSI directories into a searchable asset catalogue. Zero Bevy. | `opts-core`, `opts-logging`, `rusqlite` |
+| `opts-catalogue` | L2 | Scans local OMSI directories into a searchable asset catalogue. Zero Bevy. | `opts-core`, `opts-model`, `opts-types`, `opts-logging`, `rusqlite` |
 | `opts-hardware` | L2 | Privacy-respecting hardware capability detection and preset defaults. Zero Bevy. | `opts-logging` |
 | `opts-gui` | L2 | Material Design 3 GUI widget library, design tokens, layout primitives. | `bevy`, `opts-core`, `opts-logging` |
 | `opts-bevy` | L2/L3 | Bevy plugin, 3D asset loaders, coordinates, ECS vehicle physics bridge, control server. | `opts-core`, `opts-sim`, `opts-traffic`, `bevy`, `image`, `ddsfile`, `opts-logging` |

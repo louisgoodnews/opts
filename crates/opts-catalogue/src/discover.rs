@@ -1,7 +1,8 @@
 //! The scan that discovers maps and vehicles.
 
-use super::relocation::{best_candidate, normalize};
+use super::relocation::best_candidate;
 use super::*;
+use opts_types::path::normalize;
 
 mod entities;
 mod insert;

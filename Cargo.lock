@@ -5498,7 +5498,7 @@ version = "0.1.0"
 dependencies = [
  "opts-core",
  "opts-model",
- "opts-omsi-reader",
+ "opts-types",
  "rayon",
  "rusqlite",
  "thiserror 1.0.69",
@@ -5985,6 +5985,7 @@ dependencies = [
 name = "opts-omsi-reader"
 version = "0.1.0"
 dependencies = [
+ "opts-types",
  "thiserror 1.0.69",
  "tracing",
  "tracing-subscriber",
@@ -6400,6 +6401,7 @@ name = "opts-types"
 version = "0.1.0"
 dependencies = [
  "glam",
+ "tracing",
 ]
 
 [[package]]
