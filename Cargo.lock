@@ -5632,6 +5632,7 @@ dependencies = [
  "opts-hardware",
  "opts-hud-keys",
  "opts-hud-widgets",
+ "opts-importer",
  "opts-l10n",
  "opts-load-problem",
  "opts-logging",

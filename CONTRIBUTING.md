@@ -61,7 +61,7 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
 | `opts-hardware` | L2 | Privacy-respecting hardware capability detection and preset defaults. Zero Bevy. | `opts-logging` |
 | `opts-gui` | L2 | Material Design 3 GUI widget library, design tokens, layout primitives. | `bevy`, `opts-core`, `opts-logging` |
 | `opts-bevy` | L2/L3 | Bevy plugin, 3D asset loaders, coordinates, ECS vehicle physics bridge, control server. | `opts-core`, `opts-importer`, `opts-sim`, `opts-traffic`, `bevy`, `image`, `ddsfile`, `opts-logging` |
-| `opts-game` | L3 | The main interactive simulator executable that ties everything together. | `opts-core`, `opts-sim`, `opts-bevy`, `opts-gui`, `opts-catalogue`, `opts-traffic`, `opts-logging`, `bevy` |
+| `opts-game` | L3 | The main interactive simulator executable that ties everything together. | `opts-core`, `opts-importer` (dev only), `opts-sim`, `opts-bevy`, `opts-gui`, `opts-catalogue`, `opts-traffic`, `opts-logging`, `bevy` |
 | `opts-cli` | L3 | Command-line client for remote controlling a running simulator via JSON-RPC. | `opts-logging`, `clap`, `serde_json` |
 | `opts-tools` | L3 | Developer CLI utilities: asset validation (`opts inspect`), metrics, and localization. | `opts-core`, `opts-logging`, `clap`, `anyhow` |
 | `opts-benchmark` | L3 | Performance profiling harness and off-screen scenery object verification. | `opts-core`, `opts-bevy`, `opts-sim`, `opts-logging` |

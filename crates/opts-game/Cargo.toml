@@ -98,6 +98,8 @@ stream-trace = ["opts-bevy/stream-trace", "opts-logging/stream-trace"]
 [dev-dependencies]
 # Test helpers of opts-gui (`testing` module); not in production builds.
 opts-gui = { workspace = true, features = ["test-support"] }
+# Plain vehicle inputs of the S3 test fixtures (tests/dynamics_protocol_tests.rs).
+opts-importer = { workspace = true }
 # Add test-specific dependencies here
 
 # Integration tests that use the fixtures of `test-support` (run with --features test-support).
