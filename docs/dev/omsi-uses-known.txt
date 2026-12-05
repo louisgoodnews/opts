@@ -8,4 +8,4 @@ opts-gui 0
 opts-sim 31
 # 2026-12-02: raised by owner decision, same reason as above.
 opts-traffic 15
-opts-traffic-lanes 3
+opts-traffic-lanes 0
