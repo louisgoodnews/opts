@@ -52,4 +52,13 @@ pub struct BusRecord {
     pub varnamelists: Vec<String>,
     /// String variable definition files, in file order.
     pub stringvarnamelists: Vec<String>,
+    /// First `[type]` parameter as written, trimmed; the first block wins and the keyword
+    /// matches ignoring ASCII case. Empty counts as absent.
+    pub vehicle_type_raw: Option<String>,
+    /// First `[couple_back]` file name as written (first block wins, keyword ignoring case).
+    pub couple_back_raw: Option<String>,
+    /// First `[couple_front]` file name as written (first block wins, keyword ignoring case).
+    pub couple_front_raw: Option<String>,
+    /// Whether any `[scriptshare]` block is present (keyword matched ignoring ASCII case).
+    pub script_share_block: bool,
 }

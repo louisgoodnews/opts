@@ -8,7 +8,6 @@ use std::fs;
 use std::path::Path;
 
 use opts_core::formats::text::{decode_bytes, scan_blocks};
-use opts_core::formats::vehicles::BusManifest;
 use rayon::prelude::*;
 
 use crate::scan::{DirRec, FileRec};

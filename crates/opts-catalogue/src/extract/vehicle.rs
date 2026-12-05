@@ -3,6 +3,8 @@
 use super::*;
 
 mod analysis;
+#[cfg(test)]
+mod analysis_tests;
 mod detect;
 mod names;
 

@@ -1,6 +1,7 @@
 //! Detection of vehicles in a scan and building their drafts.
 
 use super::*;
+use opts_importer::bus::bus_from_bytes;
 
 pub(in crate::extract) fn detect_vehicles(
     files: &[FileRec],
@@ -19,10 +20,9 @@ pub(in crate::extract) fn detect_vehicles(
     let analysed: Vec<(&FileRec, VehicleFacts)> = vehicle_files
         .par_iter()
         .map(|f| {
-            let facts = read(&f.rel_path).map_or_else(
-                || analyze_vehicle(&[], &stem(&f.name)),
-                |b| analyze_vehicle(&b, &stem(&f.name)),
-            );
+            let bytes = read(&f.rel_path).unwrap_or_default();
+            let bus = bus_from_bytes(&bytes).unwrap_or_default();
+            let facts = analyze_vehicle(&bus, &stem(&f.name));
             (*f, facts)
         })
         .collect();

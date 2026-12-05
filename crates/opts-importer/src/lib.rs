@@ -10,6 +10,7 @@
 #![deny(unsafe_code)]
 
 pub mod bus;
+pub mod cabin;
 pub mod map;
 pub mod scenery;
 pub mod spline;

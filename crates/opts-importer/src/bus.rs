@@ -7,6 +7,8 @@ use opts_omsi::formats::vehicles::BusManifest;
 
 use crate::ScanError;
 
+mod raw;
+
 /// Decodes the bytes of a `.bus` file and parses them into a [`BusRecord`].
 ///
 /// # Errors
@@ -14,7 +16,9 @@ use crate::ScanError;
 pub fn bus_from_bytes(bytes: &[u8]) -> Result<BusRecord, ScanError> {
     let text = decode_bytes(bytes);
     let manifest = BusManifest::parse(&text).map_err(|e| ScanError(e.to_string()))?;
-    Ok(bus_from_manifest(&manifest))
+    let mut record = bus_from_manifest(&manifest);
+    raw::apply_first_blocks(&text, &mut record);
+    Ok(record)
 }
 
 /// Converts a parsed manifest into its native record.
@@ -43,6 +47,7 @@ pub fn bus_from_manifest(m: &BusManifest) -> BusRecord {
         constfiles: m.constfiles.clone(),
         varnamelists: m.varnamelists.clone(),
         stringvarnamelists: m.stringvarnamelists.clone(),
+        ..BusRecord::default()
     }
 }
 
