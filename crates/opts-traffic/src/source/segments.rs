@@ -2,13 +2,14 @@
 
 use glam::DVec2;
 
-use super::{rules_for, MapTile, PathSource, RuleOwner, ScoPath};
+use super::{rules_for, PathSource};
 use crate::agent::Blinker;
 use crate::geometry::{PathGeometry, SCO_STRAIGHT_RADIUS};
 use crate::graph::{Direction, Elevation, LaneKind, LaneSegment};
+use crate::input::{RuleOwner, ScoPathInput, TileInput};
 
 fn spline_segments(
-    tile: &MapTile,
+    tile: &TileInput,
     origin: DVec2,
     source: &mut impl PathSource,
 ) -> Vec<LaneSegment> {
@@ -53,7 +54,7 @@ fn spline_segments(
                     z0: f64::from(s.position.z) + f64::from(p.offset_z),
                     grad_start: f64::from(s.gradient_start) * scale,
                     grad_end: f64::from(s.gradient_end) * scale,
-                    rise: s.explicit_rise().map(f64::from),
+                    rise: s.rise.map(f64::from),
                 },
                 signal: None,
                 junction: false,
@@ -66,7 +67,7 @@ fn spline_segments(
 }
 
 fn object_segments(
-    tile: &MapTile,
+    tile: &TileInput,
     origin: DVec2,
     source: &mut impl PathSource,
 ) -> Vec<LaneSegment> {
@@ -74,7 +75,7 @@ fn object_segments(
     for (oi, o) in tile.objects.iter().enumerate() {
         if source
             .sco_paths(&o.sco_file)
-            .is_none_or(<[ScoPath]>::is_empty)
+            .is_none_or(<[ScoPathInput]>::is_empty)
         {
             continue;
         }
@@ -138,7 +139,7 @@ fn object_segments(
 /// Pedestrian and rail paths are included (see [`LaneKind`]); filter by kind when building a
 /// road-only graph.
 pub fn segments_from_tile(
-    tile: &MapTile,
+    tile: &TileInput,
     origin: DVec2,
     source: &mut impl PathSource,
 ) -> Vec<LaneSegment> {

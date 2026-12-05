@@ -18,7 +18,7 @@ use bevy::math::DVec2;
 use bevy::prelude::*;
 use opts_bevy::OmsiInstall;
 use opts_core::formats::map::MapTile;
-use opts_core::formats::scenery::{SceneryObject, ScoPath, SplinePath, SplineProfile};
+use opts_core::formats::scenery::{SceneryObject, SplineProfile};
 use opts_traffic::{segments_from_tile, LaneKind, PathSource};
 
 use crate::hud::minimap::{may_touch, MapRoad};

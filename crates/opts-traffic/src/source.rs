@@ -16,12 +16,13 @@
 //! into the helpers' paths (`docs/src/formats/map/tiles.md`).
 
 use glam::DVec2;
-use opts_core::formats::map::{
-    MapObjectInstance, MapTile, MapTrafficRule, RuleKind, RuleOwner, TileGrid,
-};
-use opts_core::formats::scenery::{ScoPath, ScoTrafficLightGroup, SplinePath};
+use opts_core::formats::map::TileGrid;
 
 use crate::graph::LaneRules;
+use crate::input::{
+    LightGroupInput, ObjectInput, RuleInput, RuleKind, RuleOwner, ScoPathInput, SplinePathInput,
+    TileInput,
+};
 use crate::signals::{SignalKey, SignalProgram};
 
 /// World origin of tile `(x, y)` on the map's tile grid, relative to tile `(0, 0)` (on a 300 m
@@ -34,17 +35,17 @@ pub fn tile_origin(grid: &TileGrid, x: i32, y: i32) -> DVec2 {
 /// Lookup of parsed path data by the file name written in the tile.
 pub trait PathSource {
     /// The `[path]` records of a `.sli` profile; `None` when the file is unknown or unreadable.
-    fn sli_paths(&mut self, sli_file: &str) -> Option<&[SplinePath]>;
+    fn sli_paths(&mut self, sli_file: &str) -> Option<&[SplinePathInput]>;
     /// The `[path]` records of a `.sco`; `None` when the file is unknown or unreadable.
-    fn sco_paths(&mut self, sco_file: &str) -> Option<&[ScoPath]>;
+    fn sco_paths(&mut self, sco_file: &str) -> Option<&[ScoPathInput]>;
     /// Height of the object's origin in metres. The default is the position's `z` as written in
     /// the tile; hosts add the terrain height for objects that are not stored at absolute height
     /// (`[absheight]`, crossings with spline helpers).
-    fn object_base_height(&mut self, object: &MapObjectInstance) -> f64 {
+    fn object_base_height(&mut self, object: &ObjectInput) -> f64 {
         f64::from(object.position.z)
     }
     /// The light programs of a `.sco` (`None` when the file is unknown).
-    fn sco_lights(&mut self, _sco_file: &str) -> Option<&[ScoTrafficLightGroup]> {
+    fn sco_lights(&mut self, _sco_file: &str) -> Option<&[LightGroupInput]> {
         None
     }
 }
@@ -52,7 +53,7 @@ pub trait PathSource {
 /// The light programs of every object of `tile`, keyed like [`crate::graph::LaneSegment::signal`]: the object's
 /// `id_code` and the program's index in declaration order across its groups.
 pub fn signals_from_tile(
-    tile: &MapTile,
+    tile: &TileInput,
     source: &mut impl PathSource,
 ) -> Vec<(SignalKey, SignalProgram)> {
     let mut out = Vec::new();
@@ -60,11 +61,9 @@ pub fn signals_from_tile(
         let Some(groups) = source.sco_lights(&o.sco_file) else {
             continue;
         };
-        let programs = groups.iter().flat_map(|g| {
-            g.programs
-                .iter()
-                .map(move |p| (f64::from(g.period_sec()), p))
-        });
+        let programs = groups
+            .iter()
+            .flat_map(|g| g.programs.iter().map(move |p| (f64::from(g.period_sec), p)));
         for (i, (period, p)) in programs.enumerate() {
             let phases = p
                 .phases
@@ -85,11 +84,7 @@ pub const NO_LIMIT_KMH: f64 = 200.0;
 
 /// Folds the rules that address path `path_index` of `owner` into a speed limit (m/s) and the
 /// other lane rules.
-fn rules_for(
-    rules: &[MapTrafficRule],
-    owner: RuleOwner,
-    path_index: usize,
-) -> (Option<f64>, LaneRules) {
+fn rules_for(rules: &[RuleInput], owner: RuleOwner, path_index: usize) -> (Option<f64>, LaneRules) {
     let mut speed = None;
     let mut out = LaneRules::default();
     for r in rules
@@ -97,7 +92,7 @@ fn rules_for(
         .filter(|r| r.owner == Some(owner) && r.path_index == path_index)
     {
         let value = f64::from(r.value);
-        match r.kind() {
+        match r.kind {
             // km/h in the file; `0` would stop all traffic, so it counts as "no limit" ❓, and so
             // do 200 km/h and more (the editor's "no limit" is 250, Q-AK-02).
             Some(RuleKind::SpeedLimit) if value > 0.0 && value < NO_LIMIT_KMH => {

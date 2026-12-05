@@ -3,6 +3,10 @@
 use glam::DVec2;
 use opts_core::formats::timetable::{StnLink, StnLinkEntry, Timetables, TtStation, TtTrip};
 use opts_traffic::course::{course_from_trip, CourseGap, CourseLane};
+
+#[path = "support/omsi_trip.rs"]
+mod omsi_trip;
+use omsi_trip::{trip_input, OmsiTables};
 use opts_traffic::{ConnectParams, LaneGraph, LaneKind, LaneSegment};
 
 fn entry(id: u32, b: i32, c: i32) -> StnLinkEntry {
@@ -54,7 +58,7 @@ fn type2_trip_takes_each_link_in_order() {
         link(1, 2, vec![entry(50, 0, 0), entry(51, 0, 1)]),
         link(2, 3, vec![entry(52, 1, 2)]),
     ]);
-    let draft = course_from_trip(&tt, &trip(&[1, 2, 3]));
+    let draft = course_from_trip(&OmsiTables(&tt), &trip_input(&trip(&[1, 2, 3])));
     assert_eq!(
         draft.lanes,
         vec![cl(50, 0, false), cl(51, 1, false), cl(52, 2, true)]
@@ -67,7 +71,7 @@ fn type2_trip_takes_each_link_in_order() {
 fn a_link_stored_the_other_way_is_walked_backwards() {
     let tt =
         Timetables::default().with_links(vec![link(2, 1, vec![entry(60, 0, 0), entry(61, 0, 1)])]);
-    let draft = course_from_trip(&tt, &trip(&[1, 2]));
+    let draft = course_from_trip(&OmsiTables(&tt), &trip_input(&trip(&[1, 2])));
     // Reverse order, each piece travelled against its direction.
     assert_eq!(draft.lanes, vec![cl(61, 1, true), cl(60, 0, true)]);
 }
@@ -75,7 +79,7 @@ fn a_link_stored_the_other_way_is_walked_backwards() {
 #[test]
 fn a_missing_link_is_reported_not_skipped_silently() {
     let tt = Timetables::default().with_links(vec![link(1, 2, vec![entry(50, 0, 0)])]);
-    let draft = course_from_trip(&tt, &trip(&[1, 2, 9]));
+    let draft = course_from_trip(&OmsiTables(&tt), &trip_input(&trip(&[1, 2, 9])));
     assert_eq!(draft.lanes, vec![cl(50, 0, false)]);
     assert_eq!(draft.gaps, vec![CourseGap::MissingLink { from: 2, to: 9 }]);
 }

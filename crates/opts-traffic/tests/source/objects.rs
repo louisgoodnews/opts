@@ -2,6 +2,7 @@
 
 use super::*;
 use opts_traffic::agent::Blinker;
+use opts_traffic::input::ScoPathInput;
 
 #[test]
 fn object_paths_read_the_straight_marker_and_arc_otherwise() {
@@ -25,7 +26,7 @@ fn object_paths_read_the_straight_marker_and_arc_otherwise() {
         sli: Vec::new(),
         sco: vec![sco_path(0.0, 0.0), bend],
     };
-    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
     assert!(segs[0].geometry.is_straight(), "-999.99 is straight");
     assert!(
         segs[1].geometry.is_straight(),
@@ -49,7 +50,7 @@ fn path_parameter_12_gives_the_indicator() {
         objects: vec![object],
         ..MapTile::default()
     };
-    let path = |extra| ScoPath {
+    let path = |extra| ScoPathInput {
         extra,
         ..sco_path(0.0, 0.0)
     };
@@ -60,7 +61,7 @@ fn path_parameter_12_gives_the_indicator() {
             .map(path)
             .collect(),
     };
-    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
     let got: Vec<_> = segs.iter().map(|s| s.indicator).collect();
     assert_eq!(
         got,
@@ -84,5 +85,5 @@ fn non_positive_lengths_are_skipped() {
         sli: vec![spline_path(0.0, 0)],
         sco: Vec::new(),
     };
-    assert!(segments_from_tile(&tile, DVec2::ZERO, &mut src).is_empty());
+    assert!(segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src).is_empty());
 }

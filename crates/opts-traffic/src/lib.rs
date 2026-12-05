@@ -28,6 +28,7 @@
 
 pub mod agent;
 pub mod course;
+pub mod input;
 pub mod lanechange;
 pub mod obstacles;
 pub mod rightofway;

@@ -7,9 +7,9 @@
 //! [`CourseLane`] keeps the three values; nothing is guessed beyond that mapping, and the corpus
 //! check (milestone M-0105, step 1) decides whether it holds.
 
-use opts_core::formats::timetable::{StnLinkEntry, Timetables, TtTrackEntry, TtTrip};
-
 use opts_traffic_lanes::graph::CourseLane;
+
+use crate::input::{LinkEntry, TrackEntry, TripInput, TripTables};
 
 /// Something in a trip that could not be turned into course lanes.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -45,7 +45,7 @@ pub struct CourseDraft {
 /// consecutive pair of stations; a link stored the other way round is walked backwards. A Type 1
 /// trip (its `[station]` records are legacy) takes the entries of its `.ttr` track file.
 #[must_use]
-pub fn course_from_trip(timetables: &Timetables, trip: &TtTrip) -> CourseDraft {
+pub fn course_from_trip(timetables: &impl TripTables, trip: &TripInput) -> CourseDraft {
     let mut draft = CourseDraft::default();
     let rail = trip.stations.iter().any(|s| s.legacy);
     if rail {
@@ -92,7 +92,7 @@ pub fn course_from_trip(timetables: &Timetables, trip: &TtTrip) -> CourseDraft {
 
 /// A `[StnLink_entry]` as a course path. The second value `1` is taken as travel against the
 /// path; the reversed walk of a link flips it.
-fn entry_lane(e: &StnLinkEntry, flip: bool) -> CourseLane {
+fn entry_lane(e: &LinkEntry, flip: bool) -> CourseLane {
     CourseLane {
         source: u64::from(e.id),
         number: e.c.max(0) as u32,
@@ -102,7 +102,7 @@ fn entry_lane(e: &StnLinkEntry, flip: bool) -> CourseLane {
 
 /// A `[track_entry]` as a course path (first value after the ID: the direction; second: the
 /// path number).
-fn track_lane(e: &TtTrackEntry) -> CourseLane {
+fn track_lane(e: &TrackEntry) -> CourseLane {
     CourseLane {
         source: u64::from(e.id),
         number: e.values[1].max(0.0) as u32,

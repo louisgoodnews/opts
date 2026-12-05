@@ -27,7 +27,11 @@ fn a_two_lane_road_runs_into_a_junction_object_rotated_with_the_object() {
         sli: vec![spline_path(1.75, 0), spline_path(-1.75, 1)],
         sco: vec![sco_path(1.75, 0.0)],
     };
-    let segs = segments_from_tile(&tile, tile_origin(&TileGrid::default(), 1, 0), &mut src);
+    let segs = segments_from_tile(
+        &tile_input(&tile),
+        tile_origin(&TileGrid::default(), 1, 0),
+        &mut src,
+    );
     assert_eq!(segs.len(), 3);
     // Tile (1, 0) starts 300 m east; the right lane sits 1.75 m east of the centre line.
     assert!(segs[0]
@@ -58,7 +62,7 @@ fn spline_lanes_arc_for_large_radii_and_end_at_the_mesh_end() {
         sli: vec![spline_path(0.0, 0)],
         sco: Vec::new(),
     };
-    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
     let end = segs[0].geometry.end();
     assert!(end.distance(mesh_end(&road)) < 0.01, "{end:?}");
 }
@@ -75,7 +79,7 @@ fn mirrored_splines_put_their_lanes_on_the_other_side() {
         sli: vec![spline_path(1.75, 0)],
         sco: Vec::new(),
     };
-    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
     // Heading north, the profile's +1.75 m (east) becomes 1.75 m west, and the forward lane
     // is driven backwards: right-hand traffic seen from the spline's end.
     assert!(segs[0]
@@ -107,7 +111,7 @@ fn spline_h_lanes_follow_the_mesh_ramp_on_inner_and_outer_lanes() {
         sli: vec![spline_path(1.75, 0), spline_path(-1.75, 0)],
         sco: Vec::new(),
     };
-    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
     for seg in &segs {
         let len = seg.geometry.length;
         for k in 0..=6 {

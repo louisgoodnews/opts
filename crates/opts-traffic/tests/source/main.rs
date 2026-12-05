@@ -8,32 +8,35 @@ use glam::{DVec2, Vec3};
 use opts_core::formats::map::{
     MapObjectInstance, MapSplineInstance, MapTile, MapTrafficRule, RuleOwner, TileGrid,
 };
-use opts_core::formats::scenery::{ScoPath, SplinePath};
+use opts_traffic::input::{ScoPathInput, SplinePathInput};
+
+#[path = "../support/omsi_input.rs"]
+mod omsi_input;
+use omsi_input::tile_input;
 use opts_traffic::graph::{ConnectParams, LaneGraph};
 use opts_traffic::source::{segments_from_tile, tile_origin, PathSource};
 
 struct Fixed {
-    sli: Vec<SplinePath>,
-    sco: Vec<ScoPath>,
+    sli: Vec<SplinePathInput>,
+    sco: Vec<ScoPathInput>,
 }
 
 impl PathSource for Fixed {
-    fn sli_paths(&mut self, _: &str) -> Option<&[SplinePath]> {
+    fn sli_paths(&mut self, _: &str) -> Option<&[SplinePathInput]> {
         Some(&self.sli)
     }
-    fn sco_paths(&mut self, _: &str) -> Option<&[ScoPath]> {
+    fn sco_paths(&mut self, _: &str) -> Option<&[ScoPathInput]> {
         Some(&self.sco)
     }
 }
 
-fn spline_path(offset_x: f32, direction: u32) -> SplinePath {
-    SplinePath {
+fn spline_path(offset_x: f32, direction: u32) -> SplinePathInput {
+    SplinePathInput {
         path_type: 0,
         offset_x,
         offset_z: 0.0,
         width: 2.5,
         direction,
-        extra: None,
     }
 }
 
@@ -56,8 +59,8 @@ fn spline(y: f32, len: f32) -> MapSplineInstance {
     }
 }
 
-fn sco_path(x: f32, y: f32) -> ScoPath {
-    ScoPath {
+fn sco_path(x: f32, y: f32) -> ScoPathInput {
+    ScoPathInput {
         start: Vec3::new(x, y, 0.0),
         heading_deg: 0.0,
         radius_m: -999.99,
@@ -69,8 +72,6 @@ fn sco_path(x: f32, y: f32) -> ScoPath {
         direction: 0,
         extra: None,
         traffic_light_index: None,
-        approach_distance_m: None,
-        switch_position: None,
     }
 }
 

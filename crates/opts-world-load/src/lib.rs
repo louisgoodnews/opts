@@ -12,6 +12,7 @@ use opts_bevy::bevy::prelude::*;
 pub use opts_attachments::SplineIndex;
 
 pub mod map_source;
+pub mod omsi_input;
 
 /// Asset stores the loading systems write to (grouped to stay within Bevy's parameter limit).
 pub mod chrono;

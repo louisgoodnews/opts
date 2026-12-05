@@ -38,7 +38,7 @@ fn rules_apply_to_the_addressed_path_of_their_owner() {
         sli: vec![spline_path(1.75, 0), spline_path(-1.75, 0)],
         sco: Vec::new(),
     };
-    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
     // Path 0: only the overtaking ban; limits of 0 and 250 mean none, the other owner's is
     // ignored.
     assert_eq!(segs[0].speed_limit, None);
@@ -82,7 +82,7 @@ fn rule_indices_count_every_path_even_filtered_ones() {
         sli: vec![ped, spline_path(0.0, 0)],
         sco: Vec::new(),
     };
-    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
     assert_eq!(segs.len(), 2);
     assert_eq!(segs[0].speed_limit, None);
     assert!((segs[1].speed_limit.unwrap() - 20.0).abs() < 1e-9);

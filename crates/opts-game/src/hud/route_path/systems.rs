@@ -1,6 +1,7 @@
 //! Builds the route path each rebuild: the stops ahead, their lanes and the path between them.
 
 use super::*;
+use opts_world_load::omsi_input::{trip_input, OmsiTables};
 
 /// The stop index and station ids of the player's schedule, if it has one.
 pub(super) fn scheduled_stops(
@@ -31,7 +32,10 @@ pub(super) fn course_roads(
             let schedule = s.schedule.as_ref()?;
             let timetables = s.timetables.as_ref()?;
             let trip = timetables.trip(&schedule.trip)?;
-            Some(opts_traffic::course_from_trip(timetables, trip))
+            Some(opts_traffic::course_from_trip(
+                &OmsiTables(timetables),
+                &trip_input(trip),
+            ))
         })
     });
     let Some(draft) = draft else {

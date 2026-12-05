@@ -3,6 +3,8 @@
 
 mod components;
 mod files;
+#[path = "../../tests/support/omsi_input.rs"]
+mod omsi_input;
 mod report;
 
 use std::collections::HashMap;
@@ -42,8 +44,9 @@ fn main() {
     let mut programs = HashMap::new();
     for ((x, y), tile) in &tiles {
         let origin = tile_origin(&grid, *x, *y);
-        segments.extend(segments_from_tile(tile, origin, &mut files));
-        programs.extend(signals_from_tile(tile, &mut files));
+        let plain = omsi_input::tile_input(tile);
+        segments.extend(segments_from_tile(&plain, origin, &mut files));
+        programs.extend(signals_from_tile(&plain, &mut files));
     }
     segments.retain(|s| s.kind == LaneKind::Road);
     let params = ConnectParams::default();
