@@ -22,7 +22,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KNOWN = ROOT / "docs/dev/omsi-uses-known.txt"
 ENGINE = ["opts-bevy", "opts-sim", "opts-traffic", "opts-traffic-lanes", "opts-car-following", "opts-gui", "opts-catalogue"]
-PATTERN = re.compile(r"\bopts_omsi\b|\bopts_core::(?:formats|setvars)\b|\bopts_core::\{[^}]*\b(?:formats|setvars)\b")
+# `opts_omsi` and its reader crate `opts_omsi_reader` (`\b` does not split at `_`, so the old pattern
+# missed the reader). A `super::` path does not name the crate, so it is not a use by itself.
+PATTERN = re.compile(
+    r"\bopts_omsi(?:_reader)?\b|\bopts_core::(?:formats|setvars)\b|\bopts_core::\{[^}]*\b(?:formats|setvars)\b"
+)
 
 
 def counts() -> dict[str, int]:
