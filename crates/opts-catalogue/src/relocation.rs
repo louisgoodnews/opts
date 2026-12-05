@@ -62,8 +62,3 @@ fn relocation_score(cand: &str, ref_dir: &str) -> (usize, usize) {
     let (a, b) = (tokens(cand_dir), tokens(ref_dir));
     (trailing, a.iter().filter(|t| b.contains(t)).count())
 }
-
-/// The shared install-relative normalisation (`opts-omsi-reader`).
-pub(super) fn normalize(rel: &str) -> String {
-    opts_omsi_reader::normalize(rel)
-}

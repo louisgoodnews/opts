@@ -206,7 +206,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_bevy_texture_sentinel --> opts_bevy_core
     opts_catalogue --> opts_core
     opts_catalogue --> opts_model
-    opts_catalogue --> opts_omsi_reader
+    opts_catalogue --> opts_types
     opts_catalogue_service --> opts_app_args
     opts_catalogue_service --> opts_bevy
     opts_catalogue_service --> opts_catalogue
@@ -321,6 +321,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_omsi_off --> opts_omsi_scan
     opts_omsi_oop --> opts_omsi_scan
     opts_omsi_rdy --> opts_omsi_binary
+    opts_omsi_reader --> opts_types
     opts_omsi_rra --> opts_omsi_binary
     opts_omsi_rra --> opts_omsi_scan
     opts_omsi_scan --> opts_omsi_reader
@@ -450,10 +451,14 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-save-error`** | L0 | Save container error type (split out of `opts-game`, ISS-062 stage 1) | *None* | `opts-game` | Pure Rust |
 | **`opts-load-problem`** | L0 | Load problem type and its severity table (split out of `opts-game`, ISS-062 stage 1) | *None* | `opts-game` | Pure Rust |
 | **`opts-vehicle-gears`** | L0 | AI engine RPM and gear model of the vehicle sound stream (split out of `opts-game`, ISS-062 stage 1) | *None* | `opts-game` | Pure Rust |
+<<<<<<< HEAD
 | **`opts-types`** | L1 | Shared geometry, tile-grid maths and the spline height profile both the legacy readers and the native model need ([ADR-0014](../adr/0014-data-model-separation.md)) | *None* | `opts-model`, `opts-omsi-map`, `opts-traffic`, `opts-traffic-lanes` | Pure Rust |
+=======
+| **`opts-types`** | L1 | Shared geometry, tile-grid maths and the spline height profile both the legacy readers and the native model need ([ADR-0014](../adr/0014-data-model-separation.md)) | *None* | `opts-catalogue`, `opts-model`, `opts-omsi-map`, `opts-omsi-reader`, `opts-traffic`, `opts-traffic-lanes` | Pure Rust |
+>>>>>>> agent/m0180-s6-paths
 | **`opts-l10n`** | L1 | Localisation without the engine: Fluent-subset parser, language packs, checks, JSON interchange | *None* | `opts-core`, `opts-game`, `opts-gui`, `opts-tools` | Pure Rust |
 | **`opts-omsi`** | L1 | Facade over the OMSI reader crates (`opts-omsi-text`, `-binary`, `-vehicles`, `-map`, `-scenery`): re-exports them at the old `opts_omsi::formats::...` paths, so callers are unchanged ([plan](../../dev/crate-split-omsi.md)); a leaf adapter | `opts-omsi-binary`, `opts-omsi-map`, `opts-omsi-scenery`, `opts-omsi-text`, `opts-omsi-vehicles`, `opts-wav` | `opts-core`, `opts-importer` | Pure Rust |
-| **`opts-omsi-reader`** | L1 | Base of every OMSI reader (ISS-109 stage 1): install-relative path resolution (backslash and slash equivalent, case-insensitive, no escape above the root) and reading a resolved file into bytes, with one error type; no decoding, no format knowledge, no Bevy | *None* | `opts-bevy`, `opts-catalogue`, `opts-omsi-scan` | Pure Rust (external: `thiserror`) |
+| **`opts-omsi-reader`** | L1 | Base of every OMSI reader (ISS-109 stage 1): install-relative path resolution (backslash and slash equivalent, case-insensitive, no escape above the root) and reading a resolved file into bytes, with one error type; no decoding, no format knowledge, no Bevy | `opts-types` | `opts-bevy`, `opts-omsi-scan` | Pure Rust (external: `thiserror`) |
 | **`opts-omsi-binary`** | L1 | OMSI binary mesh readers (`.o3d`, `.x`) split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)); bounds-checked byte cursor in `cursor` (ISS-109 stage 3); parses byte slices and reads no files, so it does not depend on `opts-omsi-reader`; its `formats::text` re-export still comes from `opts-omsi-text` ([ADR-0016](../adr/0016-omsi-reader-foundation.md)) | `opts-omsi-text` | `opts-omsi`, `opts-omsi-rdy`, `opts-omsi-rra`, `opts-omsi-scenery` | Pure Rust |
 | **`opts-omsi-vehicles`** | L1 | OMSI vehicle readers (`.bus`, `model.cfg`, `paths.cfg`, `.hof`, script textures), the setvar catalogue and the `.sco` light reader, split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)) | `opts-omsi-text` | `opts-omsi`, `opts-omsi-scenery` | Pure Rust |
 | **`opts-omsi-map`** | L1 | OMSI map readers and writers (`global.cfg`, `tile_*.map`, `.map.terrain`, `.water`, OSN times) and the `chrono` overlay, split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)) | `opts-omsi-ailist`, `opts-omsi-text`, `opts-types` | `opts-omsi` | Pure Rust |
@@ -525,7 +530,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-light-quality`** | L2 | Lighting quality: the effective light state, the fallback ladder and the automatic frame-time governor, split out of `opts-bevy` (crate split) | `opts-bevy-core`, `opts-light-quality-core` | `opts-bevy` | Bevy |
 | **`opts-light-quality-core`** | L2 | The Bevy-free part of the lighting quality: the shafts, light mode and bloom levels with their names and parsers, split out of `opts-light-quality` (ISS-090) | *None* | `opts-bevy`, `opts-light-quality` | Pure Rust |
 | **`opts-main-camera`** | L2 | The `MainCamera` marker, the one camera that shows the player's view, split out of `opts-bevy` so that `opts-audio` can query it (crate split) | `opts-bevy-core` | `opts-audio`, `opts-bevy` | Bevy |
-| **`opts-catalogue`** | L2 | Scans an installation into a map/vehicle catalogue | `opts-core`, `opts-model`, `opts-omsi-reader` | `opts-benchmark`, `opts-catalogue-service`, `opts-game` | Pure Rust |
+| **`opts-catalogue`** | L2 | Scans an installation into a map/vehicle catalogue | `opts-core`, `opts-model`, `opts-types` | `opts-benchmark`, `opts-catalogue-service`, `opts-game` | Pure Rust |
 | **`opts-theme-files`** | L2 | RON theme files in the configuration folder: discovery and loading through the contrast checker of `opts-gui` (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-theme.md)) | `opts-gui` | `opts-game` | Pure Rust (external: `directories`) |
 | **`opts-gui`** | L2 | Material Design 3 UI widget library and theme tokens | `opts-l10n` | `opts-bevy`, `opts-game`, `opts-game-state`, `opts-theme-files` | Bevy UI |
 | **`opts-gui`** | L2 | Material Design 3 UI widget library and theme tokens | `opts-l10n` | `opts-bevy`, `opts-game`, `opts-shell-calendar`, `opts-shell-dialog`, `opts-theme-files` | Bevy UI |

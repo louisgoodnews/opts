@@ -1,18 +1,19 @@
 //! Finding files and directories in the scanned install, with relocation.
 
-use super::relocation::{best_candidate, normalize, pick_relocated};
+use super::relocation::{best_candidate, pick_relocated};
 use super::*;
+use opts_types::path::{escapes, normalize, reject_escape};
 
 impl Catalogue {
     /// Whether `written` (a reference as the content states it) climbs above the install root.
-    /// Such a reference is rejected, never clamped, and the rejection is logged on the
-    /// `opts_omsi_reader::escape` target with the root as the directory it was resolved from.
+    /// Such a reference is rejected, never clamped, and the rejection is logged on the path
+    /// escape target with the root as the directory it was resolved from.
     fn escaped(&self, written: &str) -> Result<bool> {
-        if !opts_omsi_reader::escapes(written) {
+        if !escapes(written) {
             return Ok(false);
         }
         let root = self.root()?.unwrap_or_default();
-        opts_omsi_reader::reject_escape(written, &root);
+        reject_escape(written, &root);
         Ok(true)
     }
 

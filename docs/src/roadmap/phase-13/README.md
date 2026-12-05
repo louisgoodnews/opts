@@ -36,7 +36,7 @@ Planned 2026-12-05 under GitHub issue #6. Nothing in these milestones has starte
 | [M-0177](M-0177.md) | `opts-bevy` | 136 | 136 |
 | [M-0178](M-0178.md) | `opts-sim` | 25 | 31 (can be lowered) |
 | [M-0179](M-0179.md) | `opts-traffic` (+ `opts-traffic-lanes`: 0) | 0 (+0) | 0 (done; `opts-traffic-lanes` 0 since S1) |
-| [M-0180](M-0180.md) | `opts-catalogue` | 5 (ratchet; grep: 19 names + 4 `opts_omsi_reader` lines) | 5 |
+| [M-0180](M-0180.md) | `opts-catalogue` | 5 (ratchet; grep: 19 names; 0 `opts_omsi_reader` lines after S6) | 5 |
 
 `opts-gui` and `opts-car-following` count 0 and need no milestone. The order is free, but `opts-catalogue` is the smallest and a good first trial of the pattern. When all four are done, the `opts-core` re-exports (`crates/opts-core/src/lib.rs`) and the `opts-core` dependency of the engine crates can be removed; that final step has no milestone yet.
 

@@ -13,7 +13,7 @@ workspace = true
 
 [dependencies]
 opts-core = { workspace = true }
-opts-omsi-reader = { workspace = true }
+opts-types = { workspace = true }
 opts-model = { workspace = true }
 rusqlite = { workspace = true }
 rayon = { workspace = true }
