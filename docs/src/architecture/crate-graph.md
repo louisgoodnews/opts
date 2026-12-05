@@ -160,6 +160,9 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     end
 
     %% Dependencies
+    opts_ambient_occlusion --> opts_anti_alias
+    opts_ambient_occlusion --> opts_bevy
+    opts_anti_alias --> opts_bevy
     opts_app_args --> opts_bevy
     opts_app_args --> opts_cli
     opts_attachments --> opts_bevy
@@ -191,9 +194,6 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_bevy --> opts_omsi_reader
     opts_bevy --> opts_position_tag
     opts_bevy --> opts_scene_trace
-    opts_anti_alias --> opts_bevy
-    opts_ambient_occlusion --> opts_bevy
-    opts_ambient_occlusion --> opts_anti_alias
     opts_bevy --> opts_sim
     opts_bevy --> opts_spatial_zones
     opts_bevy --> opts_terrain_core
@@ -205,6 +205,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_bevy_moon_material --> opts_bevy_core
     opts_bevy_texture_sentinel --> opts_bevy_core
     opts_catalogue --> opts_core
+    opts_catalogue --> opts_model
     opts_catalogue --> opts_omsi_reader
     opts_catalogue_service --> opts_app_args
     opts_catalogue_service --> opts_bevy
@@ -226,11 +227,11 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_exhaust --> opts_sim
     opts_fleet_number --> opts_bevy
     opts_fleet_number --> opts_core
+    opts_game --> opts_ambient_occlusion
+    opts_game --> opts_anti_alias
     opts_game --> opts_app_args
     opts_game --> opts_attachments
     opts_game --> opts_bevy
-    opts_game --> opts_anti_alias
-    opts_game --> opts_ambient_occlusion
     opts_game --> opts_catalogue
     opts_game --> opts_catalogue_service
     opts_game --> opts_cli
@@ -388,9 +389,9 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_traffic --> opts_traffic_weather
     opts_traffic --> opts_vehicle_traits
     opts_traffic_lanes --> opts_car_following
-    opts_traffic_lanes --> opts_types
     opts_traffic_lanes --> opts_signals
     opts_traffic_lanes --> opts_traffic_density
+    opts_traffic_lanes --> opts_types
     opts_traffic_schedule --> opts_core
     opts_traffic_weather --> opts_car_following
     opts_tree_foliage --> opts_core
@@ -485,7 +486,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-vdf`** | L1 | Valve KeyValues (VDF) text parser for Steam library and app manifest files (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-game.md)) | *None* | `opts-steam` | Pure Rust |
 | **`opts-steam`** | L1 | Steam library and OMSI 2 install discovery: reads `libraryfolders.vdf` and the app manifests through `opts-vdf` (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-steam.md)) | `opts-vdf` | `opts-catalogue-service`, `opts-game`, `opts-repaints`, `opts-world-load` | Pure Rust |
 | **`opts-position-tag`** | L1 | Player position text for log messages (tile, local and world coordinates; split out of `opts-bevy`, M-0122) | *None* | `opts-bevy` | Pure Rust |
-| **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-importer` | Pure Rust |
+| **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-catalogue`, `opts-importer` | Pure Rust |
 | **`opts-challenge-model`** | L1 | The challenge model of M-0172: rules, challenge, run events and the result, split out of `opts-challenge` (ISS-089) | *None* | `opts-challenge`, `opts-challenge-scorer` | Pure Rust |
 | **`opts-importer`** | L1 | Turns legacy OMSI content into the native model; the only crate that knows both | `opts-model`, `opts-omsi` | *None yet* | Pure Rust |
 | **`opts-core`** | L1 | Temporary facade: re-exports `opts-omsi` and `opts-l10n` at the old paths until the last consumer is migrated | `opts-l10n`, `opts-omsi` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-fleet-number`, `opts-game`, `opts-mesh-dir`, `opts-road-surf`, `opts-sim`, `opts-tools`, `opts-traffic` | Pure Rust |
@@ -524,7 +525,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-light-quality`** | L2 | Lighting quality: the effective light state, the fallback ladder and the automatic frame-time governor, split out of `opts-bevy` (crate split) | `opts-bevy-core`, `opts-light-quality-core` | `opts-bevy` | Bevy |
 | **`opts-light-quality-core`** | L2 | The Bevy-free part of the lighting quality: the shafts, light mode and bloom levels with their names and parsers, split out of `opts-light-quality` (ISS-090) | *None* | `opts-bevy`, `opts-light-quality` | Pure Rust |
 | **`opts-main-camera`** | L2 | The `MainCamera` marker, the one camera that shows the player's view, split out of `opts-bevy` so that `opts-audio` can query it (crate split) | `opts-bevy-core` | `opts-audio`, `opts-bevy` | Bevy |
-| **`opts-catalogue`** | L2 | Scans an installation into a map/vehicle catalogue | `opts-core`, `opts-omsi-reader` | `opts-benchmark`, `opts-catalogue-service`, `opts-game` | Pure Rust |
+| **`opts-catalogue`** | L2 | Scans an installation into a map/vehicle catalogue | `opts-core`, `opts-model`, `opts-omsi-reader` | `opts-benchmark`, `opts-catalogue-service`, `opts-game` | Pure Rust |
 | **`opts-theme-files`** | L2 | RON theme files in the configuration folder: discovery and loading through the contrast checker of `opts-gui` (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-theme.md)) | `opts-gui` | `opts-game` | Pure Rust (external: `directories`) |
 | **`opts-gui`** | L2 | Material Design 3 UI widget library and theme tokens | `opts-l10n` | `opts-bevy`, `opts-game`, `opts-game-state`, `opts-theme-files` | Bevy UI |
 | **`opts-gui`** | L2 | Material Design 3 UI widget library and theme tokens | `opts-l10n` | `opts-bevy`, `opts-game`, `opts-shell-calendar`, `opts-shell-dialog`, `opts-theme-files` | Bevy UI |
