@@ -6350,10 +6350,10 @@ version = "0.1.0"
 dependencies = [
  "glam",
  "opts-car-following",
- "opts-core",
  "opts-signals",
  "opts-traffic-lanes",
  "opts-traffic-weather",
+ "opts-types",
  "opts-vehicle-traits",
  "thiserror 1.0.69",
 ]
@@ -6433,6 +6433,7 @@ version = "0.1.0"
 name = "opts-world-load"
 version = "0.1.0"
 dependencies = [
+ "glam",
  "opts-app-args",
  "opts-attachments",
  "opts-bevy",

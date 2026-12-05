@@ -4,10 +4,10 @@ use super::*;
 
 #[test]
 fn rules_apply_to_the_addressed_path_of_their_owner() {
-    let rule = |owner, path_index, rule_type: &str, value| MapTrafficRule {
+    let rule = |owner, path_index, rule_type: &str, value| RuleInput {
         owner: Some(owner),
         path_index,
-        rule_type: rule_type.into(),
+        kind: kind_of(rule_type),
         value,
         flag: u32::from(rule_type == "trafficdensity" && value > 1.0) * 4,
     };
@@ -19,7 +19,7 @@ fn rules_apply_to_the_addressed_path_of_their_owner() {
         index: 1,
         id_code: 8,
     };
-    let tile = MapTile {
+    let tile = TileInput {
         splines: vec![spline(0.0, 100.0)],
         rules: vec![
             rule(me, 1, "speedlimit", 36.0),
@@ -32,13 +32,13 @@ fn rules_apply_to_the_addressed_path_of_their_owner() {
             rule(me, 0, "speedlimit", 0.0),
             rule(me, 0, "speedlimit", 250.0),
         ],
-        ..MapTile::default()
+        ..TileInput::default()
     };
     let mut src = Fixed {
         sli: vec![spline_path(1.75, 0), spline_path(-1.75, 0)],
         sco: Vec::new(),
     };
-    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
     // Path 0: only the overtaking ban; limits of 0 and 250 mean none, the other owner's is
     // ignored.
     assert_eq!(segs[0].speed_limit, None);
@@ -67,22 +67,22 @@ fn rule_indices_count_every_path_even_filtered_ones() {
         index: 0,
         id_code: 7,
     };
-    let tile = MapTile {
+    let tile = TileInput {
         splines: vec![spline(0.0, 50.0)],
-        rules: vec![MapTrafficRule {
+        rules: vec![RuleInput {
             owner: Some(owner),
             path_index: 1,
-            rule_type: "speedlimit".into(),
+            kind: Some(RuleKind::SpeedLimit),
             value: 72.0,
             flag: 0,
         }],
-        ..MapTile::default()
+        ..TileInput::default()
     };
     let mut src = Fixed {
         sli: vec![ped, spline_path(0.0, 0)],
         sco: Vec::new(),
     };
-    let segs = segments_from_tile(&tile_input(&tile), DVec2::ZERO, &mut src);
+    let segs = segments_from_tile(&tile, DVec2::ZERO, &mut src);
     assert_eq!(segs.len(), 2);
     assert_eq!(segs[0].speed_limit, None);
     assert!((segs[1].speed_limit.unwrap() - 20.0).abs() < 1e-9);

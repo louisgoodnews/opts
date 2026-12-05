@@ -13,7 +13,7 @@ workspace = true
 
 [dependencies]
 # Internal
-opts-core = { workspace = true }
+opts-types = { workspace = true }
 opts-car-following = { workspace = true }
 opts-vehicle-traits = { workspace = true }
 opts-signals = { workspace = true }

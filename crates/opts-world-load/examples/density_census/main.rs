@@ -11,8 +11,6 @@
 
 mod census;
 mod files;
-#[path = "../../tests/support/omsi_input.rs"]
-mod omsi_input;
 mod tiles;
 mod traffic;
 mod weights;
