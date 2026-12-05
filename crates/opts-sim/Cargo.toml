@@ -14,6 +14,7 @@ workspace = true
 [dependencies]
 # Internal
 opts-core = { workspace = true }
+opts-model = { workspace = true }
 opts-sim-passengers = { workspace = true }
 opts-sim-pedestrian = { workspace = true }
 opts-sim-rail = { workspace = true }

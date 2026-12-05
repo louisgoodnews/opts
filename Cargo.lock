@@ -6230,6 +6230,7 @@ dependencies = [
  "glam",
  "opts-core",
  "opts-kinematic",
+ "opts-model",
  "opts-sim-passengers",
  "opts-sim-pedestrian",
  "opts-sim-rail",
