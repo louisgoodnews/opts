@@ -13,8 +13,16 @@
 #![warn(missing_docs)]
 #![deny(unsafe_code)]
 
+pub mod bus;
+pub mod map;
+pub mod scenery;
 pub mod source;
+pub mod spline;
 pub mod vehicle;
 
+pub use bus::{BusIdentity, BusRecord};
+pub use map::{MapEntryPointRecord, MapRecord};
+pub use scenery::{MaterialRef, MeshRef, SceneryRecord};
 pub use source::{ContentError, ContentSource};
+pub use spline::SplineRecord;
 pub use vehicle::{AxleDefinition, VehicleDefinition};

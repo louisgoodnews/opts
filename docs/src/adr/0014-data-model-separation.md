@@ -151,3 +151,19 @@ instead of OMSI types. Pure geometry that the engine and the readers share lives
 (first case: `spline_height_offset`, slice S1 of [M-0179](../roadmap/phase-13/M-0179.md)). The
 composition root (`opts-world-load`) converts OMSI data into the engine's own input structs, so the
 engine crate's public API carries no OMSI type ([decision 0055](../../decisions/0055-native-input-boundary-for-traffic-and-sim.md)).
+
+## 🔁 Amendment (2026-12-05, decision 0056)
+
+`opts-catalogue` reads native records only. The OMSI scan and parse calls it makes today
+(`SceneryObject::parse`, `SplineProfile::parse`, `MapManifest::parse`, `BusManifest::parse`, with
+`decode_bytes` and `scan_blocks`) move behind `opts-importer`, which returns `opts-model` values
+([decision 0056](../../decisions/0056-m0180-omsi-scan-behind-the-importer.md), option B; milestone
+[M-0180](../roadmap/phase-13/M-0180.md)). The scan-output records are added to `opts-model` first
+(`scenery`, `spline`, `map`, `bus`), so the importer and the catalogue can share them. The record
+types carry the fields the catalogue reads today and no OMSI type; `opts-model` still does not
+depend on `opts-omsi`. `opts-catalogue` depends on `opts-model` from this amendment on, and drops
+`opts-core` and `opts-omsi-reader` in the last slice of the milestone. The path helpers in
+`lookup.rs` and `relocation.rs` are decided separately (slice S6).
+
+This is the second use of the boundary rule of the first amendment: the engine-facing side takes
+plain values, and the OMSI side converts once, at the composition root or in the importer.
