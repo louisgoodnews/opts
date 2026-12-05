@@ -99,7 +99,11 @@ pub(super) fn unit_load(
     reversed: bool,
     previous_kg: f32,
 ) -> opts_sim::UnitLoad {
-    opts_sim::UnitLoad::from_manifest_or(manifest, reversed, previous_kg)
+    opts_sim::UnitLoad::from_input_or(
+        &opts_importer::bus::vehicle_input_from_manifest(manifest),
+        reversed,
+        previous_kg,
+    )
 }
 
 /// Mass of a rail consist for the dynamics (kg): the head unit's mass, at least 20 t (the other

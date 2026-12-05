@@ -31,7 +31,7 @@ The stated yaw inertia is about 2.3 times a box estimate (`m (w² + l²) / 12`, 
 
 Before this milestone the simulation read the mass and the axles (position, wheel diameter, spring, damper, force) and used one generic transit bus for everything else (and one service brake of 0.7 g for every vehicle, whatever its brakes): centre of gravity 1.15 m, yaw inertia from a 2.5 × 12 m box, rolling resistance 0.012 of the weight. `VehicleExtras` held `[schwerpunkt]`, `[rollwiderstand]` and `[rot_pnt_long]` parsed and unread (nothing in `opts-sim`, `opts-bevy` or `opts-game` used them), and the inertia was not parsed at all.
 
-`VehicleDynamicsSpec::from_manifest` now collects the vehicle's own values, each with its **source**:
+`VehicleDynamicsSpec::from_input` now collects the vehicle's own values, each with its **source**:
 
 | Spec value | Field | Source `file` when | Else |
 | :--- | :--- | :--- | :--- |
@@ -40,7 +40,7 @@ Before this milestone the simulation read the mass and the axles (position, whee
 | yaw inertia (kg·m²) | `[momentofintertia]` z, else `[mass]` line 4 | more than 0.5 t·m² | `estimate`: box of the bounding box's width and length with the mass; else `default` 120,000 |
 | rolling coefficient | `[rollwiderstand]` (N) over the stated weight | a force above zero and a stated mass | `default` 0.012; a file value is bounded to 0.0005 … 0.05 |
 
-`VehicleSimulation::from_manifest` applies it (`apply_spec`): the suspension model's centre of gravity height, the chassis' yaw inertia and the drivetrain's rolling coefficient follow the file. Tests (`opts-sim/tests/vehicle_dynamics_spec.rs`): two vehicles that differ only in `[rollwiderstand]` coast different distances; the load transferred to the front axle in braking at 5 m/s² grows with the stated centre of gravity height (more than twice from 0.55 m to 1.4 m); a vehicle that states nothing keeps the generic bus.
+`VehicleSimulation::from_input` applies it (`apply_spec`): the suspension model's centre of gravity height, the chassis' yaw inertia and the drivetrain's rolling coefficient follow the file. Tests (`opts-sim/tests/vehicle_dynamics_spec.rs`): two vehicles that differ only in `[rollwiderstand]` coast different distances; the load transferred to the front axle in braking at 5 m/s² grows with the stated centre of gravity height (more than twice from 0.55 m to 1.4 m); a vehicle that states nothing keeps the generic bus.
 
 The brake force and the drive torque stay the vehicle scripts' (`M_Wheel`, `Brakeforce`): the physics limits them by what the tyres can carry (`ROAD_FRICTION · load`), so the stopping distance in a full stop depends on the loads, which depend on mass, axles and centre of gravity, but not on a brake parameter of the physics.
 

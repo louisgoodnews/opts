@@ -7,7 +7,7 @@ use opts_sim::VehicleSimulation;
 #[test]
 fn test_driving_acceleration_and_brake_stop_cycle() {
     let manifest = make_test_manifest(Some(11.8), Some(0.98));
-    let mut sim = VehicleSimulation::from_manifest(&manifest);
+    let mut sim = VehicleSimulation::from_input(&manifest);
 
     // Initial state: stationary in Neutral with parking brake
     assert_eq!(sim.chassis.forward_speed_km_h(), 0.0);
@@ -65,7 +65,7 @@ fn test_driving_acceleration_and_brake_stop_cycle() {
 #[test]
 fn test_turning_circle_and_yaw_motion() {
     let manifest = make_test_manifest(Some(11.5), Some(0.98));
-    let mut sim = VehicleSimulation::from_manifest(&manifest);
+    let mut sim = VehicleSimulation::from_input(&manifest);
 
     sim.inputs.set_gear(GearPosition::Drive);
     sim.inputs.set_parking_brake(false);

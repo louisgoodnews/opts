@@ -9,7 +9,7 @@ use opts_sim::VehicleSimulation;
 fn the_brakes_are_sized_for_the_rated_load_so_a_loaded_bus_stops_longer_than_a_car() {
     let car = stopping_distance(
         at_speed(
-            VehicleSimulation::from_manifest(&file(1.2, 0.55, 1.3, 8.0)),
+            VehicleSimulation::from_input(&file(1.2, 0.55, 1.3, 8.0)),
             KMH_50,
         ),
         0.01,
@@ -32,7 +32,7 @@ fn the_brakes_are_sized_for_the_rated_load_so_a_loaded_bus_stops_longer_than_a_c
 fn the_pneumatic_build_up_costs_distance() {
     let sim = || {
         at_speed(
-            VehicleSimulation::from_manifest(&file(10.0, 1.0, 3.0, 100.0)),
+            VehicleSimulation::from_input(&file(10.0, 1.0, 3.0, 100.0)),
             KMH_50,
         )
     };
@@ -60,7 +60,7 @@ fn the_pneumatic_build_up_costs_distance() {
 fn the_stopping_distance_does_not_depend_on_the_step_size() {
     let sim = || {
         at_speed(
-            VehicleSimulation::from_manifest(&file(10.0, 1.0, 3.0, 100.0)),
+            VehicleSimulation::from_input(&file(10.0, 1.0, 3.0, 100.0)),
             KMH_50,
         )
     };
@@ -77,7 +77,7 @@ fn the_stopping_distance_does_not_depend_on_the_step_size() {
 #[test]
 fn the_parking_brake_holds_on_a_ten_percent_grade_and_gives_way_on_a_steep_one() {
     let hold_on = |slope: f32, parking: bool| {
-        let mut sim = VehicleSimulation::from_manifest(&file(10.0, 1.0, 3.0, 100.0));
+        let mut sim = VehicleSimulation::from_input(&file(10.0, 1.0, 3.0, 100.0));
         sim.inputs.set_parking_brake(parking);
         sim.inputs.set_gear(GearPosition::Neutral);
         sim.head_body = Some(UnitBody {

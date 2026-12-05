@@ -28,7 +28,11 @@ fn part(manifest: BusManifest) -> PlannedPart {
 }
 
 fn segment(manifest: BusManifest) -> opts_bevy::ArticulatedSegment {
-    let load = opts_sim::UnitLoad::from_manifest_or(&manifest, false, 8_000.0);
+    let load = opts_sim::UnitLoad::from_input_or(
+        &opts_importer::bus::vehicle_input_from_manifest(&manifest),
+        false,
+        8_000.0,
+    );
     articulated_segment(&part(manifest.clone()), &manifest, &load, 2)
 }
 

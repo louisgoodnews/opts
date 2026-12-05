@@ -6,7 +6,7 @@
 //! Who fills a `UnitLoad` beyond `mass`/axles (passengers, inertia, spring data) is the business
 //! of M-0073.
 
-use opts_core::formats::vehicles::bus::BusManifest;
+use opts_model::VehicleInput;
 use serde::{Deserialize, Serialize};
 
 use super::suspension::SuspensionModel;
@@ -48,26 +48,26 @@ pub struct UnitLoad {
 }
 
 impl UnitLoad {
-    /// Reads the load of a unit from its parsed `.bus`: `mass` (tonnes; not stated or at most
-    /// 0.5 t gives [`DEFAULT_UNIT_MASS_KG`]) and its axles. A unit that hangs `reversed` (its
+    /// Reads the load of a unit from its plain [`VehicleInput`]: `mass` (tonnes; not stated or at
+    /// most 0.5 t gives [`DEFAULT_UNIT_MASS_KG`]) and its axles. A unit that hangs `reversed` (its
     /// model turned by half a circle) has its axle positions mirrored.
     #[must_use]
-    pub fn from_manifest(manifest: &BusManifest, reversed: bool) -> Self {
-        Self::from_manifest_or(manifest, reversed, DEFAULT_UNIT_MASS_KG)
+    pub fn from_input(input: &VehicleInput, reversed: bool) -> Self {
+        Self::from_input_or(input, reversed, DEFAULT_UNIT_MASS_KG)
     }
 
-    /// Like [`UnitLoad::from_manifest`], but a unit that states no usable mass takes
+    /// Like [`UnitLoad::from_input`], but a unit that states no usable mass takes
     /// `fallback_mass_kg`: the loader passes the mass of the unit in front (the installed
     /// consists have a median trailer/head ratio of 0.90, `consist_census`).
     #[must_use]
-    pub fn from_manifest_or(manifest: &BusManifest, reversed: bool, fallback_mass_kg: f32) -> Self {
+    pub fn from_input_or(input: &VehicleInput, reversed: bool, fallback_mass_kg: f32) -> Self {
         let sign = if reversed { -1.0 } else { 1.0 };
         Self {
-            mass_kg: manifest
+            mass_kg: input
                 .mass_tonnes
                 .filter(|&m| m > 0.5)
                 .map_or(fallback_mass_kg, |m| m * 1_000.0),
-            axles: manifest
+            axles: input
                 .axles
                 .iter()
                 .map(|a| UnitAxle {
@@ -84,7 +84,7 @@ impl UnitLoad {
 
     /// A unit of `axles` axles of which `driven` are driven, nominally 1.5 m apart behind the
     /// origin (for tests and headless set-ups; real units come from
-    /// [`UnitLoad::from_manifest`]).
+    /// [`UnitLoad::from_input`]).
     #[must_use]
     pub fn with_axles(mass_kg: f32, axles: usize, driven: usize) -> Self {
         Self {

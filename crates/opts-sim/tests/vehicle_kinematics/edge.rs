@@ -8,12 +8,12 @@ use opts_sim::VehicleSimulation;
 fn test_defensive_edge_cases_and_zero_inputs() {
     // 1. Missing mass fallback: None should default to ~11.5 tons
     let manifest_no_mass = make_test_manifest(None, None);
-    let sim_no_mass = VehicleSimulation::from_manifest(&manifest_no_mass);
+    let sim_no_mass = VehicleSimulation::from_input(&manifest_no_mass);
     assert!((sim_no_mass.chassis.total_mass_kg - 11_500.0).abs() < 1.0);
 
     // 2. Zero wheel diameter fallback: 0.0 should default to 0.98m
     let manifest_zero_wheel = make_test_manifest(Some(10.0), Some(0.0));
-    let sim_zero_wheel = VehicleSimulation::from_manifest(&manifest_zero_wheel);
+    let sim_zero_wheel = VehicleSimulation::from_input(&manifest_zero_wheel);
     assert!((sim_zero_wheel.axles[0].config.wheel_diameter_m - 0.98).abs() < 1e-3);
 
     // 3. Zero steering angle: must travel strictly straight without NaN or lateral drift
@@ -36,7 +36,7 @@ fn test_defensive_edge_cases_and_zero_inputs() {
 #[test]
 fn test_simulation_long_run_determinism() {
     let manifest = make_test_manifest(Some(12.5), Some(0.96));
-    let mut sim1 = VehicleSimulation::from_manifest(&manifest);
+    let mut sim1 = VehicleSimulation::from_input(&manifest);
     sim1.inputs.set_gear(GearPosition::Drive);
     sim1.inputs.set_parking_brake(false);
 

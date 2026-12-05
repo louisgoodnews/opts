@@ -6,7 +6,8 @@
 //! because the file says nothing. `docs/src/simulation/vehicle-dynamics.md` lists the fields and
 //! how many files of the installation state them.
 
-use opts_core::formats::vehicles::bus::BusManifest;
+use glam::Vec3;
+use opts_model::VehicleInput;
 use serde::{Deserialize, Serialize};
 
 use super::consist::GRAVITY;
@@ -114,33 +115,29 @@ impl Default for VehicleDynamicsSpec {
 }
 
 impl VehicleDynamicsSpec {
-    /// The spec of a vehicle file.
+    /// The spec of a vehicle file, from its plain inputs (see [`VehicleInput`]).
     #[must_use]
-    pub fn from_manifest(manifest: &BusManifest) -> Self {
-        let extras = &manifest.extras;
-        let mass = manifest
-            .mass_tonnes
-            .filter(|&t| t > 0.5)
-            .map(|t| t * 1_000.0);
+    pub fn from_input(input: &VehicleInput) -> Self {
+        let bounding_box = input
+            .bounding_box
+            .map(|(size, centre)| (Vec3::from_array(size), Vec3::from_array(centre)));
+        let mass = input.mass_tonnes.filter(|&t| t > 0.5).map(|t| t * 1_000.0);
         let mass_kg = mass.map_or(Sourced::default(DEFAULT_MASS_KG), Sourced::file);
 
-        let cg_height_m = extras
+        let cg_height_m = input
             .centre_of_gravity_height
             .filter(|&h| h > 0.05 && h < 4.0)
             .map_or(Sourced::default(DEFAULT_CG_HEIGHT_M), Sourced::file);
 
         // Yaw inertia: the stated z moment (t·m²), else a box of the bounding box's width and
         // length with the vehicle's mass, else the old transit-bus figure.
-        let yaw_inertia_kg_m2 = if let Some(z) = extras
+        let yaw_inertia_kg_m2 = if let Some(z) = input
             .inertia_t_m2
             .map(|i| i[2] * 1_000.0)
             .filter(|&z| z > 500.0)
         {
             Sourced::file(z)
-        } else if let Some((size, _)) = manifest
-            .bounding_box
-            .filter(|(s, _)| s.x > 0.3 && s.y > 0.5)
-        {
+        } else if let Some((size, _)) = bounding_box.filter(|(s, _)| s.x > 0.3 && s.y > 0.5) {
             Sourced::estimate(mass_kg.value * (size.x * size.x + size.y * size.y) / 12.0)
         } else {
             Sourced::default(DEFAULT_YAW_INERTIA_KG_M2)
@@ -151,9 +148,7 @@ impl VehicleDynamicsSpec {
         let moment = |stated: Option<f32>, a: f32, b: f32, fallback: f32| {
             if let Some(v) = stated.map(|t| t * 1_000.0).filter(|&v| v > 500.0) {
                 Sourced::file(v)
-            } else if let Some((size, _)) =
-                manifest.bounding_box.filter(|(s, _)| s.min_element() > 0.2)
-            {
+            } else if let Some((size, _)) = bounding_box.filter(|(s, _)| s.min_element() > 0.2) {
                 let (a, b) = (size[a as usize], size[b as usize]);
                 Sourced::estimate(mass_kg.value * (a * a + b * b) / 12.0)
             } else {
@@ -161,19 +156,19 @@ impl VehicleDynamicsSpec {
             }
         };
         let pitch_inertia_kg_m2 = moment(
-            extras.inertia_t_m2.map(|i| i[0]),
+            input.inertia_t_m2.map(|i| i[0]),
             1.0,
             2.0,
             DEFAULT_PITCH_INERTIA_KG_M2,
         );
         let roll_inertia_kg_m2 = moment(
-            extras.inertia_t_m2.map(|i| i[1]),
+            input.inertia_t_m2.map(|i| i[1]),
             0.0,
             2.0,
             DEFAULT_ROLL_INERTIA_KG_M2,
         );
 
-        let rolling_coefficient = match (extras.roll_resistance_n.filter(|&r| r > 0.0), mass) {
+        let rolling_coefficient = match (input.roll_resistance_n.filter(|&r| r > 0.0), mass) {
             (Some(newtons), Some(kg)) => Sourced::file(
                 (newtons / (kg * GRAVITY)).clamp(ROLLING_COEFF_RANGE.0, ROLLING_COEFF_RANGE.1),
             ),

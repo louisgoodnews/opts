@@ -20,8 +20,8 @@ Owns the deterministic fixed-timestep simulation loop and core vehicle dynamics,
 ```rust
 use opts_sim::{VehicleSimulation, VehicleInputs, GearPosition};
 
-// Instantiate from parsed OMSI .bus manifest
-let mut sim = VehicleSimulation::from_manifest(&manifest);
+// Instantiate from the plain vehicle inputs (filled from a parsed .bus by opts-importer)
+let mut sim = VehicleSimulation::from_input(&input);
 
 // Apply driver inputs
 sim.inputs.set_gear(GearPosition::Drive);

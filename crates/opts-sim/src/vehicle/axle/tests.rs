@@ -32,8 +32,8 @@ fn test_ackermann_steering_geometry() {
 
 #[test]
 fn test_wheel_rotation_advancement() {
-    let mut axle = AxleState::from_manifest(
-        &BusAxle {
+    let mut axle = AxleState::from_input(
+        &AxleInput {
             longitudinal_m: 3.2,
             max_width_m: Some(2.45),
             min_width_m: None,

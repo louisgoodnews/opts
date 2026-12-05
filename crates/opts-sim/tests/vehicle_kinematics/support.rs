@@ -1,36 +1,16 @@
-//! Shared fixture of the kinematics suite: the synthetic transit bus manifest.
+//! Shared fixture of the kinematics suite: the synthetic transit bus, as its plain inputs.
 
-use opts_core::formats::vehicles::bus::{BusAxle, BusManifest, RegistrationMode};
+use opts_model::{AxleInput, VehicleInput};
 
-/// Helper constructing a synthetic standard transit bus manifest.
+/// Helper constructing a synthetic standard transit bus (its plain [`VehicleInput`]).
 pub(super) fn make_test_manifest(
     mass_tonnes: Option<f32>,
     wheel_diameter: Option<f32>,
-) -> BusManifest {
-    BusManifest {
-        friendly_name: None,
-        description: Vec::new(),
-        number_file: None,
-        registration_mode: RegistrationMode::None,
-        sound_cfg: None,
-        sound_ai_cfg: None,
-        model_cfg: None,
-        paths_cfg: None,
-        passengercabin_cfg: None,
-        varnamelists: Vec::new(),
-        stringvarnamelists: Vec::new(),
-        scripts: Vec::new(),
-        constfiles: Vec::new(),
-        script_share: false,
+) -> VehicleInput {
+    VehicleInput {
         mass_tonnes,
-        bounding_box: None,
-        vehicle_type: None,
-        bogie_half_span: None,
-        couple_back_reversed: false,
-        couple_front: None,
-        couple_front_reversed: false,
         axles: vec![
-            BusAxle {
+            AxleInput {
                 longitudinal_m: 3.25,
                 max_width_m: Some(2.45),
                 min_width_m: None,
@@ -40,7 +20,7 @@ pub(super) fn make_test_manifest(
                 damping: Some(18.0),
                 is_driven: false,
             },
-            BusAxle {
+            AxleInput {
                 longitudinal_m: -2.60,
                 max_width_m: Some(2.45),
                 min_width_m: None,
@@ -51,17 +31,6 @@ pub(super) fn make_test_manifest(
                 is_driven: true,
             },
         ],
-        coupling_front_y: None,
-        coupling_back_y: None,
-        coupling_front: None,
-        coupling_back: None,
-        couple_back: None,
-        coupling_front_limits: None,
-        driver_cameras: Vec::new(),
-        pax_cameras: Vec::new(),
-        mirror_cameras: Vec::new(),
-        std_camera_index: None,
-        outside_camera_center: None,
-        extras: Default::default(),
+        ..VehicleInput::default()
     }
 }

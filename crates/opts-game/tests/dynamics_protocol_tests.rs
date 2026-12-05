@@ -47,7 +47,9 @@ fn the_spec_axles_and_loads_of_the_player_vehicle_are_listed_with_their_sources(
     let mut app = app();
     app.world_mut().spawn((
         PlayerVehicle,
-        VehicleController::new(VehicleSimulation::from_manifest(&manifest)),
+        VehicleController::new(VehicleSimulation::from_input(
+            &opts_importer::bus::vehicle_input_from_manifest(&manifest),
+        )),
     ));
     let d = call(&mut app).expect("answers");
     assert_eq!(
@@ -88,7 +90,8 @@ fn the_wheels_the_body_and_the_brakes_are_shown_and_the_panel_text_names_them() 
          achse_maxforce\n100\nachse_daempfer\n20\nachse_antrieb\n1\n",
     )
     .expect("parses");
-    let mut sim = VehicleSimulation::from_manifest(&manifest);
+    let mut sim =
+        VehicleSimulation::from_input(&opts_importer::bus::vehicle_input_from_manifest(&manifest));
     sim.inputs.set_parking_brake(false);
     sim.chassis.local_velocity = bevy::math::Vec2::new(0.0, 14.0);
     sim.inputs.set_service_brake(1.0);

@@ -1,4 +1,4 @@
-//! Constructing a vehicle simulation: the standard bus and the one from a manifest, and applying its spec.
+//! Constructing a vehicle simulation: the standard bus and the one from its plain inputs, and applying its spec.
 
 use super::aids::DriverAids;
 use super::axle::AxleState;
@@ -11,7 +11,7 @@ use super::surface::VehicleSurface;
 use super::suspension::SuspensionModel;
 use super::{VehicleSimulation, ROAD_FRICTION};
 use glam::Vec2;
-use opts_core::formats::vehicles::bus::BusManifest;
+use opts_model::{AxleInput, VehicleInput};
 
 impl VehicleSimulation {
     /// Constructs a standard two-axle commercial transit bus simulation.
@@ -21,8 +21,8 @@ impl VehicleSimulation {
         let half_base = wheelbase * 0.5;
 
         // Front steer axle at +half_base, Rear driven axle at -half_base
-        let mut front_axle = AxleState::from_manifest(
-            &opts_core::formats::vehicles::bus::BusAxle {
+        let mut front_axle = AxleState::from_input(
+            &AxleInput {
                 longitudinal_m: half_base,
                 max_width_m: Some(2.45),
                 min_width_m: None,
@@ -36,8 +36,8 @@ impl VehicleSimulation {
         );
         front_axle.config.is_steered = true;
 
-        let rear_axle = AxleState::from_manifest(
-            &opts_core::formats::vehicles::bus::BusAxle {
+        let rear_axle = AxleState::from_input(
+            &AxleInput {
                 longitudinal_m: -half_base,
                 max_width_m: Some(2.45),
                 min_width_m: None,
@@ -81,18 +81,18 @@ impl VehicleSimulation {
         }
     }
 
-    /// Constructs a full vehicle simulation from a parsed OMSI [`BusManifest`].
+    /// Constructs a full vehicle simulation from its plain [`VehicleInput`] (M-0178 S3).
     #[must_use]
-    pub fn from_manifest(manifest: &BusManifest) -> Self {
-        let spec = VehicleDynamicsSpec::from_manifest(manifest);
+    pub fn from_input(input: &VehicleInput) -> Self {
+        let spec = VehicleDynamicsSpec::from_input(input);
         let mass_kg = spec.mass_kg.value;
 
         let mut axles = Vec::new();
 
-        for (idx, manifest_axle) in manifest.axles.iter().enumerate() {
+        for (idx, input_axle) in input.axles.iter().enumerate() {
             // By convention in OMSI manifests, the first axle (index 0) is the steer axle
             let is_steered = idx == 0;
-            axles.push(AxleState::from_manifest(manifest_axle, is_steered));
+            axles.push(AxleState::from_input(input_axle, is_steered));
         }
 
         // If manifest had no axles, supply default front and rear axles

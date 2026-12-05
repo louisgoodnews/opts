@@ -72,11 +72,16 @@ impl Loop {
     ) -> Self {
         let mut engine = engine;
         let plan = FeedPlan::new(&mut engine);
-        let mut sim = opts_sim::VehicleSimulation::from_manifest(bus);
+        let mut sim = opts_sim::VehicleSimulation::from_input(
+            &opts_importer::bus::vehicle_input_from_manifest(bus),
+        );
         if let Some(t) = trail {
             // The second unit of an articulated bus: mass and axles (the hitch geometry is a
             // plausible stand-in, the rig drives straight).
-            let load = opts_sim::vehicle::consist::UnitLoad::from_manifest(t, false);
+            let load = opts_sim::vehicle::consist::UnitLoad::from_input(
+                &opts_importer::bus::vehicle_input_from_manifest(t),
+                false,
+            );
             sim.attach_trailer(
                 bevy::math::DVec2::new(0.0, -3.5),
                 bevy::math::DVec2::new(0.0, 1.5),

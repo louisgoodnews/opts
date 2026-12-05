@@ -7,7 +7,7 @@ use opts_sim::VehicleSimulation;
 fn braking_pitches_the_body_by_the_centre_of_gravity_and_the_axle_layout() {
     let pitch_in_braking = |cg: f32, half: f32| {
         let mut sim = at_speed(
-            VehicleSimulation::from_manifest(&file(10.0, cg, half, 100.0)),
+            VehicleSimulation::from_input(&file(10.0, cg, half, 100.0)),
             KMH_50,
         );
         sim.inputs.set_service_brake(1.0);
@@ -39,7 +39,7 @@ fn braking_pitches_the_body_by_the_centre_of_gravity_and_the_axle_layout() {
 #[test]
 fn in_a_steady_brake_the_front_axle_carries_the_load_the_transfer_formula_gives() {
     // 12 t, centre of gravity 1.2 m, wheelbase 6 m, braked at a steady 4 m/s².
-    let mut sim = VehicleSimulation::from_manifest(&file(12.0, 1.2, 3.0, 120.0));
+    let mut sim = VehicleSimulation::from_input(&file(12.0, 1.2, 3.0, 120.0));
     sim.rebuild_body();
     let static_front = sim.body.as_ref().expect("body").axle_load_n(0);
     let body = sim.body.as_mut().expect("body");
@@ -61,7 +61,7 @@ fn in_a_steady_brake_the_front_axle_carries_the_load_the_transfer_formula_gives(
 
 #[test]
 fn a_turn_rolls_the_body_outwards_and_loads_the_outer_wheels() {
-    let mut sim = VehicleSimulation::from_manifest(&file(12.0, 1.2, 3.0, 120.0));
+    let mut sim = VehicleSimulation::from_input(&file(12.0, 1.2, 3.0, 120.0));
     sim.rebuild_body();
     let body = sim.body.as_mut().expect("body");
     // Turning right at 3 m/s²: the body rolls to the left (right side up, roll negative) and the
@@ -76,7 +76,7 @@ fn a_turn_rolls_the_body_outwards_and_loads_the_outer_wheels() {
 
 #[test]
 fn a_bump_under_one_wheel_shifts_load_to_the_diagonal_and_conserves_the_weight() {
-    let mut sim = VehicleSimulation::from_manifest(&file(12.0, 1.2, 3.0, 120.0));
+    let mut sim = VehicleSimulation::from_input(&file(12.0, 1.2, 3.0, 120.0));
     sim.rebuild_body();
     let body = sim.body.as_mut().expect("body");
     let static_loads: Vec<f32> = body.wheels.iter().map(|w| w.static_load_n).collect();

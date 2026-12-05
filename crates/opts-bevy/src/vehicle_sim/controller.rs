@@ -61,7 +61,9 @@ impl VehicleController {
     #[must_use]
     pub fn from_manifest(manifest: &BusManifest) -> Self {
         Self {
-            sim: VehicleSimulation::from_manifest(manifest),
+            sim: VehicleSimulation::from_input(&opts_importer::bus::vehicle_input_from_manifest(
+                manifest,
+            )),
             render_prev: None,
         }
     }

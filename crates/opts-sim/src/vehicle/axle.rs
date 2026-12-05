@@ -3,7 +3,7 @@
 //! Models physical vehicle axles, dual wheels (left and right), suspension
 //! mounting parameters, and differential Ackermann steering angles.
 
-use opts_core::formats::vehicles::bus::BusAxle;
+use opts_model::AxleInput;
 use serde::{Deserialize, Serialize};
 
 mod config;
@@ -28,11 +28,11 @@ pub struct AxleState {
 }
 
 impl AxleState {
-    /// Constructs an axle state from a parsed [`BusAxle`] specification.
+    /// Constructs an axle state from its plain [`AxleInput`] (M-0178 S3).
     ///
-    /// Provides physically realistic commercial vehicle fallbacks for optional manifest fields.
+    /// Provides physically realistic commercial vehicle fallbacks for optional fields.
     #[must_use]
-    pub fn from_manifest(axle: &BusAxle, is_steered: bool) -> Self {
+    pub fn from_input(axle: &AxleInput, is_steered: bool) -> Self {
         let wheel_diameter = axle.wheel_diameter_m.filter(|&d| d > 0.1).unwrap_or(0.98); // Standard 275/70 R22.5 transit tire is ~0.96-0.98m
 
         let track_width = axle

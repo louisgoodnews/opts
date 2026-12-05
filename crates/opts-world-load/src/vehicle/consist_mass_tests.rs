@@ -55,7 +55,9 @@ fn the_gn92_consist_weighs_head_and_trailer() {
         return;
     };
     let head = manifest_mass_kg(&main).expect("head mass");
-    let mut sim = opts_sim::VehicleSimulation::from_manifest(&main);
+    let mut sim = opts_sim::VehicleSimulation::from_input(
+        &opts_importer::bus::vehicle_input_from_manifest(&main),
+    );
     sim.set_trailers(vec![unit_load(&trail, false, head)]);
     assert!(
         (sim.consist_mass_kg() - 15_200.0).abs() < 1.0,

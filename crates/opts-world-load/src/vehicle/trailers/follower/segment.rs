@@ -60,7 +60,11 @@ pub(super) fn account_load(
     if !rail && manifest_mass_kg(manifest).is_none() {
         tracing::warn!(trailer = %part.path.display(), assumed_kg = st.previous_kg, "trailer states no mass; the mass of the unit in front is used");
     }
-    let load = opts_sim::UnitLoad::from_manifest_or(manifest, part.turned, fallback_kg);
+    let load = opts_sim::UnitLoad::from_input_or(
+        &opts_importer::bus::vehicle_input_from_manifest(manifest),
+        part.turned,
+        fallback_kg,
+    );
     st.previous_kg = load.mass_kg;
     if rail {
         st.total_kg += load.mass_kg;
