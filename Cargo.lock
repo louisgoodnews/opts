@@ -6451,6 +6451,7 @@ dependencies = [
  "opts-gui",
  "opts-holidays",
  "opts-hud-keys",
+ "opts-importer",
  "opts-logging",
  "opts-mesh-dir",
  "opts-new-game-types",

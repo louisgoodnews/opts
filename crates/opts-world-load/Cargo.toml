@@ -19,6 +19,7 @@ opts-catalogue-service = { workspace = true }
 opts-collision = { workspace = true }
 opts-consist-plan = { workspace = true }
 opts-core = { workspace = true }
+opts-importer = { workspace = true }
 opts-fleet-number = { workspace = true }
 opts-game-state = { workspace = true }
 opts-gui = { workspace = true, features = ["serde"] }
