@@ -5,16 +5,13 @@ mod roads;
 mod rules;
 
 use glam::{DVec2, Vec3};
-use opts_core::formats::map::{
-    MapObjectInstance, MapSplineInstance, MapTile, MapTrafficRule, RuleOwner, TileGrid,
-};
-use opts_traffic::input::{ScoPathInput, SplinePathInput};
-
-#[path = "../support/omsi_input.rs"]
-mod omsi_input;
-use omsi_input::tile_input;
 use opts_traffic::graph::{ConnectParams, LaneGraph};
+use opts_traffic::input::{
+    ObjectInput, RuleInput, RuleKind, RuleOwner, ScoPathInput, SplineInput, SplinePathInput,
+    TileInput,
+};
 use opts_traffic::source::{segments_from_tile, tile_origin, PathSource};
+use opts_types::TileGrid;
 
 struct Fixed {
     sli: Vec<SplinePathInput>,
@@ -40,23 +37,31 @@ fn spline_path(offset_x: f32, direction: u32) -> SplinePathInput {
     }
 }
 
-fn spline(y: f32, len: f32) -> MapSplineInstance {
-    MapSplineInstance {
-        flag: 0,
+fn spline(y: f32, len: f32) -> SplineInput {
+    SplineInput {
         sli_file: "road.sli".into(),
         id_code: 7,
-        conn_id_1: 0,
-        conn_id_2: 0,
         position: Vec3::new(0.0, y, 0.0),
         heading_deg: 0.0,
         length_m: len,
         radius_m: 0.0,
         gradient_start: 0.0,
         gradient_end: 0.0,
-        has_height_profile: false,
         mirrored: false,
-        raw_params: Vec::new(),
+        rise: None,
     }
+}
+
+/// The kind of an OMSI rule name (`[rule]` records in the tile).
+fn kind_of(name: &str) -> Option<RuleKind> {
+    Some(match name {
+        "trafficdensity" => RuleKind::TrafficDensity,
+        "speedlimit" => RuleKind::SpeedLimit,
+        "priority" => RuleKind::Priority,
+        "trucks" => RuleKind::Trucks,
+        "overtaking_prohib" => RuleKind::OvertakingProhibited,
+        _ => return None,
+    })
 }
 
 fn sco_path(x: f32, y: f32) -> ScoPathInput {
@@ -76,7 +81,7 @@ fn sco_path(x: f32, y: f32) -> ScoPathInput {
 }
 
 /// End of a placed spline's centre line by the mesh formula (`opts_bevy::scenery::spline_pose`).
-fn mesh_end(s: &MapSplineInstance) -> DVec2 {
+fn mesh_end(s: &SplineInput) -> DVec2 {
     let (r, l) = (f64::from(s.radius_m), f64::from(s.length_m));
     let phi = f64::from(s.heading_deg).to_radians();
     let h = phi + l / r;

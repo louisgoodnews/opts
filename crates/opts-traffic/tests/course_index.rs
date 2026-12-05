@@ -1,46 +1,38 @@
 //! Unit tests of the element index (M-0105 deliverable 3). Written without running them.
 
 use glam::Vec3;
-use opts_core::formats::map::{MapObjectInstance, MapSplineInstance, MapTile};
 use opts_traffic::course::{ElementCache, ElementIndex, ElementKind, ElementRef, Lookup};
+use opts_traffic::input::{ObjectInput, SplineInput, TileInput};
 
-fn spline(id: u64) -> MapSplineInstance {
-    MapSplineInstance {
-        flag: 0,
+fn spline(id: u64) -> SplineInput {
+    SplineInput {
         sli_file: String::from("road.sli"),
         id_code: id,
-        conn_id_1: 0,
-        conn_id_2: 0,
         position: Vec3::ZERO,
         heading_deg: 0.0,
         length_m: 10.0,
         radius_m: 0.0,
         gradient_start: 0.0,
         gradient_end: 0.0,
-        has_height_profile: false,
         mirrored: false,
-        raw_params: Vec::new(),
+        rise: None,
     }
 }
 
-fn object(id: u64) -> MapObjectInstance {
-    MapObjectInstance {
-        flag: 0,
+fn object(id: u64) -> ObjectInput {
+    ObjectInput {
         sco_file: String::from("stop.sco"),
         id_code: id,
         position: Vec3::ZERO,
         heading_deg: 0.0,
-        pitch_deg: None,
-        roll_deg: None,
-        string_vars: Vec::new(),
     }
 }
 
-fn tile_with(splines: &[u64], objects: &[u64]) -> MapTile {
-    MapTile {
+fn tile_with(splines: &[u64], objects: &[u64]) -> TileInput {
+    TileInput {
         splines: splines.iter().map(|&i| spline(i)).collect(),
         objects: objects.iter().map(|&i| object(i)).collect(),
-        ..MapTile::default()
+        ..TileInput::default()
     }
 }
 

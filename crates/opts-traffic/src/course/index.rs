@@ -12,7 +12,7 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use opts_core::formats::map::MapTile;
+use crate::input::TileInput;
 
 /// A tile of the map grid, as in `tile_<x>_<y>.map`.
 pub type TileKey = (i32, i32);
@@ -99,7 +99,7 @@ impl ElementIndex {
 
     /// Indexes the splines and objects of an already parsed `tile`. Indexing the same tile twice
     /// does nothing. Returns the number of ID codes added.
-    pub fn index_tile(&mut self, tile: TileKey, parsed: &MapTile) -> usize {
+    pub fn index_tile(&mut self, tile: TileKey, parsed: &TileInput) -> usize {
         if !self.tiles.insert(tile) {
             return 0;
         }

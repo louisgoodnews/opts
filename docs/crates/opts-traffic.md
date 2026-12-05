@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Crate** | `opts-traffic` |
 | **Layer** | L4 · Simulation Core |
-| **Kind** | Library (`lib.rs`), plus the `lane_graph_audit` example |
+| **Kind** | Library (`lib.rs`) |
 | **Status** | 🟡 Foundation (nothing wired into the game yet) |
 | **Last Updated** | 2026-10-11 |
 | **Plan** | [AI Road Traffic — Research and Integration Plan](../src/architecture/ai-traffic.md), [M-0049](../src/roadmap/phase-4/M-0049.md) |
@@ -13,7 +13,7 @@
 
 ## 🎯 Purpose
 
-Pure Rust, deterministic AI traffic: turns the `[path]` lanes of OMSI splines and junction objects into a directed lane graph, moves agents along it with the Intelligent Driver Model and reports the pedal and indicator values an OMSI AI vehicle script expects. Like `opts-sim` it has **no Bevy dependency and does no I/O**; the host supplies parsed data and the clock. Dependencies: `opts-core`, `glam`, `thiserror`, `tracing`.
+Pure Rust, deterministic AI traffic: turns the `[path]` lanes of OMSI splines and junction objects into a directed lane graph, moves agents along it with the Intelligent Driver Model and reports the pedal and indicator values an OMSI AI vehicle script expects. Like `opts-sim` it has **no Bevy dependency and does no I/O**; the host supplies parsed data and the clock. Dependencies: `opts-types`, `glam`, `thiserror`, `tracing`; no `opts-core` (the composition root `opts-world-load` converts OMSI data into its plain inputs, decision 0055).
 
 ## 📤 Public API Surface
 
@@ -34,7 +34,7 @@ Parsers for the input files live in `opts-core`: `opts_core::formats::map::{AiLi
 
 ## 🧪 Verification
 
-`cargo test -p opts-traffic` (31 unit tests + a doctest); `OMSI_PATH=… cargo test -p opts-core --test ai_lists_corpus`; `cargo run --release -p opts-traffic --example lane_graph_audit -- "<OMSI>/maps/<Map>"` prints lane counts, connectivity and tolerance sweeps for a real map.
+`cargo test -p opts-traffic` (31 unit tests + a doctest); `OMSI_PATH=… cargo test -p opts-core --test ai_lists_corpus`; `cargo run --release -p opts-world-load --example lane_graph_audit -- "<OMSI>/maps/<Map>"` prints lane counts, connectivity and tolerance sweeps for a real map.
 
 ## 🧭 Design Decisions
 

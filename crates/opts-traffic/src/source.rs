@@ -16,7 +16,7 @@
 //! into the helpers' paths (`docs/src/formats/map/tiles.md`).
 
 use glam::DVec2;
-use opts_core::formats::map::TileGrid;
+use opts_types::TileGrid;
 
 use crate::graph::LaneRules;
 use crate::input::{

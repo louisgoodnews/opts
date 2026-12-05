@@ -153,7 +153,7 @@ Principles:
 | `density` | `DensityCurve` (wraps at 24 h), `weighted_pick` | 3 |
 | `source` | `segments_from_tile` with the `PathSource` trait (spline `[path]` + object `[path]` → world lanes with `[rule]`s and height profile) | 4 |
 | `rng` | SplitMix64 | 2 |
-| `examples/lane_graph_audit` | the measurement of §3.1 | — |
+| `opts-world-load/examples/lane_graph_audit` | the measurement of §3.1 | — |
 
 ---
 
@@ -187,7 +187,7 @@ cap always bound.
 * **Pedestrians**: the walker target (path length / 80 m, up to the pedestrian ceiling) is scaled
   by `global.cfg` `[trafficdensity_passenger]` at the session hour.
 
-**Calibration of `L0`** (`cargo run --release -p opts-traffic --example density_census -- <map dir>…`,
+**Calibration of `L0`** (`cargo run --release -p opts-world-load --example density_census -- <map dir>…`,
 12:00 on a weekday, up to five entry points per map, 3 × 3 tiles around each). `S` is
 `Σ lane metres in 320 m × D × f`; *old* is the former target `min(30, resident road / 250 m × Σ factors)`.
 The median of `S / old` over the 56 entry points with traffic is **84 m**, hence `L0 = 80 m`; the
