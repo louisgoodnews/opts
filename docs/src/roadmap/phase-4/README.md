@@ -6,24 +6,16 @@
 
 The checklist for this phase lives in the [roadmap](../README.md); this page lists its milestones.
 
-## Milestones
+## Done
+
+Milestones whose status is complete or implemented (status from each milestone file).
 
 - [M-0022 — Vehicle Physics & Kinematics Scaffold (`opts-sim`)](M-0022.md) — 🟢 Complete (physics spec & simulation core)
 - [M-0023 — Bevy Vehicle ECS Simulation Bridge & Interactive Driving (`opts-bevy`)](M-0023.md) — 🟢 Complete (ECS physics bridge, input mapping, transform sync & interactive driving)
-- [M-0024 — OMSI Map Tile Grid & Chunk Streaming Engine (`opts-game`, `opts-bevy`)](M-0024.md) — 🟡 Partly delivered in `opts-game`; spec, async jobs, extraction open
-- [M-0025 — Terrain Heightmap & Water Surface Mesh Generation (`opts-core`, `opts-bevy`)](M-0025.md) — 🟡 Terrain mesh and sampling delivered; spec, water, ground-height query open
 - [M-0026 — OMSI Script Stack VM & Dynamic Variable System (`opts-sim`)](M-0026.md) — 🟢 Complete for vehicles (compiler, VM, variables, passive bridge); audio events wait for M-0027
-- [M-0027 — Vehicle & Environmental Spatial Audio Simulation (`opts-bevy`)](M-0027.md) — 🟡 Engine implemented 2026-10-20 (voices, buses, settings, `audio.*`); sounds follow in M-0139, M-0140, M-0102
-- [M-0139 — Sounds of Scenery Objects and Splines](M-0139.md) — 🟡 First slice 2026-10-20 (continuous and triggered scenery sounds live; conditions, eviction open)
-- [M-0140 — Sounds of AI Traffic](M-0140.md) — 🟡 First slice 2026-10-20 (AI engine, rolling and wheel sounds live; doors, horns, brakes open)
 - [M-0037 — Shipped-Work Reconciliation (Roadmap, Phase Pages, Board)](M-0037.md) — 🟢 Complete (audit 5037f89a F-019, F-023)
-- [M-0038 — Scrambled-Mesh Completion (`opts-core`, `opts-bevy`)](M-0038.md) — 🟡 Engineering complete (async decoding, parameters, cache policy); generator research open
+- [M-0038 — Scrambled-Mesh Completion (`opts-core`, `opts-bevy`)](M-0038.md) — 🟢 Complete (status sync 2026-10-25: generator research succeeded 2026-10-16; heuristic decoder retired)
 - [M-0039 — Text Textures for Signs, Stops and Displays](M-0039.md) — 🟢 Complete (`[texttexture]` rendering for static strings)
-
-- [M-0045 — Script-Driven Vehicle Animation, Lights and Doors](M-0045.md) — 🟡 Animation, visibility, lights, key and hot-spot triggers done; `delay` damping done; in-game screenshot check open
-- [M-0046 — World Loader in `opts-bevy`](M-0046.md) — ⏳ Planned (extraction refactor)
-- [M-0049 — AI Road Traffic (`opts-traffic`, `opts-bevy`)](M-0049.md) — 🟡 Running in game (lights, right of way, lane changes); debug overlay and scheduled AI done (M-0112); `traffic.*` methods beyond the three control methods and calibration open
-- [M-0050 — Pedestrians](M-0050.md) — 🟡 Walking pedestrians done; crossings, stops and boarding open
 - [M-0080 — Tile Loading Controls: Load All Tiles and Tile Radius](M-0080.md) — ✅ Done 2026-10-29 (settings, live streaming, `scene.tiles`, wizard switch with estimate, memory guard, page label) (R-20, R-21)
 - [M-0084 — Viewpoint Editor (Per-Vehicle Camera Positions)](M-0084.md) — ✅ Done (R-26)
 - [M-0089 — Tile Streaming Performance: Investigation and Improvements](M-0089.md) — 🟢 Complete 2026-10-18 (worst frame 36.9 ms), 🔴 high (R-32)
@@ -31,12 +23,26 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 - [M-0094 — Script Textures](M-0094.md) — 🟢 Complete (2026-10-14)
 - [M-0095 — AI Vehicle Profiles](M-0095.md) — ✅ Implemented 2026-10-14 (phase 1: profile layer and formulas; measured characterisation through the script VM and the dynamic mod
 - [M-0096 — Script Rig, Input Table and Callback Safety Net](M-0096.md) — 🟢 Complete 2026-10-18, 🔴 critical
-- [M-0097 — Script Physics Contract: Torque, Brakes and Wheels](M-0097.md) — 🟡 Implemented 2026-10-18, units from the scripts 2026-10-19, SD200 acceleration range open, 🔴 critical
 - [M-0098 — Consist Script State: Per-Part Engines, Script Share and Control Cables](M-0098.md) — ✅ Done 2026-10-21
 - [M-0099 — Route, Timetable and IBIS Data Layer](M-0099.md) — 🟢 done 2026-10-19; bus-stop display from the timetable 2026-12-02 (`f16375bc`)
+- [M-0146 — Interior Rattling: the Road Shakes the Bus](M-0146.md) — ✅ Implemented 2026-10-26 (project lead's request): `A_Trans_Z`, `.surf` height maps and surface types under every wheel
+
+## Open
+
+Milestones still in progress, approved, or planned.
+
+- [M-0024 — OMSI Map Tile Grid & Chunk Streaming Engine (`opts-game`, `opts-bevy`)](M-0024.md) — 🟡 Partly delivered in `opts-game`; spec, async jobs, extraction open
+- [M-0025 — Terrain Heightmap & Water Surface Mesh Generation (`opts-core`, `opts-bevy`)](M-0025.md) — 🟡 Terrain mesh and sampling delivered; spec, water, ground-height query open
+- [M-0027 — Vehicle & Environmental Spatial Audio Simulation (`opts-bevy`)](M-0027.md) — 🟡 Engine implemented 2026-10-20 (voices, buses, settings, `audio.*`); sounds follow in M-0139, M-0140, M-0102
+- [M-0139 — Sounds of Scenery Objects and Splines](M-0139.md) — 🟡 First slice 2026-10-20 (continuous and triggered scenery sounds live; conditions, eviction open)
+- [M-0140 — Sounds of AI Traffic](M-0140.md) — 🟡 First slice 2026-10-20 (AI engine, rolling and wheel sounds live; doors, horns, brakes open)
+- [M-0045 — Script-Driven Vehicle Animation, Lights and Doors](M-0045.md) — 🟡 Animation, visibility, lights, key and hot-spot triggers done; `delay` damping done; in-game screenshot check open
+- [M-0046 — World Loader in `opts-bevy`](M-0046.md) — ⏳ Planned (extraction refactor)
+- [M-0049 — AI Road Traffic (`opts-traffic`, `opts-bevy`)](M-0049.md) — 🟡 Running in game (lights, right of way, lane changes); debug overlay and scheduled AI done (M-0112); `traffic.*` methods beyond the three control methods and calibration open
+- [M-0050 — Pedestrians](M-0050.md) — 🟡 Walking pedestrians done; stops and boarding delivered by M-0101; crossings/signals, holidays, separation and LOD open (status sync 2026-10-25)
+- [M-0097 — Script Physics Contract: Torque, Brakes and Wheels](M-0097.md) — 🟡 Implemented 2026-10-18, units from the scripts 2026-10-19, SD200 acceleration range open, 🔴 critical
 - [M-0100 — Script Textures: Canvas, Fonts and the `ST*` API](M-0100.md) — 🟡 Partly built; glyph text 2026-10-21; NG272 and HH109 destination boards show 2026-10-26
 - [M-0101 — Doors, Passengers, Tickets and Cash](M-0101.md) — 🟡 First slice 2026-10-21; free drive boarded nobody until 2026-11-22 (ISS-036, [M-0152](../phase-16/M-0152.md), done on `agent/free-drive`)
-- [M-0146 — Interior Rattling: the Road Shakes the Bus](M-0146.md) — ✅ Implemented 2026-10-26 (project lead's request): `A_Trans_Z`, `.surf` height maps and surface types under every wheel
 - [M-0141 — Vehicle Controls and Systems: the Driver's Workplace Works](M-0141.md) — 🟡 In progress (requested 2026-10-20; electrics, engine start, lights, doors, heating, dashboard controls; no earlier milestone owned it)
 - [M-0102 — Sound Events and Force Feedback](M-0102.md) — 🟡 First slice 2026-10-20 (the player vehicle's loops and one-shots from its sound configuration; announcements, mixer inputs, force feedback open)
 - [M-0103 — AI Scripts Near the Player](M-0103.md) — 🟡 Started (near-vehicle scripts wired 2026-11-26 for 14 listed buses within 150 m, as a cap on car following; the kinematic model is a census check; gate tests, scheduled listed vehicles, inert .ovh entries and in-game criteria open)
