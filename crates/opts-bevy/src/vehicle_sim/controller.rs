@@ -5,6 +5,7 @@
 
 use bevy::prelude::*;
 use opts_core::formats::vehicles::bus::BusManifest;
+use opts_model::VehicleInput;
 use opts_sim::vehicle::{
     axle::AxleState,
     inputs::{GearPosition, VehicleInputs},
@@ -57,15 +58,20 @@ impl VehicleController {
         }
     }
 
-    /// Constructs a controller from a parsed OMSI [`BusManifest`].
+    /// Constructs a controller from the plain simulation inputs of a vehicle.
     #[must_use]
-    pub fn from_manifest(manifest: &BusManifest) -> Self {
+    pub fn from_input(input: &VehicleInput) -> Self {
         Self {
-            sim: VehicleSimulation::from_input(&opts_importer::bus::vehicle_input_from_manifest(
-                manifest,
-            )),
+            sim: VehicleSimulation::from_input(input),
             render_prev: None,
         }
+    }
+
+    /// Constructs a controller from a parsed OMSI [`BusManifest`], through
+    /// [`Self::from_input`] (the importer fills the inputs from the manifest).
+    #[must_use]
+    pub fn from_manifest(manifest: &BusManifest) -> Self {
+        Self::from_input(&opts_importer::bus::vehicle_input_from_manifest(manifest))
     }
 
     /// The pose of the simulation now.

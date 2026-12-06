@@ -2,7 +2,7 @@
 //! Usage: `... | cargo run --release -p opts-bevy --example vehicle_coverage -- <OMSI root>`.
 use opts_bevy::{mesh::parse_mesh_file, OmsiInstall};
 use opts_core::formats::o3d::VertexLayout;
-use opts_core::formats::vehicles::{bus::BusManifest, model::ModelConfig};
+use opts_core::formats::vehicles::model::ModelConfig;
 use std::io::BufRead;
 use std::path::Path;
 
@@ -45,7 +45,7 @@ fn main() {
         let Ok(bytes) = std::fs::read(bus_path) else {
             continue;
         };
-        let Ok(bus) = BusManifest::parse_bytes(&bytes) else {
+        let Ok(bus) = opts_importer::bus::model::bus_model_from_bytes(&bytes) else {
             continue;
         };
         let Some(cfg_rel) = bus.model_cfg.clone() else {

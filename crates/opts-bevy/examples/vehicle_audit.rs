@@ -13,7 +13,7 @@ use bevy::mesh::VertexAttributeValues as V;
 use opts_bevy::{
     mesh::o3d_to_bevy_meshes_by_material, mesh::parse_mesh_file, omsi_to_bevy_pos, OmsiInstall,
 };
-use opts_core::formats::vehicles::{bus::BusManifest, model::ModelConfig};
+use opts_core::formats::vehicles::model::ModelConfig;
 
 fn bounds(path: &Path, bytes: &[u8]) -> Option<(Vec3, Vec3)> {
     let models = parse_mesh_file(path, bytes).ok()?;
@@ -34,7 +34,7 @@ fn bounds(path: &Path, bytes: &[u8]) -> Option<(Vec3, Vec3)> {
 /// Parses a vehicle's `.bus` and `model.cfg`; returns the model and the directory of its config.
 fn load_vehicle(install: &OmsiInstall, bus_path: &Path) -> Option<(ModelConfig, PathBuf)> {
     let bytes = std::fs::read(bus_path).ok()?;
-    let bus = BusManifest::parse_bytes(&bytes).ok()?;
+    let bus = opts_importer::bus::model::bus_model_from_bytes(&bytes).ok()?;
     let cfg_rel = bus.model_cfg.clone()?;
     let bus_dir = bus_path.parent().unwrap_or(Path::new("."));
     let cfg_path = install.find_in(bus_dir, &cfg_rel)?;
