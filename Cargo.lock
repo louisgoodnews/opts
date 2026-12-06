@@ -5826,6 +5826,7 @@ version = "0.1.0"
 dependencies = [
  "opts-bevy",
  "opts-core",
+ "opts-model",
  "tracing",
 ]
 
@@ -6125,6 +6126,8 @@ version = "0.1.0"
 dependencies = [
  "opts-bevy",
  "opts-core",
+ "opts-importer",
+ "opts-model",
  "opts-new-game-types",
  "opts-steam",
  "tracing",

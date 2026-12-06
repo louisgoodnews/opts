@@ -300,6 +300,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_main_camera --> opts_bevy_core
     opts_mesh_dir --> opts_bevy
     opts_mesh_dir --> opts_core
+    opts_mesh_dir --> opts_model
     opts_model --> opts_types
     opts_new_game_types --> opts_bevy
     opts_new_game_types --> opts_shell_calendar
@@ -347,6 +348,8 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_rail_state --> opts_sim
     opts_repaints --> opts_bevy
     opts_repaints --> opts_core
+    opts_repaints --> opts_importer
+    opts_repaints --> opts_model
     opts_repaints --> opts_new_game_types
     opts_repaints --> opts_steam
     opts_road_surf --> opts_core
@@ -492,9 +495,9 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-vdf`** | L1 | Valve KeyValues (VDF) text parser for Steam library and app manifest files (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-game.md)) | *None* | `opts-steam` | Pure Rust |
 | **`opts-steam`** | L1 | Steam library and OMSI 2 install discovery: reads `libraryfolders.vdf` and the app manifests through `opts-vdf` (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-steam.md)) | `opts-vdf` | `opts-catalogue-service`, `opts-game`, `opts-repaints`, `opts-world-load` | Pure Rust |
 | **`opts-position-tag`** | L1 | Player position text for log messages (tile, local and world coordinates; split out of `opts-bevy`, M-0122) | *None* | `opts-bevy` | Pure Rust |
-| **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-bevy`, `opts-catalogue`, `opts-importer`, `opts-sim`, `opts-world-load` | Pure Rust |
+| **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-bevy`, `opts-catalogue`, `opts-importer`, `opts-mesh-dir`, `opts-repaints`, `opts-sim`, `opts-world-load` | Pure Rust |
 | **`opts-challenge-model`** | L1 | The challenge model of M-0172: rules, challenge, run events and the result, split out of `opts-challenge` (ISS-089) | *None* | `opts-challenge`, `opts-challenge-scorer` | Pure Rust |
-| **`opts-importer`** | L1 | Turns legacy OMSI content into the native model; the only crate that knows both | `opts-model`, `opts-omsi` | `opts-bevy`, `opts-catalogue`, `opts-sim`, `opts-world-load` | Pure Rust |
+| **`opts-importer`** | L1 | Turns legacy OMSI content into the native model; the only crate that knows both | `opts-model`, `opts-omsi` | `opts-bevy`, `opts-catalogue`, `opts-repaints`, `opts-sim`, `opts-world-load` | Pure Rust |
 | **`opts-core`** | L1 | Temporary facade: re-exports `opts-omsi` and `opts-l10n` at the old paths until the last consumer is migrated | `opts-l10n`, `opts-omsi` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-fleet-number`, `opts-game`, `opts-mesh-dir`, `opts-road-surf`, `opts-sim`, `opts-tools`, `opts-traffic` | Pure Rust |
 | **`opts-sim`** | L2 | Vehicle dynamics, articulated-segment kinematics, pedestrians, OMSI script VM | `opts-core` | `opts-benchmark`, `opts-bevy`, `opts-exhaust`, `opts-game` | Pure Rust |
 | **`opts-traffic`** | L2 | AI road traffic: agents, lane changes, course and right of way; the lane graph is in `opts-traffic-lanes` (ISS-085) | `opts-car-following`, `opts-core`, `opts-traffic-lanes`, `opts-vehicle-traits`, `opts-signals`, `opts-traffic-weather` | `opts-bevy`, `opts-game` | Pure Rust |
@@ -563,7 +566,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-road-surf`** | L2 | Fine road-texture unevenness: the `.surf` height maps, texture strips and the synthetic roughness per surface type (split out of `opts-game`'s `omsi_world`, ISS-067 stage 1) | `opts-core` | `opts-game`, `opts-ground-height`, `opts-world-load` | Pure Rust (external: `image`) |
 | **`opts-bevy`** | L2 | Bevy loaders, materials, coordinates, vehicle/script/articulation bridges, control server, hot reload | `opts-cli`, `opts-core`, `opts-debounce`, `opts-gui`, `opts-logging`, `opts-position-tag`, `opts-sim`, `opts-traffic` | `opts-benchmark`, `opts-exhaust`, `opts-fleet-number`, `opts-game`, `opts-mesh-dir`, `opts-world-session` | Bevy Engine |
 | **`opts-fleet-number`** | L3 | Vehicle fleet number drawn from the `.org` registration list of a `.bus` with the script seed (split out of `opts-game`'s `omsi_world`, ISS-067 stage 1) | `opts-bevy`, `opts-core` | `opts-game`, `opts-world-load` | Bevy Engine (via `opts-bevy`) |
-| **`opts-mesh-dir`** | L3 | Base folder of a vehicle's mesh paths: the config folder or the model folder, by the meshes each resolves (split out of `opts-game`'s `omsi_world`, ISS-067 stage 1) | `opts-bevy`, `opts-core` | `opts-game`, `opts-world-load` | Bevy Engine (via `opts-bevy`) |
+| **`opts-mesh-dir`** | L3 | Base folder of a vehicle's mesh paths: the config folder or the model folder, by the meshes each resolves (split out of `opts-game`'s `omsi_world`, ISS-067 stage 1) | `opts-bevy`, `opts-core`, `opts-model` | `opts-game`, `opts-world-load` | Bevy Engine (via `opts-bevy`) |
 | **`opts-consist-plan`** | L2 | Where every file of a consist goes: the head's `[couple_back]` chain and the cars of a train formation, placed along the train's axis; `FormationCar` and `coupling_joint` moved here from `opts-world-load` (ISS-093 step 1) | `opts-bevy`, `opts-core` | `opts-world-load` | Bevy Engine (`Vec3`, via `opts-bevy`), `tracing` |
 | **`opts-tree-foliage`** | L2 | The foliage rule of scenery trees: which texture is a leaf texture, and which tree is modelled as a mesh (split out of `opts-world-load`, ISS-093 step 2) | `opts-core` | `opts-world-load` | Pure Rust |
 | **`opts-world-session`** | L3 | Resolved content paths and the menu's request for a world session (split out of `opts-game`'s `omsi_world`, ISS-067 stage 1) | `opts-bevy` | `opts-game`, `opts-world-load` | Bevy Engine (via `opts-bevy`) |
@@ -577,7 +580,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-attachments`** | L3 | Spline attachments: placements of street furniture, fences and parking bays along splines, and the map-wide spline index (split out of `opts-game`, ISS-067 stage 1) | `opts-bevy`, `opts-core` | `opts-game`, `opts-world-load` | Bevy Engine |
 | **`opts-tile-loading`** | L3 | Tile loading controls (M-0080): the load-all and tile-radius decisions, the streaming budget and residency as pure functions (split out of `opts-game`, ISS-067 stage 1) | `opts-game-state`, `opts-hardware`, `opts-stream-budget` | `opts-game`, `opts-world-load` | Pure Rust |
 | **`opts-new-game-types`** | L3 | Plan-a-drive types without UI: the catalogue lists, the drive choices, the trip choice and the planner date arithmetic (split out of `opts-game`, ISS-064 stage 3) | `opts-bevy`, `opts-shell-calendar` (external: `chrono`, `serde`) | `opts-catalogue-service`, `opts-game`, `opts-repaints`, `opts-world-load` | Bevy Engine |
-| **`opts-repaints`** | L3 | Vehicle repaint discovery for the new-game vehicle tab: the `.bus`, `model.cfg` and `.cti` chain as pure file reads (split out of `opts-game`, ISS-064 stage 3) | `opts-bevy`, `opts-core`, `opts-new-game-types`, `opts-steam` | `opts-catalogue-service`, `opts-game`, `opts-world-load` | Pure Rust |
+| **`opts-repaints`** | L3 | Vehicle repaint discovery for the new-game vehicle tab: the `.bus`, `model.cfg` and `.cti` chain as pure file reads (split out of `opts-game`, ISS-064 stage 3) | `opts-bevy`, `opts-core`, `opts-importer`, `opts-model`, `opts-new-game-types`, `opts-steam` | `opts-catalogue-service`, `opts-game`, `opts-world-load` | Pure Rust |
 | **`opts-app-args`** | L3 | The parsed command line as a Bevy resource, `AppArgs` (split out of `opts-game`'s `app` module, ISS-064 stage 3) | `opts-bevy`, `opts-cli` | `opts-catalogue-service`, `opts-game`, `opts-world-load` | Bevy Engine |
 | **`opts-catalogue-service`** | L3 | Background discovery and menu lists backed by the SQLite catalogue: startup, the discovery thread and selection reconciliation (split out of `opts-game`, ISS-064 stage 3) | `opts-app-args`, `opts-bevy`, `opts-catalogue`, `opts-game-state`, `opts-gui`, `opts-new-game-types`, `opts-repaints`, `opts-settings-io`, `opts-steam` | `opts-game`, `opts-world-load` | Bevy Engine |
 | **`opts-traffic-schedule`** | L3 | Timetable logic for scheduled vehicles: which runs are on the road at a clock time and where a run is along its stops (split out of `opts-game`, ISS-064 stage 3) | `opts-core` | `opts-bevy`, `opts-game`, `opts-world-load` | Pure Rust |
