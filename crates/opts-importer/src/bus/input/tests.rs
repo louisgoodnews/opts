@@ -136,3 +136,10 @@ fn a_manifest_without_the_keywords_gives_empty_inputs() {
     let (_, v) = both("[description]\nBus\n[end]\n");
     assert_eq!(v, VehicleInput::default());
 }
+
+#[test]
+fn the_text_and_bytes_entries_equal_the_manifest_route() {
+    let v = both(FULL).1;
+    assert_eq!(vehicle_input_from_text(FULL).unwrap(), v);
+    assert_eq!(vehicle_input_from_bytes(FULL.as_bytes()).unwrap(), v);
+}

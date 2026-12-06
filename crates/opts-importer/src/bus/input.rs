@@ -5,7 +5,10 @@
 //! defines it (last well-formed value wins; axles and lists append).
 
 use opts_model::{AxleInput, VehicleInput};
+use opts_omsi::formats::text::decode_bytes;
 use opts_omsi::formats::vehicles::{BusAxle, BusManifest};
+
+use crate::ScanError;
 
 /// The simulation inputs of a parsed manifest.
 #[must_use]
@@ -24,6 +27,23 @@ pub fn vehicle_input_from_manifest(m: &BusManifest) -> VehicleInput {
         stringvarnamelists: m.stringvarnamelists.clone(),
         constfiles: m.constfiles.clone(),
     }
+}
+
+/// Parses the text of a `.bus` manifest and returns its simulation inputs.
+///
+/// # Errors
+/// The text is not a readable vehicle manifest.
+pub fn vehicle_input_from_text(text: &str) -> Result<VehicleInput, ScanError> {
+    let m = BusManifest::parse(text).map_err(|e| ScanError(e.to_string()))?;
+    Ok(vehicle_input_from_manifest(&m))
+}
+
+/// Decodes the bytes of a `.bus` file and returns its simulation inputs.
+///
+/// # Errors
+/// The bytes are not a readable vehicle manifest.
+pub fn vehicle_input_from_bytes(bytes: &[u8]) -> Result<VehicleInput, ScanError> {
+    vehicle_input_from_text(&decode_bytes(bytes))
 }
 
 /// One axle of the manifest as the simulation reads it.

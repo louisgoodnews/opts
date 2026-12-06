@@ -10,7 +10,7 @@ use crate::ScanError;
 mod input;
 mod raw;
 
-pub use input::vehicle_input_from_manifest;
+pub use input::{vehicle_input_from_bytes, vehicle_input_from_manifest, vehicle_input_from_text};
 
 /// Decodes the bytes of a `.bus` file and parses them into a [`BusRecord`].
 ///
