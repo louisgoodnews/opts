@@ -2,11 +2,11 @@
 
 use super::*;
 
-fn lantern() -> ScoLight {
+fn lantern() -> SceneryLightRecord {
     // `neonlight_M_whip_S.sco`: an arm over the road, pointing down and slightly inwards.
-    ScoLight {
-        position: Vec3::new(-2.965, 0.0, 7.17),
-        direction: Vec3::new(-0.3817, 0.0, -1.5344).normalize(),
+    SceneryLightRecord {
+        position: [-2.965, 0.0, 7.17],
+        direction: Vec3::new(-0.3817, 0.0, -1.5344).normalize().to_array(),
         color: [230.0, 230.0, 255.0],
         size_m: 2.0,
         variable: "NightlightA".into(),

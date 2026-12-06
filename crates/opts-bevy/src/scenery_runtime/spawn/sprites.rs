@@ -6,7 +6,7 @@ use super::*;
 pub(super) fn build_light(
     commands: &mut Commands,
     parent: Entity,
-    light: &ScoLight,
+    light: &SceneryLightRecord,
     engine: Option<&mut ScriptEngine>,
     assets: &mut SceneryBuildAssets<'_>,
 ) -> Entity {
@@ -24,7 +24,7 @@ pub(super) fn build_light(
         direction: if light.omni {
             Vec3::ZERO
         } else {
-            local(light.direction).normalize_or_zero()
+            local(Vec3::from_array(light.direction)).normalize_or_zero()
         },
         cos_inner: half(light.cone_inner_deg),
         cos_outer: half(light.cone_outer_deg),
@@ -32,7 +32,13 @@ pub(super) fn build_light(
     };
     let mesh = assets.lights.glow_mesh(assets.meshes);
     let material = assets.lights.material(assets.materials, light.color);
-    let e = spawn_light_sprite(commands, sprite, local(light.position), mesh, material);
+    let e = spawn_light_sprite(
+        commands,
+        sprite,
+        local(Vec3::from_array(light.position)),
+        mesh,
+        material,
+    );
     commands.entity(parent).add_child(e);
     // A directional light with the `cone` flag also draws a visible cone, next to the glow; its
     // brightness is the glow's level (the same variable, switched by the same night rule).

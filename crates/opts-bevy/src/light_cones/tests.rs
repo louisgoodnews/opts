@@ -26,10 +26,10 @@ fn e(i: u32) -> Entity {
     Entity::from_raw_u32(i).expect("entity")
 }
 
-fn light(direction: Vec3, omni: bool, cone: bool, inner: f32, outer: f32) -> ScoLight {
-    ScoLight {
-        position: Vec3::new(1.0, 2.0, 7.0),
-        direction,
+fn light(direction: Vec3, omni: bool, cone: bool, inner: f32, outer: f32) -> SceneryLightRecord {
+    SceneryLightRecord {
+        position: [1.0, 2.0, 7.0],
+        direction: direction.to_array(),
         color: [255.0, 128.0, 0.0],
         size_m: 1.0,
         variable: "NightlightA".into(),

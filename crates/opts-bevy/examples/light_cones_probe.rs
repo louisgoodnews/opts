@@ -24,7 +24,7 @@ use opts_bevy::light_cones::{
     LightConeRenderPlugin,
 };
 use opts_bevy::light_quality::{ladder_preset, LightMode, LightQualityInput};
-use opts_core::formats::scenery::ScoLight;
+use opts_model::SceneryLightRecord;
 
 #[derive(Clone, Copy, PartialEq)]
 enum Layout {

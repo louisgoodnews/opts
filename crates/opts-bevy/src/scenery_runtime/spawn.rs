@@ -2,7 +2,9 @@
 //! mesh parts (`docs/src/architecture/scenery-runtime.md`, "Entity layout").
 
 use bevy::prelude::*;
-use opts_core::formats::scenery::{SceneryObject, ScoLight};
+use opts_core::formats::scenery::SceneryObject;
+use opts_importer::scenery::light_from_sco;
+use opts_model::SceneryLightRecord;
 use opts_sim::script::ScriptEngine;
 use opts_traffic::SignalProgram;
 
@@ -116,7 +118,8 @@ pub fn build_scenery_object(
     }
     for light in &sco.lights {
         // Under the object root, whatever `[LOD]` band the light was declared in.
-        let e = build_light(commands, root, light, engine.as_deref_mut(), assets);
+        let rec: SceneryLightRecord = light_from_sco(light);
+        let e = build_light(commands, root, &rec, engine.as_deref_mut(), assets);
         rt.lights.push(e);
     }
     let mut root_cmd = commands.entity(root);

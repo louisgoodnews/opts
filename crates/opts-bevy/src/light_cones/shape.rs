@@ -110,15 +110,15 @@ pub fn lantern_cone_length(apex: Vec3, dir: Vec3) -> f32 {
 /// directional and carries the `cone` flag (parameter 22); omnidirectional lights, traffic
 /// signals and the like do not.
 #[must_use]
-pub fn lantern_cone_shape(light: &ScoLight) -> Option<ConeShape> {
+pub fn lantern_cone_shape(light: &SceneryLightRecord) -> Option<ConeShape> {
     if light.omni || !light.volumetric_cone {
         return None;
     }
-    let dir = omsi_to_bevy_pos(light.direction).normalize_or_zero();
+    let dir = omsi_to_bevy_pos(Vec3::from_array(light.direction)).normalize_or_zero();
     if dir == Vec3::ZERO {
         return None;
     }
-    let apex = omsi_to_bevy_pos(light.position);
+    let apex = omsi_to_bevy_pos(Vec3::from_array(light.position));
     let (half_angle, inner_frac) =
         cone_angles(light.cone_inner_deg, light.cone_outer_deg, LANTERN_HALF_DEG);
     Some(ConeShape {

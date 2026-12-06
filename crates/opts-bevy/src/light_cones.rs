@@ -34,8 +34,8 @@ use bevy::render::render_resource::{
     RenderPipelineDescriptor, SpecializedMeshPipelineError,
 };
 use bevy::shader::ShaderRef;
-use opts_core::formats::scenery::ScoLight;
 use opts_model::model_cfg::{LightEffectRecord, SpotlightRecord};
+use opts_model::SceneryLightRecord;
 
 use crate::coords::omsi_to_bevy_pos;
 use crate::light_quality::{LightQuality, LightQualityPlugin, LightQualitySet, MAX_CONE_CAP};
