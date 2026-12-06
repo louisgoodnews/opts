@@ -7,7 +7,11 @@ impl MeshAnimation {
     /// `pivot` is the mesh's own origin in OMSI vehicle axes (the matrix of its `.o3d`), used by
     /// animations declared `origin_from_mesh`.
     #[must_use]
-    pub fn from_mesh(owner: Entity, mesh: &ModelMesh, pivot: Option<MeshPivot>) -> Option<Self> {
+    pub fn from_mesh(
+        owner: Entity,
+        mesh: &ModelMeshRecord,
+        pivot: Option<MeshPivot>,
+    ) -> Option<Self> {
         if mesh.anims.iter().any(|a| needs_matrix(a, pivot)) {
             warn_matrix_once(&mesh.path);
         }

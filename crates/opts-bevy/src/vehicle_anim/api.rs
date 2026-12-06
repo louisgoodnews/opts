@@ -6,13 +6,13 @@ use super::*;
 /// its matrix chunk); it is used for `origin_from_mesh` unless an explicit `origin_trans` is given.
 /// The mesh's matrix rotation is not known here (identity); use [`anim_steps_with`] to pass it.
 #[must_use]
-pub fn anim_steps(anim: &ModelAnim, pivot: Option<Vec3>) -> Vec<AnimStep> {
+pub fn anim_steps(anim: &ModelAnimRecord, pivot: Option<Vec3>) -> Vec<AnimStep> {
     steps_of(anim, pivot.map(MeshPivot::plain))
 }
 
 /// [`anim_steps`] with the mesh's pivot and matrix rotation.
 #[must_use]
-pub fn anim_steps_with(anim: &ModelAnim, pivot: Option<MeshPivot>) -> Vec<AnimStep> {
+pub fn anim_steps_with(anim: &ModelAnimRecord, pivot: Option<MeshPivot>) -> Vec<AnimStep> {
     steps_of(anim, pivot)
 }
 

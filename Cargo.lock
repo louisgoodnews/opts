@@ -6456,6 +6456,7 @@ dependencies = [
  "opts-importer",
  "opts-logging",
  "opts-mesh-dir",
+ "opts-model",
  "opts-new-game-types",
  "opts-passenger-spec",
  "opts-pedestrian-rules",

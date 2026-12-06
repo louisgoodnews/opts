@@ -22,7 +22,10 @@ pub(super) fn build_mesh(mut args: MeshBuildArgs<'_, '_, '_>) {
     let steps: Vec<_> = def
         .animations
         .iter()
-        .flat_map(|a| anim_steps_with(a, if a.origin_from_mesh { pivot } else { None }))
+        .flat_map(|a| {
+            let record = opts_importer::bus::model_cfg::anim_from_model(a);
+            anim_steps_with(&record, if a.origin_from_mesh { pivot } else { None })
+        })
         .collect();
     tracing::debug!(
         root = ?args.root,

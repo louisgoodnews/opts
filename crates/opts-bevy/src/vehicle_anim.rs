@@ -27,7 +27,7 @@
 
 use bevy::math::{Mat4, Vec3, Vec4};
 use bevy::prelude::*;
-use opts_core::formats::vehicles::model::{AnimAction, ModelAnim, ModelMesh};
+use opts_model::model_cfg::{AnimActionRecord, ModelAnimRecord, ModelMeshRecord};
 
 use crate::ai_variables::{AiVariables, VariableSource};
 use crate::vehicle_script::VehicleScripts;

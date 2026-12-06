@@ -8,7 +8,6 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use opts_bevy::glass::{classify, SurfaceKind};
-use opts_core::formats::vehicles::model::ModelConfig;
 
 fn root() -> Option<PathBuf> {
     let root = std::env::var_os("OMSI_PATH").map(PathBuf::from);
@@ -22,7 +21,7 @@ fn root() -> Option<PathBuf> {
 /// the number of meshes of that LOD.
 fn panes(vehicle_root: &Path, cfg: &Path) -> Option<(BTreeMap<String, usize>, usize)> {
     let bytes = std::fs::read(cfg).ok()?;
-    let model = ModelConfig::parse_bytes(&bytes).ok()?;
+    let model = opts_importer::bus::model_cfg::model_config_from_bytes(&bytes).ok()?;
     let lod0 = model.lods.first()?;
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
     for mesh in &lod0.meshes {

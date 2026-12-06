@@ -1,8 +1,6 @@
 //! Helpers of the corpus test: the vehicle's `.hof` and its script textures.
 
-use opts_core::formats::{
-    hof::HofFile, script_texture::CpuScriptTexture, vehicles::model::ModelConfig,
-};
+use opts_core::formats::{hof::HofFile, script_texture::CpuScriptTexture};
 
 /// The first parsable `.hof` in the vehicle directory.
 pub(super) fn find_hof(bus_dir: &std::path::Path) -> Option<std::sync::Arc<HofFile>> {
@@ -30,7 +28,9 @@ pub(super) fn script_textures(
     if let Some(cfg_rel) = &record.model_cfg {
         if let Some(cfg_path) = install.find_in(bus_dir, cfg_rel) {
             if let Ok(cfg_bytes) = std::fs::read(&cfg_path) {
-                if let Ok(model) = ModelConfig::parse_bytes(&cfg_bytes) {
+                if let Ok(model) =
+                    opts_importer::bus::model_cfg::model_config_from_bytes(&cfg_bytes)
+                {
                     for st in &model.script_textures {
                         script_textures.push(CpuScriptTexture::new(st.width, st.height));
                     }

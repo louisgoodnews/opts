@@ -18,7 +18,7 @@ use super::*;
 /// right on a right turn, the 49 tilted ones of the Valiant, HOH and C2 families included
 /// (`rot_x` 8.9 to 31.6 with `rot_z ±90`, none before); with the matrix the wheel spins of the
 /// mirrored and turned wheel meshes roll forward (479 of 550, 112 without it).
-pub(super) fn matrix_rotation(a: &ModelAnim, pivot: Option<MeshPivot>) -> Option<Mat4> {
+pub(super) fn matrix_rotation(a: &ModelAnimRecord, pivot: Option<MeshPivot>) -> Option<Mat4> {
     let pivot = pivot?;
     if !a.origin_from_mesh
         || a.origin_trans.is_some()
@@ -33,14 +33,14 @@ pub(super) fn matrix_rotation(a: &ModelAnim, pivot: Option<MeshPivot>) -> Option
         return (!tips_over).then(swap_yz);
     }
     let p = pivot.vehicle_rotation();
-    let pure_x = a.origin_rot.x != 0.0 && a.origin_rot.y == 0.0 && a.origin_rot.z == 0.0;
+    let pure_x = a.origin_rot[0] != 0.0 && a.origin_rot[1] == 0.0 && a.origin_rot[2] == 0.0;
     (!(pure_x && p.determinant() > 0.0)).then_some(p)
 }
 
 /// Whether a translation of a y/z-swapping mesh (the NLC) is taken along the swapped axis: the
 /// sliding leaves of its outward-swinging sliding doors say `origin_rot_y 90` (the X axis down)
 /// and `anim_trans door_0_schiebe 0.47`, which with the swap runs along the bus, not down.
-pub(super) fn swaps_translation(a: &ModelAnim, pivot: Option<MeshPivot>) -> bool {
+pub(super) fn swaps_translation(a: &ModelAnimRecord, pivot: Option<MeshPivot>) -> bool {
     pivot.is_some_and(|p| p.is_swap_yz())
         && a.origin_from_mesh
         && a.origin_trans.is_none()
@@ -48,22 +48,23 @@ pub(super) fn swaps_translation(a: &ModelAnim, pivot: Option<MeshPivot>) -> bool
         && origin_rotation(a).transform_vector3(Vec3::X).z.abs() > 0.97
 }
 
-pub(super) fn needs_matrix(a: &ModelAnim, pivot: Option<MeshPivot>) -> bool {
+pub(super) fn needs_matrix(a: &ModelAnimRecord, pivot: Option<MeshPivot>) -> bool {
     matrix_rotation(a, pivot).is_some()
 }
 
 /// The origin rotation in vehicle axes: OMSI's angles turn the other way here (one handedness).
-pub(super) fn origin_rotation(a: &ModelAnim) -> Mat4 {
-    Mat4::from_rotation_x(-a.origin_rot.x.to_radians())
-        * Mat4::from_rotation_y(-a.origin_rot.y.to_radians())
-        * Mat4::from_rotation_z(-a.origin_rot.z.to_radians())
+pub(super) fn origin_rotation(a: &ModelAnimRecord) -> Mat4 {
+    Mat4::from_rotation_x(-a.origin_rot[0].to_radians())
+        * Mat4::from_rotation_y(-a.origin_rot[1].to_radians())
+        * Mat4::from_rotation_z(-a.origin_rot[2].to_radians())
 }
 
-pub(super) fn frame_of(a: &ModelAnim, pivot: Option<MeshPivot>, with_matrix: bool) -> Mat4 {
+pub(super) fn frame_of(a: &ModelAnimRecord, pivot: Option<MeshPivot>, with_matrix: bool) -> Mat4 {
     // An explicit `origin_trans` wins; `origin_from_mesh` takes the mesh's own origin (the
     // translation of its matrix chunk, e.g. a wheel's centre).
     let origin = a
         .origin_trans
+        .map(Vec3::from_array)
         .or_else(|| {
             a.origin_from_mesh
                 .then_some(pivot.map(|p| p.origin))
@@ -80,7 +81,7 @@ pub(super) fn frame_of(a: &ModelAnim, pivot: Option<MeshPivot>, with_matrix: boo
     Mat4::from_translation(origin) * matrix * rot
 }
 
-pub(super) fn steps_of(anim: &ModelAnim, pivot: Option<MeshPivot>) -> Vec<AnimStep> {
+pub(super) fn steps_of(anim: &ModelAnimRecord, pivot: Option<MeshPivot>) -> Vec<AnimStep> {
     let frame = frame_of(anim, pivot, false);
     let rot_frame = if needs_matrix(anim, pivot) {
         frame_of(anim, pivot, true)
@@ -94,7 +95,7 @@ pub(super) fn steps_of(anim: &ModelAnim, pivot: Option<MeshPivot>) -> Vec<AnimSt
     // sign flip of its own on top of a right-handed origin rotation.
     // The sliding leaves of the NLC's outward-swinging sliding doors: `origin_rot_y 90` (the X axis
     // up) and `anim_trans door_0_schiebe 0.47` run along the bus on the swapped mesh.
-    let door = |a: &AnimAction| a.variable.to_ascii_lowercase().starts_with("door");
+    let door = |a: &AnimActionRecord| a.variable.to_ascii_lowercase().starts_with("door");
     let swapped = swaps_translation(anim, pivot);
     let slide_frame = if swapped {
         Mat4::from_translation(frame.w_axis.truncate()) * swap_yz() * origin_rotation(anim)
@@ -105,7 +106,7 @@ pub(super) fn steps_of(anim: &ModelAnim, pivot: Option<MeshPivot>) -> Vec<AnimSt
     let scale = pivot
         .filter(|p| anim.origin_from_mesh && anim.origin_trans.is_none() && p.scale > 0.0)
         .map_or(1.0, |p| p.scale);
-    let mk = |a: &AnimAction, translate: bool| {
+    let mk = |a: &AnimActionRecord, translate: bool| {
         let slides = translate && swapped && door(a);
         let a_factor = if translate {
             a.factor * scale

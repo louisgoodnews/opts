@@ -8,7 +8,6 @@ use opts_bevy::{
     LightSwitch, MeshAnimation, PlayerVehicle, ScriptKeyBindings, ScriptLight, VehicleScripts,
 };
 use opts_core::formats::engine_config::KeyboardConfig;
-use opts_core::formats::vehicles::model::ModelConfig;
 use opts_sim::script::ScriptEngine;
 
 use self::consts::{KEYBOARD, MODEL, SCRIPT};
@@ -44,8 +43,8 @@ fn app() -> (App, Entity, Entity) {
             .chain(),
     );
 
-    let model = ModelConfig::parse(MODEL).expect("model parses");
-    let model_record = opts_importer::bus::model_cfg::model_config_from_model(&model);
+    let model = opts_importer::bus::model_cfg::model_config_from_bytes(MODEL.as_bytes())
+        .expect("model parses");
     let record =
         opts_importer::bus::model::bus_model_from_bytes(b"[friendlyname]\nTest\nBus\nTest\n")
             .expect("bus parses");
@@ -63,7 +62,7 @@ fn app() -> (App, Entity, Entity) {
     let root = spawn_vehicle_model(
         &mut commands,
         &record,
-        &model_record,
+        &model,
         Transform::IDENTITY,
         &[],
         &[],

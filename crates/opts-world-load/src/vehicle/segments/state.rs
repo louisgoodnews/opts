@@ -137,7 +137,7 @@ impl<'a> SegmentState<'a> {
     ) -> Option<opts_bevy::MeshAnimation> {
         opts_bevy::MeshAnimation::from_mesh(
             self.owner,
-            mesh_def,
+            &opts_importer::bus::model_cfg::mesh_from_model(mesh_def),
             mesh_pivot(job, &mesh_def.path, self.model_dir, mesh_def),
         )
     }

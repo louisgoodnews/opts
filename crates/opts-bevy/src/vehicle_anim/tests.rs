@@ -24,7 +24,8 @@ mod steering;
 mod wheel;
 
 fn steering_mesh(cfg: &str, pivot: Option<MeshPivot>) -> MeshAnimation {
-    let model = opts_core::formats::vehicles::model::ModelConfig::parse(cfg).expect("parses");
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(cfg.as_bytes()).expect("parses");
     MeshAnimation::from_mesh(Entity::PLACEHOLDER, &model.lods[0].meshes[0], pivot)
         .expect("animated")
 }

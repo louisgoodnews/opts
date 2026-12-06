@@ -3,7 +3,6 @@
 
 use bevy::math::Vec3;
 use opts_bevy::{anim_steps, anim_steps_with, animation_matrix, AnimStep, MeshPivot};
-use opts_core::formats::vehicles::model::ModelConfig;
 
 /// A barrier arm that turns about a horizontal axis (`origin_from_mesh`, `origin_rot_z 90`).
 /// A rotation whose axis tips over on a swapped mesh is not composed with the matrix (vehicle rule).
@@ -39,7 +38,8 @@ fn from_o3d_transform_reads_origin_in_vehicle_axes_and_normalises_rows() {
 fn a_plain_matrix_pivot_gives_the_same_motion_as_the_bare_origin() {
     // Regression guard: with no rotation in the matrix the new path must not change the motion.
     let origin = Vec3::new(0.2, 1.1, -0.4);
-    let model = ModelConfig::parse(ARM).expect("parses");
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(ARM.as_bytes()).expect("parses");
     let anim = &model.lods[0].meshes[0].anims[0];
     let old = anim_steps(anim, Some(origin));
     let new = anim_steps_with(anim, Some(MeshPivot::plain(origin)));
@@ -53,7 +53,8 @@ fn a_swapped_matrix_turns_the_arm_about_the_frame_of_its_file() {
     // The arm's file matrix swaps y and z: the arm turns about the axis its file gives, so its
     // tip ends up somewhere else than with the bare origin (which has no rotation of its own).
     let origin = Vec3::new(0.0, 0.5, 0.0);
-    let model = ModelConfig::parse(ARM).expect("parses");
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(ARM.as_bytes()).expect("parses");
     let anim = &model.lods[0].meshes[0].anims[0];
     let bare = anim_steps(anim, Some(origin));
     let swapped = MeshPivot {

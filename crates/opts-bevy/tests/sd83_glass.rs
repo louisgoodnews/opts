@@ -5,9 +5,9 @@
 use std::path::PathBuf;
 
 use opts_bevy::TextureOverride;
-use opts_core::formats::vehicles::model::ModelConfig;
+use opts_model::model_cfg::ModelMaterialRecord;
 
-fn over(m: &opts_core::formats::vehicles::model::ModelMaterial) -> TextureOverride {
+fn over(m: &ModelMaterialRecord) -> TextureOverride {
     TextureOverride {
         clamp: false,
         slot: m.slot_index as usize,
@@ -32,7 +32,8 @@ fn sd83_window_glass_follows_envir_brightness_and_weather_overlays_stay_out() {
     let Ok(bytes) = std::fs::read(root.join("Vehicles/MAN_SD200/Model/model_SD83.cfg")) else {
         return;
     };
-    let model = ModelConfig::parse_bytes(&bytes).expect("model_SD83.cfg");
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(&bytes).expect("model_SD83.cfg");
     let mut glass = 0;
     let mut weather = 0;
     let mut followed = 0;

@@ -10,7 +10,7 @@
 //! free roam and the on-foot ego camera). A mesh with both bits (3) or none (0) is never tagged.
 
 use bevy::prelude::*;
-use opts_core::formats::vehicles::model::ViewpointFlags;
+use opts_model::model_cfg::ViewpointFlags;
 
 use crate::camera::{CameraMode, CameraState};
 

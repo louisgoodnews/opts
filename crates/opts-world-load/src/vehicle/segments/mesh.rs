@@ -40,7 +40,9 @@ impl<'a> SegmentState<'a> {
         } else {
             self.animation_of(job, mesh_def)
         };
-        let view_scope = opts_bevy::ViewScope::of(mesh_def.viewpoint);
+        let view_scope = opts_bevy::ViewScope::of(opts_model::model_cfg::ViewpointFlags::new(
+            mesh_def.viewpoint.0,
+        ));
         let hot_spot = super::super::hot_spots::hot_spot_of(&self.lod0.meshes, mesh_index);
         if loaded.skinned {
             let trailer = self.trailer_front(assets.meshes, mesh_index, &loaded.parts);
