@@ -59,6 +59,6 @@ The Phase 13 numbers in ROADMAP.md (bevy 130, traffic 14) were stale; the script
 ## Open points for the migration
 
 1. Lower the `opts-sim` (31 to 25) and `opts-traffic-lanes` (3 to 2) ratchets with `--write` in the first change that touches those crates; the other crates stay at their numbers until their milestone.
-2. `opts-bevy` (`crates/opts-bevy/Cargo.toml:18`) depends directly on `opts-omsi-reader`, a legacy OMSI reader crate (`opts-catalogue` has not depended on it since M-0180 S7). It is not `opts-omsi` by name, so the rule in CONTRIBUTING (section 9, "must never depend on `opts-omsi`") is not broken on the letter, but the spirit is: the project lead must decide whether these reads move behind `opts-importer` or whether `opts-omsi-reader` is allowed. Decide in M-0177 and M-0180.
+2. `opts-bevy` (`crates/opts-bevy/Cargo.toml:18`) depends directly on `opts-omsi-reader`, a legacy OMSI reader crate (`opts-catalogue` has not depended on it since M-0180 S7). **Decided 2026-12-06 by the project owner:** these reads move behind `opts-importer`, and `opts-omsi-reader` is dropped from `opts-bevy` with no exception (recorded in [M-0177](M-0177.md), deliverable 5). M-0180 is already done, so the decision needs no further action there.
 3. The rule is checked by the count only: `scripts/omsi_uses.py` counts uses, not Cargo edges. A direct Cargo dependency on `opts-omsi` in an engine crate would pass the ratchet and must be caught by review, or by a new check (not part of this plan).
 

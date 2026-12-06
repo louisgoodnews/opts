@@ -469,7 +469,7 @@ Note: **🎓 Tutorials & Examples**
   - [x] Format modules moved, corpus tests identical, no engine crate depends on `opts-omsi`.
 - [x] **📚 Native Model, Importer, Workspace Wiring and Documentation** — [M-0134](phase-13/M-0134.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] `opts-model` stubs, importer, workspace updated, ADR-0014 accepted, crate graph and CONTRIBUTING updated, merge `--no-ff`.
-- [ ] **🧭 Migrate `opts-bevy` off the `opts-core` OMSI facade** — [M-0177](phase-13/M-0177.md) — 📝 proposed 2026-12-05 (issue #6): 149 uses, planning only
+- [ ] **🧭 Migrate `opts-bevy` off the `opts-core` OMSI facade** — [M-0177](phase-13/M-0177.md) — 📐 planned 2026-12-06 (issue #6): slice plan in M-0177 Notes; not started; 149 uses
   - [ ] Replace `opts_core` OMSI imports in `opts-bevy` with `opts-omsi` or `opts-model` paths; ratchet in `docs/dev/omsi-uses-known.txt` falls as uses go.
 - [x] **🧭 Migrate `opts-sim` off the `opts-core` OMSI facade** — [M-0178](phase-13/M-0178.md) — ✅ closed 2026-12-06 (issue #6): 0 uses (was 25); S0 to S6 done, S6 in `d287e849`
   - [ ] Replace `opts_core` OMSI imports in `opts-sim`; lower the ratchet from 31.
