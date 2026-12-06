@@ -84,7 +84,7 @@ pub fn load_player_vehicle(
 
     ensure_repaints(job, &bus_path, &manifest);
     job.cache.texture_replacements = repaint_map(job, &model);
-    job.cache.texchange = crate::texchange::texchange_map(job, &bus_dir, &model);
+    job.cache.texchange = crate::texchange::texchange_map(job, &bus_dir, &model_record);
     super::trace::begin_frame();
     let trailer = skins::trailer_link(job, &bus_dir, &manifest);
     let (mesh_count, vertex_count, min, max) = load_head_segment_meshes(

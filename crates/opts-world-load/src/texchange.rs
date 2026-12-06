@@ -4,8 +4,8 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use opts_core::formats::vehicles::model::ModelConfig;
 use opts_core::formats::vehicles::texchange_defaults;
+use opts_model::ModelConfigRecord;
 
 use crate::WorldLoadJob;
 
@@ -14,7 +14,7 @@ use crate::WorldLoadJob;
 pub(crate) fn texchange_map(
     job: &mut WorldLoadJob,
     vehicle_dir: &Path,
-    model: &ModelConfig,
+    model: &ModelConfigRecord,
 ) -> HashMap<String, String> {
     let mut out = HashMap::new();
     for rel in &model.texchanges {

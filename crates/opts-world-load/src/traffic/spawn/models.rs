@@ -78,16 +78,14 @@ pub(crate) fn build_unit_models(
                 head_canvases = Some(canvases);
             }
         }
+        let record = opts_importer::bus::model_cfg::model_config_from_model(&unit.model);
         job.cache.texture_replacements = unit
             .repaints
-            .replacements(
-                &pick_repaint(&unit.repaints),
-                &opts_importer::bus::model_cfg::model_config_from_model(&unit.model).ctc_textures,
-            )
+            .replacements(&pick_repaint(&unit.repaints), &record.ctc_textures)
             .into_iter()
             .collect();
         let vehicle_dir = unit.bus_path.parent().unwrap_or(Path::new(""));
-        job.cache.texchange = crate::texchange::texchange_map(job, vehicle_dir, &unit.model);
+        job.cache.texchange = crate::texchange::texchange_map(job, vehicle_dir, &record);
         let (count, _, min, max) = load_segment_meshes_for(
             job,
             commands,
