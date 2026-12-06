@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use opts_bevy::OmsiInstall;
 use opts_core::formats::cti::CtiFile;
-use opts_core::formats::vehicles::model::ModelConfig;
+use opts_model::model_cfg::ModelConfigRecord;
 
 use super::folders::dirs_ignoring_case;
 use super::VehicleRepaints;
@@ -25,7 +25,7 @@ pub(super) fn add_model_repaints(
     out: &mut VehicleRepaints,
     root: &Path,
     bus_dir: &Path,
-    model: &ModelConfig,
+    model: &ModelConfigRecord,
 ) {
     let install = OmsiInstall::new(root);
     let mut found: BTreeMap<String, Vec<(String, String)>> = BTreeMap::new();

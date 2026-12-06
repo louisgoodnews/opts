@@ -55,9 +55,12 @@ pub(super) fn repaint_map(
     } else {
         job.config.livery.as_str()
     };
-    r.replacements(name, &model.ctc_textures)
-        .into_iter()
-        .collect()
+    r.replacements(
+        name,
+        &opts_importer::bus::model_cfg::model_config_from_model(model).ctc_textures,
+    )
+    .into_iter()
+    .collect()
 }
 
 /// Loads the visible lod0 meshes of one vehicle segment as children of `root`.

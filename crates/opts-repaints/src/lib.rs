@@ -79,7 +79,7 @@ impl VehicleRepaints {
     pub fn replacements(
         &self,
         name: &str,
-        slots: &[opts_core::formats::vehicles::model::CtcTexture],
+        slots: &[opts_model::model_cfg::CtcTextureRecord],
     ) -> Vec<(String, PathBuf)> {
         if name == self.default_name {
             return Vec::new();

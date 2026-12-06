@@ -2,8 +2,6 @@
 
 use super::*;
 
-use opts_core::formats::vehicles::model::ModelConfig;
-
 fn tmp_root(tag: &str) -> PathBuf {
     let scratch = std::env::current_exe()
         .unwrap()
@@ -136,7 +134,7 @@ fn model_repaints_resolve_the_colorscheme_folder_from_the_sco_folder() {
         "[item]\nRot\nfarbschema\nred.tga\n",
     )
     .unwrap();
-    let model = ModelConfig::parse_bytes(
+    let model = opts_importer::bus::model_cfg::model_config_from_bytes(
         b"[CTC]\nColorscheme\nTexture\n0\n[CTCTexture]\nfarbschema\nCar_Main.tga\n",
     )
     .unwrap();

@@ -42,8 +42,12 @@ pub(super) fn load_unit(
         .as_ref()
         .map(|f| f.livery.clone())
         .unwrap_or_default();
-    let repaints =
-        opts_repaints::discover_for_model(&job.config.root, &dir, &model, &default_livery);
+    let repaints = opts_repaints::discover_for_model(
+        &job.config.root,
+        &dir,
+        &opts_importer::bus::model_cfg::model_config_from_model(&model),
+        &default_livery,
+    );
     let unit = Unit {
         bus_path: path.to_path_buf(),
         name: path

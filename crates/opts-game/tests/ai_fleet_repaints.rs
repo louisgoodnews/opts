@@ -47,7 +47,7 @@ fn check(map: &str) {
             let Some(cfg) = install.find_in(&vdir, &cfg_rel) else {
                 continue;
             };
-            let Ok(model) = opts_core::formats::vehicles::ModelConfig::parse_bytes(
+            let Ok(model) = opts_importer::bus::model_cfg::model_config_from_bytes(
                 &std::fs::read(cfg).unwrap_or_default(),
             ) else {
                 continue;

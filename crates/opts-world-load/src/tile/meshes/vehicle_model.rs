@@ -69,9 +69,17 @@ pub(in crate::tile) fn spawn_vehicle_model(
         .model_repaints
         .entry(cfg_path.clone())
         .or_insert_with(|| {
-            opts_repaints::discover_for_model(&job.config.root, sco_dir, &model, "")
+            opts_repaints::discover_for_model(
+                &job.config.root,
+                sco_dir,
+                &opts_importer::bus::model_cfg::model_config_from_model(&model),
+                "",
+            )
         });
-    let replacements = repaints.replacements(repaints.pick(repaint_seed), &model.ctc_textures);
+    let replacements = repaints.replacements(
+        repaints.pick(repaint_seed),
+        &opts_importer::bus::model_cfg::model_config_from_model(&model).ctc_textures,
+    );
     job.cache.texture_replacements = replacements.into_iter().collect();
     let (mut count, mut verts) = (0, 0);
     for lod in lods {

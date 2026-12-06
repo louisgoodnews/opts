@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use opts_bevy::OmsiInstall;
-use opts_core::formats::vehicles::model::ModelConfig;
 use opts_core::formats::vehicles::BusManifest;
+use opts_model::ModelConfigRecord;
 
 use super::model::add_model_repaints;
 use super::VehicleRepaints;
@@ -87,7 +87,7 @@ pub fn discover_at(root: &Path, bus_path: &Path, default_name: &str) -> VehicleR
     let install = OmsiInstall::new(root);
     let bus_dir = bus_path.parent().map(Path::to_path_buf).unwrap_or_default();
     out.folder = family_folder(bus_path);
-    let model = (|| -> Result<(ModelConfig, BTreeMap<String, std::collections::BTreeSet<String>>), String> {
+    let model = (|| -> Result<(ModelConfigRecord, BTreeMap<String, std::collections::BTreeSet<String>>), String> {
         let manifest =
             BusManifest::parse_bytes(&std::fs::read(bus_path).map_err(|e| e.to_string())?)
                 .map_err(|e| e.to_string())?;
@@ -96,7 +96,7 @@ pub fn discover_at(root: &Path, bus_path: &Path, default_name: &str) -> VehicleR
         let cfg = install
             .find_in(&bus_dir, &rel)
             .ok_or_else(|| format!("model config not found: {rel}"))?;
-        let model = ModelConfig::parse_bytes(&std::fs::read(cfg).map_err(|e| e.to_string())?)
+        let model = opts_importer::bus::model_cfg::model_config_from_bytes(&std::fs::read(cfg).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
         Ok((model, declared))
     })();
@@ -121,7 +121,7 @@ pub fn discover_at(root: &Path, bus_path: &Path, default_name: &str) -> VehicleR
 pub fn discover_for_model(
     root: &Path,
     vehicle_dir: &Path,
-    model: &ModelConfig,
+    model: &ModelConfigRecord,
     default_name: &str,
 ) -> VehicleRepaints {
     let mut out = VehicleRepaints {

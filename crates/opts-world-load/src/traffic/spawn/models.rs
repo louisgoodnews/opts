@@ -80,7 +80,10 @@ pub(crate) fn build_unit_models(
         }
         job.cache.texture_replacements = unit
             .repaints
-            .replacements(&pick_repaint(&unit.repaints), &unit.model.ctc_textures)
+            .replacements(
+                &pick_repaint(&unit.repaints),
+                &opts_importer::bus::model_cfg::model_config_from_model(&unit.model).ctc_textures,
+            )
             .into_iter()
             .collect();
         let vehicle_dir = unit.bus_path.parent().unwrap_or(Path::new(""));
