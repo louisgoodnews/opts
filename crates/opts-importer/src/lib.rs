@@ -13,6 +13,8 @@ pub mod bus;
 pub mod cabin;
 pub mod friendly;
 pub mod map;
+pub mod map_spline;
+pub mod map_terrain;
 pub mod scenery;
 pub mod script;
 pub mod spline;
