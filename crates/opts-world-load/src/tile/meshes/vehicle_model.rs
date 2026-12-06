@@ -53,8 +53,9 @@ pub(in crate::tile) fn spawn_vehicle_model(
         stats.objects_failed += 1;
         return;
     }
+    let record = opts_importer::bus::model_cfg::model_config_from_model(&model);
     let model_dir =
-        super::super::super::mesh_dir::model_mesh_dir(&job.install, sco_dir, &cfg_path, &model);
+        super::super::super::mesh_dir::model_mesh_dir(&job.install, sco_dir, &cfg_path, &record);
     let tex_dirs = vec![
         job.install
             .find_in(sco_dir, "texture")
@@ -69,17 +70,9 @@ pub(in crate::tile) fn spawn_vehicle_model(
         .model_repaints
         .entry(cfg_path.clone())
         .or_insert_with(|| {
-            opts_repaints::discover_for_model(
-                &job.config.root,
-                sco_dir,
-                &opts_importer::bus::model_cfg::model_config_from_model(&model),
-                "",
-            )
+            opts_repaints::discover_for_model(&job.config.root, sco_dir, &record, "")
         });
-    let replacements = repaints.replacements(
-        repaints.pick(repaint_seed),
-        &opts_importer::bus::model_cfg::model_config_from_model(&model).ctc_textures,
-    );
+    let replacements = repaints.replacements(repaints.pick(repaint_seed), &record.ctc_textures);
     job.cache.texture_replacements = replacements.into_iter().collect();
     let (mut count, mut verts) = (0, 0);
     for lod in lods {

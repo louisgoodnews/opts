@@ -71,14 +71,15 @@ pub fn load_player_vehicle(
     set_texture_defs(job, &model);
     tracing::info!(path = %cfg_path.display(), lods = model.lods.len(), meshes = lod0.meshes.len(), "vehicle model config parsed");
 
-    let model_dir = super::mesh_dir::model_mesh_dir(&job.install, &bus_dir, &cfg_path, &model);
+    let model_record = opts_importer::bus::model_cfg::model_config_from_model(&model);
+    let model_dir =
+        super::mesh_dir::model_mesh_dir(&job.install, &bus_dir, &cfg_path, &model_record);
     let tex_dirs = opts_repaints::texture_dirs(&bus_dir, &model_dir);
 
     let (spawn_world, heading_deg, root_tf) = spawn_pose(job)?;
     let bevy_pos = root_tf.translation;
     set_vehicle_dirs(job, (&bus_dir, &model_dir, &tex_dirs));
     let record = opts_importer::bus::model::bus_model_from_manifest(&manifest);
-    let model_record = opts_importer::bus::model_cfg::model_config_from_model(&model);
     let root = spawn_vehicle_model(commands, &record, &model_record, root_tf, &[], &[]);
 
     ensure_repaints(job, &bus_path, &manifest);

@@ -11,7 +11,7 @@
 use std::path::{Path, PathBuf};
 
 use opts_bevy::OmsiInstall;
-use opts_core::formats::vehicles::model::ModelConfig;
+use opts_model::model_cfg::ModelConfigRecord;
 
 /// The base folder for the meshes of `model` (read from `cfg_path`) of the vehicle in `bus_dir`,
 /// judged by the meshes of every level of detail.
@@ -19,7 +19,7 @@ pub fn model_mesh_dir(
     install: &OmsiInstall,
     bus_dir: &Path,
     cfg_path: &Path,
-    model: &ModelConfig,
+    model: &ModelConfigRecord,
 ) -> PathBuf {
     let meshes: Vec<&str> = model
         .lods

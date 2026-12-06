@@ -20,7 +20,12 @@ pub(super) fn load_unit(
         .ok_or_else(|| format!("model config not found: {cfg_rel}"))?;
     let model = ModelConfig::parse_bytes(&std::fs::read(&cfg).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
-    let model_dir = super::super::mesh_dir::model_mesh_dir(&job.install, &dir, &cfg, &model);
+    let model_dir = super::super::mesh_dir::model_mesh_dir(
+        &job.install,
+        &dir,
+        &cfg,
+        &opts_importer::bus::model_cfg::model_config_from_model(&model),
+    );
     let consts: Vec<ConstFile> = manifest
         .constfiles
         .iter()

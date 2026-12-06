@@ -57,7 +57,12 @@ fn parse_unit(
         .find(|l| l.threshold == 0.0)
         .or_else(|| model.lods.first())?
         .clone();
-    let model_dir = crate::mesh_dir::model_mesh_dir(&job.install, &dir, &cfg, &model);
+    let model_dir = crate::mesh_dir::model_mesh_dir(
+        &job.install,
+        &dir,
+        &cfg,
+        &opts_importer::bus::model_cfg::model_config_from_model(&model),
+    );
     let tex_dirs = opts_repaints::texture_dirs(&dir, &model_dir);
     let defs = UnitDefs {
         bus_path: path.to_path_buf(),
