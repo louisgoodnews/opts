@@ -23,6 +23,7 @@ pub mod scenery;
 pub mod scenery_light;
 pub mod source;
 pub mod spline;
+pub mod spline_profile;
 pub mod vehicle;
 pub mod vehicle_input;
 
@@ -36,5 +37,9 @@ pub use scenery::{MaterialRef, MeshRef, SceneryRecord};
 pub use scenery_light::SceneryLightRecord;
 pub use source::{ContentError, ContentSource};
 pub use spline::SplineRecord;
+pub use spline_profile::{
+    SplineGraphicalProfileRecord, SplineHeightProfileRecord, SplinePathRecord,
+    SplineProfilePointRecord, SplineRailEnhRecord,
+};
 pub use vehicle::{AxleDefinition, VehicleDefinition};
 pub use vehicle_input::{AxleInput, VehicleInput};

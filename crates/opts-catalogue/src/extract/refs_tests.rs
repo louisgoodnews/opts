@@ -59,6 +59,7 @@ fn a_scenery_record_yields_its_references_in_catalogue_order() {
 fn a_spline_record_yields_its_non_empty_textures() {
     let rec = SplineRecord {
         textures: vec![String::new(), "road.bmp".into()],
+        ..Default::default()
     };
     let refs = spline_refs("Splines/R", &rec);
     assert_eq!(names(&refs), vec![("texture", "road.bmp".to_string())]);
