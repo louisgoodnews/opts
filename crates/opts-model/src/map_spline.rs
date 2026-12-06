@@ -32,3 +32,28 @@ pub struct MapSplineInstanceRecord {
     /// Additional raw parameters preserved from the block, in file order.
     pub raw_params: Vec<String>,
 }
+
+impl MapSplineInstanceRecord {
+    /// The explicit total height change of a `[spline_h]` record (parameter 13), when it has one
+    /// that is not zero. Same rule as the parser's `MapSplineInstance::explicit_rise`.
+    #[must_use]
+    pub fn explicit_rise(&self) -> Option<f32> {
+        self.raw_params
+            .get(2)
+            .and_then(|v| v.trim().parse::<f32>().ok())
+            .filter(|h| self.has_height_profile && h.abs() > 1e-6)
+    }
+
+    /// Height of the centre line above the spline's start after `s` metres. Same formula as the
+    /// parser's `MapSplineInstance::height_offset` (both call `opts_types::spline_height_offset`).
+    #[must_use]
+    pub fn height_offset(&self, s: f32) -> f32 {
+        opts_types::spline_height_offset(
+            f64::from(self.gradient_start),
+            f64::from(self.gradient_end),
+            self.explicit_rise().map(f64::from),
+            f64::from(s),
+            f64::from(self.length_m.max(0.01)),
+        ) as f32
+    }
+}

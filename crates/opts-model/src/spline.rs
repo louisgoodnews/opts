@@ -27,4 +27,32 @@ pub struct SplineRecord {
     pub paths: Vec<SplinePathRecord>,
     /// Rail geometry parameters, when the spline has `[rail_enh]`.
     pub rail_enh: Option<SplineRailEnhRecord>,
+    /// The ground surface the profile lays down (the parser's `ground_surface`, computed at import).
+    pub ground_surface: Vec<SurfaceSegmentRecord>,
+}
+
+/// One straight piece of a spline's ground surface: lateral offsets `x0 < x1` and heights (m)
+/// relative to the datum. Computed at import by the parser's `ground_surface`.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct SurfaceSegmentRecord {
+    /// Left end (m).
+    pub x0: f32,
+    /// Height at the left end (m).
+    pub z0: f32,
+    /// Right end (m).
+    pub x1: f32,
+    /// Height at the right end (m).
+    pub z1: f32,
+}
+
+impl SurfaceSegmentRecord {
+    /// Height at lateral offset `x` (extrapolated outside the segment).
+    #[must_use]
+    pub fn z_at(&self, x: f32) -> f32 {
+        let dx = self.x1 - self.x0;
+        if dx.abs() < 1e-9 {
+            return self.z0.min(self.z1);
+        }
+        self.z0 + (self.z1 - self.z0) * (x - self.x0) / dx
+    }
 }

@@ -4,7 +4,7 @@
 
 mod profile;
 
-use opts_model::SplineRecord;
+use opts_model::{spline::SurfaceSegmentRecord, SplineRecord};
 use opts_omsi::formats::scenery::SplineProfile;
 
 use crate::ScanError;
@@ -36,6 +36,16 @@ pub fn spline_from_profile(sli: &SplineProfile) -> SplineRecord {
             .collect(),
         paths: sli.paths.iter().map(profile::path).collect(),
         rail_enh: sli.rail_enh.as_ref().map(profile::rail),
+        ground_surface: sli
+            .ground_surface()
+            .iter()
+            .map(|g| SurfaceSegmentRecord {
+                x0: g.x0,
+                z0: g.z0,
+                x1: g.x1,
+                z1: g.z1,
+            })
+            .collect(),
     }
 }
 
@@ -71,6 +81,20 @@ mod tests {
         assert_eq!(r.length, Some(10.0));
         assert_eq!(r.render_type.as_deref(), Some("4"));
         assert!(r.only_editor && r.scale_tex_by_length);
+    }
+
+    #[test]
+    fn the_ground_surface_equals_the_parser_segments_field_by_field() {
+        // `[onlyeditor]` profiles have no surface, so the test drops that keyword.
+        let sli = SplineProfile::parse(SLI.replace("[onlyeditor]\n", "").as_bytes()).unwrap();
+        let r = spline_from_profile(&sli);
+        let want = sli.ground_surface();
+        assert!(!want.is_empty(), "the test profile has a flat ribbon");
+        assert_eq!(r.ground_surface.len(), want.len());
+        for (a, b) in r.ground_surface.iter().zip(&want) {
+            assert_eq!((a.x0, a.z0, a.x1, a.z1), (b.x0, b.z0, b.x1, b.z1));
+            assert_eq!(a.z_at(0.5), b.z_at(0.5));
+        }
     }
 
     #[test]
