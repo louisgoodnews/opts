@@ -32,7 +32,7 @@ pub struct TextureOverride {
     /// material's own texture: the emissive texture is texture × light map (see
     /// [`compose_light`]), with an emissive strength of 0; the variable is reported in
     /// [`ModelPart::light_variable`] for the runtime to drive (`crate::vehicle_lights`).
-    pub light_map: Option<LightMap>,
+    pub light_map: Option<LightMapRecord>,
     /// `[matl_nightmap]`: the night texture, drawn as it is (lit windows, a display's backlight)
     /// when the night switch (`NightlightA`) is on; used when the material has no light map.
     pub night_map: Option<String>,

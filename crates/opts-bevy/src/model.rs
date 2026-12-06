@@ -20,7 +20,7 @@ use bevy::prelude::AlphaMode;
 
 use opts_core::formats::o3d::{self, O3d};
 use opts_core::formats::scenery::BaseSurface;
-use opts_core::formats::vehicles::model::LightMap;
+use opts_model::model_cfg::LightMapRecord;
 
 use crate::material::o3d_material_to_standard_material;
 

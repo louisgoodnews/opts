@@ -106,7 +106,7 @@ impl SceneryObjectCache {
 #[must_use]
 pub fn light_map_of(
     m: &opts_core::formats::scenery::ScoMaterial,
-) -> Option<opts_core::formats::vehicles::model::LightMap> {
+) -> Option<opts_model::model_cfg::LightMapRecord> {
     // `[matl_nightmap]` is the material's `night_map`, drawn as it is (it is the lit picture,
     // not a mask that lights the texture like a light map).
     let texture = m.light_map.clone()?;
@@ -114,7 +114,7 @@ pub fn light_map_of(
         .light_map_variable
         .clone()
         .unwrap_or_else(|| opts_bevy::scenery_runtime::NIGHT_VARIABLE.to_owned());
-    Some(opts_core::formats::vehicles::model::LightMap { texture, variable })
+    Some(opts_model::model_cfg::LightMapRecord { texture, variable })
 }
 
 fn problems(diags: &[Diagnostic]) -> usize {

@@ -95,7 +95,10 @@ pub(crate) fn build_overrides(
                         )
                     })
                 }),
-            light_map: m.light_map.clone(),
+            light_map: m.light_map.as_ref().map(|l| opts_model::model_cfg::LightMapRecord {
+                texture: l.texture.clone(),
+                variable: l.variable.clone(),
+            }),
             night_map: m.night_map.clone().filter(|t| !t.trim().is_empty()),
             bump_map: m
                 .bump_map
