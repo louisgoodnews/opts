@@ -6230,7 +6230,6 @@ version = "0.1.0"
 dependencies = [
  "bincode",
  "glam",
- "opts-core",
  "opts-importer",
  "opts-kinematic",
  "opts-model",

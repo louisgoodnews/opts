@@ -13,7 +13,6 @@ workspace = true
 
 [dependencies]
 # Internal
-opts-core = { workspace = true }
 opts-importer = { workspace = true }
 opts-model = { workspace = true }
 opts-sim-passengers = { workspace = true }

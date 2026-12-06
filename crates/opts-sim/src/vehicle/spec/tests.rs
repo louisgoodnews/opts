@@ -1,12 +1,11 @@
 //! Unit tests of `spec`.
 
 use super::*;
-use opts_core::formats::vehicles::bus::BusManifest;
-use opts_importer::bus::vehicle_input_from_manifest;
+use opts_importer::bus::vehicle_input_from_text;
 
 /// The plain inputs of a manifest text, as the importer fills them.
 fn input(text: &str) -> VehicleInput {
-    vehicle_input_from_manifest(&BusManifest::parse(text).expect("parses"))
+    vehicle_input_from_text(text).expect("parses")
 }
 
 #[test]
