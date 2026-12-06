@@ -47,6 +47,8 @@ pub fn scenery_from_object(sco: &SceneryObject) -> SceneryRecord {
         surface: sco.surface,
         crossing_deformation: sco.crossing_deformation.clone(),
         no_map_lighting: sco.no_map_lighting,
+        model_cfg: sco.model_cfg.clone(),
+        carpark_p: sco.carpark_p,
         map_lights: sco.map_lights.iter().map(map_light).collect(),
     }
 }
@@ -86,6 +88,11 @@ fn material_ref(m: &ScoMaterial) -> MaterialRef {
         light_map: m.light_map.clone(),
         night_map: m.night_map.clone(),
         env_map_texture: m.env_map.as_ref().map(|(texture, _)| texture.clone()),
+        material_index: m.material_index,
+        alpha_mode: m.alpha_mode,
+        light_map_variable: m.light_map_variable.clone(),
+        trans_map: m.trans_map,
+        text_texture: m.text_texture,
     }
 }
 

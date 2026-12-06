@@ -19,6 +19,7 @@ fn a_scenery_record_yields_its_references_in_catalogue_order() {
                 light_map: Some("lm.bmp".into()),
                 night_map: None,
                 env_map_texture: Some("env.bmp".into()),
+                ..Default::default()
             }],
             ..Default::default()
         }],

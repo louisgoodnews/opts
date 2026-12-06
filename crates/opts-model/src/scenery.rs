@@ -15,6 +15,16 @@ pub struct MaterialRef {
     pub night_map: Option<String>,
     /// Environment map texture file name, when set.
     pub env_map_texture: Option<String>,
+    /// Slot index of the material (`[matl]` order within its mesh).
+    pub material_index: usize,
+    /// Alpha mode of the material, as the parser reads it, when set.
+    pub alpha_mode: Option<u32>,
+    /// Script variable that drives the light map, when set.
+    pub light_map_variable: Option<String>,
+    /// Whether the material is a transparent map.
+    pub trans_map: bool,
+    /// Text texture index of the material, when set.
+    pub text_texture: Option<usize>,
 }
 
 /// One `[maplight]` of a scenery object: a point light of the map at a position in object-local
@@ -80,6 +90,10 @@ pub struct SceneryRecord {
     pub crossing_deformation: Option<String>,
     /// `[nomaplighting]`: the object is not lit by the map lights.
     pub no_map_lighting: bool,
+    /// Vehicle model config file the object names, when set.
+    pub model_cfg: Option<String>,
+    /// Whether the object is a car park place.
+    pub carpark_p: bool,
     /// `[maplight]` lamps of the object, in file order.
     pub map_lights: Vec<MapLightRecord>,
 }
