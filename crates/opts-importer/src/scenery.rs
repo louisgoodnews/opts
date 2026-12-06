@@ -1,5 +1,12 @@
 //! Scenery scan: parses one `.sco` file with `opts-omsi` and returns the [`SceneryRecord`] that
-//! the catalogue and the importer read (friendly name, meshes, materials and referenced files).
+//! the catalogue and the importer read (friendly name, meshes, materials, lights, surface flags
+//! and referenced files). The light and base-surface copies are in [`light`] and [`surface`].
+
+mod light;
+mod surface;
+
+pub use light::light_from_sco;
+pub use surface::base_surface_from_parsed;
 
 use opts_model::{MaterialRef, MeshRef, SceneryRecord};
 use opts_omsi::formats::scenery::{SceneryObject, ScoMaterial, ScoMesh};
@@ -33,6 +40,9 @@ pub fn scenery_from_object(sco: &SceneryObject) -> SceneryRecord {
         constfiles: sco.constfiles.clone(),
         sound: sco.sound.clone(),
         tree_texture: sco.tree.as_ref().map(|t| t.texture.clone()),
+        lights: sco.lights.iter().map(light_from_sco).collect(),
+        surface: sco.surface,
+        crossing_deformation: sco.crossing_deformation.clone(),
     }
 }
 
@@ -77,6 +87,18 @@ mod tests {
         );
         assert_eq!(r.collision_meshes, vec!["coll.o3d"]);
         assert_eq!(r.tree_texture.as_deref(), Some("leaf.tga"));
+    }
+
+    #[test]
+    fn lights_surface_flag_and_crossing_base_come_from_the_parser() {
+        let r = scenery_from_bytes(
+            b"[surface]\n[light_enh]\n1\n2\n3\n255\n128\n0\n0.5\nlamp\n[crossing_heightdeformation]\nbase.o3d\n",
+        )
+        .unwrap();
+        assert!(r.surface);
+        assert_eq!(r.crossing_deformation.as_deref(), Some("base.o3d"));
+        assert_eq!(r.lights.len(), 1);
+        assert_eq!(r.lights[0].variable, "lamp");
     }
 
     #[test]

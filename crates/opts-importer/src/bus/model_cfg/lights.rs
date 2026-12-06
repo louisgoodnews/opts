@@ -1,8 +1,7 @@
-//! Lights and smoke of a model configuration: interior lights, spotlights, light effects and
-//! smoke emitters.
+//! Lights and smoke of a model configuration: interior lights, spotlights and smoke emitters. The
+//! light effects are copied by [`crate::scenery::light_from_sco`].
 
-use opts_model::model_cfg::{InteriorLightRecord, LightEffectRecord, SmokeRecord, SpotlightRecord};
-use opts_omsi::formats::scenery::ScoLight;
+use opts_model::model_cfg::{InteriorLightRecord, SmokeRecord, SpotlightRecord};
 use opts_omsi::formats::vehicles::model::{InteriorLight, SmokeEmitter, Spotlight};
 
 /// An interior light.
@@ -24,26 +23,6 @@ pub(super) fn spot(s: &Spotlight) -> SpotlightRecord {
         range: s.range,
         inner_cone: s.inner_cone,
         outer_cone: s.outer_cone,
-    }
-}
-
-/// A light effect, copied as its raw fields (opaque until S4).
-pub(super) fn light_effect(l: &ScoLight) -> LightEffectRecord {
-    LightEffectRecord {
-        position: l.position.to_array(),
-        direction: l.direction.to_array(),
-        color: l.color,
-        size_m: l.size_m,
-        variable: l.variable.clone(),
-        factor: l.factor,
-        omni: l.omni,
-        cone_inner_deg: l.cone_inner_deg,
-        cone_outer_deg: l.cone_outer_deg,
-        time_const_s: l.time_const_s,
-        volumetric_cone: l.volumetric_cone,
-        bitmap: l.bitmap.clone(),
-        after_mesh: l.after_mesh,
-        lod_threshold: l.lod_threshold,
     }
 }
 

@@ -13,23 +13,27 @@
 #![warn(missing_docs)]
 #![deny(unsafe_code)]
 
+pub mod base_surface;
 pub mod bus;
 pub mod bus_camera;
 pub mod bus_model;
 pub mod map;
 pub mod model_cfg;
 pub mod scenery;
+pub mod scenery_light;
 pub mod source;
 pub mod spline;
 pub mod vehicle;
 pub mod vehicle_input;
 
+pub use base_surface::BaseSurfaceRecord;
 pub use bus::{BusIdentity, BusRecord};
 pub use bus_camera::{BusCamera, BusCameraSet, BusMirrorCamera};
 pub use bus_model::BusModelRecord;
 pub use map::{MapEntryPointRecord, MapRecord};
 pub use model_cfg::ModelConfigRecord;
 pub use scenery::{MaterialRef, MeshRef, SceneryRecord};
+pub use scenery_light::SceneryLightRecord;
 pub use source::{ContentError, ContentSource};
 pub use spline::SplineRecord;
 pub use vehicle::{AxleDefinition, VehicleDefinition};

@@ -1,6 +1,8 @@
 //! The scenery-object record: the facts a catalogue or the importer needs from one scenery object
 //! (its friendly name and the files it refers to), free of OMSI's keyword grammar.
 
+use crate::scenery_light::SceneryLightRecord;
+
 /// One material of a mesh and the textures it names.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct MaterialRef {
@@ -24,7 +26,7 @@ pub struct MeshRef {
 }
 
 /// A scenery object as the scan sees it: its friendly name and the files it refers to.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct SceneryRecord {
     /// Name shown in the editor, when the object sets one.
     pub friendly_name: Option<String>,
@@ -46,4 +48,11 @@ pub struct SceneryRecord {
     pub sound: Option<String>,
     /// Billboard tree texture file name, when the object is a tree.
     pub tree_texture: Option<String>,
+    /// Light effects (`[light_enh]`, `[light_enh_2]`) in declaration order.
+    pub lights: Vec<SceneryLightRecord>,
+    /// Whether the object acts as a drivable ground surface (`[surface]`).
+    pub surface: bool,
+    /// Base mesh file name of `[crossing_heightdeformation]`, relative to the `model` folder.
+    /// The base surface itself is read from that mesh by the caller (see `BaseSurfaceRecord`).
+    pub crossing_deformation: Option<String>,
 }

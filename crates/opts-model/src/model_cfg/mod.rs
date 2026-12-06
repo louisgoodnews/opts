@@ -44,9 +44,9 @@ pub struct ModelConfigRecord {
     pub interior_lights: Vec<InteriorLightRecord>,
     /// Spotlights outside any mesh.
     pub spotlights: Vec<SpotlightRecord>,
-    /// Light effects (`[light_enh]`, `[light_enh_2]`) in declaration order. Opaque: see
-    /// [`LightEffectRecord`]; M-0177 S4 replaces it with the native scenery light type.
-    pub lights: Vec<LightEffectRecord>,
+    /// Light effects (`[light_enh]`, `[light_enh_2]`) in declaration order, the native scenery
+    /// light ([`crate::SceneryLightRecord`]).
+    pub lights: Vec<crate::SceneryLightRecord>,
     /// Particle emitters (`[smoke]`) in declaration order.
     pub smokes: Vec<SmokeRecord>,
     /// Blocks that were not understood (malformed light effects), with the reason.

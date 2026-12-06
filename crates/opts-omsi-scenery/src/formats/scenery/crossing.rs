@@ -57,6 +57,12 @@ impl BaseSurface {
         self.triangles.is_empty()
     }
 
+    /// The triangles of the base mesh, in mesh axes, in mesh order.
+    #[must_use]
+    pub fn triangles(&self) -> &[[Vec3; 3]] {
+        &self.triangles
+    }
+
     /// Height of the base surface at `(x, z)` (mesh axes), 0 outside its footprint. Where
     /// triangles overlap in plan, the one the point lies deepest inside wins.
     #[must_use]

@@ -43,7 +43,11 @@ pub fn model_config_from_model(m: &ModelConfig) -> ModelConfigRecord {
         lods: m.lods.iter().map(mesh::lod).collect(),
         interior_lights: m.interior_lights.iter().map(lights::interior).collect(),
         spotlights: m.spotlights.iter().map(lights::spot).collect(),
-        lights: m.lights.iter().map(lights::light_effect).collect(),
+        lights: m
+            .lights
+            .iter()
+            .map(crate::scenery::light_from_sco)
+            .collect(),
         smokes: m.smokes.iter().map(lights::smoke).collect(),
         warnings: m.warnings.clone(),
         unknown_fields: m.unknown_fields.clone(),
