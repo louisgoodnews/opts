@@ -1,6 +1,7 @@
 //! The scenery-object record: the facts a catalogue or the importer needs from one scenery object
 //! (its friendly name and the files it refers to), free of OMSI's keyword grammar.
 
+use crate::model_cfg::{MeshVisibilityRecord, ModelAnimRecord};
 use crate::scenery_light::SceneryLightRecord;
 
 /// One material of a mesh and the textures it names.
@@ -17,12 +18,20 @@ pub struct MaterialRef {
 }
 
 /// One visual mesh of a scenery object and its materials.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct MeshRef {
     /// Mesh file name, relative to the object's `model` folder or the object's folder.
     pub file: String,
     /// Materials of the mesh, in file order.
     pub materials: Vec<MaterialRef>,
+    /// `[lod]` threshold in force where the mesh is declared, when set.
+    pub lod_threshold: Option<f32>,
+    /// Visibility rule (`[visible]`): drawn while the variable has the value.
+    pub visible: Option<MeshVisibilityRecord>,
+    /// Animations (`[newanim]`) of the mesh, in file order.
+    pub animations: Vec<ModelAnimRecord>,
+    /// `[onlyeditor]` after the mesh: an editor helper, not drawn in the game.
+    pub only_editor: bool,
 }
 
 /// A scenery object as the scan sees it: its friendly name and the files it refers to.
@@ -55,4 +64,6 @@ pub struct SceneryRecord {
     /// Base mesh file name of `[crossing_heightdeformation]`, relative to the `model` folder.
     /// The base surface itself is read from that mesh by the caller (see `BaseSurfaceRecord`).
     pub crossing_deformation: Option<String>,
+    /// `[nomaplighting]`: the object is not lit by the map lights.
+    pub no_map_lighting: bool,
 }

@@ -20,6 +20,7 @@ fn a_scenery_record_yields_its_references_in_catalogue_order() {
                 night_map: None,
                 env_map_texture: Some("env.bmp".into()),
             }],
+            ..Default::default()
         }],
         collision_meshes: vec!["c.o3d".into()],
         spline_profiles: vec!["road.sli".into()],
