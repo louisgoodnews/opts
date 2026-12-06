@@ -6,6 +6,7 @@ use opts_model::{MapObjectRecord, MapTileRecord};
 use opts_omsi::formats::map::{MapObjectInstance, MapTile};
 
 use crate::map_spline::spline_instance_from;
+use crate::map_tile_attach::{attached_object_from, spline_attachment_from};
 use crate::map_tile_rules::rule_from;
 use crate::ScanError;
 
@@ -31,6 +32,16 @@ pub fn map_tile_from_parsed(tile: &MapTile) -> MapTileRecord {
         objects: tile.objects.iter().map(object_from).collect(),
         splines: tile.splines.iter().map(spline_instance_from).collect(),
         rules: tile.rules.iter().map(rule_from).collect(),
+        spline_attachments: tile
+            .spline_attachments
+            .iter()
+            .map(spline_attachment_from)
+            .collect(),
+        attached_objects: tile
+            .attached_objects
+            .iter()
+            .map(attached_object_from)
+            .collect(),
         warnings: tile.warnings.clone(),
         var_parents: tile.var_parents.clone(),
     }
