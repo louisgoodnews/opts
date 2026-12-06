@@ -1,0 +1,51 @@
+//! The model configuration record (M-0177 S3a): a field-by-field copy of a parsed `model.cfg`.
+//!
+//! The caller reads the file and passes its bytes (or an already parsed model). The bus record
+//! never reads `model.cfg` itself: a manifest only names it (R1).
+
+use opts_model::ModelConfigRecord;
+use opts_omsi::formats::vehicles::model::ModelConfig;
+
+use crate::ScanError;
+
+mod anim;
+mod lights;
+mod material;
+mod mesh;
+mod texture;
+
+#[cfg(test)]
+mod tests;
+
+/// Parses the bytes of a `model.cfg` and returns its model configuration record.
+///
+/// # Errors
+/// The bytes are not a readable model configuration.
+pub fn model_config_from_bytes(bytes: &[u8]) -> Result<ModelConfigRecord, ScanError> {
+    let m = ModelConfig::parse_bytes(bytes).map_err(|e| ScanError(e.to_string()))?;
+    Ok(model_config_from_model(&m))
+}
+
+/// The record of an already parsed model configuration, copied field by field.
+#[must_use]
+pub fn model_config_from_model(m: &ModelConfig) -> ModelConfigRecord {
+    ModelConfigRecord {
+        tex_detail_factor: m.tex_detail_factor,
+        ctc_schemes: m.ctc_schemes.iter().map(texture::ctc_scheme).collect(),
+        ctc_textures: m.ctc_textures.iter().map(texture::ctc_texture).collect(),
+        text_textures: m.text_textures.iter().map(texture::text_texture).collect(),
+        script_textures: m
+            .script_textures
+            .iter()
+            .map(texture::script_texture)
+            .collect(),
+        lods: m.lods.iter().map(mesh::lod).collect(),
+        interior_lights: m.interior_lights.iter().map(lights::interior).collect(),
+        spotlights: m.spotlights.iter().map(lights::spot).collect(),
+        lights: m.lights.iter().map(lights::light_effect).collect(),
+        smokes: m.smokes.iter().map(lights::smoke).collect(),
+        warnings: m.warnings.clone(),
+        unknown_fields: m.unknown_fields.clone(),
+        texchanges: m.texchanges.clone(),
+    }
+}

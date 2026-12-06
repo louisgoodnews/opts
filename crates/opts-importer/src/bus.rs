@@ -9,6 +9,7 @@ use crate::ScanError;
 
 mod input;
 pub mod model;
+pub mod model_cfg;
 mod raw;
 
 pub use input::{vehicle_input_from_bytes, vehicle_input_from_manifest, vehicle_input_from_text};
