@@ -55,7 +55,7 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
 | `opts-model` | L1 | The native content model and its TOML form. Knows nothing of OMSI. | `opts-types`, `serde`, `toml`, `thiserror` |
 | `opts-importer` | L1 | Turns `opts-omsi` output into `opts-model` values; the only crate that knows both. | `opts-omsi`, `opts-model` |
 | `opts-core` | L1 | **Temporary facade** re-exporting `opts-omsi` and `opts-l10n` at the old paths. No code of its own; do not add any. | `opts-omsi`, `opts-l10n` |
-| `opts-sim` | L2 | Engine-agnostic vehicle simulation logic, kinematics, drivetrain, script VM. Zero Bevy. | `opts-core` (facade, ratcheted), `opts-model`, `petgraph`, `rayon`, `opts-logging`; dev only: `opts-importer` (tests) |
+| `opts-sim` | L2 | Engine-agnostic vehicle simulation logic, kinematics, drivetrain, script VM. Zero Bevy. | `opts-core` (facade, ratcheted), `opts-importer` (script set inputs, vehicle inputs), `opts-model`, `petgraph`, `rayon`, `opts-logging` |
 | `opts-traffic` | L2 | AI road traffic, lane graph from OMSI paths, car following, conflict zones. Zero Bevy. | `opts-types`, `opts-logging`, `glam`, `petgraph` |
 | `opts-catalogue` | L2 | Scans local OMSI directories into a searchable asset catalogue. Zero Bevy. | `opts-core`, `opts-importer`, `opts-model`, `opts-types`, `opts-logging`, `rusqlite` |
 | `opts-hardware` | L2 | Privacy-respecting hardware capability detection and preset defaults. Zero Bevy. | `opts-logging` |

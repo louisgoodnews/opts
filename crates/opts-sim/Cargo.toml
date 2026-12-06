@@ -14,6 +14,7 @@ workspace = true
 [dependencies]
 # Internal
 opts-core = { workspace = true }
+opts-importer = { workspace = true }
 opts-model = { workspace = true }
 opts-sim-passengers = { workspace = true }
 opts-sim-pedestrian = { workspace = true }
@@ -32,6 +33,5 @@ bincode = { workspace = true }
 tracing = { workspace = true }
 
 [dev-dependencies]
-opts-importer = { workspace = true }
 opts-kinematic = { workspace = true }
 serde_json = { workspace = true }
