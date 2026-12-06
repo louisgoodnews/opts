@@ -3,9 +3,9 @@
 //! The caller reads the file and passes its bytes (or an already parsed model). The bus record
 //! never reads `model.cfg` itself: a manifest only names it (R1).
 
-use opts_model::model_cfg::{ModelAnimRecord, ModelMeshRecord};
+use opts_model::model_cfg::{ModelAnimRecord, ModelLodRecord, ModelMeshRecord};
 use opts_model::ModelConfigRecord;
-use opts_omsi::formats::vehicles::model::{ModelAnim, ModelConfig, ModelMesh};
+use opts_omsi::formats::vehicles::model::{ModelAnim, ModelConfig, ModelLod, ModelMesh};
 
 use crate::ScanError;
 
@@ -62,4 +62,10 @@ pub fn anim_from_model(a: &ModelAnim) -> ModelAnimRecord {
 #[must_use]
 pub fn mesh_from_model(m: &ModelMesh) -> ModelMeshRecord {
     mesh::mesh(m)
+}
+
+/// The record of one level-of-detail group of a parsed model, copied field by field.
+#[must_use]
+pub fn lod_from_model(l: &ModelLod) -> ModelLodRecord {
+    mesh::lod(l)
 }
