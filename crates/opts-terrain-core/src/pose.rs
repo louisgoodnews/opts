@@ -1,13 +1,13 @@
 //! Centreline poses and cross-section stations of a placed spline, in the tile-local OMSI frame.
 
-use opts_core::formats::map::MapSplineInstance;
+use opts_model::MapSplineInstanceRecord;
 
 /// Height above the segment start at arc length `s`.
 ///
 /// `[spline_h]` records state the total height change explicitly (parameter 13); the profile is
 /// then a cubic Hermite curve between the end gradients (a smooth ramp). Plain `[spline]` records
 /// change the gradient linearly from start to end.
-pub fn height_offset(inst: &MapSplineInstance, s: f32, length: f32) -> f32 {
+pub fn height_offset(inst: &MapSplineInstanceRecord, s: f32, length: f32) -> f32 {
     debug_assert!((length - inst.length_m.max(0.01)).abs() < 1e-3);
     inst.height_offset(s)
 }
@@ -27,7 +27,7 @@ pub struct SplinePose {
 
 /// Pose on the centreline of `inst` at arc length `s` (clamped to the segment).
 #[must_use]
-pub fn spline_pose(inst: &MapSplineInstance, s: f32) -> SplinePose {
+pub fn spline_pose(inst: &MapSplineInstanceRecord, s: f32) -> SplinePose {
     let length = inst.length_m.max(0.01);
     let s = s.clamp(0.0, length);
     let phi = inst.heading_deg.to_radians();
@@ -36,20 +36,20 @@ pub fn spline_pose(inst: &MapSplineInstance, s: f32) -> SplinePose {
         let h = phi + s / r;
         (
             h,
-            inst.position.x - r * (h.cos() - phi.cos()),
-            inst.position.y + r * (h.sin() - phi.sin()),
+            inst.position[0] - r * (h.cos() - phi.cos()),
+            inst.position[1] + r * (h.sin() - phi.sin()),
         )
     } else {
         (
             phi,
-            inst.position.x + s * phi.sin(),
-            inst.position.y + s * phi.cos(),
+            inst.position[0] + s * phi.sin(),
+            inst.position[1] + s * phi.cos(),
         )
     };
     SplinePose {
         x,
         y,
-        z: inst.position.z + height_offset(inst, s, length),
+        z: inst.position[2] + height_offset(inst, s, length),
         heading,
     }
 }
@@ -61,7 +61,7 @@ pub fn spline_pose(inst: &MapSplineInstance, s: f32) -> SplinePose {
 /// ribbons on the same stations so the carved ground matches the drawn surface.
 #[must_use]
 pub fn spline_stations(
-    inst: &MapSplineInstance,
+    inst: &MapSplineInstanceRecord,
     tile_origin: (f32, f32),
 ) -> Vec<(f32, f32, f32, f32, f32)> {
     let length = inst.length_m.max(0.01);
@@ -85,8 +85,8 @@ pub fn spline_stations(
 
     let phi = inst.heading_deg.to_radians();
     let p0 = (
-        tile_origin.0 + inst.position.x,
-        tile_origin.1 + inst.position.y,
+        tile_origin.0 + inst.position[0],
+        tile_origin.1 + inst.position[1],
     );
 
     // Centreline samples: (east, north, elevation, heading).
@@ -104,7 +104,7 @@ pub fn spline_stations(
         } else {
             (phi, p0.0 + s * phi.sin(), p0.1 + s * phi.cos())
         };
-        let z = inst.position.z + height_offset(inst, s, length);
+        let z = inst.position[2] + height_offset(inst, s, length);
         samples.push((ex, ny, z, h, s));
     }
 

@@ -112,7 +112,10 @@ pub(in super::super) fn spawn_terrain(
     let strips = TerrainCut::new(neighbourhood_ground(job, key, true), surfaces.clone(), cell);
     drop(t_surf);
     let t_carve = opts_logging::stream_trace::span("terrain.carve");
-    let (carved, carve) = carve_terrain(&TileTerrain::new(t, cell), &surfaces);
+    let (carved, carve) = carve_terrain(
+        &TileTerrain::new(opts_importer::map_terrain::terrain_from_parsed(&t), cell),
+        &surfaces,
+    );
     drop(t_carve);
     tracing::debug!(
         tile = ?key,

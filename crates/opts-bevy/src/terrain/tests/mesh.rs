@@ -1,6 +1,7 @@
 //! The terrain mesh: its height follows the triangles, the frame of a shifted tile, and the vertices.
 
 use super::*;
+use bevy::math::Vec3;
 use bevy::mesh::Mesh;
 
 #[test]
@@ -10,7 +11,7 @@ fn terrain_height_follows_the_mesh_triangles() {
         *v = ((k * 7919) % 13) as f32;
     }
     let t = TileTerrain::new(
-        MapTerrain {
+        MapTerrainRecord {
             grid_cells: 60,
             heights,
         },

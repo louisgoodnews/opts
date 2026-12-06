@@ -5,7 +5,7 @@
 use super::{apply_field_normals, terrain_height, TileBeyond};
 use crate::mesh::smooth_normal_mesh;
 use bevy::prelude::*;
-use opts_core::formats::map::MapTerrain;
+use opts_model::MapTerrainRecord;
 use opts_terrain_core::cut::{plane_height, STEP_MIN_M};
 pub use opts_terrain_core::cut::{spline_cut_triangles, TerrainCut};
 use opts_terrain_core::{clip_to_triangle, cross2};

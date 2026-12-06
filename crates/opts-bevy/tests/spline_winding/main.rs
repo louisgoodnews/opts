@@ -10,7 +10,7 @@ use bevy::mesh::{Indices, Mesh};
 use opts_bevy::{
     carve_terrain, extrude_spline_segment, spline_ground_triangles, TileTerrain, TERRAIN_CELL_M,
 };
-use opts_core::formats::map::{MapSplineInstance, MapTerrain};
+use opts_core::formats::map::MapSplineInstance;
 use opts_core::formats::scenery::sli::{
     SplineGraphicalProfile, SplineHeightProfile, SplineProfilePoint,
 };

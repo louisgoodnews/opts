@@ -4,13 +4,14 @@ mod common;
 
 use common::{flat, spline};
 use glam::Vec3;
-use opts_core::formats::scenery::SplineProfile;
+use opts_model::SplineRecord;
 use opts_terrain_core::cut::CUT_EPSILON_M;
 use opts_terrain_core::{spline_cut_triangles, TerrainCut, TileTerrain, CARVE_EPSILON_M};
 
 /// A road 12 m down in a trough: the half profile of `RQ_28_Half.sli` (0 … 12.5 m at +0.1).
-fn half_road() -> SplineProfile {
-    SplineProfile::parse(b"[heightprofile]\r\n0\r\n12.5\r\n0.1\r\n0.1\r\n").expect("profile")
+fn half_road() -> SplineRecord {
+    opts_importer::spline::spline_from_bytes(b"[heightprofile]\r\n0\r\n12.5\r\n0.1\r\n0.1\r\n")
+        .expect("profile")
 }
 
 fn trough() -> (TileTerrain, TerrainCut) {
@@ -59,7 +60,7 @@ fn two_halves_of_a_road_make_no_step_between_them() {
 #[test]
 fn a_profile_without_height_profile_cuts_nothing() {
     let none = spline_cut_triangles(
-        &SplineProfile::default(),
+        &SplineRecord::default(),
         &spline(150.0, 50.0, -12.0, 100.0),
         (0.0, 0.0),
     );

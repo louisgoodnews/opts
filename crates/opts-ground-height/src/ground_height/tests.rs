@@ -83,9 +83,9 @@ fn the_heading_turns_the_lateral_axis() {
 #[test]
 fn a_deck_over_the_apron_is_not_climbed_but_is_driven_on() {
     use opts_bevy::TileTerrain;
-    use opts_core::formats::map::MapTerrain;
+    use opts_model::MapTerrainRecord;
     let terrain = TileTerrain::new(
-        MapTerrain {
+        MapTerrainRecord {
             grid_cells: 60,
             heights: vec![0.07; 61 * 61],
         },
@@ -115,11 +115,11 @@ fn a_deck_over_the_apron_is_not_climbed_but_is_driven_on() {
 #[test]
 fn a_surface_plate_is_the_ground_and_a_high_deck_is_not() {
     use opts_bevy::TileTerrain;
-    use opts_core::formats::map::MapTerrain;
+    use opts_model::MapTerrainRecord;
     let flat = || {
         let heights = vec![0.0; 61 * 61];
         let tile = TileTerrain::new(
-            MapTerrain {
+            MapTerrainRecord {
                 grid_cells: 60,
                 heights,
             },

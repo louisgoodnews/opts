@@ -7,8 +7,8 @@ use opts_bevy::{
     vehicle_physics_step_system, vehicle_transform_sync_system, PlayerVehicle, RenderPose,
     VehicleController,
 };
-use opts_core::formats::map::MapTerrain;
 use opts_game::in_game::omsi_world::{follow_ground, GroundIndex};
+use opts_model::MapTerrainRecord;
 use opts_sim::vehicle::inputs::GearPosition;
 
 pub const FIXED_HZ: f64 = 64.0;
@@ -20,7 +20,7 @@ fn ground_with_ridge(ridge_m: f32) -> GroundIndex {
     let heights = (0..dim * dim)
         .map(|k| if k / dim >= 10 { ridge_m } else { 0.0 })
         .collect();
-    let terrain = MapTerrain {
+    let terrain = MapTerrainRecord {
         grid_cells: 60,
         heights,
     };

@@ -2,14 +2,13 @@
 //! `opts-terrain-core`).
 
 use super::*;
-use bevy::math::Vec3;
-use opts_core::formats::map::{MapSplineInstance, MapTerrain};
+use opts_model::{MapSplineInstanceRecord, MapTerrainRecord};
 
 mod mesh;
 
 pub(super) fn flat(h: f32) -> TileTerrain {
     TileTerrain::new(
-        MapTerrain {
+        MapTerrainRecord {
             grid_cells: 60,
             heights: vec![h; 61 * 61],
         },
@@ -18,14 +17,14 @@ pub(super) fn flat(h: f32) -> TileTerrain {
 }
 
 /// A straight spline heading north from `(x, y)` at height `z`.
-pub(super) fn spline(x: f32, y: f32, z: f32, length: f32) -> MapSplineInstance {
-    MapSplineInstance {
+pub(super) fn spline(x: f32, y: f32, z: f32, length: f32) -> MapSplineInstanceRecord {
+    MapSplineInstanceRecord {
         flag: 0,
         sli_file: String::new(),
         id_code: 1,
         conn_id_1: 0,
         conn_id_2: 0,
-        position: Vec3::new(x, y, z),
+        position: [x, y, z],
         heading_deg: 0.0,
         length_m: length,
         radius_m: 0.0,

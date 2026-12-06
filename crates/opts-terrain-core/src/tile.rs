@@ -2,14 +2,14 @@
 //! tile-local point.
 
 use crate::cut::TerrainCut;
-use opts_core::formats::map::MapTerrain;
+use opts_model::MapTerrainRecord;
 
 /// A tile's terrain grid with the size of its cells (`TileGrid::cell` of the tile's row): what
 /// every height consumer samples.
 #[derive(Debug, Clone, PartialEq)]
 pub struct TileTerrain {
     /// The height grid.
-    pub grid: MapTerrain,
+    pub grid: MapTerrainRecord,
     /// Edge of one cell (m).
     pub cell: f32,
     /// The strips of aligned splines the terrain is shaped to ([`crate::cut`]), when there are any.
@@ -19,7 +19,7 @@ pub struct TileTerrain {
 impl TileTerrain {
     /// A grid with cells of `cell` metres.
     #[must_use]
-    pub fn new(grid: MapTerrain, cell: f32) -> Self {
+    pub fn new(grid: MapTerrainRecord, cell: f32) -> Self {
         Self {
             grid,
             cell,
@@ -50,7 +50,7 @@ impl TileTerrain {
 /// `(i+1,j) (i+1,j+1) (i,j+1)`), so objects, lanes and vehicles stand on the drawn ground.
 /// Points outside the grid take the height at the nearest border.
 #[must_use]
-pub fn terrain_height(terrain: &MapTerrain, cell: f32, x: f32, y: f32) -> f32 {
+pub fn terrain_height(terrain: &MapTerrainRecord, cell: f32, x: f32, y: f32) -> f32 {
     let n = terrain.grid_cells as usize;
     let dim = n + 1;
     if n == 0 || terrain.heights.len() < dim * dim {

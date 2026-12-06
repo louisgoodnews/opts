@@ -66,7 +66,7 @@ impl Builder {
 /// coordinates like [`super::super::build_terrain_mesh`], whose grid split and UVs it keeps.
 #[must_use]
 pub fn build_cut_terrain_mesh(
-    terrain: &MapTerrain,
+    terrain: &MapTerrainRecord,
     origin: (f32, f32),
     cell: f32,
     uv_per_tile: bool,
@@ -86,7 +86,7 @@ pub fn build_cut_terrain_mesh(
 /// [`apply_field_normals`]).
 #[must_use]
 pub fn build_cut_terrain_mesh_with(
-    terrain: &MapTerrain,
+    terrain: &MapTerrainRecord,
     origin: (f32, f32),
     cell: f32,
     uv_per_tile: bool,

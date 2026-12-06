@@ -117,7 +117,10 @@ fn main() {
             let steps = len.ceil() as usize;
             let mut covered_here = 0u64;
             for k in 0..=steps {
-                let pose = spline_pose(s, len * k as f32 / steps.max(1) as f32);
+                let pose = spline_pose(
+                    &opts_importer::map_spline::spline_instance_from(s),
+                    len * k as f32 / steps.max(1) as f32,
+                );
                 let (host, local) = grid.tile_at(
                     bevy::math::DVec2::new(f64::from(pose.x), f64::from(pose.y)),
                     *key,

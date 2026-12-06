@@ -14,8 +14,8 @@ use opts_bevy::{
     vehicle_physics_step_system, ArticulatedChain, ArticulatedSegment, ArticulationPlugin,
     PlayerVehicle, VehicleController, VehicleScripts,
 };
-use opts_core::formats::map::MapTerrain;
 use opts_game::in_game::omsi_world::{follow_ground, sample_consist_ground, GroundIndex};
+use opts_model::MapTerrainRecord;
 use opts_sim::script::ScriptEngine;
 use opts_sim::vehicle::inputs::GearPosition;
 
@@ -31,7 +31,7 @@ struct Root(Entity);
 /// Rolling terrain (ridges every ~35 m north-south, every ~40 m east-west): the vehicle pitches
 /// and rolls while it drives.
 /// Terrain with ridges (`rolling`) or perfectly flat.
-fn terrain(rolling: bool) -> MapTerrain {
+fn terrain(rolling: bool) -> MapTerrainRecord {
     let dim = 61usize;
     let mut heights = vec![0.0; dim * dim];
     for j in 0..dim {
@@ -48,7 +48,7 @@ fn terrain(rolling: bool) -> MapTerrain {
             };
         }
     }
-    MapTerrain {
+    MapTerrainRecord {
         grid_cells: 60,
         heights,
     }

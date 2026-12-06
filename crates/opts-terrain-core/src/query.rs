@@ -8,7 +8,7 @@
 use std::collections::HashMap;
 
 use glam::{DVec2, Vec3};
-use opts_core::formats::map::TileGrid;
+use opts_types::TileGrid;
 
 use crate::tile::TileTerrain;
 

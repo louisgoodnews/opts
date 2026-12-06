@@ -19,16 +19,16 @@ use std::time::Duration;
 use bevy::{prelude::*, time::TimeUpdateStrategy};
 use opts_bevy::{PlayerVehicle, VehicleController};
 use opts_collision::Obb;
-use opts_core::formats::map::MapTerrain;
 use opts_game::in_game::omsi_world::{
     follow_ground, player_collisions, CollisionIndex, GroundIndex, PlayerBox,
 };
+use opts_model::MapTerrainRecord;
 
 const FIXED_HZ: f64 = 64.0;
 const SECONDS: f64 = 60.0;
 
 /// Terrain 1 m of height per 5 m cell to the east (a 11 % slope) or flat.
-fn terrain(slope: bool) -> MapTerrain {
+fn terrain(slope: bool) -> MapTerrainRecord {
     let dim = 61usize;
     let mut heights = vec![0.0; dim * dim];
     for j in 0..dim {
@@ -36,7 +36,7 @@ fn terrain(slope: bool) -> MapTerrain {
             heights[j * dim + i] = if slope { i as f32 * 0.55 } else { 0.0 };
         }
     }
-    MapTerrain {
+    MapTerrainRecord {
         grid_cells: 60,
         heights,
     }

@@ -6,7 +6,7 @@
 
 /// Default side length of a map tile in metres (`docs/src/formats/map/tiles.md` Q-M01). Maps with
 /// `[worldcoordinates]` lay their tiles out on Mercator rows instead
-/// (`opts_core::formats::map::TileGrid`); a tile's size and cell come from the session's grid.
+/// (`opts_types::TileGrid`); a tile's size and cell come from the session's grid.
 pub const TILE_SIZE_M: f32 = 300.0;
 
 /// Default terrain grid cell size (60 cells per default tile).
@@ -49,5 +49,5 @@ mod tile;
 pub use tile::{terrain_height, TileTerrain};
 
 use glam::{Vec2, Vec3};
-use opts_core::formats::map::MapSplineInstance;
-use opts_core::formats::scenery::SplineProfile;
+use opts_model::MapSplineInstanceRecord;
+use opts_model::SplineRecord;

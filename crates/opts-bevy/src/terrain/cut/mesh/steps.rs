@@ -5,7 +5,7 @@ use super::*;
 /// Steps along the strips' outer edges, split where the grid's triangles change.
 pub(super) fn add_steps(
     b: &mut Builder,
-    (terrain, cut): (&MapTerrain, &TerrainCut),
+    (terrain, cut): (&MapTerrainRecord, &TerrainCut),
     (cell, n, span): (f32, usize, f32),
 ) {
     let inside_tile = |p: Vec2| (0.0..=span).contains(&p.x) && (0.0..=span).contains(&p.y);

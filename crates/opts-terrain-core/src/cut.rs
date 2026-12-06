@@ -11,7 +11,7 @@
 //! that clip every terrain triangle against them live in `opts-bevy` (`terrain::cut`).
 
 use super::{
-    boundary_edges_out, GroundTriangle, MapSplineInstance, SplineProfile, CARVE_EPSILON_M,
+    boundary_edges_out, GroundTriangle, MapSplineInstanceRecord, SplineRecord, CARVE_EPSILON_M,
 };
 use crate::pose::spline_stations;
 use glam::Vec3;
@@ -33,8 +33,8 @@ pub const EDGE_PROBE_M: f32 = 0.05;
 /// the spline's tile in the wanted frame. Profiles without a height profile give nothing.
 #[must_use]
 pub fn spline_cut_triangles(
-    profile: &SplineProfile,
-    inst: &MapSplineInstance,
+    profile: &SplineRecord,
+    inst: &MapSplineInstanceRecord,
     offset: (f32, f32),
 ) -> Vec<GroundTriangle> {
     if profile.height_profiles.is_empty() {

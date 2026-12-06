@@ -50,9 +50,11 @@ fn measure(name: &str) -> Option<(usize, usize, usize)> {
                 })
                 .clone();
             let Some(profile) = profile else { continue };
-            surfaces.extend(spline_ground_triangles(&profile, inst, (0.0, 0.0)));
+            let rec_profile = opts_importer::spline::spline_from_profile(&profile);
+            let rec_inst = opts_importer::map_spline::spline_instance_from(inst);
+            surfaces.extend(spline_ground_triangles(&rec_profile, &rec_inst, (0.0, 0.0)));
             if tile.terrain_aligned.contains(&inst.id_code) {
-                strips.extend(spline_cut_triangles(&profile, inst, (0.0, 0.0)));
+                strips.extend(spline_cut_triangles(&rec_profile, &rec_inst, (0.0, 0.0)));
             }
         }
         let cut = TerrainCut::new(strips, surfaces.clone(), 5.0);

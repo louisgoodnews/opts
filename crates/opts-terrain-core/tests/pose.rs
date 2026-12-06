@@ -1,18 +1,17 @@
 //! Centreline pose tests: a straight spline climbs, a right turn ends south of its start, and the
 //! height offset of a plain and of a `[spline_h]` spline.
 
-use glam::Vec3;
-use opts_core::formats::map::MapSplineInstance;
+use opts_model::MapSplineInstanceRecord;
 use opts_terrain_core::{height_offset, spline_pose};
 
-fn straight() -> MapSplineInstance {
-    MapSplineInstance {
+fn straight() -> MapSplineInstanceRecord {
+    MapSplineInstanceRecord {
         flag: 0,
         sli_file: String::new(),
         id_code: 1,
         conn_id_1: 0,
         conn_id_2: 0,
-        position: Vec3::new(10.0, 20.0, 5.0),
+        position: [10.0, 20.0, 5.0],
         heading_deg: 90.0,
         length_m: 100.0,
         radius_m: 0.0,
@@ -41,14 +40,14 @@ fn right_turn_arc_ends_south_of_east_start() {
     assert!((p.x - 110.0).abs() < 0.05 && (p.y - -80.0).abs() < 0.05);
 }
 
-fn inst(heading: f32, radius: f32) -> MapSplineInstance {
-    MapSplineInstance {
+fn inst(heading: f32, radius: f32) -> MapSplineInstanceRecord {
+    MapSplineInstanceRecord {
         flag: 0,
         sli_file: String::new(),
         id_code: 1,
         conn_id_1: 0,
         conn_id_2: 0,
-        position: Vec3::new(10.0, 20.0, 5.0),
+        position: [10.0, 20.0, 5.0],
         heading_deg: heading,
         length_m: 40.0,
         radius_m: radius,

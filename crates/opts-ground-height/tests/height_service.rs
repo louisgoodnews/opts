@@ -2,8 +2,9 @@
 //! same terrain heights, in the same session frame, by construction and by hand-computed values.
 
 use opts_bevy::{GroundElevationQuery, TileTerrain};
-use opts_core::formats::map::{MapTerrain, TileGrid};
+use opts_core::formats::map::TileGrid;
 use opts_ground_height::ground_height::GroundIndex;
+use opts_model::MapTerrainRecord;
 
 const CELL: f32 = 5.0;
 
@@ -17,7 +18,7 @@ fn tile(f: impl Fn(f32, f32) -> f32) -> TileTerrain {
         }
     }
     TileTerrain::new(
-        MapTerrain {
+        MapTerrainRecord {
             grid_cells: 60,
             heights,
         },

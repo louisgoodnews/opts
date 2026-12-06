@@ -49,8 +49,9 @@ impl GroundIndex {
                 .fold(0.0_f32, f32::max)
                 .max(1.0);
             let steps = ((inst.length_m / SAMPLE_STEP_M).ceil() as usize).clamp(1, 600);
+            let rec = opts_importer::map_spline::spline_instance_from(inst);
             for k in 0..=steps {
-                let p = spline_pose(inst, inst.length_m * k as f32 / steps as f32);
+                let p = spline_pose(&rec, inst.length_m * k as f32 / steps as f32);
                 let s = RoadSample {
                     x: origin.0 + p.x,
                     y: origin.1 + p.y,

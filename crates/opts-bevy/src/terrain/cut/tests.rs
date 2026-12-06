@@ -4,11 +4,11 @@
 use super::super::tests::{flat, spline};
 use super::*;
 use crate::terrain::TileTerrain;
-use opts_core::formats::scenery::SplineProfile;
 
 /// A road 12 m down in a trough: the half profile of `RQ_28_Half.sli` (0 … 12.5 m at +0.1).
-fn half_road() -> SplineProfile {
-    SplineProfile::parse(b"[heightprofile]\r\n0\r\n12.5\r\n0.1\r\n0.1\r\n").expect("profile")
+fn half_road() -> opts_model::SplineRecord {
+    opts_importer::spline::spline_from_bytes(b"[heightprofile]\r\n0\r\n12.5\r\n0.1\r\n0.1\r\n")
+        .expect("profile")
 }
 
 fn trough() -> (TileTerrain, TerrainCut) {

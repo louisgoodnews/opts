@@ -5354,6 +5354,7 @@ version = "0.1.0"
 dependencies = [
  "opts-bevy",
  "opts-core",
+ "opts-importer",
  "tracing",
 ]
 
@@ -5708,6 +5709,8 @@ dependencies = [
  "opts-bevy",
  "opts-collision",
  "opts-core",
+ "opts-importer",
+ "opts-model",
  "opts-road-surf",
 ]
 
@@ -6322,7 +6325,9 @@ name = "opts-terrain-core"
 version = "0.1.0"
 dependencies = [
  "glam",
- "opts-core",
+ "opts-importer",
+ "opts-model",
+ "opts-types",
 ]
 
 [[package]]

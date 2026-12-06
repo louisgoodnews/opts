@@ -7,17 +7,17 @@ use super::*;
 pub type GroundTriangle = [Vec3; 3];
 
 /// The surface ribbon of a placed spline: its profile's ground surface
-/// ([`SplineProfile::ground_surface`]) extruded over the same stations as the drawn spline
+/// ([`SplineRecord::ground_surface`]) extruded over the same stations as the drawn spline
 /// ([`spline_stations`], `[spline_h]` ramps included). `offset` is the corner of the spline's tile
 /// in the frame the triangles are wanted in (zero for the spline's own tile). Mirrored splines
 /// negate the profile's `x`; profiles without a surface give nothing.
 #[must_use]
 pub fn spline_ground_triangles(
-    profile: &SplineProfile,
-    inst: &MapSplineInstance,
+    profile: &SplineRecord,
+    inst: &MapSplineInstanceRecord,
     offset: (f32, f32),
 ) -> Vec<GroundTriangle> {
-    let surface = profile.ground_surface();
+    let surface = &profile.ground_surface;
     if surface.is_empty() {
         return Vec::new();
     }
@@ -30,7 +30,7 @@ pub fn spline_ground_triangles(
     };
     let mut out = Vec::with_capacity(surface.len() * stations.len() * 2);
     for k in 0..stations.len().saturating_sub(1) {
-        for seg in &surface {
+        for seg in surface {
             let (a, b) = (at(k, seg.x0, seg.z0), at(k, seg.x1, seg.z1));
             let (c, d) = (at(k + 1, seg.x0, seg.z0), at(k + 1, seg.x1, seg.z1));
             out.push([a, b, c]);

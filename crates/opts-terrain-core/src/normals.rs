@@ -7,7 +7,7 @@
 //! slope. A side that is not held falls back to a one-sided difference.
 
 use glam::Vec3;
-use opts_core::formats::map::MapTerrain;
+use opts_model::MapTerrainRecord;
 
 /// The heights one cell beyond each edge of a tile, for each neighbour that is held: the
 /// neighbour's grid column (or row) next to the shared border, one value per grid point along it.
@@ -29,10 +29,10 @@ impl TileBeyond {
     #[must_use]
     pub fn from_neighbours(
         cells: usize,
-        west: Option<&MapTerrain>,
-        east: Option<&MapTerrain>,
-        south: Option<&MapTerrain>,
-        north: Option<&MapTerrain>,
+        west: Option<&MapTerrainRecord>,
+        east: Option<&MapTerrainRecord>,
+        south: Option<&MapTerrainRecord>,
+        north: Option<&MapTerrainRecord>,
     ) -> Self {
         if cells == 0 {
             return Self::default();
@@ -40,10 +40,14 @@ impl TileBeyond {
         let dim = cells + 1;
         // A fn, not a closure: a closure's returned reference cannot be tied to its argument's
         // lifetime (E0621-style "lifetime may not live long enough").
-        fn usable(t: Option<&MapTerrain>, cells: usize, dim: usize) -> Option<&MapTerrain> {
+        fn usable(
+            t: Option<&MapTerrainRecord>,
+            cells: usize,
+            dim: usize,
+        ) -> Option<&MapTerrainRecord> {
             t.filter(|t| t.grid_cells as usize == cells && t.heights.len() >= dim * dim)
         }
-        let at = |t: &MapTerrain, i: usize, j: usize| t.heights[j * dim + i];
+        let at = |t: &MapTerrainRecord, i: usize, j: usize| t.heights[j * dim + i];
         Self {
             west: usable(west, cells, dim).map(|t| (0..dim).map(|j| at(t, cells - 1, j)).collect()),
             east: usable(east, cells, dim).map(|t| (0..dim).map(|j| at(t, 1, j)).collect()),
@@ -57,7 +61,7 @@ impl TileBeyond {
 /// Unit normals of a tile's grid points in Bevy axes (`x` east, `y` up, `z` south), in the order
 /// of the mesh's vertices. `cell` is the edge of one cell (m).
 #[must_use]
-pub fn field_normals(terrain: &MapTerrain, cell: f32, beyond: &TileBeyond) -> Vec<[f32; 3]> {
+pub fn field_normals(terrain: &MapTerrainRecord, cell: f32, beyond: &TileBeyond) -> Vec<[f32; 3]> {
     let n = terrain.grid_cells as usize;
     let dim = n + 1;
     let h = |i: usize, j: usize| terrain.heights.get(j * dim + i).copied().unwrap_or(0.0);

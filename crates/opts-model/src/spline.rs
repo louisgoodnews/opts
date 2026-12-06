@@ -56,3 +56,16 @@ impl SurfaceSegmentRecord {
         self.z0 + (self.z1 - self.z0) * (x - self.x0) / dx
     }
 }
+
+impl SplineRecord {
+    /// Height of the ground surface at lateral offset `x`; `None` where the profile lays down no
+    /// surface. Same rule as the parser's `SplineProfile::surface_at`, over [`Self::ground_surface`].
+    #[must_use]
+    pub fn surface_at(&self, x: f32) -> Option<f32> {
+        self.ground_surface
+            .iter()
+            .filter(|s| s.x0 - 1e-6 <= x && x <= s.x1 + 1e-6)
+            .map(|s| s.z_at(x))
+            .min_by(f32::total_cmp)
+    }
+}

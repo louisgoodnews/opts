@@ -95,6 +95,9 @@ mod tests {
             assert_eq!((a.x0, a.z0, a.x1, a.z1), (b.x0, b.z0, b.x1, b.z1));
             assert_eq!(a.z_at(0.5), b.z_at(0.5));
         }
+        for x in [-6.0_f32, -3.0, 0.0, 0.5, 2.0, 6.0] {
+            assert_eq!(r.surface_at(x), sli.surface_at(x), "x = {x}");
+        }
     }
 
     #[test]

@@ -2,7 +2,7 @@
 //! are Bevy-free, in `opts-terrain-core`.
 
 use bevy::mesh::Mesh;
-use opts_core::formats::map::MapTerrain;
+use opts_model::MapTerrainRecord;
 use opts_terrain_core::{field_normals, TileBeyond};
 
 use crate::mesh::smooth_normal_mesh;
@@ -14,7 +14,7 @@ use crate::mesh::smooth_normal_mesh;
 /// otherwise one unit per cell (a repeating base texture).
 #[must_use]
 pub fn build_terrain_mesh(
-    terrain: &MapTerrain,
+    terrain: &MapTerrainRecord,
     origin: (f32, f32),
     cell: f32,
     uv_per_tile: bool,
@@ -25,7 +25,7 @@ pub fn build_terrain_mesh(
 /// [`build_terrain_mesh`] with the normals stitched to the held neighbours (see [`field_normals`]).
 #[must_use]
 pub fn build_terrain_mesh_with(
-    terrain: &MapTerrain,
+    terrain: &MapTerrainRecord,
     origin: (f32, f32),
     cell: f32,
     uv_per_tile: bool,

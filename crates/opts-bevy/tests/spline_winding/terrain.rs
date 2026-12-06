@@ -1,16 +1,19 @@
 //! Terrain under a road is carved, and only ground surfaces count.
 
 use super::*;
+use opts_model::MapTerrainRecord;
 
-fn carve(heights: f32, prof: &SplineProfile, inst: &MapSplineInstance) -> MapTerrain {
+fn carve(heights: f32, prof: &SplineProfile, inst: &MapSplineInstance) -> MapTerrainRecord {
     let terrain = TileTerrain::new(
-        MapTerrain {
+        MapTerrainRecord {
             grid_cells: 60,
             heights: vec![heights; 61 * 61],
         },
         TERRAIN_CELL_M,
     );
-    carve_terrain(&terrain, &spline_ground_triangles(prof, inst, (0.0, 0.0)))
+    let rec = opts_importer::spline::spline_from_profile(prof);
+    let inst = opts_importer::map_spline::spline_instance_from(inst);
+    carve_terrain(&terrain, &spline_ground_triangles(&rec, &inst, (0.0, 0.0)))
         .0
         .grid
 }

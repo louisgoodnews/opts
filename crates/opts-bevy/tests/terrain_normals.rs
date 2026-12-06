@@ -5,20 +5,20 @@
 
 use bevy::math::Vec3;
 use opts_bevy::terrain::{field_normals, TileBeyond};
-use opts_core::formats::map::MapTerrain;
+use opts_model::MapTerrainRecord;
 
 const CELL: f32 = 5.0;
 const DIM: usize = 61;
 
 /// A 60-cell grid whose grid point `(i, j)` lies at the metres `(i·5, j·5)` of `f`.
-fn grid(f: impl Fn(f32, f32) -> f32) -> MapTerrain {
+fn grid(f: impl Fn(f32, f32) -> f32) -> MapTerrainRecord {
     let mut heights = Vec::with_capacity(DIM * DIM);
     for j in 0..DIM {
         for i in 0..DIM {
             heights.push(f(i as f32 * CELL, j as f32 * CELL));
         }
     }
-    MapTerrain {
+    MapTerrainRecord {
         grid_cells: 60,
         heights,
     }
@@ -81,7 +81,7 @@ fn the_east_border_takes_the_neighbour_beyond_it() {
 #[test]
 fn beyond_takes_the_neighbour_column_or_row_next_to_the_border() {
     // Marker values: a grid point's value is its column index (or row index) in its own tile.
-    let marked = |f: fn(usize, usize) -> f32| MapTerrain {
+    let marked = |f: fn(usize, usize) -> f32| MapTerrainRecord {
         grid_cells: 60,
         heights: (0..DIM * DIM).map(|k| f(k % DIM, k / DIM)).collect(),
     };
@@ -98,7 +98,7 @@ fn beyond_takes_the_neighbour_column_or_row_next_to_the_border() {
 
 #[test]
 fn a_neighbour_of_another_size_or_missing_is_not_held() {
-    let small = MapTerrain {
+    let small = MapTerrainRecord {
         grid_cells: 30,
         heights: vec![0.0; 31 * 31],
     };

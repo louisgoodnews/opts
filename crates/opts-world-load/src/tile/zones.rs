@@ -42,8 +42,9 @@ fn owned_spline(
     origin: (f32, f32),
     profile: &SplineProfile,
 ) -> OwnedSpline {
+    let rec = opts_importer::map_spline::spline_instance_from(inst);
     let ground = |s: f32| {
-        let p = spline_pose(inst, s);
+        let p = spline_pose(&rec, s);
         Vec2::new(origin.0 + p.x, -(origin.1 + p.y))
     };
     OwnedSpline {

@@ -49,7 +49,10 @@ pub fn extrude_spline_segment(
     inst: &MapSplineInstance,
     tile_origin: (f32, f32),
 ) -> Vec<(usize, Mesh)> {
-    let samples = spline_stations(inst, tile_origin);
+    let samples = spline_stations(
+        &opts_importer::map_spline::spline_instance_from(inst),
+        tile_origin,
+    );
     let mut out = Vec::new();
     for gp in &profile.graphical_profiles {
         if gp.points.len() < 2 {

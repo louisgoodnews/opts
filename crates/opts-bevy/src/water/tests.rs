@@ -2,8 +2,8 @@
 
 use super::*;
 
-fn flat_terrain(height: f32) -> MapTerrain {
-    MapTerrain {
+fn flat_terrain(height: f32) -> MapTerrainRecord {
+    MapTerrainRecord {
         grid_cells: 60,
         heights: vec![height; 61 * 61],
     }

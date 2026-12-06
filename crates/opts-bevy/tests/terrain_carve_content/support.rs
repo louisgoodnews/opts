@@ -61,7 +61,10 @@ impl Map {
         let f = self.files.get(&key)?;
         let p = self.install.find_in(&self.dir, &format!("{f}.terrain"))?;
         let t = MapTerrain::parse(&std::fs::read(p).ok()?).ok()?;
-        Some(TileTerrain::new(t, self.grid.cell(key.1) as f32))
+        Some(TileTerrain::new(
+            opts_importer::map_terrain::terrain_from_parsed(&t),
+            self.grid.cell(key.1) as f32,
+        ))
     }
 
     pub(super) fn sli(&mut self, rel: &str) -> Option<Arc<SplineProfile>> {

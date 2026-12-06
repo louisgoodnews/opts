@@ -2,14 +2,12 @@
 //! sample.
 #![allow(dead_code)] // Each test binary uses a subset of these helpers.
 
-use glam::Vec3;
-use opts_core::formats::map::{MapSplineInstance, MapTerrain};
-use opts_core::formats::scenery::{SplineGraphicalProfile, SplineProfile, SplineProfilePoint};
+use opts_model::{MapSplineInstanceRecord, MapTerrainRecord, SplineRecord};
 use opts_terrain_core::TileTerrain;
 
 pub fn flat(h: f32) -> TileTerrain {
     TileTerrain::new(
-        MapTerrain {
+        MapTerrainRecord {
             grid_cells: 60,
             heights: vec![h; 61 * 61],
         },
@@ -17,34 +15,28 @@ pub fn flat(h: f32) -> TileTerrain {
     )
 }
 
-pub fn profile(parts: &[&[(f32, f32)]]) -> SplineProfile {
-    let mut p = SplineProfile::default();
+/// A spline profile with one graphical ribbon per `parts` entry, built from `.sli` text so the
+/// ground surface is the importer's (the same record the game gets).
+pub fn profile(parts: &[&[(f32, f32)]]) -> SplineRecord {
+    let mut text = String::new();
     for pts in parts {
-        p.graphical_profiles.push(SplineGraphicalProfile {
-            texture_index: 0,
-            points: pts
-                .iter()
-                .map(|&(x, z)| SplineProfilePoint {
-                    x,
-                    z,
-                    u: 0.0,
-                    v_slope: 0.0,
-                })
-                .collect(),
-        });
+        text.push_str("[profile]\n0\n");
+        for &(x, z) in pts.iter() {
+            text.push_str(&format!("[profilepnt]\n{x}\n{z}\n0\n0\n"));
+        }
     }
-    p
+    opts_importer::spline::spline_from_bytes(text.as_bytes()).expect("profile")
 }
 
 /// A straight spline heading north from `(x, y)` at height `z`.
-pub fn spline(x: f32, y: f32, z: f32, length: f32) -> MapSplineInstance {
-    MapSplineInstance {
+pub fn spline(x: f32, y: f32, z: f32, length: f32) -> MapSplineInstanceRecord {
+    MapSplineInstanceRecord {
         flag: 0,
         sli_file: String::new(),
         id_code: 1,
         conn_id_1: 0,
         conn_id_2: 0,
-        position: Vec3::new(x, y, z),
+        position: [x, y, z],
         heading_deg: 0.0,
         length_m: length,
         radius_m: 0.0,

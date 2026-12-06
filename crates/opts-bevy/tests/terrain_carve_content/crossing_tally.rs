@@ -60,7 +60,8 @@ impl Tally {
                     let Some(t) = map.tile(other) else { continue };
                     let off = map.grid.neighbour_offset(key, other);
                     for s in &t.splines {
-                        for p in [spline_pose(s, 0.0), spline_pose(s, s.length_m)] {
+                        let rec = opts_importer::map_spline::spline_instance_from(s);
+                        for p in [spline_pose(&rec, 0.0), spline_pose(&rec, s.length_m)] {
                             let d = (Vec2::new(p.x, p.y) + off).distance(at);
                             if best.is_none_or(|(bd, _)| d < bd) {
                                 best = Some((d, p.z));

@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::terrain::{apply_field_normals, TileBeyond};
-use opts_core::formats::map::MapTerrain;
+use opts_model::MapTerrainRecord;
 
 use super::super::WorldLoadJob;
 
@@ -19,7 +19,7 @@ use super::super::WorldLoadJob;
 /// the border it shares.
 pub(in super::super) struct TerrainRecord {
     pub(super) mesh: Handle<Mesh>,
-    pub(super) grid: Arc<MapTerrain>,
+    pub(super) grid: Arc<MapTerrainRecord>,
     pub(super) cell: f32,
 }
 

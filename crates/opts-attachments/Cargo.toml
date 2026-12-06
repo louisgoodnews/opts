@@ -14,4 +14,5 @@ workspace = true
 [dependencies]
 opts-bevy = { workspace = true }
 opts-core = { workspace = true }
+opts-importer = { workspace = true }
 tracing = { workspace = true }

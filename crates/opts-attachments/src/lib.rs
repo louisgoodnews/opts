@@ -62,7 +62,10 @@ pub fn expand_attachments(
             let entry = site.spline;
             // The carrier may lie on a neighbouring tile: its frame's corner in this tile's frame.
             let offset = grid.neighbour_offset(tile, entry.0);
-            let pose = spline_pose(&entry.1, site.local as f32);
+            let pose = spline_pose(
+                &opts_importer::map_spline::spline_instance_from(&entry.1),
+                site.local as f32,
+            );
             let (rx, ry) = (pose.heading.cos(), -pose.heading.sin());
             let x = pose.x + rx * att.lateral_m + offset.x;
             let y = pose.y + ry * att.lateral_m + offset.y;
