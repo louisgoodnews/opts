@@ -84,7 +84,11 @@ pub(crate) fn spawn_splines(
         if profile.only_editor {
             continue;
         }
-        let spline_meshes = extrude_spline_segment(&profile, inst, origin);
+        let spline_meshes = extrude_spline_segment(
+            &opts_importer::spline::spline_from_profile(&profile),
+            &opts_importer::map_spline::spline_instance_from(inst),
+            origin,
+        );
         if spline_meshes.is_empty() {
             // Profiles without a graphical part (path-only helpers) have nothing to draw.
             tracing::debug!(sli = %inst.sli_file, "spline has no graphical profile");

@@ -14,11 +14,7 @@ fn surfaces_around(map: &mut Map, key: (i32, i32)) -> Vec<GroundTriangle> {
             let o = map.grid.neighbour_offset(key, other);
             for s in &tile.splines {
                 if let Some(p) = map.sli(&s.sli_file) {
-                    surfaces.extend(spline_ground_triangles(
-                        &opts_importer::spline::spline_from_profile(&p),
-                        &opts_importer::map_spline::spline_instance_from(s),
-                        (o.x, o.y),
-                    ));
+                    surfaces.extend(spline_ground_triangles(&p, s, (o.x, o.y)));
                 }
             }
         }

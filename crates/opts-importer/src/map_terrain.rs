@@ -83,6 +83,22 @@ mod tests {
     }
 
     #[test]
+    fn the_water_level_matches_the_parser_at_every_fraction() {
+        let mut bytes = 1u32.to_le_bytes().to_vec();
+        for l in [0.5f32, 0.5, 1.25, -0.75] {
+            bytes.extend_from_slice(&l.to_le_bytes());
+        }
+        let parsed = MapWater::parse(&bytes).unwrap();
+        let record = water_from_bytes(&bytes).unwrap();
+        for i in 0..=10 {
+            for j in 0..=10 {
+                let (fx, fy) = (i as f32 / 10.0, j as f32 / 10.0);
+                assert_eq!(record.level_at(fx, fy), parsed.level_at(fx, fy));
+            }
+        }
+    }
+
+    #[test]
     fn a_short_water_record_is_an_error() {
         assert!(water_from_bytes(&[0u8; 19]).is_err());
     }

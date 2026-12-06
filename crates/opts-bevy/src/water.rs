@@ -42,8 +42,7 @@ pub fn depth_tint(depth: f32) -> [f32; 4] {
 mod waves;
 pub use waves::*;
 
-use opts_core::formats::map::MapWater;
-use opts_model::MapTerrainRecord;
+use opts_model::{MapTerrainRecord, MapWaterRecord};
 
 use crate::mesh::smooth_normal_mesh;
 
@@ -65,7 +64,7 @@ pub struct WaterSurface {
 #[must_use]
 pub fn build_water_mesh(
     terrain: &MapTerrainRecord,
-    water: &MapWater,
+    water: &MapWaterRecord,
     origin: (f32, f32),
     cell: f32,
 ) -> Option<Mesh> {
@@ -76,7 +75,7 @@ pub fn build_water_mesh(
 #[must_use]
 pub fn build_water_surface(
     terrain: &MapTerrainRecord,
-    water: &MapWater,
+    water: &MapWaterRecord,
     origin: (f32, f32),
     cell: f32,
 ) -> Option<WaterSurface> {

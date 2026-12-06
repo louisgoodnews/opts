@@ -58,6 +58,24 @@ impl SurfaceSegmentRecord {
 }
 
 impl SplineRecord {
+    /// Total width of the widest near-horizontal strip of the cross-sections (m). The same rule as
+    /// the parser's `SplineProfile::flat_width` (strips with `|dz| < 0.15` m, the widest graphical
+    /// profile wins); `opts-importer` tests the two against each other.
+    #[must_use]
+    pub fn flat_width(&self) -> f32 {
+        const FLAT_DZ: f32 = 0.15;
+        self.graphical_profiles
+            .iter()
+            .map(|g| {
+                g.points
+                    .windows(2)
+                    .filter(|w| (w[1].z - w[0].z).abs() < FLAT_DZ)
+                    .map(|w| (w[1].x - w[0].x).abs())
+                    .sum::<f32>()
+            })
+            .fold(0.0, f32::max)
+    }
+
     /// Height of the ground surface at lateral offset `x`; `None` where the profile lays down no
     /// surface. Same rule as the parser's `SplineProfile::surface_at`, over [`Self::ground_surface`].
     #[must_use]

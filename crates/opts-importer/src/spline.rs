@@ -84,6 +84,14 @@ mod tests {
     }
 
     #[test]
+    fn the_flat_width_equals_the_parser() {
+        let sli = SplineProfile::parse(SLI.as_bytes()).unwrap();
+        let r = spline_from_profile(&sli);
+        assert_eq!(r.flat_width(), sli.flat_width());
+        assert!(r.flat_width() > 0.0);
+    }
+
+    #[test]
     fn the_ground_surface_equals_the_parser_segments_field_by_field() {
         // `[onlyeditor]` profiles have no surface, so the test drops that keyword.
         let sli = SplineProfile::parse(SLI.replace("[onlyeditor]\n", "").as_bytes()).unwrap();

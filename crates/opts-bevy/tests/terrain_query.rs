@@ -2,8 +2,8 @@
 //! borders, normals (M-0025, `docs/src/architecture/terrain-rendering.md` section 5).
 
 use opts_bevy::{GroundElevationQuery, TileTerrain};
-use opts_core::formats::map::TileGrid;
 use opts_model::MapTerrainRecord;
+use opts_types::TileGrid;
 
 const CELL: f32 = 5.0;
 

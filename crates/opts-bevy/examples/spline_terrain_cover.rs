@@ -10,8 +10,12 @@ use std::collections::{BTreeMap, HashMap};
 
 use opts_bevy::install::OmsiInstall;
 use opts_bevy::scenery::{extrude_spline_segment, spline_pose};
-use opts_core::formats::map::{MapManifest, MapTerrain, MapTile, TileGrid};
-use opts_core::formats::scenery::sli::SplineProfile;
+use opts_core::formats::map::MapManifest;
+use opts_importer::map_terrain::terrain_from_bytes;
+use opts_importer::map_tile::map_tile_from_bytes;
+use opts_importer::spline::spline_from_bytes;
+use opts_model::{MapTerrainRecord, MapTileRecord, SplineRecord};
+use opts_types::TileGrid;
 
 #[path = "spline_terrain_cover/carve.rs"]
 mod carve;
@@ -20,7 +24,7 @@ mod report;
 use carve::carve_all;
 use report::print_report;
 
-type Tiles = HashMap<(i32, i32), (MapTile, Option<MapTerrain>)>;
+type Tiles = HashMap<(i32, i32), (MapTileRecord, Option<MapTerrainRecord>)>;
 
 /// Reads every `tile_X_Y.map` of the map directory with its optional terrain file.
 fn load_tiles(dir: &std::path::Path) -> Tiles {
@@ -35,12 +39,12 @@ fn load_tiles(dir: &std::path::Path) -> Tiles {
         else {
             continue;
         };
-        let Ok(tile) = MapTile::parse(&std::fs::read(e.path()).expect("tile")) else {
+        let Ok(tile) = map_tile_from_bytes(&std::fs::read(e.path()).expect("tile")) else {
             continue;
         };
         let terrain = std::fs::read(dir.join(format!("{name}.terrain")))
             .ok()
-            .and_then(|b| MapTerrain::parse(&b).ok());
+            .and_then(|b| terrain_from_bytes(&b).ok());
         tiles.insert(key, (tile, terrain));
     }
     tiles
@@ -60,7 +64,7 @@ fn measure_grid(dir: &std::path::Path, tiles: &Tiles) -> TileGrid {
 }
 
 /// Centre surface height: the profile point nearest the centreline.
-fn centre_surface(p: &SplineProfile) -> f32 {
+fn centre_surface(p: &SplineRecord) -> f32 {
     p.graphical_profiles
         .iter()
         .flat_map(|g| &g.points)
@@ -74,13 +78,13 @@ fn main() {
     let install = OmsiInstall::new(&root);
 
     let tiles = load_tiles(&dir);
-    let mut profiles: HashMap<String, Option<SplineProfile>> = HashMap::new();
+    let mut profiles: HashMap<String, Option<SplineRecord>> = HashMap::new();
     let mut profile = |sli: &str| {
         profiles
             .entry(sli.to_lowercase())
             .or_insert_with(|| {
                 let p = install.find_file(sli)?;
-                SplineProfile::parse(&std::fs::read(p).ok()?).ok()
+                spline_from_bytes(&std::fs::read(p).ok()?).ok()
             })
             .clone()
     };
@@ -106,7 +110,7 @@ fn main() {
                 continue;
             }
             drawn += 1;
-            let fp = if p.ground_surface().is_empty() {
+            let fp = if p.ground_surface.is_empty() {
                 "no surface"
             } else {
                 "surface"
@@ -117,10 +121,7 @@ fn main() {
             let steps = len.ceil() as usize;
             let mut covered_here = 0u64;
             for k in 0..=steps {
-                let pose = spline_pose(
-                    &opts_importer::map_spline::spline_instance_from(s),
-                    len * k as f32 / steps.max(1) as f32,
-                );
+                let pose = spline_pose(s, len * k as f32 / steps.max(1) as f32);
                 let (host, local) = grid.tile_at(
                     bevy::math::DVec2::new(f64::from(pose.x), f64::from(pose.y)),
                     *key,

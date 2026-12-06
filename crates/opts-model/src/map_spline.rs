@@ -57,3 +57,26 @@ impl MapSplineInstanceRecord {
         ) as f32
     }
 }
+
+/// The border fit of [`opts_types::TileGrid::measure`]: the same values as the parser's
+/// `MapSplineInstance` impl (`conn_id_2` continues the spline, `position` is its start).
+impl opts_types::BorderSpline for MapSplineInstanceRecord {
+    fn id_code(&self) -> u64 {
+        self.id_code
+    }
+    fn next_id_code(&self) -> u64 {
+        self.conn_id_2
+    }
+    fn start(&self) -> (f64, f64) {
+        (f64::from(self.position[0]), f64::from(self.position[1]))
+    }
+    fn heading_deg(&self) -> f64 {
+        f64::from(self.heading_deg)
+    }
+    fn length_m(&self) -> f64 {
+        f64::from(self.length_m)
+    }
+    fn radius_m(&self) -> f64 {
+        f64::from(self.radius_m)
+    }
+}

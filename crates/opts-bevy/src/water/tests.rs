@@ -42,7 +42,7 @@ fn the_tint_fades_in_from_the_shore_and_darkens_with_depth() {
 #[test]
 fn every_vertex_carries_its_depth_tint() {
     // 2 m of water over flat ground at -1 m: 3 m deep everywhere.
-    let w = MapWater {
+    let w = MapWaterRecord {
         version: 1,
         levels: [2.0; 4],
     };
@@ -58,7 +58,7 @@ fn every_vertex_carries_its_depth_tint() {
             t.heights[j * 61 + i] = i as f32 * 0.2;
         }
     }
-    let w = MapWater {
+    let w = MapWaterRecord {
         version: 1,
         levels: [3.0; 4],
     };
@@ -70,7 +70,7 @@ fn every_vertex_carries_its_depth_tint() {
 
 #[test]
 fn dry_land_gets_no_water() {
-    let w = MapWater {
+    let w = MapWaterRecord {
         version: 1,
         levels: [-5.0; 4],
     };
@@ -79,7 +79,7 @@ fn dry_land_gets_no_water() {
 
 #[test]
 fn a_flooded_tile_is_covered_completely() {
-    let w = MapWater {
+    let w = MapWaterRecord {
         version: 1,
         levels: [3.0; 4],
     };
@@ -98,7 +98,7 @@ fn water_stops_where_the_land_rises() {
             t.heights[j * 61 + i] = i as f32 * 0.2;
         }
     }
-    let w = MapWater {
+    let w = MapWaterRecord {
         version: 1,
         levels: [6.0; 4],
     };
@@ -111,7 +111,7 @@ fn water_stops_where_the_land_rises() {
 
 #[test]
 fn a_sloping_surface_follows_the_corner_levels() {
-    let w = MapWater {
+    let w = MapWaterRecord {
         version: 1,
         levels: [0.0, 6.0, 0.0, 6.0],
     };

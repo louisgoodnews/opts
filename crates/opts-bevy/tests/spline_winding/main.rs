@@ -10,14 +10,13 @@ use bevy::mesh::{Indices, Mesh};
 use opts_bevy::{
     carve_terrain, extrude_spline_segment, spline_ground_triangles, TileTerrain, TERRAIN_CELL_M,
 };
-use opts_core::formats::map::MapSplineInstance;
-use opts_core::formats::scenery::sli::{
-    SplineGraphicalProfile, SplineHeightProfile, SplineProfilePoint,
+use opts_model::{
+    MapSplineInstanceRecord, SplineGraphicalProfileRecord, SplineHeightProfileRecord,
+    SplineProfilePointRecord, SplineRecord,
 };
-use opts_core::formats::scenery::SplineProfile;
 
-fn pt(x: f32, z: f32) -> SplineProfilePoint {
-    SplineProfilePoint {
+fn pt(x: f32, z: f32) -> SplineProfilePointRecord {
+    SplineProfilePointRecord {
         x,
         z,
         u: 0.0,
@@ -25,13 +24,13 @@ fn pt(x: f32, z: f32) -> SplineProfilePoint {
     }
 }
 
-fn profile(points: Vec<SplineProfilePoint>) -> SplineProfile {
-    SplineProfile {
-        graphical_profiles: vec![SplineGraphicalProfile {
+fn profile(points: Vec<SplineProfilePointRecord>) -> SplineRecord {
+    SplineRecord {
+        graphical_profiles: vec![SplineGraphicalProfileRecord {
             texture_index: 0,
             points,
         }],
-        height_profiles: vec![SplineHeightProfile {
+        height_profiles: vec![SplineHeightProfileRecord {
             x_start: -4.0,
             x_end: 4.0,
             z_start: 0.1,
@@ -41,14 +40,14 @@ fn profile(points: Vec<SplineProfilePoint>) -> SplineProfile {
     }
 }
 
-fn instance(heading: f32, radius: f32, slope: f32, mirrored: bool) -> MapSplineInstance {
-    MapSplineInstance {
+fn instance(heading: f32, radius: f32, slope: f32, mirrored: bool) -> MapSplineInstanceRecord {
+    MapSplineInstanceRecord {
         flag: 0,
         sli_file: String::new(),
         id_code: 1,
         conn_id_1: 0,
         conn_id_2: 0,
-        position: Vec3::new(50.0, 50.0, 10.0),
+        position: [50.0, 50.0, 10.0],
         heading_deg: heading,
         length_m: 40.0,
         radius_m: radius,
@@ -80,7 +79,7 @@ fn triangle_normals(mesh: &Mesh) -> Vec<Vec3> {
         .collect()
 }
 
-fn ribbon(points: Vec<SplineProfilePoint>, inst: &MapSplineInstance) -> Mesh {
+fn ribbon(points: Vec<SplineProfilePointRecord>, inst: &MapSplineInstanceRecord) -> Mesh {
     extrude_spline_segment(&profile(points), inst, (0.0, 0.0))
         .into_iter()
         .next()
@@ -89,7 +88,7 @@ fn ribbon(points: Vec<SplineProfilePoint>, inst: &MapSplineInstance) -> Mesh {
 }
 
 /// Straight, left/right arcs, slopes, all headings; mirrored or not.
-fn layouts() -> Vec<MapSplineInstance> {
+fn layouts() -> Vec<MapSplineInstanceRecord> {
     let mut v = Vec::new();
     for mirrored in [false, true] {
         for heading in [0.0, 37.0, 90.0, 180.0, 271.0] {

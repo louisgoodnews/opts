@@ -18,7 +18,7 @@ impl Tally {
         &mut self,
         map: &Map,
         key: (i32, i32),
-        o: &MapObjectInstance,
+        o: &MapObjectRecord,
         (meshes, base): (&[opts_core::formats::o3d::O3d], &BaseSurface),
         terrain: &mut HashMap<(i32, i32), Option<TileTerrain>>,
     ) {
@@ -35,7 +35,7 @@ impl Tally {
                     continue;
                 };
                 self.area += f64::from(a) / 4.0;
-                if g - (o.position.z + q.y) > 0.02 {
+                if g - (o.position[2] + q.y) > 0.02 {
                     self.below += f64::from(a) / 4.0;
                 }
             }
@@ -47,12 +47,12 @@ impl Tally {
         &mut self,
         map: &mut Map,
         key: (i32, i32),
-        o: &MapObjectInstance,
+        o: &MapObjectRecord,
         bent: &SceneryObject,
     ) {
         for h in &bent.spline_helpers {
             let at = place(o, h.position.x, h.position.y);
-            let z = o.position.z + h.position.z;
+            let z = o.position[2] + h.position.z;
             let mut best: Option<(f32, f32)> = None;
             for dy in -1..=1 {
                 for dx in -1..=1 {
@@ -60,8 +60,7 @@ impl Tally {
                     let Some(t) = map.tile(other) else { continue };
                     let off = map.grid.neighbour_offset(key, other);
                     for s in &t.splines {
-                        let rec = opts_importer::map_spline::spline_instance_from(s);
-                        for p in [spline_pose(&rec, 0.0), spline_pose(&rec, s.length_m)] {
+                        for p in [spline_pose(s, 0.0), spline_pose(s, s.length_m)] {
                             let d = (Vec2::new(p.x, p.y) + off).distance(at);
                             if best.is_none_or(|(bd, _)| d < bd) {
                                 best = Some((d, p.z));

@@ -8,7 +8,7 @@ use opts_bevy::terrain::{carve_terrain, spline_ground_triangles, TileTerrain};
 pub(super) fn carve_all(
     tiles: &Tiles,
     grid: &TileGrid,
-    profile: &mut impl FnMut(&str) -> Option<SplineProfile>,
+    profile: &mut impl FnMut(&str) -> Option<SplineRecord>,
 ) -> HashMap<(i32, i32), TileTerrain> {
     let mut carved: HashMap<(i32, i32), TileTerrain> = HashMap::new();
     let (mut lowered, mut guarded) = (0, 0);
@@ -24,20 +24,13 @@ pub(super) fn carve_all(
                 let o = grid.neighbour_offset(*key, other);
                 for s in &n.splines {
                     if let Some(p) = profile(&s.sli_file) {
-                        surfaces.extend(spline_ground_triangles(
-                            &opts_importer::spline::spline_from_profile(&p),
-                            &opts_importer::map_spline::spline_instance_from(s),
-                            (o.x, o.y),
-                        ));
+                        surfaces.extend(spline_ground_triangles(&p, s, (o.x, o.y)));
                     }
                 }
             }
         }
         let (c, stats) = carve_terrain(
-            &TileTerrain::new(
-                opts_importer::map_terrain::terrain_from_parsed(t),
-                grid.cell(key.1) as f32,
-            ),
+            &TileTerrain::new(t.clone(), grid.cell(key.1) as f32),
             &surfaces,
         );
         lowered += stats.lowered;

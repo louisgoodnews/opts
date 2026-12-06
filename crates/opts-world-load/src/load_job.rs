@@ -167,7 +167,7 @@ pub struct WorldLoadJob {
         Arc<std::sync::RwLock<Vec<opts_core::formats::script_texture::CpuScriptTexture>>>,
     pub(super) ground_material: Option<Handle<StandardMaterial>>,
     /// Water of the tiles built so far, by tile key (for [`WorldLoadJob::water_level_at`]).
-    pub(super) tile_water: HashMap<(i32, i32), opts_core::formats::map::MapWater>,
+    pub(super) tile_water: HashMap<(i32, i32), opts_model::MapWaterRecord>,
     /// The terrain meshes of the tiles built so far, for the border normals of their neighbours.
     pub(super) terrain_records: HashMap<(i32, i32), tile_ground::TerrainRecord>,
     /// Shared material of the water surfaces.

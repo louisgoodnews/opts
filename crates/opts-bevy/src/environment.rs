@@ -16,7 +16,6 @@
 use std::fmt;
 
 use bevy::prelude::*;
-use opts_core::formats::map::lists::day;
 use serde::{Deserialize, Serialize};
 
 use crate::moon::{moon_state, MoonState};
@@ -25,6 +24,7 @@ use crate::weather::{
     effective_cover, light_scales_for_cover, WeatherCatalogue, WeatherConditions,
 };
 use opts_core::formats::weather::PrecipKind;
+use opts_model::day;
 
 mod calendar;
 pub use calendar::*;

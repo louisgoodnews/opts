@@ -1,21 +1,21 @@
 //! Mirror tests: a mirrored spline lays its profile out to the left of the centreline.
 
-use super::super::{MapSplineInstance, SplineProfile};
-use bevy::math::Vec3;
 use bevy::mesh::Mesh;
-use opts_core::formats::scenery::sli::{SplineGraphicalProfile, SplineProfilePoint};
+use opts_model::{
+    MapSplineInstanceRecord, SplineGraphicalProfileRecord, SplineProfilePointRecord, SplineRecord,
+};
 
 use super::super::extrude::extrude_spline_segment;
 
 fn x_extent(mirrored: bool) -> (f32, f32) {
-    let pt = |x: f32| SplineProfilePoint {
+    let pt = |x: f32| SplineProfilePointRecord {
         x,
         z: 0.0,
         u: 0.0,
         v_slope: 1.0,
     };
-    let profile = SplineProfile {
-        graphical_profiles: vec![SplineGraphicalProfile {
+    let profile = SplineRecord {
+        graphical_profiles: vec![SplineGraphicalProfileRecord {
             texture_index: 0,
             points: vec![pt(0.0), pt(4.0)],
         }],
@@ -23,7 +23,7 @@ fn x_extent(mirrored: bool) -> (f32, f32) {
     };
     let mut inst = pose_tests_instance();
     inst.heading_deg = 0.0; // north: right is +x
-    inst.position = Vec3::ZERO;
+    inst.position = [0.0; 3];
     inst.mirrored = mirrored;
     let meshes = extrude_spline_segment(&profile, &inst, (0.0, 0.0));
     let positions = meshes[0]
@@ -38,14 +38,14 @@ fn x_extent(mirrored: bool) -> (f32, f32) {
     )
 }
 
-fn pose_tests_instance() -> MapSplineInstance {
-    MapSplineInstance {
+fn pose_tests_instance() -> MapSplineInstanceRecord {
+    MapSplineInstanceRecord {
         flag: 0,
         sli_file: String::new(),
         id_code: 1,
         conn_id_1: 0,
         conn_id_2: 0,
-        position: Vec3::ZERO,
+        position: [0.0; 3],
         heading_deg: 0.0,
         length_m: 10.0,
         radius_m: 0.0,

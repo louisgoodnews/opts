@@ -1,7 +1,7 @@
 //! Water and spline mesh stages of a tile build.
 
 use opts_bevy::{build_water_surface, water_material, WaterWaves};
-use opts_core::formats::map::{MapTile, MapWater};
+use opts_core::formats::map::MapTile;
 
 use super::*;
 
@@ -29,7 +29,8 @@ pub(in super::super) fn spawn_water(
     };
     job.loading_deps
         .insert(opts_bevy::hot_reload::cache::normalize(&path));
-    let water = match std::fs::read(&path).map(|b| MapWater::parse(&b)) {
+    let water = match std::fs::read(&path).map(|b| opts_importer::map_terrain::water_from_bytes(&b))
+    {
         Ok(Ok(w)) => w,
         Ok(Err(e)) => {
             tracing::error!(at = %opts_bevy::position_tag(), path = %path.display(), "water parse failed: {e}");

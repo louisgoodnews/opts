@@ -14,7 +14,7 @@ use opts_bevy::{
     camera_preset_to_bevy_transform, extrude_spline_profile, spawn_scenery_object, OmsiTransform,
     OptsSceneryPlugin, SceneryObjectAsset, SplineProfileAsset,
 };
-use opts_core::formats::scenery::{SplineGraphicalProfile, SplineProfile, SplineProfilePoint};
+use opts_model::{SplineGraphicalProfileRecord, SplineProfilePointRecord, SplineRecord};
 
 #[test]
 fn test_opts_scenery_plugin_registration() {
@@ -52,30 +52,32 @@ fn test_camera_preset_to_bevy_transform() {
 
 #[test]
 fn test_spline_profile_extrusion_geometry() {
-    let mut profile = SplineProfile::default();
-    profile.graphical_profiles.push(SplineGraphicalProfile {
-        texture_index: 0,
-        points: vec![
-            SplineProfilePoint {
-                x: -3.75,
-                z: 0.10,
-                u: 0.0,
-                v_slope: 0.167,
-            },
-            SplineProfilePoint {
-                x: 0.0,
-                z: 0.10,
-                u: 0.5,
-                v_slope: 0.167,
-            },
-            SplineProfilePoint {
-                x: 3.75,
-                z: 0.10,
-                u: 1.0,
-                v_slope: 0.167,
-            },
-        ],
-    });
+    let mut profile = SplineRecord::default();
+    profile
+        .graphical_profiles
+        .push(SplineGraphicalProfileRecord {
+            texture_index: 0,
+            points: vec![
+                SplineProfilePointRecord {
+                    x: -3.75,
+                    z: 0.10,
+                    u: 0.0,
+                    v_slope: 0.167,
+                },
+                SplineProfilePointRecord {
+                    x: 0.0,
+                    z: 0.10,
+                    u: 0.5,
+                    v_slope: 0.167,
+                },
+                SplineProfilePointRecord {
+                    x: 3.75,
+                    z: 0.10,
+                    u: 1.0,
+                    v_slope: 0.167,
+                },
+            ],
+        });
 
     let length = 20.0;
     let meshes = extrude_spline_profile(&profile, length);

@@ -1,14 +1,17 @@
 //! The map of the content test and the helpers that place and bend its objects.
 
 use super::*;
+use opts_importer::map_terrain::terrain_from_bytes;
+use opts_importer::map_tile::map_tile_from_bytes;
+use opts_importer::spline::spline_from_bytes;
 
 pub(super) struct Map {
     pub(super) install: OmsiInstall,
     pub(super) dir: PathBuf,
     pub(super) files: HashMap<(i32, i32), String>,
     pub(super) grid: TileGrid,
-    pub(super) tiles: HashMap<(i32, i32), Option<Arc<MapTile>>>,
-    pub(super) sli: HashMap<String, Option<Arc<SplineProfile>>>,
+    pub(super) tiles: HashMap<(i32, i32), Option<Arc<MapTileRecord>>>,
+    pub(super) sli: HashMap<String, Option<Arc<SplineRecord>>>,
     pub(super) sco: HashMap<String, Option<(PathBuf, Arc<SceneryObject>)>>,
 }
 
@@ -42,7 +45,7 @@ impl Map {
         Some(map)
     }
 
-    pub(super) fn tile(&mut self, key: (i32, i32)) -> Option<Arc<MapTile>> {
+    pub(super) fn tile(&mut self, key: (i32, i32)) -> Option<Arc<MapTileRecord>> {
         if let Some(t) = self.tiles.get(&key) {
             return t.clone();
         }
@@ -51,7 +54,7 @@ impl Map {
             .get(&key)
             .and_then(|f| self.install.find_in(&self.dir, f))
             .and_then(|p| std::fs::read(p).ok())
-            .and_then(|b| MapTile::parse(&b).ok())
+            .and_then(|b| map_tile_from_bytes(&b).ok())
             .map(Arc::new);
         self.tiles.insert(key, t.clone());
         t
@@ -60,20 +63,17 @@ impl Map {
     pub(super) fn terrain(&self, key: (i32, i32)) -> Option<TileTerrain> {
         let f = self.files.get(&key)?;
         let p = self.install.find_in(&self.dir, &format!("{f}.terrain"))?;
-        let t = MapTerrain::parse(&std::fs::read(p).ok()?).ok()?;
-        Some(TileTerrain::new(
-            opts_importer::map_terrain::terrain_from_parsed(&t),
-            self.grid.cell(key.1) as f32,
-        ))
+        let t = terrain_from_bytes(&std::fs::read(p).ok()?).ok()?;
+        Some(TileTerrain::new(t, self.grid.cell(key.1) as f32))
     }
 
-    pub(super) fn sli(&mut self, rel: &str) -> Option<Arc<SplineProfile>> {
+    pub(super) fn sli(&mut self, rel: &str) -> Option<Arc<SplineRecord>> {
         let install = &self.install;
         self.sli
             .entry(rel.to_lowercase())
             .or_insert_with(|| {
                 let p = install.find_file(rel)?;
-                SplineProfile::parse(&std::fs::read(p).ok()?)
+                spline_from_bytes(&std::fs::read(p).ok()?)
                     .ok()
                     .map(Arc::new)
             })
@@ -118,11 +118,11 @@ impl Map {
 }
 
 /// Mesh axes of an object (x right, z forward) to its tile's plan frame.
-pub(super) fn place(o: &MapObjectInstance, x: f32, forward: f32) -> Vec2 {
+pub(super) fn place(o: &MapObjectRecord, x: f32, forward: f32) -> Vec2 {
     let h = o.heading_deg.to_radians();
     Vec2::new(
-        o.position.x + x * h.cos() + forward * h.sin(),
-        o.position.y - x * h.sin() + forward * h.cos(),
+        o.position[0] + x * h.cos() + forward * h.sin(),
+        o.position[1] - x * h.sin() + forward * h.cos(),
     )
 }
 

@@ -75,6 +75,7 @@ stream-trace = ["opts-logging/stream-trace"]
 
 [dev-dependencies]
 opts-cli = { workspace = true, features = ["client"] }
+opts-types = { workspace = true }
 # Test helpers of opts-gui (`testing` module); not in production builds.
 opts-gui = { workspace = true, features = ["test-support"] }
 serde_json = { workspace = true }

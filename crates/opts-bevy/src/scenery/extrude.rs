@@ -1,8 +1,7 @@
 //! Extrusion of `.sli` graphical profiles along a placed spline into Bevy meshes.
 
-use super::{MapSplineInstance, SplineProfile};
-use bevy::math::Vec3;
 use bevy::mesh::Mesh;
+use opts_model::{MapSplineInstanceRecord, SplineRecord};
 
 use super::pose::spline_stations;
 use crate::mesh::smooth_normal_mesh;
@@ -13,22 +12,10 @@ use crate::mesh::smooth_normal_mesh;
 /// Convenience wrapper over [`extrude_spline_segment`] for a segment starting at the origin and
 /// heading north (Bevy `-Z`). Returns `(texture_index, Mesh)` per graphical profile ribbon.
 #[must_use]
-pub fn extrude_spline_profile(profile: &SplineProfile, length_m: f32) -> Vec<(usize, Mesh)> {
-    let segment = MapSplineInstance {
-        flag: 0,
-        sli_file: String::new(),
-        id_code: 0,
-        conn_id_1: 0,
-        conn_id_2: 0,
-        position: Vec3::ZERO,
-        heading_deg: 0.0,
+pub fn extrude_spline_profile(profile: &SplineRecord, length_m: f32) -> Vec<(usize, Mesh)> {
+    let segment = MapSplineInstanceRecord {
         length_m,
-        radius_m: 0.0,
-        gradient_start: 0.0,
-        gradient_end: 0.0,
-        has_height_profile: false,
-        mirrored: false,
-        raw_params: Vec::new(),
+        ..Default::default()
     };
     extrude_spline_segment(profile, &segment, (0.0, 0.0))
 }
@@ -45,14 +32,11 @@ pub fn extrude_spline_profile(profile: &SplineProfile, length_m: f32) -> Vec<(us
 /// Returns `(texture_index, mesh)` per graphical profile, in absolute Bevy world coordinates.
 #[must_use]
 pub fn extrude_spline_segment(
-    profile: &SplineProfile,
-    inst: &MapSplineInstance,
+    profile: &SplineRecord,
+    inst: &MapSplineInstanceRecord,
     tile_origin: (f32, f32),
 ) -> Vec<(usize, Mesh)> {
-    let samples = spline_stations(
-        &opts_importer::map_spline::spline_instance_from(inst),
-        tile_origin,
-    );
+    let samples = spline_stations(inst, tile_origin);
     let mut out = Vec::new();
     for gp in &profile.graphical_profiles {
         if gp.points.len() < 2 {

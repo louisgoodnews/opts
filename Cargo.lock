@@ -5433,6 +5433,7 @@ dependencies = [
  "opts-terrain-core",
  "opts-traffic",
  "opts-traffic-schedule",
+ "opts-types",
  "rav1e",
  "serde",
  "serde_json",

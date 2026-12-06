@@ -19,10 +19,10 @@ use opts_bevy::{
     carve_terrain, load_decoded_meshes, spline_ground_triangles, terrain_height, GroundTriangle,
     TileTerrain, CARVE_COVER_M,
 };
-use opts_core::formats::map::{MapManifest, MapObjectInstance, MapTerrain, MapTile, TileGrid};
-use opts_core::formats::scenery::{
-    crossing_ground_faces, BaseSurface, SceneryObject, SplineProfile,
-};
+use opts_core::formats::map::MapManifest;
+use opts_core::formats::scenery::{crossing_ground_faces, BaseSurface, SceneryObject};
+use opts_model::{MapObjectRecord, MapTileRecord, SplineRecord};
+use opts_types::TileGrid;
 
 #[path = "terrain_carve_content/support.rs"]
 mod support;
@@ -53,16 +53,9 @@ fn spandau_carve_digs_no_pits() {
                 let Some(p) = map.sli(&s.sli_file) else {
                     continue;
                 };
-                surfaces.extend(spline_ground_triangles(
-                    &opts_importer::spline::spline_from_profile(&p),
-                    &opts_importer::map_spline::spline_instance_from(s),
-                    (o.x, o.y),
-                ));
+                surfaces.extend(spline_ground_triangles(&p, s, (o.x, o.y)));
                 if other == key && s.sli_file.to_lowercase().contains("damm1") {
-                    let mid = spline_pose(
-                        &opts_importer::map_spline::spline_instance_from(s),
-                        s.length_m * 0.5,
-                    );
+                    let mid = spline_pose(s, s.length_m * 0.5);
                     damm.push((Vec2::new(mid.x, mid.y), mid.heading));
                 }
             }

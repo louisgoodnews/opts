@@ -4,8 +4,9 @@ use std::collections::BTreeMap;
 
 use opts_bevy::install::OmsiInstall;
 use opts_bevy::scenery::extrude_spline_segment;
-use opts_core::formats::map::MapTile;
-use opts_core::formats::scenery::sli::SplineProfile;
+use opts_importer::map_tile::map_tile_from_bytes;
+use opts_importer::spline::spline_from_bytes;
+use opts_model::SplineRecord;
 
 #[derive(Default)]
 struct Row {
@@ -15,7 +16,7 @@ struct Row {
 
 /// Texture files of the profile that resolve in none of the usual folders.
 fn missing_textures<'a>(
-    profile: &'a SplineProfile,
+    profile: &'a SplineRecord,
     path: &std::path::Path,
     install: &OmsiInstall,
     root: &std::path::Path,
@@ -25,7 +26,7 @@ fn missing_textures<'a>(
         .textures
         .iter()
         .filter(|t| {
-            let n = t.file.replace('\\', "/");
+            let n = t.replace('\\', "/");
             ![
                 dir.join("texture"),
                 dir.clone(),
@@ -40,7 +41,7 @@ fn missing_textures<'a>(
                     || install.find_in(d, n.rsplit('/').next().unwrap()).is_some()
             })
         })
-        .map(|t| t.file.as_str())
+        .map(String::as_str)
         .collect()
 }
 
@@ -70,7 +71,7 @@ fn main() {
         if !(name.starts_with("tile_") && name.ends_with(".map")) {
             continue;
         }
-        let Ok(tile) = MapTile::parse(&std::fs::read(e.path()).expect("tile")) else {
+        let Ok(tile) = map_tile_from_bytes(&std::fs::read(e.path()).expect("tile")) else {
             println!("tile parse failed: {name}");
             continue;
         };
@@ -86,7 +87,7 @@ fn main() {
             };
             let profile = match std::fs::read(&path)
                 .map_err(|e| e.to_string())
-                .and_then(|b| SplineProfile::parse(&b).map_err(|e| e.to_string()))
+                .and_then(|b| spline_from_bytes(&b).map_err(|e| e.to_string()))
             {
                 Ok(p) => p,
                 Err(e) => {

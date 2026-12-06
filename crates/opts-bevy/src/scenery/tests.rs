@@ -1,31 +1,34 @@
 //! Unit tests for `super` (`scenery.rs`).
 
-use bevy::math::Vec3;
 use bevy::mesh::Mesh;
-use opts_core::formats::scenery::{SplineGraphicalProfile, SplineProfile, SplineProfilePoint};
+use opts_model::{
+    MapSplineInstanceRecord, SplineGraphicalProfileRecord, SplineProfilePointRecord, SplineRecord,
+};
 
 use super::*;
 
 #[test]
 fn test_extrude_spline_profile() {
-    let mut profile = SplineProfile::default();
-    profile.graphical_profiles.push(SplineGraphicalProfile {
-        texture_index: 0,
-        points: vec![
-            SplineProfilePoint {
-                x: -2.0,
-                z: 0.0,
-                u: 0.0,
-                v_slope: 0.2,
-            },
-            SplineProfilePoint {
-                x: 2.0,
-                z: 0.0,
-                u: 1.0,
-                v_slope: 0.2,
-            },
-        ],
-    });
+    let mut profile = SplineRecord::default();
+    profile
+        .graphical_profiles
+        .push(SplineGraphicalProfileRecord {
+            texture_index: 0,
+            points: vec![
+                SplineProfilePointRecord {
+                    x: -2.0,
+                    z: 0.0,
+                    u: 0.0,
+                    v_slope: 0.2,
+                },
+                SplineProfilePointRecord {
+                    x: 2.0,
+                    z: 0.0,
+                    u: 1.0,
+                    v_slope: 0.2,
+                },
+            ],
+        });
 
     let meshes = extrude_spline_profile(&profile, 10.0);
     assert_eq!(meshes.len(), 1);
@@ -38,18 +41,18 @@ fn test_extrude_spline_profile() {
     assert_eq!(mesh.indices().unwrap().len(), 6);
 }
 
-fn flat_profile() -> SplineProfile {
-    let mut p = SplineProfile::default();
-    p.graphical_profiles.push(SplineGraphicalProfile {
+fn flat_profile() -> SplineRecord {
+    let mut p = SplineRecord::default();
+    p.graphical_profiles.push(SplineGraphicalProfileRecord {
         texture_index: 0,
         points: vec![
-            SplineProfilePoint {
+            SplineProfilePointRecord {
                 x: -2.0,
                 z: 0.0,
                 u: 0.0,
                 v_slope: 0.2,
             },
-            SplineProfilePoint {
+            SplineProfilePointRecord {
                 x: 2.0,
                 z: 0.0,
                 u: 1.0,
@@ -60,14 +63,14 @@ fn flat_profile() -> SplineProfile {
     p
 }
 
-fn inst(heading: f32, radius: f32) -> MapSplineInstance {
-    MapSplineInstance {
+fn inst(heading: f32, radius: f32) -> MapSplineInstanceRecord {
+    MapSplineInstanceRecord {
         flag: 0,
         sli_file: String::new(),
         id_code: 1,
         conn_id_1: 0,
         conn_id_2: 0,
-        position: Vec3::new(10.0, 20.0, 5.0),
+        position: [10.0, 20.0, 5.0],
         heading_deg: heading,
         length_m: 40.0,
         radius_m: radius,
