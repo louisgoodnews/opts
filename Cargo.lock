@@ -5422,6 +5422,7 @@ dependencies = [
  "opts-light-quality-core",
  "opts-logging",
  "opts-main-camera",
+ "opts-model",
  "opts-omsi-reader",
  "opts-position-tag",
  "opts-scene-trace",
