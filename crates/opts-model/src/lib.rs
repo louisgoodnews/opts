@@ -14,6 +14,8 @@
 #![deny(unsafe_code)]
 
 pub mod bus;
+pub mod bus_camera;
+pub mod bus_model;
 pub mod map;
 pub mod scenery;
 pub mod source;
@@ -22,6 +24,8 @@ pub mod vehicle;
 pub mod vehicle_input;
 
 pub use bus::{BusIdentity, BusRecord};
+pub use bus_camera::{BusCamera, BusCameraSet, BusMirrorCamera};
+pub use bus_model::BusModelRecord;
 pub use map::{MapEntryPointRecord, MapRecord};
 pub use scenery::{MaterialRef, MeshRef, SceneryRecord};
 pub use source::{ContentError, ContentSource};
