@@ -12,7 +12,6 @@ use opts_bevy::scenery_runtime::{
     build_scenery_object, SceneryBuildAssets, SceneryLightAssets, SceneryObjectInput,
 };
 use opts_bevy::{spawn_vehicle_glows, NoMapLighting};
-use opts_core::formats::scenery::SceneryObject;
 
 mod helpers;
 use helpers::{cones_of_sco, headlight_cones_of_model};

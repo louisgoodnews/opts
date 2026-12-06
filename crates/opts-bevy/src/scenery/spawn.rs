@@ -1,6 +1,5 @@
 //! Spawning of an OMSI scenery object as a Bevy entity hierarchy.
 
-use super::SceneryObject;
 use bevy::asset::Handle;
 use bevy::ecs::entity::Entity;
 use bevy::ecs::name::Name;
@@ -8,6 +7,7 @@ use bevy::ecs::system::Commands;
 use bevy::mesh::{Mesh, Mesh3d};
 use bevy::pbr::{MeshMaterial3d, StandardMaterial};
 use bevy::transform::components::Transform;
+use opts_model::SceneryRecord;
 
 use crate::coords::OmsiTransform;
 
@@ -17,7 +17,7 @@ use crate::coords::OmsiTransform;
 /// along with child entities for visual 3D mesh attachments.
 pub fn spawn_scenery_object(
     commands: &mut Commands,
-    sco: &SceneryObject,
+    sco: &SceneryRecord,
     transform: Transform,
     mesh_handles: &[Handle<Mesh>],
     material_handles: &[Handle<StandardMaterial>],

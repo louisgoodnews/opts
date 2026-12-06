@@ -13,7 +13,7 @@
 
 use bevy::prelude::*;
 use opts_bevy::{spawn_scenery_object, OptsAssetPlugin};
-use opts_core::formats::scenery::{SceneryObject, ScoMaterial, ScoMesh};
+use opts_model::{MaterialRef, MeshRef, SceneryRecord};
 
 fn main() {
     App::new()
@@ -59,19 +59,29 @@ fn setup_scene(
     });
 
     // 2. Define or parse an OMSI Scenery Object
-    let mut sco = SceneryObject {
+    let mut sco = SceneryRecord {
         friendly_name: Some("Bus_Stop_Shelter".to_string()),
         ..Default::default()
     };
 
-    let mut mesh_base = ScoMesh::new("shelter_base.o3d");
-    mesh_base.materials.push(ScoMaterial::new("metal.bmp", 0));
+    let mut mesh_base = MeshRef {
+        file: "shelter_base.o3d".into(),
+        ..Default::default()
+    };
+    mesh_base.materials.push(MaterialRef {
+        texture: "metal.bmp".into(),
+        ..Default::default()
+    });
     sco.meshes.push(mesh_base);
 
-    let mut mesh_glass = ScoMesh::new("shelter_glass.o3d");
-    let mut glass_mat = ScoMaterial::new("glass.dds", 0);
-    glass_mat.alpha_mode = Some(2); // Alpha blend
-    mesh_glass.materials.push(glass_mat);
+    let mut mesh_glass = MeshRef {
+        file: "shelter_glass.o3d".into(),
+        ..Default::default()
+    };
+    mesh_glass.materials.push(MaterialRef {
+        texture: "glass.dds".into(),
+        ..Default::default()
+    });
     sco.meshes.push(mesh_glass);
 
     // 3. Create placeholder meshes & materials for the demonstration

@@ -10,7 +10,6 @@ use std::time::Instant;
 
 use opts_bevy::scenery_runtime::{HostValues, SceneryVariableOverrides};
 use opts_bevy::{OmsiInstall, SceneryClock, SceneryScripts};
-use opts_core::formats::scenery::SceneryObject;
 use opts_sim::script::{load_scenery_scripts, Severity};
 
 const DT: f32 = 1.0 / 60.0;
@@ -82,7 +81,7 @@ fn main() {
         let Ok(bytes) = std::fs::read(path) else {
             continue;
         };
-        let Ok(sco) = SceneryObject::parse(&bytes) else {
+        let Ok(sco) = opts_importer::scenery::scenery_from_bytes(&bytes) else {
             unparsable += 1;
             continue;
         };

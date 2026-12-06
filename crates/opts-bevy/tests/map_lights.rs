@@ -9,7 +9,6 @@ use opts_bevy::scenery_runtime::{
     spawn_map_lights, MapLight, MapLightPool, MapLightSettings, SceneryRuntimePlugin,
 };
 use opts_bevy::SceneryClock;
-use opts_core::formats::scenery::SceneryObject;
 
 /// A lamp object with one `[maplight]` 9 m up, radius 4.5 m.
 const LAMP: &str = "[maplight]\n0\n0\n9\n1\n0.63\n0.31\n4.5\n";
@@ -35,7 +34,7 @@ fn app(hour: f64, lamps: usize) -> App {
         pool_size: 4,
         ..Default::default()
     });
-    let sco = SceneryObject::from_text(LAMP).expect("sco");
+    let sco = opts_importer::scenery::scenery_from_bytes(LAMP.as_bytes()).expect("sco");
     app.add_systems(Startup, move |mut commands: Commands| {
         // Lamps every 30 m along x; the camera at the first one.
         for i in 0..lamps {

@@ -1,7 +1,6 @@
 //! Tests of the scenery scan: the parser values copied into the records.
 
 use super::*;
-use super::*;
 
 const SCO: &str = "[friendlyname]\nBank\n[groups]\n1\nParks\n[mesh]\nbank.o3d\n[matl]\nwood.bmp\n0\n[matl_lightmap]\nlm.bmp\n[matl_nightmap]\nnm.bmp\n[matl_envmap]\nenv.bmp\n0.5\n[collision_mesh]\ncoll.o3d\n[tree]\nleaf.tga\n20\n30\n0.7\n1.0\n";
 

@@ -146,7 +146,8 @@ pub(super) fn spawn_map_lights_only(
             Name::new("BusStop"),
         ));
     }
-    opts_bevy::scenery_runtime::spawn_map_lights(commands, root, sco);
+    let record = opts_importer::scenery::scenery_from_object(sco);
+    opts_bevy::scenery_runtime::spawn_map_lights(commands, root, &record);
     children.push(root);
     tracing::debug!(sco = %sco_path.display(), "editor-only object: map lights only");
 }

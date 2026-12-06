@@ -15,7 +15,6 @@ use opts_bevy::{
     advance_scenery, ModelPart, SceneryClock, SceneryObjectRuntime, SceneryRuntimeSettings,
     SceneryRuntimeStats, SceneryScripts,
 };
-use opts_core::formats::scenery::SceneryObject;
 use opts_sim::script::ScriptEngine;
 
 mod fixtures;
@@ -41,7 +40,7 @@ fn app() -> App {
     .init_resource::<Assets<StandardMaterial>>()
     .add_plugins(SceneryRuntimePlugin);
 
-    let sco = SceneryObject::from_text(SCO).expect("sco parses");
+    let sco = opts_importer::scenery::scenery_from_bytes(SCO.as_bytes()).expect("sco parses");
     let (engine, diags) = ScriptEngine::from_sources(&[("lamp.osc", SCRIPT)]);
     assert!(diags.is_empty(), "{diags:?}");
     let scripts = Mutex::new(Some(SceneryScripts::new(engine, &[], &[], Vec::new())));

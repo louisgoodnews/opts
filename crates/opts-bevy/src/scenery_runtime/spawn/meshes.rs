@@ -1,16 +1,26 @@
 //! The mesh entities of an object: the mesh rules, the animations and the parts under each mesh.
 
 use super::*;
+use opts_model::MeshRef;
 
 pub(super) struct MeshBuildArgs<'a, 'w, 's> {
     pub(super) commands: &'a mut Commands<'w, 's>,
     pub(super) root: Entity,
     pub(super) parent: Entity,
-    pub(super) sco: &'a SceneryObject,
+    pub(super) sco: &'a SceneryRecord,
     pub(super) index: usize,
     pub(super) parts: &'a [ModelPart],
     pub(super) engine: Option<&'a mut ScriptEngine>,
     pub(super) rt: &'a mut SceneryObjectRuntime,
+}
+
+/// The `[visible]` rule of a mesh as the (variable, value) pair the mesh rule reads.
+fn visibility_pairs(def: &MeshRef) -> Vec<(String, f32)> {
+    def.visible
+        .as_ref()
+        .map(|v| (v.variable.clone(), v.expected_value))
+        .into_iter()
+        .collect()
 }
 
 /// Builds the mesh entities of `[mesh]` number `i` under `parent`; returns the rule entity.
@@ -22,10 +32,7 @@ pub(super) fn build_mesh(mut args: MeshBuildArgs<'_, '_, '_>) {
     let steps: Vec<_> = def
         .animations
         .iter()
-        .flat_map(|a| {
-            let record = opts_importer::bus::model_cfg::anim_from_model(a);
-            anim_steps_with(&record, if a.origin_from_mesh { pivot } else { None })
-        })
+        .flat_map(|a| anim_steps_with(a, if a.origin_from_mesh { pivot } else { None }))
         .collect();
     tracing::debug!(
         root = ?args.root,
@@ -36,7 +43,7 @@ pub(super) fn build_mesh(mut args: MeshBuildArgs<'_, '_, '_>) {
         variables = ?steps.iter().map(|s| s.variable.as_str()).collect::<Vec<_>>(),
         "scenery mesh animation pivot"
     );
-    let visible: Vec<(String, f32)> = def.visible.iter().cloned().collect();
+    let visible = visibility_pairs(def);
     let holder = if steps.is_empty() && visible.is_empty() {
         args.parent
     } else {

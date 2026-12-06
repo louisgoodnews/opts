@@ -1,9 +1,10 @@
 //! Bevy asset loaders for OMSI `.sco` scenery objects and `.sli` spline profiles.
 
-use super::{SceneryObject, SceneryParseError, SplineProfile};
+use super::{SceneryParseError, SplineProfile};
 use bevy::asset::io::Reader;
 use bevy::asset::{Asset, AssetLoader, LoadContext};
 use bevy::reflect::TypePath;
+use opts_model::SceneryRecord;
 use thiserror::Error;
 
 /// Errors that can occur when loading scenery object or spline assets.
@@ -13,16 +14,20 @@ pub enum SceneryLoaderError {
     #[error("I/O error reading scenery asset: {0}")]
     Io(#[from] std::io::Error),
 
-    /// Parsing failed within `opts-core`.
+    /// Parsing failed within `opts-core` (spline profiles).
     #[error("Failed to parse scenery asset: {0}")]
     Parse(#[from] SceneryParseError),
+
+    /// Parsing a `.sco` failed in `opts-importer`.
+    #[error("Failed to parse scenery object: {0}")]
+    Sco(String),
 }
 
 /// Bevy [`Asset`] wrapper for a parsed OMSI scenery object definition (`.sco`).
 #[derive(Asset, TypePath, Debug, Clone)]
 pub struct SceneryObjectAsset {
-    /// Parsed scenery object manifest.
-    pub object: SceneryObject,
+    /// The scenery object record of the `.sco`.
+    pub object: SceneryRecord,
 }
 
 /// Bevy [`AssetLoader`] for OMSI `.sco` scenery object files.
@@ -42,7 +47,8 @@ impl AssetLoader for ScoAssetLoader {
     ) -> Result<Self::Asset, Self::Error> {
         let mut bytes = Vec::new();
         reader.read_to_end(&mut bytes).await?;
-        let object = SceneryObject::parse(&bytes)?;
+        let object = opts_importer::scenery::scenery_from_bytes(&bytes)
+            .map_err(|e| SceneryLoaderError::Sco(e.0))?;
         Ok(SceneryObjectAsset { object })
     }
 

@@ -6,7 +6,7 @@
 //! the extrusion and the spawning.
 
 use opts_core::formats::map::MapSplineInstance;
-use opts_core::formats::scenery::{SceneryObject, SceneryParseError, SplineProfile};
+use opts_core::formats::scenery::{SceneryParseError, SplineProfile};
 
 mod extrude;
 mod loader;

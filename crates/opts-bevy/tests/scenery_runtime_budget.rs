@@ -13,7 +13,7 @@ use opts_bevy::scenery_runtime::{
     SceneryRuntimePlugin,
 };
 use opts_bevy::{advance_scenery, ModelPart, SceneryClock, SceneryRuntimeSettings, SceneryScripts};
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::SceneryRecord;
 use opts_sim::script::ScriptEngine;
 use opts_traffic::SignalProgram;
 
@@ -53,7 +53,7 @@ fn spawn_heads(
     commands: &mut Commands,
     (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
     (sco, template, program): (
-        &SceneryObject,
+        &SceneryRecord,
         &std::sync::Mutex<ScriptEngine>,
         &SignalProgram,
     ),
@@ -118,7 +118,7 @@ fn thousands_of_signal_heads_fit_the_frame_budget() {
     .init_resource::<Assets<Mesh>>()
     .init_resource::<Assets<StandardMaterial>>()
     .add_plugins(SceneryRuntimePlugin);
-    let sco = SceneryObject::from_text(SCO).expect("sco parses");
+    let sco = opts_importer::scenery::scenery_from_bytes(SCO.as_bytes()).expect("sco parses");
     let (template, diags) = ScriptEngine::from_sources(&[("head.osc", SCRIPT)]);
     assert!(diags.is_empty(), "{diags:?}");
     let template = std::sync::Mutex::new(template);

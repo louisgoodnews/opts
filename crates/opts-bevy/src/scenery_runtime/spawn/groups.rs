@@ -8,7 +8,7 @@ use super::*;
 pub(super) fn lod_groups(
     commands: &mut Commands,
     root: Entity,
-    sco: &SceneryObject,
+    sco: &SceneryRecord,
 ) -> Vec<(Entity, f32)> {
     let mut thresholds: Vec<f32> = Vec::new();
     let all = sco.meshes.iter().map(|m| m.lod_threshold);

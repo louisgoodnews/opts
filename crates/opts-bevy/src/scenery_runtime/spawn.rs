@@ -2,9 +2,7 @@
 //! mesh parts (`docs/src/architecture/scenery-runtime.md`, "Entity layout").
 
 use bevy::prelude::*;
-use opts_core::formats::scenery::SceneryObject;
-use opts_importer::scenery::light_from_sco;
-use opts_model::SceneryLightRecord;
+use opts_model::{SceneryLightRecord, SceneryRecord};
 use opts_sim::script::ScriptEngine;
 use opts_traffic::SignalProgram;
 
@@ -22,8 +20,8 @@ pub const NIGHT_VARIABLE: &str = "NightlightA";
 
 /// What a placed object brings to [`build_scenery_object`].
 pub struct SceneryObjectInput<'a> {
-    /// The parsed `.sco`.
-    pub sco: &'a SceneryObject,
+    /// The scenery object record of the `.sco`.
+    pub sco: &'a SceneryRecord,
     /// Loaded parts of each `[mesh]`, in `.sco` order (empty for a mesh that failed).
     pub mesh_parts: Vec<Vec<ModelPart>>,
     /// The object's script engine, if it has scripts.
@@ -118,8 +116,7 @@ pub fn build_scenery_object(
     }
     for light in &sco.lights {
         // Under the object root, whatever `[LOD]` band the light was declared in.
-        let rec: SceneryLightRecord = light_from_sco(light);
-        let e = build_light(commands, root, &rec, engine.as_deref_mut(), assets);
+        let e = build_light(commands, root, light, engine.as_deref_mut(), assets);
         rt.lights.push(e);
     }
     let mut root_cmd = commands.entity(root);

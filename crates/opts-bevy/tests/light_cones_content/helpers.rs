@@ -6,7 +6,7 @@ use super::*;
 /// carries the `[nomaplighting]` marker.
 pub(super) fn cones_of_sco(path: &std::path::Path) -> Option<(Vec<LightCone>, bool)> {
     let bytes = std::fs::read(path).ok()?;
-    let sco = SceneryObject::parse(&bytes).expect("sco parses");
+    let sco = opts_importer::scenery::scenery_from_bytes(&bytes).expect("sco parses");
     let mut app = App::new();
     app.add_plugins((
         MinimalPlugins,

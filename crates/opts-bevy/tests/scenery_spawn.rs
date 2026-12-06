@@ -14,9 +14,7 @@ use opts_bevy::{
     camera_preset_to_bevy_transform, extrude_spline_profile, spawn_scenery_object, OmsiTransform,
     OptsSceneryPlugin, SceneryObjectAsset, SplineProfileAsset,
 };
-use opts_core::formats::scenery::{
-    SceneryObject, ScoMesh, SplineGraphicalProfile, SplineProfile, SplineProfilePoint,
-};
+use opts_core::formats::scenery::{SplineGraphicalProfile, SplineProfile, SplineProfilePoint};
 
 #[test]
 fn test_opts_scenery_plugin_registration() {
@@ -98,12 +96,16 @@ fn test_spline_profile_extrusion_geometry() {
 fn test_spawn_scenery_object_hierarchy() {
     let mut app = App::new();
 
-    let mut sco = SceneryObject {
+    let mut sco = opts_model::SceneryRecord {
         friendly_name: Some("Test_Building".to_string()),
         ..Default::default()
     };
-    sco.meshes.push(ScoMesh::new("building_base.o3d"));
-    sco.meshes.push(ScoMesh::new("building_roof.o3d"));
+    for file in ["building_base.o3d", "building_roof.o3d"] {
+        sco.meshes.push(opts_model::MeshRef {
+            file: file.into(),
+            ..Default::default()
+        });
+    }
 
     let spawn_transform = Transform::from_xyz(10.0, 0.0, -20.0);
     let mesh_handles: Vec<Handle<Mesh>> = vec![Handle::default(), Handle::default()];

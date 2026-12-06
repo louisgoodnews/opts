@@ -4,7 +4,7 @@ use std::path::Path;
 
 use opts_core::formats::humans::HumanProfile;
 use opts_core::formats::map::{MapManifest, MapTerrain, MapTile};
-use opts_core::formats::scenery::{SceneryObject, SplineProfile};
+use opts_core::formats::scenery::SplineProfile;
 use opts_core::formats::text::decode_bytes;
 use opts_core::formats::vehicles::BusManifest;
 
@@ -36,7 +36,7 @@ pub fn validate(path: &Path, kind: ReloadKind) -> Result<(), String> {
         ReloadKind::Terrain => MapTerrain::parse(&bytes)
             .map(|_| ())
             .map_err(|e| described(&e)),
-        ReloadKind::Sco => SceneryObject::parse(&bytes)
+        ReloadKind::Sco => opts_importer::scenery::scenery_from_bytes(&bytes)
             .map(|_| ())
             .map_err(|e| described(&e)),
         ReloadKind::Sli => SplineProfile::parse(&bytes)

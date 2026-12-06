@@ -38,6 +38,8 @@ impl WorldLoadJob {
         template: Option<Arc<ScriptTemplate>>,
     ) {
         self.scenery.dev_look.offer(&obj.sco_file, root);
+        // The record the bevy spawn path reads, copied from the parsed object.
+        let record = opts_importer::scenery::scenery_from_object(sco);
         commands
             .entity(root)
             .insert((opts_bevy::SceneryDrawRoot, Visibility::Inherited));
@@ -52,7 +54,7 @@ impl WorldLoadJob {
                 .insert(opts_bevy::tree_wind::MeshTreeRoot);
         }
         // `[maplight]` ground lights: markers the map light pool hands its point lights to.
-        opts_bevy::scenery_runtime::spawn_map_lights(commands, root, sco);
+        opts_bevy::scenery_runtime::spawn_map_lights(commands, root, &record);
         let board = if template.as_ref().is_some_and(|t| t.has_scripts) {
             self.stop_board_for(sco, obj)
         } else {
@@ -75,7 +77,7 @@ impl WorldLoadJob {
             Some(scripts)
         });
         let mut input = SceneryObjectInput {
-            sco,
+            sco: &record,
             mesh_parts,
             scripts,
             signal: None,

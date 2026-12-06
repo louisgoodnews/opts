@@ -1,7 +1,7 @@
 //! The `[maplight]` component and the spawning of one per lamp of a placed object.
 
 use bevy::prelude::*;
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::SceneryRecord;
 
 use crate::coords::omsi_to_bevy_pos;
 
@@ -15,13 +15,13 @@ pub struct MapLight {
 }
 
 /// Spawns a [`MapLight`] child of `root` for every `[maplight]` of `sco`; returns how many.
-pub fn spawn_map_lights(commands: &mut Commands, root: Entity, sco: &SceneryObject) -> usize {
+pub fn spawn_map_lights(commands: &mut Commands, root: Entity, sco: &SceneryRecord) -> usize {
     for light in &sco.map_lights {
         let e = commands
             .spawn((
-                Transform::from_translation(omsi_to_bevy_pos(light.position)),
+                Transform::from_translation(omsi_to_bevy_pos(Vec3::from_array(light.position))),
                 MapLight {
-                    color: light.color,
+                    color: Vec3::from_array(light.color),
                     radius_m: light.radius.max(0.1),
                 },
                 Name::new("MapLight"),
