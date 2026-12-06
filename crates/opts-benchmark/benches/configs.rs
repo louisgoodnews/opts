@@ -10,7 +10,6 @@ use std::hint::black_box;
 
 use criterion::{criterion_group, criterion_main, Criterion, Throughput};
 use opts_core::formats::map::MapManifest;
-use opts_core::formats::vehicles::model::ModelConfig;
 
 /// A map's `global.cfg` with `tiles` tile entries on a square grid.
 fn global_text(tiles: usize) -> String {
@@ -52,7 +51,8 @@ fn configs(c: &mut Criterion) {
             .len(),
         50
     );
-    let sample = ModelConfig::parse(&model_text(20)).expect("the generated model parses");
+    let sample = opts_importer::bus::model_cfg::model_config_from_bytes(model_text(20).as_bytes())
+        .expect("the generated model parses");
     assert_eq!(
         sample.lods.iter().map(|l| l.meshes.len()).sum::<usize>(),
         20
@@ -73,7 +73,14 @@ fn configs(c: &mut Criterion) {
         let text = model_text(meshes);
         group.throughput(Throughput::Bytes(text.len() as u64));
         group.bench_function(format!("{meshes}_meshes"), |b| {
-            b.iter(|| black_box(ModelConfig::parse(black_box(&text)).unwrap()));
+            b.iter(|| {
+                black_box(
+                    opts_importer::bus::model_cfg::model_config_from_bytes(black_box(
+                        text.as_bytes(),
+                    ))
+                    .unwrap(),
+                )
+            });
         });
     }
     group.finish();

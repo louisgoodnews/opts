@@ -2,7 +2,6 @@
 //! Usage: `... | cargo run --release -p opts-bevy --example vehicle_coverage -- <OMSI root>`.
 use opts_bevy::{mesh::parse_mesh_file, OmsiInstall};
 use opts_core::formats::o3d::VertexLayout;
-use opts_core::formats::vehicles::model::ModelConfig;
 use std::io::BufRead;
 use std::path::Path;
 
@@ -55,7 +54,9 @@ fn main() {
         else {
             continue;
         };
-        let Ok(model) = ModelConfig::parse_bytes(&std::fs::read(&cfg).unwrap_or_default()) else {
+        let Ok(model) = opts_importer::bus::model_cfg::model_config_from_bytes(
+            &std::fs::read(&cfg).unwrap_or_default(),
+        ) else {
             rows.push((0.0, 0, 0, 0, 0, format!("{} (model.cfg unparsable)", line)));
             continue;
         };

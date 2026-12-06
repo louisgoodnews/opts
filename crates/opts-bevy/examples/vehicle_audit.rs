@@ -13,7 +13,6 @@ use bevy::mesh::VertexAttributeValues as V;
 use opts_bevy::{
     mesh::o3d_to_bevy_meshes_by_material, mesh::parse_mesh_file, omsi_to_bevy_pos, OmsiInstall,
 };
-use opts_core::formats::vehicles::model::ModelConfig;
 
 fn bounds(path: &Path, bytes: &[u8]) -> Option<(Vec3, Vec3)> {
     let models = parse_mesh_file(path, bytes).ok()?;
@@ -32,13 +31,19 @@ fn bounds(path: &Path, bytes: &[u8]) -> Option<(Vec3, Vec3)> {
 }
 
 /// Parses a vehicle's `.bus` and `model.cfg`; returns the model and the directory of its config.
-fn load_vehicle(install: &OmsiInstall, bus_path: &Path) -> Option<(ModelConfig, PathBuf)> {
+fn load_vehicle(
+    install: &OmsiInstall,
+    bus_path: &Path,
+) -> Option<(opts_model::ModelConfigRecord, PathBuf)> {
     let bytes = std::fs::read(bus_path).ok()?;
     let bus = opts_importer::bus::model::bus_model_from_bytes(&bytes).ok()?;
     let cfg_rel = bus.model_cfg.clone()?;
     let bus_dir = bus_path.parent().unwrap_or(Path::new("."));
     let cfg_path = install.find_in(bus_dir, &cfg_rel)?;
-    let model = ModelConfig::parse_bytes(&std::fs::read(&cfg_path).unwrap_or_default()).ok()?;
+    let model = opts_importer::bus::model_cfg::model_config_from_bytes(
+        &std::fs::read(&cfg_path).unwrap_or_default(),
+    )
+    .ok()?;
     let model_dir = cfg_path.parent().unwrap_or(Path::new(".")).to_path_buf();
     Some((model, model_dir))
 }
@@ -105,7 +110,7 @@ fn main() {
             };
             wheels += 1;
             let centre = (lo + hi) * 0.5;
-            let expect = omsi_to_bevy_pos(pivot);
+            let expect = omsi_to_bevy_pos(Vec3::from_array(pivot));
             // A wheel rotates about the pivot's x axis, so only the pivot's height and forward
             // position are meaningful; its lateral value is arbitrary (hub caps, twin tyres).
             let d = ((centre.y - expect.y).powi(2) + (centre.z - expect.z).powi(2)).sqrt();
