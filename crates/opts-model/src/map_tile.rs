@@ -1,8 +1,9 @@
-//! The header and the placed objects of a map tile (`tile_<x>_<y>.map`, M-0177 S6b1), as plain
-//! values copied from the parser. The splines of the tile are [`crate::map_spline`] records; the
-//! rules and attachments follow in S6b2 and S6b3.
+//! The header, the placed objects and the traffic rules of a map tile (M-0177 S6b1-S6b2), as plain
+//! values copied from the parser. The splines of the tile are [`crate::map_spline`] records and
+//! its rules [`crate::map_tile_rules`] records; the attachments follow in S6b3.
 
 use crate::map_spline::MapSplineInstanceRecord;
+use crate::map_tile_rules::MapTrafficRuleRecord;
 
 /// One scenery object placed on a tile (`[object]`).
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -25,7 +26,7 @@ pub struct MapObjectRecord {
     pub string_vars: Vec<String>,
 }
 
-/// A map tile as the scan sees it: its header flags, objects and splines (S6b1).
+/// A map tile as the scan sees it: its header flags, objects, splines and rules.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct MapTileRecord {
     /// Tile file format version (for example 14 or 10), when the file names one.
@@ -44,6 +45,8 @@ pub struct MapTileRecord {
     pub objects: Vec<MapObjectRecord>,
     /// Placed spline segments, in file order.
     pub splines: Vec<MapSplineInstanceRecord>,
+    /// Traffic rules declared on splines and objects, in file order.
+    pub rules: Vec<MapTrafficRuleRecord>,
     /// Records the parser could not use and left out, with their line numbers.
     pub warnings: Vec<String>,
     /// `[varparent]` links: `(index into objects, parent id code)`.

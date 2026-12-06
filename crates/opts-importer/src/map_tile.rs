@@ -6,6 +6,7 @@ use opts_model::{MapObjectRecord, MapTileRecord};
 use opts_omsi::formats::map::{MapObjectInstance, MapTile};
 
 use crate::map_spline::spline_instance_from;
+use crate::map_tile_rules::rule_from;
 use crate::ScanError;
 
 /// Parses the bytes of a tile file and copies it into the record.
@@ -29,6 +30,7 @@ pub fn map_tile_from_parsed(tile: &MapTile) -> MapTileRecord {
         terrain_aligned: tile.terrain_aligned.clone(),
         objects: tile.objects.iter().map(object_from).collect(),
         splines: tile.splines.iter().map(spline_instance_from).collect(),
+        rules: tile.rules.iter().map(rule_from).collect(),
         warnings: tile.warnings.clone(),
         var_parents: tile.var_parents.clone(),
     }
