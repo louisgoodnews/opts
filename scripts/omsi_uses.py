@@ -34,7 +34,8 @@ def counts() -> dict[str, int]:
     for crate in ENGINE:
         n = 0
         for p in (ROOT / "crates" / crate).rglob("*.rs"):
-            if "target" in p.parts:
+            # Only the part below the repo root counts: the hook exports the tree to target/precommit-tree.
+            if "target" in p.relative_to(ROOT).parts:
                 continue
             n += len(PATTERN.findall(p.read_text(encoding="utf-8", errors="ignore")))
         out[crate] = n
