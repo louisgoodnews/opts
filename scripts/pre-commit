@@ -12,6 +12,10 @@
 # roadmap audit and the crate graph (the `docs-links` job of CI). Tests are slower: set
 # `OPTS_PRECOMMIT_TESTS=1` to run `cargo test --workspace --all-features` too (CI always does).
 #
+# Evidence (M-0177): after the last step passes, the hook appends `<utc> tree=<index tree> head=<HEAD>
+# tests=<0|1> result=pass` to `target/precommit-evidence/evidence.log`. `scripts/check_hook_evidence.py`
+# reads it. Failed runs write nothing.
+#
 # Install: `scripts/install-hooks.sh` (sets `core.hooksPath` of this repository to `scripts`).
 
 set -euo pipefail
@@ -23,6 +27,24 @@ fail() {
     echo >&2 ""
     echo >&2 "pre-commit hook: $1"
     exit 1
+}
+
+# Evidence (M-0177): the tree these checks cover is the index. Both paths below check index
+# content (the export uses `git checkout-index -a`). `git write-tree` names it before any step
+# runs; the index is not changed by the checks.
+PRECOMMIT_TREE="$(git write-tree 2>/dev/null || true)"
+
+# Appends one line to target/precommit-evidence/evidence.log. Called only after the last step passed.
+record_evidence() {
+    [ -n "$PRECOMMIT_TREE" ] || fail "could not name the index tree, so no evidence line was written."
+    local dir="$ROOT_DIR/target/precommit-evidence"
+    local head tests=0
+    head="$(git rev-parse --verify -q HEAD || echo none)"
+    [ "${OPTS_PRECOMMIT_TESTS:-0}" = "1" ] && tests=1
+    mkdir -p "$dir" \
+        && printf '%s tree=%s head=%s tests=%s result=pass\n' \
+            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PRECOMMIT_TREE" "$head" "$tests" >> "$dir/evidence.log" \
+        || fail "could not write the evidence line to $dir/evidence.log."
 }
 
 echo "=== Running pre-commit checks ==="
@@ -67,5 +89,6 @@ if [ "${OPTS_PRECOMMIT_TESTS:-0}" = "1" ]; then
     cargo test --workspace --all-features || fail "tests failed."
 fi
 
-echo "Pre-commit checks passed."
+record_evidence
+echo "Pre-commit checks passed (evidence: $ROOT_DIR/target/precommit-evidence/evidence.log)."
 exit 0

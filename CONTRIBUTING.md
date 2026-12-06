@@ -197,6 +197,8 @@ By contributing to this project, you **affirm** that:
 5. **Wait for review:** A maintainer will review your PR. We may request changes.
 6. **Merge:** Once approved and CI passes, your PR will be merged.
 
+**Pre-merge gate:** Before any merge into `master`, run `scripts/premerge_gate.sh` on the branch. It runs Clippy with `-D warnings` on the HEAD tree and must exit 0. The pre-commit hook does not run it.
+
 ---
 
 ## 💬 Community
