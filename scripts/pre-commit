@@ -23,6 +23,14 @@ set -euo pipefail
 ROOT_DIR="$(git rev-parse --show-toplevel)"
 cd "$ROOT_DIR"
 
+# Every cargo call goes through the build lock (CLAUDE.md section 4): `cargo-seq.sh` is not
+# tracked in git, so fall back to plain `cargo` with a warning when it is not installed here.
+CARGO_SEQ="$(command -v cargo-seq.sh || true)"
+if [ -z "$CARGO_SEQ" ]; then
+    echo >&2 "pre-commit hook: cargo-seq.sh not found; running cargo without the build lock."
+    CARGO_SEQ=cargo
+fi
+
 fail() {
     echo >&2 ""
     echo >&2 "pre-commit hook: $1"
@@ -65,10 +73,10 @@ fi
 cd "$WORK"
 
 echo "1. Formatting (cargo fmt)..."
-cargo fmt --all -- --check || fail "formatting check failed. Run 'cargo fmt' and stage the result."
+"$CARGO_SEQ" fmt --all -- --check || fail "formatting check failed. Run 'cargo fmt' and stage the result."
 
 echo "2. Clippy (-D warnings)..."
-cargo clippy --workspace --all-targets --all-features -- -D warnings \
+"$CARGO_SEQ" clippy --workspace --all-targets --all-features -- -D warnings \
     || fail "cargo clippy found warnings or errors."
 
 echo "3. Roadmap copies, links, audit, crate graph, structure and OMSI boundary..."
@@ -86,7 +94,7 @@ python3 scripts/omsi_uses.py --check \
 
 if [ "${OPTS_PRECOMMIT_TESTS:-0}" = "1" ]; then
     echo "4. Tests (cargo test)..."
-    cargo test --workspace --all-features || fail "tests failed."
+    "$CARGO_SEQ" test --workspace --all-features || fail "tests failed."
 fi
 
 record_evidence
