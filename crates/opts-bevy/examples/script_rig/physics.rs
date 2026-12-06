@@ -26,8 +26,8 @@ pub(super) const GOLDEN_TIMES: &[f32] = &[3.0, 6.0, 9.0, 11.0];
 
 /// The closed-loop scenarios of one vehicle (`--physics`).
 pub(super) fn physics_report(
-    bus: &BusManifest,
-    trail: Option<&BusManifest>,
+    bus: &VehicleInput,
+    trail: Option<&VehicleInput>,
     load: &dyn Fn() -> opts_sim::script::ScriptEngine,
     hz: f32,
 ) -> serde_json::Value {

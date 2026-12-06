@@ -5,7 +5,7 @@ use opts_bevy::host_callbacks::vehicle_callbacks;
 use super::*;
 
 /// Prints the route report of one vehicle (`--route`, `--timetable`).
-pub(super) fn route_mode(args: &Args, bus: &BusManifest, dir: &Path, rel: &str) {
+pub(super) fn route_mode(args: &Args, bus: &VehicleInput, dir: &Path, rel: &str) {
     let code = args.route_code.unwrap_or(0);
     let seed0 = seed_of(rel);
     let depot = depot_for(dir, &args.root, args.hof_filter.as_deref());
@@ -32,13 +32,11 @@ pub(super) fn route_mode(args: &Args, bus: &BusManifest, dir: &Path, rel: &str) 
 }
 
 /// Prints the physics report of one vehicle and writes or checks the golden (`--physics`).
-pub(super) fn physics_mode(args: &Args, f: &Path, bus: &BusManifest, dir: &Path, rel: &str) {
+pub(super) fn physics_mode(args: &Args, f: &Path, bus: &VehicleInput, dir: &Path, rel: &str) {
     let seed0 = seed_of(rel);
     let loader = || {
         let (mut e, _) =
-            load_vehicle_scripts(&opts_importer::bus::vehicle_input_from_manifest(bus), |r| {
-                find_ci(dir, r).or_else(|| find_ci(&args.root, r))
-            });
+            load_vehicle_scripts(bus, |r| find_ci(dir, r).or_else(|| find_ci(&args.root, r)));
         e.seed_random(seed0 as u32);
         e.set_external_handler(vehicle_callbacks(seed0));
         e
@@ -48,7 +46,7 @@ pub(super) fn physics_mode(args: &Args, f: &Path, bus: &BusManifest, dir: &Path,
         .strip_suffix("_main.bus")
         .map(|stem| PathBuf::from(format!("{stem}_trail.bus")))
         .and_then(|p| std::fs::read(p).ok())
-        .and_then(|b| BusManifest::parse_bytes(&b).ok());
+        .and_then(|b| opts_importer::bus::vehicle_input_from_bytes(&b).ok());
     let report = physics_report(bus, trail.as_ref(), &loader, args.hz);
     println!(
         "{rel}\n{}",

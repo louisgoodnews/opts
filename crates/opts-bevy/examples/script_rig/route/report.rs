@@ -6,7 +6,7 @@ use super::*;
 
 /// The route handle and a started vehicle loop wired to it; `dirs` is (vehicle dir, OMSI root).
 fn start_route_loop(
-    bus: &BusManifest,
+    bus: &VehicleInput,
     dirs: (&Path, &Path),
     depot: &Depot,
     seed: u64,
@@ -18,9 +18,7 @@ fn start_route_loop(
         route.set_timetables(opts_bevy::route::find_timetables(map_dir).map(std::sync::Arc::new));
     }
     let (mut engine, _) =
-        load_vehicle_scripts(&opts_importer::bus::vehicle_input_from_manifest(bus), |r| {
-            find_ci(dir, r).or_else(|| find_ci(root, r))
-        });
+        load_vehicle_scripts(bus, |r| find_ci(dir, r).or_else(|| find_ci(root, r)));
     engine.seed_random(seed as u32);
     engine.set_external_handler(opts_bevy::host_callbacks::vehicle_callbacks_with_context(
         opts_bevy::host_callbacks::VehicleHostContext {
@@ -92,7 +90,7 @@ fn drive_selection(
 /// what the scripts then hold: the selection, the keys, the strings the depot defines for it and
 /// whether the scripts' own string variables carry them (M-0099).
 pub(in super::super) fn route_report(
-    bus: &BusManifest,
+    bus: &VehicleInput,
     dir: &Path,
     root: &Path,
     depot: Depot,

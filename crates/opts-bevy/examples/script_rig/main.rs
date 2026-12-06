@@ -35,7 +35,7 @@
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-use opts_core::formats::vehicles::BusManifest;
+use opts_model::VehicleInput;
 use opts_sim::script::inputs::{feed, FeedPlan, OUTPUT_TABLE};
 use opts_sim::script::{load_vehicle_scripts, Severity};
 
@@ -92,7 +92,7 @@ fn main() {
         let Ok(bytes) = std::fs::read(f) else {
             continue;
         };
-        let Ok(bus) = BusManifest::parse_bytes(&bytes) else {
+        let Ok(bus) = opts_importer::bus::vehicle_input_from_bytes(&bytes) else {
             continue;
         };
         if bus.scripts.is_empty() {
@@ -103,8 +103,7 @@ fn main() {
         }
         totals.with_scripts += 1;
         let dir = f.parent().expect("dir").to_path_buf();
-        let input = opts_importer::bus::vehicle_input_from_manifest(&bus);
-        let (mut engine, load) = load_vehicle_scripts(&input, |r| {
+        let (mut engine, load) = load_vehicle_scripts(&bus, |r| {
             find_ci(&dir, r).or_else(|| find_ci(&args.root, r))
         });
         let load_errors_here = load
