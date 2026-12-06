@@ -33,7 +33,7 @@ pub use bus_camera::{BusCamera, BusCameraSet, BusMirrorCamera};
 pub use bus_model::BusModelRecord;
 pub use map::{MapEntryPointRecord, MapRecord};
 pub use model_cfg::ModelConfigRecord;
-pub use scenery::{MaterialRef, MeshRef, SceneryRecord};
+pub use scenery::{MapLightRecord, MaterialRef, MeshRef, SceneryRecord};
 pub use scenery_light::SceneryLightRecord;
 pub use source::{ContentError, ContentSource};
 pub use spline::SplineRecord;

@@ -17,6 +17,18 @@ pub struct MaterialRef {
     pub env_map_texture: Option<String>,
 }
 
+/// One `[maplight]` of a scenery object: a point light of the map at a position in object-local
+/// metres, with its colour (0-1 per channel, as written) and radius at full intensity.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct MapLightRecord {
+    /// Position in object-local metres.
+    pub position: [f32; 3],
+    /// Colour, 0-1 per channel.
+    pub color: [f32; 3],
+    /// Radius at full intensity, in metres.
+    pub radius: f32,
+}
+
 /// One visual mesh of a scenery object and its materials.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct MeshRef {
@@ -32,6 +44,8 @@ pub struct MeshRef {
     pub animations: Vec<ModelAnimRecord>,
     /// `[onlyeditor]` after the mesh: an editor helper, not drawn in the game.
     pub only_editor: bool,
+    /// `[mouseevent]` trigger name, when set.
+    pub mouse_event: Option<String>,
 }
 
 /// A scenery object as the scan sees it: its friendly name and the files it refers to.
@@ -66,4 +80,6 @@ pub struct SceneryRecord {
     pub crossing_deformation: Option<String>,
     /// `[nomaplighting]`: the object is not lit by the map lights.
     pub no_map_lighting: bool,
+    /// `[maplight]` lamps of the object, in file order.
+    pub map_lights: Vec<MapLightRecord>,
 }
