@@ -7,7 +7,6 @@ use std::path::PathBuf;
 
 use opts_bevy::model::find_override;
 use opts_bevy::{parse_mesh_file, OmsiInstall, TextureOverride};
-use opts_core::formats::scenery::SceneryObject;
 
 #[test]
 fn street_sign_plate_keeps_its_texture_and_the_text_quad_gets_the_override() {
@@ -22,7 +21,10 @@ fn street_sign_plate_keeps_its_texture_and_the_text_quad_gets_the_override() {
         let Some(sco_path) = install.find_file(&dir.join(name).to_string_lossy()) else {
             continue;
         };
-        let sco = SceneryObject::parse(&std::fs::read(&sco_path).expect("read sco")).expect("sco");
+        let sco = opts_importer::scenery::scenery_from_bytes(
+            &std::fs::read(&sco_path).expect("read sco"),
+        )
+        .expect("sco");
         let model_dir = sco_path.parent().expect("dir").join("model");
         for mesh in &sco.meshes {
             let Some(x) = install.find_in(&model_dir, &mesh.file) else {
