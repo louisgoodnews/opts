@@ -8,6 +8,7 @@ use opts_omsi::formats::vehicles::BusManifest;
 use crate::ScanError;
 
 mod input;
+pub mod model;
 mod raw;
 
 pub use input::{vehicle_input_from_bytes, vehicle_input_from_manifest, vehicle_input_from_text};
