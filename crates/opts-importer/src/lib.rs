@@ -14,6 +14,7 @@ pub mod cabin;
 pub mod friendly;
 pub mod map;
 pub mod scenery;
+pub mod script;
 pub mod spline;
 
 use opts_model::{AxleDefinition, VehicleDefinition};
