@@ -31,12 +31,14 @@ No circular dependency; `opts-sim`, `opts-bevy` and `opts-game` do not depend on
 
 Planned 2026-12-05 under GitHub issue #6. Nothing in these milestones has started; no code has moved. Each milestone is one consumer crate; the counts are the `scripts/omsi_uses.py` output of that date, not the figures in older notes.
 
-| Milestone | Consumer | Uses (2026-12-05) | Ratchet in `docs/dev/omsi-uses-known.txt` |
-| :--- | :--- | ---: | ---: |
-| [M-0177](M-0177.md) | `opts-bevy` | 149 | 149 |
-| [M-0178](M-0178.md) | `opts-sim` | 0 (done in S6, `d287e849`) | 0 |
-| [M-0179](M-0179.md) | `opts-traffic` (+ `opts-traffic-lanes`: 0) | 0 (+0) | 0 (done; `opts-traffic-lanes` 0 since S1) |
-| [M-0180](M-0180.md) | `opts-catalogue` | 0 (done in S7, 3f45b1db) | 0 |
+| Milestone | Consumer | Uses (2026-12-05) | Ratchet in `docs/dev/omsi-uses-known.txt` (2026-12-05) | Current uses (2026-12-06) | Current ratchet (2026-12-06) |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| [M-0177](M-0177.md) | `opts-bevy` | 149 | 149 | 113 | 113 |
+| [M-0178](M-0178.md) | `opts-sim` | 0 (done in S6, `d287e849`) | 0 | 0 | 0 |
+| [M-0179](M-0179.md) | `opts-traffic` (+ `opts-traffic-lanes`: 0) | 0 (+0) | 0 (done; `opts-traffic-lanes` 0 since S1) | 0 (+0) | 0 (+0) |
+| [M-0180](M-0180.md) | `opts-catalogue` | 0 (done in S7, 3f45b1db) | 0 | 0 | 0 |
+
+The dated columns are the historical baseline and are not refreshed. The current columns are the live `scripts/omsi_uses.py` output and the ratchet file `docs/dev/omsi-uses-known.txt`; they are refreshed when a slice lands.
 
 `opts-gui` and `opts-car-following` count 0 and need no milestone. The order is free, but `opts-catalogue` is the smallest and a good first trial of the pattern. When all four are done, the `opts-core` re-exports (`crates/opts-core/src/lib.rs`) and the `opts-core` dependency of the engine crates can be removed; that final step has no milestone yet.
 
