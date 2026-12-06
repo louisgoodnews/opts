@@ -19,6 +19,7 @@ pub fn bus_model_from_manifest(m: &BusManifest) -> BusModelRecord {
             livery: f.livery.clone(),
         }),
         model_cfg: m.model_cfg.clone(),
+        mass_tonnes: m.mass_tonnes,
         cameras: camera_set(m),
     }
 }

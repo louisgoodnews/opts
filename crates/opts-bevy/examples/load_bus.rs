@@ -2,7 +2,7 @@
 //!
 //! Demonstrates:
 //! 1. Registering `OptsAssetPlugin` (asset loaders, coordinate bridge, and transform sync).
-//! 2. Parsing a `.bus` vehicle manifest and `model.cfg` rendering definition via `opts-core`.
+//! 2. Parsing a `.bus` vehicle manifest and `model.cfg` rendering definition (the manifest through `opts-importer`).
 //! 3. Spawning the bus vehicle entity hierarchy with child meshes, materials, and light sources.
 //! 4. Transforming and switching between vehicle camera presets (`[add_camera_driver]`,
 //!    `[add_camera_pax]`, `[view_schedule]`, `[view_ticketselling]`, and outside orbit view)
@@ -81,7 +81,7 @@ fn setup_scene(
     ));
 
     // 3.-5. Representative manifest, model config and demonstration meshes & materials
-    let manifest = sample::sample_manifest();
+    let record = sample::sample_record();
     let model = sample::sample_model();
     let (mesh_handles, mat_handles) = sample::demo_handles(&mut meshes, &mut materials);
 
@@ -89,7 +89,7 @@ fn setup_scene(
     let bus_spawn_transform = Transform::from_xyz(0.0, 1.6, 0.0);
     let bus_entity = spawn_vehicle_model(
         &mut commands,
-        &manifest,
+        &record,
         &model,
         bus_spawn_transform,
         &mesh_handles,
@@ -98,7 +98,7 @@ fn setup_scene(
 
     info!("Spawned OMSI Bus Vehicle Root Entity: {:?}", bus_entity);
 
-    spawn_viewer_camera(&mut commands, &manifest, bus_spawn_transform);
+    spawn_viewer_camera(&mut commands, &record, bus_spawn_transform);
     print_controls();
 }
 

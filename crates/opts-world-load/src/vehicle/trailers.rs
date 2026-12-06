@@ -36,7 +36,7 @@ impl super::super::consist_plan::Files for JobFiles<'_> {
 /// Spawns the units behind the head `root`: its `[couple_back]` chain, then the cars of a train
 /// formation (`job.formation_cars`), each with its own chain, where `consist_plan` puts them.
 /// Camera presets with the unit entity they are defined in.
-pub(crate) type CabCameras = Vec<(Entity, opts_core::formats::vehicles::bus::BusCamera)>;
+pub(crate) type CabCameras = Vec<(Entity, opts_bevy::BusCamera)>;
 
 /// Returns the passenger and the driver camera presets of all trailers with the segment entity
 /// they are defined in.

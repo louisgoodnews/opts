@@ -102,11 +102,11 @@ pub(super) fn spawn_follower(
             .bounding_box
             .map(|(size, centre)| super::super::super::BodyBox::from_bounding_box(size, centre)),
     });
-    st.cams
-        .extend(manifest.pax_cameras.iter().cloned().map(|c| (seg, c)));
+    let cameras = opts_importer::bus::model::bus_model_from_manifest(manifest).cameras;
+    st.cams.extend(cameras.pax.into_iter().map(|c| (seg, c)));
     // A unit with a cab of its own: its driver cameras, for the cab switch.
     st.driver_cams
-        .extend(manifest.driver_cameras.iter().cloned().map(|c| (seg, c)));
+        .extend(cameras.driver.into_iter().map(|c| (seg, c)));
     true
 }
 

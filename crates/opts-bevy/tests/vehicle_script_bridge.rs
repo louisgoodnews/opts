@@ -8,7 +8,6 @@ use opts_bevy::{
     LightSwitch, MeshAnimation, PlayerVehicle, ScriptKeyBindings, ScriptLight, VehicleScripts,
 };
 use opts_core::formats::engine_config::KeyboardConfig;
-use opts_core::formats::vehicles::bus::BusManifest;
 use opts_core::formats::vehicles::model::ModelConfig;
 use opts_sim::script::ScriptEngine;
 
@@ -46,7 +45,9 @@ fn app() -> (App, Entity, Entity) {
     );
 
     let model = ModelConfig::parse(MODEL).expect("model parses");
-    let manifest = BusManifest::parse("[friendlyname]\nTest\nBus\nTest\n").expect("bus parses");
+    let record =
+        opts_importer::bus::model::bus_model_from_bytes(b"[friendlyname]\nTest\nBus\nTest\n")
+            .expect("bus parses");
     let (mut engine, diags) = ScriptEngine::from_sources(&[("test.osc", SCRIPT)]);
     assert!(
         diags
@@ -60,7 +61,7 @@ fn app() -> (App, Entity, Entity) {
     let mut commands = world.commands();
     let root = spawn_vehicle_model(
         &mut commands,
-        &manifest,
+        &record,
         &model,
         Transform::IDENTITY,
         &[],

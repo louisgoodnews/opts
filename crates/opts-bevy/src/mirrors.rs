@@ -42,7 +42,7 @@ use bevy::pbr::StandardMaterial;
 use bevy::prelude::*;
 use bevy::render::view::Tonemapping;
 
-use opts_core::formats::vehicles::BusMirrorCamera;
+use opts_model::BusMirrorCamera;
 
 use crate::glass::{surface_kind, SurfaceKind};
 use crate::light_quality::{LightQuality, LightQualitySet};

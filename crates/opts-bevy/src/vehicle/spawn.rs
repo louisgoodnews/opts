@@ -1,6 +1,7 @@
 //! Spawning the vehicle model: the root, the mesh attachments and the lights of the model.
 
 use super::*;
+use opts_model::BusModelRecord;
 
 /// Spawns an OMSI bus vehicle entity hierarchy in Bevy.
 ///
@@ -12,36 +13,36 @@ use super::*;
 ///
 /// # Arguments
 /// * `commands` - Bevy entity commands buffer.
-/// * `manifest` - Vehicle manifest parsed from a `.bus` file.
+/// * `record` - Model record of the `.bus` manifest (friendly name, mass and camera values).
 /// * `model` - Vehicle rendering manifest parsed from a `model.cfg` file.
 /// * `transform` - World transform where the bus root should be spawned.
 /// * `mesh_handles` - Ordered slice of Bevy mesh handles corresponding to meshes in the primary LOD tier.
 /// * `material_handles` - Ordered slice of Bevy material handles corresponding to mesh slots.
 pub fn spawn_vehicle_model(
     commands: &mut Commands,
-    manifest: &BusManifest,
+    record: &BusModelRecord,
     model: &ModelConfig,
     transform: Transform,
     mesh_handles: &[Handle<Mesh>],
     material_handles: &[Handle<StandardMaterial>],
 ) -> Entity {
-    let friendly_name = manifest
+    let friendly_name = record
         .friendly_name
         .as_ref()
         .map(|f| format!("{} {}", f.manufacturer, f.model))
         .unwrap_or_else(|| "OMSI Bus".to_string());
 
-    let std_cam_idx = manifest.std_camera_index.unwrap_or(0);
+    let std_cam_idx = record.cameras.std_camera_index.unwrap_or(0);
 
     let vehicle_component = BusVehicle {
         friendly_name: friendly_name.clone(),
-        mass_tonnes: manifest.mass_tonnes,
-        driver_cameras: manifest.driver_cameras.clone(),
-        pax_cameras: manifest.pax_cameras.clone(),
-        mirror_cameras: manifest.mirror_cameras.clone(),
+        mass_tonnes: record.mass_tonnes,
+        driver_cameras: record.cameras.driver.clone(),
+        pax_cameras: record.cameras.pax.clone(),
+        mirror_cameras: record.cameras.mirror.clone(),
         trailer_pax_cameras: Vec::new(),
         trailer_driver_cameras: Vec::new(),
-        outside_camera_center: manifest.outside_camera_center,
+        outside_camera_center: record.cameras.outside_camera_center.map(Vec3::from_array),
         std_camera_index: std_cam_idx,
         active_camera_index: std_cam_idx,
     };

@@ -1,9 +1,8 @@
 //! Integration test: spawning a bus vehicle model builds the expected entity hierarchy.
 use bevy::prelude::*;
 use opts_bevy::{spawn_vehicle_model, BusVehicle, OptsCoordsPlugin};
-use opts_core::formats::vehicles::{
-    bus::BusManifest,
-    model::{InteriorLight, ModelConfig, ModelLod, ModelMesh, Spotlight, ViewpointFlags},
+use opts_core::formats::vehicles::model::{
+    InteriorLight, ModelConfig, ModelLod, ModelMesh, Spotlight, ViewpointFlags,
 };
 
 #[test]
@@ -65,7 +64,8 @@ BVG Traditional
 -2
 "#;
 
-    let manifest = BusManifest::parse(bus_text).expect("Valid bus text");
+    let record = opts_importer::bus::model::bus_model_from_bytes(bus_text.as_bytes())
+        .expect("Valid bus text");
 
     let mut model = ModelConfig::new();
     let mesh_body = ModelMesh::new("body.o3d".to_string());
@@ -109,7 +109,7 @@ BVG Traditional
     let mut commands = app.world_mut().commands();
     let vehicle_entity = spawn_vehicle_model(
         &mut commands,
-        &manifest,
+        &record,
         &model,
         spawn_transform,
         &mesh_handles,

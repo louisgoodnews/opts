@@ -1,6 +1,6 @@
 //! The real install (skipped without `OMSI_PATH`): the keyboard configuration and the SD77 triggers.
 
-use super::{BusManifest, KeyboardConfig};
+use super::KeyboardConfig;
 use bevy::prelude::*;
 use opts_bevy::ScriptKeyBindings;
 
@@ -40,11 +40,10 @@ fn real_keyboard_cfg_and_sd77_triggers() {
         return;
     };
     let bus_dir = bus_path.parent().unwrap().to_path_buf();
-    let manifest = BusManifest::parse_bytes(&std::fs::read(&bus_path).unwrap()).unwrap();
-    let (mut engine, _) = opts_sim::script::load_vehicle_scripts(
-        &opts_importer::bus::vehicle_input_from_manifest(&manifest),
-        |rel| install.find_in(&bus_dir, rel),
-    );
+    let input =
+        opts_importer::bus::vehicle_input_from_bytes(&std::fs::read(&bus_path).unwrap()).unwrap();
+    let (mut engine, _) =
+        opts_sim::script::load_vehicle_scripts(&input, |rel| install.find_in(&bus_dir, rel));
     engine.run_init();
     for name in [
         "bus_doorfront0",

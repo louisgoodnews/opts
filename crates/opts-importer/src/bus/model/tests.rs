@@ -33,6 +33,7 @@ fn the_friendly_name_and_model_cfg_equal_the_parser_values() {
     );
     assert_eq!(r.model_cfg.as_deref(), Some("model.cfg"));
     assert_eq!(r.model_cfg, m.model_cfg);
+    assert_eq!(r.mass_tonnes, m.mass_tonnes);
 }
 
 #[test]
@@ -94,7 +95,11 @@ fn the_default_index_and_pivot_are_the_parser_values_last_block_wins() {
 #[test]
 fn a_manifest_without_cameras_or_name_has_empty_values() {
     let r = bus_model_from_bytes(b"[mass]\n9.0\n").unwrap();
-    assert_eq!(r, BusModelRecord::default());
+    let want = BusModelRecord {
+        mass_tonnes: Some(9.0),
+        ..BusModelRecord::default()
+    };
+    assert_eq!(r, want);
 }
 
 #[test]

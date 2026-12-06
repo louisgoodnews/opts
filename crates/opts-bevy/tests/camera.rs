@@ -36,7 +36,7 @@ fn app() -> App {
 }
 
 fn spawn_vehicle(app: &mut App) {
-    let cam = opts_core::formats::vehicles::BusCamera {
+    let cam = opts_model::BusCamera {
         x: 0.0,
         y: 0.0,
         z: 1.0,

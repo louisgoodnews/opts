@@ -9,7 +9,7 @@ use bevy::input::ButtonInput;
 use bevy::math::{EulerRot, Quat, Vec3};
 use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
-use opts_core::formats::vehicles::BusCamera;
+use opts_model::BusCamera;
 
 use crate::articulation::ArticulatedSegment;
 use crate::camera::state::{cycle_index, CameraMode, CameraState};

@@ -1,6 +1,5 @@
 //! The vehicle script corpus families (skipped without `OMSI_PATH`): no unimplemented callbacks.
 
-use super::BusManifest;
 use bevy::prelude::*;
 
 use super::corpus_support;
@@ -29,16 +28,17 @@ fn vehicle_scripts_corpus_families_report_no_unimplemented_callbacks() {
         let Ok(bytes) = std::fs::read(&bus_path) else {
             continue;
         };
-        let Ok(manifest) = BusManifest::parse_bytes(&bytes) else {
+        let Ok(input) = opts_importer::bus::vehicle_input_from_bytes(&bytes) else {
             continue;
         };
-        let (mut engine, _) = opts_sim::script::load_vehicle_scripts(
-            &opts_importer::bus::vehicle_input_from_manifest(&manifest),
-            |r| install.find_in(&bus_dir, r),
-        );
+        let Ok(record) = opts_importer::bus::model::bus_model_from_bytes(&bytes) else {
+            continue;
+        };
+        let (mut engine, _) =
+            opts_sim::script::load_vehicle_scripts(&input, |r| install.find_in(&bus_dir, r));
 
         let hof = corpus_support::find_hof(&bus_dir);
-        let script_textures = corpus_support::script_textures(&install, &manifest, &bus_dir);
+        let script_textures = corpus_support::script_textures(&install, &record, &bus_dir);
 
         let fonts = std::sync::Arc::new(std::sync::RwLock::new(
             opts_bevy::text_texture::load_fonts(&install),

@@ -2,7 +2,7 @@
 
 use bevy::prelude::*;
 use opts_bevy::{camera_preset_to_bevy_transform, omsi_to_bevy_pos, BusVehicle};
-use opts_core::formats::vehicles::bus::BusManifest;
+use opts_model::BusModelRecord;
 
 /// Marker component for the active vehicle viewer camera.
 #[derive(Component)]
@@ -22,11 +22,11 @@ enum CameraMode {
 /// Spawns the camera at the first driver camera preset.
 pub(super) fn spawn_viewer_camera(
     commands: &mut Commands,
-    manifest: &BusManifest,
+    record: &BusModelRecord,
     bus_spawn_transform: Transform,
 ) {
     // 7. Spawn Camera configured to initial driver view
-    let initial_driver_cam = &manifest.driver_cameras[0];
+    let initial_driver_cam = &record.cameras.driver[0];
     let initial_transform = camera_preset_to_bevy_transform(
         Vec3::new(
             initial_driver_cam.x,

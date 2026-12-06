@@ -1,12 +1,10 @@
 //! Sample data of the `load_bus` example: the `.bus` text, its model config and demo meshes.
 
 use bevy::prelude::*;
-use opts_core::formats::vehicles::{
-    bus::BusManifest,
-    model::{
-        InteriorLight, ModelConfig, ModelLod, ModelMaterial, ModelMesh, Spotlight, ViewpointFlags,
-    },
+use opts_core::formats::vehicles::model::{
+    InteriorLight, ModelConfig, ModelLod, ModelMaterial, ModelMesh, Spotlight, ViewpointFlags,
 };
+use opts_model::BusModelRecord;
 
 /// Representative OMSI 2 `.bus` manifest.
 pub(super) const BUS_TEXT: &str = r#"
@@ -122,8 +120,10 @@ passengercabin\passengercabin_NL202.cfg
 -1
 "#;
 
-pub(super) fn sample_manifest() -> BusManifest {
-    BusManifest::parse(BUS_TEXT).expect("Valid sample .bus manifest")
+/// The model record of [`BUS_TEXT`], read through the importer.
+pub(super) fn sample_record() -> BusModelRecord {
+    opts_importer::bus::model::bus_model_from_bytes(BUS_TEXT.as_bytes())
+        .expect("Valid sample .bus manifest")
 }
 
 /// Representative `ModelConfig` with multiple meshes and lights.

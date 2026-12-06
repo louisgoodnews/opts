@@ -121,3 +121,4 @@ pub use crate::water::{
     WaterWavesPlugin,
 };
 pub use crate::weather::{WeatherCatalogue, WeatherConditions, WeatherEffects, WeatherVars};
+pub use opts_model::{BusCamera, BusMirrorCamera};
