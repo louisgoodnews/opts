@@ -1,8 +1,9 @@
 //! Integration test: spawning a bus vehicle model builds the expected entity hierarchy.
 use bevy::prelude::*;
 use opts_bevy::{spawn_vehicle_model, BusVehicle, OptsCoordsPlugin};
-use opts_core::formats::vehicles::model::{
-    InteriorLight, ModelConfig, ModelLod, ModelMesh, Spotlight, ViewpointFlags,
+use opts_model::model_cfg::{
+    InteriorLightRecord, ModelConfigRecord, ModelLodRecord, ModelMeshRecord, SpotlightRecord,
+    ViewpointFlags,
 };
 
 #[test]
@@ -67,26 +68,26 @@ BVG Traditional
     let record = opts_importer::bus::model::bus_model_from_bytes(bus_text.as_bytes())
         .expect("Valid bus text");
 
-    let mut model = ModelConfig::new();
-    let mesh_body = ModelMesh::new("body.o3d".to_string());
-    let mut mesh_glass = ModelMesh::new("glass.o3d".to_string());
+    let mut model = ModelConfigRecord::default();
+    let mesh_body = ModelMeshRecord::new("body.o3d".to_string());
+    let mut mesh_glass = ModelMeshRecord::new("glass.o3d".to_string());
     mesh_glass.viewpoint = ViewpointFlags::ALWAYS;
 
-    model.lods.push(ModelLod {
+    model.lods.push(ModelLodRecord {
         threshold: 0.0,
         meshes: vec![mesh_body, mesh_glass],
     });
 
-    model.interior_lights.push(InteriorLight {
+    model.interior_lights.push(InteriorLightRecord {
         variable: "light_pax".to_string(),
         range: 6.0,
         color_rgb: [255, 240, 200],
-        pos: Vec3::new(0.0, 1.0, 2.0),
+        pos: [0.0, 1.0, 2.0],
     });
 
-    model.spotlights.push(Spotlight {
-        pos: Vec3::new(-0.8, 5.5, 0.7),
-        dir: Vec3::new(0.0, 1.0, 0.0),
+    model.spotlights.push(SpotlightRecord {
+        pos: [-0.8, 5.5, 0.7],
+        dir: [0.0, 1.0, 0.0],
         color_rgb: [255, 255, 255],
         range: 40.0,
         inner_cone: 20.0,

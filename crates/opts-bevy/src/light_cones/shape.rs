@@ -136,8 +136,8 @@ pub fn lantern_cone_shape(light: &ScoLight) -> Option<ConeShape> {
 /// [`is_headlight`](crate::vehicle_glow::is_headlight)), in the vehicle unit's frame. The
 /// light has no range: the cone is [`HEADLIGHT_CONE_LENGTH_M`] long.
 #[must_use]
-pub fn headlight_cone_shape(light: &ScoLight) -> Option<ConeShape> {
-    let dir = omsi_to_bevy_pos(light.direction).normalize_or_zero();
+pub fn headlight_cone_shape(light: &LightEffectRecord) -> Option<ConeShape> {
+    let dir = omsi_to_bevy_pos(Vec3::from_array(light.direction)).normalize_or_zero();
     if dir == Vec3::ZERO {
         return None;
     }
@@ -150,7 +150,7 @@ pub fn headlight_cone_shape(light: &ScoLight) -> Option<ConeShape> {
     };
     let (half_angle, inner_frac) =
         cone_angles(light.cone_inner_deg, light.cone_outer_deg, half_deg);
-    let apex = omsi_to_bevy_pos(light.position);
+    let apex = omsi_to_bevy_pos(Vec3::from_array(light.position));
     Some(ConeShape {
         apex,
         dir,
@@ -167,7 +167,7 @@ pub fn headlight_cone_shape(light: &ScoLight) -> Option<ConeShape> {
 /// those of `[light_enh_2]` (Direct3D spotlight convention) and the range is capped at
 /// [`SPOT_CONE_MAX_LENGTH_M`].
 #[must_use]
-pub fn spotlight_cone_shape(spot: &Spotlight) -> ConeShape {
+pub fn spotlight_cone_shape(spot: &SpotlightRecord) -> ConeShape {
     // The lit area on the ground follows the real angle; the haze around the beam stays narrow
     // (a tram's 70 degree spot would otherwise fan out over the whole street).
     let (half_angle, inner_frac) = cone_angles(
@@ -187,6 +187,6 @@ pub fn spotlight_cone_shape(spot: &Spotlight) -> ConeShape {
         half_angle,
         inner_frac,
         color: color01(spot.color_rgb.map(f32::from)),
-        ground_h: ground_height(omsi_to_bevy_pos(spot.pos).y),
+        ground_h: ground_height(omsi_to_bevy_pos(Vec3::from_array(spot.pos)).y),
     }
 }

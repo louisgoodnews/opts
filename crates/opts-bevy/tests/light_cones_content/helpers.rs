@@ -57,7 +57,8 @@ pub(super) fn headlight_cones_of_model(
     path: &std::path::Path,
 ) -> Option<(usize, usize, Vec<LightCone>)> {
     let bytes = std::fs::read(path).ok()?;
-    let model = ModelConfig::parse_bytes(&bytes).expect("model.cfg parses");
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(&bytes).expect("model.cfg parses");
     let headlights = opts_bevy::vehicle_glow::detail_lights(&model)
         .filter(|l| opts_bevy::vehicle_glow::is_headlight(l))
         .count();

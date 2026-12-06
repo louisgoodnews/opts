@@ -45,6 +45,7 @@ fn app() -> (App, Entity, Entity) {
     );
 
     let model = ModelConfig::parse(MODEL).expect("model parses");
+    let model_record = opts_importer::bus::model_cfg::model_config_from_model(&model);
     let record =
         opts_importer::bus::model::bus_model_from_bytes(b"[friendlyname]\nTest\nBus\nTest\n")
             .expect("bus parses");
@@ -62,7 +63,7 @@ fn app() -> (App, Entity, Entity) {
     let root = spawn_vehicle_model(
         &mut commands,
         &record,
-        &model,
+        &model_record,
         Transform::IDENTITY,
         &[],
         &[],

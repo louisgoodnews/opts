@@ -16,8 +16,7 @@
 //! Design: `docs/src/architecture/ai-traffic-kinematics.md`, §5.
 
 use bevy::prelude::*;
-use opts_core::formats::scenery::ScoLight;
-use opts_core::formats::vehicles::model::ModelConfig;
+use opts_model::model_cfg::{LightEffectRecord, ModelConfigRecord};
 
 mod spawn;
 mod system;
@@ -61,8 +60,8 @@ impl VehicleGlow {
 
 /// Whether a light effect is a headlight: directed forward (OMSI +y) and white-ish.
 #[must_use]
-pub fn is_headlight(light: &ScoLight) -> bool {
-    !light.omni && light.direction.y > 0.7 && light.color.iter().all(|c| *c >= 150.0)
+pub fn is_headlight(light: &LightEffectRecord) -> bool {
+    !light.omni && light.direction[1] > 0.7 && light.color.iter().all(|c| *c >= 150.0)
 }
 
 mod headlight_pool;

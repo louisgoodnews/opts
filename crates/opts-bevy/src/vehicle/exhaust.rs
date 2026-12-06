@@ -1,6 +1,6 @@
 //! The exhaust outlet of a vehicle model: the position of its exhaust `[smoke]` emitter (M-0117).
 
-use super::ModelConfig;
+use super::ModelConfigRecord;
 use bevy::prelude::*;
 
 use crate::coords::omsi_to_bevy_pos;
@@ -14,7 +14,7 @@ pub struct ExhaustOutlet(pub Vec3);
 /// The exhaust outlet of `model`: the position of its first exhaust emitter, or `None` when the
 /// model defines no such emitter.
 #[must_use]
-pub fn exhaust_outlet(model: &ModelConfig) -> Option<Vec3> {
+pub fn exhaust_outlet(model: &ModelConfigRecord) -> Option<Vec3> {
     model
         .smokes
         .iter()
@@ -24,7 +24,7 @@ pub fn exhaust_outlet(model: &ModelConfig) -> Option<Vec3> {
                 .flatten()
                 .any(|name| is_exhaust_name(name))
         })
-        .map(|s| omsi_to_bevy_pos(s.pos))
+        .map(|s| omsi_to_bevy_pos(Vec3::from_array(s.pos)))
 }
 
 /// An emitter is the exhaust when its trigger or frequency variable names exhaust (`exhaust`

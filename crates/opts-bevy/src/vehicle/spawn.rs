@@ -21,7 +21,7 @@ use opts_model::BusModelRecord;
 pub fn spawn_vehicle_model(
     commands: &mut Commands,
     record: &BusModelRecord,
-    model: &ModelConfig,
+    model: &ModelConfigRecord,
     transform: Transform,
     mesh_handles: &[Handle<Mesh>],
     material_handles: &[Handle<StandardMaterial>],
@@ -110,7 +110,7 @@ pub fn spawn_vehicle_model(
 fn spawn_primary_meshes(
     commands: &mut Commands,
     parent: Entity,
-    model: &ModelConfig,
+    model: &ModelConfigRecord,
     mesh_handles: &[Handle<Mesh>],
     material_handles: &[Handle<StandardMaterial>],
 ) {

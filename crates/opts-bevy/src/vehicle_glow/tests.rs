@@ -48,7 +48,8 @@ fn brightness_approaches_with_the_time_constant() {
 #[test]
 fn glows_sit_under_the_vehicle_root_and_follow_its_variables() {
     let text = "[LOD]\n0.1\n\n[mesh]\nbody.o3d\n\n[light_enh_2]\n0\n2\n0.5\n0\n1\n0\n0\n0\n1\n0\n0\n255\n255\n255\n0.3\n40\n80\nAI_Light\n1\n0\n0\n0\n0\n\n[LOD]\n0.02\n\n[mesh]\nlow.o3d\n\n[light_enh_2]\n0\n2\n0.5\n0\n1\n0\n0\n0\n1\n0\n0\n255\n255\n255\n0.3\n40\n80\nAI_Light\n1\n0\n0\n0\n0\n";
-    let model = ModelConfig::parse(text).expect("model");
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(text.as_bytes()).expect("model");
     assert_eq!(model.lights.len(), 2);
     let mut app = App::new();
     app.add_plugins(MinimalPlugins);

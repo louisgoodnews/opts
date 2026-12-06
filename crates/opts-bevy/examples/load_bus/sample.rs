@@ -1,8 +1,9 @@
 //! Sample data of the `load_bus` example: the `.bus` text, its model config and demo meshes.
 
 use bevy::prelude::*;
-use opts_core::formats::vehicles::model::{
-    InteriorLight, ModelConfig, ModelLod, ModelMaterial, ModelMesh, Spotlight, ViewpointFlags,
+use opts_model::model_cfg::{
+    InteriorLightRecord, ModelConfigRecord, ModelLodRecord, ModelMaterialRecord, ModelMeshRecord,
+    SpotlightRecord, ViewpointFlags,
 };
 use opts_model::BusModelRecord;
 
@@ -127,23 +128,23 @@ pub(super) fn sample_record() -> BusModelRecord {
 }
 
 /// Representative `ModelConfig` with multiple meshes and lights.
-pub(super) fn sample_model() -> ModelConfig {
-    let mut model = ModelConfig::new();
+pub(super) fn sample_model() -> ModelConfigRecord {
+    let mut model = ModelConfigRecord::default();
     // Meshes for LOD 0:
     // 0: Bus chassis body (yellow)
     // 1: Windshield & glass (tinted transparent)
     // 2: Dashboard cab interior (dark gray)
     // 3: Wheels (black rubber)
-    let mut mesh_body = ModelMesh::new("body.o3d".to_string());
-    mesh_body.materials.push(ModelMaterial {
+    let mut mesh_body = ModelMeshRecord::new("body.o3d".to_string());
+    mesh_body.materials.push(ModelMaterialRecord {
         texture: "bvg_yellow.bmp".to_string(),
         slot_index: 0,
         ..Default::default()
     });
 
-    let mut mesh_glass = ModelMesh::new("glass.o3d".to_string());
+    let mut mesh_glass = ModelMeshRecord::new("glass.o3d".to_string());
     mesh_glass.viewpoint = ViewpointFlags::ALWAYS;
-    let glass_mat = ModelMaterial {
+    let glass_mat = ModelMaterialRecord {
         texture: "window_tint.dds".to_string(),
         slot_index: 0,
         alpha_mode: Some(2), // Alpha blending
@@ -151,37 +152,37 @@ pub(super) fn sample_model() -> ModelConfig {
     };
     mesh_glass.materials.push(glass_mat);
 
-    let mut mesh_interior = ModelMesh::new("interior.o3d".to_string());
+    let mut mesh_interior = ModelMeshRecord::new("interior.o3d".to_string());
     mesh_interior.viewpoint = ViewpointFlags::INSIDE;
 
-    let mut mesh_wheels = ModelMesh::new("wheels.o3d".to_string());
+    let mut mesh_wheels = ModelMeshRecord::new("wheels.o3d".to_string());
     mesh_wheels.viewpoint = ViewpointFlags::ALWAYS;
 
-    model.lods.push(ModelLod {
+    model.lods.push(ModelLodRecord {
         threshold: 0.0,
         meshes: vec![mesh_body, mesh_glass, mesh_interior, mesh_wheels],
     });
 
     // Interior lights: passenger cabin
-    model.interior_lights.push(InteriorLight {
+    model.interior_lights.push(InteriorLightRecord {
         variable: "cp_light_pax".to_string(),
         range: 6.5,
         color_rgb: [255, 245, 220],
-        pos: Vec3::new(0.0, 0.5, 2.1),
+        pos: [0.0, 0.5, 2.1],
     });
 
     // Exterior headlights: left and right
-    model.spotlights.push(Spotlight {
-        pos: Vec3::new(-0.85, 5.75, 0.72),
-        dir: Vec3::new(0.0, 1.0, -0.05),
+    model.spotlights.push(SpotlightRecord {
+        pos: [-0.85, 5.75, 0.72],
+        dir: [0.0, 1.0, -0.05],
         color_rgb: [255, 255, 235],
         range: 45.0,
         inner_cone: 18.0,
         outer_cone: 35.0,
     });
-    model.spotlights.push(Spotlight {
-        pos: Vec3::new(0.85, 5.75, 0.72),
-        dir: Vec3::new(0.0, 1.0, -0.05),
+    model.spotlights.push(SpotlightRecord {
+        pos: [0.85, 5.75, 0.72],
+        dir: [0.0, 1.0, -0.05],
         color_rgb: [255, 255, 235],
         range: 45.0,
         inner_cone: 18.0,

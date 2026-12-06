@@ -35,7 +35,7 @@ use bevy::render::render_resource::{
 };
 use bevy::shader::ShaderRef;
 use opts_core::formats::scenery::ScoLight;
-use opts_core::formats::vehicles::model::Spotlight;
+use opts_model::model_cfg::{LightEffectRecord, SpotlightRecord};
 
 use crate::coords::omsi_to_bevy_pos;
 use crate::light_quality::{LightQuality, LightQualityPlugin, LightQualitySet, MAX_CONE_CAP};

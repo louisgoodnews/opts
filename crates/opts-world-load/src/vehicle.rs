@@ -78,7 +78,8 @@ pub fn load_player_vehicle(
     let bevy_pos = root_tf.translation;
     set_vehicle_dirs(job, (&bus_dir, &model_dir, &tex_dirs));
     let record = opts_importer::bus::model::bus_model_from_manifest(&manifest);
-    let root = spawn_vehicle_model(commands, &record, &model, root_tf, &[], &[]);
+    let model_record = opts_importer::bus::model_cfg::model_config_from_model(&model);
+    let root = spawn_vehicle_model(commands, &record, &model_record, root_tf, &[], &[]);
 
     ensure_repaints(job, &bus_path, &manifest);
     job.cache.texture_replacements = repaint_map(job, &model);

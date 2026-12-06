@@ -77,7 +77,8 @@ pub(super) fn spawn_follower(
         ))
         .id();
     st.chain.push(seg);
-    if let Some(outlet) = exhaust_outlet(&model) {
+    let record = opts_importer::bus::model_cfg::model_config_from_model(&model);
+    if let Some(outlet) = exhaust_outlet(&record) {
         commands.entity(seg).insert(ExhaustOutlet(outlet));
     }
     attach_unit_extras(job, commands, (root, seg), st, part);

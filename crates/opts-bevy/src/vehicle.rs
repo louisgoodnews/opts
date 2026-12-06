@@ -1,12 +1,12 @@
 //! Vehicle entity spawning, camera projection, and ECS integration for Bevy.
 //!
 //! Bridges the vehicle model records ([`opts_model::BusModelRecord`]) and 3D rendering
-//! configurations ([`ModelConfig`]) into native Bevy entity hierarchies with visual mesh attachments,
+//! configurations ([`ModelConfigRecord`]) into native Bevy entity hierarchies with visual mesh attachments,
 //! material slots, interior/exterior light sources, and camera preset views.
 
 use bevy::camera::visibility::RenderLayers;
 use bevy::prelude::*;
-use opts_core::formats::vehicles::model::{InteriorLight, ModelConfig, Spotlight};
+use opts_model::model_cfg::{InteriorLightRecord, ModelConfigRecord, SpotlightRecord};
 use opts_model::{BusCamera, BusMirrorCamera};
 
 use crate::coords::{camera_preset_to_bevy_transform, omsi_to_bevy_pos, OmsiTransform};

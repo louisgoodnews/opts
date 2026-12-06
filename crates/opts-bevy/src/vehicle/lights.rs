@@ -6,9 +6,9 @@ pub(super) fn spawn_interior_light_child(
     commands: &mut Commands,
     parent: Entity,
     index: usize,
-    light: &InteriorLight,
+    light: &InteriorLightRecord,
 ) {
-    let pos_bevy = omsi_to_bevy_pos(light.pos);
+    let pos_bevy = omsi_to_bevy_pos(Vec3::from_array(light.pos));
     let color = Color::srgb_u8(light.color_rgb[0], light.color_rgb[1], light.color_rgb[2]);
 
     let point = PointLight {
@@ -44,10 +44,10 @@ pub(super) fn spawn_interior_light_child(
 /// Where the headlights of a model are along the vehicle (OMSI +y): the front-most forward-facing
 /// white `[light_enh_2]`; `None` when the model has none.
 #[must_use]
-pub(super) fn headlight_front_y(model: &ModelConfig) -> Option<f32> {
+pub(super) fn headlight_front_y(model: &ModelConfigRecord) -> Option<f32> {
     crate::vehicle_glow::detail_lights(model)
         .filter(|l| crate::vehicle_glow::is_headlight(l))
-        .map(|l| l.position.y)
+        .map(|l| l.position[1])
         .reduce(f32::max)
 }
 
@@ -57,10 +57,10 @@ pub(super) fn headlight_front_y(model: &ModelConfig) -> Option<f32> {
 /// shadows and a flooded floor. A forward-pointing emitter behind the headlights is moved forward
 /// to them.
 #[must_use]
-pub(super) fn spot_emitter(spot: &Spotlight, front_y: Option<f32>) -> Vec3 {
-    let mut pos = spot.pos;
+pub(super) fn spot_emitter(spot: &SpotlightRecord, front_y: Option<f32>) -> Vec3 {
+    let mut pos = Vec3::from_array(spot.pos);
     if let Some(front) = front_y {
-        if spot.dir.y > 0.5 && pos.y < front - 0.5 {
+        if spot.dir[1] > 0.5 && pos.y < front - 0.5 {
             pos.y = front;
         }
     }
@@ -71,11 +71,11 @@ pub(super) fn spawn_spotlight_child(
     commands: &mut Commands,
     parent: Entity,
     index: usize,
-    spot: &Spotlight,
+    spot: &SpotlightRecord,
     front_y: Option<f32>,
 ) {
     let pos_bevy = omsi_to_bevy_pos(spot_emitter(spot, front_y));
-    let dir_bevy = omsi_to_bevy_pos(spot.dir).normalize_or_zero();
+    let dir_bevy = omsi_to_bevy_pos(Vec3::from_array(spot.dir)).normalize_or_zero();
     let rotation = if dir_bevy.length_squared() > 1e-4 {
         Quat::from_rotation_arc(Vec3::NEG_Z, dir_bevy)
     } else {

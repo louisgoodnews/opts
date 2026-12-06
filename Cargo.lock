@@ -5640,6 +5640,7 @@ dependencies = [
  "opts-map-advice",
  "opts-mesh-dir",
  "opts-minimap-zoom-canvas",
+ "opts-model",
  "opts-new-game-types",
  "opts-notification",
  "opts-passenger-spec",

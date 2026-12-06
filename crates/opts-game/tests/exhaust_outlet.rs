@@ -3,10 +3,11 @@
 
 use bevy::prelude::Vec3;
 use opts_bevy::vehicle::exhaust_outlet;
-use opts_core::formats::vehicles::model::ModelConfig;
+use opts_model::model_cfg::ModelConfigRecord;
 
-fn model(smoke_blocks: &str) -> ModelConfig {
-    ModelConfig::parse(smoke_blocks).expect("model parses")
+fn model(smoke_blocks: &str) -> ModelConfigRecord {
+    opts_importer::bus::model_cfg::model_config_from_bytes(smoke_blocks.as_bytes())
+        .expect("model parses")
 }
 
 #[test]

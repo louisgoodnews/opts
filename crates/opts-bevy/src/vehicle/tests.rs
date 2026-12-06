@@ -2,10 +2,10 @@
 
 use super::*;
 
-fn spot(y: f32, dir_y: f32) -> Spotlight {
-    Spotlight {
-        pos: Vec3::new(0.0, y, 1.1),
-        dir: Vec3::new(0.0, dir_y, -0.3),
+fn spot(y: f32, dir_y: f32) -> SpotlightRecord {
+    SpotlightRecord {
+        pos: [0.0, y, 1.1],
+        dir: [0.0, dir_y, -0.3],
         color_rgb: [255; 3],
         range: 100.0,
         inner_cone: 0.0,

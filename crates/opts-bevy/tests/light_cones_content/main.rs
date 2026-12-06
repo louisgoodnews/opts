@@ -13,7 +13,6 @@ use opts_bevy::scenery_runtime::{
 };
 use opts_bevy::{spawn_vehicle_glows, NoMapLighting};
 use opts_core::formats::scenery::SceneryObject;
-use opts_core::formats::vehicles::model::ModelConfig;
 
 mod helpers;
 use helpers::{cones_of_sco, headlight_cones_of_model};

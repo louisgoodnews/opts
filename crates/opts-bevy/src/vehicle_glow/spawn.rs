@@ -6,11 +6,11 @@ use bevy::prelude::*;
 use crate::coords::omsi_to_bevy_pos;
 use crate::scenery_runtime::{SceneryLight, VarRef};
 
-use super::{is_headlight, ModelConfig, ScoLight, VehicleGlow};
+use super::{is_headlight, LightEffectRecord, ModelConfigRecord, VehicleGlow};
 
 /// The light effects of `model` that belong to the meshes drawn up close: those outside any
-/// `[LOD]` group and those of the detail group(s) ([`ModelConfig::detail_lod`]).
-pub fn detail_lights(model: &ModelConfig) -> impl Iterator<Item = &ScoLight> {
+/// `[LOD]` group and those of the detail group(s) ([`ModelConfigRecord::detail_lod`]).
+pub fn detail_lights(model: &ModelConfigRecord) -> impl Iterator<Item = &LightEffectRecord> {
     let first = model.lods.first().map(|l| l.threshold);
     let second = match (model.lods.first(), model.lods.get(1)) {
         (Some(a), Some(b)) if a.threshold <= 0.0 && b.threshold > 0.0 => Some(b.threshold),
@@ -28,7 +28,7 @@ pub fn spawn_vehicle_glows(
     commands: &mut Commands,
     owner: Entity,
     parent: Entity,
-    model: &ModelConfig,
+    model: &ModelConfigRecord,
 ) -> Vec<Entity> {
     spawn_vehicle_glows_with_cones(commands, owner, parent, model, true)
 }
@@ -40,7 +40,7 @@ pub fn spawn_vehicle_glows_with_cones(
     commands: &mut Commands,
     owner: Entity,
     parent: Entity,
-    model: &ModelConfig,
+    model: &ModelConfigRecord,
     headlight_cones: bool,
 ) -> Vec<Entity> {
     let half = |deg: f32| (deg.clamp(0.0, 360.0) * 0.5).to_radians().cos();
@@ -53,7 +53,7 @@ pub fn spawn_vehicle_glows_with_cones(
             direction: if light.omni {
                 Vec3::ZERO
             } else {
-                omsi_to_bevy_pos(light.direction).normalize_or_zero()
+                omsi_to_bevy_pos(Vec3::from_array(light.direction)).normalize_or_zero()
             },
             cos_inner: half(light.cone_inner_deg),
             cos_outer: half(light.cone_outer_deg),
@@ -69,7 +69,7 @@ pub fn spawn_vehicle_glows_with_cones(
         };
         let e = commands
             .spawn((
-                Transform::from_translation(omsi_to_bevy_pos(light.position))
+                Transform::from_translation(omsi_to_bevy_pos(Vec3::from_array(light.position)))
                     .with_scale(Vec3::splat(sprite.size_m)),
                 Visibility::Hidden,
                 NotShadowCaster,
