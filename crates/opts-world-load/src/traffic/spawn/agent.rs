@@ -77,8 +77,7 @@ pub(crate) fn place_and_insert_agent(
     let look = variant_look(variant, &params, &entities);
     let fallbacks = variant.units[0].profile.fallbacks.clone();
     for (unit, &e) in variant.units.iter().zip(&entities) {
-        let record = opts_importer::bus::model_cfg::model_config_from_model(&unit.model);
-        opts_bevy::spawn_vehicle_glows(commands, root, e, &record);
+        opts_bevy::spawn_vehicle_glows(commands, root, e, &unit.model);
     }
     let mut rng_pax = Rng::new(rng.next_u64());
     match state.world.spawn(lane_id, s, speed, params) {

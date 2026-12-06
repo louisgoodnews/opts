@@ -7,19 +7,21 @@ pub(super) fn load_model(
     job: &WorldLoadJob,
     manifest: &BusManifest,
     dir: &Path,
-) -> Result<(PathBuf, ModelConfig), String> {
+) -> Result<(PathBuf, ModelConfigRecord), String> {
     let cfg_rel = manifest.model_cfg.clone().ok_or("no [model] entry")?;
     let cfg = job
         .install
         .find_in(dir, &cfg_rel)
         .ok_or_else(|| format!("model config not found: {cfg_rel}"))?;
-    let model = ModelConfig::parse_bytes(&std::fs::read(&cfg).map_err(|e| e.to_string())?)
-        .map_err(|e| e.to_string())?;
+    let model = opts_importer::bus::model_cfg::model_config_from_bytes(
+        &std::fs::read(&cfg).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| e.to_string())?;
     Ok((cfg, model))
 }
 
 /// Hands the model's text and script textures to the job, with fresh script canvases.
-pub(super) fn set_job_textures(job: &mut WorldLoadJob, model: &ModelConfig) {
+pub(super) fn set_job_textures(job: &mut WorldLoadJob, model: &ModelConfigRecord) {
     job.vehicle_text_defs = model.text_textures.clone();
     job.vehicle_script_defs = model.script_textures.clone();
     let canvases: Vec<opts_core::formats::script_texture::CpuScriptTexture> = model

@@ -8,7 +8,7 @@ use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::text_texture::{resolve_text, TextSpec};
 use opts_bevy::{ContentLoader, TextureOverride, TileTerrain};
 use opts_core::formats::map::MapObjectInstance;
-use opts_core::formats::vehicles::model::{ModelConfig, ModelLod};
+use opts_model::{model_cfg::ModelLodRecord, ModelConfigRecord};
 
 use opts_stream_budget::FrameBudget;
 

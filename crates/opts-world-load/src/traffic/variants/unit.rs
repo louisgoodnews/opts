@@ -5,7 +5,7 @@ use super::super::*;
 /// The meshes of one unit: the plain `[LOD] 0` body for cars; for buses the full-detail group
 /// seen from outside, with the AI-only meshes (`[viewpoint]` 4: interiors of the AI model) and
 /// without the cockpit-only ones.
-pub(in super::super) fn unit_lod(unit: &Unit) -> Option<ModelLod> {
+pub(in super::super) fn unit_lod(unit: &Unit) -> Option<ModelLodRecord> {
     if unit.profile.has_cabin {
         unit.model.detail_lod().map(|mut lod| {
             lod.meshes.retain(|m| {
@@ -14,7 +14,7 @@ pub(in super::super) fn unit_lod(unit: &Unit) -> Option<ModelLod> {
             });
             for m in &mut lod.meshes {
                 if m.viewpoint.raw() & 4 != 0 {
-                    m.viewpoint = opts_core::formats::vehicles::model::ViewpointFlags::ALWAYS;
+                    m.viewpoint = opts_model::model_cfg::ViewpointFlags::ALWAYS;
                 }
             }
             lod

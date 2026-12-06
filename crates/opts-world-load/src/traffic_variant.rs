@@ -6,8 +6,8 @@ use std::path::PathBuf;
 
 use opts_bevy::bevy::math::Vec2;
 use opts_core::formats::constfile::ConstFile;
-use opts_core::formats::vehicles::model::ModelConfig;
 use opts_core::formats::vehicles::{AiKind, AiProfile, VehicleDomain};
+use opts_model::ModelConfigRecord;
 use opts_sim::script::{load_vehicle_scripts, AiResponse};
 use opts_traffic::VehicleKind;
 
@@ -29,7 +29,7 @@ pub(super) struct Unit {
     pub name: String,
     /// The vehicle file the unit was read from.
     pub bus_path: PathBuf,
-    pub model: ModelConfig,
+    pub model: ModelConfigRecord,
     pub model_dir: PathBuf,
     pub tex_dirs: Vec<PathBuf>,
     pub profile: AiProfile,

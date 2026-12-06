@@ -19,7 +19,7 @@ pub(crate) fn load_human_parts(
         .install
         .find_in(hum_dir, &profile.model)
         .ok_or_else(|| format!("human model config not found: {}", profile.model))?;
-    let cfg = opts_core::formats::vehicles::model::ModelConfig::parse_bytes(
+    let cfg = opts_importer::bus::model_cfg::model_config_from_bytes(
         &std::fs::read(&cfg_path).map_err(|e| format!("{}: {e}", cfg_path.display()))?,
     )
     .map_err(|e| format!("{}: {e}", cfg_path.display()))?;

@@ -81,8 +81,8 @@ pub(super) fn load_sco_meshes(
 /// `0.07` + `0` configs keep the body, wheels and shadow decal at `0.07` and a single `*_LOD.o3d`
 /// at `0`; Aachen's `FW_*` cars leave `[LOD] 0` without a `[mesh]`). OPTS has no distance switch
 /// for these objects yet. Levels without a `[mesh]` are left out.
-pub(super) fn lod_preference(lods: &[ModelLod]) -> Vec<&ModelLod> {
-    let mut out: Vec<&ModelLod> = lods.iter().filter(|l| !l.meshes.is_empty()).collect();
+pub(super) fn lod_preference(lods: &[ModelLodRecord]) -> Vec<&ModelLodRecord> {
+    let mut out: Vec<&ModelLodRecord> = lods.iter().filter(|l| !l.meshes.is_empty()).collect();
     out.sort_by(|a, b| b.threshold.total_cmp(&a.threshold));
     out
 }

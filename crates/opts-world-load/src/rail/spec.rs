@@ -8,7 +8,7 @@ pub(super) use zug::load_zug_spec;
 /// One unit of a consist.
 pub(super) struct UnitSpec {
     pub(super) name: String,
-    pub(super) lod: ModelLod,
+    pub(super) lod: ModelLodRecord,
     pub(super) model_dir: std::path::PathBuf,
     pub(super) tex_dirs: Vec<std::path::PathBuf>,
     /// Distance of the unit's origin behind the head unit's origin (m).
@@ -27,8 +27,8 @@ pub(super) struct UnitSpec {
 #[derive(Clone)]
 pub(super) struct UnitDefs {
     pub(super) bus_path: std::path::PathBuf,
-    pub(super) text: Vec<opts_core::formats::vehicles::model::TextTexture>,
-    pub(super) script: Vec<opts_core::formats::vehicles::model::ScriptTexture>,
+    pub(super) text: Vec<opts_model::model_cfg::TextTextureRecord>,
+    pub(super) script: Vec<opts_model::model_cfg::ScriptTextureRecord>,
 }
 
 /// A trainset assembled from a `.bus`/`.ovh` chain.
@@ -42,7 +42,7 @@ fn parse_unit(
     path: &Path,
 ) -> Option<(
     BusManifest,
-    ModelLod,
+    ModelLodRecord,
     std::path::PathBuf,
     Vec<std::path::PathBuf>,
     UnitDefs,
@@ -50,19 +50,15 @@ fn parse_unit(
     let manifest = BusManifest::parse_bytes(&std::fs::read(path).ok()?).ok()?;
     let dir = path.parent()?.to_path_buf();
     let cfg = job.install.find_in(&dir, manifest.model_cfg.as_deref()?)?;
-    let model = ModelConfig::parse_bytes(&std::fs::read(&cfg).ok()?).ok()?;
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(&std::fs::read(&cfg).ok()?).ok()?;
     let lod = model
         .lods
         .iter()
         .find(|l| l.threshold == 0.0)
         .or_else(|| model.lods.first())?
         .clone();
-    let model_dir = crate::mesh_dir::model_mesh_dir(
-        &job.install,
-        &dir,
-        &cfg,
-        &opts_importer::bus::model_cfg::model_config_from_model(&model),
-    );
+    let model_dir = crate::mesh_dir::model_mesh_dir(&job.install, &dir, &cfg, &model);
     let tex_dirs = opts_repaints::texture_dirs(&dir, &model_dir);
     let defs = UnitDefs {
         bus_path: path.to_path_buf(),

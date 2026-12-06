@@ -62,8 +62,7 @@ pub(super) fn spawn_follower(
             return false;
         }
     };
-    let Some(lod0) = opts_importer::bus::model_cfg::model_config_from_model(&model).detail_lod()
-    else {
+    let Some(lod0) = &model.detail_lod() else {
         return false;
     };
     set_job_textures(job, &model);
@@ -78,8 +77,8 @@ pub(super) fn spawn_follower(
         ))
         .id();
     st.chain.push(seg);
-    let record = opts_importer::bus::model_cfg::model_config_from_model(&model);
-    if let Some(outlet) = exhaust_outlet(&record) {
+    let record = &model;
+    if let Some(outlet) = exhaust_outlet(record) {
         commands.entity(seg).insert(ExhaustOutlet(outlet));
     }
     attach_unit_extras(job, commands, (root, seg), st, part);
@@ -88,7 +87,7 @@ pub(super) fn spawn_follower(
         commands,
         assets,
         (seg, st.owner),
-        &lod0,
+        lod0,
         (&cfg, &model, dir),
     );
     tracing::info!(trailer = %name, meshes = count, vertices = verts, "trailer segment attached");

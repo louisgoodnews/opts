@@ -18,14 +18,11 @@ pub(super) fn load_unit(
         .install
         .find_in(&dir, &cfg_rel)
         .ok_or_else(|| format!("model config not found: {cfg_rel}"))?;
-    let model = ModelConfig::parse_bytes(&std::fs::read(&cfg).map_err(|e| e.to_string())?)
-        .map_err(|e| e.to_string())?;
-    let model_dir = super::super::mesh_dir::model_mesh_dir(
-        &job.install,
-        &dir,
-        &cfg,
-        &opts_importer::bus::model_cfg::model_config_from_model(&model),
-    );
+    let model = opts_importer::bus::model_cfg::model_config_from_bytes(
+        &std::fs::read(&cfg).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| e.to_string())?;
+    let model_dir = super::super::mesh_dir::model_mesh_dir(&job.install, &dir, &cfg, &model);
     let consts: Vec<ConstFile> = manifest
         .constfiles
         .iter()
@@ -47,12 +44,8 @@ pub(super) fn load_unit(
         .as_ref()
         .map(|f| f.livery.clone())
         .unwrap_or_default();
-    let repaints = opts_repaints::discover_for_model(
-        &job.config.root,
-        &dir,
-        &opts_importer::bus::model_cfg::model_config_from_model(&model),
-        &default_livery,
-    );
+    let repaints =
+        opts_repaints::discover_for_model(&job.config.root, &dir, &model, &default_livery);
     let unit = Unit {
         bus_path: path.to_path_buf(),
         name: path

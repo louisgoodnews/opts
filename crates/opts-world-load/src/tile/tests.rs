@@ -31,7 +31,8 @@ fn the_falkensee_crossing_arms_are_turned_ninety_degrees_on_berlin_spandau() {
 
 #[test]
 fn a_parked_model_without_meshes_at_lod_0_draws_its_close_up_level() {
-    let model = ModelConfig::parse_bytes(PARKED.as_bytes()).expect("parses");
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(PARKED.as_bytes()).expect("parses");
     let order = lod_preference(&model.lods);
     assert_eq!(order.len(), 1);
     assert!((order[0].threshold - 0.025).abs() < 1e-6);
@@ -80,7 +81,8 @@ fn an_attached_object_sits_on_the_turned_parent_and_follows_the_point_rotation()
 #[test]
 fn the_most_detailed_level_comes_first() {
     let cfg = "[LOD]\r\n0.07\r\n\r\n[mesh]\r\nbody.o3d\r\n\r\n[mesh]\r\nwheels.o3d\r\n\r\n[LOD]\r\n0.04\r\n\r\n[mesh]\r\nbody_lod.o3d\r\n\r\n[LOD]\r\n0\r\n\r\n[mesh]\r\nbody_lod_2.o3d\r\n";
-    let model = ModelConfig::parse_bytes(cfg.as_bytes()).expect("parses");
+    let model =
+        opts_importer::bus::model_cfg::model_config_from_bytes(cfg.as_bytes()).expect("parses");
     let order: Vec<f32> = lod_preference(&model.lods)
         .iter()
         .map(|l| l.threshold)

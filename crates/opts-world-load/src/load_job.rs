@@ -159,9 +159,9 @@ pub struct WorldLoadJob {
     pub(super) fonts: opts_bevy::text_texture::FontRegistry,
     /// `[texttexture]` declarations of the vehicle model being loaded (set by its loader; the
     /// segment loader binds `[useTextTexture]` indices against them).
-    pub(super) vehicle_text_defs: Vec<opts_core::formats::vehicles::model::TextTexture>,
+    pub(super) vehicle_text_defs: Vec<opts_model::model_cfg::TextTextureRecord>,
     /// `[scripttexture]` declarations of the vehicle model being loaded.
-    pub(super) vehicle_script_defs: Vec<opts_core::formats::vehicles::model::ScriptTexture>,
+    pub(super) vehicle_script_defs: Vec<opts_model::model_cfg::ScriptTextureRecord>,
     /// Script texture canvases for the active vehicle model.
     pub(super) vehicle_script_textures:
         Arc<std::sync::RwLock<Vec<opts_core::formats::script_texture::CpuScriptTexture>>>,

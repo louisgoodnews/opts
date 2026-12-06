@@ -7,8 +7,8 @@ use opts_bevy::coords::{
     camera_preset_to_bevy_transform, omsi_euler_to_bevy_quat, omsi_to_bevy_pos,
 };
 use opts_bevy::{attach_model_parts, spawn_vehicle_model, ContentLoader, TextureOverride};
-use opts_core::formats::vehicles::model::ModelConfig;
 use opts_core::formats::vehicles::BusManifest;
+use opts_model::ModelConfigRecord;
 
 use opts_game_state::in_game::types::InGameEntity;
 
@@ -66,7 +66,7 @@ pub fn load_player_vehicle(
 ) -> Result<SpawnedVehicle, String> {
     let (bus_path, manifest, cfg_path, model) = read_vehicle_files(job)?;
     let bus_dir = bus_path.parent().map(Path::to_path_buf).unwrap_or_default();
-    let model_record = opts_importer::bus::model_cfg::model_config_from_model(&model);
+    let model_record = &model;
     let detail = model_record
         .detail_lod()
         .ok_or("model config has no meshes")?;
@@ -75,18 +75,18 @@ pub fn load_player_vehicle(
     tracing::info!(path = %cfg_path.display(), lods = model.lods.len(), meshes = lod0.meshes.len(), "vehicle model config parsed");
 
     let model_dir =
-        super::mesh_dir::model_mesh_dir(&job.install, &bus_dir, &cfg_path, &model_record);
+        super::mesh_dir::model_mesh_dir(&job.install, &bus_dir, &cfg_path, model_record);
     let tex_dirs = opts_repaints::texture_dirs(&bus_dir, &model_dir);
 
     let (spawn_world, heading_deg, root_tf) = spawn_pose(job)?;
     let bevy_pos = root_tf.translation;
     set_vehicle_dirs(job, (&bus_dir, &model_dir, &tex_dirs));
     let record = opts_importer::bus::model::bus_model_from_manifest(&manifest);
-    let root = spawn_vehicle_model(commands, &record, &model_record, root_tf, &[], &[]);
+    let root = spawn_vehicle_model(commands, &record, model_record, root_tf, &[], &[]);
 
     ensure_repaints(job, &bus_path, &manifest);
     job.cache.texture_replacements = repaint_map(job, &model);
-    job.cache.texchange = crate::texchange::texchange_map(job, &bus_dir, &model_record);
+    job.cache.texchange = crate::texchange::texchange_map(job, &bus_dir, model_record);
     super::trace::begin_frame();
     let trailer = skins::trailer_link(job, &bus_dir, &manifest);
     let (mesh_count, vertex_count, min, max) = load_head_segment_meshes(

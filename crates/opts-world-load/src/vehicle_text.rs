@@ -8,7 +8,7 @@
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::text_texture::{RedrawnImages, TextSpec};
 use opts_bevy::VehicleScripts;
-use opts_core::formats::vehicles::model::TextTexture;
+use opts_model::model_cfg::TextTextureRecord;
 
 use super::WorldLoadJob;
 use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable, StorageType};
@@ -39,7 +39,7 @@ impl Component for VehicleTextTexture {
 impl VehicleTextTexture {
     /// A text texture showing the string variable `def.variable` of `owner`'s scripts.
     #[must_use]
-    pub fn new(owner: Entity, def: &TextTexture, image: Handle<Image>) -> Self {
+    pub fn new(owner: Entity, def: &TextTextureRecord, image: Handle<Image>) -> Self {
         Self {
             owner,
             variable: def.variable.clone(),

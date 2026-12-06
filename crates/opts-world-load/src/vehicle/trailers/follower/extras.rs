@@ -57,14 +57,9 @@ pub(super) fn attach_meshes(
     (meshes, materials, images, glass): MeshAssets,
     (seg, owner): (Entity, Entity),
     lod0: &opts_model::model_cfg::ModelLodRecord,
-    (cfg, model, dir): (&Path, &ModelConfig, &Path),
+    (cfg, model, dir): (&Path, &ModelConfigRecord, &Path),
 ) -> (usize, usize) {
-    let model_dir = crate::mesh_dir::model_mesh_dir(
-        &job.install,
-        dir,
-        cfg,
-        &opts_importer::bus::model_cfg::model_config_from_model(model),
-    );
+    let model_dir = crate::mesh_dir::model_mesh_dir(&job.install, dir, cfg, model);
     let tex_dirs = vec![
         job.install
             .find_in(dir, "texture")
@@ -72,11 +67,7 @@ pub(super) fn attach_meshes(
         model_dir.join("texture"),
     ];
     job.cache.texture_replacements = repaint_map(job, model);
-    job.cache.texchange = crate::texchange::texchange_map(
-        job,
-        dir,
-        &opts_importer::bus::model_cfg::model_config_from_model(model),
-    );
+    job.cache.texchange = crate::texchange::texchange_map(job, dir, model);
     let (count, verts, _, _) = load_segment_meshes_for(
         job,
         commands,

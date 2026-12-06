@@ -5,8 +5,8 @@ use std::path::{Path, PathBuf};
 
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::{PlayerVehicle, VehicleController};
-use opts_core::formats::vehicles::model::ModelConfig;
 use opts_core::formats::vehicles::BusManifest;
+use opts_model::ModelConfigRecord;
 
 use super::{commands_mass, first_ai_list_vehicle, CameraSetup, InGameEntity, WorldLoadJob};
 
@@ -14,7 +14,7 @@ use super::{commands_mass, first_ai_list_vehicle, CameraSetup, InGameEntity, Wor
 /// vehicle of the map's AI lists) and the model it points to.
 pub(super) fn read_vehicle_files(
     job: &WorldLoadJob,
-) -> Result<(PathBuf, BusManifest, PathBuf, ModelConfig), String> {
+) -> Result<(PathBuf, BusManifest, PathBuf, ModelConfigRecord), String> {
     let bus_path = match job.config.vehicle_path.clone() {
         Some(p) => p,
         None => first_ai_list_vehicle(job)
@@ -35,14 +35,14 @@ pub(super) fn read_vehicle_files(
         .find_in(&bus_dir, &cfg_rel)
         .ok_or_else(|| format!("model config not found: {cfg_rel}"))?;
     let cfg_bytes = std::fs::read(&cfg_path).map_err(|e| format!("{}: {e}", cfg_path.display()))?;
-    let model =
-        ModelConfig::parse_bytes(&cfg_bytes).map_err(|e| format!("{}: {e}", cfg_path.display()))?;
+    let model = opts_importer::bus::model_cfg::model_config_from_bytes(&cfg_bytes)
+        .map_err(|e| format!("{}: {e}", cfg_path.display()))?;
     Ok((bus_path, manifest, cfg_path, model))
 }
 
 /// Makes the model's text and script texture definitions the ones the mesh loader sees, with a
 /// fresh set of canvases.
-pub(super) fn set_texture_defs(job: &mut WorldLoadJob, model: &ModelConfig) {
+pub(super) fn set_texture_defs(job: &mut WorldLoadJob, model: &ModelConfigRecord) {
     job.vehicle_text_defs = model.text_textures.clone();
     job.vehicle_script_defs = model.script_textures.clone();
     let canvases: Vec<opts_core::formats::script_texture::CpuScriptTexture> = model

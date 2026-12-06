@@ -55,7 +55,7 @@ fn traits_sum_the_units_of_a_coupled_vehicle() {
     let unit = |mass: f32, brake: f32, len: f32| Unit {
         bus_path: PathBuf::new(),
         name: "u".into(),
-        model: ModelConfig::default(),
+        model: ModelConfigRecord::default(),
         model_dir: PathBuf::new(),
         tex_dirs: vec![],
         response: None,
