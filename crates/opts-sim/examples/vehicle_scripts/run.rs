@@ -49,9 +49,10 @@ pub(crate) fn run_vehicle(
     }
     tally.with_scripts += 1;
     let dir = f.parent().expect("dir").to_path_buf();
-    let (mut engine, diags) = load_vehicle_scripts(&bus, |rel| {
-        find_ci(&dir, rel).or_else(|| find_ci(root, rel))
-    });
+    let (mut engine, diags) = load_vehicle_scripts(
+        &opts_importer::bus::vehicle_input_from_manifest(&bus),
+        |rel| find_ci(&dir, rel).or_else(|| find_ci(root, rel)),
+    );
     tally.missing += diags
         .iter()
         .filter(|d| d.message == "file not found")

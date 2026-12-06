@@ -33,8 +33,10 @@ fn evaluate_vehicle(
         return;
     }
     let dir = path.parent().unwrap_or(root).to_path_buf();
-    let (mut engine, _) =
-        load_vehicle_scripts(bus, |rel| find_ci(&dir, rel).or_else(|| find_ci(root, rel)));
+    let (mut engine, _) = load_vehicle_scripts(
+        &opts_importer::bus::vehicle_input_from_manifest(bus),
+        |rel| find_ci(&dir, rel).or_else(|| find_ci(root, rel)),
+    );
     let r = fed::response(
         &mut engine,
         agreement::has_ai_frame(bus, &dir, root),

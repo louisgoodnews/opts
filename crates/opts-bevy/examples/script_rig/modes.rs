@@ -36,7 +36,9 @@ pub(super) fn physics_mode(args: &Args, f: &Path, bus: &BusManifest, dir: &Path,
     let seed0 = seed_of(rel);
     let loader = || {
         let (mut e, _) =
-            load_vehicle_scripts(bus, |r| find_ci(dir, r).or_else(|| find_ci(&args.root, r)));
+            load_vehicle_scripts(&opts_importer::bus::vehicle_input_from_manifest(bus), |r| {
+                find_ci(dir, r).or_else(|| find_ci(&args.root, r))
+            });
         e.seed_random(seed0 as u32);
         e.set_external_handler(vehicle_callbacks(seed0));
         e

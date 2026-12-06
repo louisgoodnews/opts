@@ -21,10 +21,13 @@ fn vehicle_loader_reads_scripts_varlists_and_constfiles() {
         "[varnamelist]\n1\nv.txt\n[script]\n2\nmain.osc\nmissing.osc\n[constfile]\n1\nc.txt\n",
     )
     .expect("bus");
-    let (mut e, diags) = load_vehicle_scripts(&bus, |rel| {
-        let p = dir.join(rel);
-        p.exists().then_some(p)
-    });
+    let (mut e, diags) = load_vehicle_scripts(
+        &opts_importer::bus::vehicle_input_from_manifest(&bus),
+        |rel| {
+            let p = dir.join(rel);
+            p.exists().then_some(p)
+        },
+    );
     assert_eq!(
         diags
             .iter()

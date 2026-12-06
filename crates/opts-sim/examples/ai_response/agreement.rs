@@ -37,8 +37,10 @@ pub fn has_ai_frame(bus: &BusManifest, dir: &Path, root: &Path) -> bool {
 /// Closed-loop run-up of the vehicle's own script: each frame it gets the current speed and
 /// its `M_Wheel` drives the speed, warmed up at standstill as the measurement is.
 fn scripted_run_up(bus: &BusManifest, dir: &Path, root: &Path) -> Option<(f32, f32)> {
-    let (mut engine, _) =
-        load_vehicle_scripts(bus, |rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)));
+    let (mut engine, _) = load_vehicle_scripts(
+        &opts_importer::bus::vehicle_input_from_manifest(bus),
+        |rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)),
+    );
     let ai = has_ai_frame(bus, dir, root);
     engine.set("AI", 1.0);
     engine.set("AI_Engine", 1.0);

@@ -96,7 +96,13 @@ fn main() {
             .unwrap_or_default()
             .to_lowercase();
         let dir = path.parent().map(Path::to_path_buf).unwrap_or_default();
-        let set = load_scenery_scripts(&sco, |rel| install.find_in(&dir, rel));
+        let files = opts_sim::script::ScriptFiles {
+            scripts: &sco.scripts,
+            varnamelists: &sco.varnamelists,
+            stringvarnamelists: &sco.stringvarnamelists,
+            constfiles: &sco.constfiles,
+        };
+        let set = load_scenery_scripts(files, |rel| install.find_in(&dir, rel));
         let entry_key = key.clone();
         let entry = per.entry(key).or_default();
         entry.objects += 1;

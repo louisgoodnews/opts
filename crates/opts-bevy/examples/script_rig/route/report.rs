@@ -18,7 +18,9 @@ fn start_route_loop(
         route.set_timetables(opts_bevy::route::find_timetables(map_dir).map(std::sync::Arc::new));
     }
     let (mut engine, _) =
-        load_vehicle_scripts(bus, |r| find_ci(dir, r).or_else(|| find_ci(root, r)));
+        load_vehicle_scripts(&opts_importer::bus::vehicle_input_from_manifest(bus), |r| {
+            find_ci(dir, r).or_else(|| find_ci(root, r))
+        });
     engine.seed_random(seed as u32);
     engine.set_external_handler(opts_bevy::host_callbacks::vehicle_callbacks_with_context(
         opts_bevy::host_callbacks::VehicleHostContext {

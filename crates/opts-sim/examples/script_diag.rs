@@ -31,10 +31,10 @@ fn main() {
     let bus_path = PathBuf::from(args.next().expect(".bus file"));
     let block = args.next();
     let bus = BusManifest::parse_bytes(&std::fs::read(&bus_path).expect("read")).expect("parse");
-    let dir = bus_path.parent().expect("dir").to_path_buf();
-    let (mut engine, diags) = load_vehicle_scripts(&bus, |rel| {
-        find_ci(&dir, rel).or_else(|| find_ci(&root, rel))
-    });
+    let (mut engine, diags) = load_vehicle_scripts(
+        &opts_importer::bus::vehicle_input_from_manifest(&bus),
+        |rel| find_ci(bus_path.parent().expect("dir"), rel).or_else(|| find_ci(&root, rel)),
+    );
     for d in &diags {
         println!("load: {:?} {}:{} {}", d.severity, d.file, d.line, d.message);
     }

@@ -1,5 +1,7 @@
 //! engine construction, constants, external handler and seeding.
 
+use opts_importer::script::ConstFileData;
+
 use super::*;
 
 impl ScriptEngine {
@@ -67,13 +69,13 @@ impl ScriptEngine {
     }
 
     /// Applies a parsed constant file (later entries override earlier ones).
-    pub fn add_constfile(&mut self, file: &opts_core::formats::constfile::ConstFile) {
+    pub fn add_constfile(&mut self, file: &ConstFileData) {
         for (name, value) in &file.scalars {
             self.consts_mut().set_scalar(name, *value);
         }
-        for c in &file.curves {
+        for (name, points) in &file.curves {
             self.consts_mut()
-                .set_curve(&c.name, Curve::new(c.points.clone()));
+                .set_curve(name, Curve::new(points.clone()));
         }
     }
 

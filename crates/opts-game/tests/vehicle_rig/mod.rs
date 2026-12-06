@@ -11,8 +11,10 @@ pub fn load(rel: &str) -> Option<ScriptEngine> {
     let bus_path = install.find_file(rel)?;
     let bus_dir = bus_path.parent()?.to_path_buf();
     let manifest = BusManifest::parse_bytes(&std::fs::read(&bus_path).ok()?).ok()?;
-    let (mut engine, _) =
-        opts_sim::script::load_vehicle_scripts(&manifest, |r| install.find_in(&bus_dir, r));
+    let (mut engine, _) = opts_sim::script::load_vehicle_scripts(
+        &opts_importer::bus::vehicle_input_from_manifest(&manifest),
+        |r| install.find_in(&bus_dir, r),
+    );
     let ctx = opts_bevy::host_callbacks::VehicleHostContext {
         seed: 42,
         route: opts_bevy::route::RouteHandle::new(None),

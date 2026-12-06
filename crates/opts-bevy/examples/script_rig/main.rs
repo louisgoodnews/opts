@@ -103,7 +103,8 @@ fn main() {
         }
         totals.with_scripts += 1;
         let dir = f.parent().expect("dir").to_path_buf();
-        let (mut engine, load) = load_vehicle_scripts(&bus, |r| {
+        let input = opts_importer::bus::vehicle_input_from_manifest(&bus);
+        let (mut engine, load) = load_vehicle_scripts(&input, |r| {
             find_ci(&dir, r).or_else(|| find_ci(&args.root, r))
         });
         let load_errors_here = load

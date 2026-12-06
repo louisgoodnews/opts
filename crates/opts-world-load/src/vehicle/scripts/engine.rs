@@ -96,14 +96,17 @@ pub(in super::super) fn attach_scripts(
         return false;
     }
     let seed = seed ^ (part.unwrap_or(0) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
-    let (engine, diags) = opts_sim::script::load_vehicle_scripts(manifest, |rel| {
-        let found = job.install.find_in(bus_dir, rel);
-        if let Some(p) = &found {
-            job.vehicle_dirs
-                .push(opts_bevy::hot_reload::cache::normalize(p));
-        }
-        found
-    });
+    let (engine, diags) = opts_sim::script::load_vehicle_scripts(
+        &opts_importer::bus::vehicle_input_from_manifest(manifest),
+        |rel| {
+            let found = job.install.find_in(bus_dir, rel);
+            if let Some(p) = &found {
+                job.vehicle_dirs
+                    .push(opts_bevy::hot_reload::cache::normalize(p));
+            }
+            found
+        },
+    );
     log_diagnostics(manifest, &diags);
     let mut engine = engine;
     let folder = job

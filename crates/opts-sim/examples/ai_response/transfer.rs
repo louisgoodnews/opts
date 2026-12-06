@@ -31,8 +31,10 @@ const OTHER_MASS_KG: f32 = 8_000.0;
 
 /// The vehicle's script engine after its standstill warm-up, with the AI flag it needs.
 fn warmed(bus: &BusManifest, dir: &Path, root: &Path) -> (ScriptEngine, bool) {
-    let (mut engine, _) =
-        load_vehicle_scripts(bus, |rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)));
+    let (mut engine, _) = load_vehicle_scripts(
+        &opts_importer::bus::vehicle_input_from_manifest(bus),
+        |rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)),
+    );
     let ai = has_ai_frame(bus, dir, root);
     engine.set("AI", 1.0);
     engine.set("AI_Engine", 1.0);

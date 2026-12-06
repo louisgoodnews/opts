@@ -4,10 +4,7 @@
 
 use std::path::PathBuf;
 
-use opts_core::formats::constfile::ConstFile;
-use opts_core::formats::scenery::SceneryObject;
-use opts_core::formats::text::decode_bytes;
-use opts_core::formats::varlist::VarList;
+use opts_importer::script::{constfile_data, script_text, varlist_names};
 
 use super::compiler::{Compiler, Diagnostic, Severity};
 use super::ScriptEngine;
@@ -69,7 +66,7 @@ pub fn load_script_files(
     let mut compiler = Compiler::new();
     for rel in files.scripts {
         if let Some((name, bytes)) = read(rel, &mut diags) {
-            compiler.add_source(&name, &decode_bytes(&bytes));
+            compiler.add_source(&name, &script_text(&bytes));
         }
     }
     let (program, compile_diags) = compiler.finish();
@@ -77,20 +74,20 @@ pub fn load_script_files(
     let mut engine = ScriptEngine::new(program);
     for rel in files.varnamelists {
         if let Some((_, bytes)) = read(rel, &mut diags) {
-            engine.declare_variables(&VarList::parse(&bytes).names, false);
+            engine.declare_variables(&varlist_names(&bytes), false);
         }
     }
     let mut string_names = Vec::new();
     for rel in files.stringvarnamelists {
         if let Some((_, bytes)) = read(rel, &mut diags) {
-            let names = VarList::parse(&bytes).names;
+            let names = varlist_names(&bytes);
             engine.declare_variables(&names, true);
             string_names.extend(names);
         }
     }
     for rel in files.constfiles {
         if let Some((name, bytes)) = read(rel, &mut diags) {
-            let file = ConstFile::parse(&bytes);
+            let file = constfile_data(&bytes);
             diags.extend(file.warnings.iter().map(|w| warning(&name, w.clone())));
             engine.add_constfile(&file);
         }
@@ -108,21 +105,14 @@ pub fn load_script_files(
     (engine, diags, string_names)
 }
 
-/// Loads the scripts of a scenery object (`docs/src/architecture/scenery-runtime.md`). `resolve`
-/// maps a path as written in the `.sco` (relative to its folder, `..` allowed) to a file.
+/// Loads the scripts of a scenery object (`docs/src/architecture/scenery-runtime.md`) from its
+/// file lists, as the `.sco` writes them. `resolve` maps a path as written in the `.sco` (relative
+/// to its folder, `..` allowed) to a file.
 pub fn load_scenery_scripts(
-    sco: &SceneryObject,
+    files: ScriptFiles<'_>,
     resolve: impl FnMut(&str) -> Option<PathBuf>,
 ) -> SceneryScriptSet {
-    let (engine, diagnostics, string_names) = load_script_files(
-        ScriptFiles {
-            scripts: &sco.scripts,
-            varnamelists: &sco.varnamelists,
-            stringvarnamelists: &sco.stringvarnamelists,
-            constfiles: &sco.constfiles,
-        },
-        resolve,
-    );
+    let (engine, diagnostics, string_names) = load_script_files(files, resolve);
     SceneryScriptSet {
         engine,
         diagnostics,
