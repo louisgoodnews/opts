@@ -18,6 +18,7 @@ fn a_scenery_object_yields_its_name_meshes_and_material_textures() {
             light_map: Some("lm.bmp".into()),
             night_map: Some("nm.bmp".into()),
             env_map_texture: Some("env.bmp".into()),
+            env_map_factor: Some(0.5),
             ..Default::default()
         }]
     );
@@ -90,26 +91,4 @@ fn an_object_without_a_name_has_no_friendly_name() {
     let r = scenery_from_bytes(b"[mesh]\na.o3d\n").unwrap();
     assert_eq!(r.friendly_name, None);
     assert_eq!(r.meshes[0].materials, Vec::new());
-}
-
-#[test]
-fn the_material_and_car_park_fields_are_copied_from_the_parser() {
-    let text = "[mesh]\nbank.o3d\n[matl]\nwood.bmp\n3\n[matl_alpha]\n2\n[matl_lightmap]\nlm.bmp\nlamp_var\n\
-        [matl_transmap]\n[usetexttexture]\n4\n[model]\nmodels/bus.cfg\n[carpark_p]\n";
-    let sco = SceneryObject::parse(text.as_bytes()).unwrap();
-    let r = scenery_from_bytes(text.as_bytes()).unwrap();
-    let (got, want) = (&r.meshes[0].materials[0], &sco.meshes[0].materials[0]);
-    assert_eq!(got.material_index, want.material_index);
-    assert_eq!(got.alpha_mode, want.alpha_mode);
-    assert_eq!(got.light_map_variable, want.light_map_variable);
-    assert_eq!(got.trans_map, want.trans_map);
-    assert_eq!(got.text_texture, want.text_texture);
-    assert_eq!(got.alpha_mode, Some(2));
-    assert_eq!(got.light_map_variable.as_deref(), Some("lamp_var"));
-    assert!(got.trans_map);
-    assert_eq!(got.text_texture, Some(4));
-    assert_eq!(r.model_cfg, sco.model_cfg);
-    assert_eq!(r.model_cfg.as_deref(), Some("models/bus.cfg"));
-    assert_eq!(r.carpark_p, sco.carpark_p);
-    assert!(r.carpark_p);
 }

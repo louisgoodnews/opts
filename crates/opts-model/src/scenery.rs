@@ -5,7 +5,7 @@ use crate::model_cfg::{MeshVisibilityRecord, ModelAnimRecord};
 use crate::scenery_light::SceneryLightRecord;
 
 /// One material of a mesh and the textures it names.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct MaterialRef {
     /// Diffuse texture file name (may be empty).
     pub texture: String,
@@ -25,6 +25,20 @@ pub struct MaterialRef {
     pub trans_map: bool,
     /// Text texture index of the material, when set.
     pub text_texture: Option<usize>,
+    /// Environment map factor (the number after the environment map texture), when set.
+    pub env_map_factor: Option<f32>,
+    /// Whether the environment map is also a mask.
+    pub env_map_mask: bool,
+    /// Whether the material does not write depth.
+    pub no_z_write: bool,
+    /// Whether the material does not test depth.
+    pub no_z_check: bool,
+    /// Free texture file name, when set.
+    pub free_tex: Option<String>,
+    /// Texture change `(variable, slot, texture)`, when set.
+    pub matl_change: Option<(String, usize, String)>,
+    /// Alpha scale variable, when set.
+    pub alpha_scale: Option<String>,
 }
 
 /// One `[maplight]` of a scenery object: a point light of the map at a position in object-local

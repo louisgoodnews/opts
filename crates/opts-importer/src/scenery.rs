@@ -93,8 +93,17 @@ fn material_ref(m: &ScoMaterial) -> MaterialRef {
         light_map_variable: m.light_map_variable.clone(),
         trans_map: m.trans_map,
         text_texture: m.text_texture,
+        env_map_factor: m.env_map.as_ref().map(|(_, factor)| *factor),
+        env_map_mask: m.env_map_mask,
+        no_z_write: m.no_z_write,
+        no_z_check: m.no_z_check,
+        free_tex: m.free_tex.clone(),
+        matl_change: m.matl_change.clone(),
+        alpha_scale: m.alpha_scale.clone(),
     }
 }
 
+#[cfg(test)]
+mod material_tests;
 #[cfg(test)]
 mod tests;
