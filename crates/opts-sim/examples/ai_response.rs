@@ -1,6 +1,10 @@
 //! Measures the AI response (torque over speed, brake force) of the script of every vehicle of
 //! the map AI lists and compares it with the shared car script's law:
 //! `ai_response <OMSI dir>` (`SHOW=1` lists the vehicles whose script deviates from the law).
+//!
+//! The vehicle set comes from the importer's `ailist_vehicles`, which takes every `.bus` or `.ovh`
+//! line of `ailists.cfg`, so depot and legacy-table lines count too, not only the `aigroup`
+//! entries the old reader kept. The wider set was accepted by the owner (M-0178 S5).
 use std::path::{Path, PathBuf};
 
 #[path = "ai_response/lookup.rs"]
