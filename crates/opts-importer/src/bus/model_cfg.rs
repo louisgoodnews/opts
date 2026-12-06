@@ -3,8 +3,9 @@
 //! The caller reads the file and passes its bytes (or an already parsed model). The bus record
 //! never reads `model.cfg` itself: a manifest only names it (R1).
 
+use opts_model::model_cfg::ModelAnimRecord;
 use opts_model::ModelConfigRecord;
-use opts_omsi::formats::vehicles::model::ModelConfig;
+use opts_omsi::formats::vehicles::model::{ModelAnim, ModelConfig};
 
 use crate::ScanError;
 
@@ -48,4 +49,11 @@ pub fn model_config_from_model(m: &ModelConfig) -> ModelConfigRecord {
         unknown_fields: m.unknown_fields.clone(),
         texchanges: m.texchanges.clone(),
     }
+}
+
+/// The record of one `[newanim]` block of a parsed model, copied field by field (the scenery
+/// meshes still hold the parser's animations until S4).
+#[must_use]
+pub fn anim_from_model(a: &ModelAnim) -> ModelAnimRecord {
+    anim::anim(a)
 }
