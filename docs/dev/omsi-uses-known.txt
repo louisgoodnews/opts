@@ -4,6 +4,6 @@ opts-bevy 149
 opts-car-following 0
 opts-catalogue 0
 opts-gui 0
-opts-sim 25
+opts-sim 0
 opts-traffic 0
 opts-traffic-lanes 0
