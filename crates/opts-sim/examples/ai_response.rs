@@ -7,8 +7,7 @@ use std::path::{Path, PathBuf};
 mod lookup;
 use lookup::{engine_const, find_ci};
 
-use opts_core::formats::map::AiLists;
-use opts_core::formats::vehicles::BusManifest;
+use opts_model::VehicleInput;
 use opts_sim::script::{load_vehicle_scripts, measure_ai_response};
 
 #[path = "ai_response/agreement.rs"]
@@ -21,7 +20,7 @@ use agreement::{check_agreement, Counts, TOLERANCE};
 
 fn evaluate_vehicle(
     vehicle_name: &str,
-    bus: &BusManifest,
+    bus: &VehicleInput,
     path: &Path,
     root: &Path,
     show: bool,
@@ -33,10 +32,8 @@ fn evaluate_vehicle(
         return;
     }
     let dir = path.parent().unwrap_or(root).to_path_buf();
-    let (mut engine, _) = load_vehicle_scripts(
-        &opts_importer::bus::vehicle_input_from_manifest(bus),
-        |rel| find_ci(&dir, rel).or_else(|| find_ci(root, rel)),
-    );
+    let (mut engine, _) =
+        load_vehicle_scripts(bus, |rel| find_ci(&dir, rel).or_else(|| find_ci(root, rel)));
     let r = fed::response(
         &mut engine,
         agreement::has_ai_frame(bus, &dir, root),
@@ -112,21 +109,20 @@ fn main() {
         let Ok(bytes) = std::fs::read(map.path().join("ailists.cfg")) else {
             continue;
         };
-        for group in AiLists::parse(&bytes).groups {
-            for entry in group.entries {
-                let lower = entry.vehicle.to_lowercase();
-                if !(lower.ends_with(".bus") || lower.ends_with(".ovh")) || !seen.insert(lower) {
-                    continue;
-                }
-                let Some(path) = find_ci(&root, &entry.vehicle) else {
-                    continue;
-                };
-                let Ok(bus) = std::fs::read(&path).map(|b| BusManifest::parse_bytes(&b)) else {
-                    continue;
-                };
-                let Ok(bus) = bus else { continue };
-                evaluate_vehicle(&entry.vehicle, &bus, &path, &root, show, &mut counts);
+        for vehicle in opts_importer::map::ailist_vehicles(&bytes) {
+            if !seen.insert(vehicle.to_lowercase()) {
+                continue;
             }
+            let Some(path) = find_ci(&root, &vehicle) else {
+                continue;
+            };
+            let Ok(vehicle_bytes) = std::fs::read(&path) else {
+                continue;
+            };
+            let Ok(bus) = opts_importer::bus::vehicle_input_from_bytes(&vehicle_bytes) else {
+                continue;
+            };
+            evaluate_vehicle(&vehicle, &bus, &path, &root, show, &mut counts);
         }
     }
     println!(

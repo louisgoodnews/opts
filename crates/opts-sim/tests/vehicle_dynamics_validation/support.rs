@@ -1,8 +1,7 @@
 //! Shared fixtures of the M-0073 validation: the two-axle file, the articulated bus and the runs.
 
 use glam::Vec2;
-use opts_core::formats::vehicles::bus::BusManifest;
-use opts_importer::bus::vehicle_input_from_manifest;
+use opts_importer::bus::vehicle_input_from_text;
 use opts_model::VehicleInput;
 use opts_sim::vehicle::inputs::GearPosition;
 use opts_sim::{UnitLoad, VehicleSimulation};
@@ -19,7 +18,7 @@ pub(super) fn file(mass_t: f32, cg: f32, half: f32, rated_kn: f32) -> VehicleInp
          [newachse]\nachse_long\n-{half}\nachse_raddurchmesser\n0.7\nachse_feder\n150\n\
          achse_maxforce\n{rated_kn}\nachse_daempfer\n12\nachse_antrieb\n1\n"
     );
-    vehicle_input_from_manifest(&BusManifest::parse(&text).expect("parses"))
+    vehicle_input_from_text(&text).expect("parses")
 }
 
 pub(super) fn at_speed(mut sim: VehicleSimulation, v: f32) -> VehicleSimulation {

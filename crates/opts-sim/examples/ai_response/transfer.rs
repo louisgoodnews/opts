@@ -7,7 +7,7 @@ use std::path::Path;
 use super::agreement::{
     has_ai_frame, FRAME_S, LIMIT_S, REF_MASS_KG, REF_RADIUS_M, TARGET_MS, TOLERANCE, WARM_UP_FRAMES,
 };
-use super::BusManifest;
+use super::VehicleInput;
 use opts_kinematic::{run_up_with, DriveCurve};
 use opts_sim::script::{load_vehicle_scripts, AiResponse, ScriptEngine};
 
@@ -30,11 +30,9 @@ pub fn write_fallback(counts: &super::Counts) {
 const OTHER_MASS_KG: f32 = 8_000.0;
 
 /// The vehicle's script engine after its standstill warm-up, with the AI flag it needs.
-fn warmed(bus: &BusManifest, dir: &Path, root: &Path) -> (ScriptEngine, bool) {
-    let (mut engine, _) = load_vehicle_scripts(
-        &opts_importer::bus::vehicle_input_from_manifest(bus),
-        |rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)),
-    );
+fn warmed(bus: &VehicleInput, dir: &Path, root: &Path) -> (ScriptEngine, bool) {
+    let (mut engine, _) =
+        load_vehicle_scripts(bus, |rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)));
     let ai = has_ai_frame(bus, dir, root);
     engine.set("AI", 1.0);
     engine.set("AI_Engine", 1.0);
@@ -56,7 +54,7 @@ fn drive(engine: &mut ScriptEngine, kmh: f32, dt: f32, ai: bool) -> f32 {
 }
 
 /// The torque (km/h, N·m) of every frame of a run-up from rest at `mass_kg`, as the script gives it.
-fn path(bus: &BusManifest, dir: &Path, root: &Path, mass_kg: f32) -> Vec<(f32, f32)> {
+fn path(bus: &VehicleInput, dir: &Path, root: &Path, mass_kg: f32) -> Vec<(f32, f32)> {
     let (mut engine, ai) = warmed(bus, dir, root);
     let (mut v, mut t, mut pts) = (0.0_f32, 0.0_f32, Vec::new());
     while t < LIMIT_S {
@@ -74,7 +72,7 @@ fn path(bus: &BusManifest, dir: &Path, root: &Path, mass_kg: f32) -> Vec<(f32, f
 /// Whether the path and the sampled table agree with the script at `OTHER_MASS_KG`; `None` when
 /// both the script and the model stall.
 pub fn transfer_check(
-    bus: &BusManifest,
+    bus: &VehicleInput,
     dir: &Path,
     root: &Path,
     r: &AiResponse,

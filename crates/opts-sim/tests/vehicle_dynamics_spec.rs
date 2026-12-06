@@ -3,8 +3,7 @@
 //! scenario, and a vehicle that states nothing keeps the defaults.
 
 use glam::Vec2;
-use opts_core::formats::vehicles::bus::BusManifest;
-use opts_importer::bus::vehicle_input_from_manifest;
+use opts_importer::bus::vehicle_input_from_text;
 use opts_model::VehicleInput;
 use opts_sim::vehicle::spec::{Source, DEFAULT_CG_HEIGHT_M};
 use opts_sim::VehicleSimulation;
@@ -18,7 +17,7 @@ fn vehicle(mass_t: f32, cg: f32, roll_n: f32) -> VehicleInput {
          [newachse]\nachse_long\n-3.0\nachse_raddurchmesser\n0.9\nachse_feder\n250\n\
          achse_maxforce\n100\nachse_daempfer\n20\nachse_antrieb\n1\n"
     );
-    vehicle_input_from_manifest(&BusManifest::parse(&text).expect("parses"))
+    vehicle_input_from_text(&text).expect("parses")
 }
 
 /// Distance (m) coasted in 20 s from 15 m/s with no driver input.
@@ -69,9 +68,7 @@ fn the_stated_centre_of_gravity_decides_the_load_transfer_in_braking() {
 
 #[test]
 fn a_vehicle_that_states_nothing_keeps_the_generic_bus() {
-    let m = vehicle_input_from_manifest(
-        &BusManifest::parse("[friendlyname]\nA\nB\nC\n").expect("parses"),
-    );
+    let m = vehicle_input_from_text("[friendlyname]\nA\nB\nC\n").expect("parses");
     let sim = VehicleSimulation::from_input(&m);
     assert_eq!(sim.spec.cg_height_m.source, Source::Default);
     assert_eq!(sim.suspension.cg_height_m, DEFAULT_CG_HEIGHT_M);

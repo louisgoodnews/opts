@@ -4,7 +4,6 @@ use super::*;
 
 #[test]
 fn vehicle_loader_reads_scripts_varlists_and_constfiles() {
-    use opts_core::formats::vehicles::BusManifest;
     use opts_sim::script::load_vehicle_scripts;
 
     let dir = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
@@ -17,17 +16,14 @@ fn vehicle_loader_reads_scripts_varlists_and_constfiles() {
     .expect("write");
     std::fs::write(dir.join("v.txt"), "in\nout\n").expect("write");
     std::fs::write(dir.join("c.txt"), "prose\n[const]\nk\n3\n").expect("write");
-    let bus = BusManifest::parse(
+    let bus = opts_importer::bus::vehicle_input_from_text(
         "[varnamelist]\n1\nv.txt\n[script]\n2\nmain.osc\nmissing.osc\n[constfile]\n1\nc.txt\n",
     )
     .expect("bus");
-    let (mut e, diags) = load_vehicle_scripts(
-        &opts_importer::bus::vehicle_input_from_manifest(&bus),
-        |rel| {
-            let p = dir.join(rel);
-            p.exists().then_some(p)
-        },
-    );
+    let (mut e, diags) = load_vehicle_scripts(&bus, |rel| {
+        let p = dir.join(rel);
+        p.exists().then_some(p)
+    });
     assert_eq!(
         diags
             .iter()

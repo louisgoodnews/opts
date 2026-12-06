@@ -2,7 +2,6 @@
 use std::path::Path;
 use std::time::Instant;
 
-use opts_core::formats::text::decode_bytes;
 use opts_sim::script::{Compiler, ScriptEngine};
 
 fn main() {
@@ -22,7 +21,7 @@ fn main() {
     for f in &files {
         c.add_source(
             &f.to_string_lossy(),
-            &decode_bytes(&std::fs::read(f).expect("read")),
+            &opts_importer::script::script_text(&std::fs::read(f).expect("read")),
         );
     }
     let (program, diags) = c.finish();

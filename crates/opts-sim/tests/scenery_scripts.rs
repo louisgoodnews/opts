@@ -3,11 +3,12 @@
 
 use std::path::{Path, PathBuf};
 
-use opts_core::formats::scenery::SceneryObject;
+use opts_importer::scenery::scenery_from_bytes;
+use opts_model::SceneryRecord;
 use opts_sim::script::{load_scenery_scripts, ScriptFiles, Severity};
 
 /// The script file lists of a `.sco`, as the loader takes them.
-fn script_files(sco: &SceneryObject) -> ScriptFiles<'_> {
+fn script_files(sco: &SceneryRecord) -> ScriptFiles<'_> {
     ScriptFiles {
         scripts: &sco.scripts,
         varnamelists: &sco.varnamelists,
@@ -67,7 +68,7 @@ fn resolver(dir: &Path) -> impl FnMut(&str) -> Option<PathBuf> + '_ {
 #[test]
 fn a_scenery_script_switches_on_time_and_animates_on_a_variable() {
     let dir = fixture_dir("time");
-    let sco = SceneryObject::from_text(SCO).expect("sco parses");
+    let sco = scenery_from_bytes(SCO.as_bytes()).expect("sco parses");
     let set = load_scenery_scripts(script_files(&sco), resolver(&dir));
     assert!(
         set.diagnostics
@@ -93,7 +94,7 @@ fn a_scenery_script_switches_on_time_and_animates_on_a_variable() {
 #[test]
 fn forked_engines_share_the_program_but_not_the_variables() {
     let dir = fixture_dir("fork");
-    let sco = SceneryObject::from_text(SCO).expect("sco parses");
+    let sco = scenery_from_bytes(SCO.as_bytes()).expect("sco parses");
     let template = load_scenery_scripts(script_files(&sco), resolver(&dir)).engine;
     let mut a = template.fork();
     let mut b = template.fork();
@@ -114,7 +115,7 @@ fn forked_engines_share_the_program_but_not_the_variables() {
 
 #[test]
 fn missing_files_are_warnings() {
-    let sco = SceneryObject::from_text(SCO).expect("sco parses");
+    let sco = scenery_from_bytes(SCO.as_bytes()).expect("sco parses");
     let set = load_scenery_scripts(script_files(&sco), |_| None);
     assert_eq!(set.diagnostics.len(), 3, "{:?}", set.diagnostics);
     assert!(set

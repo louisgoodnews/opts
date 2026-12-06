@@ -3,7 +3,6 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-use opts_core::formats::text::decode_bytes;
 use opts_sim::script::{Compiler, Severity};
 
 fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -25,7 +24,7 @@ fn main() {
     let mut kinds: HashMap<String, usize> = HashMap::new();
     let mut samples: Vec<String> = Vec::new();
     for f in &files {
-        let text = decode_bytes(&std::fs::read(f).expect("read"));
+        let text = opts_importer::script::script_text(&std::fs::read(f).expect("read"));
         let mut c = Compiler::new();
         c.add_source(&f.to_string_lossy(), &text);
         let (program, diags) = c.finish();

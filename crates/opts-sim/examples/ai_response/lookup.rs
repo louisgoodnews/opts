@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::BusManifest;
+use super::VehicleInput;
 
 pub fn find_ci(base: &Path, rel: &str) -> Option<PathBuf> {
     let mut cur = base.to_path_buf();
@@ -29,13 +29,13 @@ pub fn find_ci(base: &Path, rel: &str) -> Option<PathBuf> {
 }
 
 /// A scalar constant of a vehicle's constant files.
-pub fn engine_const(bus: &BusManifest, dir: &Path, root: &Path, name: &str) -> Option<f32> {
+pub fn engine_const(bus: &VehicleInput, dir: &Path, root: &Path, name: &str) -> Option<f32> {
     bus.constfiles
         .iter()
         .rev()
         .filter_map(|c| find_ci(dir, c).or_else(|| find_ci(root, c)))
         .filter_map(|p| std::fs::read(p).ok())
-        .map(|b| opts_core::formats::constfile::ConstFile::parse(&b))
+        .map(|b| opts_importer::script::constfile_data(&b))
         .find_map(|f| {
             f.scalars
                 .iter()

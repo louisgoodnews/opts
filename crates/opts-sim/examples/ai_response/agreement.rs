@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use super::BusManifest;
+use super::VehicleInput;
 use opts_kinematic::run_up_with;
 use opts_sim::script::{load_vehicle_scripts, AiResponse, ScriptEngine};
 
@@ -22,7 +22,7 @@ pub const TOLERANCE: f32 = 0.15;
 pub const WARM_UP_FRAMES: usize = 600;
 
 /// Whether the vehicle's scripts have `{frame_ai}` blocks (what `measure_ai_response` checks).
-pub fn has_ai_frame(bus: &BusManifest, dir: &Path, root: &Path) -> bool {
+pub fn has_ai_frame(bus: &VehicleInput, dir: &Path, root: &Path) -> bool {
     bus.scripts
         .iter()
         .filter_map(|rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)))
@@ -36,11 +36,9 @@ pub fn has_ai_frame(bus: &BusManifest, dir: &Path, root: &Path) -> bool {
 
 /// Closed-loop run-up of the vehicle's own script: each frame it gets the current speed and
 /// its `M_Wheel` drives the speed, warmed up at standstill as the measurement is.
-fn scripted_run_up(bus: &BusManifest, dir: &Path, root: &Path) -> Option<(f32, f32)> {
-    let (mut engine, _) = load_vehicle_scripts(
-        &opts_importer::bus::vehicle_input_from_manifest(bus),
-        |rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)),
-    );
+fn scripted_run_up(bus: &VehicleInput, dir: &Path, root: &Path) -> Option<(f32, f32)> {
+    let (mut engine, _) =
+        load_vehicle_scripts(bus, |rel| find_ci(dir, rel).or_else(|| find_ci(root, rel)));
     let ai = has_ai_frame(bus, dir, root);
     engine.set("AI", 1.0);
     engine.set("AI_Engine", 1.0);
@@ -69,7 +67,7 @@ fn scripted_run_up(bus: &BusManifest, dir: &Path, root: &Path) -> Option<(f32, f
 /// Compares the closed-loop time to 50 km/h of the script and of the measured table.
 pub fn check_agreement(
     name: &str,
-    bus: &BusManifest,
+    bus: &VehicleInput,
     dir: &Path,
     root: &Path,
     r: &AiResponse,

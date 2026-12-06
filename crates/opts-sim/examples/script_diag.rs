@@ -2,7 +2,6 @@
 //! `script_diag <OMSI dir> <.bus file> [block name to disassemble]`.
 use std::path::{Path, PathBuf};
 
-use opts_core::formats::vehicles::BusManifest;
 use opts_sim::script::load_vehicle_scripts;
 
 fn find_ci(base: &Path, rel: &str) -> Option<PathBuf> {
@@ -30,11 +29,11 @@ fn main() {
     let root = PathBuf::from(args.next().expect("OMSI directory"));
     let bus_path = PathBuf::from(args.next().expect(".bus file"));
     let block = args.next();
-    let bus = BusManifest::parse_bytes(&std::fs::read(&bus_path).expect("read")).expect("parse");
-    let (mut engine, diags) = load_vehicle_scripts(
-        &opts_importer::bus::vehicle_input_from_manifest(&bus),
-        |rel| find_ci(bus_path.parent().expect("dir"), rel).or_else(|| find_ci(&root, rel)),
-    );
+    let bytes = std::fs::read(&bus_path).expect("read");
+    let bus = opts_importer::bus::vehicle_input_from_bytes(&bytes).expect("parse");
+    let (mut engine, diags) = load_vehicle_scripts(&bus, |rel| {
+        find_ci(bus_path.parent().expect("dir"), rel).or_else(|| find_ci(&root, rel))
+    });
     for d in &diags {
         println!("load: {:?} {}:{} {}", d.severity, d.file, d.line, d.message);
     }
