@@ -56,7 +56,7 @@ pub(super) fn attach_meshes(
     commands: &mut Commands,
     (meshes, materials, images, glass): MeshAssets,
     (seg, owner): (Entity, Entity),
-    lod0: &opts_core::formats::vehicles::model::ModelLod,
+    lod0: &opts_model::model_cfg::ModelLodRecord,
     (cfg, model, dir): (&Path, &ModelConfig, &Path),
 ) -> (usize, usize) {
     let model_dir = crate::mesh_dir::model_mesh_dir(

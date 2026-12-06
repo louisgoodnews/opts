@@ -86,7 +86,7 @@ pub(in crate::tile) fn spawn_vehicle_model(
                 glass.as_deref_mut(),
             ),
             root,
-            lod,
+            &opts_importer::bus::model_cfg::lod_from_model(lod),
             &model_dir,
             &tex_dirs,
         );

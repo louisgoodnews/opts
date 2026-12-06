@@ -10,7 +10,7 @@ use opts_bevy::bevy::math::{DVec3, Vec3};
 /// last joint of the skin.
 pub(in super::super) struct SkinBinding {
     pub(in super::super) entities: Vec<Entity>,
-    pub(in super::super) bones: Vec<opts_core::formats::vehicles::model::MeshBone>,
+    pub(in super::super) bones: Vec<opts_model::model_cfg::MeshBoneRecord>,
     pub(in super::super) run: Vec<Entity>,
     pub(in super::super) frame: Entity,
     pub(in super::super) trailer: Option<Vec3>,
@@ -19,9 +19,7 @@ pub(in super::super) struct SkinBinding {
 /// The number of joints a skin's bones number: one more than the highest `[setbone]` index.
 /// Joint `joint_slots` is the extra joint that stays on the vehicle (bones the file does not
 /// list), and the trailer-front joint of a bellow, when there is one, comes after it.
-pub(in super::super) fn joint_slots(
-    bones: &[opts_core::formats::vehicles::model::MeshBone],
-) -> usize {
+pub(in super::super) fn joint_slots(bones: &[opts_model::model_cfg::MeshBoneRecord]) -> usize {
     bones
         .iter()
         .map(|b| usize::try_from(b.index).map_or(0, |i| i + 1))
@@ -35,7 +33,7 @@ pub(in super::super) fn joint_slots(
 fn assign_joints(
     root: Entity,
     dummies: &[(String, Entity)],
-    (bones, run): (&[opts_core::formats::vehicles::model::MeshBone], &[Entity]),
+    (bones, run): (&[opts_model::model_cfg::MeshBoneRecord], &[Entity]),
     n: usize,
 ) -> Vec<Entity> {
     let run_stems: Vec<(&String, Entity)> = dummies

@@ -4,7 +4,7 @@ use std::path::PathBuf;
 
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::TextureOverride;
-use opts_core::formats::vehicles::model::ModelMesh;
+use opts_model::model_cfg::ModelMeshRecord;
 
 use crate::vehicle_script_texture::{bright_colour, VehicleScriptTexture};
 use crate::vehicle_text::VehicleTextTexture;
@@ -60,7 +60,7 @@ pub(crate) type TextImageMap = std::collections::HashMap<(usize, bool), Handle<I
 
 pub(crate) fn build_overrides(
     (job, commands, images): (&WorldLoadJob, &mut Commands, &mut Assets<Image>),
-    (mesh_def, owner, root): (&ModelMesh, Entity, Entity),
+    (mesh_def, owner, root): (&ModelMeshRecord, Entity, Entity),
     tex_dirs: &[PathBuf],
     (text_images, script_images): (&mut TextImageMap, &mut ImageMap),
 ) -> Vec<TextureOverride> {

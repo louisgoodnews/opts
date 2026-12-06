@@ -70,7 +70,7 @@ pub(crate) fn load_segment_meshes(
     commands: &mut Commands,
     stores: crate::stores::SegmentStores<'_>,
     root: Entity,
-    lod0: &opts_core::formats::vehicles::model::ModelLod,
+    lod0: &opts_model::model_cfg::ModelLodRecord,
     model_dir: &Path,
     tex_dirs: &[PathBuf],
 ) -> (usize, usize, Vec3, Vec3) {
@@ -92,7 +92,7 @@ pub(crate) fn load_segment_meshes_for(
     commands: &mut Commands,
     (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
     (root, owner): (Entity, Entity),
-    lod0: &opts_core::formats::vehicles::model::ModelLod,
+    lod0: &opts_model::model_cfg::ModelLodRecord,
     model_dir: &Path,
     tex_dirs: &[PathBuf],
 ) -> (usize, usize, Vec3, Vec3) {
@@ -114,7 +114,7 @@ pub(crate) fn load_head_segment_meshes(
     commands: &mut Commands,
     stores: crate::stores::SegmentStores<'_>,
     root: Entity,
-    lod0: &opts_core::formats::vehicles::model::ModelLod,
+    lod0: &opts_model::model_cfg::ModelLodRecord,
     (model_dir, tex_dirs): (&Path, &[PathBuf]),
     trailer: Option<TrailerLink>,
 ) -> (usize, usize, Vec3, Vec3) {
@@ -134,7 +134,7 @@ fn load_segment_linked(
     commands: &mut Commands,
     (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
     (root, owner): (Entity, Entity),
-    lod0: &opts_core::formats::vehicles::model::ModelLod,
+    lod0: &opts_model::model_cfg::ModelLodRecord,
     (model_dir, tex_dirs): (&Path, &[PathBuf]),
     trailer: Option<TrailerLink>,
 ) -> (usize, usize, Vec3, Vec3) {

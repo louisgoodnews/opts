@@ -96,7 +96,7 @@ pub(crate) fn build_unit_models(
                 glass.as_deref_mut(),
             ),
             (entity, root),
-            &lod,
+            &opts_importer::bus::model_cfg::lod_from_model(&lod),
             &unit.model_dir.clone(),
             &unit.tex_dirs.clone(),
         );

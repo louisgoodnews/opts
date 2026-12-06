@@ -51,7 +51,7 @@ pub(in super::super) fn build_train(
                 assets.3.as_deref_mut(),
             ),
             root,
-            &u.lod,
+            &opts_importer::bus::model_cfg::lod_from_model(&u.lod),
             &u.model_dir,
             &u.tex_dirs,
         );

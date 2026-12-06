@@ -2,10 +2,10 @@
 
 use super::skins::{forms_cycle, referenced_idents};
 use super::*;
-use opts_core::formats::vehicles::model::ModelConfig;
+use opts_importer::bus::model_cfg::model_config_from_bytes;
 
-fn meshes(text: &str) -> Vec<opts_core::formats::vehicles::model::ModelMesh> {
-    let config = ModelConfig::parse(text).expect("model");
+fn meshes(text: &str) -> Vec<opts_model::model_cfg::ModelMeshRecord> {
+    let config = model_config_from_bytes(text.as_bytes()).expect("model");
     config.lods.into_iter().next().expect("lod").meshes
 }
 

@@ -62,7 +62,8 @@ pub(super) fn spawn_follower(
             return false;
         }
     };
-    let Some(lod0) = model.detail_lod() else {
+    let Some(lod0) = opts_importer::bus::model_cfg::model_config_from_model(&model).detail_lod()
+    else {
         return false;
     };
     set_job_textures(job, &model);

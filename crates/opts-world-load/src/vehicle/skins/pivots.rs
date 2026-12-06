@@ -9,7 +9,7 @@ use super::*;
 pub(in super::super) fn anim_pivots(
     commands: &mut Commands,
     root: Entity,
-    meshes: &[opts_core::formats::vehicles::model::ModelMesh],
+    meshes: &[opts_model::model_cfg::ModelMeshRecord],
 ) -> std::collections::HashMap<String, Entity> {
     let wanted = referenced_idents(meshes);
     let mut pivots = std::collections::HashMap::new();
@@ -30,7 +30,7 @@ pub(in super::super) fn anim_pivots(
 /// The lower-case `[mesh_ident]`s that are declared by a mesh and named by another mesh's
 /// `[animparent]`.
 pub(in super::super) fn referenced_idents(
-    meshes: &[opts_core::formats::vehicles::model::ModelMesh],
+    meshes: &[opts_model::model_cfg::ModelMeshRecord],
 ) -> std::collections::BTreeSet<String> {
     let declared: std::collections::BTreeSet<String> = meshes
         .iter()
@@ -48,7 +48,7 @@ pub(in super::super) fn referenced_idents(
 /// Whether hanging a mesh named `ident` below `parent` closes a loop of `[animparent]`s (the
 /// mesh itself, or a chain of parents that leads back to it).
 pub(in super::super) fn forms_cycle(
-    meshes: &[opts_core::formats::vehicles::model::ModelMesh],
+    meshes: &[opts_model::model_cfg::ModelMeshRecord],
     ident: Option<&str>,
     parent: Option<&str>,
 ) -> bool {
@@ -85,7 +85,7 @@ pub(in super::super) fn mesh_pivot(
     job: &WorldLoadJob,
     rel: &str,
     model_dir: &Path,
-    mesh_def: &opts_core::formats::vehicles::model::ModelMesh,
+    mesh_def: &opts_model::model_cfg::ModelMeshRecord,
 ) -> Option<opts_bevy::MeshPivot> {
     if !mesh_def.anims.iter().any(|a| a.origin_from_mesh) {
         return None;

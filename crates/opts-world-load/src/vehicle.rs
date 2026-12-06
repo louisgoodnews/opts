@@ -66,12 +66,14 @@ pub fn load_player_vehicle(
 ) -> Result<SpawnedVehicle, String> {
     let (bus_path, manifest, cfg_path, model) = read_vehicle_files(job)?;
     let bus_dir = bus_path.parent().map(Path::to_path_buf).unwrap_or_default();
-    let detail = model.detail_lod().ok_or("model config has no meshes")?;
+    let model_record = opts_importer::bus::model_cfg::model_config_from_model(&model);
+    let detail = model_record
+        .detail_lod()
+        .ok_or("model config has no meshes")?;
     let lod0 = &detail;
     set_texture_defs(job, &model);
     tracing::info!(path = %cfg_path.display(), lods = model.lods.len(), meshes = lod0.meshes.len(), "vehicle model config parsed");
 
-    let model_record = opts_importer::bus::model_cfg::model_config_from_model(&model);
     let model_dir =
         super::mesh_dir::model_mesh_dir(&job.install, &bus_dir, &cfg_path, &model_record);
     let tex_dirs = opts_repaints::texture_dirs(&bus_dir, &model_dir);

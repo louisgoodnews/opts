@@ -8,7 +8,7 @@ use super::*;
 pub(in super::super) fn pick_run(
     runs: &[(String, Vec<Entity>)],
     last_run: Option<usize>,
-    bones: &[opts_core::formats::vehicles::model::MeshBone],
+    bones: &[opts_model::model_cfg::MeshBoneRecord],
 ) -> Vec<Entity> {
     let need = bones
         .iter()
@@ -65,9 +65,9 @@ pub(in super::super) fn joints_in_frame(
 /// file stems differ only in their last letter or digit and whose animations are driven by
 /// `articulation_*` variables (the bones of a bellows in the order of their `[setbone]` index).
 pub(in super::super) fn articulation_runs(
-    meshes: &[opts_core::formats::vehicles::model::ModelMesh],
+    meshes: &[opts_model::model_cfg::ModelMeshRecord],
 ) -> Vec<bool> {
-    let key = |m: &opts_core::formats::vehicles::model::ModelMesh| -> Option<String> {
+    let key = |m: &opts_model::model_cfg::ModelMeshRecord| -> Option<String> {
         let driven = m.anims.iter().any(|a| {
             a.driver_variable()
                 .is_some_and(|v| v.to_ascii_lowercase().starts_with("articulation_"))

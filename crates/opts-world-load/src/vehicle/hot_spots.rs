@@ -12,12 +12,12 @@
 //! A corpus scan of the installed models finds 2,839 such children in 197 model files: hinged and
 //! sliding windows, the Munich Lion's City door flaps, an O550 speedometer needle.
 
-use opts_core::formats::vehicles::model::ModelMesh;
+use opts_model::model_cfg::ModelMeshRecord;
 
 /// The trigger a click on `meshes[index]` raises: its own `[mouseevent]`, else the one of the
 /// nearest `[animparent]` ancestor with a `[mouseevent]` when that ancestor is animated by the
 /// trigger's variable (see the module documentation).
-pub(super) fn hot_spot_of(meshes: &[ModelMesh], index: usize) -> Option<&str> {
+pub(super) fn hot_spot_of(meshes: &[ModelMeshRecord], index: usize) -> Option<&str> {
     let mesh = meshes.get(index)?;
     if let Some(own) = event(mesh) {
         return Some(own);
@@ -43,7 +43,7 @@ pub(super) fn hot_spot_of(meshes: &[ModelMesh], index: usize) -> Option<&str> {
 }
 
 /// A mesh's own `[mouseevent]`, trimmed; `None` when it has none or it is blank.
-fn event(mesh: &ModelMesh) -> Option<&str> {
+fn event(mesh: &ModelMeshRecord) -> Option<&str> {
     mesh.mouseevent
         .as_deref()
         .map(str::trim)
@@ -53,10 +53,10 @@ fn event(mesh: &ModelMesh) -> Option<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opts_core::formats::vehicles::model::ModelConfig;
+    use opts_importer::bus::model_cfg::model_config_from_bytes;
 
-    fn meshes(text: &str) -> Vec<ModelMesh> {
-        let config = ModelConfig::parse(text).expect("model");
+    fn meshes(text: &str) -> Vec<ModelMeshRecord> {
+        let config = model_config_from_bytes(text.as_bytes()).expect("model");
         config.lods.into_iter().next().expect("lod").meshes
     }
 

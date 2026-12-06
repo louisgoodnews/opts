@@ -5,7 +5,7 @@ use super::super::skins::{
 };
 use super::*;
 
-pub(super) type ModelMeshDef = opts_core::formats::vehicles::model::ModelMesh;
+pub(super) type ModelMeshDef = opts_model::model_cfg::ModelMeshRecord;
 
 /// The asset stores the meshes of a segment are built into.
 pub(in super::super) struct SegmentAssets<'a> {
@@ -27,7 +27,7 @@ pub(super) struct LoadedMesh {
 pub(in super::super) struct SegmentState<'a> {
     pub(super) root: Entity,
     pub(super) owner: Entity,
-    pub(super) lod0: &'a opts_core::formats::vehicles::model::ModelLod,
+    pub(super) lod0: &'a opts_model::model_cfg::ModelLodRecord,
     pub(super) model_dir: &'a Path,
     pub(super) tex_dirs: &'a [PathBuf],
     // The OMSI install root the free textures' references resolve below; set by the caller.
@@ -81,7 +81,7 @@ impl<'a> SegmentState<'a> {
     pub(in super::super) fn new(
         commands: &mut Commands,
         (root, owner): (Entity, Entity),
-        lod0: &'a opts_core::formats::vehicles::model::ModelLod,
+        lod0: &'a opts_model::model_cfg::ModelLodRecord,
         (model_dir, tex_dirs): (&'a Path, &'a [PathBuf]),
     ) -> Self {
         let bone_names = lod0
@@ -137,7 +137,7 @@ impl<'a> SegmentState<'a> {
     ) -> Option<opts_bevy::MeshAnimation> {
         opts_bevy::MeshAnimation::from_mesh(
             self.owner,
-            &opts_importer::bus::model_cfg::mesh_from_model(mesh_def),
+            mesh_def,
             mesh_pivot(job, &mesh_def.path, self.model_dir, mesh_def),
         )
     }

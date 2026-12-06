@@ -7,7 +7,7 @@ use super::*;
 /// the text system draws into.
 pub(super) fn text_image_for(
     (job, commands, images): (&WorldLoadJob, &mut Commands, &mut Assets<Image>),
-    (mesh_def, owner, root): (&ModelMesh, Entity, Entity),
+    (mesh_def, owner, root): (&ModelMeshRecord, Entity, Entity),
     (text_images, (i, clamp)): (&mut super::TextImageMap, (usize, bool)),
 ) -> Option<Handle<Image>> {
     let text_defs = &job.vehicle_text_defs;
@@ -38,8 +38,8 @@ pub(super) fn text_image_for(
 pub(super) fn script_image_for(
     (job, commands, images): (&WorldLoadJob, &mut Commands, &mut Assets<Image>),
     (mesh_def, m, owner, root): (
-        &ModelMesh,
-        &opts_core::formats::vehicles::model::ModelMaterial,
+        &ModelMeshRecord,
+        &opts_model::model_cfg::ModelMaterialRecord,
         Entity,
         Entity,
     ),
