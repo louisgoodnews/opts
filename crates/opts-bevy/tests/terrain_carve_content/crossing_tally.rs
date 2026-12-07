@@ -19,10 +19,14 @@ impl Tally {
         map: &Map,
         key: (i32, i32),
         o: &MapObjectRecord,
-        (meshes, base): (&[opts_core::formats::o3d::O3d], &BaseSurface),
+        (meshes, base): (&[O3dRecord], &BaseSurfaceRecord),
         terrain: &mut HashMap<(i32, i32), Option<TileTerrain>>,
     ) {
-        for f in crossing_ground_faces(meshes, Some(base)) {
+        let faces = crossing_ground_faces_of(meshes, Some(base));
+        for f in faces
+            .into_iter()
+            .map(|f| f.map(bevy::math::Vec3::from_array))
+        {
             let a = 0.5 * (f[1] - f[0]).cross(f[2] - f[0]).length();
             let c = (f[0] + f[1] + f[2]) / 3.0;
             for q in [

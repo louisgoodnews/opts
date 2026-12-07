@@ -9,7 +9,7 @@ use bevy::image::Image;
 use bevy::mesh::Mesh;
 use bevy::pbr::StandardMaterial;
 
-use super::BaseSurface;
+use super::BaseSurfaceRecord;
 use crate::glass::ext::GlassMaterial;
 
 use crate::install::OmsiInstall;
@@ -50,7 +50,7 @@ pub struct ContentCache {
     pub(crate) glass_split: HashMap<bevy::asset::AssetId<Image>, Option<Handle<Image>>>,
     pub(crate) parts: HashMap<(PathBuf, String), Vec<ModelPart>>,
     /// `[crossing_heightdeformation]` base surfaces by file.
-    pub(crate) bases: HashMap<PathBuf, Option<std::sync::Arc<BaseSurface>>>,
+    pub(crate) bases: HashMap<PathBuf, Option<std::sync::Arc<BaseSurfaceRecord>>>,
     /// Shared handles by content (`OPTS_INSTANCING=dedupe`, see [`crate::instancing`]).
     pub pool: crate::instancing::AssetPool,
     /// Static parts of the tile being loaded (`OPTS_INSTANCING=merge`).

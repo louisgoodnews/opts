@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use opts_bevy::bevy::prelude::*;
-use opts_core::formats::scenery::BaseSurface;
+use opts_model::BaseSurfaceRecord;
 
 use super::super::ground_height::GroundIndex;
 use super::super::WorldLoadJob;
@@ -20,7 +20,7 @@ pub(in super::super) fn register_object(
     model_dir: &Path,
     tf: &Transform,
     key: (i32, i32),
-    bend: Option<&(PathBuf, Arc<BaseSurface>)>,
+    bend: Option<&(PathBuf, Arc<BaseSurfaceRecord>)>,
 ) {
     if sco.no_collision || sco.collision_meshes.is_empty() {
         return;

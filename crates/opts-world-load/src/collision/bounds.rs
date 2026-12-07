@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use opts_bevy::bevy::prelude::*;
-use opts_core::formats::scenery::BaseSurface;
+use opts_model::BaseSurfaceRecord;
 
 use super::super::WorldLoadJob;
 use super::mesh_boxes;
@@ -23,7 +23,7 @@ impl WorldLoadJob {
         &mut self,
         model_dir: &Path,
         rel: &str,
-        bend: Option<&(PathBuf, Arc<BaseSurface>)>,
+        bend: Option<&(PathBuf, Arc<BaseSurfaceRecord>)>,
     ) -> Option<Vec<(Vec3, Vec3)>> {
         let path = self.install.find_in(model_dir, rel)?;
         let key = (path.clone(), bend.map(|b| b.0.clone()));

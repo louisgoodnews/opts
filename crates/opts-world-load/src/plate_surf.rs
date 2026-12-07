@@ -40,7 +40,7 @@ pub(super) fn plate_triangles(
     sco: &opts_core::formats::scenery::SceneryObject,
     model_dir: &Path,
     tf: &Transform,
-    bend: Option<&(PathBuf, Arc<opts_core::formats::scenery::BaseSurface>)>,
+    bend: Option<&(PathBuf, Arc<opts_model::BaseSurfaceRecord>)>,
 ) -> Vec<SurfTri> {
     let mut out = Vec::new();
     for mesh in sco.meshes.iter().filter(|m| !m.only_editor) {

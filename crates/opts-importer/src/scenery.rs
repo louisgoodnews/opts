@@ -2,11 +2,14 @@
 //! the catalogue and the importer read (friendly name, meshes, materials, lights, surface flags
 //! and referenced files). The light and base-surface copies are in [`light`] and [`surface`].
 
+mod crossing;
 mod light;
 mod surface;
 
+pub use crossing::{bent_scenery, crossing_ground_faces_of};
 pub use light::light_from_sco;
-pub use surface::base_surface_from_parsed;
+pub(crate) use surface::parsed_base_surface;
+pub use surface::{base_surface_from_parsed, base_surface_from_records};
 
 use opts_model::model_cfg::MeshVisibilityRecord;
 use opts_model::{MapLightRecord, MaterialRef, MeshRef, SceneryRecord};

@@ -10,9 +10,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use opts_bevy::bevy::prelude::*;
-use opts_bevy::{load_decoded_meshes, GroundTriangle};
+use opts_bevy::{load_decoded_records, GroundTriangle};
 use opts_core::formats::map::MapObjectInstance;
-use opts_core::formats::scenery::{crossing_ground_faces, BaseSurface, SceneryObject};
+use opts_core::formats::scenery::SceneryObject;
+use opts_importer::mesh_o3d::bend_record;
+use opts_importer::scenery::{base_surface_from_records, crossing_ground_faces_of};
+use opts_model::BaseSurfaceRecord;
 
 use super::WorldLoadJob;
 
@@ -26,7 +29,7 @@ impl WorldLoadJob {
         &mut self,
         sco_path: &Path,
         sco: &SceneryObject,
-    ) -> Option<(PathBuf, Arc<BaseSurface>)> {
+    ) -> Option<(PathBuf, Arc<BaseSurfaceRecord>)> {
         let file = sco.crossing_deformation.as_deref()?;
         let sco_dir = sco_path.parent()?;
         let model_dir = self
@@ -40,8 +43,8 @@ impl WorldLoadJob {
         if let Some(b) = self.crossing_bases.get(&path) {
             return b.clone().map(|b| (path, b));
         }
-        let base = match load_decoded_meshes(&path) {
-            Ok(m) => Some(Arc::new(BaseSurface::from_meshes(&m))),
+        let base = match load_decoded_records(&path) {
+            Ok(m) => Some(Arc::new(base_surface_from_records(&m))),
             Err(e) => {
                 tracing::error!(at = %opts_bevy::position_tag(), base = %path.display(), "crossing base mesh unreadable ({e}); object drawn flat");
                 None
@@ -73,17 +76,20 @@ impl WorldLoadJob {
                 let Some(p) = self.install.find_in(&model_dir, &m.file) else {
                     continue;
                 };
-                let Ok(mut models) = load_decoded_meshes(&p) else {
+                let Ok(mut models) = load_decoded_records(&p) else {
                     continue;
                 };
                 if let Some((_, b)) = &base {
                     for o in &mut models {
-                        b.bend_mesh(o);
+                        bend_record(b, o);
                     }
                 }
                 meshes.extend(models);
             }
-            crossing_ground_faces(&meshes, base.as_ref().map(|(_, b)| b.as_ref()))
+            crossing_ground_faces_of(&meshes, base.as_ref().map(|(_, b)| b.as_ref()))
+                .into_iter()
+                .map(|f| f.map(Vec3::from_array))
+                .collect()
         } else {
             Vec::new()
         };

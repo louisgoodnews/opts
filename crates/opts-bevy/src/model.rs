@@ -19,10 +19,9 @@ use bevy::pbr::StandardMaterial;
 use bevy::prelude::AlphaMode;
 
 use opts_core::formats::o3d::O3d;
-use opts_core::formats::scenery::BaseSurface;
 use opts_importer::mesh_o3d::{decode_exact_record, parsed_from_record};
 use opts_model::model_cfg::LightMapRecord;
-use opts_model::{MeshVertexLayout, O3dMaterialRecord, O3dRecord};
+use opts_model::{BaseSurfaceRecord, MeshVertexLayout, O3dMaterialRecord, O3dRecord};
 
 use crate::material::o3d_material_to_standard_material;
 
@@ -96,8 +95,7 @@ pub fn load_decoded_records(path: &Path) -> Result<Vec<O3dRecord>, String> {
 }
 
 /// The parser's `.o3d` models of [`load_decoded_records`], for the callers that need the parser's
-/// types: the crossing base surface and its ground faces (`BaseSurface`, `crossing_ground_faces`).
-/// A boundary shim: the models are copied from the records, the values unchanged.
+/// types (`O3d`). A boundary shim: the models are copied from the records, the values unchanged.
 ///
 /// # Errors
 /// The file cannot be read, parsed or decoded.

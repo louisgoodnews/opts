@@ -22,7 +22,7 @@ fn spandau_bent_crossings_lie_on_the_terrain_and_meet_their_arms() {
             };
             tally.placements += 1;
             tally.add_ground(&map, key, o, (&meshes, &base), &mut terrain);
-            tally.add_arms(&mut map, key, o, &sco.bent(&base));
+            tally.add_arms(&mut map, key, o, &bent_scenery(&sco, &base));
         }
     }
     let Tally {

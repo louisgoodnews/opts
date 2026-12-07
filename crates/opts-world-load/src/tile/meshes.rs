@@ -6,10 +6,7 @@ use super::*;
 use opts_bevy::ModelPart;
 use opts_core::formats::scenery::SceneryObject;
 
-pub(super) type CrossingBend = (
-    PathBuf,
-    std::sync::Arc<opts_core::formats::scenery::BaseSurface>,
-);
+pub(super) type CrossingBend = (PathBuf, std::sync::Arc<opts_model::BaseSurfaceRecord>);
 
 mod overrides;
 mod vehicle_model;

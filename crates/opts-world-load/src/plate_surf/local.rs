@@ -15,7 +15,7 @@ pub(super) fn local_triangles(
     mesh: &opts_core::formats::scenery::ScoMesh,
     path: &Path,
     model_dir: &Path,
-    bend: Option<&(PathBuf, Arc<opts_core::formats::scenery::BaseSurface>)>,
+    bend: Option<&(PathBuf, Arc<opts_model::BaseSurfaceRecord>)>,
 ) -> Vec<LocalTri> {
     let object_dir = model_dir
         .parent()

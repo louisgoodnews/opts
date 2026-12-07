@@ -16,12 +16,13 @@ use bevy::math::Vec2;
 use opts_bevy::install::OmsiInstall;
 use opts_bevy::scenery::spline_pose;
 use opts_bevy::{
-    carve_terrain, load_decoded_meshes, spline_ground_triangles, terrain_height, GroundTriangle,
+    carve_terrain, load_decoded_records, spline_ground_triangles, terrain_height, GroundTriangle,
     TileTerrain, CARVE_COVER_M,
 };
 use opts_core::formats::map::MapManifest;
-use opts_core::formats::scenery::{crossing_ground_faces, BaseSurface, SceneryObject};
-use opts_model::{MapObjectRecord, MapTileRecord, SplineRecord};
+use opts_core::formats::scenery::SceneryObject;
+use opts_importer::scenery::{bent_scenery, crossing_ground_faces_of};
+use opts_model::{BaseSurfaceRecord, MapObjectRecord, MapTileRecord, O3dRecord, SplineRecord};
 use opts_types::TileGrid;
 
 #[path = "terrain_carve_content/support.rs"]

@@ -13,7 +13,7 @@ pub(crate) struct O3dPartsArgs<'a> {
     pub overrides: &'a [TextureOverride],
     pub keep_skin: bool,
     pub slots: Option<&'a [(String, u16)]>,
-    pub bend: Option<(&'a Path, &'a BaseSurface)>,
+    pub bend: Option<(&'a Path, &'a BaseSurfaceRecord)>,
 }
 impl ContentLoader<'_> {
     /// Loads and splits an `.o3d` file into one [`ModelPart`] per used material.
@@ -43,7 +43,7 @@ impl ContentLoader<'_> {
         o3d_path: &Path,
         tex_dirs: &[PathBuf],
         overrides: &[TextureOverride],
-        bend: Option<(&Path, &BaseSurface)>,
+        bend: Option<(&Path, &BaseSurfaceRecord)>,
     ) -> Vec<ModelPart> {
         self.o3d_parts_impl(O3dPartsArgs {
             o3d_path,
@@ -57,12 +57,14 @@ impl ContentLoader<'_> {
 
     /// The base surface of a `[crossing_heightdeformation]` mesh file (cached; `None` when the
     /// file cannot be read or decoded).
-    pub fn base_surface(&mut self, path: &Path) -> Option<std::sync::Arc<BaseSurface>> {
+    pub fn base_surface(&mut self, path: &Path) -> Option<std::sync::Arc<BaseSurfaceRecord>> {
         if let Some(b) = self.cache.bases.get(path) {
             return b.clone();
         }
-        let base = match load_decoded_meshes(path) {
-            Ok(models) => Some(std::sync::Arc::new(BaseSurface::from_meshes(&models))),
+        let base = match load_decoded_records(path) {
+            Ok(models) => Some(std::sync::Arc::new(
+                opts_importer::scenery::base_surface_from_records(&models),
+            )),
             Err(e) => {
                 self.fail(format!("crossing base mesh {}: {e}", path.display()));
                 None

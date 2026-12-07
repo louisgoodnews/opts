@@ -121,8 +121,7 @@ pub struct WorldLoadJob {
     /// The session-vehicle layer of `opts-game` the load calls (ISS-064); set by `set_session_ops`.
     pub(super) session_ops: Arc<dyn crate::session_ops::SessionVehicleOps>,
     /// `[crossing_heightdeformation]` base surfaces by file.
-    pub(super) crossing_bases:
-        HashMap<PathBuf, Option<Arc<opts_core::formats::scenery::BaseSurface>>>,
+    pub(super) crossing_bases: HashMap<PathBuf, Option<Arc<opts_model::BaseSurfaceRecord>>>,
     /// Ground faces of crossings and surface objects by `.sco` (mesh axes), for the carve.
     pub(super) ground_faces: HashMap<PathBuf, crossing::ObjectFaces>,
     /// The `[object]`s of tiles read for the carve of their neighbours.

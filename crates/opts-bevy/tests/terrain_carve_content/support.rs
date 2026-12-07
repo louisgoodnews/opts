@@ -3,6 +3,8 @@
 use super::*;
 use opts_importer::map_terrain::terrain_from_bytes;
 use opts_importer::map_tile::map_tile_from_bytes;
+use opts_importer::mesh_o3d::bend_record;
+use opts_importer::scenery::base_surface_from_records;
 use opts_importer::spline::spline_from_bytes;
 
 pub(super) struct Map {
@@ -131,21 +133,22 @@ pub(super) fn bent_meshes(
     map: &Map,
     sco_path: &Path,
     sco: &SceneryObject,
-) -> Option<(Vec<opts_core::formats::o3d::O3d>, BaseSurface)> {
+) -> Option<(Vec<O3dRecord>, BaseSurfaceRecord)> {
     let base_file = sco.crossing_deformation.as_ref()?;
-    let base = BaseSurface::from_meshes(
-        &load_decoded_meshes(&map.model(sco_path, base_file).expect("base mesh")).expect("decodes"),
+    let base = base_surface_from_records(
+        &load_decoded_records(&map.model(sco_path, base_file).expect("base mesh"))
+            .expect("decodes"),
     );
     let mut meshes = Vec::new();
     for m in &sco.meshes {
         let Some(p) = map.model(sco_path, &m.file) else {
             continue;
         };
-        let Ok(mut models) = load_decoded_meshes(&p) else {
+        let Ok(mut models) = load_decoded_records(&p) else {
             continue;
         };
         for o in &mut models {
-            base.bend_mesh(o);
+            bend_record(&base, o);
         }
         meshes.extend(models);
     }

@@ -2,11 +2,11 @@
 //! parser on a copy of the record (M-0177 S9b). The values are the parser's; the copy is exact.
 
 use glam::{Vec2, Vec3};
-use opts_model::O3dRecord;
+use opts_model::{BaseSurfaceRecord, O3dRecord};
 use opts_omsi::formats::o3d::{self, Material, O3d, UnknownChunk, Vertex};
-use opts_omsi::formats::scenery::BaseSurface;
 
 use super::mesh_from_parsed_o3d;
+use crate::scenery::parsed_base_surface;
 
 #[cfg(test)]
 mod tests;
@@ -71,8 +71,8 @@ pub fn decode_exact_record(o: &mut O3dRecord) -> bool {
 
 /// Bends a record over a crossing base, as the parser's `BaseSurface::bend_mesh` bends its model:
 /// the record is copied through the parser's model and back, and its layout is recomputed.
-pub fn bend_record(base: &BaseSurface, o: &mut O3dRecord) {
+pub fn bend_record(base: &BaseSurfaceRecord, o: &mut O3dRecord) {
     let mut parsed = parsed_from_record(o);
-    base.bend_mesh(&mut parsed);
+    parsed_base_surface(base).bend_mesh(&mut parsed);
     *o = mesh_from_parsed_o3d(&parsed);
 }
