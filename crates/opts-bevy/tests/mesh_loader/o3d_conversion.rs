@@ -5,42 +5,37 @@ use super::*;
 #[test]
 fn test_o3d_coordinate_conversion_and_winding() {
     let vertices = vec![
-        Vertex {
-            position: Vec3::new(1.0, 2.0, 3.0),
-            normal: Vec3::new(0.0, 1.0, 0.5),
-            uv: Vec2::new(0.2, 0.8),
+        O3dVertexRecord {
+            position: [1.0, 2.0, 3.0],
+            normal: [0.0, 1.0, 0.5],
+            uv: [0.2, 0.8],
             color: None,
         },
-        Vertex {
-            position: Vec3::new(-1.0, 0.0, 5.0),
-            normal: Vec3::new(1.0, 0.0, -0.5),
-            uv: Vec2::new(0.4, 0.6),
+        O3dVertexRecord {
+            position: [-1.0, 0.0, 5.0],
+            normal: [1.0, 0.0, -0.5],
+            uv: [0.4, 0.6],
             color: None,
         },
-        Vertex {
-            position: Vec3::new(0.0, 3.0, -2.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
-            uv: Vec2::new(0.9, 0.1),
+        O3dVertexRecord {
+            position: [0.0, 3.0, -2.0],
+            normal: [0.0, 0.0, 1.0],
+            uv: [0.9, 0.1],
             color: None,
         },
     ];
 
     let indices = vec![[0, 1, 2]];
 
-    let o3d = O3d {
+    let o3d = O3dRecord {
         version: 1,
-        header_flags: 0,
         vertices,
         indices,
         face_materials: vec![0],
-        materials: Vec::new(),
-        transform: None,
-        unknown_chunks: Vec::new(),
-        encryption_key: None,
-        exact_decoded: false,
+        ..O3dRecord::default()
     };
 
-    let mesh = o3d_to_bevy_mesh(&o3d);
+    let mesh = o3d_record_to_bevy_mesh(&o3d);
 
     // 1. Verify positions: Z negated
     if let Some(VertexAttributeValues::Float32x3(positions)) =

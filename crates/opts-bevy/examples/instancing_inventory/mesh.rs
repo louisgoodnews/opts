@@ -5,6 +5,8 @@ use std::collections::BTreeSet;
 use std::hash::{Hash, Hasher};
 use std::path::Path;
 
+use opts_model::MeshVertexLayout;
+
 /// One material slot of a mesh file that has triangles.
 #[derive(Clone)]
 pub(super) struct Slot {
@@ -37,21 +39,15 @@ pub(super) fn mesh_info(path: &Path) -> Option<MeshInfo> {
     let bytes = std::fs::read(path).ok()?;
     let mut h = DefaultHasher::new();
     bytes.hash(&mut h);
-    let models = opts_bevy::mesh::parse_mesh_file(path, &bytes).ok()?;
+    let models = opts_bevy::mesh::parse_mesh_records(path, &bytes).ok()?;
     let mut slots = Vec::new();
     let (mut triangles, mut vertices) = (0, 0);
     let mut scrambled = false;
     for m in &models {
         triangles += m.indices.len();
         vertices += m.vertices.len();
-        scrambled |= matches!(
-            m.vertex_layout(),
-            opts_core::formats::o3d::VertexLayout::Unreadable
-        );
-        let unreadable = matches!(
-            m.vertex_layout(),
-            opts_core::formats::o3d::VertexLayout::Unreadable
-        );
+        scrambled |= m.vertex_layout == MeshVertexLayout::Unreadable;
+        let unreadable = m.vertex_layout == MeshVertexLayout::Unreadable;
         // Scrambled files: the per-face material ids are not trusted; assume every table entry
         // is used (the decoder of the game recovers the real split).
         let used: BTreeSet<usize> = if unreadable {
@@ -64,7 +60,11 @@ pub(super) fn mesh_info(path: &Path) -> Option<MeshInfo> {
         for s in used {
             let (texture, numbers) = match m.materials.get(s) {
                 Some(mat) => (
-                    mat.primary_texture().map(base_name).unwrap_or_default(),
+                    mat.textures
+                        .first()
+                        .map(String::as_str)
+                        .map(base_name)
+                        .unwrap_or_default(),
                     [
                         q(mat.diffuse[0]),
                         q(mat.diffuse[1]),

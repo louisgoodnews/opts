@@ -5,40 +5,35 @@ use super::*;
 #[test]
 fn test_o3d_vertex_colors() {
     let vertices = vec![
-        Vertex {
-            position: Vec3::new(0.0, 0.0, 0.0),
-            normal: Vec3::Y,
-            uv: Vec2::ZERO,
+        O3dVertexRecord {
+            position: [0.0, 0.0, 0.0],
+            normal: [0.0, 1.0, 0.0],
+            uv: [0.0, 0.0],
             color: Some([255.0, 0.0, 128.0, 255.0]),
         },
-        Vertex {
-            position: Vec3::new(1.0, 0.0, 0.0),
-            normal: Vec3::Y,
-            uv: Vec2::X,
+        O3dVertexRecord {
+            position: [1.0, 0.0, 0.0],
+            normal: [0.0, 1.0, 0.0],
+            uv: [1.0, 0.0],
             color: Some([0.0, 255.0, 0.0, 255.0]),
         },
-        Vertex {
-            position: Vec3::new(0.0, 1.0, 0.0),
-            normal: Vec3::Y,
-            uv: Vec2::Y,
+        O3dVertexRecord {
+            position: [0.0, 1.0, 0.0],
+            normal: [0.0, 1.0, 0.0],
+            uv: [0.0, 1.0],
             color: Some([0.0, 0.0, 255.0, 255.0]),
         },
     ];
 
-    let o3d = O3d {
+    let o3d = O3dRecord {
         version: 1,
-        header_flags: 0,
         vertices,
         indices: vec![[0, 1, 2]],
         face_materials: vec![0],
-        materials: Vec::new(),
-        transform: None,
-        unknown_chunks: Vec::new(),
-        encryption_key: None,
-        exact_decoded: false,
+        ..O3dRecord::default()
     };
 
-    let mesh = o3d_to_bevy_mesh(&o3d);
+    let mesh = o3d_record_to_bevy_mesh(&o3d);
 
     if let Some(VertexAttributeValues::Float32x4(colors)) = mesh.attribute(Mesh::ATTRIBUTE_COLOR) {
         assert_eq!(colors.len(), 3);
