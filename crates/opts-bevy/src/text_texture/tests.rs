@@ -1,7 +1,7 @@
 //! Unit tests for `super` (`text_texture.rs`).
 
 use super::*;
-use opts_core::formats::oft::OftChar;
+use opts_model::OftChar;
 
 mod fixtures;
 mod layout;

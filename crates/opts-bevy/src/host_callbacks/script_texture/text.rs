@@ -116,7 +116,14 @@ pub(super) fn draw_st_text(ctx: &VehicleHostContext, st: &mut Stacks) {
                             Some(b) => {
                                 crate::script_text::draw_text(tex, x, y, font, &b, &text, spacing)
                             }
-                            None => tex.text_out(x, y, font, &text, alignment, spacing),
+                            None => tex.text_out(
+                                x,
+                                y,
+                                &opts_importer::font::oft_font_to_parsed(font),
+                                &text,
+                                alignment,
+                                spacing,
+                            ),
                         }
                     }
                 }

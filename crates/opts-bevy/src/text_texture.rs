@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use bevy::asset::{Assets, Handle};
 use bevy::image::Image;
-pub(crate) use opts_core::formats::oft::{OftFile, OftFont};
+pub(crate) use opts_model::OftFont;
 
 use crate::install::OmsiInstall;
 

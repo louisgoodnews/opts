@@ -24,7 +24,7 @@ impl FontRegistry {
             for path in files {
                 let parsed = std::fs::read(&path)
                     .map_err(|e| e.to_string())
-                    .and_then(|b| OftFile::parse(&b));
+                    .and_then(|b| opts_importer::font::oft_from_bytes(&b).map_err(|e| e.0));
                 match parsed {
                     // Which of two same-named fonts wins is open (Q-FN01): first in path order.
                     Ok(f) => {

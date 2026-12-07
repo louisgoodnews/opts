@@ -23,7 +23,7 @@ pub fn load_font_files(install: &OmsiInstall) -> Vec<(PathBuf, OftFont)> {
     let mut fonts = Vec::new();
     for path in files {
         if let Ok(bytes) = std::fs::read(&path) {
-            if let Ok(file) = OftFile::parse(&bytes) {
+            if let Ok(file) = opts_importer::font::oft_from_bytes(&bytes) {
                 let dir = path.parent().map(Path::to_path_buf).unwrap_or_default();
                 fonts.extend(file.fonts.into_iter().map(|f| (dir.clone(), f)));
             }

@@ -11,6 +11,7 @@
 
 pub mod bus;
 pub mod cabin;
+pub mod font;
 pub mod friendly;
 pub mod map;
 pub mod map_spline;

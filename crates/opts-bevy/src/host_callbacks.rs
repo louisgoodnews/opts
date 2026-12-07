@@ -7,8 +7,8 @@
 use std::path::PathBuf;
 use std::sync::{Arc, RwLock};
 
-use opts_core::formats::oft::OftFont;
 pub(crate) use opts_core::formats::script_texture::{CpuScriptTexture, ScriptTextureCanvas};
+use opts_model::OftFont;
 use opts_sim::script::{ExternalHandler, Stacks};
 
 mod route_callbacks;
