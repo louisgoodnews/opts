@@ -1,9 +1,10 @@
 //! Footpath and bike lanes of placed splines: the arc sampler and the spline ribbon lanes.
 
 use super::model::{FootLane, Travel};
-use super::{LaneKind, MapSplineInstance, SplineProfile};
 use super::{PATH_TYPE_PEDESTRIAN, SAMPLE_STEP_M};
 use glam::Vec3;
+use opts_model::{MapSplineInstanceRecord, SplineRecord};
+use opts_types::LaneKind;
 
 /// Centreline of an arc segment: `(position, heading_rad)` every [`SAMPLE_STEP_M`] metres.
 ///
@@ -52,19 +53,19 @@ pub(super) fn arc(
 /// explicit height change follow the cubic profile of the ribbon.
 #[must_use]
 pub fn lanes_from_spline(
-    inst: &MapSplineInstance,
-    profile: &SplineProfile,
+    inst: &MapSplineInstanceRecord,
+    profile: &SplineRecord,
     shift: (f32, f32),
 ) -> Vec<FootLane> {
     lanes_of_kind(inst, profile, "", shift, LaneKind::Pedestrian)
 }
 
 /// Lanes of one [`LaneKind`] of a placed spline (`name` is the `.sli` file name, which feeds the
-/// bike heuristic of [`opts_core::formats::scenery::SplinePath::kind`]); same geometry rules as [`lanes_from_spline`].
+/// bike heuristic of [`opts_model::SplinePathRecord::kind`]); same geometry rules as [`lanes_from_spline`].
 #[must_use]
 pub fn lanes_of_kind(
-    inst: &MapSplineInstance,
-    profile: &SplineProfile,
+    inst: &MapSplineInstanceRecord,
+    profile: &SplineRecord,
     name: &str,
     shift: (f32, f32),
     kind: LaneKind,
@@ -72,7 +73,7 @@ pub fn lanes_of_kind(
     let length = inst.length_m.max(0.01);
     let height = |s: f32| inst.height_offset(s);
     let centre = arc(
-        inst.position,
+        Vec3::from_array(inst.position),
         inst.heading_deg,
         inst.radius_m,
         length,

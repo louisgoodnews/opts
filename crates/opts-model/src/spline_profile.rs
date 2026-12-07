@@ -53,6 +53,15 @@ pub struct SplinePathRecord {
     pub extra: Option<u32>,
 }
 
+impl SplinePathRecord {
+    /// Kind of lane, the same rule as the parser's `SplinePath::kind` (both call
+    /// `opts_types::lane_kind`); `profile_name` is the `.sli` file name (any case).
+    #[must_use]
+    pub fn kind(&self, profile_name: &str) -> opts_types::LaneKind {
+        opts_types::lane_kind(self.path_type, self.width, profile_name)
+    }
+}
+
 /// Rail geometry and track irregularity parameters (`[rail_enh]`).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct SplineRailEnhRecord {

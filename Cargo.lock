@@ -6028,6 +6028,7 @@ dependencies = [
  "opts-omsi-binary",
  "opts-omsi-text",
  "opts-omsi-vehicles",
+ "opts-types",
  "serde",
  "serde_json",
  "thiserror 1.0.69",
@@ -6275,6 +6276,8 @@ version = "0.1.0"
 dependencies = [
  "glam",
  "opts-core",
+ "opts-model",
+ "opts-types",
 ]
 
 [[package]]

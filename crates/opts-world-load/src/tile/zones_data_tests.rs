@@ -5,15 +5,16 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use opts_core::formats::map::MapTile;
-use opts_core::formats::scenery::SplineProfile;
+use opts_model::SplineRecord;
 
 use super::tile_zones;
 
-/// The parsed `.sli` at the install-relative path `rel` (backslash or slash separated).
-fn profile_at(root: &Path, rel: &str) -> Option<Arc<SplineProfile>> {
+/// The `.sli` record at the install-relative path `rel` (backslash or slash separated).
+fn profile_at(root: &Path, rel: &str) -> Option<Arc<SplineRecord>> {
     let bytes = std::fs::read(root.join(rel.replace('\\', "/"))).ok()?;
-    SplineProfile::parse(&bytes).ok().map(Arc::new)
+    opts_importer::spline::spline_from_bytes(&bytes)
+        .ok()
+        .map(Arc::new)
 }
 
 #[test]
@@ -36,7 +37,7 @@ fn berlin_spandau_covered_track_gives_zones_from_the_installed_tiles() {
         let Ok(bytes) = std::fs::read(entry.path()) else {
             continue;
         };
-        let Ok(tile) = MapTile::parse(&bytes) else {
+        let Ok(tile) = opts_importer::map_tile::map_tile_from_bytes(&bytes) else {
             continue;
         };
         tiles += 1;

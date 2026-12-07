@@ -18,7 +18,7 @@ fn large_radius_splines_arc_like_their_mesh() {
 #[test]
 fn bike_lanes_of_a_composite_are_found_by_kind() {
     let mut p = profile(2.2);
-    p.paths.push(SplinePath {
+    p.paths.push(SplinePathRecord {
         path_type: 0,
         offset_x: 3.0,
         offset_z: 0.05,

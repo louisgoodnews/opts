@@ -14,8 +14,7 @@ use opts_bevy::spatial_zones::ceiling::{
     covered_zones, is_overhead_wire, SplineCandidate, MIN_COVERED_LENGTH_M,
 };
 use opts_bevy::spatial_zones::{SpatialZone, ZoneRegistry};
-use opts_core::formats::map::MapSplineInstance;
-use opts_core::formats::scenery::SplineProfile;
+use opts_model::{MapSplineInstanceRecord, SplineRecord};
 
 use crate::WorldLoadJob;
 
@@ -38,13 +37,12 @@ struct OwnedSpline {
 /// The owned candidate of `inst`. Its ground ends are in the Bevy frame: the tile origin (x east,
 /// y north) is added, then north becomes `-z`, as the mesh extrusion does.
 fn owned_spline(
-    inst: &MapSplineInstance,
+    inst: &MapSplineInstanceRecord,
     origin: (f32, f32),
-    profile: &SplineProfile,
+    profile: &SplineRecord,
 ) -> OwnedSpline {
-    let rec = opts_importer::map_spline::spline_instance_from(inst);
     let ground = |s: f32| {
-        let p = spline_pose(&rec, s);
+        let p = spline_pose(inst, s);
         Vec2::new(origin.0 + p.x, -(origin.1 + p.y))
     };
     OwnedSpline {
@@ -66,9 +64,9 @@ fn owned_spline(
 #[must_use]
 pub fn tile_zones(
     tile: (i32, i32),
-    splines: &[MapSplineInstance],
+    splines: &[MapSplineInstanceRecord],
     origin: (f32, f32),
-    mut profile_of: impl FnMut(&str) -> Option<Arc<SplineProfile>>,
+    mut profile_of: impl FnMut(&str) -> Option<Arc<SplineRecord>>,
 ) -> Vec<SpatialZone> {
     let owned: Vec<OwnedSpline> = splines
         .iter()
@@ -108,7 +106,14 @@ pub fn sync_tile_zones(
             return Vec::new();
         };
         let origin = job.tile_offset(tile);
-        tile_zones(tile, &splines, origin, |rel| job.sli(rel))
+        let records: Vec<MapSplineInstanceRecord> = splines
+            .iter()
+            .map(opts_importer::map_spline::spline_instance_from)
+            .collect();
+        tile_zones(tile, &records, origin, |rel| {
+            let p = job.sli(rel)?;
+            Some(Arc::new(opts_importer::spline::spline_from_profile(&p)))
+        })
     });
 }
 

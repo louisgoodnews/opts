@@ -18,5 +18,6 @@ serde_json = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 opts-omsi-text = { workspace = true }
+opts-types = { workspace = true }
 opts-omsi-binary = { workspace = true }
 opts-omsi-vehicles = { workspace = true }

@@ -20,7 +20,9 @@ pub(crate) fn tile_rail_lanes(
         };
         if profile.paths.iter().any(|p| p.path_type == PATH_TYPE_RAIL) {
             let name = inst.sli_file.rsplit(['\\', '/']).next().unwrap_or("");
-            out.extend(lanes_of_kind(inst, &profile, name, origin, LaneKind::Rail));
+            let rec = opts_importer::map_spline::spline_instance_from(inst);
+            let prof = opts_importer::spline::spline_from_profile(&profile);
+            out.extend(lanes_of_kind(&rec, &prof, name, origin, LaneKind::Rail));
         }
     }
     let placed = tile
@@ -80,7 +82,9 @@ pub(crate) fn tile_bike_lanes(
             continue;
         };
         let name = inst.sli_file.rsplit(['\\', '/']).next().unwrap_or("");
-        out.extend(lanes_of_kind(inst, &profile, name, origin, LaneKind::Bike));
+        let rec = opts_importer::map_spline::spline_instance_from(inst);
+        let prof = opts_importer::spline::spline_from_profile(&profile);
+        out.extend(lanes_of_kind(&rec, &prof, name, origin, LaneKind::Bike));
     }
     out
 }

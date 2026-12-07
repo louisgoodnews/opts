@@ -2,19 +2,20 @@
 
 use super::*;
 use glam::Vec3;
-use opts_core::formats::scenery::SplinePath;
+use opts_model::{MapSplineInstanceRecord, SplinePathRecord, SplineRecord};
+use opts_types::LaneKind;
 
 mod object;
 mod spline;
 
-fn spline(heading: f32, radius: f32, length: f32) -> MapSplineInstance {
-    MapSplineInstance {
+fn spline(heading: f32, radius: f32, length: f32) -> MapSplineInstanceRecord {
+    MapSplineInstanceRecord {
         flag: 0,
         sli_file: String::new(),
         id_code: 1,
         conn_id_1: 0,
         conn_id_2: 0,
-        position: Vec3::new(10.0, 20.0, 5.0),
+        position: [10.0, 20.0, 5.0],
         heading_deg: heading,
         length_m: length,
         radius_m: radius,
@@ -26,10 +27,10 @@ fn spline(heading: f32, radius: f32, length: f32) -> MapSplineInstance {
     }
 }
 
-fn profile(offset: f32) -> SplineProfile {
-    SplineProfile {
+fn profile(offset: f32) -> SplineRecord {
+    SplineRecord {
         paths: vec![
-            SplinePath {
+            SplinePathRecord {
                 path_type: 0,
                 offset_x: -2.5,
                 offset_z: 0.1,
@@ -37,7 +38,7 @@ fn profile(offset: f32) -> SplineProfile {
                 direction: 0,
                 extra: None,
             },
-            SplinePath {
+            SplinePathRecord {
                 path_type: 1,
                 offset_x: offset,
                 offset_z: 0.05,
