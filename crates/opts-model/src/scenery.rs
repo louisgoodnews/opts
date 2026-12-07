@@ -1,47 +1,13 @@
 //! The scenery-object record: the facts a catalogue or the importer needs from one scenery object
 //! (its friendly name and the files it refers to), free of OMSI's keyword grammar.
 
-use crate::model_cfg::{MeshVisibilityRecord, ModelAnimRecord};
+use crate::scenery_data::{
+    AttachmentRecord, BoundingBoxRecord, CtcRecord, TextTextureRecord, TreeRecord,
+};
 use crate::scenery_light::SceneryLightRecord;
+pub use crate::scenery_mesh::{MaterialRef, MeshRef};
 use crate::scenery_path::{ScenePathRecord, SplineHelperRecord};
 use crate::scenery_signal::TrafficLightGroupRecord;
-
-/// One material of a mesh and the textures it names.
-#[derive(Debug, Clone, Default, PartialEq)]
-pub struct MaterialRef {
-    /// Diffuse texture file name (may be empty).
-    pub texture: String,
-    /// Light map texture file name, when set.
-    pub light_map: Option<String>,
-    /// Night map texture file name, when set.
-    pub night_map: Option<String>,
-    /// Environment map texture file name, when set.
-    pub env_map_texture: Option<String>,
-    /// Slot index of the material (`[matl]` order within its mesh).
-    pub material_index: usize,
-    /// Alpha mode of the material, as the parser reads it, when set.
-    pub alpha_mode: Option<u32>,
-    /// Script variable that drives the light map, when set.
-    pub light_map_variable: Option<String>,
-    /// Whether the material is a transparent map.
-    pub trans_map: bool,
-    /// Text texture index of the material, when set.
-    pub text_texture: Option<usize>,
-    /// Environment map factor (the number after the environment map texture), when set.
-    pub env_map_factor: Option<f32>,
-    /// Whether the environment map is also a mask.
-    pub env_map_mask: bool,
-    /// Whether the material does not write depth.
-    pub no_z_write: bool,
-    /// Whether the material does not test depth.
-    pub no_z_check: bool,
-    /// Free texture file name, when set.
-    pub free_tex: Option<String>,
-    /// Texture change `(variable, slot, texture)`, when set.
-    pub matl_change: Option<(String, usize, String)>,
-    /// Alpha scale variable, when set.
-    pub alpha_scale: Option<String>,
-}
 
 /// One `[maplight]` of a scenery object: a point light of the map at a position in object-local
 /// metres, with its colour (0-1 per channel, as written) and radius at full intensity.
@@ -53,25 +19,6 @@ pub struct MapLightRecord {
     pub color: [f32; 3],
     /// Radius at full intensity, in metres.
     pub radius: f32,
-}
-
-/// One visual mesh of a scenery object and its materials.
-#[derive(Debug, Clone, Default, PartialEq)]
-pub struct MeshRef {
-    /// Mesh file name, relative to the object's `model` folder or the object's folder.
-    pub file: String,
-    /// Materials of the mesh, in file order.
-    pub materials: Vec<MaterialRef>,
-    /// `[lod]` threshold in force where the mesh is declared, when set.
-    pub lod_threshold: Option<f32>,
-    /// Visibility rule (`[visible]`): drawn while the variable has the value.
-    pub visible: Option<MeshVisibilityRecord>,
-    /// Animations (`[newanim]`) of the mesh, in file order.
-    pub animations: Vec<ModelAnimRecord>,
-    /// `[onlyeditor]` after the mesh: an editor helper, not drawn in the game.
-    pub only_editor: bool,
-    /// `[mouseevent]` trigger name, when set.
-    pub mouse_event: Option<String>,
 }
 
 /// A scenery object as the scan sees it: its friendly name and the files it refers to.
@@ -97,6 +44,20 @@ pub struct SceneryRecord {
     pub sound: Option<String>,
     /// Billboard tree texture file name, when the object is a tree.
     pub tree_texture: Option<String>,
+    /// Billboard tree definition (`[tree]`), when the object is a tree.
+    pub tree: Option<TreeRecord>,
+    /// Bounding box (`[bounding_box]`), when set.
+    pub bounding_box: Option<BoundingBoxRecord>,
+    /// Attachment points (`[new_attachment]`) for objects placed with `[attachObj]`, in file order.
+    pub attachments: Vec<AttachmentRecord>,
+    /// Number of positions of the rail points the object is (`[switch]`); 0 for other objects.
+    pub switch_positions: u32,
+    /// Text texture render definitions (`[texttexture]`, `[texttexture_enh]`), in file order.
+    pub text_textures: Vec<TextTextureRecord>,
+    /// Change-the-colour picker (`[ctc]`), when set.
+    pub ctc: Option<CtcRecord>,
+    /// Change-the-colour texture catalogue entries `(label, file)`, in file order.
+    pub ctc_textures: Vec<(String, String)>,
     /// Light effects (`[light_enh]`, `[light_enh_2]`) in declaration order.
     pub lights: Vec<SceneryLightRecord>,
     /// Whether the object acts as a drivable ground surface (`[surface]`).

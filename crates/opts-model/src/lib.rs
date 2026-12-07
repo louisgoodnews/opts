@@ -28,7 +28,9 @@ pub mod mesh_o3d;
 pub mod mesh_x;
 pub mod model_cfg;
 pub mod scenery;
+pub mod scenery_data;
 pub mod scenery_light;
+pub mod scenery_mesh;
 pub mod scenery_path;
 pub mod scenery_signal;
 pub mod source;
@@ -57,6 +59,9 @@ pub use mesh_o3d::{
 pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVertexRecord};
 pub use model_cfg::ModelConfigRecord;
 pub use scenery::{MapLightRecord, MaterialRef, MeshRef, SceneryRecord};
+pub use scenery_data::{
+    AttachmentRecord, BoundingBoxRecord, CtcRecord, TextTextureRecord, TreeRecord,
+};
 pub use scenery_light::SceneryLightRecord;
 pub use scenery_path::{ScenePathRecord, SplineHelperRecord};
 pub use scenery_signal::{TrafficLightGroupRecord, TrafficPhaseRecord, TrafficProgramRecord};

@@ -3,12 +3,16 @@
 //! and referenced files). The light and base-surface copies are in [`light`] and [`surface`].
 
 mod crossing;
+mod data;
 mod light;
 mod path;
 mod signal;
 mod surface;
 
 pub use crossing::{bent_parsed_scenery, bent_scenery, crossing_ground_faces_of};
+pub use data::{
+    attachment_from_sco, bounding_box_from_sco, ctc_from_sco, text_texture_from_sco, tree_from_sco,
+};
 pub use light::light_from_sco;
 pub use path::{helper_from_sco, parsed_helper, parsed_path, path_from_sco};
 pub use signal::{parsed_signal_group, signal_group_from_sco};
@@ -50,6 +54,17 @@ pub fn scenery_from_object(sco: &SceneryObject) -> SceneryRecord {
         constfiles: sco.constfiles.clone(),
         sound: sco.sound.clone(),
         tree_texture: sco.tree.as_ref().map(|t| t.texture.clone()),
+        tree: sco.tree.as_ref().map(tree_from_sco),
+        bounding_box: sco.bounding_box.as_ref().map(bounding_box_from_sco),
+        attachments: sco.attachments.iter().map(attachment_from_sco).collect(),
+        switch_positions: sco.switch_positions,
+        text_textures: sco
+            .text_textures
+            .iter()
+            .map(text_texture_from_sco)
+            .collect(),
+        ctc: sco.ctc.as_ref().map(ctc_from_sco),
+        ctc_textures: sco.ctc_textures.clone(),
         lights: sco.lights.iter().map(light_from_sco).collect(),
         surface: sco.surface,
         crossing_deformation: sco.crossing_deformation.clone(),
@@ -85,6 +100,8 @@ fn mesh_ref(mesh: &ScoMesh) -> MeshRef {
         animations: mesh.animations.iter().map(anim_from_model).collect(),
         only_editor: mesh.only_editor,
         mouse_event: mesh.mouse_event.clone(),
+        cast_shadow: mesh.cast_shadow,
+        text_texture_indices: mesh.text_texture_indices.clone(),
     }
 }
 
@@ -119,6 +136,8 @@ fn material_ref(m: &ScoMaterial) -> MaterialRef {
     }
 }
 
+#[cfg(test)]
+mod data_parity_tests;
 #[cfg(test)]
 mod material_tests;
 #[cfg(test)]
