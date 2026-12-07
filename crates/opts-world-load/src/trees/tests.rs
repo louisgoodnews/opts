@@ -1,7 +1,7 @@
 //! Tests of the foliage rule and the mesh-tree test.
 
-use super::foliage::{is_foliage_texture, is_mesh_tree};
 use opts_model::{MaterialRef, MeshRef, SceneryRecord};
+use opts_tree_foliage::{is_foliage_texture, is_mesh_tree};
 
 #[test]
 fn foliage_textures_are_told_from_look_alikes() {

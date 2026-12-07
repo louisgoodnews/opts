@@ -8,10 +8,6 @@ use opts_bevy::{tree_billboard_material, tree_billboard_mesh, ContentLoader, Til
 use opts_model::MapObjectRecord;
 use opts_model::TreeRecord;
 
-use opts_tree_foliage as foliage;
-
-pub(super) use foliage::is_mesh_tree;
-
 #[cfg(test)]
 mod tests;
 
