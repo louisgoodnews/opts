@@ -30,6 +30,8 @@ pub mod map_tile_rules;
 pub mod mesh_o3d;
 pub mod mesh_x;
 pub mod model_cfg;
+pub mod route_hof;
+pub mod route_timetable;
 pub mod scenery;
 pub mod scenery_data;
 pub mod scenery_light;
@@ -64,6 +66,8 @@ pub use mesh_o3d::{
 };
 pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVertexRecord};
 pub use model_cfg::ModelConfigRecord;
+pub use route_hof::{HofBusStop, HofFile, HofRoute, HofTerminus};
+pub use route_timetable::{ActiveSchedule, ScheduledStop, TtBusStop};
 pub use scenery::{MapLightRecord, MaterialRef, MeshRef, SceneryRecord};
 pub use scenery_data::{
     AttachmentRecord, BoundingBoxRecord, CtcRecord, TextTextureRecord, TreeRecord,
