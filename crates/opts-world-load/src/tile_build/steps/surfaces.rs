@@ -27,7 +27,10 @@ pub(in super::super) fn surfaces_step(
                 || profile.flat_width() >= SURFACE_MIN_WIDTH_M)
             && !profile.graphical_profiles.is_empty()
         {
-            roads.push((inst.clone(), (*profile).clone()));
+            roads.push((
+                opts_importer::map_spline::spline_instance_from(inst),
+                (*profile).clone(),
+            ));
         }
     }
     let surf: Vec<_> = roads
