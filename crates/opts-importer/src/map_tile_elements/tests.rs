@@ -1,6 +1,7 @@
 //! Round trips of the tile element lists (M-0177 S7c1): every list comes back equal to the parser.
 
 use super::*;
+use crate::map_spline::{spline_instance_from, spline_instance_to};
 use crate::map_tile::map_tile_from_parsed;
 use opts_omsi::formats::map::MapTile;
 
@@ -18,10 +19,18 @@ fn every_element_list_round_trips_to_the_parser_values() {
     let parsed = MapTile::from_text(TILE).unwrap();
     let back = TileElements::from_record(&map_tile_from_parsed(&parsed));
     assert_eq!(back.objects, map_tile_from_parsed(&parsed).objects);
-    assert_eq!(back.splines, parsed.splines);
+    let spline_records: Vec<_> = parsed.splines.iter().map(spline_instance_from).collect();
+    assert_eq!(back.splines, spline_records);
     assert_eq!(back.rules, parsed.rules);
     assert_eq!(back.spline_attachments, parsed.spline_attachments);
     assert_eq!(back.attached_objects, parsed.attached_objects);
+}
+
+#[test]
+fn a_spline_record_copies_back_to_the_parser_value() {
+    let parsed = MapTile::from_text(TILE).unwrap();
+    let spline = &parsed.splines[0];
+    assert_eq!(&spline_instance_to(&spline_instance_from(spline)), spline);
 }
 
 #[test]

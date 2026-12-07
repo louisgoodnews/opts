@@ -34,9 +34,15 @@ impl WorldLoadJob {
                 .find(|a| a.id_code == id_code)
             {
                 let index = self.spline_index();
+                let carriers: Vec<_> = tile
+                    .elements
+                    .splines
+                    .iter()
+                    .map(opts_importer::map_spline::spline_instance_to)
+                    .collect();
                 let placed = opts_attachments::expand_attachments(
                     std::slice::from_ref(att),
-                    &tile.elements.splines,
+                    &carriers,
                     &index,
                     key,
                     &self.grid,

@@ -1,9 +1,8 @@
 //! The map's tile files: listing and reading tiles, their splines and alignments.
 
 use super::*;
-use opts_importer::map_tile_elements::TileElements;
 use opts_importer::map_tile_overlay::map_tile_with_overlays;
-use opts_model::MapTileRecord;
+use opts_model::{MapSplineInstanceRecord, MapTileRecord};
 
 /// A listed tile of the full map: its key, its file name and its south-west corner. The same
 /// shape as the full map's `hud::fullmap::overview::ListedTile` (a type alias, so both are one type).
@@ -23,7 +22,12 @@ impl WorldLoadJob {
         keys.sort_unstable();
         for key in keys {
             if let Some(tile) = self.read_tile(key) {
-                index.add_tile(key, &TileElements::from_record(&tile).splines);
+                let carriers: Vec<_> = tile
+                    .splines
+                    .iter()
+                    .map(opts_importer::map_spline::spline_instance_to)
+                    .collect();
+                index.add_tile(key, &carriers);
             }
         }
         index.finish();
@@ -101,13 +105,13 @@ impl WorldLoadJob {
 
     /// The splines of a tile: kept from its last read, otherwise read now (`None` when the tile
     /// has no readable file).
-    pub fn splines_of(&mut self, key: (i32, i32)) -> Option<Arc<Vec<MapSplineInstance>>> {
+    pub fn splines_of(&mut self, key: (i32, i32)) -> Option<Arc<Vec<MapSplineInstanceRecord>>> {
         if let Some(s) = self.tile_splines.get(&key) {
             return Some(s.clone());
         }
         self.tile_files.get(&key)?;
         let tile = self.read_tile(key)?;
-        let splines = Arc::new(TileElements::from_record(&tile).splines);
+        let splines = Arc::new(tile.splines.clone());
         self.tile_splines.insert(key, splines.clone());
         self.tile_aligned
             .insert(key, Arc::new(tile.terrain_aligned));

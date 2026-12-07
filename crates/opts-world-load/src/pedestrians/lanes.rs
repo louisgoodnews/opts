@@ -28,8 +28,7 @@ pub(crate) fn tile_lanes(
             continue;
         };
         if profile.paths.iter().any(|p| p.path_type == 1) {
-            let rec = opts_importer::map_spline::spline_instance_from(inst);
-            out.lanes.extend(lanes_from_spline(&rec, &profile, origin));
+            out.lanes.extend(lanes_from_spline(inst, &profile, origin));
         }
     }
     let placed = tile

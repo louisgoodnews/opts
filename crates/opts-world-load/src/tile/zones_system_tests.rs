@@ -40,7 +40,11 @@ fn install_with_roof(test: &str) -> PathBuf {
 fn sync_with(test: &str, splines: Vec<MapSplineInstance>) -> ZoneRegistry {
     let mut job = job_for_tests(&install_with_roof(test));
     job.resident.insert((0, 0), Entity::PLACEHOLDER);
-    job.tile_splines.insert((0, 0), Arc::new(splines));
+    let records: Vec<_> = splines
+        .iter()
+        .map(opts_importer::map_spline::spline_instance_from)
+        .collect();
+    job.tile_splines.insert((0, 0), Arc::new(records));
     let mut app = App::new();
     app.insert_resource(job)
         .init_resource::<ZoneRegistry>()

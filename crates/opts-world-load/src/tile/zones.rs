@@ -106,11 +106,7 @@ pub fn sync_tile_zones(
             return Vec::new();
         };
         let origin = job.tile_offset(tile);
-        let records: Vec<MapSplineInstanceRecord> = splines
-            .iter()
-            .map(opts_importer::map_spline::spline_instance_from)
-            .collect();
-        tile_zones(tile, &records, origin, |rel| job.sli(rel))
+        tile_zones(tile, &splines, origin, |rel| job.sli(rel))
     });
 }
 

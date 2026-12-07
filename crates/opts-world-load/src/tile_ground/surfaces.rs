@@ -67,12 +67,11 @@ pub(super) fn tile_surfaces(job: &mut WorldLoadJob, key: (i32, i32)) -> Option<A
     let mut out = TileGround::default();
     for inst in splines.iter() {
         if let Some(profile) = job.sli(&inst.sli_file) {
-            let rec_inst = opts_importer::map_spline::spline_instance_from(inst);
             out.surfaces
-                .extend(spline_ground_triangles(&profile, &rec_inst, (0.0, 0.0)));
+                .extend(spline_ground_triangles(&profile, inst, (0.0, 0.0)));
             if aligned.contains(&inst.id_code) {
                 out.strips
-                    .extend(spline_cut_triangles(&profile, &rec_inst, (0.0, 0.0)));
+                    .extend(spline_cut_triangles(&profile, inst, (0.0, 0.0)));
             }
         }
     }

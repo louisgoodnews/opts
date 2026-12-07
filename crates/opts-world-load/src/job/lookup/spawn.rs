@@ -104,10 +104,10 @@ impl WorldLoadJob {
             };
             let h = inst.heading_deg.to_radians();
             // Lateral offset along the spline's right vector.
-            let x = inst.position.x + h.cos() * path.offset_x;
-            let y = inst.position.y - h.sin() * path.offset_x;
+            let x = inst.position[0] + h.cos() * path.offset_x;
+            let y = inst.position[1] - h.sin() * path.offset_x;
             return Some((
-                Vec3::new(x, y, inst.position.z + path.offset_z),
+                Vec3::new(x, y, inst.position[2] + path.offset_z),
                 inst.heading_deg,
             ));
         }

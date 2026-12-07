@@ -27,10 +27,7 @@ pub(in super::super) fn surfaces_step(
                 || profile.flat_width() >= SURFACE_MIN_WIDTH_M)
             && !profile.graphical_profiles.is_empty()
         {
-            roads.push((
-                opts_importer::map_spline::spline_instance_from(inst),
-                (*profile).clone(),
-            ));
+            roads.push((inst.clone(), (*profile).clone()));
         }
     }
     let surf: Vec<_> = roads
@@ -71,9 +68,16 @@ pub(in super::super) fn attachments_step(b: &mut TileBuild, job: &mut WorldLoadJ
     } else {
         let index = job.spline_index();
         let terrain = b.terrain.as_ref();
+        let carriers: Vec<_> = b
+            .tile
+            .elements
+            .splines
+            .iter()
+            .map(opts_importer::map_spline::spline_instance_to)
+            .collect();
         expand_attachments(
             &b.tile.elements.spline_attachments,
-            &b.tile.elements.splines,
+            &carriers,
             &index,
             b.key,
             &job.grid,

@@ -1,8 +1,8 @@
 //! The element lists of a tile record, in the types the tile build consumes (M-0177 S7c1, S7c2d).
 //!
-//! The placed objects are records (S7c2d). The other lists are still the parser's element types:
-//! the consumers that take `MapSplineInstance`, `MapTrafficRule`, `MapSplineAttachment` and
-//! `MapAttachedObject` get them from here until S7c2a to S7c2c move them. Every conversion is
+//! The placed objects and splines are records (S7c2d, S7c2c). The other lists are still the
+//! parser's element types: the consumers that take `MapTrafficRule`, `MapSplineAttachment` and
+//! `MapAttachedObject` get them from here until those slices move them. Every conversion is
 //! lossless: the tests compare the round trip with the parser.
 
 use opts_model::{
@@ -10,8 +10,7 @@ use opts_model::{
     MapTileRecord, MapTrafficRuleRecord, RuleOwnerRecord,
 };
 use opts_omsi::formats::map::{
-    MapAttachedObject, MapSplineAttachment, MapSplineInstance, MapTrafficRule, RepeaterLink,
-    RuleOwner,
+    MapAttachedObject, MapSplineAttachment, MapTrafficRule, RepeaterLink, RuleOwner,
 };
 
 /// The element lists of one tile: objects as records, the other lists in the parser's types.
@@ -19,8 +18,8 @@ use opts_omsi::formats::map::{
 pub struct TileElements {
     /// The placed objects (`[object]`), as records.
     pub objects: Vec<MapObjectRecord>,
-    /// The placed splines (`[spline]`).
-    pub splines: Vec<MapSplineInstance>,
+    /// The placed splines (`[spline]`), as records.
+    pub splines: Vec<MapSplineInstanceRecord>,
     /// The traffic rules (`[rule]`).
     pub rules: Vec<MapTrafficRule>,
     /// The spline attachments (`[splineAttachement]`).
@@ -30,42 +29,18 @@ pub struct TileElements {
 }
 
 impl TileElements {
-    /// Converts the element lists of `tile` back to the parser's types. The record keeps its own
-    /// copy; neither is changed.
+    /// Converts the element lists of `tile` to the types the tile build consumes. The record keeps
+    /// its own copy; neither is changed.
     #[must_use]
     pub fn from_record(tile: &MapTileRecord) -> Self {
         Self {
             objects: tile.objects.clone(),
-            splines: tile.splines.iter().map(spline_to).collect(),
+            splines: tile.splines.clone(),
             rules: tile.rules.iter().map(rule_to).collect(),
             spline_attachments: tile.spline_attachments.iter().map(attachment_to).collect(),
             attached_objects: tile.attached_objects.iter().map(attached_to).collect(),
         }
     }
-}
-
-/// A placed spline in the parser's type.
-fn spline_to(s: &MapSplineInstanceRecord) -> MapSplineInstance {
-    let mut out = MapSplineInstance {
-        flag: s.flag,
-        sli_file: s.sli_file.clone(),
-        id_code: s.id_code,
-        conn_id_1: s.conn_id_1,
-        conn_id_2: s.conn_id_2,
-        position: Default::default(),
-        heading_deg: s.heading_deg,
-        length_m: s.length_m,
-        radius_m: s.radius_m,
-        gradient_start: s.gradient_start,
-        gradient_end: s.gradient_end,
-        has_height_profile: s.has_height_profile,
-        mirrored: s.mirrored,
-        raw_params: s.raw_params.clone(),
-    };
-    out.position.x = s.position[0];
-    out.position.y = s.position[1];
-    out.position.z = s.position[2];
-    out
 }
 
 /// A traffic rule in the parser's type.

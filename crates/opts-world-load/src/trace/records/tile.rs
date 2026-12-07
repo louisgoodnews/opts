@@ -6,14 +6,14 @@ use crate::tile_parts::TileParts;
 /// The record of spline `i` of a tile: its transform, its profile and whether it built.
 fn record_spline(
     job: &mut WorldLoadJob,
-    (i, s): (usize, &opts_core::formats::map::MapSplineInstance),
+    (i, s): (usize, &opts_model::MapSplineInstanceRecord),
     (key, origin): ((i32, i32), (f32, f32)),
     (tile_file, splines_failed_delta): (&Option<String>, usize),
 ) {
     let at = omsi_to_bevy_pos(Vec3::new(
-        origin.0 + s.position.x,
-        origin.1 + s.position.y,
-        s.position.z,
+        origin.0 + s.position[0],
+        origin.1 + s.position[1],
+        s.position[2],
     ));
     let probe = Probe {
         kind: kind::SPLINE,
@@ -39,7 +39,7 @@ fn record_spline(
             index: Some(i),
             list: Some("splines".into()),
             file: s.sli_file.clone(),
-            pos: Some(s.position.to_array()),
+            pos: Some(s.position),
             rot_deg: Some([s.heading_deg, 0.0, 0.0]),
             world: Some(TraceTransform {
                 t: at.to_array(),

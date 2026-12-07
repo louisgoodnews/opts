@@ -7,8 +7,8 @@ use std::sync::Arc;
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::{ContentCache, OmsiInstall};
-use opts_core::formats::map::{MapManifest, MapSplineInstance, TileGrid};
-use opts_model::{SceneryRecord, SplineRecord};
+use opts_core::formats::map::{MapManifest, TileGrid};
+use opts_model::{MapSplineInstanceRecord, SceneryRecord, SplineRecord};
 
 use super::{chrono, collision, crossing, plate_surf, road_surf, scenery_objects};
 use super::{tile_build, tile_ground, vehicle};
@@ -107,7 +107,7 @@ pub struct WorldLoadJob {
     /// markings, text on the road) are laid on them.
     pub(super) tile_ground: Option<GroundIndex>,
     /// The splines of every tile read this session, for the terrain carve of its neighbours.
-    pub(super) tile_splines: HashMap<(i32, i32), Arc<Vec<MapSplineInstance>>>,
+    pub(super) tile_splines: HashMap<(i32, i32), Arc<Vec<MapSplineInstanceRecord>>>,
     /// The ID codes of each such tile's `[spline_terrain_align]` splines (with `tile_splines`).
     pub(super) tile_aligned: HashMap<(i32, i32), Arc<Vec<u64>>>,
     pub(super) sco_cache: HashMap<PathBuf, Option<Arc<SceneryRecord>>>,
