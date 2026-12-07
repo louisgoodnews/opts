@@ -106,7 +106,8 @@ pub(super) fn spline_refs(
 ) -> Vec<(&'static str, String, Vec<String>)> {
     sli.textures
         .iter()
+        .map(|t| t.file.as_str())
         .filter(|t| !t.is_empty())
-        .map(|t| ("texture", t.clone(), texture_candidates(dir, t)))
+        .map(|t| ("texture", t.to_owned(), texture_candidates(dir, t)))
         .collect()
 }

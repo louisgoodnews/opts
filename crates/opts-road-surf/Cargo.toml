@@ -12,5 +12,5 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-opts-core = { workspace = true }
+opts-model = { workspace = true }
 image = { workspace = true }

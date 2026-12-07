@@ -16,11 +16,7 @@ fn spline_material(
         &mut Assets<StandardMaterial>,
         &mut Assets<Image>,
     ),
-    (profile, sli_key, tex_idx): (
-        &opts_core::formats::scenery::SplineProfile,
-        &std::path::PathBuf,
-        usize,
-    ),
+    (profile, sli_key, tex_idx): (&opts_model::SplineRecord, &std::path::PathBuf, usize),
     tex_dirs: &[std::path::PathBuf],
 ) -> Handle<StandardMaterial> {
     if let Some(m) = job.spline_materials.get(&(sli_key.clone(), tex_idx)) {
@@ -85,7 +81,7 @@ pub(crate) fn spawn_splines(
             continue;
         }
         let spline_meshes = extrude_spline_segment(
-            &opts_importer::spline::spline_from_profile(&profile),
+            &profile,
             &opts_importer::map_spline::spline_instance_from(inst),
             origin,
         );

@@ -2,7 +2,7 @@
 //! caches, and the lanes and signals of a tile in the world frame.
 
 use super::super::*;
-use crate::omsi_input::{scenery_input_from_record, spline_paths, tile_input, SceneryInput};
+use crate::omsi_input::{scenery_input_from_record, spline_record_paths, tile_input, SceneryInput};
 use crate::tile_parts::TileParts;
 use opts_traffic::input::{LightGroupInput, ObjectInput, ScoPathInput, SplinePathInput, TileInput};
 
@@ -33,7 +33,7 @@ impl PathSource for JobSource<'_> {
         let job = &mut *self.job;
         self.sli
             .entry(f.to_owned())
-            .or_insert_with(|| job.sli(f).map(|p| Arc::new(spline_paths(&p.paths))))
+            .or_insert_with(|| job.sli(f).map(|p| Arc::new(spline_record_paths(&p.paths))))
             .as_deref()
             .map(Vec::as_slice)
     }

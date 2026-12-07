@@ -1,9 +1,11 @@
-//! Profile and scenery object lookups on `WorldLoadJob`: the parsed `.sli` and `.sco` files, cached.
+//! Profile and scenery object lookups on `WorldLoadJob`: the `.sli` spline records and the parsed
+//! `.sco` files, cached.
 
 use super::*;
+use opts_model::SplineRecord;
 
 impl WorldLoadJob {
-    pub(crate) fn sli(&mut self, rel: &str) -> Option<Arc<SplineProfile>> {
+    pub(crate) fn sli(&mut self, rel: &str) -> Option<Arc<SplineRecord>> {
         let path = self.install.find_file(rel).or_else(|| {
             let found = self.install.find_relocated(rel)?;
             tracing::warn!(sli = rel, found = %found.display(), "spline profile found under another folder name");
@@ -20,7 +22,7 @@ impl WorldLoadJob {
         }
         let parsed = std::fs::read(&path)
             .map_err(|e| e.to_string())
-            .and_then(|b| SplineProfile::parse(&b).map_err(|e| e.to_string()));
+            .and_then(|b| opts_importer::spline::spline_from_bytes(&b).map_err(|e| e.to_string()));
         let out = match parsed {
             Ok(p) => {
                 tracing::debug!(path = %path.display(), profiles = p.graphical_profiles.len(), paths = p.paths.len(), "loaded sli");

@@ -4,7 +4,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use opts_core::formats::scenery::SplineProfile;
+use opts_model::SplineRecord;
 
 use super::road_surf::{strips_of, SurfMap, TexStrip};
 use super::WorldLoadJob;
@@ -43,7 +43,7 @@ fn surface_type(cfg: &str) -> u32 {
 pub(super) fn strips_for(
     job: &mut WorldLoadJob,
     sli: &str,
-    profile: &SplineProfile,
+    profile: &SplineRecord,
 ) -> Arc<Vec<TexStrip>> {
     if let Some(s) = job.surf_strips.get(sli) {
         return s.clone();

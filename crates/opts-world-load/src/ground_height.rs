@@ -8,7 +8,7 @@
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::TileTerrain;
 use opts_core::formats::map::{MapSplineInstance, TileGrid};
-use opts_core::formats::scenery::SplineProfile;
+use opts_model::SplineRecord;
 
 pub use opts_game_state::in_game::omsi_world::ground_height::GroundIndex;
 
@@ -18,7 +18,7 @@ pub(super) fn register(
     key: (i32, i32),
     origin: (f32, f32),
     terrain: Option<TileTerrain>,
-    roads: Vec<(MapSplineInstance, SplineProfile)>,
+    roads: Vec<(MapSplineInstance, SplineRecord)>,
     start_tile: (i32, i32),
     grid: TileGrid,
 ) {

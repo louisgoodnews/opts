@@ -4,7 +4,7 @@
 
 mod profile;
 
-use opts_model::{spline::SurfaceSegmentRecord, SplineRecord};
+use opts_model::{spline::SurfaceSegmentRecord, SplineRecord, SplineTextureRecord};
 use opts_omsi::formats::scenery::SplineProfile;
 
 use crate::ScanError;
@@ -22,7 +22,14 @@ pub fn spline_from_bytes(bytes: &[u8]) -> Result<SplineRecord, ScanError> {
 #[must_use]
 pub fn spline_from_profile(sli: &SplineProfile) -> SplineRecord {
     SplineRecord {
-        textures: sli.textures.iter().map(|t| t.file.clone()).collect(),
+        textures: sli
+            .textures
+            .iter()
+            .map(|t| SplineTextureRecord {
+                file: t.file.clone(),
+                alpha_mode: t.alpha_mode,
+            })
+            .collect(),
         length: sli.length,
         half_cant_width: sli.half_cant_width,
         scale_tex_by_length: sli.scale_tex_by_length,
@@ -66,7 +73,8 @@ mod tests {
             b"[length]\n10\n[texture]\nroad.bmp\n[texture]\nbank.bmp\n[profile]\n0\n",
         )
         .unwrap();
-        assert_eq!(r.textures, vec!["road.bmp", "bank.bmp"]);
+        let files: Vec<&str> = r.textures.iter().map(|t| t.file.as_str()).collect();
+        assert_eq!(files, vec!["road.bmp", "bank.bmp"]);
     }
 
     #[test]

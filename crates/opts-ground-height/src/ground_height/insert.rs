@@ -16,7 +16,7 @@ impl GroundIndex {
         key: (i32, i32),
         origin: (f32, f32),
         terrain: Option<TileTerrain>,
-        roads: &[(MapSplineInstance, SplineProfile)],
+        roads: &[(MapSplineInstance, SplineRecord)],
         start_tile: (i32, i32),
         grid: TileGrid,
     ) -> Self {
@@ -32,14 +32,14 @@ impl GroundIndex {
         key: (i32, i32),
         origin: (f32, f32),
         terrain: Option<TileTerrain>,
-        roads: &[(MapSplineInstance, SplineProfile)],
+        roads: &[(MapSplineInstance, SplineRecord)],
     ) {
         self.remove_tile(key);
         if let Some(t) = terrain {
             self.terrain.insert(key, t);
         }
         for (inst, profile) in roads {
-            let surface = std::sync::Arc::new(profile.ground_surface());
+            let surface = std::sync::Arc::new(profile.ground_surface.clone());
             let strips = self.surf.get(&inst.sli_file).cloned().unwrap_or_default();
             let half_width = profile
                 .graphical_profiles

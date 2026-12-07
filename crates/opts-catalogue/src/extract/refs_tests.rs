@@ -1,7 +1,7 @@
 //! Pins the reference list `refs.rs` builds from the importer's native records: the order,
 //! roles and candidate paths the catalogue stores for scenery objects and splines.
 
-use opts_model::{MaterialRef, MeshRef, SceneryRecord, SplineRecord};
+use opts_model::{MaterialRef, MeshRef, SceneryRecord, SplineRecord, SplineTextureRecord};
 
 use super::refs::{scenery_refs, spline_refs};
 
@@ -60,7 +60,13 @@ fn a_scenery_record_yields_its_references_in_catalogue_order() {
 #[test]
 fn a_spline_record_yields_its_non_empty_textures() {
     let rec = SplineRecord {
-        textures: vec![String::new(), "road.bmp".into()],
+        textures: vec![
+            SplineTextureRecord::default(),
+            SplineTextureRecord {
+                file: "road.bmp".into(),
+                ..Default::default()
+            },
+        ],
         ..Default::default()
     };
     let refs = spline_refs("Splines/R", &rec);

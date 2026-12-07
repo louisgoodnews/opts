@@ -13,7 +13,7 @@ pub(super) struct RoadSample {
     pub(super) heading: f32,
     /// The profile's ground surface (heights relative to the datum), shared by the samples of
     /// one spline: the drawn road surface is the datum plus this, not the datum itself.
-    pub(super) surface: std::sync::Arc<Vec<opts_core::formats::scenery::SurfaceSegment>>,
+    pub(super) surface: std::sync::Arc<Vec<SurfaceSegmentRecord>>,
     /// The spline is mirrored (its profile's `x` is negated).
     pub(super) mirrored: bool,
     /// Distance of the sample along its spline (m).

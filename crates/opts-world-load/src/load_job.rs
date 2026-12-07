@@ -8,8 +8,7 @@ use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::{ContentCache, OmsiInstall};
 use opts_core::formats::map::{MapManifest, MapSplineInstance, TileGrid};
-use opts_core::formats::scenery::SplineProfile;
-use opts_model::SceneryRecord;
+use opts_model::{SceneryRecord, SplineRecord};
 
 use super::{chrono, collision, crossing, plate_surf, road_surf, scenery_objects};
 use super::{tile_build, tile_ground, vehicle};
@@ -98,7 +97,7 @@ pub struct WorldLoadJob {
     /// The regime of the last streaming frame, for the reports (M-0114).
     pub stream_status: opts_stream_budget::policy::StreamStatus,
     pub(super) total_tiles: usize,
-    pub(super) sli_cache: HashMap<PathBuf, Option<Arc<SplineProfile>>>,
+    pub(super) sli_cache: HashMap<PathBuf, Option<Arc<SplineRecord>>>,
     /// Map-wide spline lookup for attachments, built on first use.
     pub(super) spline_index: Option<Arc<SplineIndex>>,
     /// Transform and object of everything placed on the tile being built, by ID code: the parents

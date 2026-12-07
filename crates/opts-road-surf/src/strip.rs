@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use opts_core::formats::scenery::SplineProfile;
+use opts_model::SplineRecord;
 
 use super::{SurfMap, CONTACT_PATCH_M};
 
@@ -97,7 +97,7 @@ pub fn plain_unevenness(x: f32, y: f32) -> f32 {
 /// map of a texture of the profile and, for a synthetic one, the length it repeats over.
 #[must_use]
 pub fn strips_of(
-    profile: &SplineProfile,
+    profile: &SplineRecord,
     mut surf_of: impl FnMut(usize) -> Option<(Arc<SurfMap>, Option<f32>)>,
 ) -> Vec<TexStrip> {
     let mut out = Vec::new();

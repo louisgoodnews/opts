@@ -7,8 +7,8 @@ use crate::spline_profile::{
 /// A spline cross-section profile as the scan sees it.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct SplineRecord {
-    /// Preloaded texture file names, in file order (empty names kept as the file has them).
-    pub textures: Vec<String>,
+    /// Preloaded textures, in file order (empty names kept as the file has them).
+    pub textures: Vec<SplineTextureRecord>,
     /// Subdivision unit segment length, in metres.
     pub length: Option<f32>,
     /// Half-width of the superelevated banking zone, in metres.
@@ -29,6 +29,15 @@ pub struct SplineRecord {
     pub rail_enh: Option<SplineRailEnhRecord>,
     /// The ground surface the profile lays down (the parser's `ground_surface`, computed at import).
     pub ground_surface: Vec<SurfaceSegmentRecord>,
+}
+
+/// One `[texture]` of a spline profile: the bitmap file name and the alpha mode as written.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct SplineTextureRecord {
+    /// Texture bitmap file name.
+    pub file: String,
+    /// Alpha transparency mode, when the profile sets one.
+    pub alpha_mode: Option<u32>,
 }
 
 /// One straight piece of a spline's ground surface: lateral offsets `x0 < x1` and heights (m)

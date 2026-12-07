@@ -1,7 +1,6 @@
 //! Unit tests for `super` (`ground_height.rs`).
 
 use super::*;
-use opts_core::formats::scenery::SurfaceSegment;
 use std::sync::Arc;
 
 fn sample(mirrored: bool) -> RoadSample {
@@ -12,13 +11,13 @@ fn sample(mirrored: bool) -> RoadSample {
         half_width: 4.0,
         heading: 0.0, // north: right is east
         surface: Arc::new(vec![
-            SurfaceSegment {
+            SurfaceSegmentRecord {
                 x0: -3.0,
                 z0: 0.12,
                 x1: 0.0,
                 z1: 0.12,
             },
-            SurfaceSegment {
+            SurfaceSegmentRecord {
                 x0: 0.0,
                 z0: 0.12,
                 x1: 3.0,

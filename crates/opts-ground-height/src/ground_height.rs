@@ -6,7 +6,7 @@ use opts_bevy::scenery::spline_pose;
 use opts_bevy::{GroundElevationQuery, TileTerrain};
 use opts_collision::{ColliderGrid, Obb};
 use opts_core::formats::map::{MapSplineInstance, TileGrid};
-use opts_core::formats::scenery::SplineProfile;
+use opts_model::{SplineRecord, SurfaceSegmentRecord};
 use std::collections::HashMap;
 
 /// Spacing of the road centre-line samples (m).

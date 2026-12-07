@@ -25,6 +25,7 @@ fn missing_textures<'a>(
     profile
         .textures
         .iter()
+        .map(|t| t.file.as_str())
         .filter(|t| {
             let n = t.replace('\\', "/");
             ![
@@ -41,7 +42,6 @@ fn missing_textures<'a>(
                     || install.find_in(d, n.rsplit('/').next().unwrap()).is_some()
             })
         })
-        .map(String::as_str)
         .collect()
 }
 

@@ -110,10 +110,7 @@ pub fn sync_tile_zones(
             .iter()
             .map(opts_importer::map_spline::spline_instance_from)
             .collect();
-        tile_zones(tile, &records, origin, |rel| {
-            let p = job.sli(rel)?;
-            Some(Arc::new(opts_importer::spline::spline_from_profile(&p)))
-        })
+        tile_zones(tile, &records, origin, |rel| job.sli(rel))
     });
 }
 

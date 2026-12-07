@@ -66,7 +66,7 @@ pub use scenery_light::SceneryLightRecord;
 pub use scenery_path::{ScenePathRecord, SplineHelperRecord};
 pub use scenery_signal::{TrafficLightGroupRecord, TrafficPhaseRecord, TrafficProgramRecord};
 pub use source::{ContentError, ContentSource};
-pub use spline::SplineRecord;
+pub use spline::{SplineRecord, SplineTextureRecord, SurfaceSegmentRecord};
 pub use spline_profile::{
     SplineGraphicalProfileRecord, SplineHeightProfileRecord, SplinePathRecord,
     SplineProfilePointRecord, SplineRailEnhRecord,

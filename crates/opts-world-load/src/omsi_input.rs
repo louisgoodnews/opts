@@ -2,6 +2,7 @@
 //! ADR-0014 amendment and decision 0055). Field by field: no value is changed on the way.
 
 use opts_core::formats::scenery::{ScoPath, ScoTrafficLightGroup, SplinePath};
+use opts_model::SplinePathRecord;
 use opts_traffic::input::{
     LightGroupInput, LightPhaseInput, LightProgramInput, ScoPathInput, SplinePathInput,
 };
@@ -24,6 +25,21 @@ mod tile_tests;
 /// The `[path]` records of a `.sli` profile.
 #[must_use]
 pub fn spline_paths(paths: &[SplinePath]) -> Vec<SplinePathInput> {
+    paths
+        .iter()
+        .map(|p| SplinePathInput {
+            path_type: p.path_type,
+            offset_x: p.offset_x,
+            offset_z: p.offset_z,
+            width: p.width,
+            direction: p.direction,
+        })
+        .collect()
+}
+
+/// The `[path]` records of a spline record: the same fields as [`spline_paths`].
+#[must_use]
+pub fn spline_record_paths(paths: &[SplinePathRecord]) -> Vec<SplinePathInput> {
     paths
         .iter()
         .map(|p| SplinePathInput {

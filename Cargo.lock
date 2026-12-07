@@ -6146,7 +6146,7 @@ name = "opts-road-surf"
 version = "0.1.0"
 dependencies = [
  "image",
- "opts-core",
+ "opts-model",
 ]
 
 [[package]]
