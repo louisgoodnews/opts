@@ -11,11 +11,11 @@ use std::sync::Arc;
 
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::{load_decoded_records, GroundTriangle};
-use opts_core::formats::map::MapObjectInstance;
 use opts_core::formats::scenery::SceneryObject;
 use opts_importer::mesh_o3d::bend_record;
 use opts_importer::scenery::{base_surface_from_records, crossing_ground_faces_of};
 use opts_model::BaseSurfaceRecord;
+use opts_model::MapObjectRecord;
 
 use super::WorldLoadJob;
 
@@ -99,7 +99,7 @@ impl WorldLoadJob {
     }
 
     /// The `[object]`s of a tile: kept from an earlier read, otherwise read now.
-    fn objects_of(&mut self, key: (i32, i32)) -> Option<Arc<Vec<MapObjectInstance>>> {
+    fn objects_of(&mut self, key: (i32, i32)) -> Option<Arc<Vec<MapObjectRecord>>> {
         if let Some(o) = self.tile_objects.get(&key) {
             return Some(o.clone());
         }
@@ -128,9 +128,9 @@ impl WorldLoadJob {
             let (sin, cos) = o.heading_deg.to_radians().sin_cos();
             let place = |p: Vec3| {
                 Vec3::new(
-                    offset.x + o.position.x + p.x * cos + p.z * sin,
-                    offset.y + o.position.y - p.x * sin + p.z * cos,
-                    o.position.z + p.y,
+                    offset.x + o.position[0] + p.x * cos + p.z * sin,
+                    offset.y + o.position[1] - p.x * sin + p.z * cos,
+                    o.position[2] + p.y,
                 )
             };
             out.extend(faces.iter().map(|f| f.map(place)));

@@ -62,11 +62,11 @@ pub(crate) fn place_attached_objects(
             // The record as an ordinary object at the resolved spot (tile-local position for
             // whatever samples it, e.g. trees and the scene trace).
             let world = bevy_to_omsi_pos(transform.translation);
-            let obj = MapObjectInstance {
+            let obj = MapObjectRecord {
                 flag: a.flag,
                 sco_file: a.sco_file.clone(),
                 id_code: a.id_code,
-                position: Vec3::new(world.x - origin.0, world.y - origin.1, 0.0),
+                position: [world.x - origin.0, world.y - origin.1, 0.0],
                 heading_deg: a.heading_deg,
                 pitch_deg: a.pitch_deg,
                 roll_deg: a.roll_deg,

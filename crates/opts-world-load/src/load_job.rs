@@ -125,8 +125,7 @@ pub struct WorldLoadJob {
     /// Ground faces of crossings and surface objects by `.sco` (mesh axes), for the carve.
     pub(super) ground_faces: HashMap<PathBuf, crossing::ObjectFaces>,
     /// The `[object]`s of tiles read for the carve of their neighbours.
-    pub(super) tile_objects:
-        HashMap<(i32, i32), Arc<Vec<opts_core::formats::map::MapObjectInstance>>>,
+    pub(super) tile_objects: HashMap<(i32, i32), Arc<Vec<opts_model::MapObjectRecord>>>,
     /// The drawn ground surfaces of each tile (its splines' ribbons and its crossings' faces) in
     /// the tile's own frame, kept for the carve of the tile and its eight neighbours: one
     /// computation per tile instead of nine (M-0089 step 2). Pruned to the resident tiles'

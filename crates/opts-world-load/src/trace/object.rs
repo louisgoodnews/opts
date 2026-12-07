@@ -33,7 +33,7 @@ pub(crate) fn object(
     stats: &WorldStats,
     (before, started): (Counters, Instant),
     frame: Frame,
-    (obj, site): (&MapObjectInstance, Site<'_>),
+    (obj, site): (&MapObjectRecord, Site<'_>),
     (tile, key, origin): (&TileParts, (i32, i32), (f32, f32)),
     entity: Option<Entity>,
 ) {
@@ -47,9 +47,9 @@ pub(crate) fn object(
     };
     let transform = frame.transform.unwrap_or_else(|| {
         Transform::from_translation(omsi_to_bevy_pos(Vec3::new(
-            origin.0 + obj.position.x,
-            origin.1 + obj.position.y,
-            obj.position.z,
+            origin.0 + obj.position[0],
+            origin.1 + obj.position[1],
+            obj.position[2],
         )))
     });
     let mut kind_name = frame.kind.unwrap_or(if site.list == "attachments" {
@@ -76,7 +76,7 @@ pub(crate) fn object(
         index: Some(site.index),
         list: Some(site.list.into()),
         file: obj.sco_file.clone(),
-        pos: Some(obj.position.to_array()),
+        pos: Some(obj.position),
         rot_deg: Some([
             obj.heading_deg,
             obj.pitch_deg.unwrap_or(0.0),

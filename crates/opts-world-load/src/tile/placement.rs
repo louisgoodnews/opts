@@ -6,7 +6,7 @@ use std::path::Path;
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::{omsi_euler_to_bevy_quat, omsi_to_bevy_pos};
 use opts_bevy::TileTerrain;
-use opts_core::formats::map::MapObjectInstance;
+use opts_model::MapObjectRecord;
 
 use super::{ObjParts, Placement};
 use crate::{WorldLoadJob, WorldStats};
@@ -45,7 +45,7 @@ pub(super) fn object_transform(
     job: &WorldLoadJob,
     sco: &opts_core::formats::scenery::SceneryObject,
     (obj, placement, terrain, origin): (
-        &MapObjectInstance,
+        &MapObjectRecord,
         Placement,
         Option<&TileTerrain>,
         (f32, f32),
@@ -58,11 +58,11 @@ pub(super) fn object_transform(
     } else {
         terrain
             .as_ref()
-            .map_or(0.0, |t| t.height(obj.position.x, obj.position.y))
+            .map_or(0.0, |t| t.height(obj.position[0], obj.position[1]))
     };
     let mut z = match (placement, sco.has_absolute_height()) {
         (Placement::OnSpline(z), true) => z,
-        _ => terrain_h + obj.position.z,
+        _ => terrain_h + obj.position[2],
     };
     // `[rendertype] on_surface` objects (road markings, text on the road) lie on the road they
     // were placed on, not on the terrain below it: the map stores their height above the terrain
@@ -72,7 +72,7 @@ pub(super) fn object_transform(
     // height floated above (or sank into) it (Berlin-Spandau, Westerwaldstraße).
     let on_road_plane = sco.render_type.as_deref() == Some("on_surface") || on_marker;
     if on_road_plane && !sco.has_absolute_height() && matches!(placement, Placement::Tile) {
-        let (x, y) = (origin.0 + obj.position.x, origin.1 + obj.position.y);
+        let (x, y) = (origin.0 + obj.position[0], origin.1 + obj.position[1]);
         if let Some(road) = job
             .tile_ground
             .as_ref()
@@ -82,13 +82,13 @@ pub(super) fn object_transform(
             // hair over the road.
             z = road
                 + if on_marker {
-                    obj.position.z
+                    obj.position[2]
                 } else {
                     ON_SURFACE_LIFT_M
                 };
         }
     }
-    let world = Vec3::new(origin.0 + obj.position.x, origin.1 + obj.position.y, z);
+    let world = Vec3::new(origin.0 + obj.position[0], origin.1 + obj.position[1], z);
     // The map folder names the map (`maps/Berlin-Spandau`) for the per-object overrides.
     let map = job
         .config
@@ -128,7 +128,7 @@ pub(super) fn spawn_map_lights_only(
     commands: &mut Commands,
     children: &mut Vec<Entity>,
     (obj, sco, sco_path): (
-        &MapObjectInstance,
+        &MapObjectRecord,
         &opts_core::formats::scenery::SceneryObject,
         &Path,
     ),

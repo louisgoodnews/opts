@@ -9,7 +9,7 @@ pub(super) fn texture_overrides(
     job: &mut WorldLoadJob,
     images: &mut Assets<Image>,
     (sco, mesh_def): (&SceneryObject, &opts_core::formats::scenery::ScoMesh),
-    (sco_path, obj, key, string_names): (&Path, &MapObjectInstance, (i32, i32), &[String]),
+    (sco_path, obj, key, string_names): (&Path, &MapObjectRecord, (i32, i32), &[String]),
 ) -> Vec<TextureOverride> {
     mesh_def
         .materials

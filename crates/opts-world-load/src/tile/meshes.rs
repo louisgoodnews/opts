@@ -20,7 +20,7 @@ pub(super) fn load_sco_meshes(
     (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (sco, sco_path, model_dir, tex_dirs): (&SceneryObject, &Path, &Path, &[PathBuf]),
     (obj, key, string_names, bend): (
-        &MapObjectInstance,
+        &MapObjectRecord,
         (i32, i32),
         &[String],
         Option<&CrossingBend>,

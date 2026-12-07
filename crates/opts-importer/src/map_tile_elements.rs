@@ -1,24 +1,24 @@
-//! The element lists of a tile record in the parser's element types (M-0177 S7c1).
+//! The element lists of a tile record, in the types the tile build consumes (M-0177 S7c1, S7c2d).
 //!
-//! This is the boundary of the tile build: the consumers that still take the parser's
-//! `MapObjectInstance`, `MapSplineInstance`, `MapTrafficRule`, `MapSplineAttachment` and
-//! `MapAttachedObject` get them from here. S7c2 moves each consumer to the records and removes
-//! this module. Every conversion is lossless: the tests compare the round trip with the parser.
+//! The placed objects are records (S7c2d). The other lists are still the parser's element types:
+//! the consumers that take `MapSplineInstance`, `MapTrafficRule`, `MapSplineAttachment` and
+//! `MapAttachedObject` get them from here until S7c2a to S7c2c move them. Every conversion is
+//! lossless: the tests compare the round trip with the parser.
 
 use opts_model::{
     MapAttachedObjectRecord, MapObjectRecord, MapSplineAttachmentRecord, MapSplineInstanceRecord,
     MapTileRecord, MapTrafficRuleRecord, RuleOwnerRecord,
 };
 use opts_omsi::formats::map::{
-    MapAttachedObject, MapObjectInstance, MapSplineAttachment, MapSplineInstance, MapTrafficRule,
-    RepeaterLink, RuleOwner,
+    MapAttachedObject, MapSplineAttachment, MapSplineInstance, MapTrafficRule, RepeaterLink,
+    RuleOwner,
 };
 
-/// The element lists of one tile, in the parser's element types.
+/// The element lists of one tile: objects as records, the other lists in the parser's types.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct TileElements {
-    /// The placed objects (`[object]`).
-    pub objects: Vec<MapObjectInstance>,
+    /// The placed objects (`[object]`), as records.
+    pub objects: Vec<MapObjectRecord>,
     /// The placed splines (`[spline]`).
     pub splines: Vec<MapSplineInstance>,
     /// The traffic rules (`[rule]`).
@@ -35,31 +35,13 @@ impl TileElements {
     #[must_use]
     pub fn from_record(tile: &MapTileRecord) -> Self {
         Self {
-            objects: tile.objects.iter().map(object_to).collect(),
+            objects: tile.objects.clone(),
             splines: tile.splines.iter().map(spline_to).collect(),
             rules: tile.rules.iter().map(rule_to).collect(),
             spline_attachments: tile.spline_attachments.iter().map(attachment_to).collect(),
             attached_objects: tile.attached_objects.iter().map(attached_to).collect(),
         }
     }
-}
-
-/// A placed object in the parser's type.
-fn object_to(o: &MapObjectRecord) -> MapObjectInstance {
-    let mut out = MapObjectInstance {
-        flag: o.flag,
-        sco_file: o.sco_file.clone(),
-        id_code: o.id_code,
-        position: Default::default(),
-        heading_deg: o.heading_deg,
-        pitch_deg: o.pitch_deg,
-        roll_deg: o.roll_deg,
-        string_vars: o.string_vars.clone(),
-    };
-    out.position.x = o.position[0];
-    out.position.y = o.position[1];
-    out.position.z = o.position[2];
-    out
 }
 
 /// A placed spline in the parser's type.

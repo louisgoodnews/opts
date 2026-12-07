@@ -7,7 +7,7 @@ impl WorldLoadJob {
     /// program, else its own first program.
     pub(super) fn signal_for(
         &mut self,
-        obj: &MapObjectInstance,
+        obj: &MapObjectRecord,
         sco: &SceneryObject,
     ) -> Option<SignalProgram> {
         let program_of = |s: &SceneryObject, i: usize| {

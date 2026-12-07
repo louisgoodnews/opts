@@ -45,7 +45,7 @@ impl WorldLoadJob {
     /// (`docs/src/formats/map/lists.md`). The draw is a hash of the marker's id code and position
     /// (the instances of an attachment share the id), so a bay shows the same car on every load.
     /// `None` for a bay that stays empty (`gameplay.parked`).
-    pub(crate) fn parked_vehicle(&mut self, marker: &MapObjectInstance) -> Option<String> {
+    pub(crate) fn parked_vehicle(&mut self, marker: &MapObjectRecord) -> Option<String> {
         let selector = parklist_selector(marker.string_vars.first().map(String::as_str));
         let permille = u64::from(self.parked_permille);
         let list = self.parklist(selector);
@@ -54,7 +54,7 @@ impl WorldLoadJob {
         }
         let cm = |v: f32| (f64::from(v) * 100.0).round() as i64 as u64;
         let mut h = marker.id_code;
-        for v in [cm(marker.position.x), cm(marker.position.y)] {
+        for v in [cm(marker.position[0]), cm(marker.position[1])] {
             h = h.rotate_left(21) ^ v;
         }
         // splitmix64 finaliser: spreads consecutive ids evenly.

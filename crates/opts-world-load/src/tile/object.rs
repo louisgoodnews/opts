@@ -84,7 +84,7 @@ fn spawn_editor_only_parts(
     commands: &mut Commands,
     children: &mut Vec<Entity>,
     (obj, sco, sco_path, transform): (
-        &MapObjectInstance,
+        &MapObjectRecord,
         &opts_core::formats::scenery::SceneryObject,
         &Path,
         Transform,

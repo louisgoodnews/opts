@@ -8,7 +8,7 @@ use opts_bevy::coords::{bevy_to_omsi_pos, omsi_euler_to_bevy_quat, omsi_to_bevy_
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::text_texture::{resolve_text, TextSpec};
 use opts_bevy::{ContentLoader, TextureOverride, TileTerrain};
-use opts_core::formats::map::MapObjectInstance;
+use opts_model::MapObjectRecord;
 use opts_model::{model_cfg::ModelLodRecord, ModelConfigRecord};
 
 use opts_stream_budget::FrameBudget;
@@ -20,7 +20,7 @@ use super::{LoadAssets, WorldLoadJob, WorldStats};
 
 /// An object instance with where it stands: instance, placement, terrain, tile key and origin.
 type ObjSpot<'a> = (
-    &'a MapObjectInstance,
+    &'a MapObjectRecord,
     Placement,
     Option<&'a TileTerrain>,
     (i32, i32),

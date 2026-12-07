@@ -13,8 +13,8 @@ use opts_bevy::scenery_runtime::{
     SceneryObjectInput, SceneryScripts,
 };
 use opts_bevy::{attach_model_parts, ModelPart};
-use opts_core::formats::map::MapObjectInstance;
 use opts_core::formats::scenery::SceneryObject;
+use opts_model::MapObjectRecord;
 use opts_sim::script::{load_scenery_scripts, Diagnostic, ScriptEngine, Severity};
 use opts_traffic::SignalProgram;
 

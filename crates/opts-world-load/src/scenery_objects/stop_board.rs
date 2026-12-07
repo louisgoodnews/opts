@@ -21,7 +21,7 @@ impl WorldLoadJob {
     pub(crate) fn stop_board_for(
         &mut self,
         sco: &SceneryObject,
-        obj: &MapObjectInstance,
+        obj: &MapObjectRecord,
     ) -> Option<StopBoardContext> {
         if !sco.bus_stop {
             return None;

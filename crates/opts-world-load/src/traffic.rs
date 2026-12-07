@@ -17,8 +17,9 @@ use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::{omsi_euler_to_bevy_quat, omsi_to_bevy_pos};
 use opts_bevy::TileTerrain;
 use opts_core::formats::map::lists::day;
-use opts_core::formats::map::{DensityProfile, MapObjectInstance};
+use opts_core::formats::map::DensityProfile;
 use opts_model::model_cfg::ModelLodRecord;
+use opts_model::MapObjectRecord;
 use opts_traffic::{
     group_targets, segments_from_tile, signals_from_tile, AgentId, ConnectParams, LaneGraph,
     LaneKind, LaneSegment, PathSource, Rng, SignalKey, SignalProgram, TrafficWorld, VehicleClass,

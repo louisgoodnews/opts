@@ -10,7 +10,7 @@ use super::*;
 pub(super) fn object_parents(
     site: &Site<'_>,
     tile: &TileParts,
-    obj: &MapObjectInstance,
+    obj: &MapObjectRecord,
     key: (i32, i32),
 ) -> Vec<ParentRef> {
     let mut parents = Vec::new();

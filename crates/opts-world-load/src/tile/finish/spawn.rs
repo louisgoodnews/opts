@@ -41,7 +41,7 @@ fn merge_static(
 fn spawn_root(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
-    (obj, sco, sco_dir): (&MapObjectInstance, &SceneryObject, &Path),
+    (obj, sco, sco_dir): (&MapObjectRecord, &SceneryObject, &Path),
     (transform, mesh_parts, template, children): ObjParts<'_>,
 ) {
     let name = sco
@@ -73,7 +73,7 @@ fn spawn_root(
 pub(in super::super) fn spawn_cfg_object(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
-    (obj, key, transform): (&MapObjectInstance, (i32, i32), Transform),
+    (obj, key, transform): (&MapObjectRecord, (i32, i32), Transform),
     (sco_path, sco_dir, cfg_rel): (&Path, &Path, &str),
     children: &mut Vec<Entity>,
 ) {
@@ -97,7 +97,7 @@ pub(in super::super) fn spawn_cfg_object(
 pub(in super::super) fn place_meshes(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
-    (obj, sco, sco_dir): (&MapObjectInstance, &SceneryObject, &Path),
+    (obj, sco, sco_dir): (&MapObjectRecord, &SceneryObject, &Path),
     (transform, mesh_parts, template, children): ObjParts<'_>,
 ) {
     let statics = (sco, &mesh_parts[..], template.as_ref());

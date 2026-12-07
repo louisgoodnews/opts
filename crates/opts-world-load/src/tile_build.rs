@@ -13,7 +13,7 @@ use crate::tile_parts::TileParts;
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::TileTerrain;
-use opts_core::formats::map::MapObjectInstance;
+use opts_model::MapObjectRecord;
 
 use opts_game_state::in_game::types::InGameEntity;
 use opts_stream_budget::FrameBudget;
@@ -72,7 +72,7 @@ pub(super) struct TileBuild {
     pub(super) terrain_input: Option<TerrainInput>,
     /// Neighbours whose surfaces are ready (index into the nine-tile neighbourhood).
     pub(super) next_neighbour: usize,
-    pub(super) attached: Vec<(MapObjectInstance, f32)>,
+    pub(super) attached: Vec<(MapObjectRecord, f32)>,
     pub(super) splines_failed_before: usize,
     pub(super) phase: Phase,
     pub(super) next_object: usize,

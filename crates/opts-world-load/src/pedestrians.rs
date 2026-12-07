@@ -11,7 +11,7 @@ use opts_bevy::coords::{omsi_euler_to_bevy_quat, omsi_to_bevy_pos};
 use opts_bevy::TileTerrain;
 use opts_bevy::{pose_rotations, rest_pivots, spawn_human, Human, HumanPose, ModelPart};
 use opts_core::formats::humans::HumanProfile;
-use opts_core::formats::map::MapObjectInstance;
+use opts_model::MapObjectRecord;
 use opts_sim::pedestrian::{
     gait, lanes_from_object, lanes_from_spline, Advance, FootLane, PedestrianNet, Walker,
 };

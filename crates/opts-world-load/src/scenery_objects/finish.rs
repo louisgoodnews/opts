@@ -33,7 +33,7 @@ impl WorldLoadJob {
         commands: &mut Commands,
         (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
         root: Entity,
-        (sco, obj): (&SceneryObject, &MapObjectInstance),
+        (sco, obj): (&SceneryObject, &MapObjectRecord),
         mesh_parts: Vec<Vec<ModelPart>>,
         template: Option<Arc<ScriptTemplate>>,
     ) {

@@ -20,7 +20,12 @@ impl WorldLoadJob {
             };
             let tile = TileParts::new(record);
             if let Some(obj) = tile.elements.objects.iter().find(|o| o.id_code == id_code) {
-                return Some((key, obj.position, obj.heading_deg, obj.sco_file.clone()));
+                return Some((
+                    key,
+                    Vec3::from_array(obj.position),
+                    obj.heading_deg,
+                    obj.sco_file.clone(),
+                ));
             }
             if let Some(att) = tile
                 .elements
@@ -38,7 +43,13 @@ impl WorldLoadJob {
                     |_, _| 0.0,
                 );
                 if let Some((obj, _)) = placed.first() {
-                    return Some((key, obj.position, obj.heading_deg, obj.sco_file.clone()));
+                    let obj = opts_importer::map_tile::object_from(obj);
+                    return Some((
+                        key,
+                        Vec3::from_array(obj.position),
+                        obj.heading_deg,
+                        obj.sco_file,
+                    ));
                 }
             }
         }

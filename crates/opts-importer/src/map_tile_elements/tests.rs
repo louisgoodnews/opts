@@ -17,7 +17,7 @@ const TILE: &str = "[version]\n14\n\n[object]\n0\nSceneryobjects\\Generic\\car_p
 fn every_element_list_round_trips_to_the_parser_values() {
     let parsed = MapTile::from_text(TILE).unwrap();
     let back = TileElements::from_record(&map_tile_from_parsed(&parsed));
-    assert_eq!(back.objects, parsed.objects);
+    assert_eq!(back.objects, map_tile_from_parsed(&parsed).objects);
     assert_eq!(back.splines, parsed.splines);
     assert_eq!(back.rules, parsed.rules);
     assert_eq!(back.spline_attachments, parsed.spline_attachments);

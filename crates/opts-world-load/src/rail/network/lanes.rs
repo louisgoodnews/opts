@@ -8,7 +8,7 @@ use crate::tile_parts::TileParts;
 pub(crate) fn tile_rail_lanes(
     job: &mut WorldLoadJob,
     tile: &TileParts,
-    attached: &[(MapObjectInstance, f32)],
+    attached: &[(MapObjectRecord, f32)],
     terrain: Option<&TileTerrain>,
     origin: (f32, f32),
 ) -> Vec<FootLane> {
@@ -39,13 +39,13 @@ pub(crate) fn tile_rail_lanes(
         let ground = if absolute {
             0.0
         } else {
-            terrain.map_or(0.0, |t| t.height(obj.position.x, obj.position.y))
+            terrain.map_or(0.0, |t| t.height(obj.position[0], obj.position[1]))
         };
         let z = match (attached_z, absolute) {
             (Some(z), true) => z,
-            _ => ground + obj.position.z,
+            _ => ground + obj.position[2],
         };
-        let world = Vec3::new(origin.0 + obj.position.x, origin.1 + obj.position.y, z);
+        let world = Vec3::new(origin.0 + obj.position[0], origin.1 + obj.position[1], z);
         if sco.switch_positions > 0 {
             let key = opts_sim::pedestrian::switches::switch_key(world.x, world.y);
             out.extend(opts_sim::pedestrian::lanes_from_points_object(

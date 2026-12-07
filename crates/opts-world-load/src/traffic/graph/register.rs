@@ -52,7 +52,7 @@ pub fn register_parked_object(
     commands: &mut Commands,
     key: (i32, i32),
     origin: (f32, f32),
-    obj: &MapObjectInstance,
+    obj: &MapObjectRecord,
 ) {
     // The traffic must see the parked vehicle as an obstacle on the lane it stands on.
     let footprint = job
@@ -69,8 +69,8 @@ pub fn register_parked_object(
     let h = f64::from(obj.heading_deg).to_radians();
     let (fwd, right) = (DVec2::new(h.sin(), h.cos()), DVec2::new(h.cos(), -h.sin()));
     let pos = DVec2::new(
-        f64::from(origin.0 + obj.position.x),
-        f64::from(origin.1 + obj.position.y),
+        f64::from(origin.0 + obj.position[0]),
+        f64::from(origin.1 + obj.position[1]),
     );
     register_parked(
         commands,

@@ -14,7 +14,7 @@ pub(in crate::tile) fn no_mesh_parts(
         &mut Assets<StandardMaterial>,
     ),
     (obj, sco, sco_path, sco_dir, key): (
-        &MapObjectInstance,
+        &MapObjectRecord,
         &opts_core::formats::scenery::SceneryObject,
         &Path,
         &Path,

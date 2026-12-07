@@ -5,8 +5,8 @@ use std::path::Path;
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::{omsi_euler_to_bevy_quat, omsi_to_bevy_pos};
 use opts_bevy::{tree_billboard_material, tree_billboard_mesh, ContentLoader, TileTerrain};
-use opts_core::formats::map::MapObjectInstance;
 use opts_core::formats::scenery::ScoTree;
+use opts_model::MapObjectRecord;
 
 use opts_tree_foliage as foliage;
 
@@ -23,12 +23,7 @@ use super::{WorldLoadJob, WorldStats};
 pub(super) fn spawn_tree(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials, images, _): crate::stores::SegmentStores<'_>,
-    (tree, obj, origin, terrain): (
-        &ScoTree,
-        &MapObjectInstance,
-        (f32, f32),
-        Option<&TileTerrain>,
-    ),
+    (tree, obj, origin, terrain): (&ScoTree, &MapObjectRecord, (f32, f32), Option<&TileTerrain>),
 ) -> Option<Entity> {
     let var = |i: usize| {
         obj.string_vars
@@ -66,11 +61,11 @@ pub(super) fn spawn_tree(
         return None;
     };
 
-    let ground = terrain.map_or(0.0, |t| t.height(obj.position.x, obj.position.y));
+    let ground = terrain.map_or(0.0, |t| t.height(obj.position[0], obj.position[1]));
     let world = Vec3::new(
-        origin.0 + obj.position.x,
-        origin.1 + obj.position.y,
-        ground + obj.position.z,
+        origin.0 + obj.position[0],
+        origin.1 + obj.position[1],
+        ground + obj.position[2],
     );
     let mesh = tree_billboard_mesh(height, height * ratio);
     stats.scene_vertices += mesh.count_vertices();

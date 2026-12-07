@@ -76,6 +76,9 @@ pub(in super::super) fn attachments_step(b: &mut TileBuild, job: &mut WorldLoadJ
             &job.grid,
             |x, y| terrain.map_or(0.0, |t| t.height(x, y)),
         )
+        .iter()
+        .map(|(o, z)| (opts_importer::map_tile::object_from(o), *z))
+        .collect()
     };
     b.phase = Phase::Registries;
 }

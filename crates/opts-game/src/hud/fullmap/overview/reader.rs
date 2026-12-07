@@ -91,7 +91,7 @@ pub(super) fn read_tiles(
                     .filter(|o| source.scenery(&o.sco_file).is_some_and(|s| s.bus_stop))
                     .map(|o| {
                         let pos =
-                            origin + DVec2::new(f64::from(o.position.x), f64::from(o.position.y));
+                            origin + DVec2::new(f64::from(o.position[0]), f64::from(o.position[1]));
                         (o.id_code, pos, f64::from(o.heading_deg).to_radians())
                     })
                     .collect::<Vec<_>>();

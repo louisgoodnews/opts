@@ -14,7 +14,7 @@ pub(super) use spawn::{place_meshes, spawn_cfg_object};
 pub(super) fn register_placed(
     (job, commands): (&mut WorldLoadJob, &mut Commands),
     (obj, sco, sco_path, model_dir): (
-        &MapObjectInstance,
+        &MapObjectRecord,
         &std::sync::Arc<SceneryObject>,
         &Path,
         &Path,
@@ -58,7 +58,7 @@ pub(super) fn register_placed(
 pub(super) fn lookup_sco(
     job: &mut WorldLoadJob,
     stats: &mut WorldStats,
-    obj: &MapObjectInstance,
+    obj: &MapObjectRecord,
 ) -> Option<(std::path::PathBuf, std::sync::Arc<SceneryObject>)> {
     let t_sco = opts_logging::stream_trace::span("obj.sco");
     let sco_found = job.sco(&obj.sco_file);

@@ -60,7 +60,11 @@ fn scene_points(b: &TileBuild) -> Vec<(f32, f32)> {
         .elements
         .objects
         .iter()
-        .map(|o| at(o.position))
-        .chain(b.attached.iter().map(|(o, _)| at(o.position)))
+        .map(|o| at(Vec3::from_array(o.position)))
+        .chain(
+            b.attached
+                .iter()
+                .map(|(o, _)| at(Vec3::from_array(o.position))),
+        )
         .collect()
 }
