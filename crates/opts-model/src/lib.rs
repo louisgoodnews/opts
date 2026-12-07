@@ -24,6 +24,8 @@ pub mod map_terrain;
 pub mod map_tile;
 pub mod map_tile_attach;
 pub mod map_tile_rules;
+pub mod mesh_o3d;
+pub mod mesh_x;
 pub mod model_cfg;
 pub mod scenery;
 pub mod scenery_light;
@@ -44,6 +46,10 @@ pub use map_terrain::{MapTerrainRecord, MapWaterRecord};
 pub use map_tile::{MapObjectRecord, MapTileRecord};
 pub use map_tile_attach::{MapAttachedObjectRecord, MapSplineAttachmentRecord, RepeaterLinkRecord};
 pub use map_tile_rules::{MapTrafficRuleRecord, RuleOwnerRecord};
+pub use mesh_o3d::{
+    MeshVertexLayout, O3dChunkRecord, O3dMaterialRecord, O3dRecord, O3dVertexRecord,
+};
+pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVertexRecord};
 pub use model_cfg::ModelConfigRecord;
 pub use scenery::{MapLightRecord, MaterialRef, MeshRef, SceneryRecord};
 pub use scenery_light::SceneryLightRecord;

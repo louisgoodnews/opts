@@ -20,6 +20,8 @@ pub mod map_tile_attach;
 pub mod map_tile_elements;
 pub mod map_tile_overlay;
 pub mod map_tile_rules;
+pub mod mesh_o3d;
+pub mod mesh_x;
 pub mod scenery;
 pub mod script;
 pub mod spline;
