@@ -98,6 +98,22 @@ pub(super) fn handle_st_lifecycle_text(
         _ => None,
     }
 }
+/// The glyph cells of a record font, copied field by field into the canvas's neutral input.
+fn glyph_cells(font: &OftFont) -> std::collections::HashMap<char, GlyphCell> {
+    font.chars
+        .iter()
+        .map(|(c, g)| {
+            (
+                *c,
+                GlyphCell {
+                    x_start: g.x_start,
+                    x_end: g.x_end,
+                    y_top: g.y_top,
+                },
+            )
+        })
+        .collect()
+}
 pub(super) fn draw_st_text(ctx: &VehicleHostContext, st: &mut Stacks) {
     let text = st.strings.pop().unwrap_or_default();
     let spacing = st.numbers.pop().unwrap_or(0.0) as i32;
@@ -116,14 +132,15 @@ pub(super) fn draw_st_text(ctx: &VehicleHostContext, st: &mut Stacks) {
                             Some(b) => {
                                 crate::script_text::draw_text(tex, x, y, font, &b, &text, spacing)
                             }
-                            None => tex.text_out(
-                                x,
-                                y,
-                                &opts_importer::font::oft_font_to_parsed(font),
-                                &text,
-                                alignment,
-                                spacing,
-                            ),
+                            None => {
+                                let cells = glyph_cells(font);
+                                let glyphs = GlyphCells {
+                                    chars: &cells,
+                                    line_height: font.line_height,
+                                    gap: font.gap,
+                                };
+                                tex.text_out(x, y, &glyphs, &text, alignment, spacing)
+                            }
                         }
                     }
                 }

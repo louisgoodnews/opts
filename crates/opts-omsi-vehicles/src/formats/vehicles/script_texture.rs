@@ -7,8 +7,6 @@
 
 use std::path::Path;
 
-use crate::formats::oft::OftFont;
-
 /// Trait defining the script texture canvas drawing operations.
 pub trait ScriptTextureCanvas: Send + Sync {
     /// Texture width in pixels.
@@ -75,12 +73,13 @@ pub trait ScriptTextureCanvas: Send + Sync {
     /// Decodes image bytes and blits them onto the canvas.
     fn load_tex_bytes(&mut self, bytes: &[u8]) -> Result<(), String>;
 
-    /// Draws a text string onto the canvas using the given font and letter spacing (`STTextOut`).
+    /// Draws a text string onto the canvas using the given glyph cells and letter spacing
+    /// (`STTextOut`).
     fn text_out(
         &mut self,
         x: i32,
         y: i32,
-        font: &OftFont,
+        glyphs: &GlyphCells<'_>,
         text: &str,
         alignment: u32,
         spacing: i32,
@@ -94,7 +93,9 @@ pub trait ScriptTextureCanvas: Send + Sync {
 }
 
 mod cpu;
+mod glyphs;
 pub use cpu::CpuScriptTexture;
+pub use glyphs::{GlyphCell, GlyphCells};
 
 #[cfg(test)]
 mod tests;

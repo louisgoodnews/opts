@@ -2,9 +2,7 @@
 
 use std::path::Path;
 
-use crate::formats::oft::OftFont;
-
-use super::ScriptTextureCanvas;
+use super::{GlyphCells, ScriptTextureCanvas};
 
 mod draw;
 mod text;
@@ -151,12 +149,12 @@ impl ScriptTextureCanvas for CpuScriptTexture {
         &mut self,
         x: i32,
         y: i32,
-        font: &OftFont,
+        glyphs: &GlyphCells<'_>,
         text: &str,
         _alignment: u32,
         spacing: i32,
     ) {
-        self.text_out_inner(x, y, font, text, _alignment, spacing);
+        self.text_out_inner(x, y, glyphs, text, _alignment, spacing);
     }
 
     fn raw_rgba(&self) -> &[u8] {

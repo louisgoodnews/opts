@@ -1,15 +1,13 @@
-//! Text output of the in-memory canvas: the glyph cells of an OFT font.
+//! Text output of the in-memory canvas: the glyph cells of a font.
 
-use crate::formats::oft::OftFont;
-
-use super::CpuScriptTexture;
+use super::{CpuScriptTexture, GlyphCells};
 
 impl CpuScriptTexture {
     pub(super) fn text_out_inner(
         &mut self,
         x: i32,
         y: i32,
-        font: &OftFont,
+        glyphs: &GlyphCells<'_>,
         text: &str,
         _alignment: u32,
         spacing: i32,
@@ -19,9 +17,9 @@ impl CpuScriptTexture {
         let mut pen_x = x;
 
         for c in text.chars() {
-            if let Some(glyph) = font.chars.get(&c) {
+            if let Some(glyph) = glyphs.chars.get(&c) {
                 let glyph_w = glyph.x_end.saturating_sub(glyph.x_start);
-                let glyph_h = font.line_height.max(1);
+                let glyph_h = glyphs.line_height.max(1);
 
                 // Draw filled glyph area with current color
                 for gy in 0..glyph_h {
@@ -38,9 +36,9 @@ impl CpuScriptTexture {
                         self.buffer[offset..offset + 4].copy_from_slice(&pixel);
                     }
                 }
-                pen_x += glyph_w as i32 + spacing + font.gap as i32;
+                pen_x += glyph_w as i32 + spacing + glyphs.gap as i32;
             } else if c == ' ' {
-                pen_x += (font.line_height / 2).max(4) as i32 + spacing;
+                pen_x += (glyphs.line_height / 2).max(4) as i32 + spacing;
             }
         }
         self.dirty = true;

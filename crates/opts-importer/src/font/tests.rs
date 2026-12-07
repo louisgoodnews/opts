@@ -1,5 +1,5 @@
 //! Parity of the font records with the parser: each field of each record equals the parser's
-//! value for the same bytes, and the bridge gives the parser's values back.
+//! value for the same bytes.
 
 use opts_omsi::formats::oft as parser;
 
@@ -27,13 +27,6 @@ fn record_equals_parser_field_by_field() {
             );
         }
     }
-}
-
-#[test]
-fn bridge_gives_the_parser_values_back() {
-    let parsed = parser::OftFile::parse(SAMPLE.as_bytes()).expect("parse");
-    let back = oft_file_to_parsed(&oft_from_parsed(&parsed));
-    assert_eq!(back, parsed);
 }
 
 #[test]

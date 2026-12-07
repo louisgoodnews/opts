@@ -1,15 +1,10 @@
 //! Bitmap fonts (`Fonts/*.oft`): the parser's `OftFile` and `OftFont` copied field by field into
 //! the records of `opts-model` (R3: the values come from the parser, never re-derived).
-//! [`bridge`] goes the other way for the callers that still take the parser type.
 
 use opts_model::{OftChar, OftFile, OftFont};
 use opts_omsi::formats::oft as parser;
 
 use crate::ScanError;
-
-mod bridge;
-
-pub use bridge::{oft_file_to_parsed, oft_font_to_parsed};
 
 /// Parses a `.oft` with the parser and copies the result.
 ///

@@ -7,7 +7,9 @@
 use std::path::PathBuf;
 use std::sync::{Arc, RwLock};
 
-pub(crate) use opts_core::formats::script_texture::{CpuScriptTexture, ScriptTextureCanvas};
+pub(crate) use opts_core::formats::script_texture::{
+    CpuScriptTexture, GlyphCell, GlyphCells, ScriptTextureCanvas,
+};
 use opts_model::OftFont;
 use opts_sim::script::{ExternalHandler, Stacks};
 

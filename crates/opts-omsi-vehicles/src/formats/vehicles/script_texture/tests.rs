@@ -1,7 +1,6 @@
 //! Unit tests for `super` (`script_texture.rs`).
 
 use super::*;
-use crate::formats::oft::OftChar;
 use std::collections::HashMap;
 
 #[test]
@@ -58,7 +57,7 @@ fn cpu_script_texture_text_out() {
     let mut chars = HashMap::new();
     chars.insert(
         'A',
-        OftChar {
+        GlyphCell {
             x_start: 0,
             x_end: 8,
             y_top: 0,
@@ -66,24 +65,20 @@ fn cpu_script_texture_text_out() {
     );
     chars.insert(
         'B',
-        OftChar {
+        GlyphCell {
             x_start: 8,
             x_end: 16,
             y_top: 0,
         },
     );
-
-    let font = OftFont {
-        name: "TestFont".into(),
-        bitmap: "font.bmp".into(),
-        alpha: "font_alpha.bmp".into(),
+    let glyphs = GlyphCells {
+        chars: &chars,
         line_height: 12,
         gap: 1,
-        chars,
     };
 
     canvas.set_color(255, 255, 0, 0);
-    canvas.text_out(5, 5, &font, "AB", 0, 2);
+    canvas.text_out(5, 5, &glyphs, "AB", 0, 2);
 
     // Pen advances: 5 + 8 (A) + 2 (spacing) + 1 (gap) = 16
     // Character A should be drawn around (5..13, 5..17)
@@ -110,8 +105,28 @@ const GOLDEN_TEXT_OUT: u64 = 6_865_719_504_252_139_237;
 fn text_out_golden_output_is_unchanged() {
     let file = crate::formats::oft::OftFile::parse(GOLDEN_OFT.as_bytes()).expect("parse");
     let font = &file.fonts[0];
+    // The neutral input: the parser's cells copied into the glyph type, field by field.
+    let chars: HashMap<char, GlyphCell> = font
+        .chars
+        .iter()
+        .map(|(c, g)| {
+            (
+                *c,
+                GlyphCell {
+                    x_start: g.x_start,
+                    x_end: g.x_end,
+                    y_top: g.y_top,
+                },
+            )
+        })
+        .collect();
+    let glyphs = GlyphCells {
+        chars: &chars,
+        line_height: font.line_height,
+        gap: font.gap,
+    };
     let mut canvas = CpuScriptTexture::new(128, 32);
     canvas.set_color(255, 255, 0, 0);
-    canvas.text_out(5, 5, font, "AB A", 0, 2);
+    canvas.text_out(5, 5, &glyphs, "AB A", 0, 2);
     assert_eq!(fnv1a(canvas.raw_rgba()), GOLDEN_TEXT_OUT);
 }
