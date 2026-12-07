@@ -58,9 +58,9 @@ impl WorldLoadJob {
                 // A bent crossing's paths and arms follow its base surface.
                 let o = Arc::new(o);
                 match self.crossing_base(&path, &o) {
-                    Some((_, base)) => {
-                        Some(Arc::new(opts_importer::scenery::bent_scenery(&o, &base)))
-                    }
+                    Some((_, base)) => Some(Arc::new(opts_importer::scenery::bent_parsed_scenery(
+                        &o, &base,
+                    ))),
                     None => Some(o),
                 }
             }

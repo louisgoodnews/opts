@@ -7,7 +7,7 @@ mod light;
 mod path;
 mod surface;
 
-pub use crossing::{bent_scenery, crossing_ground_faces_of};
+pub use crossing::{bent_parsed_scenery, bent_scenery, crossing_ground_faces_of};
 pub use light::light_from_sco;
 pub use path::{helper_from_sco, parsed_helper, parsed_path, path_from_sco};
 pub(crate) use surface::parsed_base_surface;

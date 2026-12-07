@@ -4,7 +4,7 @@ use super::*;
 use opts_importer::map_terrain::terrain_from_bytes;
 use opts_importer::map_tile::map_tile_from_bytes;
 use opts_importer::mesh_o3d::bend_record;
-use opts_importer::scenery::base_surface_from_records;
+use opts_importer::scenery::{base_surface_from_records, scenery_from_bytes};
 use opts_importer::spline::spline_from_bytes;
 
 pub(super) struct Map {
@@ -14,7 +14,7 @@ pub(super) struct Map {
     pub(super) grid: TileGrid,
     pub(super) tiles: HashMap<(i32, i32), Option<Arc<MapTileRecord>>>,
     pub(super) sli: HashMap<String, Option<Arc<SplineRecord>>>,
-    pub(super) sco: HashMap<String, Option<(PathBuf, Arc<SceneryObject>)>>,
+    pub(super) sco: HashMap<String, Option<(PathBuf, Arc<SceneryRecord>)>>,
 }
 
 impl Map {
@@ -82,13 +82,13 @@ impl Map {
             .clone()
     }
 
-    pub(super) fn sco(&mut self, rel: &str) -> Option<(PathBuf, Arc<SceneryObject>)> {
+    pub(super) fn sco(&mut self, rel: &str) -> Option<(PathBuf, Arc<SceneryRecord>)> {
         let install = &self.install;
         self.sco
             .entry(rel.to_lowercase())
             .or_insert_with(|| {
                 let p = install.find_file(rel)?;
-                let o = SceneryObject::parse(&std::fs::read(&p).ok()?).ok()?;
+                let o = scenery_from_bytes(&std::fs::read(&p).ok()?).ok()?;
                 Some((p, Arc::new(o)))
             })
             .clone()
@@ -132,7 +132,7 @@ pub(super) fn place(o: &MapObjectRecord, x: f32, forward: f32) -> Vec2 {
 pub(super) fn bent_meshes(
     map: &Map,
     sco_path: &Path,
-    sco: &SceneryObject,
+    sco: &SceneryRecord,
 ) -> Option<(Vec<O3dRecord>, BaseSurfaceRecord)> {
     let base_file = sco.crossing_deformation.as_ref()?;
     let base = base_surface_from_records(

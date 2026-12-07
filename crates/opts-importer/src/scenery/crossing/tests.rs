@@ -5,13 +5,11 @@ use crate::mesh_o3d::{bend_record, mesh_from_parsed_o3d};
 use crate::scenery::surface::{
     base_surface_from_records, parsed_base_surface, test_record as record,
 };
-use glam::Vec3;
-use opts_omsi::formats::scenery::ScoSplineHelper;
 
-const QUAD: [[u32; 3]; 2] = [[0, 1, 2], [0, 2, 3]];
+pub(super) const QUAD: [[u32; 3]; 2] = [[0, 1, 2], [0, 2, 3]];
 
 /// A square of side 10 m centred on the origin, at height `y`.
-fn square(y: f32) -> [[f32; 3]; 4] {
+pub(super) fn square(y: f32) -> [[f32; 3]; 4] {
     [
         [-5.0, y, -5.0],
         [5.0, y, -5.0],
@@ -100,24 +98,4 @@ fn bend_raises_each_vertex_as_the_parser_bends_it() {
         got[0][1]
     );
     assert_eq!(bent.vertex_layout, want.vertex_layout);
-}
-
-#[test]
-fn a_bent_object_moves_its_helpers_as_the_parser_does() {
-    let base = base_surface_from_records(&[record(&square(2.0), &QUAD)]);
-    let mut sco = SceneryObject::default();
-    sco.spline_helpers.push(ScoSplineHelper {
-        profile_file: String::new(),
-        position: Vec3::new(1.0, 2.0, 3.0),
-        rotation_deg: 0.0,
-        extra: Vec::new(),
-    });
-    let bent = bent_scenery(&sco, &base);
-    let want = sco.bent(&parsed_base_surface(&base));
-    assert_eq!(
-        bent.spline_helpers[0].position,
-        want.spline_helpers[0].position
-    );
-    assert!((bent.spline_helpers[0].position.z - 5.0).abs() < 1e-5);
-    assert!(bent.paths.is_empty());
 }

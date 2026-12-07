@@ -20,9 +20,10 @@ use opts_bevy::{
     TileTerrain, CARVE_COVER_M,
 };
 use opts_core::formats::map::MapManifest;
-use opts_core::formats::scenery::SceneryObject;
 use opts_importer::scenery::{bent_scenery, crossing_ground_faces_of};
-use opts_model::{BaseSurfaceRecord, MapObjectRecord, MapTileRecord, O3dRecord, SplineRecord};
+use opts_model::{
+    BaseSurfaceRecord, MapObjectRecord, MapTileRecord, O3dRecord, SceneryRecord, SplineRecord,
+};
 use opts_types::TileGrid;
 
 #[path = "terrain_carve_content/support.rs"]

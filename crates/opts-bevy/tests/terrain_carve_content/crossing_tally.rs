@@ -52,11 +52,12 @@ impl Tally {
         map: &mut Map,
         key: (i32, i32),
         o: &MapObjectRecord,
-        bent: &SceneryObject,
+        bent: &SceneryRecord,
     ) {
         for h in &bent.spline_helpers {
-            let at = place(o, h.position.x, h.position.y);
-            let z = o.position[2] + h.position.z;
+            let [x, y, dz] = h.position;
+            let at = place(o, x, y);
+            let z = o.position[2] + dz;
             let mut best: Option<(f32, f32)> = None;
             for dy in -1..=1 {
                 for dx in -1..=1 {
