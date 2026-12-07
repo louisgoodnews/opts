@@ -20,19 +20,30 @@ use bevy::shader::ShaderRef;
 /// The glass shader's handle (the extension's fragment shader).
 const SHADER: Handle<Shader> = uuid_handle!("6f707473-676c-6173-7361-6f0000000001");
 
-/// The extension data: a switch the shader reads.
+/// The extension data: the occlusion switch, and the light-map emission of a pane whose light map
+/// is driven by a script variable (ISS-142 story 1.3, light-mapped glass).
 #[derive(Asset, AsBindGroup, TypePath, Debug, Clone)]
 pub struct GlassExtension {
     /// `x` is 1.0 when the pane ignores screen-space ambient occlusion, 0.0 to keep it.
     /// A `Vec4` to match the shader's `vec4` uniform (as the ground material does).
     #[uniform(120)]
     pub ao_ignore: Vec4,
+    /// `x` is the light-map emission scale (the driver's factor times its gain). 0 adds nothing.
+    #[uniform(121)]
+    pub light: Vec4,
+    /// The light map, the same image as the base material's emissive texture. The shader adds it
+    /// times `light.x`, because the base emissive colour is black for a light-mapped part.
+    #[texture(122)]
+    #[sampler(123)]
+    pub emissive: Option<Handle<Image>>,
 }
 
 impl Default for GlassExtension {
     fn default() -> Self {
         Self {
             ao_ignore: Vec4::new(1.0, 0.0, 0.0, 0.0),
+            light: Vec4::ZERO,
+            emissive: None,
         }
     }
 }
@@ -131,6 +142,30 @@ mod tests {
             .find("diffuse_occlusion = vec3<f32>(1.0)")
             .expect("override");
         assert!(input < set, "the override must follow the standard input");
+    }
+
+    #[test]
+    fn the_shader_adds_the_light_map_when_the_driver_sets_it() {
+        // ISS-142: the light map is the extension's texture at 122, scaled by the uniform at 121.
+        assert!(SOURCE.contains("@binding(121) var<uniform> glass_light"));
+        assert!(SOURCE.contains("@binding(122) var glass_emissive"));
+        assert!(SOURCE.contains("@binding(123) var glass_emissive_sampler"));
+        assert!(
+            SOURCE.contains("if (glass_light.x > 0.0)"),
+            "the switch is read"
+        );
+        let input = SOURCE
+            .find("pbr_input_from_standard_material(in")
+            .expect("input call");
+        let lit = SOURCE.find("glass_light.x > 0.0").expect("light term");
+        assert!(input < lit, "the light map must follow the standard input");
+    }
+
+    #[test]
+    fn the_default_extension_adds_no_light() {
+        let ext = GlassExtension::default();
+        assert_eq!(ext.light, Vec4::ZERO);
+        assert!(ext.emissive.is_none());
     }
 
     #[test]

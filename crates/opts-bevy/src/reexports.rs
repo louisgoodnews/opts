@@ -94,8 +94,9 @@ pub use crate::vehicle_glow::{
     VehicleGlowPlugin, HEADLIGHT_POOL,
 };
 pub use crate::vehicle_lights::{
-    vehicle_alpha_scale_system, vehicle_light_map_system, vehicle_light_system, AlphaScaleBinding,
-    LightMapBinding, LightSwitch, ScriptLight, VehicleLightPlugin,
+    glass_light_map_system, vehicle_alpha_scale_system, vehicle_light_map_system,
+    vehicle_light_system, AlphaScaleBinding, LightMapBinding, LightSwitch, ScriptLight,
+    VehicleLightPlugin,
 };
 pub use crate::vehicle_script::{
     script_drive_system, script_startup_system, vehicle_script_system, PassengerFeed,

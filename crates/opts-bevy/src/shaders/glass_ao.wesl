@@ -9,6 +9,11 @@ import bevy_pbr::render::{
 };
 
 @group(constants::MATERIAL_BIND_GROUP) @binding(120) var<uniform> glass_ao: vec4<f32>;
+// ISS-142: light-map emission. `glass_light.x` is the driver's factor times its gain; the light map
+// is the base material's emissive texture, which the base colour does not carry for a light-mapped part.
+@group(constants::MATERIAL_BIND_GROUP) @binding(121) var<uniform> glass_light: vec4<f32>;
+@group(constants::MATERIAL_BIND_GROUP) @binding(122) var glass_emissive: texture_2d<f32>;
+@group(constants::MATERIAL_BIND_GROUP) @binding(123) var glass_emissive_sampler: sampler;
 
 @fragment
 fn fragment(in: VertexOutput, @builtin(front_facing) is_front: bool) -> FragmentOutput {
@@ -20,6 +25,10 @@ fn fragment(in: VertexOutput, @builtin(front_facing) is_front: bool) -> Fragment
     if (glass_ao.x > 0.5) {
         pbr_input.diffuse_occlusion = vec3<f32>(1.0);
         pbr_input.specular_occlusion = 1.0;
+    }
+    if (glass_light.x > 0.0) {
+        let lit = textureSample(glass_emissive, glass_emissive_sampler, in.uv).rgb * glass_light.x;
+        pbr_input.material.emissive = vec4<f32>(pbr_input.material.emissive.rgb + lit, pbr_input.material.emissive.a);
     }
     var out: FragmentOutput;
     out.color = apply_pbr_lighting(pbr_input);

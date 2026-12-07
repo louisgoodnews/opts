@@ -21,10 +21,10 @@ impl ContentLoader<'_> {
         base: &Handle<StandardMaterial>,
         part: &ModelPart,
     ) -> Option<Handle<crate::glass::ext::GlassMaterial>> {
-        let runtime_edited = part.alpha_variable.is_some()
-            || part.light_variable.is_some()
-            || part.free_texture.is_some()
-            || part.image.is_some();
+        // A light-mapped part is copied too (ISS-142): its light map is carried by the extension
+        // and driven there. Alpha, free-texture and rendered-text parts are not yet.
+        let runtime_edited =
+            part.alpha_variable.is_some() || part.free_texture.is_some() || part.image.is_some();
         if runtime_edited
             || crate::glass::surface_kind(base.id()) != Some(crate::glass::SurfaceKind::Glass)
         {
@@ -33,9 +33,13 @@ impl ContentLoader<'_> {
         self.cache.glass_copies.get_or_add(base.id(), || {
             let standard = self.materials.get(base)?.clone();
             let store = self.glass_materials.as_deref_mut()?;
+            let extension = crate::glass::ext::GlassExtension {
+                emissive: standard.emissive_texture.clone(),
+                ..Default::default()
+            };
             let handle = store.add(bevy::pbr::ExtendedMaterial {
                 base: standard,
-                extension: crate::glass::ext::GlassExtension::default(),
+                extension,
             });
             crate::glass::register_extension(base.id(), handle.id());
             Some(handle)

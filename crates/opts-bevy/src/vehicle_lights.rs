@@ -23,7 +23,7 @@ mod light_map;
 pub use alpha::{scaled_alpha, vehicle_alpha_scale_system};
 pub use bindings::{AlphaScaleBinding, LightMapBinding, ALPHA_VISIBLE_MIN};
 pub use lamps::vehicle_light_system;
-pub use light_map::vehicle_light_map_system;
+pub use light_map::{glass_light_map_system, vehicle_light_map_system};
 
 /// Upper bound of a brightness variable; brighter values look the same in OMSI.
 pub const MAX_BRIGHTNESS: f32 = 3.0;
@@ -83,6 +83,7 @@ impl Plugin for VehicleLightPlugin {
             (
                 vehicle_light_system,
                 vehicle_light_map_system,
+                glass_light_map_system,
                 vehicle_alpha_scale_system,
                 crate::free_texture::free_texture_system,
             ),

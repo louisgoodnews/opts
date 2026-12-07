@@ -69,3 +69,58 @@ fn glass_follows_its_alpha_scale_variable() {
         .alpha();
     assert!((shared - 0.5).abs() < 1e-6);
 }
+
+/// ISS-142: a light-mapped window pane glows with AI light through its glass copy. The copy is made
+/// private on first change; the shared copy keeps no light.
+#[test]
+fn light_mapped_glass_glows_through_its_copy() {
+    use opts_bevy::glass::ext::{GlassExtension, GlassMaterial};
+    let mut app = app();
+    let owner = app.world_mut().spawn(AiVariables::default()).id();
+    let handle = app
+        .world_mut()
+        .resource_mut::<Assets<GlassMaterial>>()
+        .add(GlassMaterial {
+            base: StandardMaterial::default(),
+            extension: GlassExtension::default(),
+        });
+    let part = app
+        .world_mut()
+        .spawn((
+            LightMapBinding::new(owner, "ai_light"),
+            MeshMaterial3d(handle.clone()),
+        ))
+        .id();
+    let light = |app: &App, e: Entity| {
+        let h = &app
+            .world()
+            .get::<MeshMaterial3d<GlassMaterial>>(e)
+            .unwrap()
+            .0;
+        app.world()
+            .resource::<Assets<GlassMaterial>>()
+            .get(h)
+            .unwrap()
+            .extension
+            .light
+            .x
+    };
+    app.update();
+    assert_eq!(light(&app, part), 0.0, "variable 0: no light");
+    app.world_mut()
+        .get_mut::<AiVariables>(owner)
+        .unwrap()
+        .set("ai_light", 1.0);
+    app.update();
+    let g = opts_bevy::vehicle_lights::LIGHT_MAP_GAIN;
+    assert!((light(&app, part) - g).abs() < 1e-6);
+    let shared = app
+        .world()
+        .resource::<Assets<GlassMaterial>>()
+        .get(&handle)
+        .unwrap()
+        .extension
+        .light
+        .x;
+    assert_eq!(shared, 0.0, "the shared copy is untouched");
+}
