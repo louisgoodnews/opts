@@ -11,11 +11,11 @@ use std::sync::Arc;
 
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::{load_decoded_records, GroundTriangle};
-use opts_core::formats::scenery::SceneryObject;
 use opts_importer::mesh_o3d::bend_record;
 use opts_importer::scenery::{base_surface_from_records, crossing_ground_faces_of};
 use opts_model::BaseSurfaceRecord;
 use opts_model::MapObjectRecord;
+use opts_model::SceneryRecord;
 
 use super::WorldLoadJob;
 
@@ -28,7 +28,7 @@ impl WorldLoadJob {
     pub(super) fn crossing_base(
         &mut self,
         sco_path: &Path,
-        sco: &SceneryObject,
+        sco: &SceneryRecord,
     ) -> Option<(PathBuf, Arc<BaseSurfaceRecord>)> {
         let file = sco.crossing_deformation.as_deref()?;
         let sco_dir = sco_path.parent()?;

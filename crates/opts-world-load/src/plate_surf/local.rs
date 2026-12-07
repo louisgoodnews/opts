@@ -12,7 +12,7 @@ use super::LocalTri;
 /// The upward triangles of one plate mesh in its own axes, with their textures' height maps.
 pub(super) fn local_triangles(
     job: &mut WorldLoadJob,
-    mesh: &opts_core::formats::scenery::ScoMesh,
+    mesh: &opts_model::MeshRef,
     path: &Path,
     model_dir: &Path,
     bend: Option<&(PathBuf, Arc<opts_model::BaseSurfaceRecord>)>,

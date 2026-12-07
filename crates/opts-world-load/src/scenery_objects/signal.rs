@@ -8,9 +8,9 @@ impl WorldLoadJob {
     pub(super) fn signal_for(
         &mut self,
         obj: &MapObjectRecord,
-        sco: &SceneryObject,
+        sco: &SceneryRecord,
     ) -> Option<SignalProgram> {
-        let program_of = |s: &SceneryObject, i: usize| {
+        let program_of = |s: &SceneryRecord, i: usize| {
             let (g, p) = s.traffic_light(i)?;
             let phases = p
                 .phases
@@ -19,7 +19,7 @@ impl WorldLoadJob {
                 .collect();
             SignalProgram::in_period(
                 phases,
-                f64::from(g.period_sec()),
+                f64::from(g.period_sec),
                 f64::from(p.approach_distance_m.unwrap_or(0.0)),
             )
         };

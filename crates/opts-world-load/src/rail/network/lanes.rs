@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::tile_parts::TileParts;
+use opts_importer::scenery::parsed_path;
 
 /// Track lanes of a tile in the session frame: splines (rail `[path]` of their profile) and the
 /// rail paths of placed objects (points, crossings, junction plates).
@@ -49,7 +50,7 @@ pub(crate) fn tile_rail_lanes(
         if sco.switch_positions > 0 {
             let key = opts_sim::pedestrian::switches::switch_key(world.x, world.y);
             out.extend(opts_sim::pedestrian::lanes_from_points_object(
-                &sco.paths,
+                &sco.paths.iter().map(parsed_path).collect::<Vec<_>>(),
                 world,
                 obj.heading_deg,
                 PATH_TYPE_RAIL,
@@ -58,7 +59,7 @@ pub(crate) fn tile_rail_lanes(
             continue;
         }
         out.extend(lanes_from_object_of_type(
-            &sco.paths,
+            &sco.paths.iter().map(parsed_path).collect::<Vec<_>>(),
             world,
             obj.heading_deg,
             PATH_TYPE_RAIL,

@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::tile_parts::TileParts;
+use opts_importer::scenery::parsed_path;
 
 /// The footpath lanes of one tile, and the lanes of its signal-controlled crossings with the
 /// light each one is governed by (`(object id_code, traffic_light_index)`, as the traffic signals
@@ -55,8 +56,8 @@ pub(crate) fn tile_lanes(
         };
         let world = Vec3::new(origin.0 + obj.position[0], origin.1 + obj.position[1], z);
         // One path at a time, so that each lane knows the `[path]` it came from.
-        for path in &sco.paths {
-            for lane in lanes_from_object(std::slice::from_ref(path), world, obj.heading_deg) {
+        for path in sco.paths.iter().map(parsed_path) {
+            for lane in lanes_from_object(std::slice::from_ref(&path), world, obj.heading_deg) {
                 if let Some(index) = path.traffic_light_index {
                     out.crossings.push(((obj.id_code, index), lane.clone()));
                 }

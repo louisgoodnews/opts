@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::SceneryRecord;
 
 /// Words of a foliage texture's name (lower case, `ae`/`oe`/`ue` for umlauts).
 const FOLIAGE_WORDS: &[&str] = &[
@@ -99,7 +99,7 @@ pub fn is_foliage_texture(texture: &str) -> bool {
 /// hint OMSI's files give: a corpus scan finds 246 such objects next to 941 billboard trees, and
 /// the word rule keeps railings (`Lichtentanne_Gelaender`) and signs out. A building with a bush
 /// texture next to its window glass (`building401`) is no tree: its glass must not sway.
-pub fn is_mesh_tree(sco: &SceneryObject) -> bool {
+pub fn is_mesh_tree(sco: &SceneryRecord) -> bool {
     if sco.tree.is_some() {
         return false;
     }

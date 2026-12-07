@@ -7,7 +7,7 @@ use crate::scenery_data::{
 use crate::scenery_light::SceneryLightRecord;
 pub use crate::scenery_mesh::{MaterialRef, MeshRef};
 use crate::scenery_path::{ScenePathRecord, SplineHelperRecord};
-use crate::scenery_signal::TrafficLightGroupRecord;
+use crate::scenery_signal::{TrafficLightGroupRecord, TrafficProgramRecord};
 
 /// One `[maplight]` of a scenery object: a point light of the map at a position in object-local
 /// metres, with its colour (0-1 per channel, as written) and radius at full intensity.
@@ -84,6 +84,44 @@ pub struct SceneryRecord {
     pub bus_stop: bool,
     /// Traffic-light groups of the object, in file order.
     pub traffic_light_groups: Vec<TrafficLightGroupRecord>,
+    /// Editor category hierarchy, top category first.
+    pub groups: Vec<String>,
+    /// Complexity draw-priority classification (0 = very important .. 3 = detail), when set.
+    pub complexity: Option<u32>,
+    /// Editor-only before any mesh: no mesh of the object is drawn in the game.
+    pub only_editor: bool,
+    /// Depot marker: the object may be a depot place (see the importer's `is_depot_place`).
+    pub depot: bool,
+    /// Whether the object can be joined with neighbours in the editor.
+    pub joinable: bool,
+    /// Whether the object is a route help arrow.
+    pub is_help_arrow: bool,
+    /// Whether the object is anchored to the terrain grid.
+    pub fixed: bool,
+    /// Global collision disabled flag.
+    pub no_collision: bool,
+    /// Global shadow disabled flag.
+    pub no_shadow: bool,
+    /// Render pass designation, when set.
+    pub render_type: Option<String>,
+    /// Night lighting rule classification, when set.
+    pub night_map_mode: Option<u32>,
+    /// Whether the mesh materials use lightmap UV mappings.
+    pub light_map_mapping: bool,
+    /// Distance culling size factor, when set.
+    pub detail_factor: Option<f32>,
+    /// Whether the object is never culled by distance.
+    pub no_distance_check: bool,
+    /// Whether the object is a traffic light head.
+    pub is_traffic_light: bool,
+    /// Centre of gravity in object-local metres, when set.
+    pub cog: Option<[f32; 3]>,
+    /// Breakable pole physics `(stiffness, factor)`, when set.
+    pub crashmode_pole: Option<(f32, f32)>,
+    /// Passenger cabin layout file (`passengercabin.cfg`), when set.
+    pub passenger_cabin: Option<String>,
+    /// Problems that did not stop the parse (skipped `[newanim]` or light blocks).
+    pub warnings: Vec<String>,
 }
 
 impl SceneryRecord {
@@ -92,5 +130,19 @@ impl SceneryRecord {
     #[must_use]
     pub fn has_absolute_height(&self) -> bool {
         self.abs_height || !self.spline_helpers.is_empty()
+    }
+
+    /// The light program `index` of `[use_traffic_light]`: programs are numbered in declaration
+    /// order across all groups, with the group that holds the program (the parser's
+    /// `SceneryObject::traffic_light`, as an index over the records).
+    #[must_use]
+    pub fn traffic_light(
+        &self,
+        index: usize,
+    ) -> Option<(&TrafficLightGroupRecord, &TrafficProgramRecord)> {
+        self.traffic_light_groups
+            .iter()
+            .flat_map(|g| g.programs.iter().map(move |p| (g, p)))
+            .nth(index)
     }
 }

@@ -37,7 +37,7 @@ pub(super) type PlateKey = (PathBuf, Option<PathBuf>);
 /// over, as for its collision mesh. A mesh file's triangles are read once (per base).
 pub(super) fn plate_triangles(
     job: &mut WorldLoadJob,
-    sco: &opts_core::formats::scenery::SceneryObject,
+    sco: &opts_model::SceneryRecord,
     model_dir: &Path,
     tf: &Transform,
     bend: Option<&(PathBuf, Arc<opts_model::BaseSurfaceRecord>)>,

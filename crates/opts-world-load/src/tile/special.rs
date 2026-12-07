@@ -12,7 +12,7 @@ pub(super) fn special_object(
     (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (obj, placement, terrain, key, origin): ObjSpot<'_>,
     (children, tile, site): (&mut Vec<Entity>, &TileParts, super::super::trace::Site<'_>),
-    (sco_path, sco): (&Path, &opts_core::formats::scenery::SceneryObject),
+    (sco_path, sco): (&Path, &opts_model::SceneryRecord),
 ) -> bool {
     if let Some(tree) = &sco.tree {
         super::super::trace::set_kind(opts_bevy::scene_trace::kind::TREE);

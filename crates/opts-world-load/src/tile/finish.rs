@@ -3,7 +3,7 @@
 
 use super::meshes::CrossingBend;
 use super::*;
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::SceneryRecord;
 
 mod spawn;
 
@@ -15,7 +15,7 @@ pub(super) fn register_placed(
     (job, commands): (&mut WorldLoadJob, &mut Commands),
     (obj, sco, sco_path, model_dir): (
         &MapObjectRecord,
-        &std::sync::Arc<SceneryObject>,
+        &std::sync::Arc<SceneryRecord>,
         &Path,
         &Path,
     ),
@@ -59,7 +59,7 @@ pub(super) fn lookup_sco(
     job: &mut WorldLoadJob,
     stats: &mut WorldStats,
     obj: &MapObjectRecord,
-) -> Option<(std::path::PathBuf, std::sync::Arc<SceneryObject>)> {
+) -> Option<(std::path::PathBuf, std::sync::Arc<SceneryRecord>)> {
     let t_sco = opts_logging::stream_trace::span("obj.sco");
     let sco_found = job.sco(&obj.sco_file);
     drop(t_sco);
@@ -97,7 +97,7 @@ pub(super) fn object_dirs(
 /// name).
 pub(super) fn template_and_names(
     job: &mut WorldLoadJob,
-    (sco_path, sco): (&Path, &SceneryObject),
+    (sco_path, sco): (&Path, &SceneryRecord),
 ) -> (
     Option<std::sync::Arc<super::super::scenery_objects::ScriptTemplate>>,
     Vec<String>,

@@ -8,8 +8,9 @@ use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::omsi_to_bevy_pos;
 use opts_bevy::{ContentCache, OmsiInstall};
 use opts_core::formats::map::{MapManifest, MapSplineInstance};
-use opts_core::formats::scenery::{SceneryObject, SplineProfile};
+use opts_core::formats::scenery::SplineProfile;
 use opts_model::MapObjectRecord;
+use opts_model::SceneryRecord;
 
 use super::vehicle::FormationCar;
 use opts_attachments::SplineIndex;

@@ -35,7 +35,7 @@ impl WorldLoadJob {
         out
     }
 
-    pub(crate) fn sco(&mut self, rel: &str) -> Option<(PathBuf, Arc<SceneryObject>)> {
+    pub(crate) fn sco(&mut self, rel: &str) -> Option<(PathBuf, Arc<SceneryRecord>)> {
         let Some(path) = self.install.find_file(rel).or_else(|| {
             let found = self.install.find_relocated(rel)?;
             tracing::warn!(sco = rel, found = %found.display(), "scenery object found under another folder name");
@@ -51,17 +51,18 @@ impl WorldLoadJob {
         }
         let parsed = std::fs::read(&path)
             .map_err(|e| e.to_string())
-            .and_then(|b| SceneryObject::parse(&b).map_err(|e| e.to_string()));
+            .and_then(|b| {
+                opts_importer::scenery::scenery_from_bytes(&b).map_err(|e| e.to_string())
+            });
         let out = match parsed {
-            Ok(o) => {
-                tracing::debug!(path = %path.display(), meshes = o.meshes.len(), "loaded sco");
+            Ok(rec) => {
+                tracing::debug!(path = %path.display(), meshes = rec.meshes.len(), "loaded sco");
                 // A bent crossing's paths and arms follow its base surface.
-                let o = Arc::new(o);
-                match self.crossing_base(&path, &o) {
-                    Some((_, base)) => Some(Arc::new(opts_importer::scenery::bent_parsed_scenery(
-                        &o, &base,
-                    ))),
-                    None => Some(o),
+                match self.crossing_base(&path, &rec) {
+                    Some((_, base)) => {
+                        Some(Arc::new(opts_importer::scenery::bent_scenery(&rec, &base)))
+                    }
+                    None => Some(Arc::new(rec)),
                 }
             }
             Err(e) => {

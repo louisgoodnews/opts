@@ -18,6 +18,7 @@ path = "src/main.rs"
 [dependencies]
 # Internal Crates
 opts-core = { workspace = true }
+opts-model = { workspace = true }
 opts-l10n = { workspace = true }
 opts-anti-alias = { workspace = true }
 opts-ambient-occlusion = { workspace = true }
@@ -96,7 +97,6 @@ profile = ["bevy/trace", "bevy/debug"]
 stream-trace = ["opts-bevy/stream-trace", "opts-logging/stream-trace"]
 
 [dev-dependencies]
-opts-model = { workspace = true }
 # Test helpers of opts-gui (`testing` module); not in production builds.
 opts-gui = { workspace = true, features = ["test-support"] }
 # Plain vehicle inputs of the S3 test fixtures (tests/dynamics_protocol_tests.rs).

@@ -8,7 +8,8 @@ use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::{ContentCache, OmsiInstall};
 use opts_core::formats::map::{MapManifest, MapSplineInstance, TileGrid};
-use opts_core::formats::scenery::{SceneryObject, SplineProfile};
+use opts_core::formats::scenery::SplineProfile;
+use opts_model::SceneryRecord;
 
 use super::{chrono, collision, crossing, plate_surf, road_surf, scenery_objects};
 use super::{tile_build, tile_ground, vehicle};
@@ -102,7 +103,7 @@ pub struct WorldLoadJob {
     pub(super) spline_index: Option<Arc<SplineIndex>>,
     /// Transform and object of everything placed on the tile being built, by ID code: the parents
     /// of its `[attachObj]` children.
-    pub(super) placed: HashMap<u64, (Transform, Arc<SceneryObject>)>,
+    pub(super) placed: HashMap<u64, (Transform, Arc<SceneryRecord>)>,
     /// The road surfaces of the tile being built: `[rendertype] on_surface` objects (road
     /// markings, text on the road) are laid on them.
     pub(super) tile_ground: Option<GroundIndex>,
@@ -110,7 +111,7 @@ pub struct WorldLoadJob {
     pub(super) tile_splines: HashMap<(i32, i32), Arc<Vec<MapSplineInstance>>>,
     /// The ID codes of each such tile's `[spline_terrain_align]` splines (with `tile_splines`).
     pub(super) tile_aligned: HashMap<(i32, i32), Arc<Vec<u64>>>,
-    pub(super) sco_cache: HashMap<PathBuf, Option<Arc<SceneryObject>>>,
+    pub(super) sco_cache: HashMap<PathBuf, Option<Arc<SceneryRecord>>>,
     /// Parsed sound configurations by file (`None`: unreadable).
     pub(super) sound_cfgs: HashMap<PathBuf, Option<Arc<opts_core::formats::sound::SoundConfig>>>,
     /// The sound layer of `opts-game` the load calls (ISS-064); set by `set_sound_hooks`.

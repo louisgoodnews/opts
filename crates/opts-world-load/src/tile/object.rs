@@ -85,12 +85,12 @@ fn spawn_editor_only_parts(
     children: &mut Vec<Entity>,
     (obj, sco, sco_path, transform): (
         &MapObjectRecord,
-        &opts_core::formats::scenery::SceneryObject,
+        &opts_model::SceneryRecord,
         &Path,
         Transform,
     ),
 ) -> bool {
-    if sco.is_depot_place(&obj.sco_file) {
+    if opts_importer::scenery::is_depot_place(sco, &obj.sco_file) {
         let marker = commands
             .spawn((
                 transform,

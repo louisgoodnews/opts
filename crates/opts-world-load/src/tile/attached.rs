@@ -10,18 +10,18 @@ use crate::tile_parts::TileParts;
 /// follow the `[object]` convention (heading clockwise).
 pub(super) fn attachment_transform(
     parent: &Transform,
-    point: &opts_core::formats::scenery::sco::ScoAttachment,
+    point: &opts_model::AttachmentRecord,
     heading_deg: f32,
     pitch_deg: f32,
     roll_deg: f32,
 ) -> Transform {
-    let r = point.rotation_deg;
+    let r = Vec3::from_array(point.rotation_deg);
     // OMSI x -> Bevy x, OMSI y (forward) -> Bevy -z, OMSI z (up) -> Bevy y.
     let frame = Quat::from_rotation_x(r.x.to_radians())
         * Quat::from_rotation_z(-r.y.to_radians())
         * Quat::from_rotation_y(r.z.to_radians());
     let local = Transform {
-        translation: omsi_to_bevy_pos(point.translation),
+        translation: omsi_to_bevy_pos(Vec3::from_array(point.translation)),
         rotation: frame * omsi_euler_to_bevy_quat(-heading_deg, pitch_deg, roll_deg),
         scale: Vec3::ONE,
     };

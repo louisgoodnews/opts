@@ -71,7 +71,7 @@ impl SoundHooks for NoSoundHooks {
         _job: &mut WorldLoadJob,
         _commands: &mut Commands,
         _root: Entity,
-        _sco: &SceneryObject,
+        _sco: &SceneryRecord,
         _sco_dir: &std::path::Path,
     ) {
     }

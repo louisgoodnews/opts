@@ -16,7 +16,7 @@ use opts_collision::Obb;
 pub(in super::super) fn register_object(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
-    sco: &opts_core::formats::scenery::SceneryObject,
+    sco: &opts_model::SceneryRecord,
     model_dir: &Path,
     tf: &Transform,
     key: (i32, i32),

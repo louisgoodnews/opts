@@ -4,7 +4,7 @@
 use super::super::*;
 
 use super::super::meshes::spawn_vehicle_model;
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::SceneryRecord;
 
 /// Bakes static scenery into the per-tile merged meshes (`OPTS_INSTANCING=merge`); returns whether
 /// the object was merged.
@@ -12,7 +12,7 @@ fn merge_static(
     (job, stats): (&mut WorldLoadJob, &mut WorldStats),
     (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
     (sco, mesh_parts, template): (
-        &SceneryObject,
+        &SceneryRecord,
         &[Vec<opts_bevy::ModelPart>],
         Option<&std::sync::Arc<super::super::super::scenery_objects::ScriptTemplate>>,
     ),
@@ -41,7 +41,7 @@ fn merge_static(
 fn spawn_root(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
-    (obj, sco, sco_dir): (&MapObjectRecord, &SceneryObject, &Path),
+    (obj, sco, sco_dir): (&MapObjectRecord, &SceneryRecord, &Path),
     (transform, mesh_parts, template, children): ObjParts<'_>,
 ) {
     let name = sco
@@ -97,7 +97,7 @@ pub(in super::super) fn spawn_cfg_object(
 pub(in super::super) fn place_meshes(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
-    (obj, sco, sco_dir): (&MapObjectRecord, &SceneryObject, &Path),
+    (obj, sco, sco_dir): (&MapObjectRecord, &SceneryRecord, &Path),
     (transform, mesh_parts, template, children): ObjParts<'_>,
 ) {
     let statics = (sco, &mesh_parts[..], template.as_ref());

@@ -13,8 +13,8 @@ use opts_bevy::scenery_runtime::{
     SceneryObjectInput, SceneryScripts,
 };
 use opts_bevy::{attach_model_parts, ModelPart};
-use opts_core::formats::scenery::SceneryObject;
 use opts_model::MapObjectRecord;
+use opts_model::SceneryRecord;
 use opts_sim::script::{load_scenery_scripts, Diagnostic, ScriptEngine, Severity};
 use opts_traffic::SignalProgram;
 
@@ -105,9 +105,7 @@ impl SceneryObjectCache {
 /// The light map of a `.sco` material for the model loader: its own variable, or the night
 /// switch when it names none; a `[matl_nightmap]` without a light map is one switched by night.
 #[must_use]
-pub fn light_map_of(
-    m: &opts_core::formats::scenery::ScoMaterial,
-) -> Option<opts_model::model_cfg::LightMapRecord> {
+pub fn light_map_of(m: &opts_model::MaterialRef) -> Option<opts_model::model_cfg::LightMapRecord> {
     // `[matl_nightmap]` is the material's `night_map`, drawn as it is (it is the lit picture,
     // not a mask that lights the texture like a light map).
     let texture = m.light_map.clone()?;

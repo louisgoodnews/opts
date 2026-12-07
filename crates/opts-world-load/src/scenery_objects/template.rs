@@ -7,7 +7,7 @@ impl WorldLoadJob {
     pub(crate) fn script_template(
         &mut self,
         sco_path: &Path,
-        sco: &SceneryObject,
+        sco: &SceneryRecord,
     ) -> Option<Arc<ScriptTemplate>> {
         if sco.scripts.is_empty() && sco.stringvarnamelists.is_empty() {
             return None;

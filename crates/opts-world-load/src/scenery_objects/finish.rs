@@ -9,13 +9,13 @@ impl WorldLoadJob {
     /// LOD group or driven light map, and no tree that moves in the wind (M-0144), so it is only
     /// ever drawn at its placement (`needs_runtime` would be false and nothing changes its parts).
     pub(crate) fn is_flat_static(
-        sco: &SceneryObject,
+        sco: &SceneryRecord,
         mesh_parts: &[Vec<ModelPart>],
         template: Option<&Arc<ScriptTemplate>>,
     ) -> bool {
         template.is_none_or(|t| !t.has_scripts)
             && sco.sound.is_none()
-            && !super::super::trees::is_mesh_tree(sco)
+            && !opts_tree_foliage::is_mesh_tree(sco)
             && sco.lights.is_empty()
             && sco.meshes.iter().all(|m| {
                 m.lod_threshold.is_none() && m.visible.is_none() && m.animations.is_empty()
@@ -33,13 +33,11 @@ impl WorldLoadJob {
         commands: &mut Commands,
         (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
         root: Entity,
-        (sco, obj): (&SceneryObject, &MapObjectRecord),
+        (sco, obj): (&SceneryRecord, &MapObjectRecord),
         mesh_parts: Vec<Vec<ModelPart>>,
         template: Option<Arc<ScriptTemplate>>,
     ) {
         self.scenery.dev_look.offer(&obj.sco_file, root);
-        // The record the bevy spawn path reads, copied from the parsed object.
-        let record = opts_importer::scenery::scenery_from_object(sco);
         commands
             .entity(root)
             .insert((opts_bevy::SceneryDrawRoot, Visibility::Inherited));
@@ -48,13 +46,13 @@ impl WorldLoadJob {
             commands.entity(root).insert(opts_bevy::NoMapLighting);
         }
         // A tree modelled as a mesh: its foliage moves in the wind (M-0144 phase C).
-        if super::super::trees::is_mesh_tree(sco) {
+        if opts_tree_foliage::is_mesh_tree(sco) {
             commands
                 .entity(root)
                 .insert(opts_bevy::tree_wind::MeshTreeRoot);
         }
         // `[maplight]` ground lights: markers the map light pool hands its point lights to.
-        opts_bevy::scenery_runtime::spawn_map_lights(commands, root, &record);
+        opts_bevy::scenery_runtime::spawn_map_lights(commands, root, sco);
         let board = if template.as_ref().is_some_and(|t| t.has_scripts) {
             self.stop_board_for(sco, obj)
         } else {
@@ -77,7 +75,7 @@ impl WorldLoadJob {
             Some(scripts)
         });
         let mut input = SceneryObjectInput {
-            sco: &record,
+            sco,
             mesh_parts,
             scripts,
             signal: None,

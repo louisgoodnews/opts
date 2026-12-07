@@ -4,7 +4,7 @@ use std::path::PathBuf;
 
 use super::*;
 use opts_bevy::ModelPart;
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::SceneryRecord;
 
 pub(super) type CrossingBend = (PathBuf, std::sync::Arc<opts_model::BaseSurfaceRecord>);
 
@@ -18,7 +18,7 @@ pub(super) use vehicle_model::spawn_vehicle_model;
 pub(super) fn load_sco_meshes(
     job: &mut WorldLoadJob,
     (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
-    (sco, sco_path, model_dir, tex_dirs): (&SceneryObject, &Path, &Path, &[PathBuf]),
+    (sco, sco_path, model_dir, tex_dirs): (&SceneryRecord, &Path, &Path, &[PathBuf]),
     (obj, key, string_names, bend): (
         &MapObjectRecord,
         (i32, i32),
@@ -29,7 +29,7 @@ pub(super) fn load_sco_meshes(
     let mut mesh_parts = Vec::with_capacity(sco.meshes.len());
     for (mesh_index, mesh_def) in sco.meshes.iter().enumerate() {
         // `[onlyeditor]` after a `[mesh]` hides that mesh only (helpers next to a visible one).
-        if !sco.mesh_in_game(mesh_index) {
+        if !opts_importer::scenery::mesh_in_game(sco, mesh_index) {
             mesh_parts.push(Vec::new());
             continue;
         }

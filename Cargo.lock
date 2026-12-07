@@ -6410,7 +6410,7 @@ dependencies = [
 name = "opts-tree-foliage"
 version = "0.1.0"
 dependencies = [
- "opts-core",
+ "opts-model",
 ]
 
 [[package]]

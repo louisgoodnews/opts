@@ -15,7 +15,7 @@ pub(in crate::tile) fn no_mesh_parts(
     ),
     (obj, sco, sco_path, sco_dir, key): (
         &MapObjectRecord,
-        &opts_core::formats::scenery::SceneryObject,
+        &opts_model::SceneryRecord,
         &Path,
         &Path,
         (i32, i32),
@@ -23,7 +23,8 @@ pub(in crate::tile) fn no_mesh_parts(
     (transform, mesh_parts, template, children): ObjParts<'_>,
     (hidden_before, protected_before): (usize, usize),
 ) {
-    if sco.sound.is_some() && (sco.meshes.is_empty() || sco.is_editor_only()) {
+    if sco.sound.is_some() && (sco.meshes.is_empty() || opts_importer::scenery::is_editor_only(sco))
+    {
         // A sound source without geometry (the `Generic` ambient objects: `[onlyeditor]`
         // mesh, a script that raises the triggers): the root carries the script and the
         // voices.
@@ -46,7 +47,7 @@ pub(in crate::tile) fn no_mesh_parts(
         stats.objects_loaded += 1;
         return;
     }
-    if sco.meshes.is_empty() || sco.is_editor_only() {
+    if sco.meshes.is_empty() || opts_importer::scenery::is_editor_only(sco) {
         tracing::debug!(sco = %sco_path.display(), "object has no mesh (helper/path object)");
         stats.objects_no_geometry += 1;
     } else if job.cache.stats.hidden_parts > hidden_before {

@@ -55,15 +55,13 @@ pub fn register_parked_object(
     obj: &MapObjectRecord,
 ) {
     // The traffic must see the parked vehicle as an obstacle on the lane it stands on.
-    let footprint = job
-        .sco(&obj.sco_file)
-        .and_then(|(_, s)| s.bounding_box.clone());
+    let footprint = job.sco(&obj.sco_file).and_then(|(_, s)| s.bounding_box);
     let footprint = footprint.as_ref();
     let (length, width, offset) = footprint.map_or((4.3, 1.8, (0.0, 0.0)), |b| {
         (
-            f64::from(b.half_extents.y) * 2.0,
-            f64::from(b.half_extents.x) * 2.0,
-            (f64::from(b.center.x), f64::from(b.center.y)),
+            f64::from(b.half_extents[1]) * 2.0,
+            f64::from(b.half_extents[0]) * 2.0,
+            (f64::from(b.center[0]), f64::from(b.center[1])),
         )
     });
     let h = f64::from(obj.heading_deg).to_radians();

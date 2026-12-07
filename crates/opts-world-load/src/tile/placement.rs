@@ -43,7 +43,7 @@ pub(super) fn heading_with_override(map: &str, id_code: u64, heading_deg: f32) -
 /// road for markings and parked cars, and the transform from its OMSI heading, pitch and roll.
 pub(super) fn object_transform(
     job: &WorldLoadJob,
-    sco: &opts_core::formats::scenery::SceneryObject,
+    sco: &opts_model::SceneryRecord,
     (obj, placement, terrain, origin): (
         &MapObjectRecord,
         Placement,
@@ -127,11 +127,7 @@ pub(super) fn object_transform(
 pub(super) fn spawn_map_lights_only(
     commands: &mut Commands,
     children: &mut Vec<Entity>,
-    (obj, sco, sco_path): (
-        &MapObjectRecord,
-        &opts_core::formats::scenery::SceneryObject,
-        &Path,
-    ),
+    (obj, sco, sco_path): (&MapObjectRecord, &opts_model::SceneryRecord, &Path),
     transform: Transform,
 ) {
     // No mesh is drawn, but the `[maplight]`s still light the map (e.g. the
@@ -146,8 +142,7 @@ pub(super) fn spawn_map_lights_only(
             Name::new("BusStop"),
         ));
     }
-    let record = opts_importer::scenery::scenery_from_object(sco);
-    opts_bevy::scenery_runtime::spawn_map_lights(commands, root, &record);
+    opts_bevy::scenery_runtime::spawn_map_lights(commands, root, sco);
     children.push(root);
     tracing::debug!(sco = %sco_path.display(), "editor-only object: map lights only");
 }

@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use bevy::prelude::*;
 use opts_bevy::omsi_to_bevy_pos;
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::SceneryRecord;
 
 use crate::in_game::omsi_world::WorldLoadJob;
 use crate::sound_logic::playback_of;
@@ -17,7 +17,7 @@ pub fn attach(
     job: &mut WorldLoadJob,
     commands: &mut Commands,
     root: Entity,
-    sco: &SceneryObject,
+    sco: &SceneryRecord,
     sco_dir: &std::path::Path,
 ) {
     let Some(rel) = sco.sound.as_deref() else {

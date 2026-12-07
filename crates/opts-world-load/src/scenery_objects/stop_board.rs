@@ -20,7 +20,7 @@ impl WorldLoadJob {
     /// for an object that is not a bus stop, or for a map without a timetable.
     pub(crate) fn stop_board_for(
         &mut self,
-        sco: &SceneryObject,
+        sco: &SceneryRecord,
         obj: &MapObjectRecord,
     ) -> Option<StopBoardContext> {
         if !sco.bus_stop {

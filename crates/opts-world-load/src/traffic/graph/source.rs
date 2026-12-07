@@ -2,7 +2,7 @@
 //! caches, and the lanes and signals of a tile in the world frame.
 
 use super::super::*;
-use crate::omsi_input::{scenery_input, spline_paths, tile_input, SceneryInput};
+use crate::omsi_input::{scenery_input_from_record, spline_paths, tile_input, SceneryInput};
 use crate::tile_parts::TileParts;
 use opts_traffic::input::{LightGroupInput, ObjectInput, ScoPathInput, SplinePathInput, TileInput};
 
@@ -20,7 +20,10 @@ impl JobSource<'_> {
         let job = &mut *self.job;
         self.sco
             .entry(f.to_owned())
-            .or_insert_with(|| job.sco(f).map(|(_, o)| Arc::new(scenery_input(&o))))
+            .or_insert_with(|| {
+                job.sco(f)
+                    .map(|(_, o)| Arc::new(scenery_input_from_record(&o)))
+            })
             .as_deref()
     }
 }

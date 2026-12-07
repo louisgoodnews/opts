@@ -1,7 +1,7 @@
 //! Tests of the foliage rule and the mesh-tree test.
 
 use super::foliage::{is_foliage_texture, is_mesh_tree};
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::{MaterialRef, MeshRef, SceneryRecord};
 
 #[test]
 fn foliage_textures_are_told_from_look_alikes() {
@@ -30,24 +30,19 @@ fn foliage_textures_are_told_from_look_alikes() {
     }
 }
 
-fn object(materials: &[(&str, Option<u32>)]) -> SceneryObject {
-    use opts_core::formats::scenery::ScoMaterial;
-    let mut sco = SceneryObject::default();
-    let mut mesh = opts_core::formats::scenery::ScoMesh {
+fn object(materials: &[(&str, Option<u32>)]) -> SceneryRecord {
+    let mut sco = SceneryRecord::default();
+    let mut mesh = MeshRef {
         file: "tree.o3d".into(),
-        lod_threshold: None,
-        cast_shadow: None,
-        materials: Vec::new(),
-        visible: None,
-        mouse_event: None,
-        text_texture_indices: Vec::new(),
-        animations: Vec::new(),
-        only_editor: false,
+        ..MeshRef::default()
     };
     for (i, (tex, alpha)) in materials.iter().enumerate() {
-        let mut m = ScoMaterial::new(*tex, i);
-        m.alpha_mode = *alpha;
-        mesh.materials.push(m);
+        mesh.materials.push(MaterialRef {
+            texture: (*tex).into(),
+            material_index: i,
+            alpha_mode: *alpha,
+            ..MaterialRef::default()
+        });
     }
     sco.meshes.push(mesh);
     sco

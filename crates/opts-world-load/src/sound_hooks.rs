@@ -7,9 +7,9 @@ use std::sync::Arc;
 
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::AiVariables;
-use opts_core::formats::scenery::SceneryObject;
 use opts_core::formats::sound::SoundDef;
 use opts_core::formats::vehicles::BusManifest;
+use opts_model::SceneryRecord;
 
 use crate::load_job::WorldLoadJob;
 use opts_bevy::bevy::ecs::component::{
@@ -142,7 +142,7 @@ pub trait SoundHooks: Send + Sync {
         job: &mut WorldLoadJob,
         commands: &mut Commands,
         root: Entity,
-        sco: &SceneryObject,
+        sco: &SceneryRecord,
         sco_dir: &std::path::Path,
     );
 

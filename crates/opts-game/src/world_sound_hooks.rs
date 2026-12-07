@@ -7,9 +7,9 @@ use std::sync::Arc;
 
 use bevy::prelude::*;
 use opts_bevy::AiVariables;
-use opts_core::formats::scenery::SceneryObject;
 use opts_core::formats::sound::SoundDef;
 use opts_core::formats::vehicles::BusManifest;
+use opts_model::SceneryRecord;
 use opts_world_load::sound_hooks::{AiSoundInput, AiSoundSet, SoundHooks};
 
 use crate::in_game::omsi_world::WorldLoadJob;
@@ -81,7 +81,7 @@ impl SoundHooks for GameSoundHooks {
         job: &mut WorldLoadJob,
         commands: &mut Commands,
         root: Entity,
-        sco: &SceneryObject,
+        sco: &SceneryRecord,
         sco_dir: &Path,
     ) {
         crate::scenery_sound::attach(job, commands, root, sco, sco_dir);

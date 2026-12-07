@@ -1,14 +1,14 @@
 //! Texture overrides of a scenery object's `[mesh]`: textures, alpha, light maps and text textures.
 
 use super::super::*;
-use opts_core::formats::scenery::SceneryObject;
+use opts_model::SceneryRecord;
 
 /// The texture overrides of one `[mesh]` of a scenery object: the textures, alpha and light maps
 /// of its materials, and the rendered text of its text textures.
 pub(super) fn texture_overrides(
     job: &mut WorldLoadJob,
     images: &mut Assets<Image>,
-    (sco, mesh_def): (&SceneryObject, &opts_core::formats::scenery::ScoMesh),
+    (sco, mesh_def): (&SceneryRecord, &opts_model::MeshRef),
     (sco_path, obj, key, string_names): (&Path, &MapObjectRecord, (i32, i32), &[String]),
 ) -> Vec<TextureOverride> {
     mesh_def
