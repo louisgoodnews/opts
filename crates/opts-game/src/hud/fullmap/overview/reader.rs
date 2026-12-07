@@ -3,7 +3,8 @@
 use super::*;
 use opts_traffic::input::{ScoPathInput, SplinePathInput};
 use opts_world_load::omsi_input::{
-    scenery_input_from_bytes, spline_paths, tile_input, SceneryInput,
+    scenery_input_from_bytes, spline_record_from_bytes, spline_record_paths, tile_input,
+    SceneryInput,
 };
 use opts_world_load::tile_parts::TileParts;
 
@@ -41,8 +42,8 @@ impl PathSource for FileSource<'_> {
             let parsed = self
                 .find(f)
                 .and_then(|p| std::fs::read(p).ok())
-                .and_then(|b| SplineProfile::parse(&b).ok())
-                .map(|p| Arc::new(spline_paths(&p.paths)));
+                .and_then(|b| spline_record_from_bytes(&b).ok())
+                .map(|p| Arc::new(spline_record_paths(&p.paths)));
             self.sli.insert(f.to_owned(), parsed);
         }
         self.sli.get(f)?.as_deref().map(Vec::as_slice)

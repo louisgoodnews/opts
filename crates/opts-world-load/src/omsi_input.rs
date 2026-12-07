@@ -11,6 +11,8 @@ mod scenery;
 mod tile;
 mod trip;
 
+/// The spline record of the bytes of a `.sli` file, for readers outside the job (the overview).
+pub use opts_importer::spline::spline_from_bytes as spline_record_from_bytes;
 pub use scenery::{
     scenery_input, scenery_input_from_bytes, scenery_input_from_record, SceneryInput,
 };
