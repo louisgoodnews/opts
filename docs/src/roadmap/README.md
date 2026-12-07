@@ -469,7 +469,7 @@ Note: **🎓 Tutorials & Examples**
   - [x] Format modules moved, corpus tests identical, no engine crate depends on `opts-omsi`.
 - [x] **📚 Native Model, Importer, Workspace Wiring and Documentation** — [M-0134](phase-13/M-0134.md) — ✅ done 2026-10-19 (`1e155242`)
   - [x] `opts-model` stubs, importer, workspace updated, ADR-0014 accepted, crate graph and CONTRIBUTING updated, merge `--no-ff`.
-- [ ] **🧭 Migrate `opts-bevy` off the `opts-core` OMSI facade** — [M-0177](phase-13/M-0177.md) — 🟡 in progress 2026-12-07: S0 to S4, S6, S8, S9, S10, S11, S13 and S14 done, S7 done except S7c2a and S7c2d (owner decision), S9e partly done (abs height on the record; the sco loader is S9e2), S12 records done with consumers open, S15 done, S17 in progress, S16 and S18 open; ratchet opts-bevy 48 (was 113)
+- [ ] **🧭 Migrate `opts-bevy` off the `opts-core` OMSI facade** — [M-0177](phase-13/M-0177.md) — 🟡 in progress 2026-12-07: S0 to S4, S6, S8, S9, S10, S11, S13 and S14 done, S7 done except S7c2a and S7c2d (owner decision), S9e partly done (abs height on the record; the sco loader is S9e2), S12 records done with consumers open, S15 and S17 done, S16 and S18 open; ratchet opts-bevy 48 (was 113)
   - [ ] Replace `opts_core` OMSI imports in `opts-bevy` with `opts-omsi` or `opts-model` paths; ratchet in `docs/dev/omsi-uses-known.txt` falls as uses go.
 - [x] **🧭 Migrate `opts-sim` off the `opts-core` OMSI facade** — [M-0178](phase-13/M-0178.md) — ✅ closed 2026-12-06 (issue #6): 0 uses (was 25); S0 to S6 done, S6 in `d287e849`
   - [ ] Replace `opts_core` OMSI imports in `opts-sim`; lower the ratchet from 31.

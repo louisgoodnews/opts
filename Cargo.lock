@@ -5426,7 +5426,6 @@ dependencies = [
  "opts-logging",
  "opts-main-camera",
  "opts-model",
- "opts-omsi-reader",
  "opts-position-tag",
  "opts-scene-trace",
  "opts-sim",
