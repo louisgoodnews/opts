@@ -1,84 +1,21 @@
 //! Converts parsed OMSI data into the plain inputs of `opts-traffic` (the composition root's job,
 //! ADR-0014 amendment and decision 0055). Field by field: no value is changed on the way.
 
-use crate::tile_parts::TileParts;
-use opts_core::formats::map::{MapTrafficRule, RuleKind as OmsiRuleKind, RuleOwner as OmsiOwner};
 use opts_core::formats::scenery::{ScoPath, ScoTrafficLightGroup, SplinePath};
 use opts_traffic::input::{
-    LightGroupInput, LightPhaseInput, LightProgramInput, ObjectInput, RuleInput, RuleKind,
-    RuleOwner, ScoPathInput, SplineInput, SplinePathInput, TileInput,
+    LightGroupInput, LightPhaseInput, LightProgramInput, ScoPathInput, SplinePathInput,
 };
 
 mod scenery;
+mod tile;
 mod trip;
 
 pub use scenery::{scenery_input, SceneryInput};
+pub use tile::tile_input;
 pub use trip::{trip_input, OmsiTables};
 
-/// The splines, objects and traffic rules of a parsed tile.
-#[must_use]
-pub fn tile_input(tile: &TileParts) -> TileInput {
-    TileInput {
-        splines: tile
-            .elements
-            .splines
-            .iter()
-            .map(|s| SplineInput {
-                sli_file: s.sli_file.clone(),
-                id_code: s.id_code,
-                position: s.position,
-                heading_deg: s.heading_deg,
-                length_m: s.length_m,
-                radius_m: s.radius_m,
-                gradient_start: s.gradient_start,
-                gradient_end: s.gradient_end,
-                mirrored: s.mirrored,
-                rise: s.explicit_rise(),
-            })
-            .collect(),
-        objects: tile
-            .elements
-            .objects
-            .iter()
-            .map(|o| ObjectInput {
-                sco_file: o.sco_file.clone(),
-                id_code: o.id_code,
-                position: o.position,
-                heading_deg: o.heading_deg,
-            })
-            .collect(),
-        rules: tile.elements.rules.iter().map(rule_input).collect(),
-    }
-}
-
-fn rule_input(r: &MapTrafficRule) -> RuleInput {
-    RuleInput {
-        owner: r.owner.map(owner_input),
-        path_index: r.path_index,
-        kind: r.kind().map(kind_input),
-        value: r.value,
-        flag: r.flag,
-    }
-}
-
-fn owner_input(o: OmsiOwner) -> RuleOwner {
-    match o {
-        OmsiOwner::Spline { index, id_code } => RuleOwner::Spline { index, id_code },
-        OmsiOwner::Object { index, id_code } => RuleOwner::Object { index, id_code },
-    }
-}
-
-fn kind_input(k: OmsiRuleKind) -> RuleKind {
-    match k {
-        OmsiRuleKind::TrafficDensity => RuleKind::TrafficDensity,
-        OmsiRuleKind::SpeedLimit => RuleKind::SpeedLimit,
-        OmsiRuleKind::Priority => RuleKind::Priority,
-        OmsiRuleKind::Trucks => RuleKind::Trucks,
-        OmsiRuleKind::OvertakingProhibited => RuleKind::OvertakingProhibited,
-        OmsiRuleKind::Bus => RuleKind::Bus,
-        OmsiRuleKind::NoCars => RuleKind::NoCars,
-    }
-}
+#[cfg(test)]
+mod tile_tests;
 
 /// The `[path]` records of a `.sli` profile.
 #[must_use]
