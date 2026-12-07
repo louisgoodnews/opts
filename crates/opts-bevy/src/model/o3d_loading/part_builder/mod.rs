@@ -9,7 +9,7 @@ mod glass_copy;
 mod materials;
 mod trace;
 
-/// Context for building parts from a single decoded [`O3d`] model.
+/// Context for building parts from a single decoded [`O3dRecord`] model.
 pub(super) struct SlotBuildCtx<'a> {
     pub o3d_path: &'a Path,
     pub tex_dirs: &'a [PathBuf],
@@ -20,7 +20,7 @@ pub(super) struct SlotBuildCtx<'a> {
 impl ContentLoader<'_> {
     pub(super) fn build_model_parts(
         &mut self,
-        model: &O3d,
+        model: &O3dRecord,
         ctx: &SlotBuildCtx<'_>,
         sc: &mut TraceScratch,
         parts: &mut Vec<ModelPart>,

@@ -68,6 +68,7 @@ physics = ["dep:opts-sim"]
 [dependencies]
 opts-core = { workspace = true }
 opts-importer = { workspace = true }
+opts-model = { workspace = true }
 opts-game = { workspace = true, optional = true }
 opts-bevy = { workspace = true, optional = true }
 opts-sim = { workspace = true, optional = true }

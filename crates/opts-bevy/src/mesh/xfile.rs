@@ -1,12 +1,9 @@
-//! Meshes from DirectX .x files: sub-meshes and frame lists on the records (M-0177 S9a), the
-//! combined mesh, and the parser entry. The functions that take a parsed `XMesh` or `XSubMesh`
-//! copy it into the record first; they remain for the callers not yet moved.
+//! Meshes from DirectX .x files: sub-meshes and frame lists on the records (M-0177 S9a and S9b),
+//! the combined mesh, and the parser entry.
 
 use bevy::asset::RenderAssetUsages;
 use bevy::math::Vec3;
 use bevy::mesh::{Indices, Mesh, PrimitiveTopology};
-use opts_core::formats::x::{XMesh, XSubMesh};
-use opts_importer::mesh_x::{mesh_from_parsed_x, sub_mesh_from};
 use opts_model::{XFrameRecord, XMeshRecord, XSubMeshRecord};
 
 mod combined;
@@ -14,7 +11,7 @@ mod frames;
 mod parse;
 mod smooth;
 
-pub use combined::{x_mesh_record_to_combined_bevy_mesh, x_mesh_to_combined_bevy_mesh};
+pub use combined::x_mesh_record_to_combined_bevy_mesh;
 pub use parse::{parse_mesh_file, parse_mesh_records};
 pub use smooth::smooth_normal_mesh;
 
@@ -53,13 +50,6 @@ pub fn x_submesh_record_to_bevy_mesh(submesh: &XSubMeshRecord) -> Mesh {
     mesh
 }
 
-/// [`x_submesh_record_to_bevy_mesh`] of a parsed sub-mesh (a boundary shim: the sub-mesh is
-/// copied into the record first).
-#[must_use]
-pub fn x_submesh_to_bevy_mesh(submesh: &XSubMesh) -> Mesh {
-    x_submesh_record_to_bevy_mesh(&sub_mesh_from(submesh))
-}
-
 /// Converts all sub-meshes in an `.x` mesh record into a flat list of Bevy [`Mesh`] assets.
 #[must_use]
 pub fn x_mesh_record_to_bevy_meshes(x_mesh: &XMeshRecord) -> Vec<Mesh> {
@@ -83,11 +73,4 @@ fn collect_frame_meshes(frame: &XFrameRecord, meshes: &mut Vec<Mesh>) {
     for child in &frame.children {
         collect_frame_meshes(child, meshes);
     }
-}
-
-/// [`x_mesh_record_to_bevy_meshes`] of a parsed `.x` mesh (a boundary shim: the mesh is copied
-/// into the record first).
-#[must_use]
-pub fn x_mesh_to_bevy_meshes(x_mesh: &XMesh) -> Vec<Mesh> {
-    x_mesh_record_to_bevy_meshes(&mesh_from_parsed_x(x_mesh))
 }

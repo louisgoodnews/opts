@@ -35,11 +35,11 @@ fn main() {
                 .push(line.clone());
             continue;
         };
-        match opts_bevy::mesh::parse_mesh_file(path, &bytes) {
+        match opts_bevy::mesh::parse_mesh_records(path, &bytes) {
             Ok(models) => {
                 ok += 1;
                 if let Some(m) = models.first() {
-                    let k = format!("ok layout={:?}", m.vertex_layout());
+                    let k = format!("ok layout={:?}", m.vertex_layout);
                     classes.entry(k).or_default().push(line.clone());
                 }
             }

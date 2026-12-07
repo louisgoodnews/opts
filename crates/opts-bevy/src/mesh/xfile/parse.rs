@@ -1,11 +1,9 @@
-//! Parsing a mesh file (`.o3d` or DirectX `.x`) into `.o3d` records (M-0177 S9a), and into the
-//! parser's `.o3d` models for the callers not yet moved.
+//! Parsing a mesh file (`.o3d` or DirectX `.x`) into `.o3d` records (M-0177 S9a).
 
 use std::path::Path;
 
-use bevy::math::{Vec2, Vec3};
-use opts_core::formats::o3d::{Material, O3d, UnknownChunk, Vertex};
-use opts_importer::mesh_o3d::{layout_from, mesh_from_o3d_bytes};
+use opts_core::formats::o3d::O3d;
+use opts_importer::mesh_o3d::{layout_from, mesh_from_o3d_bytes, parsed_from_record};
 use opts_importer::mesh_x::mesh_from_x_bytes;
 use opts_model::{
     MeshVertexLayout, O3dMaterialRecord, O3dRecord, O3dVertexRecord, XMaterialRecord,
@@ -108,7 +106,7 @@ pub fn parse_mesh_records(path: &Path, bytes: &[u8]) -> Result<Vec<O3dRecord>, S
 /// # Errors
 /// The bytes are not a readable mesh of the file's format.
 pub fn parse_mesh_file(path: &Path, bytes: &[u8]) -> Result<Vec<O3d>, String> {
-    parse_mesh_records(path, bytes).map(|records| records.iter().map(o3d_from_record).collect())
+    parse_mesh_records(path, bytes).map(|records| records.iter().map(parsed_from_record).collect())
 }
 
 fn is_x(path: &Path) -> bool {
@@ -118,49 +116,5 @@ fn is_x(path: &Path) -> bool {
 
 /// The layout the parser decides for a record: the parser's `O3d::vertex_layout` of the copy.
 fn layout_of(record: &O3dRecord) -> MeshVertexLayout {
-    layout_from(o3d_from_record(record).vertex_layout())
-}
-
-/// The parser's `.o3d` model of a record, every field copied (the layout is the parser's own
-/// decision and is not stored in `O3d`).
-#[must_use]
-pub(crate) fn o3d_from_record(r: &O3dRecord) -> O3d {
-    O3d {
-        version: r.version,
-        header_flags: r.header_flags,
-        vertices: r
-            .vertices
-            .iter()
-            .map(|v| Vertex {
-                position: Vec3::from_array(v.position),
-                normal: Vec3::from_array(v.normal),
-                uv: Vec2::from_array(v.uv),
-                color: v.color,
-            })
-            .collect(),
-        indices: r.indices.clone(),
-        face_materials: r.face_materials.clone(),
-        materials: r
-            .materials
-            .iter()
-            .map(|m| Material {
-                diffuse: m.diffuse,
-                specular: m.specular,
-                emissive: m.emissive,
-                power: m.power,
-                textures: m.textures.clone(),
-            })
-            .collect(),
-        transform: r.transform,
-        encryption_key: r.encryption_key,
-        exact_decoded: r.exact_decoded,
-        unknown_chunks: r
-            .unknown_chunks
-            .iter()
-            .map(|c| UnknownChunk {
-                tag: c.tag,
-                data: c.data.clone(),
-            })
-            .collect(),
-    }
+    layout_from(parsed_from_record(record).vertex_layout())
 }

@@ -4,7 +4,7 @@
 use super::*;
 
 pub(super) fn decode_and_validate_o3d(
-    models: &mut [O3d],
+    models: &mut [O3dRecord],
     o3d_path: &Path,
     sc: &mut TraceScratch,
     cache: &mut ContentCache,
@@ -16,7 +16,7 @@ pub(super) fn decode_and_validate_o3d(
         return true;
     }
     for m in models.iter_mut() {
-        if m.encryption_key.is_some() && o3d::exact::decode(m).is_some() {
+        if decode_exact_record(m) {
             cache.stats.exact_meshes += 1;
             sc.stage = "exact";
         }
@@ -24,7 +24,7 @@ pub(super) fn decode_and_validate_o3d(
     sc.decode_ms = sc.lap.split();
     if models
         .iter()
-        .any(|m| matches!(m.vertex_layout(), o3d::VertexLayout::Unreadable))
+        .any(|m| m.vertex_layout == MeshVertexLayout::Unreadable)
     {
         sc.stage = "rejected";
         cache.stats.protected_meshes += 1;
@@ -34,7 +34,7 @@ pub(super) fn decode_and_validate_o3d(
     }
     let extent = models.iter().map(model_extent).fold(0.0_f32, f32::max);
     if extent > 60.0 {
-        tracing::info!(path = %o3d_path.display(), extent, layout = ?models.first().map(O3d::vertex_layout), "large mesh");
+        tracing::info!(path = %o3d_path.display(), extent, layout = ?models.first().map(|m| m.vertex_layout), "large mesh");
     }
     if extent > MAX_PLAUSIBLE_EXTENT_M {
         sc.stage = "extent";
@@ -46,8 +46,8 @@ pub(super) fn decode_and_validate_o3d(
     }
     if models.iter().any(|m| {
         matches!(
-            m.vertex_layout(),
-            o3d::VertexLayout::AxisCycled | o3d::VertexLayout::RecomputedNormals
+            m.vertex_layout,
+            MeshVertexLayout::AxisCycled | MeshVertexLayout::RecomputedNormals
         )
     }) {
         cache.stats.axis_cycled_meshes += 1;
@@ -56,7 +56,7 @@ pub(super) fn decode_and_validate_o3d(
     true
 }
 
-fn model_extent(m: &O3d) -> f32 {
+fn model_extent(m: &O3dRecord) -> f32 {
     let (mut lo, mut hi) = (
         bevy::math::Vec3::splat(f32::MAX),
         bevy::math::Vec3::splat(f32::MIN),
@@ -64,8 +64,8 @@ fn model_extent(m: &O3d) -> f32 {
     for t in &m.indices {
         for &i in t {
             if let Some(v) = m.vertices.get(i as usize) {
-                lo = lo.min(v.position);
-                hi = hi.max(v.position);
+                lo = lo.min(bevy::math::Vec3::from_array(v.position));
+                hi = hi.max(bevy::math::Vec3::from_array(v.position));
             }
         }
     }

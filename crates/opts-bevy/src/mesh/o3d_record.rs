@@ -1,10 +1,8 @@
 //! Bevy meshes from an `.o3d` record: the OMSI-to-Bevy conversion of an `.o3d` mesh (M-0177 S9a).
-//! The conversion is the one of the parsed mesh before the move: Z negated, winding reversed.
+//! The conversion: Z negated, winding reversed.
 
 use bevy::asset::RenderAssetUsages;
 use bevy::mesh::{Indices, Mesh, PrimitiveTopology};
-use opts_core::formats::o3d::O3d;
-use opts_importer::mesh_o3d::mesh_from_parsed_o3d;
 use opts_model::O3dRecord;
 
 /// Converts an `.o3d` record into a native Bevy [`Mesh`].
@@ -62,11 +60,4 @@ pub fn o3d_record_to_bevy_mesh(o: &O3dRecord) -> Mesh {
 
     mesh.insert_indices(Indices::U32(indices));
     mesh
-}
-
-/// [`o3d_record_to_bevy_mesh`] of a parsed `.o3d` mesh. A boundary shim for the callers that
-/// still hold the parser's `O3d`: the mesh is copied into the record first.
-#[must_use]
-pub fn o3d_to_bevy_mesh(o3d: &O3d) -> Mesh {
-    o3d_record_to_bevy_mesh(&mesh_from_parsed_o3d(o3d))
 }

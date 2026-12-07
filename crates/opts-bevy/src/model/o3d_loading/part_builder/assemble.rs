@@ -7,7 +7,7 @@ impl ContentLoader<'_> {
         &mut self,
         slot: usize,
         mut mesh: Mesh,
-        model: &O3d,
+        model: &O3dRecord,
         ctx: &SlotBuildCtx<'_>,
         sc: &mut TraceScratch,
         parts: &mut Vec<ModelPart>,
@@ -21,7 +21,7 @@ impl ContentLoader<'_> {
             .materials
             .get(slot)
             .cloned()
-            .unwrap_or_else(|| o3d::Material {
+            .unwrap_or_else(|| O3dMaterialRecord {
                 diffuse: [1.0; 4],
                 specular: [0.0; 3],
                 emissive: [0.0; 3],
@@ -128,7 +128,7 @@ impl ContentLoader<'_> {
 }
 
 /// The mesh file's own pivot (its `0x79` matrix), `None` for version-0 files.
-fn pivot_of(model: &O3d) -> Option<crate::vehicle_anim::MeshPivot> {
+fn pivot_of(model: &O3dRecord) -> Option<crate::vehicle_anim::MeshPivot> {
     model
         .transform
         .filter(|_| model.version != 0)

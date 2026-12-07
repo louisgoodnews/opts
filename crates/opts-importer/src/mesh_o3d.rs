@@ -82,6 +82,9 @@ pub fn layout_from(l: VertexLayout) -> MeshVertexLayout {
     }
 }
 
+mod parsed;
+pub use parsed::{bend_record, decode_exact_record, parsed_from_record};
+
 #[cfg(test)]
 mod tests;
 

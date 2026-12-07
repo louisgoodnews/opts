@@ -6,9 +6,13 @@ use bevy::mesh::Mesh;
 use bevy::reflect::TypePath;
 use thiserror::Error;
 
-use crate::mesh::{o3d_to_bevy_mesh, x_mesh_to_bevy_meshes};
+use crate::mesh::{
+    o3d_record_to_bevy_mesh, x_mesh_record_to_bevy_meshes, x_mesh_record_to_combined_bevy_mesh,
+};
 use opts_core::formats::o3d::{self, O3dParseError};
 use opts_core::formats::x::{self, XParseError};
+use opts_importer::mesh_o3d::mesh_from_parsed_o3d;
+use opts_importer::mesh_x::mesh_from_parsed_x;
 
 /// Errors that can occur when loading an OMSI `.o3d` mesh asset.
 #[derive(Debug, Error)]
@@ -39,8 +43,9 @@ impl AssetLoader for O3dAssetLoader {
     ) -> Result<Self::Asset, Self::Error> {
         let mut bytes = Vec::new();
         reader.read_to_end(&mut bytes).await?;
+        // The error types are the parser's (public API); the mesh is built from the record.
         let o3d = o3d::parse(&bytes)?;
-        Ok(o3d_to_bevy_mesh(&o3d))
+        Ok(o3d_record_to_bevy_mesh(&mesh_from_parsed_o3d(&o3d)))
     }
 
     fn extensions(&self) -> &[&str] {
@@ -81,9 +86,10 @@ impl AssetLoader for XAssetLoader {
     ) -> Result<Self::Asset, Self::Error> {
         let mut bytes = Vec::new();
         reader.read_to_end(&mut bytes).await?;
-        let x_mesh = x::parse_x(&bytes)?;
+        // The error types are the parser's (public API); the meshes are built from the record.
+        let x_mesh = mesh_from_parsed_x(&x::parse_x(&bytes)?);
 
-        let mut all_meshes = x_mesh_to_bevy_meshes(&x_mesh);
+        let mut all_meshes = x_mesh_record_to_bevy_meshes(&x_mesh);
         if all_meshes.is_empty() {
             return Err(XLoaderError::EmptyMesh);
         }
@@ -100,7 +106,7 @@ impl AssetLoader for XAssetLoader {
         if all_meshes.len() == 1 {
             all_meshes.pop().ok_or(XLoaderError::EmptyMesh)
         } else {
-            crate::mesh::x_mesh_to_combined_bevy_mesh(&x_mesh).ok_or(XLoaderError::EmptyMesh)
+            x_mesh_record_to_combined_bevy_mesh(&x_mesh).ok_or(XLoaderError::EmptyMesh)
         }
     }
 

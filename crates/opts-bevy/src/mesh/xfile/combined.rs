@@ -3,8 +3,6 @@
 
 use bevy::asset::RenderAssetUsages;
 use bevy::mesh::{Indices, Mesh, PrimitiveTopology};
-use opts_core::formats::x::XMesh;
-use opts_importer::mesh_x::mesh_from_parsed_x;
 use opts_model::XMeshRecord;
 
 use super::x_mesh_record_to_bevy_meshes;
@@ -67,10 +65,4 @@ pub fn x_mesh_record_to_combined_bevy_mesh(x_mesh: &XMeshRecord) -> Option<Mesh>
     combined.insert_indices(Indices::U32(all_indices));
 
     Some(combined)
-}
-
-/// [`x_mesh_record_to_combined_bevy_mesh`] of a parsed `.x` mesh (a boundary shim).
-#[must_use]
-pub fn x_mesh_to_combined_bevy_mesh(x_mesh: &XMesh) -> Option<Mesh> {
-    x_mesh_record_to_combined_bevy_mesh(&mesh_from_parsed_x(x_mesh))
 }

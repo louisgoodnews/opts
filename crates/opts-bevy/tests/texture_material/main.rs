@@ -12,8 +12,7 @@ use opts_bevy::{
     specular_power_to_roughness, x_material_to_standard_material, ImageFormat, OptsAssetPlugin,
     OptsMaterialPlugin,
 };
-use opts_core::formats::o3d::Material as O3dMaterial;
-use opts_core::formats::x::XMaterial;
+use opts_model::{O3dMaterialRecord, XMaterialRecord};
 
 mod dds;
 mod images;

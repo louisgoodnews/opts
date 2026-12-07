@@ -39,7 +39,7 @@ impl ContentLoader<'_> {
         }
         if let Some((_, base)) = args.bend {
             for m in &mut models {
-                base.bend_mesh(m);
+                opts_importer::mesh_o3d::bend_record(base, m);
             }
         }
         for model in &models {
@@ -70,7 +70,11 @@ impl ContentLoader<'_> {
         parts
     }
 
-    fn read_and_parse_mesh(&mut self, path: &Path, sc: &mut TraceScratch) -> Option<Vec<O3d>> {
+    fn read_and_parse_mesh(
+        &mut self,
+        path: &Path,
+        sc: &mut TraceScratch,
+    ) -> Option<Vec<O3dRecord>> {
         let t_parse = opts_logging::stream_trace::span("o3d.read_parse");
         let bytes = match std::fs::read(path) {
             Ok(b) => b,
@@ -82,7 +86,7 @@ impl ContentLoader<'_> {
             }
         };
         sc.read_ms = sc.lap.split();
-        let models: Vec<O3d> = match crate::mesh::parse_mesh_file(path, &bytes) {
+        let models: Vec<O3dRecord> = match crate::mesh::parse_mesh_records(path, &bytes) {
             Ok(m) => m,
             Err(e) => {
                 sc.stage = "parse-failed";

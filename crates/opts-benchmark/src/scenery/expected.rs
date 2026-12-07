@@ -11,7 +11,6 @@ use std::path::Path;
 use opts_bevy::bevy::math::Vec3;
 use opts_bevy::model::find_override;
 use opts_bevy::{OmsiInstall, TextureOverride};
-use opts_core::formats::o3d::{O3d, VertexLayout};
 use opts_core::formats::scenery::{SceneryObject, ScoMesh};
 
 mod collect;

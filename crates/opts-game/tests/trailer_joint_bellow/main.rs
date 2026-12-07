@@ -6,8 +6,8 @@ use std::path::PathBuf;
 
 use bevy::math::{Mat4, Vec3};
 use opts_bevy::mesh::{
-    model_dir_from_omsi, raw_dir_from_omsi, remap_trailer_end, skin_table_slots, trailer_end_axis,
-    trailer_end_vertices, SkinEntry,
+    model_dir_from_omsi, parse_mesh_records, raw_dir_from_omsi, remap_trailer_end,
+    skin_table_record_slots, trailer_end_axis, trailer_end_vertices, SkinEntry,
 };
 
 mod rigid;
@@ -30,9 +30,16 @@ struct Bellow {
 fn load() -> Option<Bellow> {
     let root = PathBuf::from(std::env::var_os("OMSI_PATH")?);
     let path = root.join("Vehicles/Citybus 530 Facelift by Kajosoft/Model/C1_G/przegub_zew.o3d");
-    let bytes = std::fs::read(path).ok()?;
-    let o3d = opts_core::formats::o3d::parse(&bytes).expect("przegub_zew.o3d");
-    let raw: Vec<Vec3> = o3d.vertices.iter().map(|v| v.position).collect();
+    let bytes = std::fs::read(&path).ok()?;
+    let o3d = parse_mesh_records(&path, &bytes)
+        .expect("przegub_zew.o3d")
+        .into_iter()
+        .next()?;
+    let raw: Vec<Vec3> = o3d
+        .vertices
+        .iter()
+        .map(|v| Vec3::from_array(v.position))
+        .collect();
     // The o3d file is in its own axes: its height is `y`, its length `z`. The meshes are in the
     // Bevy model space `(x, y, -z)`, and OMSI is `(x, z, y)` of the file.
     let model: Vec<Vec3> = raw.iter().map(|p| Vec3::new(p.x, p.y, -p.z)).collect();
@@ -44,7 +51,7 @@ fn load() -> Option<Bellow> {
         ("Gelenk_D", 3),
     ]
     .map(|(n, i)| (n.to_owned(), i));
-    let table = skin_table_slots(&o3d, Some(&slots[..]))?;
+    let table = skin_table_record_slots(&o3d, Some(&slots[..]))?;
     let axis = model_dir_from_omsi(trailer_end_axis(COUPLING, HITCH)?);
     let band = trailer_end_vertices(&model, axis);
     Some(Bellow {

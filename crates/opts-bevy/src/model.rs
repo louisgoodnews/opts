@@ -18,9 +18,11 @@ use bevy::pbr::MeshMaterial3d;
 use bevy::pbr::StandardMaterial;
 use bevy::prelude::AlphaMode;
 
-use opts_core::formats::o3d::{self, O3d};
+use opts_core::formats::o3d::O3d;
 use opts_core::formats::scenery::BaseSurface;
+use opts_importer::mesh_o3d::{decode_exact_record, parsed_from_record};
 use opts_model::model_cfg::LightMapRecord;
+use opts_model::{MeshVertexLayout, O3dMaterialRecord, O3dRecord};
 
 use crate::material::o3d_material_to_standard_material;
 
@@ -73,26 +75,34 @@ fn parts_key(
     )
 }
 
-/// Reads a mesh file with positions as the exporter wrote them: keyed `.o3d` files are decoded
-/// exactly (`o3d::exact`); a file that stays scrambled is an error.
+/// Reads a mesh file into records with positions as the exporter wrote them: keyed `.o3d` files
+/// are decoded exactly; a file that stays scrambled is an error.
 ///
 /// # Errors
 /// The file cannot be read, parsed or decoded.
-pub fn load_decoded_meshes(path: &Path) -> Result<Vec<O3d>, String> {
+pub fn load_decoded_records(path: &Path) -> Result<Vec<O3dRecord>, String> {
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
-    let mut models = crate::mesh::parse_mesh_file(path, &bytes)?;
+    let mut models = crate::mesh::parse_mesh_records(path, &bytes)?;
     for m in &mut models {
-        if m.encryption_key.is_some() {
-            let _ = o3d::exact::decode(m);
-        }
+        decode_exact_record(m);
     }
     if models
         .iter()
-        .any(|m| matches!(m.vertex_layout(), o3d::VertexLayout::Unreadable))
+        .any(|m| m.vertex_layout == MeshVertexLayout::Unreadable)
     {
         return Err("vertex positions are scrambled and could not be decoded".into());
     }
     Ok(models)
+}
+
+/// The parser's `.o3d` models of [`load_decoded_records`], for the callers that need the parser's
+/// types: the crossing base surface and its ground faces (`BaseSurface`, `crossing_ground_faces`).
+/// A boundary shim: the models are copied from the records, the values unchanged.
+///
+/// # Errors
+/// The file cannot be read, parsed or decoded.
+pub fn load_decoded_meshes(path: &Path) -> Result<Vec<O3d>, String> {
+    load_decoded_records(path).map(|records| records.iter().map(parsed_from_record).collect())
 }
 
 mod trace;

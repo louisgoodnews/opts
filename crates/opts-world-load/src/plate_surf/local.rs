@@ -28,15 +28,15 @@ pub(super) fn local_triangles(
         job.config.map_dir.join("texture"),
         root.join("Texture"),
     ];
-    let Ok(mut models) = opts_bevy::load_decoded_meshes(path) else {
+    let Ok(mut models) = opts_bevy::load_decoded_records(path) else {
         return Vec::new();
     };
     let mut out = Vec::new();
     for m in &mut models {
         if let Some((_, base)) = bend {
-            base.bend_mesh(m);
+            opts_importer::mesh_o3d::bend_record(base, m);
         }
-        for (slot, part) in opts_bevy::o3d_to_bevy_meshes_by_material(m) {
+        for (slot, part) in opts_bevy::o3d_to_bevy_meshes_by_material_slots(m, None) {
             // The texture of the slot: the object's `[matl]` for it, else the mesh file's.
             let texture = mesh
                 .materials

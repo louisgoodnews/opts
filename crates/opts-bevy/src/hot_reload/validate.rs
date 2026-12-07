@@ -26,7 +26,7 @@ pub fn validate(path: &Path, kind: ReloadKind) -> Result<(), String> {
         .to_ascii_lowercase();
     let described = |e: &dyn std::fmt::Display| e.to_string();
     match kind {
-        ReloadKind::Mesh => crate::mesh::parse_mesh_file(path, &bytes).map(|_| ()),
+        ReloadKind::Mesh => crate::mesh::parse_mesh_records(path, &bytes).map(|_| ()),
         ReloadKind::Texture => crate::texture::load_bevy_image(&bytes)
             .map(|_| ())
             .map_err(|e| described(&e)),

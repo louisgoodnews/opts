@@ -5,7 +5,7 @@ use super::*;
 impl ContentLoader<'_> {
     pub(super) fn resolve_slot_textures(
         &mut self,
-        base: &o3d::Material,
+        base: &O3dMaterialRecord,
         over: Option<&TextureOverride>,
         ctx: &SlotBuildCtx<'_>,
     ) -> ResolvedTextures {
@@ -31,7 +31,7 @@ impl ContentLoader<'_> {
 
     pub(super) fn configure_slot_material(
         &mut self,
-        base: &o3d::Material,
+        base: &O3dMaterialRecord,
         over: Option<&TextureOverride>,
         tex: Option<Handle<Image>>,
         blended_by_map: bool,

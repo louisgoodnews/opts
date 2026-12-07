@@ -4,7 +4,7 @@ use super::*;
 
 #[test]
 fn test_o3d_and_x_material_bridge() {
-    let o3d_mat = O3dMaterial {
+    let o3d_mat = O3dMaterialRecord {
         diffuse: [1.0, 0.5, 0.0, 1.0],
         specular: [0.5, 0.5, 0.5],
         emissive: [0.2, 0.0, 0.0],
@@ -18,7 +18,7 @@ fn test_o3d_and_x_material_bridge() {
     assert!(std_mat.perceptual_roughness < 1.0);
     assert!(std_mat.perceptual_roughness > 0.0);
 
-    let x_mat = XMaterial {
+    let x_mat = XMaterialRecord {
         name: Some("tinted_window".into()),
         diffuse: [0.1, 0.1, 0.2, 0.5],
         specular: [1.0, 1.0, 1.0],

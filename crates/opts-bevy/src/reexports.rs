@@ -46,13 +46,12 @@ pub use crate::material::{
     o3d_material_to_standard_material, specular_power_to_roughness, x_material_to_standard_material,
 };
 pub use crate::mesh::{
-    o3d_to_bevy_mesh, o3d_to_bevy_meshes_by_material, parse_mesh_file, tree_billboard_material,
-    tree_billboard_mesh, x_mesh_to_bevy_meshes, x_mesh_to_combined_bevy_mesh,
-    x_submesh_to_bevy_mesh,
+    o3d_record_to_bevy_mesh, o3d_to_bevy_meshes_by_material, o3d_to_bevy_meshes_by_material_slots,
+    parse_mesh_file, parse_mesh_records, tree_billboard_material, tree_billboard_mesh,
 };
 pub use crate::model::{
-    attach_model_parts, load_decoded_meshes, ContentCache, ContentLoader, ContentStats, ModelPart,
-    TextureOverride,
+    attach_model_parts, load_decoded_meshes, load_decoded_records, ContentCache, ContentLoader,
+    ContentStats, ModelPart, TextureOverride,
 };
 pub use crate::mouse_driving::MouseDriving;
 pub use crate::plugin::{

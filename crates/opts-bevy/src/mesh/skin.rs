@@ -1,10 +1,9 @@
 //! Skinning tables of `.o3d` meshes: per-vertex joints and weights from the bone-weight chunk
-//! (M-0177 S9a). The table is built from the record; the `O3d` entries are boundary shims.
+//! (M-0177 S9a and S9b).
 
 use std::collections::HashSet;
 
-use opts_core::formats::o3d::O3d;
-use opts_importer::mesh_o3d::{bone_influences_from, mesh_from_parsed_o3d};
+use opts_importer::mesh_o3d::bone_influences_from;
 use opts_model::{BoneInfluenceRecord, O3dRecord};
 
 /// The first positive weight of each vertex among one bone's chunk entries. The chunk repeats a
@@ -18,28 +17,10 @@ pub(crate) fn first_positive_entries(entries: &[(u16, f32)]) -> Vec<(u16, f32)> 
         .collect()
 }
 
-/// Per-vertex skinning table `(joint indices, weights)` from the bone-weight chunk, with joint
-/// indices following the bone order of the chunk. Each vertex keeps its four strongest
-/// influences, normalised to sum to 1; vertices without influence bind fully to joint 0.
-#[must_use]
-pub fn skin_table(o3d: &O3d) -> Option<Vec<([u16; 4], [f32; 4])>> {
-    skin_table_slots(o3d, None)
-}
-
-/// [`skin_table`] with the joint numbers of the model's `[setbone]` entries: a bone named there
-/// uses the given joint, any other bone of the file (the base bone of a bellows, e.g.
-/// `Armature1_Bone`) uses the extra joint after the highest one, which stays on the vehicle
-/// (identity). Without this a vertex bound to a bone the model does not list would point
-/// past the joint list and be thrown far away.
-#[must_use]
-pub fn skin_table_slots(
-    o3d: &O3d,
-    slots: Option<&[(String, u16)]>,
-) -> Option<Vec<([u16; 4], [f32; 4])>> {
-    skin_table_record_slots(&mesh_from_parsed_o3d(o3d), slots)
-}
-
-/// [`skin_table_slots`] of an `.o3d` record. `None` when the record has no bone-weight chunk.
+/// Per-vertex skinning table `(joint indices, weights)` of an `.o3d` record, from its bone-weight
+/// chunk, with joint indices following the bone order of the chunk. Each vertex keeps its four
+/// strongest influences, normalised to sum to 1; vertices without influence bind fully to joint 0.
+/// `None` when the record has no bone-weight chunk.
 #[must_use]
 pub fn skin_table_record_slots(
     o: &O3dRecord,

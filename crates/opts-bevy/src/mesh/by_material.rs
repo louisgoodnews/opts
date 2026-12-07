@@ -1,23 +1,30 @@
-//! Converts an [`O3d`] into one Bevy [`Mesh`] per material slot.
+//! Converts an `.o3d` record into one Bevy [`Mesh`] per material slot.
 
 use std::collections::{BTreeMap, HashMap};
 
 use bevy::asset::RenderAssetUsages;
 use bevy::mesh::{Indices, Mesh, PrimitiveTopology};
 
-use super::{skin_table_slots, smooth_normal_mesh, O3d, APPLY_O3D_MATRIX};
+use opts_model::{MeshVertexLayout, O3dRecord};
+
+use super::{skin_table_record_slots, smooth_normal_mesh, APPLY_O3D_MATRIX};
 mod attrs;
 mod builder;
 
 use builder::SubmeshBuilder;
 
-fn collect_material_groups(o3d: &O3d) -> BTreeMap<usize, Vec<[u32; 3]>> {
+/// Whether every component of a vertex value is finite.
+fn finite<const N: usize>(values: &[f32; N]) -> bool {
+    values.iter().all(|c| c.is_finite())
+}
+
+fn collect_material_groups(o3d: &O3dRecord) -> BTreeMap<usize, Vec<[u32; 3]>> {
     let mut groups: BTreeMap<usize, Vec<[u32; 3]>> = BTreeMap::new();
     for (i, tri) in o3d.indices.iter().enumerate() {
         if tri.iter().any(|&vi| {
             o3d.vertices
                 .get(vi as usize)
-                .is_some_and(|v| !v.position.is_finite() || !v.uv.is_finite())
+                .is_some_and(|v| !finite(&v.position) || !finite(&v.uv))
         }) {
             continue;
         }
@@ -27,11 +34,11 @@ fn collect_material_groups(o3d: &O3d) -> BTreeMap<usize, Vec<[u32; 3]>> {
     groups
 }
 
-/// [`o3d_to_bevy_meshes_by_material`](super::o3d_to_bevy_meshes_by_material) with `[setbone]`
-/// joint numbers for the skin (see [`skin_table_slots`]).
+/// The per-material meshes of an `.o3d` record, with `[setbone]` joint numbers for the skin (see
+/// [`skin_table_record_slots`]).
 #[must_use]
 pub fn o3d_to_bevy_meshes_by_material_slots(
-    o3d: &O3d,
+    o3d: &O3dRecord,
     slots: Option<&[(String, u16)]>,
 ) -> Vec<(usize, Mesh)> {
     let groups = collect_material_groups(o3d);
@@ -69,15 +76,14 @@ pub fn o3d_to_bevy_meshes_by_material_slots(
     )
     .determinant();
 
-    let layout = o3d.vertex_layout();
-    let cycled = matches!(layout, opts_core::formats::o3d::VertexLayout::AxisCycled);
+    let layout = o3d.vertex_layout;
+    let cycled = matches!(layout, MeshVertexLayout::AxisCycled);
     let recompute = cycled
         || matches!(
             layout,
-            opts_core::formats::o3d::VertexLayout::RecomputedNormals
-                | opts_core::formats::o3d::VertexLayout::Unreadable
+            MeshVertexLayout::RecomputedNormals | MeshVertexLayout::Unreadable
         );
-    let skin = skin_table_slots(o3d, slots);
+    let skin = skin_table_record_slots(o3d, slots);
     let builder = SubmeshBuilder {
         o3d,
         xf_pos,

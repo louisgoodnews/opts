@@ -1,7 +1,7 @@
 //! Per vehicle: how many visible lod0 meshes load, are scrambled (skipped), or fail.
 //! Usage: `... | cargo run --release -p opts-bevy --example vehicle_coverage -- <OMSI root>`.
-use opts_bevy::{mesh::parse_mesh_file, OmsiInstall};
-use opts_core::formats::o3d::VertexLayout;
+use opts_bevy::{mesh::parse_mesh_records, OmsiInstall};
+use opts_model::MeshVertexLayout;
 use std::io::BufRead;
 use std::path::Path;
 
@@ -10,11 +10,11 @@ type Row = (f32, usize, usize, usize, usize, String);
 
 /// Parses a mesh file: `Some((scrambled, vertex count))`, or `None` when it fails to parse.
 fn classify(p: &Path, data: &[u8]) -> Option<(bool, usize)> {
-    let models = parse_mesh_file(p, data).ok()?;
+    let models = parse_mesh_records(p, data).ok()?;
     let v: usize = models.iter().map(|o| o.vertices.len()).sum();
     let scrambled = models
         .iter()
-        .any(|o| o.vertex_layout() == VertexLayout::Unreadable);
+        .any(|o| o.vertex_layout == MeshVertexLayout::Unreadable);
     Some((scrambled, v))
 }
 

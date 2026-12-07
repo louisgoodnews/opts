@@ -6,7 +6,7 @@
 use std::path::PathBuf;
 
 use opts_bevy::model::find_override;
-use opts_bevy::{parse_mesh_file, OmsiInstall, TextureOverride};
+use opts_bevy::{parse_mesh_records, OmsiInstall, TextureOverride};
 
 #[test]
 fn street_sign_plate_keeps_its_texture_and_the_text_quad_gets_the_override() {
@@ -30,7 +30,7 @@ fn street_sign_plate_keeps_its_texture_and_the_text_quad_gets_the_override() {
             let Some(x) = install.find_in(&model_dir, &mesh.file) else {
                 continue;
             };
-            let models = parse_mesh_file(&x, &std::fs::read(&x).expect("read x")).expect("x");
+            let models = parse_mesh_records(&x, &std::fs::read(&x).expect("read x")).expect("x");
             let overrides: Vec<TextureOverride> = mesh
                 .materials
                 .iter()

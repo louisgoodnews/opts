@@ -11,14 +11,15 @@ use std::path::{Path, PathBuf};
 use bevy::math::Vec3;
 use bevy::mesh::VertexAttributeValues as V;
 use opts_bevy::{
-    mesh::o3d_to_bevy_meshes_by_material, mesh::parse_mesh_file, omsi_to_bevy_pos, OmsiInstall,
+    mesh::o3d_to_bevy_meshes_by_material_slots, mesh::parse_mesh_records, omsi_to_bevy_pos,
+    OmsiInstall,
 };
 
 fn bounds(path: &Path, bytes: &[u8]) -> Option<(Vec3, Vec3)> {
-    let models = parse_mesh_file(path, bytes).ok()?;
+    let models = parse_mesh_records(path, bytes).ok()?;
     let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));
     for m in &models {
-        for (_, mesh) in o3d_to_bevy_meshes_by_material(m) {
+        for (_, mesh) in o3d_to_bevy_meshes_by_material_slots(m, None) {
             if let Some(V::Float32x3(pos)) = mesh.attribute(bevy::mesh::Mesh::ATTRIBUTE_POSITION) {
                 for p in pos {
                     lo = lo.min(Vec3::from(*p));
@@ -50,9 +51,9 @@ fn load_vehicle(
 
 /// Whether any mesh of the file has an unreadable (scrambled) vertex layout.
 fn is_scrambled(path: &Path, data: &[u8]) -> bool {
-    parse_mesh_file(path, data).ok().is_some_and(|m| {
+    parse_mesh_records(path, data).ok().is_some_and(|m| {
         m.iter()
-            .any(|o| o.vertex_layout() == opts_core::formats::o3d::VertexLayout::Unreadable)
+            .any(|o| o.vertex_layout == opts_model::MeshVertexLayout::Unreadable)
     })
 }
 

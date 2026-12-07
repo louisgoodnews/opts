@@ -4,7 +4,7 @@ use super::*;
 
 /// The self-authored v1 sample of the parser's tests (3 vertices, 1 face, 1 material, identity
 /// matrix), built byte by byte. Synthetic: no OMSI asset is used.
-fn sample() -> Vec<u8> {
+pub(super) fn sample() -> Vec<u8> {
     let mut b = vec![0x84, 0x19, 0x01, 0x17];
     b.extend_from_slice(&3u16.to_le_bytes());
     for i in 0..3 {

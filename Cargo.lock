@@ -5387,6 +5387,7 @@ dependencies = [
  "opts-core",
  "opts-game",
  "opts-importer",
+ "opts-model",
  "opts-sim",
  "serde",
  "serde_json",
@@ -5760,6 +5761,7 @@ dependencies = [
 name = "opts-importer"
 version = "0.1.0"
 dependencies = [
+ "glam",
  "opts-model",
  "opts-omsi",
 ]

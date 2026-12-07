@@ -4,7 +4,7 @@ use super::attrs::{align_winding, insert_joints};
 use super::*;
 
 pub(super) struct SubmeshBuilder<'a> {
-    pub(super) o3d: &'a O3d,
+    pub(super) o3d: &'a O3dRecord,
     pub(super) xf_pos: Box<dyn Fn(bevy::math::Vec3) -> bevy::math::Vec3 + 'a>,
     pub(super) xf_dir: Box<dyn Fn(bevy::math::Vec3) -> bevy::math::Vec3 + 'a>,
     pub(super) mirrored: bool,
@@ -64,16 +64,17 @@ impl<'a> SubmeshBuilder<'a> {
                     break;
                 };
                 mapped[k] = *remap.entry(vi).or_insert_with(|| {
+                    let position = bevy::math::Vec3::from_array(v.position);
                     let raw = if self.cycled {
-                        bevy::math::Vec3::new(-v.position.y, v.position.x, v.position.z)
+                        bevy::math::Vec3::new(-position.y, position.x, position.z)
                     } else {
-                        v.position
+                        position
                     };
                     let p = (self.xf_pos)(raw);
-                    let n = (self.xf_dir)(v.normal);
+                    let n = (self.xf_dir)(bevy::math::Vec3::from_array(v.normal));
                     positions.push([p.x, p.y, -p.z]);
                     normals.push([n.x, n.y, -n.z]);
-                    uvs.push([v.uv.x, v.uv.y]);
+                    uvs.push(v.uv);
                     if let Some(t) = self.skin {
                         let (j, w) = t[vi as usize];
                         joint_idx.push(j);

@@ -91,3 +91,12 @@ pub struct BoneInfluenceRecord {
     /// `(vertex index, weight)` entries.
     pub entries: Vec<(u16, f32)>,
 }
+
+impl O3dMaterialRecord {
+    /// The primary texture filename if one was declared: the first of `textures`, as the parser's
+    /// `Material::primary_texture`.
+    #[must_use]
+    pub fn primary_texture(&self) -> Option<&str> {
+        self.textures.first().map(String::as_str)
+    }
+}

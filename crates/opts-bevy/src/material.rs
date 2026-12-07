@@ -14,8 +14,7 @@ use bevy::image::Image;
 use bevy::pbr::StandardMaterial;
 use bevy::prelude::AlphaMode;
 
-use opts_core::formats::o3d::Material as O3dMaterial;
-use opts_core::formats::x::XMaterial;
+use opts_model::O3dMaterialRecord;
 
 /// Converts a Blinn-Phong specular power exponent to PBR perceptual roughness.
 ///
@@ -52,14 +51,14 @@ pub fn effective_diffuse_alpha(alpha: f32) -> f32 {
     }
 }
 
-/// Converts an OMSI `.o3d` [`Material`](O3dMaterial) into a Bevy [`StandardMaterial`].
+/// Converts an OMSI `.o3d` [`O3dMaterialRecord`] into a Bevy [`StandardMaterial`].
 ///
 /// # Arguments
-/// * `mat` - The parsed `.o3d` material parameters.
+/// * `mat` - The `.o3d` material record.
 /// * `texture_handle` - Optional asset handle to the resolved diffuse texture.
 #[must_use]
 pub fn o3d_material_to_standard_material(
-    mat: &O3dMaterial,
+    mat: &O3dMaterialRecord,
     texture_handle: Option<Handle<Image>>,
 ) -> StandardMaterial {
     let [r, g, b, a] = mat.diffuse;
@@ -112,48 +111,6 @@ pub fn emission_texture(
         .flatten()
 }
 
-/// Converts a Microsoft DirectX `.x` [`XMaterial`] into a Bevy [`StandardMaterial`].
-///
-/// # Arguments
-/// * `mat` - The parsed DirectX `.x` material parameters.
-/// * `texture_handle` - Optional asset handle to the resolved diffuse texture.
-#[must_use]
-pub fn x_material_to_standard_material(
-    mat: &XMaterial,
-    texture_handle: Option<Handle<Image>>,
-) -> StandardMaterial {
-    let [r, g, b, a] = mat.diffuse;
-    let base_color = Color::srgba(
-        r.clamp(0.0, 1.0),
-        g.clamp(0.0, 1.0),
-        b.clamp(0.0, 1.0),
-        a.clamp(0.0, 1.0),
-    );
-
-    let [er, eg, eb] = mat.emissive;
-    let emissive = LinearRgba::new(er.max(0.0), eg.max(0.0), eb.max(0.0), 1.0);
-
-    let perceptual_roughness = specular_power_to_roughness(mat.power);
-
-    let alpha_mode = if a < 0.999 {
-        AlphaMode::Blend
-    } else {
-        AlphaMode::Opaque
-    };
-
-    StandardMaterial {
-        base_color,
-        emissive_texture: emission_texture(emissive, texture_handle.as_ref()),
-        base_color_texture: texture_handle,
-        emissive,
-        perceptual_roughness,
-        reflectance: specular_to_reflectance(mat.specular),
-        metallic: 0.0,
-        alpha_mode,
-        ..Default::default()
-    }
-}
-
 /// Whether a `[matl_alpha]` mode lets the texture's alpha channel take effect. Mode 0 (and no
 /// entry at all) is opaque: the alpha channel is unrelated data there. Corpus evidence: the
 /// textures of the `Ampelmast_*` traffic-light poles and of many houses are fully transparent
@@ -165,6 +122,8 @@ pub fn uses_texture_alpha(mode: Option<u32>) -> bool {
 }
 
 pub mod pbr_audit;
+mod x_bridge;
+pub use x_bridge::x_material_to_standard_material;
 
 #[cfg(test)]
 mod tests;

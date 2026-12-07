@@ -12,33 +12,34 @@
 //! - Triangle face indices $[i_0, i_1, i_2]$ are reversed to $[i_0, i_2, i_1]$ to preserve
 //!   front-face counter-clockwise rasterization after the single-axis reflection.
 //!
-//! The conversions run on the `opts-model` records (M-0177 S9a); the functions that take a
-//! parsed [`O3d`] copy it into the record first and remain for the callers not yet moved.
+//! The conversions run on the `opts-model` records (M-0177 S9a and S9b). The one parser-typed
+//! entry left is [`o3d_to_bevy_meshes_by_material`], kept for `examples/mesh_convert_probe`, which
+//! tests the parser's own model.
 
 use bevy::asset::RenderAssetUsages;
 use bevy::math::Vec3;
 use bevy::mesh::{Indices, Mesh, PrimitiveTopology};
 use opts_core::formats::o3d::O3d;
+use opts_importer::mesh_o3d::mesh_from_parsed_o3d;
 
 mod o3d_record;
-pub use o3d_record::{o3d_record_to_bevy_mesh, o3d_to_bevy_mesh};
+pub use o3d_record::o3d_record_to_bevy_mesh;
 
 mod skin;
 #[cfg(test)]
 pub(crate) use skin::first_positive_entries;
-pub use skin::{skin_table, skin_table_record_slots, skin_table_slots};
+pub use skin::skin_table_record_slots;
 
 /// Whether the `0x79` matrix chunk is applied to vertices (see the comment in
 /// [`o3d_to_bevy_meshes_by_material`]); off because vertices are already baked.
 pub const APPLY_O3D_MATRIX: bool = false;
 
-/// Converts an [`O3d`] into one Bevy [`Mesh`] per material slot actually referenced by a face.
-///
-/// Returns `(material_index, mesh)` pairs. Vertices are remapped per submesh and use the same
-/// handedness conversion as [`o3d_to_bevy_mesh`].
+/// Converts a parsed [`O3d`] into one Bevy [`Mesh`] per material slot actually referenced by a
+/// face. A boundary shim for `examples/mesh_convert_probe`, which tests the parser's own model;
+/// the loaders use [`o3d_to_bevy_meshes_by_material_slots`] on the record.
 #[must_use]
 pub fn o3d_to_bevy_meshes_by_material(o3d: &O3d) -> Vec<(usize, Mesh)> {
-    o3d_to_bevy_meshes_by_material_slots(o3d, None)
+    o3d_to_bevy_meshes_by_material_slots(&mesh_from_parsed_o3d(o3d), None)
 }
 
 mod by_material;
@@ -47,8 +48,7 @@ pub use by_material::o3d_to_bevy_meshes_by_material_slots;
 mod xfile;
 pub use xfile::{
     parse_mesh_file, parse_mesh_records, smooth_normal_mesh, x_mesh_record_to_bevy_meshes,
-    x_mesh_record_to_combined_bevy_mesh, x_mesh_to_bevy_meshes, x_mesh_to_combined_bevy_mesh,
-    x_submesh_record_to_bevy_mesh, x_submesh_to_bevy_mesh,
+    x_mesh_record_to_combined_bevy_mesh, x_submesh_record_to_bevy_mesh,
 };
 
 mod tree;
@@ -63,8 +63,12 @@ mod trailer_joint_mesh;
 pub use trailer_joint_mesh::remap_bellow_trailer_end;
 
 #[cfg(test)]
+mod finite_tests;
+#[cfg(test)]
 mod skin_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod trailer_joint_tests;
+#[cfg(test)]
+mod x_palette_tests;

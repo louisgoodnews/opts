@@ -1,16 +1,17 @@
 //! Turning the triangles of one model into expected triangles, and the tree billboards.
 
 use super::*;
+use opts_model::{MeshVertexLayout, O3dRecord};
 
 pub(super) fn add_model(
     tris: &mut Vec<ExpectedTri>,
-    model: &O3d,
+    model: &O3dRecord,
     mesh: usize,
     overrides: &[(TextureOverride, bool)],
     base: bool,
 ) {
     let plain: Vec<TextureOverride> = overrides.iter().map(|(o, _)| o.clone()).collect();
-    let cycled = matches!(model.vertex_layout(), VertexLayout::AxisCycled);
+    let cycled = matches!(model.vertex_layout, MeshVertexLayout::AxisCycled);
     let frame = (model.version == 0).then_some(model.transform).flatten();
     let object_space = |p: Vec3| {
         let raw = if cycled { Vec3::new(-p.y, p.x, p.z) } else { p };
@@ -39,7 +40,7 @@ pub(super) fn add_model(
         let mut ok = true;
         for (k, &idx) in face.iter().enumerate() {
             match model.vertices.get(idx as usize) {
-                Some(vx) => v[k] = object_space(vx.position),
+                Some(vx) => v[k] = object_space(Vec3::from_array(vx.position)),
                 None => ok = false,
             }
         }

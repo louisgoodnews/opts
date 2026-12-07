@@ -134,7 +134,7 @@ pub(super) fn base_name(path: &str) -> String {
 /// "`n` is the slot index"). When the named texture matches no native slot, the entry is a
 /// texture *replacement* and `n` is the slot index.
 pub fn find_override<'a>(
-    materials: &[o3d::Material],
+    materials: &[O3dMaterialRecord],
     slot: usize,
     overrides: &'a [TextureOverride],
 ) -> Option<&'a TextureOverride> {

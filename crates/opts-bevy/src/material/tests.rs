@@ -1,6 +1,7 @@
 //! Tests of the material conversion: emission, alpha and the mapping of `.o3d` materials.
 
 use super::*;
+use opts_model::{O3dMaterialRecord, XMaterialRecord};
 
 #[test]
 fn a_self_illuminating_material_glows_with_its_own_texture() {
@@ -17,7 +18,7 @@ fn a_self_illuminating_material_glows_with_its_own_texture() {
         None,
         "untextured: the colour alone"
     );
-    let mat = O3dMaterial {
+    let mat = O3dMaterialRecord {
         diffuse: [0.64, 0.64, 0.64, 1.0],
         specular: [0.0; 3],
         emissive: [1.0; 3],
@@ -37,7 +38,7 @@ fn zero_diffuse_alpha_is_opaque_and_fractions_stay() {
 
 #[test]
 fn a_diffuse_alpha_of_099_is_opaque_and_clearly_translucent_blends() {
-    let mat = |alpha: f32| O3dMaterial {
+    let mat = |alpha: f32| O3dMaterialRecord {
         diffuse: [1.0, 1.0, 1.0, alpha],
         specular: [0.0; 3],
         emissive: [0.0; 3],
@@ -65,7 +66,7 @@ fn test_roughness_conversion() {
 
 #[test]
 fn test_o3d_material_conversion() {
-    let mat = O3dMaterial {
+    let mat = O3dMaterialRecord {
         diffuse: [0.8, 0.2, 0.2, 1.0],
         specular: [1.0, 1.0, 1.0],
         emissive: [0.1, 0.1, 0.1],
@@ -81,7 +82,7 @@ fn test_o3d_material_conversion() {
 
 #[test]
 fn test_translucent_material_uses_blend() {
-    let mat = XMaterial {
+    let mat = XMaterialRecord {
         name: Some("glass".into()),
         diffuse: [1.0, 1.0, 1.0, 0.4],
         power: 32.0,

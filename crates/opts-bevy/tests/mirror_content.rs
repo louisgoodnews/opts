@@ -26,7 +26,7 @@ fn panes(vehicle_root: &Path, cfg: &Path) -> Option<(BTreeMap<String, usize>, us
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
     for mesh in &lod0.meshes {
         let rel = mesh.path.replace('\\', "/");
-        let Ok(files) = opts_bevy::load_decoded_meshes(&vehicle_root.join(&rel)) else {
+        let Ok(files) = opts_bevy::load_decoded_records(&vehicle_root.join(&rel)) else {
             continue;
         };
         for o in &files {

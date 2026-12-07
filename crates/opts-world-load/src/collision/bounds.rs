@@ -31,21 +31,18 @@ impl WorldLoadJob {
             return b.clone();
         }
         let bounds = (|| {
-            let mut models = opts_bevy::load_decoded_meshes(&path).ok()?;
+            let mut models = opts_bevy::load_decoded_records(&path).ok()?;
             if let Some((_, base)) = bend {
                 for m in &mut models {
-                    base.bend_mesh(m);
+                    opts_importer::mesh_o3d::bend_record(base, m);
                 }
             }
             let (mut positions, mut indices): (Vec<Vec3>, Vec<u32>) = (Vec::new(), Vec::new());
             for m in &models {
-                if matches!(
-                    m.vertex_layout(),
-                    opts_core::formats::o3d::VertexLayout::Unreadable
-                ) {
+                if m.vertex_layout == opts_model::MeshVertexLayout::Unreadable {
                     return None;
                 }
-                let mesh = opts_bevy::o3d_to_bevy_mesh(m);
+                let mesh = opts_bevy::o3d_record_to_bevy_mesh(m);
                 if let Some(opts_bevy::bevy::mesh::VertexAttributeValues::Float32x3(pos)) =
                     mesh.attribute(Mesh::ATTRIBUTE_POSITION)
                 {

@@ -17,7 +17,7 @@ pub(super) struct ResolvedTextures {
 impl ContentLoader<'_> {
     pub(super) fn resolve_slot_texture_initial(
         &mut self,
-        base: &o3d::Material,
+        base: &O3dMaterialRecord,
         over: Option<&TextureOverride>,
         ctx: &SlotBuildCtx<'_>,
     ) -> (Option<String>, Option<Handle<Image>>) {
