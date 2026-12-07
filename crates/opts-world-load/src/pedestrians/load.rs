@@ -46,7 +46,7 @@ pub(super) fn start_pool(job: &WorldLoadJob, pool: &mut PedestrianPool) {
 /// is not ready yet is tried again later.
 pub(super) fn store_variant(
     slot: &mut (String, Option<Variant>, u32),
-    (path, profile): (&std::path::Path, HumanProfile),
+    (path, profile): (&std::path::Path, HumanProfileRecord),
     (loaded_parts, trace_frame): (
         Result<Vec<opts_bevy::ModelPart>, String>,
         &super::super::trace::Frame,
@@ -122,7 +122,7 @@ pub fn load_variants(
     };
     let profile = match std::fs::read(&path)
         .map_err(|e| e.to_string())
-        .and_then(|b| HumanProfile::parse(&b).map_err(|e| e.to_string()))
+        .and_then(|b| opts_importer::human::human_profile_from_bytes(&b).map_err(|e| e.to_string()))
     {
         Ok(p) => p,
         Err(e) => {

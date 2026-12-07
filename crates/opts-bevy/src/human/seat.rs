@@ -17,8 +17,8 @@ pub(super) const THIGH_MAX_RAD: f32 = 115.0 * std::f32::consts::PI / 180.0;
 /// thickness of the thigh and buttocks under the hip joint. A `[passpos]` seat point is that
 /// contact ("Arsch"), so the hip joint goes this much above it.
 #[must_use]
-pub fn seat_hip_lift(p: &HumanProfile) -> f32 {
-    (p.links.hip.z - p.seat_height_m).clamp(0.0, MAX_SEAT_LIFT_M)
+pub fn seat_hip_lift(p: &HumanProfileRecord) -> f32 {
+    (p.links.hip[2] - p.seat_height_m).clamp(0.0, MAX_SEAT_LIFT_M)
 }
 
 /// The thigh angle from hanging straight down (rad) at which the shin, hanging vertically from
@@ -28,11 +28,11 @@ pub fn seat_hip_lift(p: &HumanProfile) -> f32 {
 /// The thigh is the hip-to-knee vector in the sagittal plane of `[links]`, the shin and foot the
 /// knee's height above the ground.
 #[must_use]
-pub fn seated_thigh_angle(p: &HumanProfile, hip_above_floor_m: f32) -> f32 {
-    let dy = (p.links.hip.z - p.links.knee.z).max(0.05);
-    let dz = p.links.hip.y - p.links.knee.y;
+pub fn seated_thigh_angle(p: &HumanProfileRecord, hip_above_floor_m: f32) -> f32 {
+    let dy = (p.links.hip[2] - p.links.knee[2]).max(0.05);
+    let dz = p.links.hip[1] - p.links.knee[1];
     let thigh = dy.hypot(dz);
-    let shin = p.links.knee.z.max(0.05);
+    let shin = p.links.knee[2].max(0.05);
     (dz.atan2(dy) + ((hip_above_floor_m - shin) / thigh).clamp(-1.0, 1.0).acos())
         .clamp(THIGH_MIN_RAD, THIGH_MAX_RAD)
 }
@@ -41,7 +41,7 @@ pub fn seated_thigh_angle(p: &HumanProfile, hip_above_floor_m: f32) -> f32 {
 /// thighs at [`seated_thigh_angle`], shins vertical, so that the feet rest on the floor. A seat
 /// of unknown height (`0`) keeps the generic pose (thighs horizontal).
 #[must_use]
-pub fn seated_rotations(p: &HumanProfile, seat_height_m: f32) -> [Quat; 13] {
+pub fn seated_rotations(p: &HumanProfileRecord, seat_height_m: f32) -> [Quat; 13] {
     let mut q = pose_rotations(p, HumanPose::Seated);
     if seat_height_m > 0.0 {
         let a = seated_thigh_angle(p, seat_height_m + seat_hip_lift(p));

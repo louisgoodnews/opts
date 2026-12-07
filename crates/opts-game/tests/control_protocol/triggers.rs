@@ -32,7 +32,7 @@ const SCRIPT: &str = "\
 #[test]
 fn triggers_raise_script_events_with_aliases_holds_and_gates() {
     let mut app = drive_app();
-    let keyboard = opts_core::formats::engine_config::KeyboardConfig::parse(
+    let keyboard = opts_importer::keyboard::keyboard_config_from_bytes(
         b"[vehicles]\n[entry]\nbus_doorfront0\n181\n0\n[entry]\nhorn\n35\n1\n",
     );
     app.insert_resource(ScriptKeyBindings::from_config(&keyboard));

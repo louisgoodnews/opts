@@ -7,7 +7,6 @@ use opts_bevy::{
     script_key_trigger_system, spawn_vehicle_model, vehicle_animation_system, vehicle_light_system,
     LightSwitch, MeshAnimation, PlayerVehicle, ScriptKeyBindings, ScriptLight, VehicleScripts,
 };
-use opts_core::formats::engine_config::KeyboardConfig;
 use opts_sim::script::ScriptEngine;
 
 use self::consts::{KEYBOARD, MODEL, SCRIPT};
@@ -30,9 +29,9 @@ fn app() -> (App, Entity, Entity) {
     let mut app = App::new();
     app.add_plugins(MinimalPlugins);
     app.init_resource::<ButtonInput<KeyCode>>();
-    app.insert_resource(ScriptKeyBindings::from_config(&KeyboardConfig::parse(
-        KEYBOARD,
-    )));
+    app.insert_resource(ScriptKeyBindings::from_config(
+        &opts_importer::keyboard::keyboard_config_from_bytes(KEYBOARD),
+    ));
     app.add_systems(
         Update,
         (

@@ -1,6 +1,5 @@
 //! The real install (skipped without `OMSI_PATH`): the keyboard configuration and the SD77 triggers.
 
-use super::KeyboardConfig;
 use bevy::prelude::*;
 use opts_bevy::ScriptKeyBindings;
 
@@ -17,7 +16,8 @@ fn real_keyboard_cfg_and_sd77_triggers() {
     let cfg_path = install
         .find_file("Inputs/keyboard.cfg")
         .expect("Inputs/keyboard.cfg");
-    let cfg = KeyboardConfig::parse(&std::fs::read(cfg_path).unwrap());
+    let cfg =
+        opts_importer::keyboard::keyboard_config_from_bytes(&std::fs::read(cfg_path).unwrap());
     let vehicle: Vec<_> = cfg.vehicle_bindings().collect();
     assert!(vehicle.len() > 50, "only {} vehicle entries", vehicle.len());
     for b in &vehicle {

@@ -55,7 +55,7 @@ pub(super) fn load_key_bindings(job: &WorldLoadJob, commands: &mut Commands) {
         return;
     };
     let config = match std::fs::read(&path) {
-        Ok(bytes) => opts_core::formats::engine_config::KeyboardConfig::parse(&bytes),
+        Ok(bytes) => opts_importer::keyboard::keyboard_config_from_bytes(&bytes),
         Err(e) => {
             tracing::error!(at = %opts_bevy::position_tag(), path = %path.display(), "cannot read keyboard.cfg: {e}");
             return;

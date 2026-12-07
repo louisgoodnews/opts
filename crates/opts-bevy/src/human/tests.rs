@@ -6,7 +6,7 @@ const HUM: &str = "[model]\nm.cfg\n[seatheight]\n0.81\n[humangeom]\n0.04\n1.77\n
 
 #[test]
 fn pivots_mirror_and_order() {
-    let p = HumanProfile::from_text(HUM).unwrap();
+    let p = opts_importer::human::human_profile_from_text(HUM).unwrap();
     let v = rest_pivots(&p);
     assert!((v[3].x + v[4].x).abs() < 1e-6, "left/right thighs mirror");
     assert!((v[0].y - 0.92).abs() < 1e-6, "hip height becomes Bevy Y");
@@ -18,7 +18,7 @@ fn pivots_mirror_and_order() {
 
 #[test]
 fn seated_thigh_points_forward_and_shin_down() {
-    let p = HumanProfile::from_text(HUM).unwrap();
+    let p = opts_importer::human::human_profile_from_text(HUM).unwrap();
     let q = pose_rotations(&p, HumanPose::Seated);
     let thigh = q[3] * Vec3::NEG_Y;
     assert!(
@@ -36,7 +36,7 @@ fn seated_thigh_points_forward_and_shin_down() {
 
 /// The right sole in the character's root frame for joint rotations `q` (forward kinematics
 /// of hip, thigh and shin; the sole is the ground point under the knee pivot).
-fn sole(p: &HumanProfile, q: &[Quat; 13]) -> Vec3 {
+fn sole(p: &HumanProfileRecord, q: &[Quat; 13]) -> Vec3 {
     let v = rest_pivots(p);
     let sole_from_knee = Vec3::new(0.0, -v[6].y, 0.0);
     v[4] + q[4] * ((v[6] - v[4]) + q[6] * sole_from_knee)
@@ -46,8 +46,8 @@ fn sole(p: &HumanProfile, q: &[Quat; 13]) -> Vec3 {
 fn a_fitted_seated_pose_puts_the_feet_on_the_floor_and_never_below_it() {
     // The test profile (hip 0.92, knee 0.53, [seatheight] 0.81) and an aXYZ-like one (hip
     // 0.84, knee 0.43, [seatheight] 0.75).
-    let tall = HumanProfile::from_text(HUM).unwrap();
-    let short = HumanProfile::from_text(
+    let tall = opts_importer::human::human_profile_from_text(HUM).unwrap();
+    let short = opts_importer::human::human_profile_from_text(
         &HUM.replace("0.81\n", "0.75\n")
             .replace("0.92\n0.09\n-0.03\n0.53", "0.84\n0.09\n-0.03\n0.43"),
     )

@@ -13,6 +13,8 @@ pub mod bus;
 pub mod cabin;
 pub mod font;
 pub mod friendly;
+pub mod human;
+pub mod keyboard;
 pub mod map;
 pub mod map_spline;
 pub mod map_terrain;

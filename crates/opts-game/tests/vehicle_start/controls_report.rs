@@ -27,13 +27,13 @@ fn census_controls_report() {
     let keyboard = install
         .find_file("Inputs/keyboard.cfg")
         .and_then(|p| std::fs::read(p).ok())
-        .map(|b| opts_core::formats::engine_config::KeyboardConfig::parse(&b))
+        .map(|b| opts_importer::keyboard::keyboard_config_from_bytes(&b))
         .unwrap_or_default();
     let key_triggers: Vec<String> = {
         let mut v: Vec<String> = keyboard
             .bindings
             .iter()
-            .filter(|b| b.section == opts_core::formats::engine_config::KeySection::Vehicles)
+            .filter(|b| b.section == opts_model::KeySection::Vehicles)
             .map(|b| b.action.clone())
             .collect();
         v.sort();

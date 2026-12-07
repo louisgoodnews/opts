@@ -15,7 +15,7 @@ use bevy::mesh::Mesh3d;
 use bevy::pbr::MeshMaterial3d;
 use bevy::prelude::{Assets, Transform};
 
-use opts_core::formats::humans::{HumanProfile, EYE_BELOW_CROWN_M};
+use opts_model::{HumanProfileRecord, EYE_BELOW_CROWN_M};
 
 use crate::coords::omsi_to_bevy_pos;
 use crate::model::ModelPart;
@@ -75,7 +75,7 @@ pub struct HumanRig {
 #[derive(Component, Debug, Clone)]
 pub struct Human {
     /// The `.hum` profile the character was built from.
-    pub profile: HumanProfile,
+    pub profile: HumanProfileRecord,
     /// Joints and head anchor.
     pub rig: HumanRig,
 }

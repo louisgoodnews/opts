@@ -9,7 +9,7 @@ use super::*;
 pub fn spawn_human(
     commands: &mut Commands,
     bindposes: &mut Assets<SkinnedMeshInverseBindposes>,
-    profile: &HumanProfile,
+    profile: &HumanProfileRecord,
     parts: &[ModelPart],
     name: &str,
     pose: HumanPose,
@@ -46,7 +46,7 @@ pub fn spawn_human(
     // -Z in the character's frame).
     let eye_rel = Vec3::new(
         0.0,
-        (profile.height_m - EYE_BELOW_CROWN_M) - profile.links.neck.y,
+        (profile.height_m - EYE_BELOW_CROWN_M) - profile.links.neck[1],
         -EYES_FORWARD_M,
     );
     let head_anchor = commands

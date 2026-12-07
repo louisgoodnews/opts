@@ -100,7 +100,7 @@ mod tests {
         // The trailer of the MAN NG 272 (GN92): floor at 0.632 m, a seat contact point at
         // 1.071 m (h = 0.439 m above the floor); a character with its hip joint 0.84 m above
         // its feet, its knee 0.43 m, its `[seatheight]` 0.75 m (the aXYZ figures).
-        let profile = opts_core::formats::humans::HumanProfile::from_text(
+        let profile = opts_importer::human::human_profile_from_text(
             "[model]\nm.cfg\n[seatheight]\n0.75\n[humangeom]\n0.2\n1.75\n[links]\n0.10\n-0.01\n0.84\n0.14\n-0.02\n0.43\n-0.01\n1.05\n0.17\n-0.05\n1.39\n0.43\n-0.08\n1.34\n-0.05\n1.49\n0.69\n-0.08\n1.34\n0.89\n-0.08\n1.34\n[walk_param]\n1.4\n70\n0.7\n1.0\n0.0\n[voice]\nM2\n[mass]\n0.07\n",
         )
         .unwrap();

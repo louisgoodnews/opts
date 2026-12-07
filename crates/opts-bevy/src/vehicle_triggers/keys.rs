@@ -2,7 +2,7 @@
 //! system that raises the key-bound triggers on the player's vehicle.
 
 use bevy::prelude::*;
-use opts_core::formats::engine_config::KeyboardConfig;
+use opts_model::KeyboardConfigRecord;
 
 use crate::camera::{CameraMode, CameraState};
 use crate::vehicle_sim::PlayerVehicle;
@@ -52,21 +52,21 @@ impl ScriptKeyBindings {
 
     /// The `[vehicles]` bindings of `config` whose key is known and not reserved by OPTS.
     #[must_use]
-    pub fn from_config(config: &KeyboardConfig) -> Self {
+    pub fn from_config(config: &KeyboardConfigRecord) -> Self {
         let bindings = config
             .vehicle_bindings()
             .filter_map(|b| {
                 let key = dik_to_keycode(b.scan_code)?;
-                if !b.ctrl() && OPTS_RESERVED_KEYS.contains(&key) {
+                if !b.ctrl && OPTS_RESERVED_KEYS.contains(&key) {
                     tracing::debug!(trigger = %b.action, ?key, "OMSI key binding left out: key is used by OPTS");
                     return None;
                 }
                 Some(ScriptKeyBinding {
                     trigger: b.action.clone(),
                     key,
-                    shift: b.shift(),
-                    ctrl: b.ctrl(),
-                    held: b.held(),
+                    shift: b.shift,
+                    ctrl: b.ctrl,
+                    held: b.held,
                 })
             })
             .collect();

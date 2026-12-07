@@ -4,7 +4,7 @@ use bevy::asset::AssetPlugin;
 use bevy::mesh::skinning::SkinnedMeshInverseBindposes;
 use bevy::prelude::*;
 use opts_bevy::{spawn_human, Human, HumanHead, HumanPose, HUMAN_BONES};
-use opts_core::formats::humans::HumanProfile;
+use opts_importer::human::human_profile_from_text;
 
 const HUM: &str = "[model]\nm.cfg\n[seatheight]\n0.81\n[humangeom]\n0.04\n1.77\n[links]\n0.09\n0.00\n0.92\n0.09\n-0.03\n0.53\n0.02\n1.17\n0.18\n-0.05\n1.43\n0.44\n-0.04\n1.41\n-0.02\n1.55\n0.69\n-0.03\n1.43\n0.90\n-0.03\n1.43\n[walk_param]\n1.4\n70\n0.7\n1.0\n0.0\n[voice]\nM1\n[mass]\n0.07\n";
 
@@ -29,7 +29,7 @@ fn build(pose: HumanPose) -> (App, Human) {
     .add_systems(
         Startup,
         move |mut cmds: Commands, mut ibp: ResMut<Assets<SkinnedMeshInverseBindposes>>| {
-            let profile = HumanProfile::from_text(HUM).unwrap();
+            let profile = human_profile_from_text(HUM).unwrap();
             let root = spawn_human(&mut cmds, &mut ibp, &profile, &[], "test", pose);
             cmds.insert_resource(RootEntity(root));
         },

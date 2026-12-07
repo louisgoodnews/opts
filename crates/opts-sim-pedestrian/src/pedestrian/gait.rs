@@ -5,7 +5,7 @@
 //! the leg length, the swing leg's knee flexes, arms swing against the legs scaled by
 //! `armschwing`, the hips and the waist sway sideways by `walk_huefte` and `anim_walk_taille`.
 
-use opts_core::formats::humans::WalkParams;
+use opts_model::WalkParamsRecord;
 
 /// Joint angles (radians, positive = forward swing) and offsets of one gait sample.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -33,7 +33,7 @@ pub fn thigh_amplitude(stride_m: f32, leg_m: f32) -> f32 {
 
 /// Gait at `phase` (radians, one cycle = one double step). `leg_m` is the hip height.
 #[must_use]
-pub fn gait(walk: &WalkParams, leg_m: f32, phase: f32) -> Gait {
+pub fn gait(walk: &WalkParamsRecord, leg_m: f32, phase: f32) -> Gait {
     let a = thigh_amplitude(walk.stride_m, leg_m);
     let thigh = [a * phase.sin(), -a * phase.sin()];
     // The knee flexes while its leg swings forward (thigh velocity > 0), peaking mid-swing.
@@ -54,8 +54,8 @@ pub fn gait(walk: &WalkParams, leg_m: f32, phase: f32) -> Gait {
 mod tests {
     use super::*;
 
-    fn walk() -> WalkParams {
-        WalkParams {
+    fn walk() -> WalkParamsRecord {
+        WalkParamsRecord {
             stride_m: 1.4,
             upper_arm_beta_deg: 70.0,
             arm_swing: 0.7,

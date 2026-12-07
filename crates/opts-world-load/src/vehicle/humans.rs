@@ -11,7 +11,7 @@ pub(crate) fn load_human_parts(
     meshes: &mut Assets<Mesh>,
     materials: &mut Assets<StandardMaterial>,
     images: &mut Assets<Image>,
-    profile: &opts_core::formats::humans::HumanProfile,
+    profile: &opts_model::HumanProfileRecord,
     hum_dir: &Path,
 ) -> Result<Vec<opts_bevy::ModelPart>, String> {
     // Model manifest and skinned meshes (highest-detail LOD).
@@ -90,7 +90,6 @@ pub(crate) fn load_driver_human(
     (bus_dir, cabin_rel, eye_target): (&Path, Option<&str>, Vec3),
 ) -> Result<String, String> {
     use opts_bevy::{hip_offset, spawn_human, HumanPose};
-    use opts_core::formats::humans::HumanProfile;
     use opts_core::formats::text::{decode_bytes, scan_blocks};
 
     let hum_path = job
@@ -98,7 +97,7 @@ pub(crate) fn load_driver_human(
         .human_path
         .clone()
         .ok_or("no .hum profile in the installation")?;
-    let profile = HumanProfile::parse(
+    let profile = opts_importer::human::human_profile_from_bytes(
         &std::fs::read(&hum_path).map_err(|e| format!("{}: {e}", hum_path.display()))?,
     )
     .map_err(|e| format!("{}: {e}", hum_path.display()))?;
