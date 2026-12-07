@@ -36,6 +36,8 @@ pub mod spline;
 pub mod spline_profile;
 pub mod vehicle;
 pub mod vehicle_input;
+pub mod weather;
+pub mod weather_folder;
 
 pub use base_surface::BaseSurfaceRecord;
 pub use bus::{BusIdentity, BusRecord};
@@ -66,3 +68,7 @@ pub use spline_profile::{
 };
 pub use vehicle::{AxleDefinition, VehicleDefinition};
 pub use vehicle_input::{AxleInput, VehicleInput};
+pub use weather::{CloudLayer, Fog, Precip, PrecipKind, Temperature, WeatherFile, Wind};
+pub use weather_folder::{
+    CloudCover, CloudType, CloudTypes, PresetFile, WeatherFolder, WeatherText,
+};

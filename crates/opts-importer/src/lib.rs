@@ -25,6 +25,7 @@ pub mod mesh_x;
 pub mod scenery;
 pub mod script;
 pub mod spline;
+pub mod weather;
 
 use opts_model::{AxleDefinition, VehicleDefinition};
 use opts_omsi::formats::vehicles::BusManifest;
