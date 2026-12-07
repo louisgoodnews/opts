@@ -3,6 +3,7 @@
 
 use crate::model_cfg::{MeshVisibilityRecord, ModelAnimRecord};
 use crate::scenery_light::SceneryLightRecord;
+use crate::scenery_path::{ScenePathRecord, SplineHelperRecord};
 
 /// One material of a mesh and the textures it names.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -110,4 +111,8 @@ pub struct SceneryRecord {
     pub carpark_p: bool,
     /// `[maplight]` lamps of the object, in file order.
     pub map_lights: Vec<MapLightRecord>,
+    /// Traffic path lanes (`[path]`, `[path_2]`), in file order.
+    pub paths: Vec<ScenePathRecord>,
+    /// Spline junction arms (`[splinehelper]`), in file order.
+    pub spline_helpers: Vec<SplineHelperRecord>,
 }

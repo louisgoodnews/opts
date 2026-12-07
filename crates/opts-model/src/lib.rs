@@ -29,6 +29,7 @@ pub mod mesh_x;
 pub mod model_cfg;
 pub mod scenery;
 pub mod scenery_light;
+pub mod scenery_path;
 pub mod source;
 pub mod spline;
 pub mod spline_profile;
@@ -54,6 +55,7 @@ pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVe
 pub use model_cfg::ModelConfigRecord;
 pub use scenery::{MapLightRecord, MaterialRef, MeshRef, SceneryRecord};
 pub use scenery_light::SceneryLightRecord;
+pub use scenery_path::{ScenePathRecord, SplineHelperRecord};
 pub use source::{ContentError, ContentSource};
 pub use spline::SplineRecord;
 pub use spline_profile::{

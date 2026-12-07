@@ -4,10 +4,12 @@
 
 mod crossing;
 mod light;
+mod path;
 mod surface;
 
 pub use crossing::{bent_scenery, crossing_ground_faces_of};
 pub use light::light_from_sco;
+pub use path::{helper_from_sco, parsed_helper, parsed_path, path_from_sco};
 pub(crate) use surface::parsed_base_surface;
 pub use surface::{base_surface_from_parsed, base_surface_from_records};
 
@@ -53,6 +55,8 @@ pub fn scenery_from_object(sco: &SceneryObject) -> SceneryRecord {
         model_cfg: sco.model_cfg.clone(),
         carpark_p: sco.carpark_p,
         map_lights: sco.map_lights.iter().map(map_light).collect(),
+        paths: sco.paths.iter().map(path_from_sco).collect(),
+        spline_helpers: sco.spline_helpers.iter().map(helper_from_sco).collect(),
     }
 }
 
@@ -108,5 +112,7 @@ fn material_ref(m: &ScoMaterial) -> MaterialRef {
 
 #[cfg(test)]
 mod material_tests;
+#[cfg(test)]
+mod path_tests;
 #[cfg(test)]
 mod tests;
