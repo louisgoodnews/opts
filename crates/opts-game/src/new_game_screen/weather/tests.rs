@@ -44,9 +44,7 @@ fn the_effect_line_states_the_facts_of_the_data() {
 }
 
 fn installed() -> WeatherCatalogue {
-    use opts_core::formats::weather::{
-        Precip, PrecipKind, PresetFile, WeatherFile, WeatherFolder, WeatherText,
-    };
+    use opts_model::{Precip, PrecipKind, PresetFile, WeatherFile, WeatherFolder, WeatherText};
     let text = |n: &str| WeatherText {
         name: n.into(),
         description: String::new(),
@@ -57,7 +55,7 @@ fn installed() -> WeatherCatalogue {
             intensity: 173.0,
             extra: [0.0; 3],
         },
-        ..WeatherFile::default()
+        ..opts_importer::weather::default_weather()
     };
     WeatherCatalogue::from_folder(
         "/omsi".into(),
@@ -65,7 +63,7 @@ fn installed() -> WeatherCatalogue {
             presets: vec![
                 PresetFile {
                     id: "#CAVOK".into(),
-                    weather: WeatherFile::default(),
+                    weather: opts_importer::weather::default_weather(),
                     texts: [
                         ("DEU".to_owned(), text("<Bestes Wetter>")),
                         ("ENG".to_owned(), text("<Best Weather>")),

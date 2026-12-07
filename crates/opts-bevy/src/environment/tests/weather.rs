@@ -4,17 +4,18 @@ use super::*;
 
 #[test]
 fn a_weather_change_resolves_through_the_catalogue_and_is_a_jump() {
-    use opts_core::formats::weather::{PresetFile, WeatherFile, WeatherFolder};
+    use opts_importer::weather::default_weather;
+    use opts_model::{PresetFile, WeatherFile, WeatherFolder};
     let storm = WeatherFile {
-        fog: opts_core::formats::weather::Fog {
+        fog: opts_model::Fog {
             visibility_m: 700.0,
             density: 0.5,
         },
-        temp: opts_core::formats::weather::Temperature {
+        temp: opts_model::Temperature {
             celsius: 9.0,
             dew_point_c: 9.0,
         },
-        ..WeatherFile::default()
+        ..default_weather()
     };
     let catalogue = WeatherCatalogue::from_folder(
         "/omsi".into(),
@@ -64,10 +65,7 @@ fn the_plugin_resolves_weather_changes_and_catalogue_changes() {
     ));
     app.update();
     let env = app.world().resource::<SessionEnvironment>();
-    assert_eq!(
-        env.conditions().precip,
-        opts_core::formats::weather::PrecipKind::Rain
-    );
+    assert_eq!(env.conditions().precip, opts_model::PrecipKind::Rain);
     assert!(env.attenuation() < 0.6);
 }
 

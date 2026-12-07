@@ -12,8 +12,8 @@ impl WeatherConditions {
     #[must_use]
     pub fn from_file(w: &WeatherFile, clouds: &CloudTypes) -> Self {
         let cloud = w.clouds.as_ref().map(|layer| {
-            let known = clouds.find(&layer.kind);
-            let cover = known.map_or_else(
+            let known = opts_importer::weather::cloud_type_find(clouds, &layer.kind);
+            let cover = known.as_ref().map_or_else(
                 || {
                     if layer.kind.to_ascii_lowercase().contains("ovc")
                         || layer.kind.to_ascii_lowercase().contains("overcast")
@@ -33,8 +33,8 @@ impl WeatherConditions {
                 .unwrap_or(2.0);
             CloudSpec {
                 name: layer.kind.clone(),
-                texture: known.map(|t| t.texture.clone()),
-                size_m: known.map_or(2000.0, |t| t.size_m),
+                texture: known.as_ref().map(|t| t.texture.clone()),
+                size_m: known.as_ref().map_or(2000.0, |t| t.size_m),
                 base_m: layer.base_m.max(0.0),
                 cover,
                 coverage: match cover {
@@ -100,7 +100,7 @@ impl WeatherConditions {
     pub fn vars(&self) -> WeatherVars {
         WeatherVars {
             abs_hum: self.abs_humidity(),
-            precip_type: f32::from(self.precip.code()),
+            precip_type: f32::from(opts_importer::weather::precip_code(self.precip)),
             precip_rate: self.precip_rate,
             wind_from_deg: self.wind_from_deg,
             wind_speed: self.wind_speed,

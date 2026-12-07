@@ -65,7 +65,7 @@ pub fn glyph_of(kind: WeatherKind) -> &'static str {
 /// wind (`9 °C · Rain · Fog, 700 m visibility`).
 #[must_use]
 pub fn effect_line(c: &WeatherConditions, loc: &Localization) -> String {
-    use opts_core::formats::weather::PrecipKind;
+    use opts_model::PrecipKind;
     let mut parts: Vec<String> = Vec::new();
     match c.precip {
         PrecipKind::Rain => parts.push(loc.t("wiz-weather-fx-rain")),

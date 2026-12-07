@@ -7,7 +7,7 @@ use super::fog::{
     FOG_LAYER_MAX_VISIBILITY_M, FOG_MAX_SATURATION, FOG_MAX_VISIBILITY_M,
 };
 use super::*;
-use opts_core::formats::weather::{CloudType, WeatherText};
+use opts_model::{CloudType, WeatherText};
 
 fn clouds() -> CloudTypes {
     CloudTypes(vec![
@@ -40,7 +40,7 @@ fn preset(id: &str, w: WeatherFile, en: &str, de: &str) -> PresetFile {
 
 fn installed() -> WeatherCatalogue {
     let rain = WeatherFile {
-        precip: opts_core::formats::weather::Precip {
+        precip: opts_model::Precip {
             kind: PrecipKind::Rain,
             intensity: 173.0,
             extra: [0.0; 3],
@@ -53,22 +53,12 @@ fn installed() -> WeatherCatalogue {
             visibility_m: 200.0,
             density: 1.0,
         },
-        ..WeatherFile::default()
+        ..default_weather()
     };
     let mut presets = vec![
-        preset(
-            "#CAVOK",
-            WeatherFile::default(),
-            "Best Weather",
-            "Bestes Wetter",
-        ),
+        preset("#CAVOK", default_weather(), "Best Weather", "Bestes Wetter"),
         preset("Schmuddelwetter", rain, "Grey and wet", "Schmuddelwetter"),
-        preset(
-            "Sommerlich",
-            WeatherFile::default(),
-            "Summerlike",
-            "Sommerlich",
-        ),
+        preset("Sommerlich", default_weather(), "Summerlike", "Sommerlich"),
     ];
     presets.sort_by(|a, b| a.id.cmp(&b.id));
     WeatherCatalogue::from_folder(

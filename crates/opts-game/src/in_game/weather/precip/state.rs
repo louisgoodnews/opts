@@ -1,7 +1,7 @@
 //! The precipitation's state: the layer marker and the per-frame bookkeeping resource.
 
 use bevy::prelude::*;
-use opts_core::formats::weather::PrecipKind;
+use opts_model::PrecipKind;
 
 /// Marks the precipitation mesh.
 #[derive(Component, Debug, Clone, Copy)]

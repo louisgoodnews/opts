@@ -2,7 +2,7 @@
 
 use bevy::prelude::*;
 use opts_bevy::weather::PrecipPlan;
-use opts_core::formats::weather::PrecipKind;
+use opts_model::PrecipKind;
 
 use super::{BOX_XZ, BOX_Y};
 

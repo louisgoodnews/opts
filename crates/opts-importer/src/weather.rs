@@ -90,6 +90,26 @@ pub fn parsed_weather(w: &WeatherFile) -> parser::WeatherFile {
     }
 }
 
+/// The default preset (`#CAVOK`: clear, no wind, 15 °C), the parser's own default copied.
+#[must_use]
+pub fn default_weather() -> WeatherFile {
+    weather_from_parsed(&parser::WeatherFile::default())
+}
+
+/// The name of a preset without the angle brackets some files use (`<Best>` → `Best`), by the
+/// parser's rule run on a copy.
+#[must_use]
+pub fn weather_clean_name(w: &WeatherFile) -> String {
+    parsed_weather(w).clean_name().to_owned()
+}
+
+/// The code of a precipitation kind as the parser numbers it (`0` dry, `1` rain, `2` snow), by
+/// the parser's rule run on a copy.
+#[must_use]
+pub fn precip_code(k: PrecipKind) -> u8 {
+    precip_kind_to_parsed(k).code()
+}
+
 fn precip_kind_from_parsed(k: parser::PrecipKind) -> PrecipKind {
     match k {
         parser::PrecipKind::None => PrecipKind::None,

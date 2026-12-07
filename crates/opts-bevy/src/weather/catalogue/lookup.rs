@@ -15,7 +15,7 @@ impl WeatherCatalogue {
     pub fn display_name(&self, id: &str, locale: &str) -> Option<String> {
         let canonical = self.canonical_id(id);
         self.installed(&canonical)
-            .map(|p| p.name(omsi_language(locale)))
+            .map(|p| preset_name(p, omsi_language(locale)))
     }
 
     /// The localised description of an installed preset.
@@ -23,7 +23,7 @@ impl WeatherCatalogue {
     pub fn description(&self, id: &str, locale: &str) -> Option<String> {
         let canonical = self.canonical_id(id);
         self.installed(&canonical)
-            .map(|p| p.description(omsi_language(locale)))
+            .map(|p| preset_description(p, omsi_language(locale)))
             .filter(|d| !d.is_empty())
     }
 
@@ -54,7 +54,7 @@ impl WeatherCatalogue {
             let mut set = BTreeSet::from([id.to_lowercase()]);
             if let Some(p) = self.installed(id) {
                 set.extend(p.texts.values().map(|t| t.name.to_lowercase()));
-                set.insert(p.weather.clean_name().to_lowercase());
+                set.insert(weather_clean_name(&p.weather).to_lowercase());
             }
             set
         };

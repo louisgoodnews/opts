@@ -5,7 +5,7 @@ use crate::in_game::types::InGameCamera;
 use bevy::pbr::DistanceFog;
 use opts_bevy::weather::PrecipitationQuality;
 use opts_bevy::{CalendarDate, EnvironmentChange, EnvironmentPlugin, SessionEnvironment};
-use opts_core::formats::weather::PrecipKind;
+use opts_model::PrecipKind;
 
 fn app() -> App {
     let mut app = App::new();

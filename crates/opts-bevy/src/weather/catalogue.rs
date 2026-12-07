@@ -84,8 +84,9 @@ impl WeatherCatalogue {
     /// Reads `<root>/Weather` (`None` for a root without presets).
     #[must_use]
     pub fn read(root: &std::path::Path) -> Option<Self> {
+        // The install lookup ignores case; the importer reads the folder it found.
         let dir = crate::install::OmsiInstall::new(root).find_file("Weather")?;
-        let folder = WeatherFolder::read(&dir).ok()?;
+        let folder = opts_importer::weather::weather_folder_from_dir(&dir).ok()?;
         (!folder.presets.is_empty()).then(|| Self::from_folder(root.to_path_buf(), folder))
     }
 

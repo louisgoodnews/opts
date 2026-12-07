@@ -1,7 +1,7 @@
 //! The resolved conditions of the session: cloud layer, wind, temperature, precipitation and the
 //! humidity they imply.
 
-use super::{CloudCover, CloudTypes, PrecipKind, WeatherFile};
+use super::{CloudCover, CloudTypes, PrecipKind};
 
 /// A cloud layer of the resolved conditions.
 #[derive(Debug, Clone, PartialEq)]
@@ -72,7 +72,10 @@ pub struct WeatherConditions {
 
 impl Default for WeatherConditions {
     fn default() -> Self {
-        Self::from_file(&WeatherFile::default(), &CloudTypes::default())
+        Self::from_file(
+            &opts_importer::weather::default_weather(),
+            &CloudTypes::default(),
+        )
     }
 }
 

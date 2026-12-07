@@ -17,9 +17,26 @@ use crate::ScanError;
 /// # Errors
 /// The `Weather` folder cannot be listed (the parser's message).
 pub fn weather_folder_from_root(root: &Path) -> Result<WeatherFolder, ScanError> {
-    parser::WeatherFolder::read(&root.join("Weather"))
+    weather_folder_from_dir(&root.join("Weather"))
+}
+
+/// Reads a `Weather` folder the caller has already located (for example with a case-insensitive
+/// install lookup), with the parser, and copies the presets and the cloud catalogue.
+///
+/// # Errors
+/// The folder cannot be listed (the parser's message).
+pub fn weather_folder_from_dir(dir: &Path) -> Result<WeatherFolder, ScanError> {
+    parser::WeatherFolder::read(dir)
         .map(|f| weather_folder_from_parsed(&f))
         .map_err(ScanError)
+}
+
+/// The cloud type with this name (case-insensitive, as the parser finds it), copied; `None`
+/// when the catalogue has no such type. The parser's lookup runs on a copy.
+#[must_use]
+pub fn cloud_type_find(clouds: &CloudTypes, name: &str) -> Option<CloudType> {
+    let parsed = parser::CloudTypes(clouds.0.iter().map(cloud_to_parsed).collect());
+    parsed.find(name).map(cloud_from_parsed)
 }
 
 /// The record of a parsed folder, copied field by field.
@@ -92,6 +109,18 @@ fn cloud_from_parsed(c: &parser::CloudType) -> CloudType {
         cover: match c.cover {
             parser::CloudCover::Scattered => CloudCover::Scattered,
             parser::CloudCover::Overcast => CloudCover::Overcast,
+        },
+    }
+}
+
+fn cloud_to_parsed(c: &CloudType) -> parser::CloudType {
+    parser::CloudType {
+        name: c.name.clone(),
+        texture: c.texture.clone(),
+        size_m: c.size_m,
+        cover: match c.cover {
+            CloudCover::Scattered => parser::CloudCover::Scattered,
+            CloudCover::Overcast => parser::CloudCover::Overcast,
         },
     }
 }

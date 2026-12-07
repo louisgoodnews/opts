@@ -60,7 +60,7 @@ pub(super) fn weather_json(env: &crate::environment::SessionEnvironment) -> Valu
         "dew_point_c": c.dew_point_c,
         "pressure_hpa": c.pressure_hpa,
         "clouds": c.cloud.as_ref().map(|cl| json!({"type": cl.name, "base_m": cl.base_m})),
-        "precip_type": c.precip.code(),
+        "precip_type": opts_importer::weather::precip_code(c.precip),
         "precip_rate": c.precip_rate,
         "wetness": crate::weather::surface_state(c).wet,
         "snow": c.snow,

@@ -6,7 +6,7 @@ use super::*;
 /// overcast and wet/snowy/foggy skies at 15 °C, −3 °C with snow).
 #[must_use]
 pub fn builtin_preset(id: &str) -> WeatherFile {
-    let mut w = WeatherFile::default();
+    let mut w = default_weather();
     let overcast = |base_m: f32| {
         Some(CloudLayer {
             kind: "Overcast 1".to_owned(),

@@ -54,11 +54,11 @@ fn ground_fog_follows_the_camera_height_and_other_presets_do_not() {
     assert_eq!(app.world().resource::<GroundFogView>().layer_m, None);
 
     // An installed ground fog (75 m, like `Bodennebel`) is a layer.
-    let mut w = opts_core::formats::weather::WeatherFile::default();
+    let mut w = opts_importer::weather::default_weather();
     w.fog.visibility_m = 75.0;
     w.fog.density = 1.0;
-    let folder = opts_core::formats::weather::WeatherFolder {
-        presets: vec![opts_core::formats::weather::PresetFile {
+    let folder = opts_model::WeatherFolder {
+        presets: vec![opts_model::PresetFile {
             id: "Bodennebel".into(),
             weather: w,
             texts: Default::default(),

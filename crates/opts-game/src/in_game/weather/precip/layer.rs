@@ -5,7 +5,7 @@ use bevy::light::{NotShadowCaster, NotShadowReceiver};
 use bevy::mesh::{Indices, VertexAttributeValues};
 use bevy::prelude::*;
 use opts_bevy::weather::PrecipPlan;
-use opts_core::formats::weather::PrecipKind;
+use opts_model::PrecipKind;
 
 use super::geometry::{flake_corners, particle_position, rain_corners};
 use super::state::{PrecipLayer, PrecipState};

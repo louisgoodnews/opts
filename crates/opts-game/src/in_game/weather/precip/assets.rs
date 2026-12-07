@@ -4,7 +4,7 @@ use bevy::asset::RenderAssetUsages;
 use bevy::mesh::{Indices, PrimitiveTopology};
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
-use opts_core::formats::weather::PrecipKind;
+use opts_model::PrecipKind;
 
 use super::geometry::seed_of;
 use super::state::PrecipState;

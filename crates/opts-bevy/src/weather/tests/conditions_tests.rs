@@ -9,7 +9,7 @@ fn conditions_from_a_file() {
             kind: "Cumulus 3".into(),
             base_m: 300.0,
         }),
-        ..WeatherFile::default()
+        ..default_weather()
     };
     let c = WeatherConditions::from_file(&w, &clouds());
     let cl = c.cloud.unwrap();
@@ -23,7 +23,7 @@ fn conditions_from_a_file() {
                 kind: "Cumulus 1".into(),
                 base_m: 100.0,
             }),
-            ..WeatherFile::default()
+            ..default_weather()
         },
         &clouds(),
     );

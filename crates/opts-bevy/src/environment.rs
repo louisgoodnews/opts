@@ -23,8 +23,7 @@ pub use crate::weather::WeatherKind;
 use crate::weather::{
     effective_cover, light_scales_for_cover, WeatherCatalogue, WeatherConditions,
 };
-use opts_core::formats::weather::PrecipKind;
-use opts_model::day;
+use opts_model::{day, PrecipKind};
 
 mod calendar;
 pub use calendar::*;

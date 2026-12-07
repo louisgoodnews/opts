@@ -3,10 +3,10 @@ use super::*;
 use opts_bevy::reflections::WetnessHold;
 
 fn installed() -> WeatherCatalogue {
-    use opts_core::formats::weather::{PresetFile, WeatherFile, WeatherFolder};
+    use opts_model::{PresetFile, WeatherFolder};
     let preset = |id: &str| PresetFile {
         id: id.into(),
-        weather: WeatherFile::default(),
+        weather: opts_importer::weather::default_weather(),
         texts: Default::default(),
     };
     WeatherCatalogue::from_folder(

@@ -38,10 +38,10 @@ fn time_and_weather_preview_live_and_esc_restores_them() {
 }
 
 fn installed_catalogue() -> opts_bevy::WeatherCatalogue {
-    use opts_core::formats::weather::{PresetFile, WeatherFile, WeatherFolder};
+    use opts_model::{PresetFile, WeatherFolder};
     let preset = |id: &str| PresetFile {
         id: id.into(),
-        weather: WeatherFile::default(),
+        weather: opts_importer::weather::default_weather(),
         texts: Default::default(),
     };
     opts_bevy::WeatherCatalogue::from_folder(

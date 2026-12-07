@@ -2,7 +2,7 @@
 
 use bevy::prelude::*;
 use opts_bevy::weather::{precip_plan, weather_look};
-use opts_core::formats::weather::PrecipKind;
+use opts_model::PrecipKind;
 
 use super::assets::{base_colour, ensure_assets};
 use super::layer::{sync_layer, write_geometry};

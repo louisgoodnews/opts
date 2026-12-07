@@ -80,7 +80,7 @@ fn surfaces_get_wet_and_snowy_from_the_flags() {
     assert_eq!(dry, SurfaceState::default());
     let w = WeatherFile {
         ground_wet: [78.0, 255.0, 115.9],
-        ..WeatherFile::default()
+        ..default_weather()
     };
     let wet = surface_state(&WeatherConditions::from_file(&w, &clouds()));
     assert!((wet.wet - 1.0).abs() < 1e-6);
@@ -89,14 +89,14 @@ fn surfaces_get_wet_and_snowy_from_the_flags() {
         ground_wet: [1.7, 255.0, 0.0],
         snow: true,
         snow_on_road: true,
-        ..WeatherFile::default()
+        ..default_weather()
     };
     let snow = surface_state(&WeatherConditions::from_file(&s, &clouds()));
     assert!(snow.wet < 0.5 && snow.snow_ground > 0.8 && snow.snow_road > 0.6);
     // Only the `[snow]` flag covers the ground.
     let only_road = WeatherFile {
         snow_on_road: true,
-        ..WeatherFile::default()
+        ..default_weather()
     };
     let o = surface_state(&WeatherConditions::from_file(&only_road, &clouds()));
     assert_eq!((o.snow_ground, o.snow_road > 0.0), (0.0, true));

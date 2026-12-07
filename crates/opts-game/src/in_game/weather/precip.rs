@@ -32,7 +32,7 @@ use geometry::BELOW_CAMERA;
 #[cfg(test)]
 use opts_bevy::weather::{precip_plan, PrecipPlan};
 #[cfg(test)]
-use opts_core::formats::weather::PrecipKind;
+use opts_model::PrecipKind;
 
 #[cfg(test)]
 mod tests;

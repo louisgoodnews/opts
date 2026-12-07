@@ -12,9 +12,12 @@ use std::path::PathBuf;
 use std::sync::OnceLock;
 
 use bevy::prelude::*;
-use opts_core::formats::weather::{
-    omsi_language, CloudCover, CloudLayer, CloudTypes, Fog, PrecipKind, PresetFile, WeatherFile,
-    WeatherFolder,
+use opts_core::formats::weather::omsi_language;
+use opts_importer::weather::{
+    default_weather, preset_description, preset_name, weather_clean_name,
+};
+use opts_model::{
+    CloudCover, CloudLayer, CloudTypes, Fog, PrecipKind, PresetFile, WeatherFile, WeatherFolder,
 };
 
 mod catalogue;
