@@ -18,7 +18,6 @@ opts-importer = { workspace = true }
 opts-model = { workspace = true }
 opts-types = { workspace = true }
 opts-terrain-core = { workspace = true }
-opts-omsi-reader = { workspace = true }
 opts-sim = { workspace = true }
 opts-traffic = { workspace = true }
 opts-traffic-schedule = { workspace = true }
