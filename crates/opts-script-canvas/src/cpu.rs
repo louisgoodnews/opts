@@ -1,7 +1,5 @@
 //! The in-memory RGBA8 canvas: the struct, its constructor and the trait implementation.
 
-use std::path::Path;
-
 use super::{GlyphCells, ScriptTextureCanvas};
 
 mod draw;
@@ -119,11 +117,6 @@ impl ScriptTextureCanvas for CpuScriptTexture {
     fn new_tex(&mut self) {
         self.buffer.fill(0);
         self.dirty = true;
-    }
-
-    fn load_tex(&mut self, path: &Path) -> Result<(), String> {
-        let bytes = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
-        self.load_tex_bytes(&bytes)
     }
 
     fn load_tex_bytes(&mut self, bytes: &[u8]) -> Result<(), String> {

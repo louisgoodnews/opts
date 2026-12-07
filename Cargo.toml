@@ -87,6 +87,7 @@ members = [
     "crates/opts-omsi-sound",
     "crates/opts-omsi-binary",
     "crates/opts-omsi-vehicles",
+    "crates/opts-script-canvas",
     "crates/opts-omsi-map",
     "crates/opts-omsi-ailist",
     "crates/opts-omsi-reader",
@@ -217,6 +218,7 @@ opts-omsi-weather = { path = "crates/opts-omsi-weather" }
 opts-omsi-sound = { path = "crates/opts-omsi-sound" }
 opts-omsi-binary = { path = "crates/opts-omsi-binary" }
 opts-omsi-vehicles = { path = "crates/opts-omsi-vehicles" }
+opts-script-canvas = { path = "crates/opts-script-canvas" }
 opts-omsi-map = { path = "crates/opts-omsi-map" }
 opts-omsi-ailist = { path = "crates/opts-omsi-ailist" }
 opts-omsi-reader = { path = "crates/opts-omsi-reader" }

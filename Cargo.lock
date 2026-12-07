@@ -6070,8 +6070,8 @@ name = "opts-omsi-vehicles"
 version = "0.1.0"
 dependencies = [
  "glam",
- "image",
  "opts-omsi-text",
+ "opts-script-canvas",
  "serde",
  "serde_json",
  "thiserror 1.0.69",
@@ -6160,6 +6160,13 @@ dependencies = [
  "serde",
  "serde_json",
  "tracing",
+]
+
+[[package]]
+name = "opts-script-canvas"
+version = "0.1.0"
+dependencies = [
+ "image",
 ]
 
 [[package]]

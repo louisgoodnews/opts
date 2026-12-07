@@ -84,7 +84,10 @@ pub(super) fn handle_st_lifecycle_text(
                 };
                 if let Ok(mut texs) = ctx.script_textures.write() {
                     if let (Some(tex), Some(path)) = (texs.get_mut(tex_idx as usize), path) {
-                        let _ = tex.load_tex(&path);
+                        // The file is read here; the canvas takes the bytes (S13 step C).
+                        if let Ok(bytes) = std::fs::read(&path) {
+                            let _ = tex.load_tex_bytes(&bytes);
+                        }
                     }
                 }
             }

@@ -1,0 +1,15 @@
+[package]
+name = "opts-script-canvas"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "The OMSI script texture canvas (`[scripttexture]`): the ScriptTextureCanvas trait, the neutral glyph input and the in-memory RGBA8 canvas; takes bytes, reads no files."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+image = { workspace = true }
