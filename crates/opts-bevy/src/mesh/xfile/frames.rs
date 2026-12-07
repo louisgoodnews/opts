@@ -1,5 +1,7 @@
 //! The transforms of the `.x` frame hierarchy: each sub-mesh with its frame's world transform.
 
+use opts_model::{XFrameRecord, XSubMeshRecord};
+
 /// Row-vector matrix product `a * b` (apply `a` first, then `b`).
 fn mul4(a: &[[f32; 4]; 4], b: &[[f32; 4]; 4]) -> [[f32; 4]; 4] {
     let mut out = [[0.0; 4]; 4];
@@ -11,10 +13,11 @@ fn mul4(a: &[[f32; 4]; 4], b: &[[f32; 4]; 4]) -> [[f32; 4]; 4] {
     out
 }
 
+/// Appends every sub-mesh of `frame` and its children with the world transform of its frame.
 pub(super) fn collect_frame_submeshes<'a>(
-    frame: &'a opts_core::formats::x::XFrame,
+    frame: &'a XFrameRecord,
     parent: Option<[[f32; 4]; 4]>,
-    out: &mut Vec<(&'a opts_core::formats::x::XSubMesh, Option<[[f32; 4]; 4]>)>,
+    out: &mut Vec<(&'a XSubMeshRecord, Option<[[f32; 4]; 4]>)>,
 ) {
     let world = match (frame.transform, parent) {
         (Some(local), Some(p)) => Some(mul4(&local, &p)),
