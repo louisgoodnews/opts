@@ -2,7 +2,9 @@
 
 use super::*;
 use opts_traffic::input::{ScoPathInput, SplinePathInput};
-use opts_world_load::omsi_input::{scenery_input, spline_paths, tile_input, SceneryInput};
+use opts_world_load::omsi_input::{
+    scenery_input_from_bytes, spline_paths, tile_input, SceneryInput,
+};
 use opts_world_load::tile_parts::TileParts;
 
 /// Reads sli and sco files by their name in the installation, each once, as plain inputs.
@@ -19,8 +21,8 @@ impl FileSource<'_> {
             let parsed = self
                 .find(f)
                 .and_then(|p| std::fs::read(p).ok())
-                .and_then(|b| SceneryObject::parse(&b).ok())
-                .map(|o| Arc::new(scenery_input(&o)));
+                .and_then(|b| scenery_input_from_bytes(&b))
+                .map(Arc::new);
             self.sco.insert(f.to_owned(), parsed);
         }
         self.sco.get(f)?.clone()

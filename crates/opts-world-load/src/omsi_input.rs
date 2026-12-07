@@ -10,10 +10,14 @@ mod scenery;
 mod tile;
 mod trip;
 
-pub use scenery::{scenery_input, SceneryInput};
+pub use scenery::{
+    scenery_input, scenery_input_from_bytes, scenery_input_from_record, SceneryInput,
+};
 pub use tile::tile_input;
 pub use trip::{trip_input, OmsiTables};
 
+#[cfg(test)]
+mod scenery_tests;
 #[cfg(test)]
 mod tile_tests;
 

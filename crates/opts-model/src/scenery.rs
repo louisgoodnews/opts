@@ -4,6 +4,7 @@
 use crate::model_cfg::{MeshVisibilityRecord, ModelAnimRecord};
 use crate::scenery_light::SceneryLightRecord;
 use crate::scenery_path::{ScenePathRecord, SplineHelperRecord};
+use crate::scenery_signal::TrafficLightGroupRecord;
 
 /// One material of a mesh and the textures it names.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -115,4 +116,20 @@ pub struct SceneryRecord {
     pub paths: Vec<ScenePathRecord>,
     /// Spline junction arms (`[splinehelper]`), in file order.
     pub spline_helpers: Vec<SplineHelperRecord>,
+    /// `[abs_height]`: the object is stored at absolute height (its base is not raised by the
+    /// terrain). Read together with the spline arms by [`SceneryRecord::has_absolute_height`].
+    pub abs_height: bool,
+    /// Whether the object is a bus stop.
+    pub bus_stop: bool,
+    /// Traffic-light groups of the object, in file order.
+    pub traffic_light_groups: Vec<TrafficLightGroupRecord>,
+}
+
+impl SceneryRecord {
+    /// Whether the object is stored at absolute height: `abs_height`, or any spline arm (the same
+    /// rule as the parser's `SceneryObject::has_absolute_height`).
+    #[must_use]
+    pub fn has_absolute_height(&self) -> bool {
+        self.abs_height || !self.spline_helpers.is_empty()
+    }
 }
