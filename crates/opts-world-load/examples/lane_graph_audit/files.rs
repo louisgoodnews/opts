@@ -3,10 +3,10 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-use opts_core::formats::map::MapTile;
 use opts_core::formats::scenery::{SceneryObject, SplineProfile};
 use opts_traffic::input::{LightGroupInput, ScoPathInput, SplinePathInput};
 use opts_traffic::PathSource;
+use opts_world_load::tile_parts::TileParts;
 
 use opts_world_load::omsi_input::{light_groups, sco_paths, spline_paths};
 
@@ -73,7 +73,7 @@ impl PathSource for Files {
 pub(crate) type Programs = HashMap<opts_traffic::SignalKey, opts_traffic::SignalProgram>;
 
 /// The tiles of the map folder (`tile_<x>_<y>.map`).
-pub(crate) fn read_tiles(map_dir: &Path) -> Vec<((i32, i32), MapTile)> {
+pub(crate) fn read_tiles(map_dir: &Path) -> Vec<((i32, i32), TileParts)> {
     let mut tiles = Vec::new();
     for e in std::fs::read_dir(map_dir).expect("map dir").flatten() {
         let name = e.file_name().to_string_lossy().into_owned();
@@ -92,7 +92,7 @@ pub(crate) fn read_tiles(map_dir: &Path) -> Vec<((i32, i32), MapTile)> {
         };
         let Some(tile) = std::fs::read(e.path())
             .ok()
-            .and_then(|b| MapTile::parse(&b).ok())
+            .and_then(|b| TileParts::from_bytes(&b).ok())
         else {
             continue;
         };

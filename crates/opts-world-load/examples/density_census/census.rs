@@ -61,18 +61,18 @@ pub(crate) fn census(map_dir: &Path) -> Vec<(String, f64, f64, f64)> {
         .tiles
         .iter()
         .take(80)
-        .filter_map(|m| tiles.load((m.x, m.y)).map(|x| ((m.x, m.y), x.splines)))
+        .filter_map(|m| Some(((m.x, m.y), tiles.load((m.x, m.y))?.record.splines)))
         .collect();
     let (grid, _) = TileGrid::measure(&sample, t.manifest.world_coordinates);
     let mut rows = Vec::new();
     for ep in t.manifest.entry_points.iter().take(5) {
         let Some((key, pos)) = t.manifest.tiles.iter().find_map(|m| {
-            let tile = tiles.load((m.x, m.y))?;
+            let tile = tiles.load((m.x, m.y))?.record;
             let o = tile
                 .objects
                 .iter()
                 .find(|o| o.id_code == u64::from(ep.id_code))?;
-            Some(((m.x, m.y), o.position))
+            Some(((m.x, m.y), glam::Vec3::from_array(o.position)))
         }) else {
             continue;
         };

@@ -18,7 +18,7 @@ mod weights;
 use opts_core::formats::map::lists::{day, GroupDensity, UnschedGroup};
 use opts_core::formats::map::{
     parse_unsched_trafficdens, parse_unsched_vehgroups, AiLists, DensityProfile, MapManifest,
-    MapTile, TileGrid,
+    TileGrid,
 };
 use std::path::PathBuf;
 

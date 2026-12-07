@@ -35,17 +35,17 @@ fn main() {
         .and_then(|p| std::fs::read(p).ok())
         .and_then(|b| MapManifest::parse(&b).ok())
         .is_some_and(|m| m.world_coordinates);
-    let sample: Vec<_> = tiles.iter().map(|(k, t)| (*k, t.splines.clone())).collect();
+    let sample: Vec<_> = tiles
+        .iter()
+        .map(|(k, t)| (*k, t.record.splines.clone()))
+        .collect();
     let (grid, _) = TileGrid::measure(&sample, world_coordinates);
     println!("tile grid {grid:?}");
     let mut segments = Vec::new();
     let mut programs = HashMap::new();
     for ((x, y), tile) in &tiles {
         let origin = tile_origin(&grid, *x, *y);
-        let plain =
-            opts_world_load::omsi_input::tile_input(&opts_world_load::tile_parts::TileParts::new(
-                opts_importer::map_tile::map_tile_from_parsed(tile),
-            ));
+        let plain = opts_world_load::omsi_input::tile_input(tile);
         segments.extend(segments_from_tile(&plain, origin, &mut files));
         programs.extend(signals_from_tile(&plain, &mut files));
     }
