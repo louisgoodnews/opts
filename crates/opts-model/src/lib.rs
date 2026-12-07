@@ -47,7 +47,8 @@ pub use map_tile::{MapObjectRecord, MapTileRecord};
 pub use map_tile_attach::{MapAttachedObjectRecord, MapSplineAttachmentRecord, RepeaterLinkRecord};
 pub use map_tile_rules::{MapTrafficRuleRecord, RuleOwnerRecord};
 pub use mesh_o3d::{
-    MeshVertexLayout, O3dChunkRecord, O3dMaterialRecord, O3dRecord, O3dVertexRecord,
+    BoneInfluenceRecord, MeshVertexLayout, O3dChunkRecord, O3dMaterialRecord, O3dRecord,
+    O3dVertexRecord,
 };
 pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVertexRecord};
 pub use model_cfg::ModelConfigRecord;

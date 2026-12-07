@@ -3,7 +3,11 @@
 //! is changed; a keyed mesh is copied as the parser left it (the probe's `exact::decode` is not
 //! part of the record).
 
-use opts_model::{MeshVertexLayout, O3dChunkRecord, O3dMaterialRecord, O3dRecord, O3dVertexRecord};
+use opts_model::{
+    BoneInfluenceRecord, MeshVertexLayout, O3dChunkRecord, O3dMaterialRecord, O3dRecord,
+    O3dVertexRecord,
+};
+use opts_omsi::formats::o3d::chunks::{decode_bone_weights, BoneInfluence, TAG_BONE_WEIGHTS};
 use opts_omsi::formats::o3d::{self, Material, O3d, UnknownChunk, Vertex, VertexLayout};
 
 use crate::ScanError;
@@ -80,3 +84,23 @@ pub fn layout_from(l: VertexLayout) -> MeshVertexLayout {
 
 #[cfg(test)]
 mod tests;
+
+/// The bone weights of a record, decoded from its `0x54` chunk as the parser decodes them
+/// (`O3d::bone_influences`: the first such chunk; `None` without one or when it is truncated).
+#[must_use]
+pub fn bone_influences_from(o: &O3dRecord) -> Option<Vec<BoneInfluenceRecord>> {
+    let chunk = o
+        .unknown_chunks
+        .iter()
+        .find(|c| c.tag == TAG_BONE_WEIGHTS)?;
+    decode_bone_weights(&chunk.data).map(|bones| bones.iter().map(bone_from).collect())
+}
+
+/// Copies one decoded bone into the record.
+#[must_use]
+pub fn bone_from(b: &BoneInfluence) -> BoneInfluenceRecord {
+    BoneInfluenceRecord {
+        name: b.name.clone(),
+        entries: b.entries.clone(),
+    }
+}

@@ -99,3 +99,37 @@ fn each_parser_layout_maps_to_its_own_variant() {
 fn bytes_that_are_not_an_o3d_are_an_error() {
     assert!(mesh_from_o3d_bytes(b"not a mesh").is_err());
 }
+
+/// A `0x54` payload: one bone `Hip` with two `(vertex, weight)` entries, laid out as the parser
+/// reads it (count, then name length, name, entry count and six bytes per entry).
+fn bone_chunk() -> Vec<u8> {
+    let mut d = 1u16.to_le_bytes().to_vec();
+    d.push(3);
+    d.extend_from_slice(b"Hip");
+    d.extend_from_slice(&2u16.to_le_bytes());
+    for (v, w) in [(0u16, 0.5f32), (2, 1.0)] {
+        d.extend_from_slice(&v.to_le_bytes());
+        d.extend_from_slice(&w.to_le_bytes());
+    }
+    d
+}
+
+#[test]
+fn the_bone_influences_match_the_parser() {
+    let mut parsed = o3d::parse(&sample()).expect("sample");
+    assert!(bone_influences_from(&mesh_from_parsed_o3d(&parsed)).is_none());
+    parsed.unknown_chunks.push(UnknownChunk {
+        tag: TAG_BONE_WEIGHTS,
+        data: bone_chunk(),
+    });
+    let bones = bone_influences_from(&mesh_from_parsed_o3d(&parsed)).expect("bones");
+    let expected: Vec<_> = parsed
+        .bone_influences()
+        .expect("bones")
+        .iter()
+        .map(bone_from)
+        .collect();
+    assert_eq!(bones, expected);
+    assert_eq!(bones[0].name, "Hip");
+    assert_eq!(bones[0].entries, vec![(0, 0.5), (2, 1.0)]);
+}

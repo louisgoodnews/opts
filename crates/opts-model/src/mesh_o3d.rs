@@ -81,3 +81,13 @@ pub struct O3dRecord {
     /// The vertex layout the parser chose for this mesh.
     pub vertex_layout: MeshVertexLayout,
 }
+
+/// The weights of one bone from the bone-weight chunk (`0x54`): the bone's name and the
+/// `(vertex index, weight)` entries, in the order the chunk gives them.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct BoneInfluenceRecord {
+    /// Bone name (`Hip`, `Head`, `OS_L`, ...).
+    pub name: String,
+    /// `(vertex index, weight)` entries.
+    pub entries: Vec<(u16, f32)>,
+}
