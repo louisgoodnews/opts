@@ -14,4 +14,5 @@ workspace = true
 [dependencies]
 opts-omsi = { workspace = true }
 opts-model = { workspace = true }
+opts-omsi-reader = { workspace = true }
 glam = { workspace = true }

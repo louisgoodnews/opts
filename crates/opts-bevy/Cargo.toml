@@ -16,6 +16,7 @@ workspace = true
 opts-core = { workspace = true }
 opts-importer = { workspace = true }
 opts-model = { workspace = true }
+opts-types = { workspace = true }
 opts-terrain-core = { workspace = true }
 opts-omsi-reader = { workspace = true }
 opts-sim = { workspace = true }
@@ -75,7 +76,6 @@ stream-trace = ["opts-logging/stream-trace"]
 
 [dev-dependencies]
 opts-cli = { workspace = true, features = ["client"] }
-opts-types = { workspace = true }
 # Test helpers of opts-gui (`testing` module); not in production builds.
 opts-gui = { workspace = true, features = ["test-support"] }
 serde_json = { workspace = true }

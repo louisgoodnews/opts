@@ -1,9 +1,11 @@
 //! Resolving content paths inside the installation: relative lookups, folder case and the listing index.
 //!
-//! The walk and the directory listing are `opts-omsi-reader`'s; this module adds the index hook and the
-//! cache of listings.
+//! The walk and the directory listing are `opts-importer`'s ([`opts_importer::install`]); this module
+//! adds the index hook and the cache of listings.
 
 use super::*;
+use opts_importer::install::{list_dir, walk, Listing};
+use opts_types::path::{escapes, reject_escape};
 
 impl OmsiInstall {
     /// Resolves `rel` (backslash or slash separated) against the installation root.
@@ -16,26 +18,26 @@ impl OmsiInstall {
     #[must_use]
     ///
     /// A `..` is resolved against the installation root: a path that climbs above the root is
-    /// rejected (`None`, logged on the `opts_omsi_reader::escape` target), never clamped.
+    /// rejected (`None`, logged by `opts_types::path::reject_escape`), never clamped.
     pub fn find_in(&self, base: &Path, rel: &str) -> Option<PathBuf> {
         let Some(prefix) = self.relative_to_root(base) else {
             // A base outside the installation: only what lies below it is reachable.
-            if opts_omsi_reader::escapes(rel) {
-                opts_omsi_reader::reject_escape(rel, base);
+            if escapes(rel) {
+                reject_escape(rel, base);
                 return None;
             }
             let start = self.existing_dir_ignoring_case(base)?;
-            return opts_omsi_reader::walk(&start, rel, |dir| self.listing(dir));
+            return walk(&start, rel, |dir| self.listing(dir));
         };
         let joined = format!("{}/{}", prefix.to_string_lossy(), rel);
-        if opts_omsi_reader::escapes(&joined) {
-            opts_omsi_reader::reject_escape(rel, base);
+        if escapes(&joined) {
+            reject_escape(rel, base);
             return None;
         }
         if let Some(found) = self.lookup.as_ref().and_then(|lookup| lookup(&joined)) {
             return Some(found);
         }
-        opts_omsi_reader::walk(&self.root, &joined, |dir| self.listing(dir))
+        walk(&self.root, &joined, |dir| self.listing(dir))
     }
 
     /// `base` relative to the installation root, whether it is spelled through the root as given
@@ -68,12 +70,12 @@ impl OmsiInstall {
     }
 
     /// The entries of `dir`, read once and cached for the life of this handle.
-    pub(super) fn listing(&self, dir: &Path) -> Option<opts_omsi_reader::Listing> {
+    pub(super) fn listing(&self, dir: &Path) -> Option<Listing> {
         let mut cache = self.dir_cache.lock().ok()?;
         if let Some(found) = cache.get(dir) {
             return Some(found.clone());
         }
-        let map = opts_omsi_reader::list_dir(dir)?;
+        let map = list_dir(dir)?;
         cache.insert(dir.to_path_buf(), map.clone());
         Some(map)
     }

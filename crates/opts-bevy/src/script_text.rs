@@ -8,6 +8,9 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
+use opts_importer::install::find_file;
+use opts_types::path::{escapes, reject_escape};
+
 use crate::host_callbacks::ScriptTextureCanvas;
 use crate::install::OmsiInstall;
 use crate::text_texture::{decode_bitmaps, load_font_files, FontBitmaps, OftFont};
@@ -63,18 +66,18 @@ impl FontBitmapSource {
 /// goes up and every name matches whatever its letter case on this file system.
 ///
 /// `base` lies below the install `root`, and a `..` that climbs above `root` is rejected (`None`,
-/// logged on the `opts_omsi_reader::escape` target), never clamped: a file outside the install is
-/// never resolved. This is the rule `OmsiInstall::find_in` applies, composed here from the base
-/// crate's `escapes`, `reject_escape` and `find_file` against the root.
+/// logged by `opts_types::path::reject_escape`), never clamped: a file outside the install is never
+/// resolved. This is the rule `OmsiInstall::find_in` applies, composed here from `opts-types`'s
+/// `escapes` and `reject_escape` and the importer's `find_file` against the root.
 #[must_use]
 pub fn resolve_path(root: &std::path::Path, base: &std::path::Path, rel: &str) -> Option<PathBuf> {
     let prefix = base.strip_prefix(root).ok()?;
     let joined = format!("{}/{}", prefix.to_string_lossy(), rel);
-    if opts_omsi_reader::escapes(&joined) {
-        opts_omsi_reader::reject_escape(rel, base);
+    if escapes(&joined) {
+        reject_escape(rel, base);
         return None;
     }
-    opts_omsi_reader::find_file(root, &joined)
+    find_file(root, &joined)
 }
 
 /// Draws `text` with its top left corner at (`x`, `y`): every pixel of a glyph cell moves each

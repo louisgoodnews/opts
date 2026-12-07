@@ -14,6 +14,7 @@ pub mod cabin;
 pub mod font;
 pub mod friendly;
 pub mod human;
+pub mod install;
 pub mod keyboard;
 pub mod map;
 pub mod map_spline;
