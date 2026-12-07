@@ -31,9 +31,9 @@ No circular dependency; `opts-sim`, `opts-bevy` and `opts-game` do not depend on
 
 Planned 2026-12-05 under GitHub issue #6. Nothing in these milestones has started; no code has moved. Each milestone is one consumer crate; the counts are the `scripts/omsi_uses.py` output of that date, not the figures in older notes.
 
-| Milestone | Consumer | Uses (2026-12-05) | Ratchet in `docs/dev/omsi-uses-known.txt` (2026-12-05) | Current uses (2026-12-06) | Current ratchet (2026-12-06) |
+| Milestone | Consumer | Uses (2026-12-05) | Ratchet in `docs/dev/omsi-uses-known.txt` (2026-12-05) | Current uses (2026-12-07) | Current ratchet (2026-12-07) |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| [M-0177](M-0177.md) | `opts-bevy` | 149 | 149 | 113 | 113 |
+| [M-0177](M-0177.md) | `opts-bevy` | 149 | 149 | 48 | 48 |
 | [M-0178](M-0178.md) | `opts-sim` | 0 (done in S6, `d287e849`) | 0 | 0 | 0 |
 | [M-0179](M-0179.md) | `opts-traffic` (+ `opts-traffic-lanes`: 0) | 0 (+0) | 0 (done; `opts-traffic-lanes` 0 since S1) | 0 (+0) | 0 (+0) |
 | [M-0180](M-0180.md) | `opts-catalogue` | 0 (done in S7, 3f45b1db) | 0 | 0 | 0 |
