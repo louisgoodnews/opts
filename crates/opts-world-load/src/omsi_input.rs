@@ -1,9 +1,8 @@
 //! Converts parsed OMSI data into the plain inputs of `opts-traffic` (the composition root's job,
 //! ADR-0014 amendment and decision 0055). Field by field: no value is changed on the way.
 
-use opts_core::formats::map::{
-    MapTile, MapTrafficRule, RuleKind as OmsiRuleKind, RuleOwner as OmsiOwner,
-};
+use crate::tile_parts::TileParts;
+use opts_core::formats::map::{MapTrafficRule, RuleKind as OmsiRuleKind, RuleOwner as OmsiOwner};
 use opts_core::formats::scenery::{ScoPath, ScoTrafficLightGroup, SplinePath};
 use opts_traffic::input::{
     LightGroupInput, LightPhaseInput, LightProgramInput, ObjectInput, RuleInput, RuleKind,
@@ -18,9 +17,10 @@ pub use trip::{trip_input, OmsiTables};
 
 /// The splines, objects and traffic rules of a parsed tile.
 #[must_use]
-pub fn tile_input(tile: &MapTile) -> TileInput {
+pub fn tile_input(tile: &TileParts) -> TileInput {
     TileInput {
         splines: tile
+            .elements
             .splines
             .iter()
             .map(|s| SplineInput {
@@ -37,6 +37,7 @@ pub fn tile_input(tile: &MapTile) -> TileInput {
             })
             .collect(),
         objects: tile
+            .elements
             .objects
             .iter()
             .map(|o| ObjectInput {
@@ -46,7 +47,7 @@ pub fn tile_input(tile: &MapTile) -> TileInput {
                 heading_deg: o.heading_deg,
             })
             .collect(),
-        rules: tile.rules.iter().map(rule_input).collect(),
+        rules: tile.elements.rules.iter().map(rule_input).collect(),
     }
 }
 

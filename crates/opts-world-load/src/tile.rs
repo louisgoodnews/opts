@@ -1,5 +1,6 @@
 //! Tile loading: terrain, splines, attachments and scenery objects, plus streaming around the camera.
 
+use crate::tile_parts::TileParts;
 use std::path::Path;
 
 use opts_bevy::bevy::prelude::*;
@@ -62,11 +63,7 @@ pub(super) fn spawn_object(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (obj, placement, terrain, key, origin): ObjSpot<'_>,
-    (children, tile, site): (
-        &mut Vec<Entity>,
-        &opts_core::formats::map::MapTile,
-        super::trace::Site<'_>,
-    ),
+    (children, tile, site): (&mut Vec<Entity>, &TileParts, super::trace::Site<'_>),
 ) {
     if !opts_bevy::scene_trace::enabled() {
         spawn_object_inner(

@@ -1,10 +1,10 @@
 //! The spline stage of a tile build: extrudes each spline's profile into ribbons, with one material
 //! per profile texture shared by all of its ribbons.
 
+use crate::tile_parts::TileParts;
 use std::path::Path;
 
 use opts_bevy::extrude_spline_segment;
-use opts_core::formats::map::MapTile;
 
 use super::*;
 
@@ -72,11 +72,11 @@ pub(crate) fn spawn_splines(
         &mut Assets<StandardMaterial>,
         &mut Assets<Image>,
     ),
-    (tile, origin): (&MapTile, (f32, f32)),
+    (tile, origin): (&TileParts, (f32, f32)),
     children: &mut Vec<Entity>,
 ) {
     // --- Splines ---------------------------------------------------------------------------
-    for inst in &tile.splines {
+    for inst in &tile.elements.splines {
         let Some(profile) = job.sli(&inst.sli_file) else {
             stats.splines_failed += 1;
             continue;

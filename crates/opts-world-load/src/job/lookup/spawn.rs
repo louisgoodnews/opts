@@ -1,6 +1,7 @@
 //! Profile, scenery object and spawn-point lookups on `WorldLoadJob`.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 impl WorldLoadJob {
     /// Resolves the configured entry point to `(tile, position in that tile, heading)`.
@@ -89,8 +90,8 @@ impl WorldLoadJob {
 
     /// Finds the first road-vehicle path (type 0, forward or bidirectional) in a tile; the
     /// position is in that tile's frame.
-    pub(crate) fn find_drivable_spawn(&mut self, tile: &MapTile) -> Option<(Vec3, f32)> {
-        for inst in &tile.splines {
+    pub(crate) fn find_drivable_spawn(&mut self, tile: &TileParts) -> Option<(Vec3, f32)> {
+        for inst in &tile.elements.splines {
             let Some(profile) = self.sli(&inst.sli_file) else {
                 continue;
             };

@@ -5,6 +5,7 @@
 //! boxes, its `[path]`s and its `[splinehelper]` arms; the terrain is then carved under the
 //! near-level ground faces of crossings and `[surface]` objects stored at absolute height.
 
+use crate::tile_parts::TileParts;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -97,7 +98,7 @@ impl WorldLoadJob {
             return Some(o.clone());
         }
         self.tile_files.get(&key)?;
-        let objects = Arc::new(self.read_tile(key)?.objects);
+        let objects = Arc::new(TileParts::new(self.read_tile(key)?).elements.objects);
         self.tile_objects.insert(key, objects.clone());
         Some(objects)
     }

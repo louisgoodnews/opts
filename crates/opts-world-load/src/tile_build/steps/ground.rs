@@ -41,7 +41,7 @@ pub(in super::super) fn splines_step(
     materials: &mut Assets<StandardMaterial>,
     images: &mut Assets<Image>,
 ) {
-    let _t = opts_logging::stream_trace::span("tile.splines");
+    let _t = opts_logging::stream_trace::span("tile.elements.splines");
     spawn_splines(
         (job, stats, commands),
         (meshes, materials, images),

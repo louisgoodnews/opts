@@ -3,6 +3,7 @@
 
 use super::super::*;
 use crate::omsi_input::{scenery_input, spline_paths, tile_input, SceneryInput};
+use crate::tile_parts::TileParts;
 use opts_traffic::input::{LightGroupInput, ObjectInput, ScoPathInput, SplinePathInput, TileInput};
 
 /// Path data for [`segments_from_tile`], read through the load job's caches.
@@ -61,7 +62,7 @@ impl PathSource for JobSource<'_> {
 /// Road lane segments and light programs of a tile in the world frame.
 pub fn tile_segments(
     job: &mut WorldLoadJob,
-    tile: &MapTile,
+    tile: &TileParts,
     terrain: Option<&TileTerrain>,
     origin: (f32, f32),
 ) -> (Vec<LaneSegment>, Vec<(SignalKey, SignalProgram)>) {

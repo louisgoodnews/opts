@@ -1,6 +1,7 @@
 //! Starting a tile build: reads the tile, spawns its root and registers it as resident.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 /// Starts the next queued tile: reads it, spawns its root and registers it as resident. `None`
 /// when the queue holds nothing buildable (a tile that is resident already is skipped, one that
@@ -18,16 +19,17 @@ pub(crate) fn begin(
         }
         let t_parse = opts_logging::stream_trace::span("tile.read_parse");
         let prefetched = job.take_prefetched_tile(key);
-        let Some(tile) = prefetched.or_else(|| job.read_tile(key)) else {
+        let Some(record) = prefetched.or_else(|| job.read_tile(key)) else {
             stats.tiles_missing += 1;
             continue;
         };
+        let tile = TileParts::new(record);
         job.tile_splines
-            .insert(key, std::sync::Arc::new(tile.splines.clone()));
+            .insert(key, std::sync::Arc::new(tile.elements.splines.clone()));
         // A tile rebuilt in place (Chrono switch) may still hold the collision of its previous
         // build.
         super::super::collision::unregister_tile(commands, key);
-        for w in &tile.warnings {
+        for w in &tile.record.warnings {
             tracing::warn!(tile = ?key, "tile record left out: {w}");
         }
         drop(t_parse);
@@ -44,8 +46,8 @@ pub(crate) fn begin(
         tracing::info!(
             tile = ?key,
             path = %tile_path.display(),
-            objects = tile.objects.len(),
-            splines = tile.splines.len(),
+            objects = tile.elements.objects.len(),
+            splines = tile.elements.splines.len(),
             "tile parsed"
         );
         let root = commands

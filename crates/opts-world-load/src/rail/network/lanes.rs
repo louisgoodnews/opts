@@ -1,18 +1,19 @@
 //! Track and cycle-path lanes of a tile in the session frame and their registration with the networks.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 /// Track lanes of a tile in the session frame: splines (rail `[path]` of their profile) and the
 /// rail paths of placed objects (points, crossings, junction plates).
 pub(crate) fn tile_rail_lanes(
     job: &mut WorldLoadJob,
-    tile: &MapTile,
+    tile: &TileParts,
     attached: &[(MapObjectInstance, f32)],
     terrain: Option<&TileTerrain>,
     origin: (f32, f32),
 ) -> Vec<FootLane> {
     let mut out = Vec::new();
-    for inst in &tile.splines {
+    for inst in &tile.elements.splines {
         let Some(profile) = job.sli(&inst.sli_file) else {
             continue;
         };
@@ -22,6 +23,7 @@ pub(crate) fn tile_rail_lanes(
         }
     }
     let placed = tile
+        .elements
         .objects
         .iter()
         .map(|o| (o, None))
@@ -68,11 +70,11 @@ pub(crate) fn tile_rail_lanes(
 /// Cycle-path lanes of a tile's splines in the session frame.
 pub(crate) fn tile_bike_lanes(
     job: &mut WorldLoadJob,
-    tile: &MapTile,
+    tile: &TileParts,
     origin: (f32, f32),
 ) -> Vec<FootLane> {
     let mut out = Vec::new();
-    for inst in &tile.splines {
+    for inst in &tile.elements.splines {
         let Some(profile) = job.sli(&inst.sli_file) else {
             continue;
         };

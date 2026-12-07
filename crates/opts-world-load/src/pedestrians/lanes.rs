@@ -1,6 +1,7 @@
 //! The footpath lanes of a tile and their registration with the pedestrian network.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 /// The footpath lanes of one tile, and the lanes of its signal-controlled crossings with the
 /// light each one is governed by (`(object id_code, traffic_light_index)`, as the traffic signals
@@ -15,13 +16,13 @@ pub(crate) struct TileFootpaths {
 /// placed scenery objects.
 pub(crate) fn tile_lanes(
     job: &mut WorldLoadJob,
-    tile: &MapTile,
+    tile: &TileParts,
     attached: &[(MapObjectInstance, f32)],
     terrain: Option<&TileTerrain>,
     origin: (f32, f32),
 ) -> TileFootpaths {
     let mut out = TileFootpaths::default();
-    for inst in &tile.splines {
+    for inst in &tile.elements.splines {
         let Some(profile) = job.sli(&inst.sli_file) else {
             continue;
         };
@@ -30,6 +31,7 @@ pub(crate) fn tile_lanes(
         }
     }
     let placed = tile
+        .elements
         .objects
         .iter()
         .map(|o| (o, None))

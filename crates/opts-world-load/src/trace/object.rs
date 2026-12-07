@@ -3,6 +3,7 @@
 use super::parents::object_parents;
 use super::site::{Counters, Site};
 use super::*;
+use crate::tile_parts::TileParts;
 
 /// What the object's placement came to, from the counters before and after: `None` for nothing
 /// placed (editor-only helpers and markers without a vehicle).
@@ -33,7 +34,7 @@ pub(crate) fn object(
     (before, started): (Counters, Instant),
     frame: Frame,
     (obj, site): (&MapObjectInstance, Site<'_>),
-    (tile, key, origin): (&MapTile, (i32, i32), (f32, f32)),
+    (tile, key, origin): (&TileParts, (i32, i32), (f32, f32)),
     entity: Option<Entity>,
 ) {
     if frame.skip {

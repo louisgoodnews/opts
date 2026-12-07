@@ -1,16 +1,13 @@
 //! Places one scenery object after its kind is known: model parts, placement and children.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 pub(super) fn spawn_object_inner(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (obj, placement, terrain, key, origin): ObjSpot<'_>,
-    (children, tile, site): (
-        &mut Vec<Entity>,
-        &opts_core::formats::map::MapTile,
-        super::super::trace::Site<'_>,
-    ),
+    (children, tile, site): (&mut Vec<Entity>, &TileParts, super::super::trace::Site<'_>),
 ) {
     let Some((sco_path, sco)) = finish::lookup_sco(job, stats, obj) else {
         return;

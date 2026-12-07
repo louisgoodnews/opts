@@ -17,6 +17,8 @@ pub mod map_spline;
 pub mod map_terrain;
 pub mod map_tile;
 pub mod map_tile_attach;
+pub mod map_tile_elements;
+pub mod map_tile_overlay;
 pub mod map_tile_rules;
 pub mod scenery;
 pub mod script;

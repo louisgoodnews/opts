@@ -2,6 +2,7 @@
 //! route helpers.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 /// Objects that are not drawn like scenery: trees, parking-bay markers (the vehicle parked there
 /// is placed instead), editor-only objects and route helpers. Returns whether the object was
@@ -10,11 +11,7 @@ pub(super) fn special_object(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     (obj, placement, terrain, key, origin): ObjSpot<'_>,
-    (children, tile, site): (
-        &mut Vec<Entity>,
-        &opts_core::formats::map::MapTile,
-        super::super::trace::Site<'_>,
-    ),
+    (children, tile, site): (&mut Vec<Entity>, &TileParts, super::super::trace::Site<'_>),
     (sco_path, sco): (&Path, &opts_core::formats::scenery::SceneryObject),
 ) -> bool {
     if let Some(tree) = &sco.tree {

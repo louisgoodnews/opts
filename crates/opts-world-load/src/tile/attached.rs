@@ -1,6 +1,7 @@
 //! Objects attached to spline pieces or to other objects: where each one sits.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 /// World transform of an object on attachment point `point` of a parent placed at `parent`.
 ///
@@ -33,20 +34,15 @@ pub(super) fn attachment_transform(
 pub(crate) fn place_attached_objects(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
-    (tile, terrain, key, origin): (
-        &opts_core::formats::map::MapTile,
-        Option<&TileTerrain>,
-        (i32, i32),
-        (f32, f32),
-    ),
+    (tile, terrain, key, origin): (&TileParts, Option<&TileTerrain>, (i32, i32), (f32, f32)),
     children: &mut Vec<Entity>,
 ) {
-    let mut pending: Vec<usize> = (0..tile.attached_objects.len()).collect();
+    let mut pending: Vec<usize> = (0..tile.elements.attached_objects.len()).collect();
     loop {
         let before = pending.len();
         let mut next = Vec::new();
         for i in pending {
-            let a = &tile.attached_objects[i];
+            let a = &tile.elements.attached_objects[i];
             let Some((parent, parent_sco)) = job.placed.get(&a.parent_id).cloned() else {
                 next.push(i);
                 continue;
@@ -97,7 +93,7 @@ pub(crate) fn place_attached_objects(
         }
     }
     for i in pending {
-        let a = &tile.attached_objects[i];
+        let a = &tile.elements.attached_objects[i];
         tracing::warn!(sco = %a.sco_file, id = a.id_code, parent = a.parent_id, tile = ?key, "attached object skipped: its parent is not placed on this tile");
         stats.objects_failed += 1;
     }

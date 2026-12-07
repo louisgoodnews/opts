@@ -42,7 +42,10 @@ fn main() {
     let mut programs = HashMap::new();
     for ((x, y), tile) in &tiles {
         let origin = tile_origin(&grid, *x, *y);
-        let plain = opts_world_load::omsi_input::tile_input(tile);
+        let plain =
+            opts_world_load::omsi_input::tile_input(&opts_world_load::tile_parts::TileParts::new(
+                opts_importer::map_tile::map_tile_from_parsed(tile),
+            ));
         segments.extend(segments_from_tile(&plain, origin, &mut files));
         programs.extend(signals_from_tile(&plain, &mut files));
     }

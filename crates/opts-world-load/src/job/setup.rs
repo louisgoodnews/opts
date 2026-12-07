@@ -1,6 +1,7 @@
 //! Building the load job: its state, the grid of the map and the start tile.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 /// A job with nothing loaded yet.
 pub(super) fn new_job(
@@ -89,7 +90,7 @@ pub(super) fn measure_grid(job: &mut WorldLoadJob) {
     let keys: Vec<(i32, i32)> = job.manifest.tiles.iter().map(|t| (t.x, t.y)).collect();
     for key in keys {
         if let Some(tile) = job.read_tile(key) {
-            sample.push((key, tile.splines));
+            sample.push((key, TileParts::new(tile).elements.splines));
         }
         if sample.len() >= 80 {
             break;
@@ -136,7 +137,7 @@ pub(super) fn choose_start(job: &mut WorldLoadJob) -> Result<(), String> {
             let Some(tile) = job.read_tile(key) else {
                 continue;
             };
-            if let Some(spawn) = job.find_drivable_spawn(&tile) {
+            if let Some(spawn) = job.find_drivable_spawn(&TileParts::new(tile)) {
                 start = Some((key, spawn));
                 break;
             }

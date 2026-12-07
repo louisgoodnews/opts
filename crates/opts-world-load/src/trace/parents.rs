@@ -1,5 +1,6 @@
 //! The parents of a placed object: the marker, the object it hangs on and the spline it follows.
 
+use crate::tile_parts::TileParts;
 use opts_bevy::scene_trace::ParentRef;
 
 use super::*;
@@ -8,7 +9,7 @@ use super::*;
 /// the spline an attachment follows.
 pub(super) fn object_parents(
     site: &Site<'_>,
-    tile: &MapTile,
+    tile: &TileParts,
     obj: &MapObjectInstance,
     key: (i32, i32),
 ) -> Vec<ParentRef> {
@@ -23,21 +24,24 @@ pub(super) fn object_parents(
         });
     }
     if site.list == "attached objects" {
-        if let Some(att) = tile.attached_objects.get(site.index) {
+        if let Some(att) = tile.elements.attached_objects.get(site.index) {
             let parent = att.parent_id;
             let file = tile
+                .elements
                 .objects
                 .iter()
                 .find(|o| o.id_code == parent)
                 .map(|o| o.sco_file.clone())
                 .or_else(|| {
-                    tile.attached_objects
+                    tile.elements
+                        .attached_objects
                         .iter()
                         .find(|o| o.id_code == parent)
                         .map(|o| o.sco_file.clone())
                 })
                 .or_else(|| {
-                    tile.spline_attachments
+                    tile.elements
+                        .spline_attachments
                         .iter()
                         .find(|o| o.id_code == parent)
                         .map(|o| o.sco_file.clone())
@@ -54,6 +58,7 @@ pub(super) fn object_parents(
     }
     if site.list == "attachments" {
         if let Some(att) = tile
+            .elements
             .spline_attachments
             .iter()
             .find(|a| a.id_code == obj.id_code)
@@ -61,6 +66,7 @@ pub(super) fn object_parents(
             parents.push(ParentRef {
                 kind: kind::SPLINE.into(),
                 file: tile
+                    .elements
                     .splines
                     .get(att.spline_index)
                     .map(|s| s.sli_file.clone())

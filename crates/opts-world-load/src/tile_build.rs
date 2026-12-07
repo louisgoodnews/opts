@@ -9,10 +9,11 @@
 //! and the children are added to it after every call, so unloading a half-built tile (the camera
 //! moved on, a hot reload) despawns everything the build spawned so far.
 
+use crate::tile_parts::TileParts;
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::ground_material::GroundMaterial;
 use opts_bevy::TileTerrain;
-use opts_core::formats::map::{MapObjectInstance, MapTile};
+use opts_core::formats::map::MapObjectInstance;
 
 use opts_game_state::in_game::types::InGameEntity;
 use opts_stream_budget::FrameBudget;
@@ -61,7 +62,7 @@ pub(super) enum Phase {
 pub(super) struct TileBuild {
     /// The tile.
     pub(super) key: (i32, i32),
-    pub(super) tile: MapTile,
+    pub(super) tile: TileParts,
     pub(super) origin: (f32, f32),
     pub(super) root: Entity,
     /// Children spawned since the last call, not yet added to the root.
@@ -83,7 +84,7 @@ pub(super) struct TileBuild {
 impl TileBuild {
     /// Fraction of the build that is done (steps and objects), for the loading screen's bar.
     pub(super) fn fraction(&self) -> f32 {
-        let objects = (self.tile.objects.len() + self.attached.len()).max(1) as f32;
+        let objects = (self.tile.elements.objects.len() + self.attached.len()).max(1) as f32;
         match self.phase {
             Phase::TerrainRead | Phase::TerrainSurfaces | Phase::Terrain => 0.0,
             Phase::Splines => 0.08,

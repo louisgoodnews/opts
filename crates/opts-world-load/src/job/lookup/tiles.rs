@@ -1,6 +1,9 @@
 //! The map's tile files: listing and reading tiles, their splines and alignments.
 
 use super::*;
+use opts_importer::map_tile_elements::TileElements;
+use opts_importer::map_tile_overlay::map_tile_with_overlays;
+use opts_model::MapTileRecord;
 
 /// A listed tile of the full map: its key, its file name and its south-west corner. The same
 /// shape as the full map's `hud::fullmap::overview::ListedTile` (a type alias, so both are one type).
@@ -20,7 +23,7 @@ impl WorldLoadJob {
         keys.sort_unstable();
         for key in keys {
             if let Some(tile) = self.read_tile(key) {
-                index.add_tile(key, &tile.splines);
+                index.add_tile(key, &TileElements::from_record(&tile).splines);
             }
         }
         index.finish();
@@ -63,36 +66,37 @@ impl WorldLoadJob {
         self.install.find_in(&self.config.map_dir, name)
     }
 
-    /// The tile of `key` as a prefetch job parsed it (M-0024, ISS-070), with the Chrono overlays
-    /// applied as [`Self::read_tile`] does. `None` when no finished parse is there or the parse
-    /// failed (the caller then reads the file itself, which logs the error).
-    pub(crate) fn take_prefetched_tile(&mut self, key: (i32, i32)) -> Option<MapTile> {
-        let mut tile = match self.parsed.take(key)? {
+    /// The tile of `key` as a prefetch job parsed it (M-0024, ISS-070), as a record. `None` when no
+    /// finished parse is there, the parse failed (the caller then reads the file itself, which logs
+    /// the error), or the tile has active Chrono overlays: the prefetch parses the base file only,
+    /// so an overlay tile is read again with its overlays (see [`Self::read_tile`]).
+    pub(crate) fn take_prefetched_tile(&mut self, key: (i32, i32)) -> Option<MapTileRecord> {
+        let tile = match self.parsed.take(key)? {
             Ok(tile) => tile,
             Err(_) => return None,
         };
-        self.apply_chrono(key, &mut tile);
+        if !self.chrono_overlays(key).is_empty() {
+            return None;
+        }
         Some(tile)
     }
 
-    /// Parses a tile and applies the Chrono overlays active on the map date.
-    pub fn read_tile(&self, key: (i32, i32)) -> Option<MapTile> {
-        let mut tile = match self.base_tile_path(key) {
-            Some(path) => {
-                let bytes = std::fs::read(&path).ok()?;
-                match MapTile::parse(&bytes) {
-                    Ok(t) => t,
-                    Err(e) => {
-                        tracing::error!(at = %opts_bevy::position_tag(), path = %path.display(), "tile parse failed: {e}");
-                        return None;
-                    }
-                }
-            }
-            None if !self.chrono_overlays(key).is_empty() => MapTile::default(),
+    /// Parses a tile and applies the Chrono overlays active on the map date (S7c1: the importer
+    /// applies them, `opts_importer::map_tile_overlay`).
+    pub fn read_tile(&self, key: (i32, i32)) -> Option<MapTileRecord> {
+        let (base, path) = match self.base_tile_path(key) {
+            Some(path) => (Some(std::fs::read(&path).ok()?), path.display().to_string()),
+            None if !self.chrono_overlays(key).is_empty() => (None, String::new()),
             None => return None,
         };
-        self.apply_chrono(key, &mut tile);
-        Some(tile)
+        let overlays = self.chrono_overlay_files(key);
+        match map_tile_with_overlays(base.as_deref(), &overlays) {
+            Ok(tile) => Some(tile),
+            Err(e) => {
+                tracing::error!(at = %opts_bevy::position_tag(), path = %path, "tile parse failed: {e}");
+                None
+            }
+        }
     }
 
     /// The splines of a tile: kept from its last read, otherwise read now (`None` when the tile
@@ -103,7 +107,7 @@ impl WorldLoadJob {
         }
         self.tile_files.get(&key)?;
         let tile = self.read_tile(key)?;
-        let splines = Arc::new(tile.splines);
+        let splines = Arc::new(TileElements::from_record(&tile).splines);
         self.tile_splines.insert(key, splines.clone());
         self.tile_aligned
             .insert(key, Arc::new(tile.terrain_aligned));

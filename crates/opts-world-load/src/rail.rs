@@ -7,7 +7,7 @@ use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::omsi_to_bevy_pos;
 use opts_bevy::TileTerrain;
 use opts_bevy::VehicleController;
-use opts_core::formats::map::{MapObjectInstance, MapTile};
+use opts_core::formats::map::MapObjectInstance;
 use opts_core::formats::scenery::LaneKind;
 use opts_core::formats::vehicles::BusManifest;
 use opts_model::model_cfg::ModelLodRecord;

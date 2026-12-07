@@ -18,8 +18,8 @@ use std::sync::Arc;
 
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::{CalendarDate, ChronoRebuild, MapDateChanged};
-use opts_core::formats::chrono::{ActiveSet, ChronoDate, ChronoPlan, ChronoSet, TileOverlay};
-use opts_core::formats::map::MapTile;
+use opts_core::formats::chrono::{ActiveSet, ChronoDate, ChronoPlan, ChronoSet};
+use opts_importer::map_tile_overlay::OverlayFile;
 
 mod data;
 mod live;

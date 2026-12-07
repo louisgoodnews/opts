@@ -43,6 +43,7 @@ pub mod tile;
 pub mod tile_build;
 pub mod tile_ground;
 pub mod tile_mode;
+pub mod tile_parts;
 pub mod trace;
 pub mod traffic;
 pub mod traffic_chain;

@@ -13,33 +13,25 @@ impl WorldLoadJob {
         self.chrono.new_tiles.get(&key).cloned()
     }
 
-    /// Applies the active overlays of `key` to its base tile; what could not be applied goes to
-    /// the tile's `warnings` (the loader logs them).
-    pub(crate) fn apply_chrono(&self, key: (i32, i32), tile: &mut MapTile) {
-        for path in self.chrono_overlays(key) {
-            let overlay = match std::fs::read(path) {
-                Ok(bytes) => TileOverlay::parse(&bytes),
-                Err(e) => {
-                    tile.warnings
-                        .push(format!("Chrono overlay {} unreadable: {e}", path.display()));
-                    continue;
-                }
-            };
-            if tile.version.is_none() {
-                tile.version = overlay.version;
-            }
-            let report = tile.apply_overlay(&overlay);
-            let name = path
-                .parent()
-                .and_then(|p| p.file_name())
-                .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
-            tile.warnings.extend(
-                overlay
-                    .warnings
-                    .iter()
-                    .chain(&report.warnings)
-                    .map(|w| format!("Chrono {name}: {w}")),
-            );
-        }
+    /// Reads the active overlay files of `key`, in application order, for the importer to apply
+    /// to the tile (`opts_importer::map_tile_overlay`). A file that cannot be read becomes its
+    /// warning there.
+    pub(crate) fn chrono_overlay_files(&self, key: (i32, i32)) -> Vec<OverlayFile> {
+        self.chrono_overlays(key)
+            .iter()
+            .map(|path| match std::fs::read(path) {
+                Ok(bytes) => OverlayFile::Read {
+                    folder: path
+                        .parent()
+                        .and_then(|p| p.file_name())
+                        .map_or_else(String::new, |n| n.to_string_lossy().into_owned()),
+                    bytes,
+                },
+                Err(e) => OverlayFile::Unreadable(format!(
+                    "Chrono overlay {} unreadable: {e}",
+                    path.display()
+                )),
+            })
+            .collect()
     }
 }

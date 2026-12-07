@@ -2,6 +2,7 @@
 //! spline, in the tile frame.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 impl WorldLoadJob {
     /// The object with this ID code in the first of `keys` that has it: placed in its tile, or
@@ -14,13 +15,15 @@ impl WorldLoadJob {
         keys: &[(i32, i32)],
     ) -> Option<((i32, i32), Vec3, f32, String)> {
         for &key in keys {
-            let Some(tile) = self.read_tile(key) else {
+            let Some(record) = self.read_tile(key) else {
                 continue;
             };
-            if let Some(obj) = tile.objects.iter().find(|o| o.id_code == id_code) {
+            let tile = TileParts::new(record);
+            if let Some(obj) = tile.elements.objects.iter().find(|o| o.id_code == id_code) {
                 return Some((key, obj.position, obj.heading_deg, obj.sco_file.clone()));
             }
             if let Some(att) = tile
+                .elements
                 .spline_attachments
                 .iter()
                 .find(|a| a.id_code == id_code)
@@ -28,7 +31,7 @@ impl WorldLoadJob {
                 let index = self.spline_index();
                 let placed = opts_attachments::expand_attachments(
                     std::slice::from_ref(att),
-                    &tile.splines,
+                    &tile.elements.splines,
                     &index,
                     key,
                     &self.grid,

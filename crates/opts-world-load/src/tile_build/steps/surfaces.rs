@@ -15,7 +15,7 @@ pub(in super::super) fn surfaces_step(
     // Surfaces the player's vehicle can stand on: drivable splines (road or rail lanes) and
     // terrain.
     let mut roads = Vec::new();
-    for inst in &b.tile.splines {
+    for inst in &b.tile.elements.splines {
         let Some(profile) = job.sli(&inst.sli_file) else {
             continue;
         };
@@ -63,14 +63,14 @@ pub(in super::super) fn surfaces_step(
 pub(in super::super) fn attachments_step(b: &mut TileBuild, job: &mut WorldLoadJob) {
     let _t = opts_logging::stream_trace::span("tile.attachments");
     // Spline attachments become ordinary placements once resolved against their carrier spline.
-    b.attached = if b.tile.spline_attachments.is_empty() {
+    b.attached = if b.tile.elements.spline_attachments.is_empty() {
         Vec::new()
     } else {
         let index = job.spline_index();
         let terrain = b.terrain.as_ref();
         expand_attachments(
-            &b.tile.spline_attachments,
-            &b.tile.splines,
+            &b.tile.elements.spline_attachments,
+            &b.tile.elements.splines,
             &index,
             b.key,
             &job.grid,

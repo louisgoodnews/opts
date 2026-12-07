@@ -1,7 +1,7 @@
 //! Water and spline mesh stages of a tile build.
 
+use crate::tile_parts::TileParts;
 use opts_bevy::{build_water_surface, water_material, WaterWaves};
-use opts_core::formats::map::MapTile;
 
 use super::*;
 
@@ -16,10 +16,10 @@ pub(in super::super) use splines::spawn_splines;
 pub(in super::super) fn spawn_water(
     (job, stats, commands): (&mut WorldLoadJob, &mut WorldStats, &mut Commands),
     (meshes, materials): (&mut Assets<Mesh>, &mut Assets<StandardMaterial>),
-    (tile, terrain, key, origin): (&MapTile, Option<&TileTerrain>, (i32, i32), (f32, f32)),
+    (tile, terrain, key, origin): (&TileParts, Option<&TileTerrain>, (i32, i32), (f32, f32)),
     children: &mut Vec<Entity>,
 ) {
-    if !tile.has_water || !job.water_enabled {
+    if !tile.record.has_water || !job.water_enabled {
         return;
     }
     let rel = format!("{}.water", job.tile_files[&key]);

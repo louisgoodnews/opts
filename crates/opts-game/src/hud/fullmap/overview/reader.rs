@@ -3,6 +3,7 @@
 use super::*;
 use opts_traffic::input::{ScoPathInput, SplinePathInput};
 use opts_world_load::omsi_input::{scenery_input, spline_paths, tile_input, SceneryInput};
+use opts_world_load::tile_parts::TileParts;
 
 /// Reads sli and sco files by their name in the installation, each once, as plain inputs.
 struct FileSource<'a> {
@@ -68,7 +69,7 @@ pub(super) fn read_tiles(
         let (roads, stops) = install
             .find_in(map_dir, file)
             .and_then(|p| std::fs::read(p).ok())
-            .and_then(|b| MapTile::parse(&b).ok())
+            .and_then(|b| TileParts::from_bytes(&b).ok())
             .map(|tile| {
                 let origin = DVec2::new(f64::from(offset.0), f64::from(offset.1));
                 let roads = segments_from_tile(&tile_input(&tile), origin, &mut source)
@@ -82,6 +83,7 @@ pub(super) fn read_tiles(
                     })
                     .collect::<Vec<_>>();
                 let stops = tile
+                    .elements
                     .objects
                     .iter()
                     .filter(|o| source.scenery(&o.sco_file).is_some_and(|s| s.bus_stop))

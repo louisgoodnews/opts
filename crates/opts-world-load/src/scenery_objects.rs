@@ -2,6 +2,7 @@
 //! script sets per `.sco`, `[varparent]` signal links, and the hand-over of a placed object's
 //! mesh parts to `opts_bevy::scenery_runtime`.
 
+use crate::tile_parts::TileParts;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
@@ -12,7 +13,7 @@ use opts_bevy::scenery_runtime::{
     SceneryObjectInput, SceneryScripts,
 };
 use opts_bevy::{attach_model_parts, ModelPart};
-use opts_core::formats::map::{MapObjectInstance, MapTile};
+use opts_core::formats::map::MapObjectInstance;
 use opts_core::formats::scenery::SceneryObject;
 use opts_sim::script::{load_scenery_scripts, Diagnostic, ScriptEngine, Severity};
 use opts_traffic::SignalProgram;
@@ -82,13 +83,13 @@ impl SceneryObjectCache {
     }
 
     /// Records the objects and `[varparent]` links of a tile about to be spawned.
-    pub fn index_tile(&mut self, tile: &MapTile) {
-        for o in &tile.objects {
+    pub fn index_tile(&mut self, tile: &TileParts) {
+        for o in &tile.elements.objects {
             self.objects.insert(o.id_code, o.sco_file.clone());
         }
         self.links.clear();
-        for &(index, parent) in &tile.var_parents {
-            let Some(child) = tile.objects.get(index) else {
+        for &(index, parent) in &tile.record.var_parents {
+            let Some(child) = tile.elements.objects.get(index) else {
                 continue;
             };
             // The head's only string variable is the program index (scenery-runtime.md).

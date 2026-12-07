@@ -42,7 +42,11 @@ pub(crate) fn road_graph(
             let k = (key.0 + dx, key.1 + dy);
             if let Some(tile) = tiles.load(k) {
                 segs.extend(segments_from_tile(
-                    &opts_world_load::omsi_input::tile_input(&tile),
+                    &opts_world_load::omsi_input::tile_input(
+                        &opts_world_load::tile_parts::TileParts::new(
+                            opts_importer::map_tile::map_tile_from_parsed(&tile),
+                        ),
+                    ),
                     tile_origin(grid, k.0, k.1),
                     files,
                 ));

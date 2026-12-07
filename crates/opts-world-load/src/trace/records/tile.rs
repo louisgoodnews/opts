@@ -1,6 +1,7 @@
 //! The trace records of a tile: its terrain and each of its splines.
 
 use super::*;
+use crate::tile_parts::TileParts;
 
 /// The record of spline `i` of a tile: its transform, its profile and whether it built.
 fn record_spline(
@@ -60,7 +61,7 @@ fn record_spline(
 /// Records the terrain of a tile and its splines.
 pub(crate) fn tile_content(
     job: &mut WorldLoadJob,
-    tile: &MapTile,
+    tile: &TileParts,
     key: (i32, i32),
     origin: (f32, f32),
     has_terrain: bool,
@@ -86,16 +87,16 @@ pub(crate) fn tile_content(
         }),
         result: if has_terrain { "ok" } else { "no-geometry" }.into(),
         detail: Some(json!({
-            "objects": tile.objects.len(),
-            "splines": tile.splines.len(),
-            "attachments": tile.spline_attachments.len(),
-            "version": tile.version,
-            "has_terrain": tile.has_terrain,
-            "has_water": tile.has_water,
+            "objects": tile.elements.objects.len(),
+            "splines": tile.elements.splines.len(),
+            "attachments": tile.elements.spline_attachments.len(),
+            "version": tile.record.version,
+            "has_terrain": tile.record.has_terrain,
+            "has_water": tile.record.has_water,
         })),
         ..TraceRecord::default()
     });
-    for (i, s) in tile.splines.iter().enumerate() {
+    for (i, s) in tile.elements.splines.iter().enumerate() {
         record_spline(
             job,
             (i, s),

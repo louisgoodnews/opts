@@ -12,8 +12,8 @@ pub(in super::super) fn objects_step(
     (meshes, materials, images, mut glass): crate::stores::SegmentStores<'_>,
     budget: &mut FrameBudget,
 ) -> bool {
-    let _t = opts_logging::stream_trace::span("tile.objects");
-    let on_tile = b.tile.objects.len();
+    let _t = opts_logging::stream_trace::span("tile.elements.objects");
+    let on_tile = b.tile.elements.objects.len();
     let total = on_tile + b.attached.len();
     if b.order.is_none() {
         let points = scene_points(b);
@@ -28,7 +28,7 @@ pub(in super::super) fn objects_step(
         first = false;
         let i = b.order.as_ref().map_or(b.next_object, |o| o[b.next_object]);
         let (obj, placement, list, index) = if i < on_tile {
-            (&b.tile.objects[i], Placement::Tile, "objects", i)
+            (&b.tile.elements.objects[i], Placement::Tile, "objects", i)
         } else {
             let (o, z) = &b.attached[i - on_tile];
             (o, Placement::OnSpline(*z), "attachments", i - on_tile)
@@ -57,6 +57,7 @@ pub(in super::super) fn objects_step(
 fn scene_points(b: &TileBuild) -> Vec<(f32, f32)> {
     let at = |p: opts_bevy::bevy::math::Vec3| (b.origin.0 + p.x, b.origin.1 + p.y);
     b.tile
+        .elements
         .objects
         .iter()
         .map(|o| at(o.position))

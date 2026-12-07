@@ -7,7 +7,7 @@ use std::sync::Arc;
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::coords::omsi_to_bevy_pos;
 use opts_bevy::{ContentCache, OmsiInstall};
-use opts_core::formats::map::{MapManifest, MapObjectInstance, MapSplineInstance, MapTile};
+use opts_core::formats::map::{MapManifest, MapObjectInstance, MapSplineInstance};
 use opts_core::formats::scenery::{SceneryObject, SplineProfile};
 
 use super::vehicle::FormationCar;
