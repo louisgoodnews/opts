@@ -3,6 +3,7 @@
 use super::*;
 use crate::vehicle::inputs::GearPosition;
 
+mod creep;
 mod grip;
 mod ground;
 mod hitch_pose;

@@ -36,7 +36,10 @@ impl VehicleSimulation {
                 .max(0.1);
             forces.tractive_force_n =
                 (d.wheel_torque_nm / driven_radius).clamp(-drive_limit, drive_limit);
-            forces.braking_force_n = d.brake_force_n.clamp(0.0, brake_limit);
+            // The drivetrain's hold (the parking brake) stays on at standstill: the script's
+            // brake adds to it, it does not replace it (ISS-151).
+            let hold_n = forces.braking_force_n;
+            forces.braking_force_n = d.brake_force_n.max(hold_n).clamp(0.0, brake_limit);
             for axle in &mut self.axles {
                 for w in [&mut axle.left_wheel, &mut axle.right_wheel] {
                     w.angular_velocity_rad_s = speed / w.rolling_radius_m.max(0.1);

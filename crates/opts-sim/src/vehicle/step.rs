@@ -5,6 +5,10 @@ use super::drivetrain::DrivetrainForces;
 use super::steering::{steering_curve, trace_steering, CENTRAL_LOCK_RAD};
 use super::*;
 
+/// Throttle below which the scripts' wheel torque is cut: the same idle threshold as the engine
+/// model, so a bus at zero throttle creeps neither in drive nor in neutral (ISS-151).
+const THROTTLE_IDLE: f32 = 0.001;
+
 /// The net force along the vehicle (N, forward positive). Moving, the brakes and the resistances
 /// oppose the motion; standing, they hold: the vehicle stays put while the driving force
 /// (`tractive` plus gravity along the road, `grade`) does not exceed what the brakes and the
@@ -74,8 +78,13 @@ impl VehicleSimulation {
         forces.tractive_force_n *= torque_cut;
         let was_spinning = std::mem::replace(&mut self.wheels_spinning, false);
         let wheel_forces = self.script_drive.is_some_and(|d| {
+            let torque_gate = if self.inputs.throttle() > THROTTLE_IDLE {
+                1.0
+            } else {
+                0.0
+            };
             let d = ScriptDrive {
-                wheel_torque_nm: d.wheel_torque_nm * torque_cut,
+                wheel_torque_nm: d.wheel_torque_nm * torque_cut * torque_gate,
                 ..d
             };
             self.compute_script_forces(d, speed, first_wheel_radius, dt, was_spinning, &mut forces)

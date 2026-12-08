@@ -9,6 +9,7 @@ fn forward_script_torque_pushes_forward_while_rolling_backwards() {
     for v in [-0.5_f32, -5.0, -12.0] {
         let accel = |torque: f32| {
             let mut sim = towing(None, false);
+            sim.inputs.set_throttle(0.5);
             sim.chassis.local_velocity.y = v;
             sim.script_drive = Some(ScriptDrive {
                 wheel_torque_nm: torque,

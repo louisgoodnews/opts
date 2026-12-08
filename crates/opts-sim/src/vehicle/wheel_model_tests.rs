@@ -9,6 +9,7 @@ fn script_drive_does_not_depend_on_the_step_size() {
     let speed_after_10_s = |hz: f32| {
         let mut sim = VehicleSimulation::new_standard_bus(10_900.0, 5.85);
         sim.inputs.set_parking_brake(false);
+        sim.inputs.set_throttle(0.5);
         sim.script_drive = Some(ScriptDrive {
             wheel_torque_nm: 6000.0,
             brake_force_n: 0.0,

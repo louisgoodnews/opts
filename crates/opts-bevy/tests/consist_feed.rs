@@ -51,6 +51,7 @@ fn the_axles_of_the_second_unit_continue_the_numbering_and_roll_with_the_road() 
 fn a_driven_axle_in_the_second_unit_takes_the_torque() {
     let mut c = articulated();
     c.inputs_mut().set_parking_brake(false);
+    c.inputs_mut().set_throttle(0.5);
     c.sim.script_drive = Some(opts_sim::vehicle::ScriptDrive {
         wheel_torque_nm: 6_000.0,
         brake_force_n: 0.0,

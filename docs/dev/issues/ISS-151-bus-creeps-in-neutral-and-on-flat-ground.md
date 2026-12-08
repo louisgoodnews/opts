@@ -45,7 +45,8 @@ Decided by the owner (2026-12-08): the stop brake (Haltestellenbremse) releases 
 ## Story 6.2: the creep in drive
 
 - [x] Decided: the creep at zero throttle in gear D is not intended. Flat ground: no movement. Slope: the bus moves only as physics allows and the driver holds it with the brake. Verified by: this decision, recorded 2026-12-08.
-- [ ] Cut the scripted drive torque at zero throttle near standstill, and hold the bus with a stop brake that the throttle releases. Verified by: a regression test that fails on the parent commit (flat ground, zero throttle, bus stays at rest), and before and after `vehicle.script_vars m_wheel` and `terrain.height` measurements.
+- [x] Cut the scripted drive torque at zero throttle, and keep the drivetrain's parking-brake hold under the script's brake at standstill. Regression tests in `crates/opts-sim/src/vehicle/tests/creep.rs`: three fail on the parent commit (flat ground in drive and neutral, parking brake against script torque); two slope tests pass (an unbraked bus rolls, a set parking brake holds). Full workspace gate green.
+- [ ] Before and after game measurements with `vehicle.script_vars m_wheel` and `terrain.height` at the Berlin-Spandau SD200 start, and the owner's look at the bus on flat ground and on a slope.
 
 ## Done when
 

@@ -9,6 +9,7 @@ use super::*;
 fn script_torque_accelerates_the_whole_consist_mass() {
     let accel = |trailer: Option<f32>, torque: f32| {
         let mut sim = towing(trailer, false);
+        sim.inputs.set_throttle(0.5);
         sim.chassis.local_velocity.y = 5.0;
         sim.script_drive = Some(ScriptDrive {
             wheel_torque_nm: torque,
@@ -77,6 +78,7 @@ fn drive_limit_follows_the_driven_axles_of_all_units() {
 #[test]
 fn hitch_force_of_the_last_unit_is_mass_times_acceleration_plus_rolling() {
     let mut sim = towing(Some(10_000.0), false);
+    sim.inputs.set_throttle(0.5);
     sim.script_drive = Some(ScriptDrive {
         wheel_torque_nm: 6_000.0,
         brake_force_n: 0.0,
