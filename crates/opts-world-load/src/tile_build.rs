@@ -2,9 +2,9 @@
 //!
 //! Building a tile used to be one call: on a dense map it kept a frame for 28 ms on average and
 //! 153 ms at most while driving, and for seconds on the loading screen
-//! (`docs/src/architecture/streaming-performance.md`). The build is now a [`TileBuild`] kept on the
+//! (`docs/src/architecture/streaming-performance.md`). The build is now a `TileBuild` kept on the
 //! job: terrain, splines, surfaces, attachments, registries, then the scenery objects one by one,
-//! then the objects attached to other objects. [`advance`] runs steps until the frame's
+//! then the objects attached to other objects. `advance` runs steps until the frame's
 //! [`FrameBudget`] says stop; the next frame continues. The tile root exists from the first step
 //! and the children are added to it after every call, so unloading a half-built tile (the camera
 //! moved on, a hot reload) despawns everything the build spawned so far.

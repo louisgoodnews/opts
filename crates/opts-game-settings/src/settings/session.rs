@@ -69,7 +69,7 @@ impl GameSettings {
     }
 
     /// Overrides keys for the running session (a map profile): the values are set in memory, the
-    /// global values are remembered, and [`save`](Self::save) keeps writing the global ones.
+    /// global values are remembered, and saving the settings keeps writing the global ones.
     /// Applying again first restores what an earlier call overrode.
     pub fn overlay_session(&mut self, values: &BTreeMap<String, String>) {
         self.restore_session();

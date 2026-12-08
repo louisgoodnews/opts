@@ -71,8 +71,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Full history: the roadmap audit resolves the commit hashes cited by `[x]` lines.
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check relative markdown links
         run: python3 scripts/check_links.py

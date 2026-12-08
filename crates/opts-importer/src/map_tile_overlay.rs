@@ -1,6 +1,6 @@
 //! The Chrono overlays of a map tile (M-0177 S7c1). An overlay is applied to the parser's tile
 //! ([`MapTile::apply_overlay`]) and the result is copied into the record, so no overlay logic
-//! lives on the records. A tile without overlays is parsed once, as [`map_tile_from_bytes`] does.
+//! lives on the records. A tile without overlays is parsed once, as `map_tile_from_bytes` does.
 
 use opts_model::MapTileRecord;
 use opts_omsi::formats::chrono::TileOverlay;

@@ -9,7 +9,7 @@ pub enum MapDatePolicy {
     /// The map date stays (a restored clock, a preview).
     #[default]
     Keep,
-    /// The map date follows the new date; a different date sends [`MapDateChanged`] (the pause
+    /// The map date follows the new date; a different date sends `MapDateChanged` (the pause
     /// page's *Apply*, `sim.set_time` with a date).
     Follow,
     /// A new session: the map date is set to the date without a message (the map is loaded for
@@ -58,7 +58,7 @@ pub struct MapDateChanged {
 
 /// Progress of rebuilding the map for a new map date (Chrono).
 ///
-/// The extension point of the live Chrono switch: a handler reads [`MapDateChanged`], sets
+/// The extension point of the live Chrono switch: a handler reads `MapDateChanged`, sets
 /// `total_tiles` and `pending_tiles` and counts `pending_tiles` down as tiles are rebuilt (the
 /// game's `omsi_world::apply_map_date_changes`). The pause page shows the progress and *Resume*
 /// waits until `pending_tiles` is zero.

@@ -20,7 +20,7 @@ pub use table::GROUPS;
 pub struct Binding {
     /// The keys as printed (key names are not translated).
     pub shown: &'static str,
-    /// Every key the binding uses; [`tests`] check each is read by `source`.
+    /// Every key the binding uses; `tests` check each is read by `source`.
     pub keys: &'static [KeyCode],
     /// Message key of what the keys do.
     pub action: &'static str,

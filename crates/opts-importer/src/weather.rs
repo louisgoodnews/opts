@@ -1,6 +1,6 @@
 //! Weather presets (`.owt`), copied from the parser's `WeatherFile` field by field into the
 //! records of `opts-model`, and back where the parser's own rules must run on a copy (R3: the
-//! parser's values are copied, never re-derived). The `Weather` folder is in [`folder`].
+//! parser's values are copied, never re-derived). The `Weather` folder is in `folder`.
 
 use opts_model::{CloudLayer, Fog, Precip, PrecipKind, Temperature, WeatherFile, Wind};
 use opts_omsi::formats::weather as parser;

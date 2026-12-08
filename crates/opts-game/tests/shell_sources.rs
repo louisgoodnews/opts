@@ -41,7 +41,8 @@ fn sources() -> Vec<(String, String)> {
                 f.strip_prefix(&src)
                     .expect("below src")
                     .display()
-                    .to_string(),
+                    .to_string()
+                    .replace('\\', "/"),
                 text,
             )
         })

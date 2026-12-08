@@ -22,8 +22,8 @@ pub const CATALOGUE_OPEN_RETRY_BACKOFF: Duration = Duration::from_secs(1);
 
 /// Opens the catalogue at `db_path`, retrying while another writer holds the lock.
 ///
-/// Only a busy or locked database is retried, at most [`CATALOGUE_OPEN_ATTEMPTS`] times with
-/// [`CATALOGUE_OPEN_RETRY_BACKOFF`] between attempts. Corruption, a newer schema or a permission
+/// Only a busy or locked database is retried, at most `CATALOGUE_OPEN_ATTEMPTS` times with
+/// `CATALOGUE_OPEN_RETRY_BACKOFF` between attempts. Corruption, a newer schema or a permission
 /// error returns on the first attempt.
 ///
 /// # Errors

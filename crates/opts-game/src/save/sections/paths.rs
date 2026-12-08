@@ -28,8 +28,9 @@ pub(super) fn map_folder_name(raw: &str) -> Result<&str, String> {
 }
 
 /// Whether a `.bus` path names a place a save may point at. No path may contain a `..` segment.
-/// A relative path is then allowed (it is resolved below the installation). An absolute one must
-/// lie inside the save folder, or inside `maps` or `Vehicles` of the installation at `root`.
+/// A relative path is then allowed (it is resolved below the installation). A path with a root or a
+/// drive prefix must lie inside the save folder, or inside `maps` or `Vehicles` of the installation
+/// at `root`. On Windows `\x` and `C:x` are not absolute, yet joining them to a folder leaves it.
 #[must_use]
 pub(super) fn bus_path_allowed(saved: &Path, root: Option<&Path>) -> bool {
     if saved.components().any(|c| c == Component::ParentDir) {
@@ -39,7 +40,9 @@ pub(super) fn bus_path_allowed(saved: &Path, root: Option<&Path>) -> bool {
         );
         return false;
     }
-    if !saved.is_absolute() {
+    let anchored =
+        saved.has_root() || matches!(saved.components().next(), Some(Component::Prefix(_)));
+    if !anchored {
         return true;
     }
     let omsi = root
@@ -100,5 +103,17 @@ mod tests {
             Path::new("/opt/omsi-evil/x.bus"),
             Some(root)
         ));
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn a_rooted_or_drive_relative_bus_path_is_not_relative() {
+        let root = Path::new(r"C:\omsi");
+        for bad in [r"\Windows\x.bus", r"D:x.bus", r"C:x.bus"] {
+            assert!(
+                !bus_path_allowed(Path::new(bad), Some(root)),
+                "{bad} must be refused"
+            );
+        }
     }
 }

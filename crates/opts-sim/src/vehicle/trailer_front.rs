@@ -26,7 +26,7 @@ use glam::{DMat4, DQuat, DVec3};
 ///
 /// `alpha` is the clockwise yaw of [`super::trailer::TrailerState`] (positive = turned clockwise),
 /// not the published `articulation_<k>_alpha` (which is its negation). `beta` and `gamma` are in
-/// radians with the sign of [`super::consist_ops`]'s `joint_angles_deg`, converted from degrees.
+/// radians with the sign of `super::consist_ops`'s `joint_angles_deg`, converted from degrees.
 #[must_use]
 pub fn relative_rotation(alpha: f64, beta: f64, gamma: f64) -> DQuat {
     DQuat::from_rotation_z(-alpha) * DQuat::from_rotation_x(-beta) * DQuat::from_rotation_y(-gamma)

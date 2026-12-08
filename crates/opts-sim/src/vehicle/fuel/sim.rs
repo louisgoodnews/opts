@@ -17,7 +17,7 @@ impl crate::vehicle::VehicleSimulation {
     }
 
     /// The refuel action: fills the store. Refused (`false`, store unchanged) while the vehicle
-    /// moves faster than [`STOPPED_BELOW_M_S`], and for a vehicle without a model.
+    /// moves faster than `STOPPED_BELOW_M_S`, and for a vehicle without a model.
     pub fn refuel(&mut self) -> bool {
         if self.chassis.forward_speed_m_s().abs() >= STOPPED_BELOW_M_S {
             return false;
