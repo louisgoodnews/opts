@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage); the creep question from M-0073 and M-0123 |
-| **Status** | open, 2026-12-08; cause located in the scripted drive, fix not decided |
+| **Status** | open, 2026-12-08; cause located in the scripted drive; owner decided no creep on flat ground (see Decision) |
 
 ## Problem
 
@@ -33,10 +33,20 @@ A downhill slope was the first explanation. The measurements rule it out: the sp
 - [ ] Read the SD200's main script (`script\man_sd80_main.osc`, named by `MAN_SD77.bus`) for how the gear selector and `M_Wheel` react to a neutral or a released lever. Report the findings in prose with file and line references (ADR-0002, no script text in the repository). Verified by: a note in this issue.
 - [ ] Decide how neutral reaches the scripted drive: a neutral trigger the vehicle has, or an OPTS-side cut of the scripted torque in neutral. Verified by: a decision in `docs/decisions/`.
 
+## Decision (owner, 2026-12-08): no creep on flat ground
+
+The owner's expectation, which this issue now follows:
+
+- On flat ground with the throttle at zero, the bus must not move, in drive and in neutral. The creep is a defect.
+- On a slope, rolling is expected. The driver holds the bus with the service brake or the stop brake (Haltestellenbremse). The bus must not roll away on a slope without the driver's action.
+
+Open point, not yet decided: whether the stop brake holds the bus until the throttle is applied (the working assumption) or until the brake is released as on the real bus.
+
 ## Story 6.2: the creep in drive
 
-- [ ] Decide whether the creep at idle in gear D is the intended automatic (torque converter) behaviour of the script, and at what speed it should stop. Verified by: a decision and a before and after measurement with `vehicle.script_vars m_wheel` and `terrain.height`.
+- [x] Decided: the creep at zero throttle in gear D is not intended. Flat ground: no movement. Slope: the bus moves only as physics allows and the driver holds it with the brake. Verified by: this decision, recorded 2026-12-08.
+- [ ] Cut the scripted drive torque at zero throttle near standstill, and hold the bus with a stop brake that the throttle releases. Verified by: a regression test that fails on the parent commit (flat ground, zero throttle, bus stays at rest), and before and after `vehicle.script_vars m_wheel` and `terrain.height` measurements.
 
 ## Done when
 
-- Neutral gives no drive torque, drive creeps only as the decision in Story 6.2 says, the measurements above are repeated, and the owner has looked, and the gates pass.
+- Flat ground at zero throttle gives no movement in drive or neutral, a slope is held by the brake, the measurements above are repeated, the owner has looked, and the gates pass.
