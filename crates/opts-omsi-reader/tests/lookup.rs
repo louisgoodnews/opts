@@ -22,7 +22,12 @@ fn tree(name: &str) -> PathBuf {
 fn lookup_ignores_case() {
     let root = tree("case");
     let found = find_file(&root, "sceneryobjects/foo/bar.SCO").expect("case-insensitive hit");
-    assert!(found.ends_with("Sceneryobjects/Foo/Bar.sco"));
+    // A case-insensitive file system (Windows, macOS) answers to the spelling asked for, so the
+    // stored spelling is only guaranteed elsewhere. The file reached must be the same everywhere.
+    assert_eq!(std::fs::read(&found).unwrap(), b"payload");
+    if cfg!(target_os = "linux") {
+        assert!(found.ends_with("Sceneryobjects/Foo/Bar.sco"));
+    }
 }
 
 #[test]

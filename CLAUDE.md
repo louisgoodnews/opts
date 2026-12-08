@@ -56,7 +56,8 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
 - **Full test gate:** `cargo test --workspace --all-features --no-fail-fast`. Use
   `--no-fail-fast` so every failing binary is listed. Structure, Clippy, rustdoc,
   link and roadmap checks do not run tests; they are not evidence that tests pass.
-  `./scripts/local-ci.sh` runs the set of checks.
+  `./scripts/local-ci.sh` runs the set of checks. The pre-commit hook and
+  `scripts/premerge_gate.sh` also run Rustdoc with `-D warnings`.
   *Why:* master was called green for hours while about 34 tests failed.
 - A fix needs a test that fails on the parent commit of the fix; record the
   failure and its assertion text in the commit body or work item (BOARD DoD 10, ISS-022).

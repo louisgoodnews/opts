@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Pre-merge gate (M-0177): Clippy with `-D warnings` on the HEAD tree. Run it before any merge into
-# `master`; it exits with the exit code of the Clippy run. The pre-commit hook does not run it.
+# Pre-merge gate (M-0177): Clippy and Rustdoc with `-D warnings` on the HEAD tree. Run it before any
+# merge into `master`; it exits non-zero when either fails. A fast-forward merge skips the commit hook.
 #
 # It checks HEAD, so it refuses to run when tracked files have uncommitted changes.
 # Usage: scripts/premerge_gate.sh
@@ -19,4 +19,6 @@ if ! command -v cargo-seq.sh >/dev/null 2>&1; then
 fi
 
 echo "premerge gate: clippy on $(git rev-parse --short HEAD)"
-exec cargo-seq.sh clippy --workspace --all-targets --all-features -- -D warnings
+cargo-seq.sh clippy --workspace --all-targets --all-features -- -D warnings || exit $?
+echo "premerge gate: rustdoc on $(git rev-parse --short HEAD)"
+RUSTDOCFLAGS="-D warnings" exec cargo-seq.sh doc --workspace --no-deps
