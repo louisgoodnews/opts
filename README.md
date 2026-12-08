@@ -29,7 +29,7 @@ cargo run -p opts-game                          # asks for the OMSI folder on fi
 cargo run -p opts-game -- --omsi-path "/path/to/OMSI 2"
 ```
 
-The installation is also found through `$OMSI_PATH` and the default Steam folders. Developer switches are listed in the [developer switches reference](docs/src/contributing/developer-switches.md). The Rust toolchain is pinned in [`rust-toolchain.toml`](rust-toolchain.toml); the engine is **Bevy 0.20** (on `master` since 2026-10-11, [M-0047](docs/src/roadmap/phase-5/M-0047.md)). The repository is hosted on GitHub, and the CI workflows in `.github/workflows/` run on it: the hosted run on `8893c9f5` (2026-10-25) had every job green ([M-0042](docs/src/roadmap/phase-5/M-0042.md)), and the docs site is live on GitHub Pages ([M-0052](docs/src/roadmap/phase-5/M-0052.md), [M-0000](docs/src/roadmap/phase-0/M-0000.md)).
+The installation is also found through `$OMSI_PATH` and the default Steam folders. Developer switches are listed in the [developer switches reference](docs/src/contributing/developer-switches.md). The Rust toolchain is pinned in [`rust-toolchain.toml`](rust-toolchain.toml); the engine is **Bevy 0.20** (on `master` since 2026-10-11, [M-0047](docs/src/roadmap/phase-5/M-0047.md)). The repository is hosted on GitHub, and the CI workflows in `.github/workflows/` run on every branch and pull request: Linux (format, Clippy, tests, Rustdoc, roadmap and structure checks), Windows, macOS, the hardware-target cross-check and the documentation links. The current state of `master` is on the [Actions page](https://github.com/louisgoodnews/opts/actions). The docs site is live on GitHub Pages ([M-0052](docs/src/roadmap/phase-5/M-0052.md), [M-0000](docs/src/roadmap/phase-0/M-0000.md)).
 
 ## 📖 Documentation first
 
@@ -51,9 +51,14 @@ OPTS **does not distribute** any OMSI 2 file or asset. It only reads files you o
 
 ## 🧱 Workspace
 
+The workspace has 130 crates. The table lists the main ones; the full dependency graph and the layer of each crate are in the [crate graph](docs/src/architecture/crate-graph.md).
+
 | Crate | Role |
 | :--- | :--- |
-| `opts-core` | file-format parsers and data model (no Bevy dependency) |
+| `opts-core` | temporary facade over `opts-omsi` and `opts-l10n`; it has no code of its own |
+| `opts-omsi` | legacy OMSI 2 file readers, a leaf adapter that engine crates do not use directly |
+| `opts-model` | the native OPTS content model and its TOML form |
+| `opts-importer` | turns legacy OMSI content into the native model; the only crate that knows both |
 | `opts-sim` | vehicle physics, articulated-segment kinematics, pedestrians and the OMSI script VM (no Bevy dependency) |
 | `opts-traffic` | AI road traffic: lane graph from OMSI paths, car following, conflict zones, right of way, lane changes (no Bevy dependency) |
 | `opts-bevy` | Bevy integration: asset loaders, world and vehicle rendering, script bridge, camera, control protocol server, hot reload |
