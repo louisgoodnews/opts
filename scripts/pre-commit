@@ -8,8 +8,8 @@
 #   unstaged fix cannot hide a broken commit. That check builds the workspace again from the new
 #   path (dependencies stay cached).
 #
-# Checks: conflict markers, formatting, Clippy with `-D warnings`, the roadmap copies, the relative links, the
-# roadmap audit and the crate graph (the `docs-links` job of CI). Tests are slower: set
+# Checks: conflict markers, formatting, Clippy with `-D warnings`, Rustdoc with `-D warnings`, the roadmap
+# copies, the relative links, the roadmap audit and the crate graph (the `docs-links` job of CI). Tests are slower: set
 # `OPTS_PRECOMMIT_TESTS=1` to run `cargo test --workspace --all-features` too (CI always does).
 #
 # Evidence (M-0177): after the last step passes, the hook appends `<utc> tree=<index tree> head=<HEAD>
@@ -79,7 +79,11 @@ echo "2. Clippy (-D warnings)..."
 "$CARGO_SEQ" clippy --workspace --all-targets --all-features -- -D warnings \
     || fail "cargo clippy found warnings or errors."
 
-echo "3. Roadmap copies, links, audit, crate graph, structure and OMSI boundary..."
+echo "3. Rustdoc (-D warnings)..."
+RUSTDOCFLAGS="-D warnings" "$CARGO_SEQ" doc --workspace --no-deps \
+    || fail "rustdoc found warnings or errors (broken or private doc links)."
+
+echo "4. Roadmap copies, links, audit, crate graph, structure and OMSI boundary..."
 python3 scripts/gen_roadmap_copy.py --check \
     || fail "the roadmap copies are stale: run 'python3 scripts/gen_roadmap_copy.py' and stage the result."
 python3 scripts/check_links.py || fail "a relative markdown link is broken."
@@ -93,7 +97,7 @@ python3 scripts/omsi_uses.py --check \
     || fail "an engine crate added a dependency on opts_core::formats or opts_omsi."
 
 if [ "${OPTS_PRECOMMIT_TESTS:-0}" = "1" ]; then
-    echo "4. Tests (cargo test)..."
+    echo "5. Tests (cargo test)..."
     "$CARGO_SEQ" test --workspace --all-features || fail "tests failed."
 fi
 
