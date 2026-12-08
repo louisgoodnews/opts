@@ -47,7 +47,7 @@ impl VehicleSimulation {
     /// consist unit `k` (`None`: no ground there: the unit keeps its height but levels out, pitch
     /// and roll fade to zero, because a tilt left from the last ground would go on pulling the
     /// vehicle down a slope that is no longer there). A unit without a state yet starts on its goal.
-    /// A following unit's goal is the rigid pose of [`VehicleSimulation::coupled_goal`] (its coupling
+    /// A following unit's goal is the rigid pose behind the unit ahead (its coupling
     /// on the hitch of the unit ahead, its axles on the ground), or its own ground goal when the
     /// unit ahead has none. The filters run with `dt`, the fixed step, so the result depends on
     /// nothing else.

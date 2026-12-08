@@ -36,7 +36,7 @@ impl SurfMap {
     }
 
     /// A synthetic height map of random bumps up to `amplitude_m` (deterministic for `seed`),
-    /// sampled in metres when its strip has a [`TexStrip::period_m`].
+    /// sampled in metres when its strip has a `TexStrip::period_m`.
     #[must_use]
     pub fn noise(seed: u64, amplitude_m: f32) -> Self {
         let mut state = seed ^ 0x9E37_79B9_7F4A_7C15;

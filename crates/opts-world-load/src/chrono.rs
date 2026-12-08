@@ -7,10 +7,10 @@
 //! `unsched_trafficdens.txt`, `ailists.cfg` with its group updates) are read through
 //! [`WorldLoadJob::data_file`] / [`WorldLoadJob::data_bytes`].
 //!
-//! A new map date while driving ([`MapDateChanged`]) is the live switch: compare the active sets;
+//! A new map date while driving (`MapDateChanged`) is the live switch: compare the active sets;
 //! if they differ, rebuild the resident tiles whose overlay list changed plus the 3 × 3
 //! neighbourhoods of `.chronoterrrelevant` tiles (their terrain carve), the player's tile first,
-//! and report the progress in [`ChronoRebuild`].
+//! and report the progress in `ChronoRebuild`.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;

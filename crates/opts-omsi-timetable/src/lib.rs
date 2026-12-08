@@ -16,6 +16,7 @@
 #![deny(unsafe_code)]
 
 mod busstops;
+mod files;
 mod line;
 mod stn_links;
 mod text;

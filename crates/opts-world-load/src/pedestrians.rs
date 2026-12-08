@@ -31,7 +31,7 @@ use opts_bevy::resource_marker;
 
 /// Default baseline of pedestrians around the player (setting `gameplay.pedestrians`): how many
 /// there are when the map's passenger factor (`[trafficdensity_passenger]`) is 1. The footpaths
-/// hold at most one per [`MIN_PATH_SPACING_M`].
+/// hold at most one per `MIN_PATH_SPACING_M`.
 pub const DEFAULT_PEDESTRIAN_BASELINE: usize = 120;
 /// Closest spacing (m of footpath in the loaded tiles) the paths are filled to.
 pub(super) const MIN_PATH_SPACING_M: f32 = 8.0;

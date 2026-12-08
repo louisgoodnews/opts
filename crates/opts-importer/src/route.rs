@@ -8,11 +8,15 @@ use opts_omsi::formats::hof as parser;
 use crate::ScanError;
 
 pub mod timetable;
+pub mod timetable_tree;
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tree_tests;
 
 pub use timetable::*;
+pub use timetable_tree::*;
 
 /// Parses a `.hof` with the parser and copies the result.
 ///

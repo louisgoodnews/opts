@@ -10,8 +10,8 @@
 //! refresh. Design: `docs/src/architecture/session-environment.md`.
 //!
 //! A change of the date that the map content is built for (`map_date`, Chrono) is announced with
-//! [`MapDateChanged`]; the game's Chrono handler (`omsi_world::apply_map_date_changes`) reports
-//! its progress in [`ChronoRebuild`], which the pause menu observes.
+//! `MapDateChanged`; the game's Chrono handler (`omsi_world::apply_map_date_changes`) reports
+//! its progress in `ChronoRebuild`, which the pause menu observes.
 
 use std::fmt;
 

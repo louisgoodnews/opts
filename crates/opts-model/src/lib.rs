@@ -32,6 +32,7 @@ pub mod mesh_x;
 pub mod model_cfg;
 pub mod route_hof;
 pub mod route_timetable;
+pub mod route_timetable_tree;
 pub mod scenery;
 pub mod scenery_data;
 pub mod scenery_light;
@@ -68,6 +69,10 @@ pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVe
 pub use model_cfg::ModelConfigRecord;
 pub use route_hof::{HofBusStop, HofFile, HofRoute, HofTerminus};
 pub use route_timetable::{ActiveSchedule, ScheduledStop, TtBusStop};
+pub use route_timetable_tree::{
+    StnLink, StnLinkEntry, Timetables, TtLine, TtProfile, TtStation, TtTour, TtTourTrip,
+    TtTrackEntry, TtTrip,
+};
 pub use scenery::{MapLightRecord, MaterialRef, MeshRef, SceneryRecord};
 pub use scenery_data::{
     AttachmentRecord, BoundingBoxRecord, CtcRecord, TextTextureRecord, TreeRecord,
