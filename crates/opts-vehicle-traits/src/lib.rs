@@ -97,7 +97,7 @@ impl VehicleTraits {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Calibration {
     /// Free-road speed (m/s) where a lane has no limit, before the driver's factor (hosts pass
-    /// it to [`crate::TrafficWorld::set_open_road_speed`]).
+    /// it to `crate::TrafficWorld::set_open_road_speed`).
     pub open_road_speed: f64,
     /// Half the width of the spread of the drivers' speed factor around 1 (`0.1` = ±10 %).
     pub speed_spread: f64,

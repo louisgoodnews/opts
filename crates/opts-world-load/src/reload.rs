@@ -1,6 +1,6 @@
 //! Hot reload: which parts of the loaded world depend on a changed file, and the cache and
 //! bookkeeping changes that make the streamer rebuild them (see `docs/src/architecture/hot-reload.md`).
-//! The planning of a reload is in [`plan`], the tile bookkeeping in [`bookkeeping`].
+//! The planning of a reload is in `plan`, the tile bookkeeping in `bookkeeping`.
 
 use opts_bevy::bevy::prelude::*;
 

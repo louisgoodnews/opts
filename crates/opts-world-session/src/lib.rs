@@ -33,7 +33,7 @@ pub struct OmsiSessionConfig {
     pub relocate_lookup: Option<opts_bevy::install::RelocateLookup>,
 }
 
-/// Inputs for [`resolve_session_config`]: CLI overrides plus the menu selection.
+/// Inputs for `resolve_session_config`: CLI overrides plus the menu selection.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct SessionRequest<'a> {
     /// `--map-path` override.
