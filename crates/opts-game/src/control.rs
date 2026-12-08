@@ -60,6 +60,7 @@ impl Plugin for GameControlPlugin {
         crate::control_setvars::register(&mut registry);
         crate::control_configs::register(&mut registry);
         crate::control_dynamics::register(&mut registry);
+        crate::control_terrain::register(&mut registry);
         crate::control_fuel::register(&mut registry);
         crate::control_breakdown::register(&mut registry);
         crate::control_surface::register(&mut registry);
