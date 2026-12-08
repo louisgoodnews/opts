@@ -25,4 +25,3 @@ H01 key-layouts-per-kind-of-vehicle: legacy line, no commit hash git resolves (I
 H01 test-drives-2026-10-22: legacy line, no commit hash git resolves (ISS-025, 2026-11-22)
 H01 ai-traffic-drives-into-a-standing-bus-lane-change-deadlock-at-crossings: legacy line, no commit hash git resolves (ISS-025, 2026-11-22)
 H01 crate-architecture-legacy-vs-native-separation-phase-13: legacy line, no commit hash git resolves (ISS-025, 2026-11-22)
-B02 M-0042: closed by the project lead 2026-11-05; the open board item repairs the CI run that turned red later and goes away when a hosted run is green.
