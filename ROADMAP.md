@@ -488,6 +488,7 @@ Note: **🎓 Tutorials & Examples**
 - [ ] **🧩 Vehicle Profile Schema, Loader and Validation** — [M-0136](docs/src/roadmap/phase-14/M-0136.md) — 📝 proposed 2026-10-19
   - [ ] TOML profiles in `~/.local/share/opts/vehicles/`, sound/script/constant/mesh overrides, validation warnings, derived vehicles in the selection.
 - [ ] **🛠️ In-Game Visual Mesh Editor** — [M-0137](docs/src/roadmap/phase-14/M-0137.md) — 📝 proposed 2026-10-19
+- [ ] **🏗️ Editor Builder Tool and Asset Library** — [M-0181](docs/src/roadmap/phase-14/M-0181.md) — 📝 proposed 2026-12-08 (ISS-145); blocked by [M-0051](docs/src/roadmap/phase-6/M-0051.md)
   - [ ] Picking, gizmos, catalogue browser, live swap, undo, saving profiles.
 
 ---

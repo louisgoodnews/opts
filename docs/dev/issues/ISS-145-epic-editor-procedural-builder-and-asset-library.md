@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-145 |
 | **Severity** | feature (proposed; no defect) |
-| **Milestone** | none yet; to be assigned by the owner |
+| **Milestone** | [M-0181](../../src/roadmap/phase-14/M-0181.md), Phase 14 (assigned 2026-12-08 by the project lead's request) |
 | **Depends on** | [M-0051 Editor Mode](../../src/roadmap/phase-6/M-0051.md) (Specified, not started): the editor must exist before a builder tool can live in it. Related: [M-0137](../../src/roadmap/phase-14/M-0137.md) (in-game visual mesh editor, proposed) |
 | **Status** | proposed 2026-12-08; blocked until the editor is implemented; nothing started |
 
@@ -27,7 +27,7 @@ The project lead asked for a builder tool inside the editor that generates map c
 - Which crate owns it: a new L2 crate for generation rules (no Bevy), and editor UI in the editor crate. The layering rules of CONTRIBUTING.md apply.
 - Asset library licence: every asset must be original or under a licence that allows redistribution; no OMSI assets are copied (ISS scope rule, CLAUDE.md section 8).
 
-## Acceptance (to be refined when the editor exists)
+## Acceptance (to be refined when the editor exists; the full plan is in [M-0181](../../src/roadmap/phase-14/M-0181.md))
 
 1. A spec for each generator (houses, rail, walkway, street, vegetation) exists under `docs/src/`.
 2. Each generator is deterministic for a seed.

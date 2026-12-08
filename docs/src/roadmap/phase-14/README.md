@@ -11,6 +11,7 @@ The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 14); this page
 1. [M-0135 — Vehicle Profile Design](M-0135.md): override schema, compatibility validation, editor architecture; `vehicle-profiles.md` and `vehicle_override.md`. **Checkpoint**.
 2. [M-0136 — Vehicle Profile Schema, Loader and Validation](M-0136.md): TOML profiles, sound/script/constant/mesh overrides, validation warnings, derived vehicles in the selection.
 3. [M-0137 — In-Game Visual Mesh Editor](M-0137.md): picking, gizmos, catalogue browser, live swap, saving profiles.
+4. [M-0181 — Editor Builder Tool and Asset Library](M-0181.md): procedural houses, rail, walkways, streets, vegetation and an asset library; blocked on the editor (M-0051). Issue [ISS-145](../../../dev/issues/ISS-145-epic-editor-procedural-builder-and-asset-library.md).
 
 ## Feature inventory (from the task)
 
