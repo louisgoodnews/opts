@@ -2,6 +2,11 @@
 
 use super::*;
 
+/// Whether a page keeps the free entry list filled, so that the protocol's `menu.state` reports it.
+pub(in crate::in_game::vehicle_menu) fn shows_entry_list(page: Page) -> bool {
+    matches!(page, Page::Select | Page::Formation | Page::Jump)
+}
+
 /// Marks the menu changed when the set of free entry points does.
 pub(in crate::in_game::vehicle_menu) fn refresh_entries(
     mut menu: ResMut<VehicleMenu>,
@@ -9,7 +14,7 @@ pub(in crate::in_game::vehicle_menu) fn refresh_entries(
     index: Res<EntryIndex>,
     traffic: Query<&GlobalTransform, With<TrafficVehicle>>,
 ) {
-    if !matches!(menu.page, Page::Select | Page::Formation) {
+    if !shows_entry_list(menu.page) {
         return;
     }
     let Some(mut job) = job else { return };

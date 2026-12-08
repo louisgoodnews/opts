@@ -20,3 +20,11 @@ fn stops_that_share_a_name_are_numbered() {
         ]
     );
 }
+
+#[test]
+fn the_jump_page_keeps_the_free_entry_list_filled() {
+    use super::super::model::Page;
+    assert!(super::refresh::shows_entry_list(Page::Jump));
+    assert!(super::refresh::shows_entry_list(Page::Select));
+    assert!(!super::refresh::shows_entry_list(Page::Main));
+}
