@@ -133,7 +133,7 @@ impl ScheduledTraffic {
     }
 
     /// Remembers that vehicle `id` drives `run` along `schedule`, so it is a scheduled bus with a
-    /// line, a destination and a course. [`built`](Self::built) calls this for each spawned bus.
+    /// line, a destination and a course. `built` calls this for each spawned bus.
     pub fn record_bus(
         &mut self,
         id: AgentId,

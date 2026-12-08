@@ -52,7 +52,7 @@ pub struct Incident {
 }
 
 impl Incident {
-    /// An incident with the default time on scene ([`DEFAULT_ON_SCENE_S`]).
+    /// An incident with the default time on scene (`DEFAULT_ON_SCENE_S`).
     #[must_use]
     pub fn new(id: u64, lane: LaneId, s: f64, kind: ServiceKind) -> Self {
         Self {
@@ -108,7 +108,7 @@ impl IncidentQueue {
 }
 
 /// Sends the nearest free vehicle of the right service to each queued incident. Incidents without
-/// a responder wait; after [`MAX_WAIT_S`] they are dropped.
+/// a responder wait; after `MAX_WAIT_S` they are dropped.
 pub fn dispatch_responders(
     time: Res<Time>,
     mut queue: ResMut<IncidentQueue>,

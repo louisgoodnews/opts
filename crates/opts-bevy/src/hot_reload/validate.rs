@@ -1,12 +1,9 @@
 //! Parses a changed file completely before anything is replaced ("validate, then apply").
+//! The parse checks are importer functions (`opts_importer::check`); this file picks the kind.
 
 use std::path::Path;
 
-use opts_core::formats::humans::HumanProfile;
-use opts_core::formats::map::{MapManifest, MapTerrain, MapTile};
-use opts_core::formats::scenery::SplineProfile;
-use opts_core::formats::text::decode_bytes;
-use opts_core::formats::vehicles::BusManifest;
+use opts_importer::check::{check_bytes, CheckKind};
 
 use super::events::ReloadKind;
 
@@ -24,38 +21,20 @@ pub fn validate(path: &Path, kind: ReloadKind) -> Result<(), String> {
         .and_then(|n| n.to_str())
         .unwrap_or("")
         .to_ascii_lowercase();
-    let described = |e: &dyn std::fmt::Display| e.to_string();
+    let check = |kind: CheckKind| check_bytes(kind, &bytes).map_err(|e| e.0);
     match kind {
         ReloadKind::Mesh => crate::mesh::parse_mesh_records(path, &bytes).map(|_| ()),
         ReloadKind::Texture => crate::texture::load_bevy_image(&bytes)
             .map(|_| ())
-            .map_err(|e| described(&e)),
-        ReloadKind::Tile => MapTile::parse(&bytes)
-            .map(|_| ())
-            .map_err(|e| described(&e)),
-        ReloadKind::Terrain => MapTerrain::parse(&bytes)
-            .map(|_| ())
-            .map_err(|e| described(&e)),
-        ReloadKind::Sco => opts_importer::scenery::scenery_from_bytes(&bytes)
-            .map(|_| ())
-            .map_err(|e| described(&e)),
-        ReloadKind::Sli => SplineProfile::parse(&bytes)
-            .map(|_| ())
-            .map_err(|e| described(&e)),
-        ReloadKind::Bus => BusManifest::parse_bytes(&bytes)
-            .map(|_| ())
-            .map_err(|e| described(&e)),
-        ReloadKind::Human => HumanProfile::from_text(&decode_bytes(&bytes))
-            .map(|_| ())
-            .map_err(|e| described(&e)),
-        ReloadKind::Config if name.starts_with("model") => {
-            opts_importer::bus::model_cfg::model_config_from_bytes(&bytes)
-                .map(|_| ())
-                .map_err(|e| described(&e))
-        }
-        ReloadKind::Config if name == "global.cfg" => MapManifest::parse(&bytes)
-            .map(|_| ())
-            .map_err(|e| described(&e)),
+            .map_err(|e| e.to_string()),
+        ReloadKind::Tile => check(CheckKind::Tile),
+        ReloadKind::Terrain => check(CheckKind::Terrain),
+        ReloadKind::Sco => check(CheckKind::Sco),
+        ReloadKind::Sli => check(CheckKind::Sli),
+        ReloadKind::Bus => check(CheckKind::Bus),
+        ReloadKind::Human => check(CheckKind::Human),
+        ReloadKind::Config if name.starts_with("model") => check(CheckKind::ModelConfig),
+        ReloadKind::Config if name == "global.cfg" => check(CheckKind::MapManifest),
         ReloadKind::Config | ReloadKind::Audio => Ok(()),
     }
 }

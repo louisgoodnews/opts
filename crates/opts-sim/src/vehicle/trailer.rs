@@ -44,7 +44,7 @@ pub struct TrailerKinematics {
     pub origin: DVec2,
     /// Plan shift of the hitch under the leader's tilt (m, world): the rear coupling is raised
     /// above the leader's origin, so its plan position moves with the leader's pitch and roll.
-    /// Set by the ground step ([`super::hitch_pose`]), zero on flat ground.
+    /// Set by the ground step (`super::hitch_pose`), zero on flat ground.
     #[serde(default)]
     pub hitch_shift: DVec2,
     prev_hitch: Option<DVec2>,

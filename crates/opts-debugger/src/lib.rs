@@ -7,11 +7,11 @@
 //!   lines and the `OPTS_REFLECT_STATS` summary).
 //! - [`escapes`]: the rejected path escapes of a game log (the `opts_omsi_reader::escape` events of
 //!   ISS-109): the count, the distinct references and the directories they were resolved from.
-//! - [`timing`]: the heaviest systems per window of an `OPTS_SYSTEM_TIMING` log.
-//! - [`bundle`]: one folder with the logs, crash reports, timing and frame files and screenshots
+//! - `timing`: the heaviest systems per window of an `OPTS_SYSTEM_TIMING` log.
+//! - `bundle`: one folder with the logs, crash reports, timing and frame files and screenshots
 //!   of a run, and a manifest.
-//! - [`trace`]: an offline reader of a `scene-trace-*.jsonl` file.
-//! - [`client`]: the crate's own client to the control protocol.
+//! - `trace`: an offline reader of a `scene-trace-*.jsonl` file.
+//! - `client`: the crate's own client to the control protocol.
 //!
 //! The `frames` and `escapes` tools are implemented (ISS-096); the other tools are still skeletons.
 
