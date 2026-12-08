@@ -16,7 +16,12 @@ fn tree(name: &str) -> PathBuf {
 fn find_file_matches_names_ignoring_case_and_separator() {
     let root = tree("case");
     let found = find_file(&root, "sceneryobjects\\FOO/bar.SCO").expect("found");
-    assert!(found.ends_with("Sceneryobjects/Foo/Bar.sco"));
+    // A case-insensitive file system (Windows, macOS) answers to the spelling asked for, so the
+    // stored spelling is only guaranteed elsewhere. The file reached must be the same everywhere.
+    assert_eq!(std::fs::read(&found).unwrap(), b"payload");
+    if cfg!(target_os = "linux") {
+        assert!(found.ends_with("Sceneryobjects/Foo/Bar.sco"));
+    }
 }
 
 #[test]

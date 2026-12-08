@@ -137,7 +137,10 @@ fn a_rejected_escape_emits_one_warn_event_with_reference_and_directory() {
     assert_eq!(event.level, Level::WARN);
     assert_eq!(field(event, "reference"), Some("../secret.txt"));
     let from = field(event, "from").expect("the directory it was resolved from");
-    assert!(from.ends_with("omsi_escape_event/install"), "from = {from}");
+    assert!(
+        std::path::Path::new(from).ends_with("omsi_escape_event/install"),
+        "from = {from}"
+    );
     // The file's contents are never logged.
     assert!(events
         .iter()
