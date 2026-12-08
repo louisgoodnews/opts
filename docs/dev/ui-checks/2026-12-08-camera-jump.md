@@ -25,3 +25,11 @@ This completes the one criterion the 2026-12-02 record left open (criterion 4). 
 - `menu.state` reports an empty `free_entries` list on the Jump page. The page itself lists the entries, because it reads the load job directly; the field is refreshed only on the Select page. Harmless to the jump, but the field is misleading when read from the protocol.
 - After the jump the bus reports gear D at 1 to 4 km/h, although no drive input was sent in this run. Not investigated.
 - The run log has a warning about a malformed `matl` block at `sli` line 84 (`skipping malformed spline block`). Not related to the camera.
+
+## Follow-up by reading the code (2026-12-08)
+
+No game run was made for this follow-up; each point is from the source.
+
+- **Empty `free_entries` on the Jump page:** `refresh_entries` in `crates/opts-game/src/in_game/vehicle_menu/entries/refresh.rs` returns early unless the page is Select or Formation, so the field is filled only there. The Jump page builds its list from `entry_records()` (`vehicle_menu/rebuild.rs:77`), and the remote `jump <text>` resolves names the same way (`actions/remote/lookup.rs:57`), so the jump itself does not depend on the field. Possible fix: add the Jump page to the gate in `refresh_entries`. Not changed here.
+- **Gear D creep:** at zero throttle `EngineSpec::compute_torque` returns 0 (`crates/opts-sim/src/vehicle/drivetrain/specs.rs`), so the engine alone does not move the bus. The motion must come from a non-zero throttle, a slope under the stop, or another input. The 2 cm/s residual in `crates/opts-sim/src/vehicle/chassis.rs:203` is far below 1 km/h. A live check with `vehicle.dynamics` at the stop, with the throttle and the road gradient logged, would settle it. Not run here.
+- **`matl` warning at `sli` line 84:** the warning comes from `crates/opts-omsi-scenery/src/formats/scenery/sli/parse.rs:40`, and the case is covered by `parse_tests.rs` (`a_tutorial_fragment_in_a_matl_block_does_not_reject_the_file`), which expects the file to be kept. The warning is the intended skip, not a fault.
