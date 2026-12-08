@@ -1,11 +1,11 @@
 //! The engine exhaust plumes of the vehicles nearest the camera (M-0117): puffs from the back of
-//! each vehicle with an [`ExhaustOutlet`] (and of the player's vehicle, always), at the rate of
+//! each vehicle with an `ExhaustOutlet` (and of the player's vehicle, always), at the rate of
 //! [`opts_sim::exhaust::puff_rate_per_s`] (air temperature and throttle; AI vehicles at
 //! [`AI_LOAD`]), scaled to zero by the distance to the camera ([`fade_of`]). The player's vehicle
 //! and the [`NEAREST_N`] nearest others put out puffs; at most `cap` puffs are alive at once across
 //! all of them, and nothing is emitted with `graphics.exhaust = off`.
 //!
-//! The anchor is the vehicle model's exhaust `[smoke]` emitter ([`ExhaustOutlet`]) when it defines
+//! The anchor is the vehicle model's exhaust `[smoke]` emitter (`ExhaustOutlet`) when it defines
 //! one; otherwise the fallback, 1 m above the ground and [`REAR_OFFSET_M`] behind the origin. Each
 //! puff rises and widens on its own straight path and is removed after
 //! [`opts_sim::exhaust::PUFF_LIFETIME_S`].

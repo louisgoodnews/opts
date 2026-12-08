@@ -14,7 +14,7 @@
 //! 2. **Zero `unsafe`:** 100% safe Rust. Floating point conversions and binary records are
 //!    deserialized using standard bounds-checked endian primitives (`from_le_bytes`).
 //! 3. **Fail-safe, no panics:** Parsing functions never `unwrap()` or panic on corrupted assets,
-//!    returning strongly typed errors ([`thiserror`]) instead.
+//!    returning strongly typed errors (`thiserror`) instead.
 //!
 //! ## Organization
 //!

@@ -69,7 +69,7 @@ impl VehicleSimulation {
 
     /// Heights of the couplings of consist unit `k` above its origin (m, OMSI): `(hitch_z, front_z)`,
     /// the rear coupling of the unit ahead in its frame and the unit's own front coupling. Zero
-    /// until set (the couplings of a bus file are set by the host, see [`super::hitch_pose`]).
+    /// until set (the couplings of a bus file are set by the host, see `super::hitch_pose`).
     pub fn set_consist_couplings_z(&mut self, k: usize, hitch_z: f64, front_z: f64) {
         if let Some(c) = self.consist_couplings.get_mut(k) {
             *c = [hitch_z, front_z];

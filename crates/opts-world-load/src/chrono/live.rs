@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// Handles [`MapDateChanged`]: the live Chrono switch.
+/// Handles `MapDateChanged`: the live Chrono switch.
 pub fn apply_map_date_changes(
     mut changes: MessageReader<MapDateChanged>,
     job: Option<ResMut<WorldLoadJob>>,

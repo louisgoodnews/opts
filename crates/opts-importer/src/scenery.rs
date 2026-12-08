@@ -1,6 +1,6 @@
 //! Scenery scan: parses one `.sco` file with `opts-omsi` and returns the [`SceneryRecord`] that
 //! the catalogue and the importer read (friendly name, meshes, materials, lights, surface flags
-//! and referenced files). The light and base-surface copies are in [`light`] and [`surface`].
+//! and referenced files). The light and base-surface copies are in `light` and `surface`.
 
 mod crossing;
 mod data;
