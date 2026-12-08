@@ -40,7 +40,7 @@ The owner's expectation, which this issue now follows:
 - On flat ground with the throttle at zero, the bus must not move, in drive and in neutral. The creep is a defect.
 - On a slope, rolling is expected. The driver holds the bus with the service brake or the stop brake (Haltestellenbremse). The bus must not roll away on a slope without the driver's action.
 
-Open point, not yet decided: whether the stop brake holds the bus until the throttle is applied (the working assumption) or until the brake is released as on the real bus.
+Decided by the owner (2026-12-08): the stop brake (Haltestellenbremse) releases only after the brake is released, as on the real bus. Applying the throttle alone does not release it.
 
 ## Story 6.2: the creep in drive
 
