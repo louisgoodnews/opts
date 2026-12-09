@@ -1,0 +1,95 @@
+# ISS-152: Epic: align OPTS to the template project (standard crates: cli, logging, debugging)
+
+| Field | Value |
+| :--- | :--- |
+| **Issue** | ISS-152 |
+| **Severity** | feature (epic; no defect) |
+| **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md), Phase 19 (proposed 2026-12-09 by the project lead's request) |
+| **Template** | `local/agentic-starter-for-rust-main` (untracked in this repository; the template's own rules are in its `docs/prompts/standard-crates.md`, `docs/rules/principles.md` and `docs/rules/rust.md`) |
+| **Status** | proposed 2026-12-09; planning only, nothing implemented; the decisions in section 2 are open |
+
+## 1. Request
+
+The project lead asked that OPTS be aligned to the template. Every project built from the template contains three standard crates. For OPTS they are implemented as:
+
+- `opts-cli`: a command protocol that operates the whole application from the command line, for debugging and development.
+- `opts-logging`: state-of-the-art structured logging to the console and to files, configurable per source file, module, crate and application.
+- `opts-debugging`: a debugging toolkit for finding and understanding faults; it must not change the program's behaviour while it is off.
+
+The template's binding requirements are in its `docs/prompts/standard-crates.md`. This epic restates them for OPTS and adds what OPTS already has.
+
+## 2. What exists today, and the decisions this needs
+
+OPTS already has crates with these names or close to them. The epic cannot start its stories until the owner decides how they map onto the template.
+
+| Crate | Today | Template requirement | Decision needed |
+| :--- | :--- | :--- | :--- |
+| `crates/opts-cli` | 58 files, 4,754 lines: the command-line client of the running game's control protocol (`opts-cli --port 44201 <method>`), argument parsing, protocol types. L3. | A command protocol that operates the whole application: groups `app`, `debug`, `log`, `config`, `version`; `--dry-run`; `--format json`; fixed exit codes; generated completions. | **D1**: extend `opts-cli` with the template groups, keeping the control protocol as one group (recommended), or split the control client into its own crate and give `opts-cli` the template shape. |
+| `crates/opts-logging` | 25 files, 2,201 lines: centralised logging on `tracing`, `tracing-subscriber`, `tracing-appender`; non-blocking writers, subsystem routing, rotation, crash telemetry. L0. | Levels trace to error; typed key-value events; human and JSON output; sinks with size or time rolling; scopes per application, crate, module and file; spans with context; bounded queue with a documented drop policy; redaction; configuration from file, environment and flags. | **D2**: extend in place (recommended; the stack already matches the template's choice) or replace. The stack decision still has to be recorded in `docs/decisions/` (story L1). |
+| `crates/opts-debugger` | 1,111 lines: a development toolkit that reads frame, timing and trace files and bundles a run for debugging (ISS-096). | `opts-debugging`: crash reports, invariants, timing spans, introspection snapshots, health checks, debug-only helpers behind a feature flag. | **D3**: the name. `opts-debugger` (existing, a dev tool) and `opts-debugging` (the template crate) are one letter apart. Recommended: keep `opts-debugger` as the file-reading tool and create `opts-debugging` as the runtime toolkit, or rename `opts-debugger` into `opts-debugging` and move its frame tools under the new crate. |
+| Decision record | ADR 0001 to 0057 exist. | Choosing a logging or debugging dependency is a decision; a research agent compares the options and the result is recorded in `docs/decisions/`. | **D4**: the ADR number is assigned when the record is written (next free: 0058). |
+
+D1 to D3 are owner decisions. Until they are made, the stories below are written for the recommended option and say so.
+
+## 3. Stories
+
+### Story E0: decisions (first, nothing else starts before it)
+
+- [ ] D1, D2 and D3 decided, each with a line in this issue (Decision section).
+- [ ] Research for the logging and debugging dependencies, compared against the current `tracing` stack; the result in `docs/decisions/` (D4). Verified by: the ADR exists and is linked from this issue.
+- [ ] A planning item per crate: the template rule says each crate is planned as an epic with stories. This umbrella epic is split into one epic per crate when E0 is done (open question: keep one epic or three).
+
+### Story C: `opts-cli` (template crate 1)
+
+- [ ] Command groups as data: one enum per group (`app`, `debug`, `log`, `config`, `version`), dispatch to plain functions. The existing control-protocol commands become the `app` group, or a `control` group if D1 keeps them apart.
+- [ ] `debug` drives `opts-debugging` (story D). `log` shows and changes log levels and tails log files (story L). `config` shows and validates configuration. `version` prints the versions.
+- [ ] Every command works without a prompt: inputs from flags, arguments or stdin.
+- [ ] `--dry-run` on every command with side effects.
+- [ ] `--format json` on every command; human-readable output by default.
+- [ ] Exit codes fixed and documented in one place: 0 success, 1 failure, 2 usage error, further codes listed in the docs.
+- [ ] Shell completions generated from the command definitions.
+- [ ] An integration test per command in the crate's `tests/`.
+- [ ] The application binary (`opts`, `crates/opts-game`) is a thin wrapper that hands its arguments to `opts-cli`.
+
+### Story L: `opts-logging` (template crate 2)
+
+- [ ] Levels trace, debug, info, warn, error; a disabled level costs no formatting and no allocation (check with a test that measures allocations or a benchmark).
+- [ ] Structured events: a message plus typed key-value fields; human format and JSON lines, chosen by configuration.
+- [ ] Sinks: console (stderr by default, colour only on a terminal) and files; files roll by size or time and keep a configurable number of old files.
+- [ ] Scopes: minimum level and sinks for the application, a crate, a module or one source file; the most specific match wins; matching on `module_path!()` and `file!()`.
+- [ ] Spans carry context (command ID or request ID) into every event inside them.
+- [ ] Writes never block the caller: a bounded queue to a background writer, and a documented drop policy for a full queue.
+- [ ] Sensitive fields redacted before any sink.
+- [ ] Configuration is plain data, loaded from a file, environment variables and `opts-cli` flags, in that order of precedence.
+- [ ] Panics and errors from `opts-debugging` are logged through this crate.
+
+### Story D: `opts-debugging` (template crate 3)
+
+- [ ] Crash reports: a panic hook records message, location, backtrace, version, command line, redacted configuration and the last log lines; writes a crash report file and logs the same content.
+- [ ] Invariants: macros that check conditions in debug builds, name the failed invariant, compile to nothing in release unless a feature enables them.
+- [ ] Timing: spans that record how long a named operation took and emit it as a log event.
+- [ ] Introspection: components register named, data-only snapshot providers; `cli debug dump` prints all of them as JSON.
+- [ ] Health checks: named checks returning pass or fail with a reason; `cli debug check` runs them all.
+- [ ] Debug-only helpers never reach a release build unless a documented feature flag turns them on.
+- [ ] The existing `opts-debugger` tools are kept working through the chosen D3 option (the frame and trace readers keep their tests).
+
+### Story W: workspace and documentation (all three crates)
+
+- [ ] Each crate is a workspace member in the root `Cargo.toml`; the package names follow the template (`opts-cli`, `opts-logging`, `opts-debugging`).
+- [ ] Every `.rs` file at most 150 lines and every function at most 80 (the existing structure ratchet, `docs/dev/structure-known.txt`); the current exceptions in `opts-cli` and `opts-logging` are removed as the crates are split.
+- [ ] Every item has a `///` comment; every crate has a page under `docs/src/`, and a `README.md` that says what it does, how to use it and what it does not do.
+- [ ] The `opts-cli` command list is documented in `docs/src/` and in its README, and both match the code (a test compares them).
+- [ ] `cargo test` passes in every crate, and `scripts/check.sh` (the workspace gate) passes.
+
+## 4. Acceptance
+
+1. D1, D2 and D3 are decided and recorded here, and the ADR for the dependency stack exists.
+2. The three crates exist as `opts-cli`, `opts-logging` and `opts-debugging` with the stories above checked off, each with its tests.
+3. `cargo test` passes in every crate, and the full workspace gate passes (test, clippy, rustdoc, roadmap audit, structure audit).
+4. The `opts-cli` command list in `docs/src/` and in its README matches the code.
+5. The template's rules are cited where they apply, so a reader can see which requirement each item satisfies.
+
+## 5. Out of scope
+
+- Changing the template itself. The template is read-only input for this epic.
+- The game's behaviour. Migrating existing game code to the new logging API is a follow-up, story by story, and each step keeps the game working.

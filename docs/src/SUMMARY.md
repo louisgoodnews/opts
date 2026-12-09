@@ -150,6 +150,8 @@
   - [M-0162: Overhead Line and Pantograph Input](roadmap/phase-17/M-0162.md)
   - [M-0163: Cabin Climate](roadmap/phase-17/M-0163.md)
   - [M-0164: Help Controls Table Complete](roadmap/phase-17/M-0164.md)
+- [Phase 19: Template Alignment (standard crates)](roadmap/phase-19/README.md)
+  - [M-0182: Standard Crates: cli, logging, debugging](roadmap/phase-19/M-0182.md)
 - [Phase 999: Refactoring Taskforce (continuous)](roadmap/phase-999/README.md)
   - [M-0125: Structure Audit Tool and Baseline](roadmap/phase-999/M-0125.md)
   - [M-0126: Refactoring Cycle Protocol and Release Gate](roadmap/phase-999/M-0126.md)
