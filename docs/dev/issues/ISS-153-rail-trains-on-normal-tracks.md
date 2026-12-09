@@ -35,9 +35,72 @@ Method: a scan of the Wuppertal2 `TTData`/`Chrono` timetables and tile files (sc
 ## Stories
 
 - [x] Story 1: the suspension track and its group are identified (see Findings). Not answered: whether OMSI keeps **unscheduled** rail AI to its group's track. No file of Wuppertal2 states it, and the `unsched_*` files are absent. The scheduled trips are the only evidence. Verified by: the note above and the write-up in `scheduled-traffic.md`.
-- [x] Story 2 (decision 0061, 2026-12-09, owner: yes): each rail spec takes only lanes of its own group's scheduled track; the named-fleet filter counts groups with track data. Option (a) is ruled out by the data (no rail rules). The owner's decision covers scheduled trips; that unscheduled rail AI follows its group's track is not verified. Verified by: [decision 0061](../../decisions/0061-iss153-rail-groups-on-their-own-track.md).
+- [x] Story 2 (decision 0061, 2026-12-09, owner: yes): each rail spec takes only lanes of its own group's scheduled track; on Wuppertal2 only, the named-fleet filter counts groups with track data (other maps unchanged; see the per-map check below). Option (a) is ruled out by the data (no rail rules). The owner's decision covers scheduled trips; that unscheduled rail AI follows its group's track is not verified. Verified by: [decision 0061](../../decisions/0061-iss153-rail-groups-on-their-own-track.md).
 - [~] Story 3 (committed as `d01e6ade`, pre-commit hook EXIT 0; the test `schwebebahn_spec_is_never_placed_on_an_ordinary_rail_lane` is in `tracks.rs`; on the parent commit it does not compile, because the function it tests does not exist yet, so the failure is a missing symbol, not an assertion; the full test gate is recorded in the commit follow-up): implement the decision in `crates/opts-world-load/src/rail/ai/spawn.rs` (and the lane data it needs), with a test that a Schwebebahn spec is never placed on an ordinary railroad lane of the same map. Verified by: the test fails on the parent commit and passes on the fix (BOARD DoD 10).
 - [ ] Story 4: check the other maps with rail AI specs (the same pattern may appear elsewhere). Verified by: a list in this issue.
+
+## Scope and per-map check (owner decision, 2026-12-09)
+
+The owner narrowed the change: only Wuppertal2 gets the new rule (a group with scheduled track data
+counts as the map's fleet, which restores the other rail groups there). Every other map keeps the
+parent's spawned set. The gate is the map folder name (`name_fleet` in
+`crates/opts-world-load/src/rail/ai/variants.rs`, `WorldLoadJob::map_folder_name`). A data rule was
+tried first: "own depot fleet has track data" is true on five other maps as well, so it did not select
+Wuppertal2 alone. The track restriction on placement applies to every map with track data; it does
+not change the spawned set.
+
+Check: `opts-scratch/work/iss153-rail/compare_parent_rule.py` (scratch, not committed) computes, per
+map, the rail specs kept by the parent rule and by the new rule from the same AI lists and timetables.
+Rail = `[type] 2` vehicle file with mass at least 1 t, or a `.zug` train file. Light vehicles are not
+trains. Result: 41 maps with rail specs; 40 identical; only Wuppertal2 differs.
+
+| Map | Parent kept rail specs | New rule kept | Difference |
+| :--- | ---: | ---: | :--- |
+| Aachen Linie 33 | 1 | 1 | none |
+| Ahlheim 5 | 12 | 12 | none |
+| Ahlheim_Laurenzbach Updated | 1 | 1 | none |
+| BRT Berlin | 21 | 21 | none |
+| Bad_Huegelsdorf_2020 | 5 | 5 | none |
+| Berlin-Spandau | 29 | 29 | none |
+| DBC_Map | 14 | 14 | none |
+| Dusseldorf | 10 | 10 | none |
+| Gladbeck | 2 | 2 | none |
+| Grundorf | 1 | 1 | none |
+| HB_2017_Bremen-Nord_FIKTIV | 2 | 2 | none |
+| HB_2026_Bremen-Nord | 2 | 2 | none |
+| HB_76_Bremen-Nord | 2 | 2 | none |
+| HafenCityHamburg | 8 | 8 | none |
+| Hamburg109 | 6 | 6 | none |
+| Hamburg109_2 | 6 | 6 | none |
+| HamburgLi20 | 8 | 8 | none |
+| Hohenkirchen - Herrenhof | 2 | 2 | none |
+| Koeln | 2 | 2 | none |
+| Lemmental_Neuenbreid | 11 | 11 | none |
+| Lucerne_Line_24_ | 1 | 1 | none |
+| Muenchen | 5 | 5 | none |
+| Oberstedt_2017 | 2 | 2 | none |
+| Palma | 6 | 6 | none |
+| Rheinhausen | 1 | 1 | none |
+| Ruhrau V2 | 6 | 6 | none |
+| Ruhrgebiet | 2 | 2 | none |
+| St-Servan | 3 | 3 | none |
+| Städtedreieck21 V2 | 2 | 2 | none |
+| TH_Wald | 10 | 10 | none |
+| Tram | 2 | 2 | none |
+| Vienna_2005_Line_24A | 4 | 4 | none |
+| Waldhofen | 2 | 2 | none |
+| Wien_1_2005_Linie_24A | 4 | 4 | none |
+| Wien_1_2006_Linie_24A | 4 | 4 | none |
+| Wien_2_2005_Linie_23A | 6 | 6 | none |
+| Wien_2_2006_Linie_23A | 6 | 6 | none |
+| Winsenburg | 5 | 5 | none |
+| Wuppertal2 | 1 | 6 | +5 (Wuppertal2 only, see below) |
+| Wuppertal_639 | 1 | 1 | none |
+| X10 Berlin | 15 | 15 | none |
+
+Wuppertal2 under the new rule: `SchwebebahnKI`, `X-Wagen S6`, `NWB Talent Doppelt`, `Doppelstock`,
+`ICE3`, `Kaiserwagen` are spawned; `Kohle` and `KesselGueter` (no track data) are not spawned, as in
+the parent. Limit of this check: the Python scan mirrors the Rust rule, it does not run the game.
 
 ## Out of scope
 

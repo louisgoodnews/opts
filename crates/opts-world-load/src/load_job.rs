@@ -223,3 +223,15 @@ impl Component for WorldLoadJob {
 }
 
 impl Resource for WorldLoadJob {}
+
+impl WorldLoadJob {
+    /// The folder name of the map being loaded (for example `Wuppertal2`), empty when unknown.
+    #[must_use]
+    pub fn map_folder_name(&self) -> &str {
+        self.config
+            .map_dir
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("")
+    }
+}

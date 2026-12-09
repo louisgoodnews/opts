@@ -53,9 +53,10 @@ pub fn load_rail_variants(
         } else {
             pool.rail_files.insert(vehicle.to_ascii_lowercase());
             let set = tracks.get(&group.to_ascii_lowercase()).cloned();
-            trains.push((own || set.is_some(), set, spec));
+            trains.push((own, set, spec));
         }
     }
+    let trains = name_fleet(job.map_folder_name(), trains);
     store_trains(&mut pool, trains);
     tracing::info!(
         trains = pool.specs.len(),
@@ -109,6 +110,26 @@ fn candidates(lists: &opts_core::formats::map::AiLists) -> Vec<(bool, &str, &str
         );
     }
     out
+}
+
+/// Marks the map's own fleet (`own`, as before ISS-153). Decision 0061 (owner, narrowed): only
+/// Wuppertal2 gets the new rule, where a group with scheduled track data also counts as the map's
+/// fleet. Every other map keeps the parent's marks, so its spawned set does not change. The gate is
+/// the map folder name, an explicit scope rather than a data rule; a data rule that selects
+/// Wuppertal2 alone was not found (five other maps have an own fleet with track data).
+fn name_fleet(
+    map: &str,
+    trains: Vec<(bool, TrackSet, TrainSpec)>,
+) -> Vec<(bool, TrackSet, TrainSpec)> {
+    let fleet_tracked = map.eq_ignore_ascii_case("Wuppertal2")
+        && trains.iter().any(|(own, set, _)| *own && set.is_some());
+    trains
+        .into_iter()
+        .map(|(own, set, spec)| {
+            let named = own || (fleet_tracked && set.is_some());
+            (named, set, spec)
+        })
+        .collect()
 }
 
 /// Keeps the named fleet when the map names one, and stores the specs with their track sets.
