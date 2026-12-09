@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-09; found in the Wuppertal2 map with the owner's screenshot; no fix yet |
+| **Status** | open, 2026-12-09; found in the Wuppertal2 map with the owner's screenshot; Story 1 answered (scheduled trips), Story 2 waits for the owner's decision; no fix yet |
 
 ## Problem
 
@@ -22,10 +22,20 @@ On the Wuppertal2 map the Schwebebahn (`SCH_front`, the suspension railway) is s
 - `crates/opts-world-load/src/rail/ai/` builds the pool of rail specs and the rail network; the lanes carry no group.
 - `docs/src/architecture/ai-traffic.md` describes the `[rule]` entries per path that restrict vehicle types (`bus`, `trucks`, `no_cars`). These rules are applied to road lanes. The rail spawner does not apply them.
 
+## Findings (2026-12-09, session on `agent/iss153-rail-trains`)
+
+Method: a scan of the Wuppertal2 `TTData`/`Chrono` timetables and tile files (scratch only, no game code, no script text kept). The write-up is in [scheduled-traffic.md](../../src/architecture/scheduled-traffic.md#which-track-each-rail-group-uses-wuppertal2-iss-153).
+
+- **Which track is the suspension track.** The `.sli` profile `Splines\ADDON_Wuppertal\WUP_Schiene.sli` is the Schwebebahn's track: all 721 track entries of its two scheduled trips (`TTData\60_Vohwinkel.ttr`, `TTData\60_Oberbarmen.ttr`) are `WUP_Schiene` splines. The vehicle group is `SchwebebahnKI` (`[newtour]` line 2, `TTData\60 Schwebebahn.ttl`). The other rail profiles on the map (`Ruede\rail_wood_S49.sli`, 631 records, and `rail_concrete_01.sli`, 16) carry no entry of any Schwebebahn trip. The group `Kaiserwagen` uses the same track; the ordinary groups `ICE3`, `Doppelstock`, `NWB Talent Doppelt`, `X-Wagen S6` use only `rail_wood_S49`.
+- **Rules.** No spline-owned `[rule]` lies on a rail path, and every `trafficdensity` flag is `0`. Option (a) below has nothing to apply to.
+- **Path type.** The suspension track's `[path]` has type `2`, the same as an ordinary track. The type does not identify the surface.
+- **Spawn pool, read from the code (not run).** `load_rail_variants` keeps depot vehicles (`own`) and drops the other rail groups when any depot rail vehicle exists (`any_own`). On Wuppertal2 this leaves `SCH_front` as the only unscheduled train spec, so the `ICE3` and other `[aigroup_2]` trains are never spawned unscheduled. This needs checking in a log run before the decision.
+- **Lanes carry no profile.** `FootLane` (`crates/opts-sim-pedestrian/src/pedestrian/lane/model.rs`) has no source name, so the spawner cannot tell a Schwebebahn lane from a railroad lane today.
+
 ## Stories
 
-- [ ] Story 1: find which rail paths belong to the suspension track on Wuppertal2, and which `[rule]` or group marks them. Record the finding in prose with file and line references (ADR-0002: no script text in the repository). Verified by: a note in this issue.
-- [ ] Story 2: decide how the rail spawner chooses lanes per spec. Options: (a) apply the path `[rule]` flags to rail lanes when spawning; (b) restrict each rail spec to the lanes of its own group. Verified by: a decision in `docs/decisions/`.
+- [x] Story 1: the suspension track and its group are identified (see Findings). Not answered: whether OMSI keeps **unscheduled** rail AI to its group's track. No file of Wuppertal2 states it, and the `unsched_*` files are absent. The scheduled trips are the only evidence. Verified by: the note above and the write-up in `scheduled-traffic.md`.
+- [ ] Story 2: decide how the rail spawner chooses lanes per spec. Option (a) is ruled out by the data (no rail rules). Option (b) needs the owner to accept that unscheduled rail AI follows its group's scheduled track, which is not verified. The decision is open for the owner; no decision record exists yet. Verified by: a decision in `docs/decisions/`.
 - [ ] Story 3: implement the decision in `crates/opts-world-load/src/rail/ai/spawn.rs` (and the lane data it needs), with a test that a Schwebebahn spec is never placed on an ordinary railroad lane of the same map. Verified by: the test fails on the parent commit and passes on the fix (BOARD DoD 10).
 - [ ] Story 4: check the other maps with rail AI specs (the same pattern may appear elsewhere). Verified by: a list in this issue.
 
