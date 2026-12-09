@@ -93,6 +93,23 @@ arrived at its stop 14 s after the timetable.
 
 Every unit of a scheduled train or tram that has scripts runs them the way a bus does (`step_rail_scripts`): doors by `AI_Scheduled_AtStation`, the run's line to the display. The BR 425/426 scripts have no door animation, so those trains' doors stay shut; nothing else in the installed content was seen with doors.
 
+### Which track each rail group uses (Wuppertal2, ISS-153)
+
+Measured on the map's own files of Wuppertal2 (2026-12-09; a scan of `TTData` and `Chrono`, no game code). The chain: a `[newtour]` names its vehicle group on line 2 ([timetables](../formats/map/timetables.md)); its `[addtrip]` entries name `.ttp` trips; the trip's `[trip]` block names the `.ttr` track; each `[track_entry]` ID is the ID code of a tile `[spline]`, and that spline's `.sli` profile gives its surface.
+
+| Vehicle group (`[newtour]` line 2) | Profile of every track entry | Trips |
+| :--- | :--- | :--- |
+| `SchwebebahnKI` (suspension railway, depot `Wuppertal`) | `ADDON_Wuppertal\WUP_Schiene.sli` (721 entries) | `60_Vohwinkel`, `60_Oberbarmen` |
+| `Kaiserwagen` | `ADDON_Wuppertal\WUP_Schiene.sli` (721 entries) | 2 trips |
+| `ICE3`, `Doppelstock`, `NWB Talent Doppelt`, `X-Wagen S6` | `Ruede\rail_wood_S49.sli` (every matched entry of their trips) | 4 to 5 trips each |
+| `WSW Solo`, `WSW Gelenk`, `VER Solo`, `Schienenersatzverkehr` | road profiles (buses) | 2 to 35 trips each |
+
+* The map has three profiles with `[path]` type `2` (rail): `WUP_Schiene.sli` on 734 spline records, `rail_wood_S49.sli` on 631 and `rail_concrete_01.sli` on 16. Every `WUP_Schiene` record is a rail path; 719 of the 734 are track entries of the Schwebebahn trips, and no ordinary-railroad spline is used by them.
+* One of the 372 entries of `60_Oberbarmen.ttr` matches no spline of the loaded tiles; the other entries match, apart from the chrono overlays, which are not scanned.
+* No spline-owned `[rule]` of the tiles sits on a rail path: the rules on splines are on road paths (`trafficdensity`, `speedlimit`, `priority`, `trucks`, ...), and every `trafficdensity` flag is `0`. Rules therefore give no per-group restriction for rail. Rules owned by scenery objects were not classified.
+* A `[path]` type `2` does not name a surface or a group: the suspension track's `.sli` has the same type as an ordinary track.
+* **Not established:** whether OMSI keeps *unscheduled* rail AI (the `[aigroup_2]` groups of `ailists.cfg` with `trains\*.zug` files, and the `SchwebebahnKI` depot vehicle) to the tracks of its own group. Wuppertal2 has no `unsched_*` files, and no file states such a restriction. The scheduled trips are the only evidence.
+
 ## Scripts of scheduled road vehicles
 
 An unscheduled AI vehicle is a table of animation variables. A scheduled road vehicle gets its

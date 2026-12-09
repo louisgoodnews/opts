@@ -82,7 +82,14 @@ fn try_spawn(
         pool.rng = rng;
         return;
     };
-    let pick = (next_rand(&mut rng) * pool.specs.len() as f32) as usize % pool.specs.len();
+    // Only the specs whose own track holds this lane may take it (ISS-153).
+    let source = net.lane(lane).map_or(0, |l| l.source);
+    let fit = fitting_specs(&pool.track_ids, pool.specs.len(), source);
+    if fit.is_empty() {
+        pool.rng = rng;
+        return;
+    }
+    let pick = fit[(next_rand(&mut rng) * fit.len() as f32) as usize % fit.len()];
     let dir = match net.lane(lane).map(|l| l.travel) {
         Some(Travel::Reverse) => -1,
         Some(Travel::Both) if next_rand(&mut rng) < 0.5 => -1,
