@@ -61,7 +61,7 @@ Legend: ✅ planned for the phase, 👁 read-only view, ⛔ out of scope. Phases
 1. **Start:** `opts-game --editor` or *Editor* in the main menu. A project dialog offers *Open project*, *New project from an installed map/vehicle* (edit a copy) and *New empty project*.
 2. **Work:** the workspace ([UI specification](workspace-ui.md)) shows a 3D viewport with the content in game quality, an outliner, an inspector, an asset browser and a validation panel. Every file can also be opened in a *source view* (text with syntax highlighting, completion and the original/edited diff).
 3. **Test:** *Play from here* starts a normal game session at the cursor (map, vehicle, time) in a second window or a second scene while the editor keeps running; saved changes are hot-reloaded ([ADR-0007](../adr/0007-hot-reload.md)).
-4. **Ship:** *Export package* writes a folder or zip that mirrors the OMSI directory layout, with a manifest listing dependencies, credits and licence ([workflow](workflow-and-packaging.md)).
+4. **Ship:** *Export package* writes a folder or zip of the project's native content, with a manifest listing dependencies, credits and licence ([workflow](workflow-and-packaging.md)).
 
 ## 5. Document map
 
@@ -81,6 +81,6 @@ Legend: ✅ planned for the phase, 👁 read-only view, ⛔ out of scope. Phases
 ## 6. Protected content and clean-room rules
 
 * **Clean room.** Format knowledge comes from the published specifications in this book and from black-box measurement ([ADR-0002](../adr/0002-clean-room-policy.md)). The editor must not be built by disassembling OMSI or its plug-ins.
-* **Scrambled meshes** (`.o3d` with a header key, about 10 % of all meshes) are an author's deliberate protection. OPTS can reconstruct most of them for *display* ([`o3d.md`](../formats/binary/o3d.md), Addenda 5–9), but the editor treats them as **read-only**: they cannot be edited, re-saved, merged into another mesh or exported to a new file. A creator who needs such a model must use their own source. New meshes are always written *plain* (`0xFFFF_FFFF` key).
+* **Scrambled meshes** (`.o3d` with a header key, about 10 % of all meshes) are an author's deliberate protection. OPTS can reconstruct most of them for *display* ([`o3d.md`](../formats/binary/o3d.md), Addenda 5–9), but the editor treats them as **read-only**: they cannot be edited, re-saved, merged into another mesh or exported to a new file. A creator who needs such a model must use their own source. OPTS' own meshes use the native mesh format.
 * **Third-party content.** Copying an object into a project copies a file reference by default (a dependency in the manifest), not the file. Embedding third-party files into an exported package requires an explicit confirmation that the user holds the right to redistribute them; the editor records the confirmation and the original credits in the package manifest.
-* **The OMSI installation is never modified** except by the explicit *Install into OMSI* action, which shows every file it will write or overwrite and keeps backups.
+* **The OMSI installation is never modified, and the editor never writes OMSI files.** Projects keep their content in OPTS' own content directories; *Add to OPTS content* is the explicit action that places a package there, and it shows every file it will write or overwrite and keeps backups ([ADR-0059](../adr/0059-native-formats-read-only-omsi.md)).
