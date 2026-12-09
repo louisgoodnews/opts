@@ -85,5 +85,6 @@ file stays, with its status updated and a link to the new one).
 | [0058](0058-iss152-d4-standard-crate-dependencies.md) | 2026-12-09 | ISS-152 D4: keep tracing and std-only debugging, add clap_complete (1 new crate) | accepted |
 | [0059](0059-template-alignment-decisions.md) | 2026-12-09 | Five decisions for aligning OPTS with the template project (D1 to D5) | accepted |
 | [0061](0061-iss153-rail-groups-on-their-own-track.md) | 2026-12-09 | ISS-153: a rail AI vehicle runs only on the track of its own group (owner decision; unscheduled AI not verified) | decided |
+| [0063](0063-editor-element-ids.md) | 2026-12-09 | Editor element IDs: UUIDs for new splines, integer IDs for OMSI codes (1 to i64::MAX), one ID space, next free ID stored in the manifest | decided |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.
