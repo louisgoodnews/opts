@@ -11,17 +11,17 @@
 
 OPTS reads the content of an OMSI 2 installation and plays it. The **editor mode** turns the same application into a tool that lets a user
 
-* **edit existing OMSI content** — move an object, repair a spline connection, fix a timetable, change a vehicle's mass or livery list, correct a missing texture reference — and
-* **create new OMSI content** — maps, spline profiles, scenery objects, vehicles, characters, routes, timetables, AI traffic and traffic rules, depots and bus stops, repaints, ticket packs, scenarios —
+* **edit content** — imported OMSI content or the project's own content: move an object, repair a spline connection, fix a timetable, change a vehicle's mass or livery list, correct a missing texture reference — and
+* **create new content** — maps, spline profiles, scenery objects, vehicles, characters, routes, timetables, AI traffic and traffic rules, depots and bus stops, repaints, ticket packs, scenarios —
 
-with the result written as ordinary OMSI files that **OMSI 2 itself and OPTS both load**. The editor never needs OMSI's own editor and never modifies the OMSI installation unless the user explicitly asks it to install a finished package.
+with the result stored as **OPTS-native files** in the project's content directory, which the game loads. OPTS never writes an OMSI file ([ADR-0059](../adr/0059-native-formats-read-only-omsi.md)), and the editor never modifies the OMSI installation. The editor never needs OMSI's own editor.
 
 ## 2. Principles
 
 | # | Principle | Consequence |
 | :--- | :--- | :--- |
-| P1 | **Non-destructive.** The OMSI installation is read-only input. | Projects write into an *overlay* folder; installing into OMSI is an explicit, previewed, reversible action ([workflow](workflow-and-packaging.md)). |
-| P2 | **Lossless round trip.** Opening and saving must not change what the user did not touch. | Text files keep order, comments, unknown keywords, encoding and line endings; only edited blocks are rewritten ([files and fidelity](files-and-fidelity.md)). |
+| P1 | **Non-destructive.** The OMSI installation is read-only input. | Imports read OMSI files; projects write OPTS-native files into their own content directories. There is no action that writes into OMSI ([workflow](workflow-and-packaging.md)). |
+| P2 | **Lossless round trip.** Opening and saving must not change what the user did not touch. | Native text files keep order, comments and `Raw` fields, and use UTF-8 with LF; only edited elements are rewritten ([files and fidelity](files-and-fidelity.md)). |
 | P3 | **What you see is what the game plays.** | The editor viewport is the game renderer (`opts-bevy`) with the same loaders, so a defect in the editor is a defect in the game and vice versa. |
 | P4 | **One source of format knowledge.** | A schema registry derived from the format specifications drives property panels, validation, text completion and writers; a test fails when a documented keyword has no schema entry. |
 | P5 | **Validate early, explain precisely.** | Every edit is checked incrementally; messages name file, block, line and the specification page ([validation](validation.md)). |
@@ -41,7 +41,7 @@ Legend: ✅ planned for the phase, 👁 read-only view, ⛔ out of scope. Phases
 | Chrono variants (dated overlays) | `Chrono/…` | ✅ | ✅ | ✅ | E5 |
 | Spline profiles (roads, rails, fences) | `.sli` | ✅ | ✅ | ✅ | E3 |
 | Scenery objects, trees, signs, junction objects, parking markers | `.sco` | ✅ | ✅ | ✅ | E3 |
-| Meshes | `.o3d`, `.x` | ✅ | 👁 | ✅ (import, plain `.o3d`) | E3 |
+| Meshes | `.o3d`, `.x` | ✅ | 👁 | ✅ (import; native mesh format) | E3 |
 | Textures, texture properties, fonts | `.dds/.tga/.bmp`, `.cfg`, `.oft` | ✅ | ✅ | ✅ | E3 |
 | Vehicles: manifest, model, paths, cabin, sounds | `.bus`, `.ovh`, `model.cfg`, `paths.cfg`, `passengercabin.cfg`, `sound.cfg` | ✅ | ✅ | ✅ | E4 |
 | Vehicle scripts and variable lists | `.osc`, `.txt`, `.cfg` | ✅ | ✅ (with compiler diagnostics) | ✅ | E4 |

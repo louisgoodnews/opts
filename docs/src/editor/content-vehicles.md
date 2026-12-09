@@ -6,6 +6,8 @@
 | **Formats** | [`.bus`/`.ovh`](../formats/text/vehicles/bus.md), [`model.cfg`](../formats/text/vehicles/model_cfg.md), [`paths.cfg`](../formats/text/vehicles/paths_cfg.md), [`passengercabin.cfg`](../formats/text/vehicles/passengercabin_cfg.md), [`sound.cfg`](../formats/text/vehicles/sound_cfg.md), [scripts](../formats/text/vehicles/osc.md), [`.cti`](../formats/text/repaints.md), [`.hum`](../formats/text/humans.md) |
 | **Phase** | E4 |
 
+> **Native layout ([ADR-0059](../adr/0059-native-formats-read-only-omsi.md), [ADR-0060](../adr/0060-editor-implementation-decisions.md)).** The OMSI files in the table above are **import sources**: the importer reads them, and OPTS never writes them. A vehicle's native documents are TOML, and its schema is the single `VehicleProfile` of [M-0136](../roadmap/phase-14/M-0136.md) (ADR-0060 §3), which this page extends and does not replace. The native form of meshes, textures, repaint entries and sound is ❓ open (see [assets](content-assets.md)).
+
 ## 1. Vehicle project layout
 
 A vehicle is a folder `vehicles/<Name>/` in the project's native content, with its own native documents. An imported OMSI vehicle (`Vehicles/<Name>/`) is read through the importer:
@@ -17,11 +19,11 @@ Texture/…   Script/…   Sound/…   Model/paths_*.cfg   Model/passengercabin_
 <Depot>.hof ... (only when the vehicle ships its own depot files)
 ```
 
-*New vehicle* offers **Bus**, **Articulated bus** (main + trailer `.bus` linked by `[couple_back]`/coupling points), **Rigid truck**, **Tram/rail vehicle**, **Car** (`.ovh` for AI plus a parked `.sco`, §6) and **Trailer**; each template starts from the minimal files that load and are valid, not from copied third-party content.
+*New vehicle* offers **Bus**, **Articulated bus** (main + trailer `.bus` linked by `[couple_back]`/coupling points), **Rigid truck**, **Tram/rail vehicle**, **Car** (`.ovh` for AI plus a parked `.sco`, §6) and **Trailer**; each template starts from the minimal native documents that are valid and load, not from copied third-party content.
 
 ## 2. The vehicle manifest (`.bus`)
 
-The *Vehicle* inspector groups the documented keywords:
+The *Vehicle* inspector groups the fields of the documented `.bus` keywords. The keyword column names the import source; the native field names follow `VehicleProfile`:
 
 | Group | Keywords | Editor support |
 | :--- | :--- | :--- |
@@ -53,15 +55,15 @@ The **Variables** panel lists every script variable the model, the `[newanim]` b
 
 ## 5. Repaints
 
-* **Colour schemes.** The `[CTC]` blocks (name, texture folder, default index) and `[CTCTexture]` slots of the model are listed; the folder's `.cti` files define the repaints (`[item]` per slot, `[setvar]` equipment options).
+* **Colour schemes.** The `[CTC]` blocks (name, texture folder, default index) and `[CTCTexture]` slots of the model are listed; the imported `.cti` files define the repaints (`[item]` per slot, `[setvar]` equipment options).
 * **Livery editor.** Choose a slot, a texture, a name; items with the same name form one repaint. The panel previews the vehicle with each repaint and shows the `[setvar]` effects (e.g. `vis_wimpel_invisible`). The default repaint in `[friendlyname]` must exist or the validator warns.
-* **Repaint kit.** From the template set (`.rpc`: Basic, Alpha, Mask, Add, Multiply bitmaps) the editor composes the final texture from user layers and writes `.dds` and the `.cti` entry in one step ([assets](content-assets.md#2-textures-and-materials)).
+* **Repaint kit.** From the template set (`.rpc`: Basic, Alpha, Mask, Add, Multiply bitmaps) the editor composes the final texture from user layers and writes the native texture and the repaint entry in one step ([assets](content-assets.md#2-textures-and-materials)). The native repaint form is ❓ open.
 * **Ads and destination boards** use further `[CTC]` categories (not named `Colorscheme`); they are edited the same way and listed separately.
 
 ## 6. Cars and AI vehicles
 
 * **`.ovh`** files share the `.bus` grammar ([`misc-types`](../formats/text/misc-types.md)); the editor creates the AI variant from the player vehicle (drops the cockpit, keeps physical properties, LOD-reduced meshes `_AI.cfg`).
-* **Parked cars** are a `.sco` with `[model]` pointing to a vehicle-style `model_parked.cfg` (plain body at `[LOD] 0`), listed in the map's `parklist_p.txt` ([lists](../formats/map/lists.md)); the *Car* template writes all three.
+* **Parked cars** are a `.sco` with `[model]` pointing to a vehicle-style `model_parked.cfg` (plain body at `[LOD] 0`), listed in the map's `parklist_p.txt` ([lists](../formats/map/lists.md)); the *Car* template creates all three native documents.
 * **Registration plates** and colours: `.org`/`[registration]`, `[CTC]` colour schemes.
 
 ## 7. Characters (`.hum`)

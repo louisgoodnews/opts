@@ -9,30 +9,39 @@
 
 ```mermaid
 graph TD
-    core["opts-core (L1)<br/>parsers + new: writers, lossless text layer"]
-    edit["opts-edit (L2, pure)<br/>documents · commands · undo · schema · validation · project/overlay"]
+    model["opts-model (L1)<br/>native content types · TOML and SQLite forms"]
+    omsi["opts-omsi (L1)<br/>OMSI readers, import syntax layer (read only)"]
+    imp["opts-importer (L1)<br/>OMSI to native import"]
+    edit["opts-edit (L2, pure)<br/>documents · commands · undo · schema · validation · project"]
     sim["opts-sim (L2)<br/>script compiler · physics · pedestrians"]
     bevy["opts-bevy (L2)<br/>loaders · materials · scene spawning"]
     gui["opts-gui (L2)<br/>Material Design 3 widgets"]
-    editor["opts-editor (L3 library)<br/>Bevy plugin: viewport tools · panels · gizmos · sync"]
-    game["opts-game (L3 binary)<br/>AppState::Editor"]
+    game["opts-game (L3 binary)<br/>AppState::Editor · viewport · panels · gizmos · sync"]
     tools["opts-tools (L3 binary)<br/>opts validate · pack · convert"]
-    core --> edit
+    omsi --> imp
+    model --> imp
+    model --> edit
+    imp --> edit
     sim --> edit
-    edit --> editor
-    bevy --> editor
-    gui --> editor
-    editor --> game
+    edit --> game
+    bevy --> game
+    gui --> game
     edit --> tools
 ```
 
 | Crate | New / changed | Responsibility | Must not |
 | :--- | :--- | :--- | :--- |
-| `opts-core` | changed | Adds `write`/`to_bytes` for every format that is editable, and the **lossless text layer** (§3). Stays free of Bevy and file I/O. | touch the filesystem |
-| `opts-edit` | **new**, pure | Project model and native content file system, documents, the command/undo system, the schema registry, the validation engine, the package builder. Deterministic and headless-testable. | depend on Bevy |
-| `opts-editor` | **new** | Everything interactive: viewport tools (select, move, draw spline, paint terrain …), gizmos, panels, the sync between documents and the Bevy scene. | contain format knowledge (asks `opts-edit`) |
-| `opts-game` | changed | `AppState::Editor`, the *Editor* menu entry, `--editor`, *Play from here*. | |
-| `opts-tools` | changed | Headless commands on the same engine: `opts validate`, `opts pack`, `opts fmt` (canonical rewrite), `opts diff` (semantic diff of two projects). | |
+| `opts-core` | facade, no code | Re-exports `opts-omsi` and `opts-l10n` at the old paths ([ADR-0060](../adr/0060-editor-implementation-decisions.md) §2). It gains no writers. | gain code |
+| `opts-model` | changed (L1) | The native content types and their TOML form (`serde`; `toml_edit` for comment-preserving edits) and SQLite form. The native writers of content documents live here. | know OMSI or depend on `opts-omsi` |
+| `opts-omsi` | unchanged in role | OMSI readers and the syntax layer that the import uses. Read only: it never writes an OMSI file ([ADR-0059](../adr/0059-native-formats-read-only-omsi.md)). | write OMSI files |
+| `opts-importer` | changed (L1) | Turns OMSI reader output into `opts-model` values; the only crate that knows both. Imports `.hof` files into the SQLite database (slice S9). | write OMSI files |
+| `opts-edit` | **new**, pure (L2) | Documents, the command bus with undo, the schema registry, the validation engine, the project model and the package builder. Deterministic and headless-testable. | depend on Bevy |
+| `opts-sim` | unchanged in role | Script compilation (diagnostics while editing) and physics previews. | depend on the editor |
+| `opts-bevy`, `opts-gui` | unchanged in role | The game's loaders and renderers (P3), and the widget library the editor panels use. | depend on the editor |
+| `opts-game` | changed (L3) | `AppState::Editor`, the *Editor* menu entry, `--editor`, *Play from here*, and the editor's Bevy code: viewport tools, gizmos, panels and the sync between documents and the scene. Bevy is allowed here ([CLAUDE.md](../../../CLAUDE.md) §9). | hold format knowledge beyond what `opts-edit` and `opts-model` provide |
+| `opts-tools` | changed (L3) | Headless commands on the same engine: `opts validate`, `opts pack`, `opts fmt` (canonical rewrite), `opts diff` (semantic diff of two projects). | |
+
+No `opts-editor` crate is created ([ADR-0060](../adr/0060-editor-implementation-decisions.md) §1). Its Bevy code lives in `opts-game`.
 
 `opts-sim` is used for script compilation (diagnostics while editing `.osc`) and physics previews; `opts-bevy` provides the exact loaders and renderers the game uses (P3).
 
@@ -58,17 +67,19 @@ Rules:
 * The typed model is the single source of truth while the editor runs. The Bevy scene is a *projection*: scene sync re-spawns only the entities of dirty elements (see §6).
 * Files are written only by *Save*, *autosave to the journal* and *Export*; there is no write-through on each edit.
 
-## 3. Documents and the lossless layer
+## 3. Documents, import and native formats
 
-A **document** is one file of the project (`tile_7_0.map`, `MAN_GN92_main.bus`, `Busstops.cfg`). Three layers:
+A **document** is one native file or one native table of a project. An OMSI file is never a document. The importer reads it once into native documents, and the import record keeps the source file, the keyword spelling found and the import warnings. The import record is read only.
 
-1. **Syntax layer** (text formats). `opts_core::text::Syntax` is the file as a list of *items*: keyword blocks `{ keyword, parameters, line range, trailing comment lines }` and *verbatim runs* (banner comments, prose, blank lines, text outside blocks). Together with the detected encoding (CP1252, UTF-8, UTF-16 LE/BE with BOM; the `global.cfg` of *Oberstedt 2* is UTF-16, [`global-cfg.md`](../formats/map/global-cfg.md)), end-of-line style and trailing-newline state. Printing an unmodified syntax tree reproduces the input **byte for byte**.
-2. **Typed layer.** The existing parsers (`SceneryObject`, `MapTile`, `BusManifest`, …) are extended to remember, per element, *which syntax items it came from* and to keep unmodelled fields (`raw_params`, unknown keywords) in the element. An edit changes the typed element; saving re-serialises **only the touched items** with the canonical formatter and splices them into the syntax tree.
-3. **Binary formats** (`.o3d`, `.map.terrain`, `.map.water`, `.map.LM.bmp`, `.map.prt`) have no verbatim runs; they are written from the typed model by dedicated writers with known layouts ([`o3d.md`](../formats/binary/o3d.md), [`tiles.md`](../formats/map/tiles.md)). Unknown chunks are kept (`unknown_chunks`).
+Three layers:
 
-**Canonical formatting.** New or modified blocks are written the way OMSI's own editor writes them: keyword line, one parameter per line, numbers with enough digits to round-trip (`f32` shortest representation; integers verbatim), CRLF if the file uses CRLF. Parameters whose meaning is unknown are written back unchanged.
+1. **Import layer (read only).** `opts-omsi` reads OMSI text, with the syntax layer that keeps keyword blocks, verbatim runs and the detected encoding (CP1252, UTF-8, UTF-16 LE/BE with BOM; the `global.cfg` of *Oberstedt 2* is UTF-16, [`global-cfg.md`](../formats/map/global-cfg.md)). The layer serves reading and provenance only. Nothing is written back to the file.
+2. **Typed layer.** `opts-model` holds the native types of each content kind, each with a schema version. Fields the specifications mark as open (❓) are kept as `Raw` and written back unchanged ([files and fidelity §6](files-and-fidelity.md#6-unknown-and-open-fields)). An edit changes the typed element; the element is the unit of change.
+3. **Native files.** The typed layer is written by `opts-model` in two forms: TOML through `serde`, for authored content and manifests, and SQLite through `rusqlite`, for bulk data (timetables, routes and the `.hof` data). The native binary formats (meshes, heightfields, light maps, textures, sound) are ❓ open; a binary cache is added only where a measured load time needs it ([ADR-0059](../adr/0059-native-formats-read-only-omsi.md) §3).
 
-**Opening cost.** A tile has 10–25 lines per object and tens of thousands of lines; documents are parsed lazily, per tile, on a background thread, and kept as `Arc` snapshots so the viewport and validation read without locks.
+**Canonical formatting.** Native TOML files are UTF-8 with LF line endings and a fixed order of tables and keys (the schema's order). Numbers are written in their shortest round-trip form. A native document that is opened and saved unchanged keeps its bytes: `toml_edit` keeps the document tree, so an edit rewrites the tables it changed and leaves the rest unchanged (rules R1 and R2 of [files and fidelity §5](files-and-fidelity.md#5-round-trip-guarantee-and-how-it-is-tested)). OMSI files are not round-tripped, because they are not written.
+
+**Opening cost.** An imported OMSI tile is large (10–25 lines per object, tens of thousands of lines). The importer runs on a background thread. Documents are parsed lazily, per tile, and kept as `Arc` snapshots so the viewport and validation read without locks. Native tiles are read the same way.
 
 ## 4. Commands, undo, journal
 
@@ -124,7 +135,7 @@ Picking uses a CPU BVH over element bounds (objects: transformed mesh bounds; sp
 * **Tools** implement `EditorTool` (activate, pointer events, preview, commit as commands) and register in the tool palette.
 * **Inspectors** are generated from the schema; special widgets (profile cross-section canvas, timetable grid, colour scheme chooser) register for a keyword or a content type.
 * **Generators** (`opts-edit::generate`) create content from parameters: a junction from arm angles, a parking row, a bus stop with its objects and `Busstops.cfg` entry, an AI list from a depot description. The map generator research of M-0038 plugs in here.
-* **Importers/exporters:** glTF/OBJ meshes → plain `.o3d`; heightmap images → terrain; CSV ⇄ timetables; OpenStreetMap extracts → spline layouts (later, optional).
+* **Importers/exporters:** glTF/OBJ meshes → native meshes; heightmap images → terrain; CSV ⇄ timetables; OpenStreetMap extracts → spline layouts (later, optional).
 * **Control protocol.** `editor.*` methods (open, select, run command, save, validate, screenshot) make every editor action scriptable and testable ([ADR-0006](../adr/0006-control-protocol.md)).
 
 ## 9. Testing strategy
@@ -132,7 +143,7 @@ Picking uses a CPU BVH over element bounds (objects: transformed mesh bounds; sp
 | Level | Tests |
 | :--- | :--- |
 | Unit | each command: apply → revert restores the model; formatter golden tests; schema coverage test |
-| Round trip | **every file of the installed corpus**: `print(parse(bytes)) == bytes` for text formats; for binary writers `parse(write(parse(bytes)))` equals the first parse |
+| Round trip | **native documents**: an unedited native TOML file keeps its bytes (R1); an edit changes only its element (R2); native binary files satisfy `parse(write(parse(bytes)))` = first parse (R3). **Import**: for every installed OMSI file the importer handles, the native copy loads the same data as the OMSI reader (R4). OMSI files are never written, so they are not round-tripped |
 | Property | random command sequences with undo/redo keep the model valid and the validation clean |
 | Integration | headless editor session on a fixture map: place objects, draw splines, save, reload in the game loader, compare the scene (counts, bounding boxes, screenshots) |
-| Acceptance | a checklist run in real OMSI 2 for each new writer (the file loads, looks right) — manual, recorded in `docs/src/meta/` per release; no decompilation involved |
+| Acceptance | the native content loads and renders in OPTS; a checklist of the imported OMSI originals is compared with the native copy in OPTS. OMSI 2 is not used as a test oracle for writes, because OPTS writes no OMSI files |

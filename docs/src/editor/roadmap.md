@@ -6,7 +6,7 @@
 | **Milestone** | [M-0051](../roadmap/phase-6/M-0051.md) (phases below are its work packages; each becomes its own milestone when it starts) |
 | **Dependencies** | [M-0031…M-0033](../roadmap/phase-6/README.md) (modding layout, repaints, creator tooling), [M-0043](../roadmap/phase-5/M-0043.md) (control protocol, hot reload), [M-0046](../roadmap/phase-4/M-0046.md) (world loader extraction), [M-0047](../roadmap/phase-5/M-0047.md) (Bevy 0.20 — start the editor on it) |
 
-Order of work follows risk and reuse: first the engine that makes edits safe (lossless files, commands, validation), then the content types in order of value to creators and in order of how well the formats are specified today.
+Order of work follows risk and reuse: first the engine that makes edits safe (native files with round-trip tests, commands, validation), then the content types in order of value to creators and in order of how well the formats are specified today.
 
 ## E0 — Specification and preparation (this book)
 
@@ -38,22 +38,22 @@ Order of work follows risk and reuse: first the engine that makes edits safe (lo
 | Spline tool with snapping, connections, gradients, `[spline_h]`, terrain carve preview | chain-gradient invariant holds on drawn splines; no gaps > 5 cm |
 | Terrain brushes with seam handling, ground painting, light-map bake | seams validation clean; light map renders like OMSI-made ones within tolerance |
 | Rule tool, signal panel, entry points, manifest form, map overview | validation rules MAP-*, TRF-* implemented |
-| New map wizard | the new map loads in OPTS **and** OMSI 2 |
+| New map wizard | the new map loads in OPTS from its native content; the installation is unchanged (hash check) |
 
 ## E3 — Assets
 
-Mesh writer (plain `.o3d`) + glTF/OBJ import, texture pipeline (DDS writer with mips, TGA repair), material inspector, spline-profile editor, object wizard and generators (junction, crossing, bus stop), script editor with compiler diagnostics, font generator.
-*Acceptance:* an imported model becomes a `.sco` that OMSI and OPTS render identically (day/night, alpha modes); writer validated by re-parse and by OMSI; AST-*/SCO-*/SLI-* rules.
+Native mesh writer + glTF/OBJ import, texture pipeline (native texture format ❓ open, see [assets](content-assets.md)), material inspector, spline-profile editor, object wizard and generators (junction, crossing, bus stop), script editor with compiler diagnostics, font generator.
+*Acceptance:* an imported model becomes a native scenery object that renders in OPTS as the imported model does (day/night, alpha modes; compared by screenshot); the native writer passes R3 and the import passes R4; AST-*/SCO-*/SLI-* rules.
 
 ## E4 — Vehicles and characters
 
 Vehicle manifest editor, axle/coupling/camera gizmos, model.cfg tree, animation/variable preview, test rig, livery editor and repaint kit, AI/parked variants, character editor.
-*Acceptance:* a bus created from templates and an imported body drives in OPTS and loads in OMSI; repaints appear in the selection screen; VEH-*/HUM-* rules.
+*Acceptance:* a bus created from templates and an imported body drives in OPTS from its native documents; repaints appear in the selection screen; VEH-*/HUM-* rules.
 
 ## E5 — Transport content
 
 Depot editor, stop tool, trip/line/track editors, timeline and chrono editing, AI list/fleet editors, density curves, signal programs, calendars/money/tickets, scenarios.
-*Acceptance:* a small map with two lines and a timetable runs scheduled AI buses in OPTS (once the AI traffic work lands) and in OMSI; TT-* rules.
+*Acceptance:* a small map with two lines and a native timetable runs scheduled AI buses in OPTS (once the AI traffic work lands); TT-* rules.
 
 ## E6 — Packaging, collaboration, polish
 
