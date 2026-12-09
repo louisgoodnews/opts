@@ -20,6 +20,9 @@ pub struct RailAiPool {
     pub(in super::super) group_vehicles: std::collections::HashMap<String, Vec<String>>,
     /// The vehicle files (lower case) that are rail vehicles.
     pub(in super::super) rail_files: std::collections::HashSet<String>,
+    /// The track elements each spec may use, aligned with `specs`; `None` is no restriction
+    /// (ISS-153, see [`super::tracks`]).
+    pub(in super::super) track_ids: Vec<Option<std::sync::Arc<std::collections::HashSet<u64>>>>,
 }
 
 impl Component for RailAiPool {

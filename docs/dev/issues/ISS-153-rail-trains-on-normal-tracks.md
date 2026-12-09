@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-09; found in the Wuppertal2 map with the owner's screenshot; Story 1 answered (scheduled trips), Story 2 waits for the owner's decision; no fix yet |
+| **Status** | open, 2026-12-09; found in the Wuppertal2 map with the owner's screenshot; Story 1 answered (scheduled trips); Story 2 decided by the owner ([decision 0058](../../decisions/0058-iss153-rail-groups-on-their-own-track.md)); Story 3 implemented, log run of unscheduled AI pending |
 
 ## Problem
 
@@ -35,8 +35,8 @@ Method: a scan of the Wuppertal2 `TTData`/`Chrono` timetables and tile files (sc
 ## Stories
 
 - [x] Story 1: the suspension track and its group are identified (see Findings). Not answered: whether OMSI keeps **unscheduled** rail AI to its group's track. No file of Wuppertal2 states it, and the `unsched_*` files are absent. The scheduled trips are the only evidence. Verified by: the note above and the write-up in `scheduled-traffic.md`.
-- [ ] Story 2: decide how the rail spawner chooses lanes per spec. Option (a) is ruled out by the data (no rail rules). Option (b) needs the owner to accept that unscheduled rail AI follows its group's scheduled track, which is not verified. The decision is open for the owner; no decision record exists yet. Verified by: a decision in `docs/decisions/`.
-- [ ] Story 3: implement the decision in `crates/opts-world-load/src/rail/ai/spawn.rs` (and the lane data it needs), with a test that a Schwebebahn spec is never placed on an ordinary railroad lane of the same map. Verified by: the test fails on the parent commit and passes on the fix (BOARD DoD 10).
+- [x] Story 2 (decision 0058, 2026-12-09): each rail spec takes only lanes of its own group's scheduled track; the named-fleet filter counts groups with track data. Verified by: the decision record. Option (a) is ruled out by the data (no rail rules). Option (b) needs the owner to accept that unscheduled rail AI follows its group's scheduled track, which is not verified. The decision is open for the owner; no decision record exists yet. Verified by: a decision in `docs/decisions/`.
+- [~] Story 3 (implemented, uncommitted at this writing; full gate `cargo test --workspace --all-features --no-fail-fast` EXIT 0 on the worktree; the test `schwebebahn_spec_is_never_placed_on_an_ordinary_rail_lane` passes; on the parent commit it does not compile, because the function it tests does not exist yet): implement the decision in `crates/opts-world-load/src/rail/ai/spawn.rs` (and the lane data it needs), with a test that a Schwebebahn spec is never placed on an ordinary railroad lane of the same map. Verified by: the test fails on the parent commit and passes on the fix (BOARD DoD 10).
 - [ ] Story 4: check the other maps with rail AI specs (the same pattern may appear elsewhere). Verified by: a list in this issue.
 
 ## Out of scope

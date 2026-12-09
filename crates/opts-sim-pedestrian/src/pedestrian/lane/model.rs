@@ -38,6 +38,9 @@ pub struct FootLane {
     pub width: f32,
     /// The rail points position this lane belongs to, if any.
     pub gate: Option<Gate>,
+    /// Identifier code of the map element (spline or object) the lane was built from; 0 when
+    /// the lane has none.
+    pub source: u64,
 }
 
 /// A lane that is passable only while rail points are in one position (`[switchdir]`).
@@ -67,6 +70,7 @@ impl FootLane {
             travel,
             width,
             gate: None,
+            source: 0,
         })
     }
 
@@ -74,6 +78,13 @@ impl FootLane {
     #[must_use]
     pub fn with_gate(mut self, gate: Gate) -> Self {
         self.gate = Some(gate);
+        self
+    }
+
+    /// The same lane, tagged with the identifier code of the element it was built from.
+    #[must_use]
+    pub fn with_source(mut self, source: u64) -> Self {
+        self.source = source;
         self
     }
 
