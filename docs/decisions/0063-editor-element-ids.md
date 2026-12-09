@@ -14,7 +14,7 @@ The native TOML format must store element IDs. OMSI id codes are unsigned 64-bit
 ## Decision
 
 1. **Integer IDs** (imported objects and imported splines, OMSI codes) are TOML integers in the range 1 to `i64::MAX`. Rust keeps `u64`, and the range is checked on read and write, returning an error and never panicking. The round-trip test of `u64::MAX` becomes a rejection test.
-2. **New native splines** get a **UUID** as their persistent ID. Imported splines keep their OMSI integer ID.
+2. **New native splines** get a **UUID version 7** (RFC 9562, time-ordered) as their persistent ID. Imported splines keep their OMSI integer ID.
 3. **One unique ID space.** OMSI integer IDs and native UUIDs are checked together by the *Duplicate IDs* rule.
 4. **The next free ID is stored in the native manifest.** It is not derived as max+1 at load.
 
@@ -22,7 +22,7 @@ The native TOML format must store element IDs. OMSI id codes are unsigned 64-bit
 
 - Native files cannot be read by a tool that only accepts OMSI integer IDs for splines. That is intended.
 - Two branches that create splines do not collide on merge, because UUIDs do not depend on a shared counter.
-- The writer and its test in `agent/editor-sprint1` change: the range check becomes the rule, and a UUID kind is added for splines once S5 starts.
+- The writer and its test in `agent/editor-sprint1` change: the range check becomes the rule, and a UUID v7 kind is added for splines once S5 starts. UUID v7 is time-ordered, so new IDs sort by creation time and do not depend on a shared counter.
 - Attachments name their spline by its ID, which is the UUID for native splines.
 
 ## Open

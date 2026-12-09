@@ -80,7 +80,7 @@ Ranked by value against effort and risk. All of them fit ADR-0059: they write na
 
 The native-layout questions from the 2026-12-09 research remain open. Recommended answers are given.
 
-1. Persistent map-wide spline IDs? **Decided (0063):** new native splines get a UUID; imported splines keep their OMSI integer ID; integer IDs are 1 to i64::MAX; one unique ID space; the next free ID is stored in the native manifest.
+1. Persistent map-wide spline IDs? **Decided (0063):** new native splines get a UUID version 7; imported splines keep their OMSI integer ID; integer IDs are 1 to i64::MAX; one unique ID space; the next free ID is stored in the native manifest.
 2. PNG light maps and ground masks, pending the channel and orientation checks? *Recommended: yes.*
 3. PNG textures decoded from installed textures, in a user's own project only (never in the repository or in pull requests)? *Recommended: yes.*
 4. WAV as the native sound format until a size budget exists? *Recommended: yes.*
