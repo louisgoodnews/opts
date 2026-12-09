@@ -6,7 +6,7 @@
 | **Severity** | feature (epic; no defect) |
 | **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md), Phase 19 (proposed 2026-12-09 by the project lead's request) |
 | **Template** | `local/agentic-starter-for-rust-main` (untracked in this repository; the template's own rules are in its `docs/prompts/standard-crates.md`, `docs/rules/principles.md` and `docs/rules/rust.md`) |
-| **Status** | proposed 2026-12-09; planning only, nothing implemented; the decisions in section 2 are open |
+| **Status** | proposed 2026-12-09; D1 to D3 decided 2026-12-09; D4 (dependency record) open; nothing implemented yet |
 
 ## 1. Request
 
@@ -29,13 +29,17 @@ OPTS already has crates with these names or close to them. The epic cannot start
 | `crates/opts-debugger` | 1,111 lines: a development toolkit that reads frame, timing and trace files and bundles a run for debugging (ISS-096). | `opts-debugging`: crash reports, invariants, timing spans, introspection snapshots, health checks, debug-only helpers behind a feature flag. | **D3**: the name. `opts-debugger` (existing, a dev tool) and `opts-debugging` (the template crate) are one letter apart. Recommended: keep `opts-debugger` as the file-reading tool and create `opts-debugging` as the runtime toolkit, or rename `opts-debugger` into `opts-debugging` and move its frame tools under the new crate. |
 | Decision record | ADR 0001 to 0057 exist. | Choosing a logging or debugging dependency is a decision; a research agent compares the options and the result is recorded in `docs/decisions/`. | **D4**: the ADR number is assigned when the record is written (next free: 0058). |
 
-D1 to D3 are owner decisions. Until they are made, the stories below are written for the recommended option and say so.
+**Decided by the owner, 2026-12-09:**
+
+- **D1: extend `opts-cli`.** The template's command groups are added to the existing crate; the control-protocol client stays as one group.
+- **D2: extend `opts-logging` in place.** The existing `tracing` stack is kept; the template's requirements are added to it.
+- **D3: keep `opts-debugger`, create `opts-debugging`.** `opts-debugger` stays the frame and trace tool (ISS-096). `opts-debugging` is the runtime toolkit of the template (crash reports, invariants, timing, introspection, health checks).
 
 ## 3. Stories
 
 ### Story E0: decisions (first, nothing else starts before it)
 
-- [ ] D1, D2 and D3 decided, each with a line in this issue (Decision section).
+- [x] D1, D2 and D3 decided 2026-12-09, each with a line in the Decision section above.
 - [ ] Research for the logging and debugging dependencies, compared against the current `tracing` stack; the result in `docs/decisions/` (D4). Verified by: the ADR exists and is linked from this issue.
 - [ ] A planning item per crate: the template rule says each crate is planned as an epic with stories. This umbrella epic is split into one epic per crate when E0 is done (open question: keep one epic or three).
 
