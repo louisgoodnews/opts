@@ -7,6 +7,7 @@ use super::*;
 mod step;
 pub use step::move_ai_trains;
 
+mod info;
 mod spawn;
 mod train;
 mod types;

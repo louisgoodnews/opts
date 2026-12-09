@@ -8,6 +8,7 @@ mod config_audio;
 mod drive_controls;
 mod hud_and_navigation;
 mod output_and_capture;
+mod rail_trains;
 mod reload_and_debug;
 mod scene_and_trace;
 mod session_saves;
@@ -43,6 +44,7 @@ const PARTS: &[&[CommandSpec]] = &[
     spatial_zones::PART,
     traffic::PART,
     config_audio::PART,
+    rail_trains::PART,
 ];
 
 /// The number of entries of all parts.

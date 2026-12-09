@@ -77,3 +77,12 @@ file stays, with its status updated and a link to the new one).
 | [0050](0050-iss129-closed-by-the-roadmap-ratchet.md) | 2026-12-03 | ISS-129 is closed as extended through the roadmap hash ratchet; the parallel rule in 09300cc8 is not merged | decided |
 | [0051](0051-m0135-excludes-displays-and-ticket-printers.md) | 2026-12-03 | Displays, on-board computers and ticket printers stay out of M-0135; they are the separate proposed milestone M-0169 | decided |
 | [0052](0052-issue-status-and-adr-0016-corrections.md) | 2026-12-03 | Stale issue status lines are corrected to master; ADR-0016's diagram is redrawn to match the code | decided |
+| [0053](0053-shared-build-directory-on-nvme-scratch.md) | 2026-12-05 | Shared build directory for the batch deployment | accepted |
+| [0054](0054-hybrid-agent-process-on-the-existing-board.md) | 2026-12-05 | Agent process: the starter contract on the existing board | accepted |
+| [0055](0055-native-input-boundary-for-traffic-and-sim.md) | 2026-12-05 | Traffic and simulation take plain inputs; the composition root converts from OMSI | accepted |
+| [0056](0056-m0180-omsi-scan-behind-the-importer.md) | 2026-12-05 | opts-catalogue reads native records; the OMSI scan moves behind opts-importer | accepted |
+| [0057](0057-m0032-scope-narrowed-to-the-swap-and-the-boundary.md) | 2026-12-05 | M-0032 scope narrowed to the material swap and the discovery boundary | accepted |
+| 0058 | | Reserved for ISS-152 D4 (standard crate dependencies); the record is on branch `agent/iss152-d4` and not yet on master | pending |
+| [0059](0059-template-alignment-decisions.md) | 2026-12-09 | Five decisions for aligning OPTS with the template project (D1 to D5) | accepted |
+
+The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.

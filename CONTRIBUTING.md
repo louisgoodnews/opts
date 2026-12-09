@@ -189,7 +189,7 @@ By contributing to this project, you **affirm** that:
 
 1. **Create a branch:** Use a descriptive name (e.g., `feat/o3d-parser`, `docs/sco-spec`).
 2. **Commit your changes:** Write clear, concise commit messages. Reference the issue number if applicable (e.g., `Fixes #42`).
-3. **Push to your fork** and open a Pull Request against the `main` branch.
+3. **Push to your fork** and open a Pull Request against the `master` branch. (Agents do not push or merge; the maintainer merges into `master` as decision [0009](docs/decisions/0009-merge-flow-master.md) describes.)
 4. **Fill out the PR template:** 
    - Link to the relevant issue or milestone.
    - **Confirm the Legal Affirmation** (checkbox provided in the template).

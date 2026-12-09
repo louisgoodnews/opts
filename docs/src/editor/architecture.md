@@ -29,7 +29,7 @@ graph TD
 | Crate | New / changed | Responsibility | Must not |
 | :--- | :--- | :--- | :--- |
 | `opts-core` | changed | Adds `write`/`to_bytes` for every format that is editable, and the **lossless text layer** (§3). Stays free of Bevy and file I/O. | touch the filesystem |
-| `opts-edit` | **new**, pure | Project model and overlay file system, documents, the command/undo system, the schema registry, the validation engine, the package builder. Deterministic and headless-testable. | depend on Bevy |
+| `opts-edit` | **new**, pure | Project model and native content file system, documents, the command/undo system, the schema registry, the validation engine, the package builder. Deterministic and headless-testable. | depend on Bevy |
 | `opts-editor` | **new** | Everything interactive: viewport tools (select, move, draw spline, paint terrain …), gizmos, panels, the sync between documents and the Bevy scene. | contain format knowledge (asks `opts-edit`) |
 | `opts-game` | changed | `AppState::Editor`, the *Editor* menu entry, `--editor`, *Play from here*. | |
 | `opts-tools` | changed | Headless commands on the same engine: `opts validate`, `opts pack`, `opts fmt` (canonical rewrite), `opts diff` (semantic diff of two projects). | |

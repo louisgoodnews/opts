@@ -74,4 +74,4 @@ A project usually spans many files (a map: global.cfg + hundreds of tiles + list
 
 * Full keyboard operation of panels (tab order from `Focusable` in `opts-gui`), visible focus ring, no information by colour alone (validation uses icons and text), WCAG AA contrast from the M3 schemes, scalable UI (80–200 %).
 * Long operations (open map, validate project, bake light map) show progress and are cancellable; the editor never blocks the viewport for more than one frame budget ([architecture §7](architecture.md#7-threading-and-performance-budget)).
-* Destructive actions (delete tile from project, install into OMSI) ask for confirmation with a precise list; everything else is undoable instead of confirmed.
+* Destructive actions (delete tile from project, add a package to OPTS content) ask for confirmation with a precise list; everything else is undoable instead of confirmed.

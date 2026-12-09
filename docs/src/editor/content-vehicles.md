@@ -8,7 +8,7 @@
 
 ## 1. Vehicle project layout
 
-A vehicle is a folder `Vehicles/<Name>/` that the editor keeps in the OMSI layout:
+A vehicle is a folder `vehicles/<Name>/` in the project's native content, with its own native documents. An imported OMSI vehicle (`Vehicles/<Name>/`) is read through the importer:
 
 ```
 <Name>.bus  (+ .ovh for AI variants, *_DEU.dsc … descriptions)

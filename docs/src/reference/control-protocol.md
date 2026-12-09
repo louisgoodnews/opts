@@ -2,7 +2,7 @@
 
 # Control Protocol Reference
 
-Protocol version **1.39.0**. Every command below is declared once in the command table; the same table answers `help <command>` and `commands` at runtime, drives the `opts-cli` argument parser and generates this page. Transport, message format, gating and worked sessions are in [the architecture page](../architecture/control-protocol.md).
+Protocol version **1.40.0**. Every command below is declared once in the command table; the same table answers `help <command>` and `commands` at runtime, drives the `opts-cli` argument parser and generates this page. Transport, message format, gating and worked sessions are in [the architecture page](../architecture/control-protocol.md).
 
 *Debug* commands deliberately skip the input layer and its gates (they act on the world directly); every other command goes through the same messages, keys and systems a person would use, so a dialog that swallows a key press also refuses the command (`1009`).
 
@@ -981,6 +981,7 @@ Only files with a metadata sidecar and burst or recording directories with a `ma
 | [`traffic.dump`](#trafficdump) | `limit?` (integer) | 1.33 | The AI vehicles on the lanes (unscheduled and scheduled): lane, position, speed, waiting and stuck time, pose |
 | [`traffic.set_density`](#trafficset_density) *(debug)* | `baseline` (integer) | 1.33 | The baseline of the AI traffic around the player, for this session (`0` stops new vehicles) |
 | [`vehicle.click`](#vehicleclick) | `name` (string)<br>`frames?` (integer)<br>`hold_ms?` (integer) | 1.20 | Operate a cockpit hot-spot like a player: press, drag, hold, release |
+| [`rail.trains`](#railtrains) | - | 1.40 | The AI rail vehicles on the network: lane, distance along it, direction, speed, the lanes still ahead and whether each drives a timetable run |
 
 ### `drive.controls`
 
@@ -1225,6 +1226,14 @@ Operate a cockpit hot-spot like a player: press, drag, hold, release.
 **Result:** `{queued, name, drag, drag_frames, hold_ms}`
 
 Raises `<name>` (press), then `<name>_drag` on each of `frames` frames (default 10) while `mouse_x`/`mouse_y` carry the share of `drag_x`/`drag_y` pixels of that frame, holds the button for `hold_ms`, then raises `<name>_off` with the mouse values at 0. The same triggers and system values a real click makes, so it works in any camera. A control that reads the mouse position in steps (the ignition key of the Citybus 530 turns by `mouse_y / -75` per drag call) needs a drag, and the ignition key two (to the drive position, release, then to the starter and hold; see the start-procedures page). The command returns at once; poll `vehicle.script_vars`. `1004` for a name that is not a hot-spot of the vehicle.
+
+### `rail.trains`
+
+The AI rail vehicles on the network: lane, distance along it, direction, speed, the lanes still ahead and whether each drives a timetable run.
+
+**Result:** `{count, trains: [{lane, s, dir, speed, scheduled, route}]}`
+
+Every AI rail vehicle the game has spawned, unscheduled and timetabled; the cyclists of the bike pool are not listed. `lane` is the rail lane's id in the network built for the loaded tiles, `s` the distance along it (m), `dir` `1` or `-1` the direction of travel, `route` the lanes still ahead in order. Read-only; see `docs/src/simulation/rail-vehicles.md`.
 
 ## Group `trace`
 
