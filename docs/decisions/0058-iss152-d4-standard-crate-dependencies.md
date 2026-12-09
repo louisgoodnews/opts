@@ -1,11 +1,15 @@
-# 0058: ISS-152 D4: dependencies for the standard crates (proposed)
+# 0058: ISS-152 D4: dependencies for the standard crates
 
-- **Status:** accepted 2026-12-09 (the owner chose the recommendation below).
-- **Date:** 2026-12-09
-- **Decided by:** project owner, 2026-12-09 ("go with the recommendation"). The research agent proposed the options
-- **Research:** research agent report, 2026-12-09. Comparison table and sources in the research scratch file (not in the repository); the facts used here are in the Context and Options sections
-- **Supersedes:** none
-- **ADR:** none (no structural change; this record only chooses dependencies)
+| Field | Value |
+| :--- | :--- |
+| **Status** | Accepted (2026-12-09, see the owner decisions below) |
+| **Date** | 2026-12-09 |
+| **Decided by** | Project owner, 2026-12-09, accepting the research agent's recommended options (commit `6c9405be`) |
+| **Scope** | [ISS-152](../dev/issues/ISS-152-epic-align-opts-to-template-project.md) story E0, D4; milestone [M-0182](../src/roadmap/phase-19/M-0182.md) |
+| **Supersedes** | None |
+
+Research: research agent report, 2026-12-09. The comparison table and sources are in a scratch file outside the repository; the facts used here are in the Context and Options sections.
+No architecture ADR is needed: this record only chooses dependencies, and the code structure is unchanged.
 
 ## Context
 
@@ -56,7 +60,7 @@ must be justified because the standard library cannot do the job reasonably.
 
 ## Decision (accepted 2026-12-09)
 
-- **`opts-logging`:** option 1. Keep the tracing stack. Add 0 crates. Implement size-based rotation and field-name redaction in the crate, following the template's DEC-007 and DEC-008 approach, and split the three files over 150 lines (`stream_trace.rs`, `config.rs`, `layer/console.rs`).
+- **`opts-logging`:** option 1. Keep the tracing stack. Add 0 crates. Implement size-based rotation and field-name redaction in the crate, following the template's DEC-007 and DEC-008 approach.
 - **`opts-debugging`:** option 1. Use std only. Add 0 crates.
 - **`opts-cli`:** option 1. Add `clap_complete` 4.6.12 (1 new crate). Keep `clap` at the locked version.
 - Total new crates: 1. The `rustyline` upgrade (14.0.0 to 19.0.0) is a separate item, not part of D4.
@@ -68,8 +72,8 @@ must be justified because the standard library cannot do the job reasonably.
 - Size rolling and redaction are code OPTS owns. Their tests carry the cost. The template has the same gap (GAP-001, GAP-007), so OPTS would be no worse than the template.
 - Choosing flexi_logger would add about 4 to 7 crates, drop spans and reopen D2.
 - Choosing color-backtrace would add 2 to 8 crates and needs a licence check for termcolor.
-- The 150-line rule needs file splits in `opts-logging` in any case; the dependency choice does not change that.
-- ISS-152 story E0 (D4 open) can close once the owner decides. BOARD and ROADMAP updates are not part of this record.
+- The file limit is 150 code lines (`scripts/structure_audit.py`, standards 3.7), not raw lines. The largest `opts-logging` files (`stream_trace.rs` 130 code lines, `config.rs` 124, `layer/console.rs` 135) are under it, so this record requires no split. New code in these files (size rolling, redaction) may still force one; the structure audit will say so.
+- ISS-152 story E0 closes with this record. The board item (M-0182) and the milestone status are updated on the same branch (CLAUDE.md section 6).
 
 ## Owner decisions (2026-12-09)
 

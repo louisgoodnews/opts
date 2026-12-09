@@ -195,7 +195,7 @@ _Work that cannot proceed until a dependency is resolved._
 
 _Work that is planned but not yet ready — dependencies unmet, scope unclear, or lower priority than Ready items._
 
-- [ ] 🟠 **Align OPTS to the template project: the standard crates `opts-cli`, `opts-logging` and `opts-debugging` (M-0182)** — proposed 2026-12-09 by the project lead; D1 to D3 decided 2026-12-09 (extend `opts-cli` and `opts-logging`; keep `opts-debugger`, create `opts-debugging`); D4 dependency record open — [ISS-152](issues/ISS-152-epic-align-opts-to-template-project.md), [Phase 19](../src/roadmap/phase-19/README.md).
+- [ ] 🟠 **Align OPTS to the template project: the standard crates `opts-cli`, `opts-logging` and `opts-debugging` (M-0182)** — proposed 2026-12-09 by the project lead; D1 to D3 decided 2026-12-09 (extend `opts-cli` and `opts-logging`; keep `opts-debugger`, create `opts-debugging`); D4 dependencies decided ([decision 0058](../decisions/0058-iss152-d4-standard-crate-dependencies.md)) — [ISS-152](issues/ISS-152-epic-align-opts-to-template-project.md), [Phase 19](../src/roadmap/phase-19/README.md).
 
 - [ ] 🟠 **The in-simulation vehicle menu is rebuilt every frame: no background, clicks do not register** — found 2026-12-09 in the owner's screenshots; fixed on `master` in `ff2777dc`, regression test in place; the real mouse click check in the game is open ([ISS-154](issues/ISS-154-vehicle-menu-rebuilt-every-frame.md)).
 - [ ] 🟠 **Rail trains spawn on ordinary rail tracks: the Schwebebahn (group SchwebebahnKI) is placed on normal lanes** — found 2026-12-09; the spawner (`crates/opts-world-load/src/rail/ai/spawn.rs`, `try_spawn`) has no group check. Issue written on branch `agent/iss153-rail-trains` (ISS-153); design choice open (group filter or lane tagging).
