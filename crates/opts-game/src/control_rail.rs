@@ -1,6 +1,6 @@
-//! Control protocol of the points ahead of the player's rail vehicle: `rail.switch` reads the next
-//! points (distance, the ways open, the way chosen) and, with `way`, chooses the way (the same as
-//! the `rail_branch_*` actions). M-0113.
+//! Control protocol of the rail network: `rail.switch` reads the next points (distance, the ways
+//! open, the way chosen) and, with `way`, chooses the way (the same as the `rail_branch_*`
+//! actions). M-0113. `rail.trains` lists the AI rail vehicles on the network.
 
 use bevy::prelude::*;
 use opts_bevy::control::state::{ControlRegistry, Outcome};
@@ -8,14 +8,40 @@ use opts_bevy::PlayerVehicle;
 use opts_cli::protocol::{code, RpcError};
 use serde_json::{json, Value};
 
-use crate::in_game::omsi_world::{points_ahead, way_by_id, way_id, RailNetwork, RailPlayer};
+use crate::in_game::omsi_world::{
+    points_ahead, way_by_id, way_id, AiTrain, RailNetwork, RailPlayer,
+};
 
 /// How far ahead the points are looked for (m), as the `rail_switch_toggle` action does.
 const REACH_M: f32 = 150.0;
 
-/// Registers `rail.switch`.
+/// Registers `rail.switch` and `rail.trains`.
 pub fn register(registry: &mut ControlRegistry) {
     registry.register("rail.switch", switch);
+    registry.register("rail.trains", trains);
+}
+
+/// Every AI rail vehicle on the network (unscheduled and timetabled): its lane, distance along it,
+/// direction, speed, the lanes still ahead of it and whether it drives a timetable run. The
+/// cyclists of the bike pool share the component and are left out.
+fn trains(world: &mut World, _params: &Value) -> Outcome {
+    let mut q = world.query::<&AiTrain>();
+    let list: Vec<Value> = q
+        .iter(world)
+        .map(|t| t.info())
+        .filter(|i| !i.bike)
+        .map(|i| {
+            json!({
+                "lane": i.lane,
+                "s": i.s,
+                "dir": i.dir,
+                "speed": i.speed,
+                "scheduled": i.scheduled,
+                "route": i.route,
+            })
+        })
+        .collect();
+    Outcome::ok(json!({ "count": list.len(), "trains": list }))
 }
 
 fn switch(world: &mut World, params: &Value) -> Outcome {
