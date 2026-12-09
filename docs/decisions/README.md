@@ -77,4 +77,4 @@ file stays, with its status updated and a link to the new one).
 | [0050](0050-iss129-closed-by-the-roadmap-ratchet.md) | 2026-12-03 | ISS-129 is closed as extended through the roadmap hash ratchet; the parallel rule in 09300cc8 is not merged | decided |
 | [0051](0051-m0135-excludes-displays-and-ticket-printers.md) | 2026-12-03 | Displays, on-board computers and ticket printers stay out of M-0135; they are the separate proposed milestone M-0169 | decided |
 | [0052](0052-issue-status-and-adr-0016-corrections.md) | 2026-12-03 | Stale issue status lines are corrected to master; ADR-0016's diagram is redrawn to match the code | decided |
-| [0058](0058-iss153-rail-groups-on-their-own-track.md) | 2026-12-09 | ISS-153: a rail AI vehicle runs only on the track of its own group (owner decision; unscheduled AI not verified) | decided |
+| [0061](0061-iss153-rail-groups-on-their-own-track.md) | 2026-12-09 | ISS-153: a rail AI vehicle runs only on the track of its own group (owner decision; unscheduled AI not verified) | decided |

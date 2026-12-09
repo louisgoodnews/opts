@@ -1,4 +1,4 @@
-# 0058: ISS-153: a rail AI vehicle runs only on the track of its own group
+# 0061: ISS-153: a rail AI vehicle runs only on the track of its own group
 
 - **Status:** decided
 - **Date:** 2026-12-09
