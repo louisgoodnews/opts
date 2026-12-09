@@ -1,6 +1,7 @@
 //! Round trips of the native tile TOML form.
 
 use crate::native_tile::{NativeObject, NativeTile};
+use crate::native_tile_toml::NativeTileError;
 
 fn object(id_code: u64, pitch: Option<f32>) -> NativeObject {
     NativeObject {
@@ -54,10 +55,32 @@ fn a_wrong_field_type_is_an_error_not_a_default() {
 }
 
 #[test]
-fn an_id_above_i64_max_is_refused_by_the_toml_writer() {
+fn an_id_above_i64_max_is_refused_by_the_writer() {
     let tile = NativeTile {
         objects: vec![object(u64::MAX, None)],
         ..NativeTile::default()
     };
-    assert!(tile.to_toml().is_err());
+    assert!(matches!(
+        tile.to_toml(),
+        Err(NativeTileError::IdOutOfRange(id)) if id == u64::MAX
+    ));
+}
+
+#[test]
+fn the_largest_and_smallest_legal_ids_round_trip() {
+    let tile = NativeTile {
+        objects: vec![object(1, None), object(i64::MAX as u64, None)],
+        ..NativeTile::default()
+    };
+    let text = tile.to_toml().unwrap();
+    assert_eq!(NativeTile::from_toml(&text).unwrap(), tile);
+}
+
+#[test]
+fn zero_is_refused_by_the_reader() {
+    let text = "[[object]]\nid_code = 0\nsco_file = \"a.sco\"\nposition = [0.0, 0.0, 0.0]\nheading_deg = 0.0\n";
+    assert!(matches!(
+        NativeTile::from_toml(text),
+        Err(NativeTileError::IdOutOfRange(0))
+    ));
 }

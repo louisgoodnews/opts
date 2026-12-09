@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "The editor's pure document layer: native documents, commands, undo and validation, with no Bevy."
+description = "The editor's document layer: native tile documents, moves with undo, atomic save and native load. No Bevy."
 repository.workspace = true
 
 [lints]
@@ -14,3 +14,8 @@ workspace = true
 [dependencies]
 opts-model = { workspace = true }
 thiserror = { workspace = true }
+
+[dev-dependencies]
+opts-importer = { workspace = true }
+sha2 = "0.10"
+tempfile = "3"

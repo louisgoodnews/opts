@@ -5598,7 +5598,10 @@ dependencies = [
 name = "opts-edit"
 version = "0.1.0"
 dependencies = [
+ "opts-importer",
  "opts-model",
+ "sha2",
+ "tempfile",
  "thiserror 1.0.69",
 ]
 

@@ -41,3 +41,20 @@ fn an_empty_tile_is_a_valid_document() {
     let doc = TileDocument::new(NativeTile::default()).unwrap();
     assert!(doc.into_tile().objects.is_empty());
 }
+
+#[test]
+fn a_move_returns_the_old_position_and_an_unknown_id_is_refused() {
+    let mut doc = TileDocument::new(NativeTile {
+        objects: vec![object(9)],
+        ..NativeTile::default()
+    })
+    .unwrap();
+    assert_eq!(doc.move_object(9, [1.0, 2.0, 3.0]), Ok([0.0, 0.0, 0.0]));
+    assert_eq!(doc.object(9).map(|o| o.position), Some([1.0, 2.0, 3.0]));
+    assert_eq!(doc.move_object(10, [0.0; 3]), Err(EditError::UnknownId(10)));
+    assert_eq!(
+        doc.move_object(9, [f32::NAN, 0.0, 0.0]),
+        Err(EditError::NonFinite)
+    );
+    assert_eq!(doc.object(9).map(|o| o.position), Some([1.0, 2.0, 3.0]));
+}
