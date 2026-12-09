@@ -6,7 +6,7 @@
 | **Severity** | feature (epic; no defect) |
 | **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md), Phase 19 (proposed 2026-12-09 by the project lead's request) |
 | **Template** | `local/agentic-starter-for-rust-main` (untracked in this repository; the template's own rules are in its `docs/prompts/standard-crates.md`, `docs/rules/principles.md` and `docs/rules/rust.md`) |
-| **Status** | proposed 2026-12-09; D1 to D3 decided 2026-12-09; the five template-alignment decisions (merge model, mdBook source, tests and line counting, hand-written board, numbering) approved 2026-12-09 as [decision 0059](../../decisions/0059-template-alignment-decisions.md); that decision amends the test and line-counting text of this issue to keep same-file tests and code-line counting; D4 (dependency record) open; nothing implemented yet |
+| **Status** | proposed 2026-12-09; D1 to D3 decided 2026-12-09; the five template-alignment decisions (merge model, mdBook source, tests and line counting, hand-written board, numbering) approved 2026-12-09 as [decision 0059](../../decisions/0059-template-alignment-decisions.md); that decision amends the test and line-counting text of this issue to keep same-file tests and code-line counting; D4 decided 2026-12-09 as [decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md) (keep `tracing`, std-only debugging, add `clap_complete`); nothing implemented yet |
 
 ## 1. Request
 
@@ -27,20 +27,21 @@ OPTS already has crates with these names or close to them. The epic cannot start
 | `crates/opts-cli` | 58 files, 4,754 lines: the command-line client of the running game's control protocol (`opts-cli --port 44201 <method>`), argument parsing, protocol types. L3. | A command protocol that operates the whole application: groups `app`, `debug`, `log`, `config`, `version`; `--dry-run`; `--format json`; fixed exit codes; generated completions. | **D1**: extend `opts-cli` with the template groups, keeping the control protocol as one group (recommended), or split the control client into its own crate and give `opts-cli` the template shape. |
 | `crates/opts-logging` | 25 files, 2,201 lines: centralised logging on `tracing`, `tracing-subscriber`, `tracing-appender`; non-blocking writers, subsystem routing, rotation, crash telemetry. L0. | Levels trace to error; typed key-value events; human and JSON output; sinks with size or time rolling; scopes per application, crate, module and file; spans with context; bounded queue with a documented drop policy; redaction; configuration from file, environment and flags. | **D2**: extend in place (recommended; the stack already matches the template's choice) or replace. The stack decision still has to be recorded in `docs/decisions/` (story L1). |
 | `crates/opts-debugger` | 1,111 lines: a development toolkit that reads frame, timing and trace files and bundles a run for debugging (ISS-096). | `opts-debugging`: crash reports, invariants, timing spans, introspection snapshots, health checks, debug-only helpers behind a feature flag. | **D3**: the name. `opts-debugger` (existing, a dev tool) and `opts-debugging` (the template crate) are one letter apart. Recommended: keep `opts-debugger` as the file-reading tool and create `opts-debugging` as the runtime toolkit, or rename `opts-debugger` into `opts-debugging` and move its frame tools under the new crate. |
-| Decision record | ADR 0001 to 0057 exist. | Choosing a logging or debugging dependency is a decision; a research agent compares the options and the result is recorded in `docs/decisions/`. | **D4**: the ADR number is assigned when the record is written (next free: 0058). |
+| Decision record | Decision records 0001 to 0059 exist (`docs/decisions/`). | Choosing a logging or debugging dependency is a decision; a research agent compares the options and the result is recorded in `docs/decisions/`. | **D4** decided: [decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md). |
 
 **Decided by the owner, 2026-12-09:**
 
 - **D1: extend `opts-cli`.** The template's command groups are added to the existing crate; the control-protocol client stays as one group.
 - **D2: extend `opts-logging` in place.** The existing `tracing` stack is kept; the template's requirements are added to it.
 - **D3: keep `opts-debugger`, create `opts-debugging`.** `opts-debugger` stays the frame and trace tool (ISS-096). `opts-debugging` is the runtime toolkit of the template (crash reports, invariants, timing, introspection, health checks).
+- **D4: dependencies ([decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md)).** `opts-logging` keeps `tracing` and adds no crate; `opts-debugging` uses std only; `opts-cli` adds `clap_complete` 4.6.12 (one new crate). Size rolling and redaction are written in `opts-logging`. The owner accepted these choices in commit `6c9405be`.
 
 ## 3. Stories
 
 ### Story E0: decisions (first, nothing else starts before it)
 
 - [x] D1, D2 and D3 decided 2026-12-09, each with a line in the Decision section above.
-- [ ] Research for the logging and debugging dependencies, compared against the current `tracing` stack; the result in `docs/decisions/` (D4). Verified by: the ADR exists and is linked from this issue.
+- [x] Research for the logging and debugging dependencies, compared against the current `tracing` stack; the result in `docs/decisions/` (D4): [decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md), accepted 2026-12-09.
 - [ ] A planning item per crate: the template rule says each crate is planned as an epic with stories. This umbrella epic is split into one epic per crate when E0 is done (open question: keep one epic or three).
 
 ### Story C: `opts-cli` (template crate 1)

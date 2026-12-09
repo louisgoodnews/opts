@@ -20,7 +20,8 @@ pub(crate) fn tile_rail_lanes(
         };
         if profile.paths.iter().any(|p| p.path_type == PATH_TYPE_RAIL) {
             let name = inst.sli_file.rsplit(['\\', '/']).next().unwrap_or("");
-            out.extend(lanes_of_kind(inst, &profile, name, origin, LaneKind::Rail));
+            let lanes = lanes_of_kind(inst, &profile, name, origin, LaneKind::Rail);
+            out.extend(lanes.into_iter().map(|l| l.with_source(inst.id_code)));
         }
     }
     let placed = tile
@@ -49,21 +50,23 @@ pub(crate) fn tile_rail_lanes(
         let world = Vec3::new(origin.0 + obj.position[0], origin.1 + obj.position[1], z);
         if sco.switch_positions > 0 {
             let key = opts_sim::pedestrian::switches::switch_key(world.x, world.y);
-            out.extend(opts_sim::pedestrian::lanes_from_points_object(
+            let lanes = opts_sim::pedestrian::lanes_from_points_object(
                 &sco.paths.iter().map(parsed_path).collect::<Vec<_>>(),
                 world,
                 obj.heading_deg,
                 PATH_TYPE_RAIL,
                 key,
-            ));
+            );
+            out.extend(lanes.into_iter().map(|l| l.with_source(obj.id_code)));
             continue;
         }
-        out.extend(lanes_from_object_of_type(
+        let lanes = lanes_from_object_of_type(
             &sco.paths.iter().map(parsed_path).collect::<Vec<_>>(),
             world,
             obj.heading_deg,
             PATH_TYPE_RAIL,
-        ));
+        );
+        out.extend(lanes.into_iter().map(|l| l.with_source(obj.id_code)));
     }
     out
 }
