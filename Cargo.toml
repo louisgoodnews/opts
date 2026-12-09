@@ -58,6 +58,7 @@ members = [
     "crates/opts-core",
     "crates/opts-terrain-core",
     "crates/opts-debounce",
+    "crates/opts-edit",
     "crates/opts-exhaust",
     "crates/opts-fleet-number",
     "crates/opts-game",
@@ -230,6 +231,7 @@ opts-vdf = { path = "crates/opts-vdf" }
 opts-theme-files = { path = "crates/opts-theme-files" }
 opts-steam = { path = "crates/opts-steam" }
 opts-wav = { path = "crates/opts-wav" }
+opts-edit = { path = "crates/opts-edit" }
 opts-exhaust = { path = "crates/opts-exhaust" }
 opts-fleet-number = { path = "crates/opts-fleet-number" }
 opts-mesh-dir = { path = "crates/opts-mesh-dir" }

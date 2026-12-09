@@ -73,6 +73,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
         opts_steam["opts-steam<br/>• Steam library and OMSI install discovery<br/>• Reads libraryfolders.vdf and app manifests<br/>• No Bevy"]:::domain
         opts_position_tag["opts-position-tag<br/>• Player position text for log messages<br/>• Process-wide tile and world coordinates<br/>• No dependencies · Zero Bevy"]:::domain
         opts_model["opts-model<br/>• Native content model & TOML form<br/>• ContentSource trait<br/>• No OMSI knowledge"]:::domain
+        opts_edit["opts-edit<br/>• Editor document layer (native tile)<br/>• No dependencies beyond opts-model · Zero Bevy"]:::domain
         opts_challenge_model["opts-challenge-model<br/>• Challenge rules, challenge, run events and result<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_importer["opts-importer<br/>• opts-omsi to opts-model<br/>• The only crate that knows both"]:::domain
         opts_core["opts-core (temporary facade)<br/>• Re-exports opts-omsi and opts-l10n at the old paths<br/>• Removed when the last consumer is migrated"]:::domain
@@ -229,6 +230,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_consist_plan --> opts_core
     opts_core --> opts_l10n
     opts_core --> opts_omsi
+    opts_edit --> opts_model
     opts_exhaust --> opts_bevy
     opts_exhaust --> opts_sim
     opts_fleet_number --> opts_bevy
@@ -508,7 +510,8 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-vdf`** | L1 | Valve KeyValues (VDF) text parser for Steam library and app manifest files (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-game.md)) | *None* | `opts-steam` | Pure Rust |
 | **`opts-steam`** | L1 | Steam library and OMSI 2 install discovery: reads `libraryfolders.vdf` and the app manifests through `opts-vdf` (split out of `opts-game`, ISS-034 budget room; [plan](../../dev/crate-split-steam.md)) | `opts-vdf` | `opts-catalogue-service`, `opts-game`, `opts-repaints`, `opts-world-load` | Pure Rust |
 | **`opts-position-tag`** | L1 | Player position text for log messages (tile, local and world coordinates; split out of `opts-bevy`, M-0122) | *None* | `opts-bevy` | Pure Rust |
-| **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-game`, `opts-ground-height`, `opts-importer`, `opts-mesh-dir`, `opts-repaints`, `opts-road-surf`, `opts-sim`, `opts-sim-pedestrian`, `opts-terrain-core`, `opts-tree-foliage`, `opts-world-load` | Pure Rust |
+| **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-edit`, `opts-game`, `opts-ground-height`, `opts-importer`, `opts-mesh-dir`, `opts-repaints`, `opts-road-surf`, `opts-sim`, `opts-sim-pedestrian`, `opts-terrain-core`, `opts-tree-foliage`, `opts-world-load` | Pure Rust |
+| **`opts-edit`** | L2 | The editor's pure document layer: native tile documents and their checks; no Bevy, no file I/O (M-0051 skeleton) | `opts-model`, `thiserror` | *None* | Pure Rust |
 | **`opts-challenge-model`** | L1 | The challenge model of M-0172: rules, challenge, run events and the result, split out of `opts-challenge` (ISS-089) | *None* | `opts-challenge`, `opts-challenge-scorer` | Pure Rust |
 | **`opts-importer`** | L1 | Turns legacy OMSI content into the native model; the only crate that knows both | `opts-model`, `opts-omsi`, `opts-omsi-reader` | `opts-attachments`, `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-repaints`, `opts-sim`, `opts-world-load` | Pure Rust |
 | **`opts-core`** | L1 | Temporary facade: re-exports `opts-omsi` and `opts-l10n` at the old paths until the last consumer is migrated | `opts-l10n`, `opts-omsi` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-fleet-number`, `opts-game`, `opts-mesh-dir`, `opts-road-surf`, `opts-sim`, `opts-tools`, `opts-traffic` | Pure Rust |

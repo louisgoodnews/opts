@@ -53,6 +53,7 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
 | `opts-l10n` | L1 | Localisation without the engine: Fluent-subset parser, language packs, checks. | `serde_json`, `directories` |
 | `opts-omsi` | L1 | **Leaf adapter**: the legacy OMSI readers and the OMSI-shaped data they fill. Zero Bevy, zero file I/O. | `opts-types`, `serde`, `glam`, `thiserror`, `image`, `tracing` |
 | `opts-model` | L1 | The native content model and its TOML form. Knows nothing of OMSI. | `opts-types`, `serde`, `toml`, `thiserror` |
+| `opts-edit` | L2 | The editor's pure document layer: native tile documents, their checks and (later) commands and undo. No Bevy, no file I/O. | `opts-model`, `thiserror` |
 | `opts-importer` | L1 | Turns `opts-omsi` output into `opts-model` values; the only crate that knows both. Also the install-relative lookup (`install`: `find_file`, `walk`, `list_dir`, re-exported from `opts-omsi-reader`). | `opts-omsi`, `opts-model`, `opts-omsi-reader` |
 | `opts-core` | L1 | **Temporary facade** re-exporting `opts-omsi` and `opts-l10n` at the old paths. No code of its own; do not add any. | `opts-omsi`, `opts-l10n` |
 | `opts-sim` | L2 | Engine-agnostic vehicle simulation logic, kinematics, drivetrain, script VM. Zero Bevy. | `opts-importer` (script set inputs, vehicle inputs), `opts-model`, `opts-sim-passengers`, `opts-sim-pedestrian`, `opts-sim-rail`, `glam`, `serde`, `bincode`, `tracing` (dev: `opts-kinematic`, `serde_json`) |

@@ -95,10 +95,8 @@ text does not mention.
 
 ## 6. Open decisions (owner)
 
-1. The target crate for the loader: `opts-world-load` (then M-0046's target text changes) or a
-   move into `opts-bevy` (ISS-069, item 1). Blocks the wording of Phase B.
-2. Where the reporting modal goes (`opts-game` or a new `opts-reporting-ui` crate). Needed before
-   `opts-bevy` can drop `opts-gui`.
+1. **Decided 2026-12-09** ([decision 0062](../decisions/0062-editor-s1-start-and-loader-home.md)): the loader's home is `opts-world-load`.
+2. **Open:** the reporting-modal target. The owner suggested `opts-helpers`, which does not exist and is
+   not created; it needs a layer decision first. `opts-bevy` keeps `opts-gui` until then.
 
-Until item 1 is decided, the editor's slice S1 (native tile loop) does not depend on this move: it
-rebuilds whole tiles through the loader as it is (strategy §2, "the first slice rebuilds whole tiles").
+Slice S1 rebuilds whole tiles through the loader as it is (strategy §2).

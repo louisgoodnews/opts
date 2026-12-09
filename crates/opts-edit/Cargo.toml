@@ -1,0 +1,16 @@
+[package]
+name = "opts-edit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "The editor's pure document layer: native documents, commands, undo and validation, with no Bevy."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+opts-model = { workspace = true }
+thiserror = { workspace = true }

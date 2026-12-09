@@ -5595,6 +5595,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "opts-edit"
+version = "0.1.0"
+dependencies = [
+ "opts-model",
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "opts-exhaust"
 version = "0.1.0"
 dependencies = [

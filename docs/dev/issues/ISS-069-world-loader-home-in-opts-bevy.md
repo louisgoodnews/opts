@@ -5,7 +5,7 @@
 | **Issue** | ISS-069 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (structure; no player-visible effect) |
 | **Milestone** | [M-0046](../../src/roadmap/phase-4/M-0046.md) World Loader in `opts-bevy` |
-| **Status** | done, accepted resolution 2026-11-26 (owner): opts-world-load is the loader's home; the move into opts-bevy is not needed. M-0046 card to match. |
+| **Status** | open. Item 1 decided 2026-12-09 (owner, [decision 0062](../../decisions/0062-editor-s1-start-and-loader-home.md)): the loader's home is `opts-world-load`. Item 2 open: the owner suggests a crate `opts-helpers`, which does not exist; not created; needs a layer decision first ([decision 0062](../../decisions/0062-editor-s1-start-and-loader-home.md), decision 3). |
 
 ## Problem
 

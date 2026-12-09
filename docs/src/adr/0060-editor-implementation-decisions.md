@@ -21,7 +21,7 @@ The editor strategy report of 2026-12-09 raised five questions that the specs le
 1. **No `opts-editor` crate.** `opts-edit` is pure: documents, commands, undo, schema, validation and the project model, with no Bevy dependency. The editor's Bevy code (viewport, panels, `AppState::Editor`) lives in `opts-game`, which is one of the three crates allowed to depend on Bevy outside `opts-bevy` and `opts-gui` (CLAUDE.md §9).
 2. **Writers leave `opts-core`.** `opts-core` stays a facade with no code (CONTRIBUTING.md). Native writers live in `opts-model` (the data types and their TOML/SQLite form) and `opts-edit` (the editing side). The lossless import reader stays in `opts-omsi` (ADR-0059).
 3. **One vehicle schema.** `VehicleProfile` from [M-0136](../roadmap/phase-14/M-0136.md) is the single vehicle schema. The native vehicle work of the editor (E4) extends it and does not define a second one.
-4. **Sequencing.** M-0046 Phase A (the inventory and plan of the loader types, documents only) starts now. The first editor vertical slice (native tile loop, slice S1) starts after the current Phase 12 work.
+4. **Sequencing.** M-0046 Phase A (the inventory and plan of the loader types, documents only) starts now. The first editor vertical slice (native tile loop, slice S1) starts after the current Phase 12 work. *Amended 2026-12-09 by [docs/decisions/0062](../../decisions/0062-editor-s1-start-and-loader-home.md): the owner lifted this wait; S1 starts now.*
 5. **The `.hof` crate.** The route, timetable and `.hof` database is a new L2 crate that uses `rusqlite` (already in the workspace). Its name is chosen when slice S9 starts.
 
 ## 🔁 Consequences

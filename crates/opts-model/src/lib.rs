@@ -30,6 +30,8 @@ pub mod map_tile_rules;
 pub mod mesh_o3d;
 pub mod mesh_x;
 pub mod model_cfg;
+pub mod native_tile;
+pub mod native_tile_toml;
 pub mod route_hof;
 pub mod route_timetable;
 pub mod route_timetable_tree;
@@ -67,6 +69,8 @@ pub use mesh_o3d::{
 };
 pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVertexRecord};
 pub use model_cfg::ModelConfigRecord;
+pub use native_tile::{NativeObject, NativeTile, NATIVE_TILE_SCHEMA};
+pub use native_tile_toml::NativeTileError;
 pub use route_hof::{HofBusStop, HofFile, HofRoute, HofTerminus};
 pub use route_timetable::{ActiveSchedule, ScheduledStop, TtBusStop};
 pub use route_timetable_tree::{

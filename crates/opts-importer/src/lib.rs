@@ -27,6 +27,7 @@ pub mod map_tile_overlay;
 pub mod map_tile_rules;
 pub mod mesh_o3d;
 pub mod mesh_x;
+pub mod native_tile;
 pub mod route;
 pub mod scenery;
 pub mod script;
