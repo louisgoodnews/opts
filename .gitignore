@@ -1,3 +1,4 @@
+/local
 /target
 __pycache__/
 # mdBook output written by scripts/local-ci.sh
