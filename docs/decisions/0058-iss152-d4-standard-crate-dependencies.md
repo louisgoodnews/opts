@@ -1,8 +1,8 @@
 # 0058: ISS-152 D4: dependencies for the standard crates (proposed)
 
-- **Status:** proposed. The owner decides; the recommendation below is not a decision.
+- **Status:** accepted 2026-12-09 (the owner chose the recommendation below).
 - **Date:** 2026-12-09
-- **Decided by:** pending (owner). Research agent proposal, not yet accepted
+- **Decided by:** project owner, 2026-12-09 ("go with the recommendation"). The research agent proposed the options
 - **Research:** research agent report, 2026-12-09. Comparison table and sources in the research scratch file (not in the repository); the facts used here are in the Context and Options sections
 - **Supersedes:** none
 - **ADR:** none (no structural change; this record only chooses dependencies)
@@ -54,7 +54,7 @@ must be justified because the standard library cannot do the job reasonably.
 
 `--format json` uses `serde_json`, already in the lock (0 new). Exit codes use `std::process::ExitCode`, already in use (0 new).
 
-## Recommendation (for the owner to accept or change)
+## Decision (accepted 2026-12-09)
 
 - **`opts-logging`:** option 1. Keep the tracing stack. Add 0 crates. Implement size-based rotation and field-name redaction in the crate, following the template's DEC-007 and DEC-008 approach, and split the three files over 150 lines (`stream_trace.rs`, `config.rs`, `layer/console.rs`).
 - **`opts-debugging`:** option 1. Use std only. Add 0 crates.
@@ -71,10 +71,10 @@ must be justified because the standard library cannot do the job reasonably.
 - The 150-line rule needs file splits in `opts-logging` in any case; the dependency choice does not change that.
 - ISS-152 story E0 (D4 open) can close once the owner decides. BOARD and ROADMAP updates are not part of this record.
 
-## Owner decisions needed
+## Owner decisions (2026-12-09)
 
-1. Logging: accept option 1 (keep tracing, 0 new crates), or choose flexi_logger (about 4 to 7 crates, reverses D2)?
-2. Logging: accept writing size-based rolling and field-name redaction in-crate (no crate for either), as the template does?
-3. Debugging: accept std only, or add `color-backtrace` (2 to 8 crates, licence check for termcolor)?
-4. CLI: accept `clap_complete` 4.6.12 (1 new crate)?
-5. Accept that the `rustyline` upgrade to 19.0.0 is a separate item?
+1. Logging: option 1, keep tracing. Accepted.
+2. Logging: size-based rolling and field-name redaction are written in-crate. Accepted.
+3. Debugging: std only. `color-backtrace` not added. Accepted.
+4. CLI: `clap_complete` 4.6.12 added. Accepted.
+5. The `rustyline` upgrade to 19.0.0 stays a separate item, not part of D4.
