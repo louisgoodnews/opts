@@ -3,6 +3,8 @@
 use super::*;
 use crate::tile_parts::TileParts;
 use opts_importer::scenery::parsed_path;
+use std::collections::HashMap;
+use std::sync::Arc;
 
 /// Track lanes of a tile in the session frame: splines (rail `[path]` of their profile) and the
 /// rail paths of placed objects (points, crossings, junction plates).
@@ -20,6 +22,7 @@ pub(crate) fn tile_rail_lanes(
         };
         if profile.paths.iter().any(|p| p.path_type == PATH_TYPE_RAIL) {
             let name = inst.sli_file.rsplit(['\\', '/']).next().unwrap_or("");
+            record_source_name(&mut job.rail_source_names, inst.id_code, &inst.sli_file);
             let lanes = lanes_of_kind(inst, &profile, name, origin, LaneKind::Rail);
             out.extend(lanes.into_iter().map(|l| l.with_source(inst.id_code)));
         }
@@ -37,6 +40,7 @@ pub(crate) fn tile_rail_lanes(
         if !sco.paths.iter().any(|p| p.path_type == PATH_TYPE_RAIL) {
             continue;
         }
+        record_source_name(&mut job.rail_source_names, obj.id_code, &obj.sco_file);
         let absolute = sco.has_absolute_height();
         let ground = if absolute {
             0.0
@@ -70,6 +74,21 @@ pub(crate) fn tile_rail_lanes(
     }
     out
 }
+
+/// Records the map file (`.sli` profile or `.sco` object) a rail source id was built from. Called
+/// once per element when its lanes are built; the first file recorded for an id is kept.
+pub(crate) fn record_source_name(names: &mut HashMap<u64, Arc<str>>, id: u64, file: &str) {
+    names.entry(id).or_insert_with(|| Arc::from(file));
+}
+
+/// The map file a rail source id was built from, if one was recorded (for the spawn log).
+#[must_use]
+pub(crate) fn source_name(names: &HashMap<u64, Arc<str>>, id: u64) -> Option<&str> {
+    names.get(&id).map(|n| &**n)
+}
+
+#[cfg(test)]
+mod tests;
 
 /// Cycle-path lanes of a tile's splines in the session frame.
 pub(crate) fn tile_bike_lanes(
