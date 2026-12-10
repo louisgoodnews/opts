@@ -43,7 +43,7 @@ fn window_app(name: &str, ui_scale: f32) -> App {
 /// The Graphics page in a full-window root, as the no-shell Settings screen lays it out. The root
 /// has logical pixel sizes (the window divided by the UI scale) because the test layout does not
 /// size percentage roots from the window.
-fn settings_screen_app(name: &str, ui_scale: f32) -> App {
+pub(super) fn settings_screen_app(name: &str, ui_scale: f32) -> App {
     let mut app = window_app(name, ui_scale);
     let root = app
         .world_mut()
@@ -91,7 +91,7 @@ fn settings_overlay_app(name: &str, ui_scale: f32) -> App {
 }
 
 /// The pane's entity, size, content size and centre, in physical pixels.
-fn pane_metrics(app: &mut App) -> (Entity, Vec2, Vec2, Vec2) {
+pub(super) fn pane_metrics(app: &mut App) -> (Entity, Vec2, Vec2, Vec2) {
     let mut q = app
         .world_mut()
         .query_filtered::<(Entity, &ComputedNode, &bevy::ui::UiGlobalTransform), With<PagePane>>();

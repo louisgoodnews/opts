@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-08; investigated 2026-12-10: not reproduced in the headless layout, cause not found |
+| **Status** | open, 2026-12-08; key cause found 2026-12-10 (Page Down was not handled on the page); fix on `agent/settings-scroll-keys`; wheel not decided in game |
 
 ## Problem
 
@@ -41,3 +41,11 @@ Not covered, so the report may still come from them:
 - the real viewport and window cursor of a running game (the test layout has no viewport: percentage roots collapse to 0 px, so the tests size the root in pixels).
 
 Open: an in-game check on the Graphics page at 1920 x 1080 (windowed, with the wheel over the list and the keys named in `settings-key-scroll`), with a dump of the pane's size if it still fails. The tests stay as regression coverage; they do not show a fix.
+
+## Live check and key cause, 2026-12-10
+
+In-game record: [ui-checks/2026-12-10-settings-scroll.md](../ui-checks/2026-12-10-settings-scroll.md). The pane scrolls when asked (300 px), so the layout is fine. Page Down moves the pane once (29 px, the focus reveal) and not again, so the lower rows of the Graphics page (Light distance and below) are unreachable with the keys. The help text promises Page Up/Down, Home and End, but no system applied the paging actions to the pane.
+
+Fix: `key_scroll_pane` in `settings_screen/page/systems.rs` (Page Up/Down by a page, Home and End to the ends, stick and line steps by a row), registered next to `scroll_pane`. The headless test `page_down_scrolls_the_settings_pane` (`tests/scroll_keys.rs`) fails on `master` and passes with the fix.
+
+Still open: the mouse wheel in game. The protocol cannot set the window cursor, so a wheel test through it shows nothing; a real-mouse check or a protocol cursor command is needed.

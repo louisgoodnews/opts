@@ -126,3 +126,5 @@ mod controls;
 mod lighting_quality_tests;
 
 mod scroll;
+
+mod scroll_keys;
