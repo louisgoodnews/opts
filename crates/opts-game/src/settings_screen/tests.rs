@@ -124,3 +124,5 @@ mod sources;
 mod controls;
 
 mod lighting_quality_tests;
+
+mod scroll;
