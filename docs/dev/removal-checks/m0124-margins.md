@@ -33,7 +33,7 @@ Changed `consist_mass_kg` line `+ self.passenger_mass_kg` to `+ 0.0 * self.passe
 | `the_first_step_from_rest_accelerates_by_the_force_over_the_expected_mass` | FAILED | existing a0 check |
 | `a_loaded_bus_stops_longer_from_fifty_but_by_less_than_its_mass_ratio` (criterion 3) | FAILED | `passenger_mass_braking.rs:119`, the existing "loaded stop longer than empty" check (loaded 12.5706 m, empty 13.7742 m); the new 20 % check after it was not reached |
 | `the_steady_brake_decel_is_the_capped_or_tyre_limited_force_over_the_expected_mass` | FAILED | existing decel check (loaded 9.78 vs 6.39 m/s2) |
-| `the_loaded_bus_brakes_softer_at_100_kmh_because_its_rear_axle_is_tyre_limited` (pin) | FAILED | loaded decel 9.78 m/s2, softer -15 % instead of 19 % |
+| `the_loaded_bus_brakes_softer_at_100_kmh_because_its_brake_force_rises_less_than_its_mass` (pin) | FAILED | loaded decel 9.78 m/s2, softer -15 % instead of 19 % |
 | `with_no_people_the_stop_is_the_curb_mass_stop` | ok | (empty bus unchanged, as expected) |
 
 Note: the new margin checks were not reached under the removal, because the existing checks
