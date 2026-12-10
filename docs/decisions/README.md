@@ -87,5 +87,6 @@ file stays, with its status updated and a link to the new one).
 | [0061](0061-iss153-rail-groups-on-their-own-track.md) | 2026-12-09 | ISS-153: a rail AI vehicle runs only on the track of its own group (owner decision; unscheduled AI not verified) | decided |
 | [0062](0062-editor-s1-start-and-loader-home.md) | 2026-12-09 | Editor S1 starts now (amends ADR-0060 §4); the world loader stays in `opts-world-load`; reporting-modal target open | decided (2), pending (3) |
 | [0063](0063-editor-element-ids.md) | 2026-12-09 | Editor element IDs: UUIDs for new splines, integer IDs for OMSI codes (1 to i64::MAX), one ID space, next free ID stored in the manifest | decided |
+| [0064](0064-iss150-exhaust-smoke-look.md) | 2026-12-10 | Exhaust smoke look for ISS-150: soft generated billboard, shape kept by the cap and emission rate; options and owner decisions in the record | proposed |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.
