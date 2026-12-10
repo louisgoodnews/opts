@@ -25,7 +25,9 @@ mod frame;
 mod systems;
 
 pub use frame::spawn_settings_page;
-pub use systems::{restore_focus_system, scroll_pane, search_field_system, style_categories};
+pub use systems::{
+    key_scroll_pane, restore_focus_system, scroll_pane, search_field_system, style_categories,
+};
 
 /// What the page shows.
 #[derive(Resource, Debug, Clone)]
@@ -86,7 +88,8 @@ impl Plugin for SettingsPagePlugin {
                     restore_focus_system,
                     style_categories,
                     search_field_system,
-                    scroll_pane.run_if(opts_bevy::reporting::not_modal_active),
+                    scroll_pane.run_if(systems::no_report_modal),
+                    key_scroll_pane.run_if(systems::no_report_modal),
                     super::input::handle_page_input,
                     super::input::capture_rebind,
                     super::input::revert_prompt_system,
