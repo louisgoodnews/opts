@@ -109,3 +109,44 @@ fn end_scrolls_the_pane_in_the_pause_overlay() {
         "End did not scroll the overlay pane (position {offset})"
     );
 }
+
+/// While the pause menu is open the vehicle menu's gate (`MenuModalActive`) is up. The Settings
+/// overlay opened from that menu must still take End, as it does when nothing else is open.
+#[test]
+fn end_scrolls_the_pause_overlay_while_the_pause_menu_gate_is_up() {
+    let mut app = super::scroll::settings_overlay_app("keys-overlay-gate", 1.0);
+    app.insert_resource(opts_bevy::reporting::MenuModalActive(true));
+    let (pane, ..) = pane_metrics(&mut app);
+    let row = entity_with_id(&mut app, "settings/graphics/graphics.default_fov/down");
+    app.world_mut().write_message(FocusEvent::Set(row));
+    for _ in 0..3 {
+        app.update();
+    }
+    act(&mut app, UiAction::Scroll(ScrollStep::End));
+    for _ in 0..3 {
+        app.update();
+    }
+    let offset = app
+        .world()
+        .entity(pane)
+        .get::<ScrollPosition>()
+        .expect("scroll position")
+        .y;
+    assert!(
+        offset > 0.0,
+        "End did not scroll the overlay pane while the pause gate is up (position {offset})"
+    );
+}
+
+/// The wheel also works in the overlay while the pause menu's gate is up.
+#[test]
+fn the_wheel_scrolls_the_pause_overlay_while_the_pause_menu_gate_is_up() {
+    let mut app = super::scroll::settings_overlay_app("wheel-overlay-gate", 1.0);
+    app.insert_resource(opts_bevy::reporting::MenuModalActive(true));
+    let (pane, _, _, centre) = pane_metrics(&mut app);
+    let offset = super::scroll::wheel_over(&mut app, pane, centre, 10.0);
+    assert!(
+        offset > 0.0,
+        "the wheel did not scroll the overlay pane while the pause gate is up (position {offset})"
+    );
+}

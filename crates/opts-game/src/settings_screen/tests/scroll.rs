@@ -105,7 +105,7 @@ pub(super) fn pane_metrics(app: &mut App) -> (Entity, Vec2, Vec2, Vec2) {
 }
 
 /// Moves the cursor over `at`, sends `lines` of wheel and returns the pane's scroll position.
-fn wheel_over(app: &mut App, pane: Entity, at: Vec2, lines: f32) -> f32 {
+pub(super) fn wheel_over(app: &mut App, pane: Entity, at: Vec2, lines: f32) -> f32 {
     let window_entity = {
         let mut q = app
             .world_mut()

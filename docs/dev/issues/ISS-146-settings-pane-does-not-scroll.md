@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-08; paging keys not handled (fix `b2425a45`, not confirmed in game: the pane's systems do not run in the game's Pause -> Settings overlay); wheel not decided in game |
+| **Status** | open, 2026-12-08; fixed on `agent/settings-scroll-keys` (`b2425a45`, `no_report_modal` gate): paging keys confirmed in game; the wheel is covered headless only, a real-mouse check is open |
 
 ## Problem
 
@@ -53,3 +53,9 @@ Still open: the mouse wheel in game. The protocol cannot set the window cursor, 
 ## Re-check in game with the fix, 2026-12-10
 
 The fix (`b2425a45`) does not change the game's behaviour yet. In the game the key reaches the action mapping, but the handler `key_scroll_pane` never runs on the Pause -> Settings overlay. The headless overlay test passes, so the difference is in the running game. The wheel handler is in the same chain and is probably affected too. Record: [ui-checks/2026-12-10-settings-scroll.md](../ui-checks/2026-12-10-settings-scroll.md), section *Re-check with the paging fix*.
+
+## Cause and fix, 2026-12-10
+
+The pane's scroll systems (wheel and paging keys) ran under `not_modal_active`. The vehicle menu sets `MenuModalActive` while the pause menu is open, so on *Pause -> Settings* the systems never ran. The fix gates them on the report modal only (`no_report_modal`). Live: Page Down scrolls the pane to its end. The wheel is covered by a headless test with the flag set; a real-mouse check in the game is open.
+
+Record: [ui-checks/2026-12-10-settings-scroll.md](../ui-checks/2026-12-10-settings-scroll.md), section *Cause found and re-check with the gate fix*.

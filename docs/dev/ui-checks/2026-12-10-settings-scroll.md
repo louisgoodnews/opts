@@ -40,3 +40,19 @@ Debug build from `agent/settings-scroll-keys` with the fix. Same run setup, plus
 So in the game the key reaches the action mapping, but the pane handler does not run. The same system chain holds the wheel handler (`scroll_pane`), so the wheel is probably not running either. Headless, the same overlay scrolls with End (`end_scrolls_the_pane_in_the_pause_overlay`), so the difference is in the running game and is not found yet.
 
 The fix is therefore not confirmed in game. Next: find why the `SettingsPagePlugin` chain (`settings_screen/page.rs`) does not run in the game, for example with a log at the head of `scroll_pane` and `rebuild_page`.
+
+## Cause found and re-check with the gate fix
+
+The probe (temporary, removed) showed the cause. The vehicle menu sets `MenuModalActive` to true whenever the pause menu is open (`in_game/vehicle_menu/plugin.rs`, `open = ... || pause.open`). The pane's scroll systems ran only under `not_modal_active`, which that flag disables, so while the pause menu was open neither the wheel nor the paging keys reached the pane. On the Settings screen the flag is false, so the pane scrolls. The headless tests never set the flag, which is why they passed.
+
+Fix: the pane's scroll systems now run under `no_report_modal` (only the report modal stops them). Headless tests with the flag set fail before the fix and pass after it (`end_scrolls_the_pause_overlay_while_the_pause_menu_gate_is_up`, `the_wheel_scrolls_the_pause_overlay_while_the_pause_menu_gate_is_up`).
+
+Live, with the fix (debug build of the branch, same run setup):
+
+| # | Step | Result |
+| :-- | :--- | :--- |
+| 10 | Pause, Settings, focus `graphics.default_fov/down`, `input.key PageDown` | offset 0 -> 723 px |
+| 11 | Three more Page Downs | offset 2892 px, `at_bottom=false` (the maximum is 2907) |
+| 12 | Rectangles of the lower rows | Exhaust particles at y 834 (inside the pane, 135..894); Light distance scrolled above the pane |
+
+The wheel is still not checked live: the protocol cannot set the window cursor. The headless wheel test with the flag set passes.
