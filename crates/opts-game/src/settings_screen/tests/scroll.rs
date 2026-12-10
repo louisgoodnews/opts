@@ -68,7 +68,7 @@ pub(super) fn settings_screen_app(name: &str, ui_scale: f32) -> App {
 }
 
 /// The *Pause -> Settings* overlay, opened as the pause menu opens it.
-fn settings_overlay_app(name: &str, ui_scale: f32) -> App {
+pub(super) fn settings_overlay_app(name: &str, ui_scale: f32) -> App {
     let mut app = window_app(name, ui_scale);
     {
         let mut commands = app.world_mut().commands();

@@ -83,3 +83,29 @@ fn focusing_the_lowest_row_brings_it_into_the_pane() {
         "focused row {row_min}..{row_max} is outside the pane {pane_min}..{pane_max}"
     );
 }
+
+/// End moves the pane to its end in the Pause -> Settings overlay, as on the Settings screen.
+#[test]
+fn end_scrolls_the_pane_in_the_pause_overlay() {
+    let mut app = super::scroll::settings_overlay_app("keys-overlay-end", 1.0);
+    let (pane, ..) = pane_metrics(&mut app);
+    let row = entity_with_id(&mut app, "settings/graphics/graphics.default_fov/down");
+    app.world_mut().write_message(FocusEvent::Set(row));
+    for _ in 0..3 {
+        app.update();
+    }
+    act(&mut app, UiAction::Scroll(ScrollStep::End));
+    for _ in 0..3 {
+        app.update();
+    }
+    let offset = app
+        .world()
+        .entity(pane)
+        .get::<ScrollPosition>()
+        .expect("scroll position")
+        .y;
+    assert!(
+        offset > 0.0,
+        "End did not scroll the overlay pane (position {offset})"
+    );
+}

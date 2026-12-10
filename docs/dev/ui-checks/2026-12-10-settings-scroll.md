@@ -26,3 +26,17 @@ The rows of the Graphics page (screen rectangles, physical px): Default FOV 688,
 - The wheel is not decided by this run (step 4).
 
 The headless tests added in the same work (`scroll_keys.rs`) confirm the paging gap: `page_down_scrolls_the_settings_pane` fails on `master` with `Page Down did not scroll the pane (position 0)`, and passes after the fix.
+
+## Re-check with the paging fix (same day, `b2425a45`)
+
+Debug build from `agent/settings-scroll-keys` with the fix. Same run setup, plus a temporary log line in the key mapping and in the new handler (removed before the commit).
+
+| # | Step | Result |
+| :-- | :--- | :--- |
+| 7 | Pause, Settings, focus `graphics.default_fov/down` (`ui.focus`, focus confirmed by `ui.screen`), `input.key PageDown` / `End` | offset stays 0 px |
+| 8 | Log line in `keyboard_actions` | End and Tab arrive: `key=End, in_text=false` (and `in_text=true` when focus is in the search field) |
+| 9 | Log line at the top of `key_scroll_pane` | never printed in game: the handler does not run on the Pause -> Settings overlay |
+
+So in the game the key reaches the action mapping, but the pane handler does not run. The same system chain holds the wheel handler (`scroll_pane`), so the wheel is probably not running either. Headless, the same overlay scrolls with End (`end_scrolls_the_pane_in_the_pause_overlay`), so the difference is in the running game and is not found yet.
+
+The fix is therefore not confirmed in game. Next: find why the `SettingsPagePlugin` chain (`settings_screen/page.rs`) does not run in the game, for example with a log at the head of `scroll_pane` and `rebuild_page`.

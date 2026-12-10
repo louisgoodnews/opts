@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-08; key cause found 2026-12-10 (Page Down was not handled on the page); fix on `agent/settings-scroll-keys`; wheel not decided in game |
+| **Status** | open, 2026-12-08; paging keys not handled (fix `b2425a45`, not confirmed in game: the pane's systems do not run in the game's Pause -> Settings overlay); wheel not decided in game |
 
 ## Problem
 
@@ -49,3 +49,7 @@ In-game record: [ui-checks/2026-12-10-settings-scroll.md](../ui-checks/2026-12-1
 Fix: `key_scroll_pane` in `settings_screen/page/systems.rs` (Page Up/Down by a page, Home and End to the ends, stick and line steps by a row), registered next to `scroll_pane`. The headless test `page_down_scrolls_the_settings_pane` (`tests/scroll_keys.rs`) fails on `master` and passes with the fix.
 
 Still open: the mouse wheel in game. The protocol cannot set the window cursor, so a wheel test through it shows nothing; a real-mouse check or a protocol cursor command is needed.
+
+## Re-check in game with the fix, 2026-12-10
+
+The fix (`b2425a45`) does not change the game's behaviour yet. In the game the key reaches the action mapping, but the handler `key_scroll_pane` never runs on the Pause -> Settings overlay. The headless overlay test passes, so the difference is in the running game. The wheel handler is in the same chain and is probably affected too. Record: [ui-checks/2026-12-10-settings-scroll.md](../ui-checks/2026-12-10-settings-scroll.md), section *Re-check with the paging fix*.
