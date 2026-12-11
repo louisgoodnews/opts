@@ -21,6 +21,7 @@ graph TD
         opts_map_advice["opts-map-advice<br/>• Map load profile and advice heuristics<br/>• No dependencies · Zero Bevy"]:::foundation
         opts_logging["opts-logging<br/>• Non-blocking tracing writers<br/>• Subsystem file routing<br/>• Panic hook & crash telemetry"]:::foundation
         opts_cli["opts-cli<br/>• Control-protocol types<br/>• Command-line client<br/>• Zero Bevy"]:::foundation
+        opts_debugging["opts-debugging<br/>• Invariant macros (ISS-152 story D)<br/>• Std-only, no OPTS dependencies"]:::foundation
         opts_hardware["opts-hardware<br/>• Privacy-respecting hardware probe<br/>• Default recommendations<br/>• No network, no identifiers"]:::foundation
         opts_shell_icons["opts-shell-icons<br/>• Material Icons codepoints of the shell<br/>• No dependencies · Zero Bevy"]:::foundation
         opts_collision["opts-collision<br/>• Oriented-box contact (separating axes)<br/>• Velocity response & spatial grid<br/>• Zero Bevy · Zero File I/O"]:::foundation
@@ -464,6 +465,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | Crate | Layer | Purpose | Dependencies (Internal) | Depended By | Engine Coupling |
 | :--- | :---: | :--- | :--- | :--- | :---: |
 | **`opts-logging`** | L0 | Structured diagnostics, subsystem log files, rotation, panic hook | *None* | `opts-bevy`, `opts-game`, `opts-world-load` | Pure Rust |
+| **`opts-debugging`** | L0 | Runtime debugging toolkit: invariant macros checked in debug builds (`invariants` feature turns them on everywhere) | *None* | *None yet* | Pure Rust |
 | **`opts-cli`** | L0 | Control-protocol types and the command-line client that remote-controls a running game | *None* | `opts-app-args`, `opts-bevy`, `opts-game` | Pure Rust |
 | **`opts-collision`** | L0 | Planar oriented-box collision: separating-axis contact, velocity response and a spatial grid | *None* | `opts-game`, `opts-ground-height`, `opts-world-load` | Pure Rust |
 | **`opts-hud-keys`** | L0 | HUD message key tables (split out of `opts-game`, ISS-062 stage 1; [issue](../../dev/issues/ISS-062-split-opts-game.md)) | *None* | `opts-game`, `opts-game-state`, `opts-world-load` | Pure Rust |

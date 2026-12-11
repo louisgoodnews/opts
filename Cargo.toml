@@ -58,6 +58,7 @@ members = [
     "crates/opts-core",
     "crates/opts-terrain-core",
     "crates/opts-debounce",
+    "crates/opts-debugging",
     "crates/opts-edit",
     "crates/opts-exhaust",
     "crates/opts-fleet-number",
