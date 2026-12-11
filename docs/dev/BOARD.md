@@ -426,6 +426,29 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 - [x] 🟠 **Batch 2: Production File Splits to the 350-Line Ceiling (102 prod + 18 test/example files)** (M-0149, refactor) — **done 2026-10-28**: split all 120 oversized production and test/example files into cohesive submodules <= 330 LOC, emptied `docs/dev/structure-known.txt` (0 files over 350 LOC), preserved public APIs; [M-0149](../src/roadmap/phase-15/M-0149.md) Commit `606e50ef`.
 - [x] 🟡 **Batch 3: Function Size Ratchet (< 80 Lines, 191 fns) & ECS `SystemParam` Bundling (155 allows)** (M-0150, refactor) — **done 2026-10-30** (`agent/fn-ratchet-21`): `function-known.txt` is empty, 0 functions over 80 lines, 0 signature allows; [M-0150](../src/roadmap/phase-15/M-0150.md) Commit `0edc9f31`.
 
+#### Phase 20 — performance (proposed 2026-12-11)
+
+_Proposed from the [performance paradigm audit](audits/perf-paradigms-2026-12-11.md) (see [Phase 20](../src/roadmap/phase-20/README.md)). Nothing here is approved or started; all ten owner questions were decided 2026-12-11 (ISS-180 to ISS-189)._
+
+- [ ] 🟠 **Measurement trustworthiness (M-0183)** — phase 20, proposed 2026-12-11; nothing started · [ISS-155](issues/ISS-155-perf-measurement-trustworthy.md)
+- [ ] 🟠 **Determinism rules for order and float paths (M-0184)** — phase 20, proposed 2026-12-11; nothing started · [ISS-188](issues/ISS-188-perf-q9-determinism-page.md)
+- [ ] 🟠 **Traffic tick data structures (M-0185)** — phase 20, proposed 2026-12-11; nothing started · [ISS-156](issues/ISS-156-perf-traffic-tick-scans.md)
+- [ ] 🟠 **Tile spawn budget (M-0186)** — phase 20, proposed 2026-12-11; nothing started · [ISS-157](issues/ISS-157-perf-tile-spawn-spikes.md)
+- [ ] 🟠 **Mirror-camera cost (M-0187)** — phase 20, proposed 2026-12-11; nothing started · [ISS-158](issues/ISS-158-perf-mirror-cost.md)
+- [ ] 🟠 **Tile coordinator and load path (M-0188)** — phase 20, proposed 2026-12-11; nothing started · [ISS-160](issues/ISS-160-perf-tile-coordinator-quadratic.md)
+- [ ] 🟡 **Static merging and instancing (M-0189)** — phase 20, proposed 2026-12-11; nothing started · [ISS-159](issues/ISS-159-perf-static-merging.md)
+- [ ] 🟡 **Ground composition off the frame thread (M-0190)** — phase 20, proposed 2026-12-11; nothing started · [ISS-161](issues/ISS-161-perf-ground-compose-frame-thread.md)
+- [ ] 🟡 **Allocation and scratch buffers (M-0191)** — phase 20, proposed 2026-12-11; nothing started · [ISS-162](issues/ISS-162-perf-allocation-per-step.md)
+- [ ] 🟢 **Zero-copy read path for OMSI tiles and meshes (M-0192)** — phase 20, proposed 2026-12-11; nothing started · [ISS-163](issues/ISS-163-perf-zero-copy-omsi-read.md)
+- [ ] 🟡 **Content-addressed derived-data store (M-0193)** — phase 20, proposed 2026-12-11; nothing started · [ISS-164](issues/ISS-164-perf-content-addressed-derived-data.md)
+- [ ] 🟢 **Script-tape compilation (research) (M-0194)** — phase 20, proposed 2026-12-11; nothing started · [ISS-167](issues/ISS-167-perf-n3-script-tape.md)
+- [ ] 🟡 **Arc-length lookup tables for lanes (research) (M-0195)** — phase 20, proposed 2026-12-11; nothing started · [ISS-172](issues/ISS-172-perf-n8-arc-length-tables.md)
+- [ ] 🟡 **New crate C1: opts-spatial-lanes (ADR-gated) (M-0196)** — phase 20, proposed 2026-12-11; nothing started · [ISS-174](issues/ISS-174-perf-c1-opts-spatial-lanes.md)
+- [ ] 🟢 **New crate C2: opts-omsi-view (ADR-gated) (M-0197)** — phase 20, proposed 2026-12-11; nothing started · [ISS-175](issues/ISS-175-perf-c2-opts-omsi-view.md)
+- [ ] 🟡 **New crate C3: opts-derived (ADR-gated) (M-0198)** — phase 20, proposed 2026-12-11; nothing started · [ISS-176](issues/ISS-176-perf-c3-opts-derived.md)
+- [ ] 🟠 **New crate C4: opts-frame-ledger (ADR-gated) (M-0199)** — phase 20, proposed 2026-12-11; nothing started · [ISS-177](issues/ISS-177-perf-c4-opts-frame-ledger.md)
+- [ ] 🟡 **New crate C5: opts-simd-math (ADR-gated) (M-0200)** — phase 20, proposed 2026-12-11; nothing started · [ISS-178](issues/ISS-178-perf-c5-opts-simd-math.md)
+
 #### Research backlog (feature research, 2026-11-22; [report](../audit/feature-research-omsi-lotus-2026-11-22.md))
 
 _Proposed from the OMSI 2 and LOTUS Simulator feature research. Nothing here is approved or started. Owner decisions of 2026-11-22 are recorded per item. Items are proposed with a milestone, recorded as vision items, or decided as an extension of current work. RG-03 now has a proposed milestone (M-0171). Severity follows the research (minor unless stated)._

@@ -32,6 +32,7 @@
 | 🏙️ **Phase 17** — Feature parity: world, traffic and vehicle systems | close the remaining OMSI parity gaps in the world, traffic, rail and vehicle systems; reuses in-progress milestones where they exist | 📝 proposed 2026-11-18 (GAP-02, 04, 05, 09, 10, 11, 12, 13, 15, 17, 18); M-0053, M-0115, M-0111, M-0050 and M-0121 already in progress | [`phase-17/`](docs/src/roadmap/phase-17/README.md) |
 | 🧪 **Phase 18** — Feature research backlog (proposed 2026-11-22) | record the owner's decisions on the OMSI 2 and LOTUS feature research; one proposed milestone for each item placed in scope (ABS and ASR, TrackIR, career, driver's desk, component swaps, stop-dependent fares, collision response, scenario editor scoring, roaming emergency vehicles, Help and Settings alignment (QoL)) | 📝 proposed 2026-11-22 (M-0165 to M-0174); nothing approved to start | [`phase-18/`](docs/src/roadmap/phase-18/README.md) |
 | 🧱 **Phase 19** — Template Alignment (standard crates) | the three standard crates of the template as `opts-cli`, `opts-logging` and `opts-debugging`, with the template's acceptance rules (ISS-152) | 📝 proposed 2026-12-09; D1 to D3 decided 2026-12-09 (extend `opts-cli` and `opts-logging`; `opts-debugger` kept, `opts-debugging` created); D4 open | [`phase-19/`](docs/src/roadmap/phase-19/README.md) |
+| ⚡ **Phase 20** — Performance and machine utilisation | measurement trustworthiness, traffic tick, tile spawn budget, mirror cost, static merging, coordinator, ground composition, allocation, zero-copy reads, derived data; research and ADR-gated crates (audit `docs/dev/audits/perf-paradigms-2026-12-11.md`) | 📝 proposed 2026-12-11; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189); nothing started | [`phase-20/`](docs/src/roadmap/phase-20/README.md) |
 | ♾️ **Phase 999** — Refactoring Taskforce (continuous) | a structural cleanup without behaviour change at the end of every development cycle and before every versioned release | ♾️ continuous; set-up and cycle 1 done 2026-10-19 (63 → 0 files over 500 lines of code, still 0 on 2026-10-25); cycle 2 not started | [`phase-999/`](docs/src/roadmap/phase-999/README.md) |
 
 Each phase folder holds a README with that phase's checklist (mirrored from the sections below, which are canonical) and its milestone files.
@@ -585,6 +586,32 @@ Note: **🎓 Tutorials & Examples**
   - [ ] `opts-logging`: levels, structured events, sinks, scopes, spans, bounded queue, redaction, configuration precedence.
   - [ ] `opts-debugging`: crash reports, invariants, timing, introspection, health checks, feature-gated helpers.
   - [ ] `opts-cli`: command groups `app`, `debug`, `log`, `config`, `version`; `--dry-run`, `--format json`, exit codes, completions.
+
+---
+
+## ⚡ Phase 20: Performance and machine utilisation
+*Goal: turn the performance paradigm audit (`docs/dev/audits/perf-paradigms-2026-12-11.md`) into measured work: trustworthy measurements first, then the traffic tick, tile spawn budget, mirror cost, coordinator and the measured work that follows. Status: proposed 2026-12-11; nothing started; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189).*
+
+- [ ] **⚡ Measurement trustworthiness** — [M-0183](docs/src/roadmap/phase-20/M-0183.md) — 📝 proposed 2026-12-11 ([ISS-155](docs/dev/issues/ISS-155-perf-measurement-trustworthy.md))
+- [ ] **⚡ Determinism rules** — [M-0184](docs/src/roadmap/phase-20/M-0184.md) — 📝 proposed 2026-12-11 ([ISS-188](docs/dev/issues/ISS-188-perf-q9-determinism-page.md))
+- [ ] **⚡ Traffic tick data structures** — [M-0185](docs/src/roadmap/phase-20/M-0185.md) — 📝 proposed 2026-12-11 ([ISS-156](docs/dev/issues/ISS-156-perf-traffic-tick-scans.md))
+- [ ] **⚡ Tile spawn budget** — [M-0186](docs/src/roadmap/phase-20/M-0186.md) — 📝 proposed 2026-12-11 ([ISS-157](docs/dev/issues/ISS-157-perf-tile-spawn-spikes.md))
+- [ ] **⚡ Mirror-camera cost** — [M-0187](docs/src/roadmap/phase-20/M-0187.md) — 📝 proposed 2026-12-11 ([ISS-158](docs/dev/issues/ISS-158-perf-mirror-cost.md))
+- [ ] **⚡ Tile coordinator and load path** — [M-0188](docs/src/roadmap/phase-20/M-0188.md) — 📝 proposed 2026-12-11 ([ISS-160](docs/dev/issues/ISS-160-perf-tile-coordinator-quadratic.md))
+- [ ] **⚡ Static merging and instancing** — [M-0189](docs/src/roadmap/phase-20/M-0189.md) — 📝 proposed 2026-12-11 ([ISS-159](docs/dev/issues/ISS-159-perf-static-merging.md))
+- [ ] **⚡ Ground composition off the frame thread** — [M-0190](docs/src/roadmap/phase-20/M-0190.md) — 📝 proposed 2026-12-11 ([ISS-161](docs/dev/issues/ISS-161-perf-ground-compose-frame-thread.md))
+- [ ] **⚡ Allocation and scratch buffers** — [M-0191](docs/src/roadmap/phase-20/M-0191.md) — 📝 proposed 2026-12-11 ([ISS-162](docs/dev/issues/ISS-162-perf-allocation-per-step.md))
+- [ ] **⚡ Zero-copy read path** — [M-0192](docs/src/roadmap/phase-20/M-0192.md) — 📝 proposed 2026-12-11 ([ISS-163](docs/dev/issues/ISS-163-perf-zero-copy-omsi-read.md))
+- [ ] **⚡ Content-addressed derived-data store** — [M-0193](docs/src/roadmap/phase-20/M-0193.md) — 📝 proposed 2026-12-11 ([ISS-164](docs/dev/issues/ISS-164-perf-content-addressed-derived-data.md))
+- [ ] **⚡ Script-tape compilation (research)** — [M-0194](docs/src/roadmap/phase-20/M-0194.md) — 📝 proposed 2026-12-11 ([ISS-167](docs/dev/issues/ISS-167-perf-n3-script-tape.md))
+- [ ] **⚡ Arc-length lane tables (research)** — [M-0195](docs/src/roadmap/phase-20/M-0195.md) — 📝 proposed 2026-12-11 ([ISS-172](docs/dev/issues/ISS-172-perf-n8-arc-length-tables.md))
+- [ ] **⚡ New crate C1: opts-spatial-lanes** — [M-0196](docs/src/roadmap/phase-20/M-0196.md) — 📝 proposed 2026-12-11 ([ISS-174](docs/dev/issues/ISS-174-perf-c1-opts-spatial-lanes.md))
+- [ ] **⚡ New crate C2: opts-omsi-view** — [M-0197](docs/src/roadmap/phase-20/M-0197.md) — 📝 proposed 2026-12-11 ([ISS-175](docs/dev/issues/ISS-175-perf-c2-opts-omsi-view.md))
+- [ ] **⚡ New crate C3: opts-derived** — [M-0198](docs/src/roadmap/phase-20/M-0198.md) — 📝 proposed 2026-12-11 ([ISS-176](docs/dev/issues/ISS-176-perf-c3-opts-derived.md))
+- [ ] **⚡ New crate C4: opts-frame-ledger** — [M-0199](docs/src/roadmap/phase-20/M-0199.md) — 📝 proposed 2026-12-11 ([ISS-177](docs/dev/issues/ISS-177-perf-c4-opts-frame-ledger.md))
+- [ ] **⚡ New crate C5: opts-simd-math** — [M-0200](docs/src/roadmap/phase-20/M-0200.md) — 📝 proposed 2026-12-11 ([ISS-178](docs/dev/issues/ISS-178-perf-c5-opts-simd-math.md))
+  - C6 (`opts-gpu-cull`) is deferred: [ISS-179](docs/dev/issues/ISS-179-perf-c6-opts-gpu-cull-deferred.md).
+  - ADRs to be written when their milestone starts: 0065 to 0069 (new crates), 0070 (determinism), 0071 (`unsafe`); see the phase page.
 
 ---
 
