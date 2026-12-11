@@ -592,7 +592,7 @@ Note: **🎓 Tutorials & Examples**
 ## ⚡ Phase 20: Performance and machine utilisation
 *Goal: turn the performance paradigm audit (`docs/dev/audits/perf-paradigms-2026-12-11.md`) into measured work: trustworthy measurements first, then the traffic tick, tile spawn budget, mirror cost, coordinator and the measured work that follows. Status: proposed 2026-12-11; nothing started; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189).*
 
-- [ ] **⚡ Measurement trustworthiness** — [M-0183](docs/src/roadmap/phase-20/M-0183.md) — 📝 proposed 2026-12-11 ([ISS-155](docs/dev/issues/ISS-155-perf-measurement-trustworthy.md))
+- [~] **⚡ Measurement trustworthiness** — [M-0183](docs/src/roadmap/phase-20/M-0183.md) — 🟡 in progress on `agent/m0183-protocol` (protocol page and gate script done; frame runs open) ([ISS-155](docs/dev/issues/ISS-155-perf-measurement-trustworthy.md))
 - [ ] **⚡ Determinism rules** — [M-0184](docs/src/roadmap/phase-20/M-0184.md) — 📝 proposed 2026-12-11 ([ISS-188](docs/dev/issues/ISS-188-perf-q9-determinism-page.md))
 - [ ] **⚡ Traffic tick data structures** — [M-0185](docs/src/roadmap/phase-20/M-0185.md) — 📝 proposed 2026-12-11 ([ISS-156](docs/dev/issues/ISS-156-perf-traffic-tick-scans.md))
 - [ ] **⚡ Tile spawn budget** — [M-0186](docs/src/roadmap/phase-20/M-0186.md) — 📝 proposed 2026-12-11 ([ISS-157](docs/dev/issues/ISS-157-perf-tile-spawn-spikes.md))

@@ -17,6 +17,8 @@ R1 approved: measure first on an idle machine. This goes first, before any other
 
 ## Acceptance
 
-- Protocol page written; load average below 2 for 60 s before each run; five repetitions; p50, p99, 1 % low.
+- [x] Protocol page written: `docs/src/architecture/performance-measurement-protocol.md` (on `agent/m0183-protocol`, not merged; owner acceptance pending).
+- [x] Idle gate script: `scripts/measure_gate.py` prints the report line (uptime, load, lock states) and exits 3 at 1-minute load 2 or higher; tested by `scripts/test_measure_gate.py` (on `agent/m0183-protocol`).
+- [ ] Five frame runs on Spandau and Bad Hügelsdorf at fixed quality (need the game and an idle machine; not done).
 - New benches of §7.2 (traffic, compose, coordinator) exist; spawn and script benches follow with their milestones.
 - Every report names load average and lock state.
