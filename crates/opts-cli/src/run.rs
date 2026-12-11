@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use clap::Parser;
+use clap::{Parser, ValueEnum};
 
 use crate::client::{Client, ClientConfig, ClientError};
 use crate::commands::{build_params, find, COMMANDS};
@@ -15,9 +15,19 @@ mod token;
 use batch::run_batch;
 use method::{apply_cli_defaults, is_slow, split_method};
 
+/// The output format chosen with `--format` (or its alias `--json`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub enum Format {
+    /// Readable text (the default).
+    Human,
+    /// One JSON document per result, `{"result": …}` or `{"error": {…}}`.
+    Json,
+}
+
 /// Remote control of a running OPTS instance.
 ///
-/// Exit codes: 0 success, 1 command error, 2 connection error, 3 protocol error.
+/// Exit codes (see [`crate::exit`]): 0 success, 1 failure, 2 usage error, 3 connection error,
+/// 4 protocol error.
 #[derive(Parser, Debug, Clone)]
 #[command(name = "opts-cli", version, about, trailing_var_arg = true)]
 pub struct Cli {
@@ -37,8 +47,11 @@ pub struct Cli {
     /// The token, resolved by [`Cli::resolve_token`]; not a flag.
     #[arg(skip)]
     pub token: Option<String>,
-    /// Print results as JSON.
-    #[arg(long)]
+    /// Output format: `human` (default) or `json` (one JSON document per result).
+    #[arg(long, value_enum, value_name = "FORMAT", conflicts_with = "json")]
+    pub format: Option<Format>,
+    /// Alias for `--format json`.
+    #[arg(long, conflicts_with = "format")]
     pub json: bool,
     /// Print nothing on success.
     #[arg(long, short)]
@@ -55,7 +68,7 @@ impl Cli {
     /// The output mode selected by the flags.
     #[must_use]
     pub fn mode(&self) -> OutputMode {
-        if self.json {
+        if self.json || self.format == Some(Format::Json) {
             OutputMode::Json
         } else if self.quiet {
             OutputMode::Quiet
@@ -86,12 +99,12 @@ pub fn out(text: &str) {
 pub fn execute(client: &mut Client, mode: OutputMode, words: &[String]) -> u8 {
     let Some((method, rest)) = split_method(words) else {
         errln!("no command given; try `opts-cli list`");
-        return 1;
+        return crate::exit::USAGE;
     };
     let method = method.as_str();
     if let Some(e) = token::auth_argument_error(method, rest) {
         errln!("{e}");
-        return 1;
+        return crate::exit::USAGE;
     }
     let params = match find(method) {
         Some(spec) => build_params(spec, rest),
@@ -101,7 +114,7 @@ pub fn execute(client: &mut Client, mode: OutputMode, words: &[String]) -> u8 {
         Ok(p) => p,
         Err(e) => {
             errln!("{e}");
-            return 1;
+            return crate::exit::USAGE;
         }
     };
     let mut params = params;
@@ -114,11 +127,11 @@ pub fn execute(client: &mut Client, mode: OutputMode, words: &[String]) -> u8 {
             if let Some(text) = render_result(mode, method, &result) {
                 out(&text);
             }
-            0
+            crate::exit::SUCCESS
         }
         Err(ClientError::Rpc(e)) => {
             errln!("{}", render_error(mode, &e));
-            1
+            crate::exit::FAILURE
         }
         Err(e) => {
             errln!("{e}");
@@ -145,13 +158,13 @@ pub fn run(cli: &Cli) -> u8 {
     match first {
         Some("list") => {
             print_list();
-            0
+            crate::exit::SUCCESS
         }
         Some("repl") => crate::repl::run_repl(Client::new(cli.config()), mode),
         Some("batch") => run_batch(&mut Client::new(cli.config()), mode),
         Some("watch") => {
             errln!("`watch` needs the event stream, which protocol 1.0 does not have yet");
-            1
+            crate::exit::FAILURE
         }
         _ => execute(&mut Client::new(cli.config()), mode, &cli.words),
     }

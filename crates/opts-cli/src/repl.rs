@@ -55,7 +55,7 @@ fn history_path() -> Option<std::path::PathBuf> {
 pub fn run_repl(mut client: Client, mode: OutputMode) -> u8 {
     let Ok(mut editor) = Editor::<CommandHelper, FileHistory>::new() else {
         errln!("cannot start the line editor");
-        return 1;
+        return crate::exit::FAILURE;
     };
     editor.set_helper(Some(CommandHelper));
     let history = history_path();

@@ -49,8 +49,9 @@ opts-cli list                          # every command with a one-line descripti
 
 Commands with dots may be written with spaces (`opts-cli trace set full` is `trace.set`).
 
-Global flags go before the command: `--host`, `--port` (default 44201), `--token`, `--json`, `--quiet`,
-`--timeout-ms`. Exit codes: 0 success, 1 command error, 2 no connection, 3 protocol error.
+Global flags go before the command: `--host`, `--port` (default 44201), `--token`, `--format human|json`
+(`--json` is an alias), `--quiet`, `--timeout-ms`. Exit codes: 0 success, 1 failure, 2 usage error,
+3 no connection, 4 protocol error. Details: [exit codes and output formats](../../docs/crates/opts-cli-exit-codes-and-output.md).
 
 ## Examples (as code)
 

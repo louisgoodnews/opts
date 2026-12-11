@@ -34,6 +34,8 @@ OPTS already has crates with these names or close to them. The epic cannot start
 - **D1: extend `opts-cli`.** The template's command groups are added to the existing crate; the control-protocol client stays as one group.
 - **D2: extend `opts-logging` in place.** The existing `tracing` stack is kept; the template's requirements are added to it.
 - **D3: keep `opts-debugger`, create `opts-debugging`.** `opts-debugger` stays the frame and trace tool (ISS-096). `opts-debugging` is the runtime toolkit of the template (crash reports, invariants, timing, introspection, health checks).
+- **D5: exit codes follow the template (decided 2026-12-11 by the owner).** `0` success, `1` failure, `2` usage error, `3` connection error, `4` protocol error. Defined in `crates/opts-cli/src/exit.rs`, documented in [exit codes and output formats](../../crates/opts-cli-exit-codes-and-output.md). Connection and protocol codes move from `2` and `3`; usage errors move from `1` to `2`.
+- **D6: output format (decided 2026-12-11 by the owner).** `--format human|json` (default `human`) is the output flag. `--json` stays as an alias of `--format json`; the two cannot be combined.
 - **D4: dependencies ([decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md)).** `opts-logging` keeps `tracing` and adds no crate; `opts-debugging` uses std only; `opts-cli` adds `clap_complete` 4.6.12 (one new crate). Size rolling and redaction are written in `opts-logging`. The owner accepted these choices in commit `6c9405be`.
 
 ## 3. Stories
@@ -48,10 +50,11 @@ OPTS already has crates with these names or close to them. The epic cannot start
 
 - [ ] Command groups as data: one enum per group (`app`, `debug`, `log`, `config`, `version`), dispatch to plain functions. The existing control-protocol commands become the `app` group, or a `control` group if D1 keeps them apart.
 - [ ] `debug` drives `opts-debugging` (story D). `log` shows and changes log levels and tails log files (story L). `config` shows and validates configuration. `version` prints the versions.
+- [x] Exit codes fixed and documented in one place (D5): `crates/opts-cli/src/exit.rs` and [the reference page](../../crates/opts-cli-exit-codes-and-output.md); usage errors return `2`. Tests: `run::tests::missing_command_and_bad_arguments_exit_with_the_usage_code`, `tests/protocol_test.rs` (codes 3 and 4).
+- [x] `--format human|json` on every command (a global flag), `--json` kept as an alias (D6). Tests: `run::tests::format_flag_and_json_alias_select_the_same_output`, `run::tests::an_unknown_format_is_a_usage_error_and_json_conflicts_with_format`.
 - [ ] Every command works without a prompt: inputs from flags, arguments or stdin.
 - [ ] `--dry-run` on every command with side effects.
 - [ ] `--format json` on every command; human-readable output by default.
-- [ ] Exit codes fixed and documented in one place: 0 success, 1 failure, 2 usage error, further codes listed in the docs.
 - [ ] Shell completions generated from the command definitions.
 - [ ] An integration test per command in the crate's `tests/`.
 - [ ] The application binary (`opts`, `crates/opts-game`) is a thin wrapper that hands its arguments to `opts-cli`.
