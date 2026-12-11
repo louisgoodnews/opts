@@ -36,6 +36,7 @@
 - [Applications]()
   - [opts-game](opts-game.md)
   - [opts-cli](opts-cli.md)
+  - [opts-cli: exit codes and output formats](opts-cli-exit-codes-and-output.md)
   - [opts-tools](opts-tools/README.md)
 - [Development]()
   - [opts-benchmark](opts-benchmark.md)

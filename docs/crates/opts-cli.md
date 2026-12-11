@@ -65,7 +65,7 @@ assert_eq!(code::UNAUTHORIZED, 1003);
 ## The `opts-cli` binary
 
 ```text
-opts-cli [--host H] [--port P] [--token T] [--json] [--quiet] [--timeout-ms N] <command> [arguments…]
+opts-cli [--host H] [--port P] [--token T] [--format human|json] [--json] [--quiet] [--timeout-ms N] <command> [arguments…]
 ```
 
 * **Commands** are protocol methods (`opts-cli list` prints them with descriptions); `repl`, `batch` and
@@ -73,10 +73,12 @@ opts-cli [--host H] [--port P] [--token T] [--json] [--quiet] [--timeout-ms N] <
   `name=value` pairs as parameters (JSON when it parses), so the client works against newer servers.
 * **Arguments**: positional values, `--flag value`, `--flag=value`, `name=value`, or `--json '{…}'` for a
   whole parameter object. Booleans accept `true/false/on/off/1/0`; a bare `--flag` means `true`.
-* **Output**: human text by default (`key: value` lines, one log line per row), `--json` prints
-  `{"result": …}` or `{"error": {…}}`, `--quiet` prints nothing on success.
-* **Exit codes**: `0` success · `1` command error (server error object, bad arguments) · `2` connection
-  error · `3` protocol error (reply that is not valid JSON-RPC, id mismatch).
+* **Output**: `--format human` (default; `key: value` lines, one log line per row) or `--format json`
+  (`{"result": …}` or `{"error": {…}}`); `--json` is an alias. `--quiet` prints nothing on success.
+  See [exit codes and output formats](opts-cli-exit-codes-and-output.md).
+* **Exit codes**: `0` success · `1` failure (server error object) · `2` usage error (bad arguments or input) ·
+  `3` connection error · `4` protocol error (reply that is not valid JSON-RPC, id mismatch). Table and
+  history: [exit codes and output formats](opts-cli-exit-codes-and-output.md).
 * **Timeouts**: `--timeout-ms` (10 s) applies to connect and read; `sim.step`, `scene.load_map`,
   `scene.unload` and `vehicle.set` automatically allow 120 s.
 * **REPL** (`opts-cli repl`): Tab completes method names, `? [command]` shows help, `exit`/Ctrl-D leave,

@@ -10,9 +10,9 @@ use crate::transport::{Connection, TransportError};
 /// Why a call failed.
 #[derive(Debug)]
 pub enum ClientError {
-    /// No connection could be made or kept (exit code 2).
+    /// No connection could be made or kept (exit code 3).
     Connection(String),
-    /// The server's reply was not valid protocol (exit code 3).
+    /// The server's reply was not valid protocol (exit code 4).
     Protocol(String),
     /// The server answered with an error object (exit code 1).
     Rpc(RpcError),
@@ -34,9 +34,9 @@ impl ClientError {
     #[must_use]
     pub fn exit_code(&self) -> u8 {
         match self {
-            Self::Rpc(_) => 1,
-            Self::Connection(_) => 2,
-            Self::Protocol(_) => 3,
+            Self::Rpc(_) => crate::exit::FAILURE,
+            Self::Connection(_) => crate::exit::CONNECTION,
+            Self::Protocol(_) => crate::exit::PROTOCOL,
         }
     }
 }
