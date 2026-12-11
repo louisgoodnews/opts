@@ -18,5 +18,5 @@ R1 approved: measure first on an idle machine. This goes first, before any other
 ## Acceptance
 
 - Protocol page written; load average below 2 for 60 s before each run; five repetitions; p50, p99, 1 % low.
-- New benches of §7.2 (traffic, compose, coordinator) exist; spawn and script benches follow with their milestones.
+- New benches of §7.2 (traffic, compose, coordinator) exist; spawn and script benches follow with their milestones. Status: committed on `agent/m0183-benches` in `crates/opts-benchmark/benches/` (`traffic_step.rs`, `ground_compose.rs`, `coordinator.rs`), awaiting the merge step; frame runs not started.
 - Every report names load average and lock state.

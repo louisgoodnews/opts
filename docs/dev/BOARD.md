@@ -430,7 +430,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 _Proposed from the [performance paradigm audit](audits/perf-paradigms-2026-12-11.md) (see [Phase 20](../src/roadmap/phase-20/README.md)). Nothing here is approved or started; all ten owner questions were decided 2026-12-11 (ISS-180 to ISS-189)._
 
-- [ ] 🟠 **Measurement trustworthiness (M-0183)** — phase 20, proposed 2026-12-11; nothing started · [ISS-155](issues/ISS-155-perf-measurement-trustworthy.md)
+- [~] 🟠 **Measurement trustworthiness (M-0183)** — phase 20, proposed 2026-12-11; the three benches (traffic step, ground compose, coordinator) are committed on `agent/m0183-benches`, awaiting the merge step; protocol and frame runs not started · [ISS-155](issues/ISS-155-perf-measurement-trustworthy.md)
 - [ ] 🟠 **Determinism rules for order and float paths (M-0184)** — phase 20, proposed 2026-12-11; nothing started · [ISS-188](issues/ISS-188-perf-q9-determinism-page.md)
 - [ ] 🟠 **Traffic tick data structures (M-0185)** — phase 20, proposed 2026-12-11; nothing started · [ISS-156](issues/ISS-156-perf-traffic-tick-scans.md)
 - [ ] 🟠 **Tile spawn budget (M-0186)** — phase 20, proposed 2026-12-11; nothing started · [ISS-157](issues/ISS-157-perf-tile-spawn-spikes.md)
