@@ -13,7 +13,7 @@ Is the generalisation of the streaming budget into a ledger across systems accep
 
 ## Decision (owner, 2026-12-11)
 
-Frame ledger across systems (N1, C4 in M-0199), with a visible spawn delay accepted. The time-to-last-tile growth threshold was not part of this answer and stays unset until the owner gives it.
+Frame ledger across systems (N1, C4 in M-0199), with a visible spawn delay accepted. Time-to-last-tile growth threshold: 30 % (owner, 2026-12-12, the audit's placeholder value).
 
 The options list from the audit is kept below for the record.
 

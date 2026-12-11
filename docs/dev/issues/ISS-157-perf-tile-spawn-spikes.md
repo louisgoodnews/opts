@@ -18,5 +18,5 @@ R3 approved: go ahead with the tile spawn budget (frame ledger, C4); a visible s
 ## Acceptance
 
 - p99 and max frame time over a 60 s Spandau drive, with and without the ledger, five repetitions.
-- Time to the last tile reported; threshold set by the owner (Q2).
+- Time to the last tile reported; growth threshold 30 % (owner, Q2, 2026-12-12).
 - Spawn order deterministic for a fixed input.

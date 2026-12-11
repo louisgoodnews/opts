@@ -13,7 +13,7 @@
 
 ## Decision (owner, 2026-12-11)
 
-`unsafe` is allowed in one reviewed crate only, for the memory-mapping (C2 `opts-omsi-view`) and SIMD (C5 `opts-simd-math`) work, each reviewed before merge. Note for the owner: the answer names two crates while saying 'one crate only'; the reading recorded here is one reviewed crate per milestone (M-0197 and M-0200). ADR 0071 records the exception.
+`unsafe` is allowed in one reviewed crate per milestone: one for memory mapping (M-0197, C2 `opts-omsi-view`) and one for SIMD (M-0200, C5 `opts-simd-math`), each reviewed before merge. Wording confirmed by the owner on 2026-12-12 (the 2026-12-11 answer said "one crate only" while naming two). ADR 0071 records the exception.
 
 The options list from the audit is kept below for the record.
 
