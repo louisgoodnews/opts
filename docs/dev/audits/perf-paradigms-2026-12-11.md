@@ -24,7 +24,7 @@ Conventions: **P0** = do first, high gain for the effort; **P1** = after the P0 
 ### 1.2 Counts
 
 - Standard paradigms catalogued: 15 (section 4).
-- Novel paradigms: 8 (section 5).
+- Novel paradigms: 9 (section 5, N1 to N9).
 - New-crate proposals: 6 (section 6).
 - Crates: 130 (section 3 covers each one: 30 of them in depth or with a code pointer, the rest by header and dependency list).
 
