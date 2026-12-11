@@ -13,10 +13,13 @@ under this protocol is not evidence for or against a change.
 
 * Before each run the 1-minute load average must be **below 2** on the 16 threads of the workstation.
   The 60 seconds before a run count: the load must stay below 2 for 60 s, otherwise the run is aborted.
-* A run that starts or finishes with a 1-minute load average of **2 or higher is invalid**. It is
+* A run that starts with a 1-minute load average of **2 or higher is invalid**. It is
   recorded as invalid, with its numbers, and is not used as evidence (CLAUDE.md §5). The board records
   that frame times taken on a loaded machine could not separate the settings (`docs/dev/BOARD.md:117`,
   `:166`).
+* The load is measured **only before** a run. The game's own load during a run is expected and does
+  not invalidate it. A reading taken after the run may be recorded for information, but it does not
+  decide validity (owner decision of 2026-12-11).
 * Run `python3 scripts/measure_gate.py` immediately before the run. It exits with code 3 and a message
   when the 1-minute load is 2 or higher, and otherwise prints one JSON line.
 
