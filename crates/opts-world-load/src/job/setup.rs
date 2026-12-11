@@ -41,6 +41,7 @@ pub(super) fn new_job(
         tile_splines: HashMap::new(),
         tile_aligned: HashMap::new(),
         placed: HashMap::new(),
+        rail_source_names: HashMap::new(),
         tile_ground: None,
         sco_cache: HashMap::new(),
         sound_cfgs: HashMap::new(),
