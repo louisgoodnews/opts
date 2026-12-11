@@ -49,6 +49,7 @@ It complements rustdoc rather than duplicating it:
 | [`opts-cli`](opts-cli/) | lib | Application | 🔁 Becomes the `opts` binary |
 | [`opts-tools`](opts-tools/) | bin | Application | 🔁 Becomes the tool-command library |
 | [`opts-benchmark`](opts-benchmark/) | lib | Development | 🔁 Dev-only, `publish = false` |
+| [`opts-debugging`](opts-debugging.md) | lib | Foundation (L0) | 🆕 Runtime debugging toolkit, invariant macros first (ISS-152 story D) |
 
 Legend: ✅ keep as-is · 🔁 rename / repurpose / restructure · 🆕 planned · 💭 speculative · ⚠️ currently broken or rule-violating
 
