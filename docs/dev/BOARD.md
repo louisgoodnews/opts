@@ -430,7 +430,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 _Proposed from the [performance paradigm audit](audits/perf-paradigms-2026-12-11.md) (see [Phase 20](../src/roadmap/phase-20/README.md)). Nothing here is approved or started; all ten owner questions were decided 2026-12-11 (ISS-180 to ISS-189)._
 
-- [~] 🟠 **Measurement trustworthiness (M-0183)** — phase 20, proposed 2026-12-11; protocol page and idle gate script merged in `26229920` (`scripts/measure_gate.py`, test `scripts/test_measure_gate.py`); the three benches (traffic step, ground compose, coordinator) merged with this change; frame runs not started · [ISS-155](issues/ISS-155-perf-measurement-trustworthy.md)
+- [~] 🟠 **Measurement trustworthiness (M-0183)** — phase 20, proposed 2026-12-11; protocol page and idle gate script merged in `26229920` (`scripts/measure_gate.py`, test `scripts/test_measure_gate.py`); the three benches (traffic step, ground compose, coordinator) merged in `b1fefaa0`; frame runs done 2026-12-11 under the load-before-only rule (protocol change on this branch; owner decision); spawn and script benches follow with their milestones · [ISS-155](issues/ISS-155-perf-measurement-trustworthy.md)
 - [ ] 🟠 **Determinism rules for order and float paths (M-0184)** — phase 20, proposed 2026-12-11; nothing started · [ISS-188](issues/ISS-188-perf-q9-determinism-page.md)
 - [ ] 🟠 **Traffic tick data structures (M-0185)** — phase 20, proposed 2026-12-11; nothing started · [ISS-156](issues/ISS-156-perf-traffic-tick-scans.md)
 - [ ] 🟠 **Tile spawn budget (M-0186)** — phase 20, proposed 2026-12-11; nothing started · [ISS-157](issues/ISS-157-perf-tile-spawn-spikes.md)

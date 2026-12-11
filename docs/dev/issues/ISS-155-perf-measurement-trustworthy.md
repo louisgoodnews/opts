@@ -19,6 +19,6 @@ R1 approved: measure first on an idle machine. This goes first, before any other
 
 - [x] Protocol page written: `docs/src/architecture/performance-measurement-protocol.md` (merged in `26229920`).
 - [x] Idle gate script: `scripts/measure_gate.py` prints the report line (uptime, load, lock states) and exits 3 at 1-minute load 2 or higher; tested by `scripts/test_measure_gate.py` (merged in `26229920`).
-- [ ] Five frame runs on Spandau and Bad Hügelsdorf at fixed quality (need the game and an idle machine; not done).
+- [x] Five frame runs on Spandau and Bad Hügelsdorf at fixed quality, under the load-before-only rule (2026-12-11, all ten exit 0, all pre-run gates valid). Berlin-Spandau average 11.312 to 11.633 ms (spread 0.321 ms, 2.8 %); Bad Hügelsdorf average 8.647 to 8.909 ms (spread 0.262 ms, 3.0 %). Two earlier attempts with an after-run gate were invalid: the game's own load pushed the post-run reading above 2 in every run.
 - New benches of §7.2 (traffic, compose, coordinator) exist in `crates/opts-benchmark/benches/` (`traffic_step.rs`, `ground_compose.rs`, `coordinator.rs`), merged with this change; spawn and script benches follow with their milestones.
 - Every report names load average and lock state.
