@@ -52,3 +52,18 @@ Commands:
 - Crash replay: the built target binary with the crash file as its argument.
 
 The command lines of the first-round runs of the other four targets were not recorded with the results.
+
+## cargo-fuzz targets for the text readers (2026-12-11, branch `agent/iss005-text-x-fuzz`)
+
+- Added `fuzz/fuzz_targets/sli_parse.rs` (`SplineProfile::parse`) and `hof_parse.rs` (`HofFile::parse_bytes`). `x_parse` and `bus_parse` were already in `fuzz/`.
+- Seeds in `fuzz/seeds/<target>/` (valid sample, truncation, huge count), written for this project; source and run commands in `fuzz/README.md`.
+- Runs: `cargo-seq.sh +nightly fuzz run <target> <scratch corpus> -- -max_total_time=60`, no crash, no artifact:
+
+| Target | Runs in 60 s | Result |
+| :--- | ---: | :--- |
+| `x_parse` | 1,975,848 | no crash |
+| `bus_parse` | 2,032,337 | no crash |
+| `sli_parse` | 1,950,231 | no crash |
+| `hof_parse` | 1,838,724 | no crash |
+
+- The fuzz item of ISS-006 is complete for the four text readers (the binary and map targets were run 2026-11-30, above).

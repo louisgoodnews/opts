@@ -10,6 +10,7 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 opts-omsi-binary = { path = "../crates/opts-omsi-binary" }
+opts-omsi-scenery = { path = "../crates/opts-omsi-scenery" }
 opts-omsi-vehicles = { path = "../crates/opts-omsi-vehicles" }
 opts-omsi-map = { path = "../crates/opts-omsi-map" }
 
@@ -48,6 +49,20 @@ bench = false
 [[bin]]
 name = "map_terrain_parse"
 path = "fuzz_targets/map_terrain_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sli_parse"
+path = "fuzz_targets/sli_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "hof_parse"
+path = "fuzz_targets/hof_parse.rs"
 test = false
 doc = false
 bench = false
