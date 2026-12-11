@@ -6,6 +6,7 @@ use clap::{Parser, ValueEnum};
 
 use crate::client::{Client, ClientConfig, ClientError};
 use crate::commands::{build_params, find, COMMANDS};
+use crate::group::CommandGroup;
 use crate::output::{render_error, render_result, OutputMode};
 use crate::protocol::DEFAULT_PORT;
 
@@ -97,6 +98,13 @@ pub fn out(text: &str) {
 
 /// Runs one command from words and prints the outcome; returns the process exit code.
 pub fn execute(client: &mut Client, mode: OutputMode, words: &[String]) -> u8 {
+    if let Some(group) = words
+        .first()
+        .map(String::as_str)
+        .and_then(CommandGroup::from_word)
+    {
+        return group.run(mode);
+    }
     let Some((method, rest)) = split_method(words) else {
         errln!("no command given; try `opts-cli list`");
         return crate::exit::USAGE;

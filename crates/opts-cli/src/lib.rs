@@ -21,6 +21,8 @@ pub mod client;
 pub mod commands;
 pub mod exit;
 #[cfg(feature = "client")]
+pub mod group;
+#[cfg(feature = "client")]
 pub mod output;
 pub mod reference;
 #[cfg(feature = "client")]
@@ -30,3 +32,5 @@ pub mod run;
 pub mod token;
 #[cfg(feature = "client")]
 pub mod transport;
+#[cfg(feature = "client")]
+pub mod version;

@@ -69,7 +69,13 @@ opts-cli [--host H] [--port P] [--token T] [--format human|json] [--json] [--qui
 ```
 
 * **Commands** are protocol methods (`opts-cli list` prints them with descriptions); `repl`, `batch` and
-  `list` are handled locally. A method this build does not know is still sent, with `--name value` /
+  `list` are handled locally.
+* **`version`** (command group `version`, `src/group.rs` and `src/version.rs`) prints the `opts-cli` crate version,
+  the control protocol version and the workspace `rust-version` (MSRV). It reads only its own compile-time
+  constants: no connection, no file, exit `0`, also with no server running. Output: `key: value` lines, or
+  `{"result": {"opts_cli", "protocol_version", "rust_version"}}` with `--format json`. Because it is answered
+  locally, `version` typed as a command never reaches the server; the server's own `version` method (the app
+  version of the running game) is still sent by `batch`, e.g. `[{"method": "version"}]` on stdin. A method this build does not know is still sent, with `--name value` /
   `name=value` pairs as parameters (JSON when it parses), so the client works against newer servers.
 * **Arguments**: positional values, `--flag value`, `--flag=value`, `name=value`, or `--json '{…}'` for a
   whole parameter object. Booleans accept `true/false/on/off/1/0`; a bare `--flag` means `true`.
