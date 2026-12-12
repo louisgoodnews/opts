@@ -5,7 +5,9 @@
 //! cannot pass trivially. Later work (N2 worker counts, C5 scalar against SIMD) extends this test.
 
 use glam::DVec2;
-use opts_traffic::{ConnectParams, IdmParams, LaneGraph, LaneKind, LaneSegment, TrafficWorld};
+use opts_traffic::{
+    ConnectParams, IdmParams, LaneGraph, LaneKind, LaneSegment, Obstacle, TrafficWorld,
+};
 
 /// Fixed simulation tick of the game, seconds (64 Hz).
 const DT: f64 = 1.0 / 64.0;
@@ -16,7 +18,7 @@ const ROADS: usize = 4;
 /// Agents per road, 20 m apart.
 const PER_ROAD: usize = 50;
 /// Golden hash of the baseline scenario, pinned before the M-0185 changes; every change must keep it.
-const GOLDEN: u64 = 18245327540357484557;
+const GOLDEN: u64 = 18389852141914090204;
 /// Seed of the world's random choices.
 const SEED: u64 = 184;
 
@@ -51,6 +53,18 @@ fn run(speed: f64, seed: u64) -> u64 {
                 .expect("the spacing leaves room for every agent");
         }
     }
+    // Obstacles across the roads, so that the phantom scan does real work (M-0185).
+    world.set_obstacles(
+        (0..6)
+            .map(|k| Obstacle {
+                centre: DVec2::new((k % ROADS) as f64 * 10.0, 400.0 + k as f64 * 200.0),
+                heading: 0.0,
+                length: 4.5,
+                width: 2.0,
+                velocity: DVec2::ZERO,
+            })
+            .collect(),
+    );
     for _ in 0..STEPS {
         world.step(DT);
     }
@@ -65,6 +79,10 @@ fn run(speed: f64, seed: u64) -> u64 {
         feed(&mut h, a.accel.to_bits());
         feed(&mut h, a.lateral.to_bits());
     }
+    assert!(
+        world.phantom_count() > 0,
+        "the obstacles must block some lane"
+    );
     h
 }
 
