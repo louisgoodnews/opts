@@ -89,7 +89,14 @@ fn traffic_step(c: &mut Criterion) {
         let id = BenchmarkId::from_parameter(format!("{agents}_agents_{OBSTACLES}_obstacles"));
         group.bench_with_input(id, &base, |b, base| {
             b.iter_batched_ref(
-                || base.clone(),
+                || {
+                    // The first step builds each lane's conflict cache, which the game does once
+                    // and keeps; a fresh clone would pay it on every timed step. One untimed step
+                    // makes the timed step the steady-state one.
+                    let mut w = base.clone();
+                    w.step(DT);
+                    w
+                },
                 |w| w.step(black_box(DT)),
                 BatchSize::LargeInput,
             );
