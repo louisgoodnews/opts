@@ -16,12 +16,13 @@ impl TrafficWorld {
             self.extend_plan(i);
         }
         self.add_phantoms();
-        let mut by_lane = self.agents_by_lane();
+        let mut by_lane = std::mem::take(&mut self.by_lane);
+        self.refill_agents_by_lane(&mut by_lane);
         if self.lane_change_pass(&by_lane) {
             for i in 0..self.agents.len() {
                 self.extend_plan(i);
             }
-            by_lane = self.agents_by_lane();
+            self.refill_agents_by_lane(&mut by_lane);
         }
         let looks: Vec<Vec<(LaneId, f64)>> =
             (0..self.agents.len()).map(|i| self.lookahead(i)).collect();
@@ -63,6 +64,7 @@ impl TrafficWorld {
                 k += 1;
             }
         }
+        self.by_lane = by_lane;
         self.remove_phantoms();
     }
 

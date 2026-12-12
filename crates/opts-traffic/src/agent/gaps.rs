@@ -90,18 +90,22 @@ impl TrafficWorld {
         None
     }
 
-    /// Agents per lane, rearmost first; ties broken by id so the order is deterministic.
-    pub(crate) fn agents_by_lane(&self) -> HashMap<LaneId, Vec<usize>> {
-        let mut by_lane: HashMap<LaneId, Vec<usize>> = HashMap::new();
+    /// Refills `by_lane` with the agents per lane, rearmost first; ties broken by id so the order is
+    /// deterministic. Lists keep their capacity; lanes without agents are removed, as if the map
+    /// were built from scratch.
+    pub(crate) fn refill_agents_by_lane(&self, by_lane: &mut HashMap<LaneId, Vec<usize>>) {
+        for list in by_lane.values_mut() {
+            list.clear();
+        }
         for (i, a) in self.agents.iter().enumerate() {
             by_lane.entry(a.lane).or_default().push(i);
         }
+        by_lane.retain(|_, list| !list.is_empty());
         for list in by_lane.values_mut() {
             list.sort_by(|&x, &y| {
                 let (a, b) = (&self.agents[x], &self.agents[y]);
                 a.s.total_cmp(&b.s).then(a.id.cmp(&b.id))
             });
         }
-        by_lane
     }
 }
