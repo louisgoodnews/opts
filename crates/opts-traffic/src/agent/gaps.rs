@@ -35,7 +35,13 @@ impl TrafficWorld {
                 continue;
             };
             let o = if lane == a.lane {
-                let pos = list.iter().position(|&j| j == i)?;
+                // Lists are sorted by (s, id) in `agents_by_lane`, so the search is logarithmic.
+                let pos = list
+                    .binary_search_by(|&j| {
+                        let o = &self.agents[j];
+                        o.s.total_cmp(&a.s).then(o.id.cmp(&a.id))
+                    })
+                    .ok()?;
                 list.get(pos + 1)
             } else {
                 list.first()

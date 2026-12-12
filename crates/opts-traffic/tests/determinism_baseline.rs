@@ -15,6 +15,8 @@ const STEPS: usize = 640;
 const ROADS: usize = 4;
 /// Agents per road, 20 m apart.
 const PER_ROAD: usize = 50;
+/// Golden hash of the baseline scenario, pinned before the M-0185 changes; every change must keep it.
+const GOLDEN: u64 = 18245327540357484557;
 /// Seed of the world's random choices.
 const SEED: u64 = 184;
 
@@ -69,6 +71,7 @@ fn run(speed: f64, seed: u64) -> u64 {
 #[test]
 fn one_worker_against_itself_gives_the_same_hash() {
     let first = run(10.0, SEED);
+    assert_eq!(first, GOLDEN, "pinned hash changed");
     let second = run(10.0, SEED);
     assert_eq!(
         first, second,
