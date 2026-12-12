@@ -89,7 +89,7 @@ impl TrafficWorld {
             let axis = DVec2::new(o.heading.sin(), o.heading.cos());
             let right = DVec2::new(o.heading.cos(), -o.heading.sin());
             let reach = o.length * 0.5 + o.width + 4.0;
-            for id in self.graph.lane_ids().collect::<Vec<LaneId>>() {
+            for id in self.graph.lane_ids() {
                 let Some(lane) = self.graph.lane(id) else {
                     continue;
                 };
