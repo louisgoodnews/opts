@@ -594,7 +594,7 @@ Note: **🎓 Tutorials & Examples**
 
 - [~] **⚡ Measurement trustworthiness** — [M-0183](phase-20/M-0183.md) — 🟡 in progress on `agent/m0183-protocol` (protocol page and gate script done; frame runs open) ([ISS-155](../../dev/issues/ISS-155-perf-measurement-trustworthy.md))
 - [~] **⚡ Determinism rules** — [M-0184](phase-20/M-0184.md) — 🟡 in progress 2026-12-12: rules page and baseline test written; ADR 0070 open ([ISS-188](../../dev/issues/ISS-188-perf-q9-determinism-page.md))
-- [ ] **⚡ Traffic tick data structures** — [M-0185](phase-20/M-0185.md) — 📝 proposed 2026-12-11 ([ISS-156](../../dev/issues/ISS-156-perf-traffic-tick-scans.md))
+- [~] **⚡ Traffic tick data structures** — [M-0185](phase-20/M-0185.md) — 🟡 in progress 2026-12-12: four slices on master (leader lookup, obstacle lane scan, agents-by-lane buffer, old follower); hash unchanged; bench shows no gain outside spread; N2 spike open ([ISS-156](../../dev/issues/ISS-156-perf-traffic-tick-scans.md))
 - [ ] **⚡ Tile spawn budget** — [M-0186](phase-20/M-0186.md) — 📝 proposed 2026-12-11 ([ISS-157](../../dev/issues/ISS-157-perf-tile-spawn-spikes.md))
 - [ ] **⚡ Mirror-camera cost** — [M-0187](phase-20/M-0187.md) — 📝 proposed 2026-12-11 ([ISS-158](../../dev/issues/ISS-158-perf-mirror-cost.md))
 - [ ] **⚡ Tile coordinator and load path** — [M-0188](phase-20/M-0188.md) — 📝 proposed 2026-12-11 ([ISS-160](../../dev/issues/ISS-160-perf-tile-coordinator-quadratic.md))

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0185](../../src/roadmap/phase-20/M-0185.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner (not started) |
+| **Status** | approved 2026-12-11 by the owner; slices on master 2026-12-12 (`6fd93131`, `c24257e6`, `f3fbb22c`, `816c4779`); bench shows no gain outside the run-to-run spread (see M-0185) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 2; §3.3 |
 
 ## Summary
