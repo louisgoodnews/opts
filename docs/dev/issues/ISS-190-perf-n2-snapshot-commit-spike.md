@@ -1,0 +1,32 @@
+# ISS-190: N2 research spike: snapshot-then-commit traffic phases
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P0 |
+| **Milestone** | none yet: research spike, moved out of [M-0185](../../src/roadmap/phase-20/M-0185.md) when M-0185 closed (2026-12-13) |
+| **Status** | open: research spike, not started. Depends on the M-0184 rules page (`determinism-replays.md`, on master). |
+| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N2 |
+| **Supersedes** | [ISS-166](ISS-166-perf-n2-snapshot-commit-traffic.md), kept for history |
+
+## Summary
+
+Each traffic step reads an immutable snapshot, computes new states into a second array, and commits in one pass; lane changes move after the IDM pass. Partition by lane across workers with a fixed reduction order.
+
+## Starting point (2026-12-13)
+
+- The steady-state breakdown measured before the phantom-scan change was about 95 % `add_phantoms` and about 2 % accel. Accel is the part N2 would change.
+- Remeasure the breakdown on current master (`5cddc00a` or later) before any N2 work. If accel is still a small share, the case for N2 is weak and the spike should say so.
+
+## Owner decision (2026-12-11, carried over)
+
+N2 decided 2026-12-11: research spike first, and only after `determinism-replays.md` is written (M-0184).
+
+## Falsification
+
+- Final-state hash identical for 1, 2, 4 and 8 workers (traffic bench, 100 steps, 5k agents, fixed seed).
+- Falsified if hashes differ or speed-up at 8 workers is below 2×.
+
+## Acceptance
+
+- A short findings note with the remeasured steady-state breakdown and a go / no-go recommendation.
+- If go: the owner creates a milestone for the implementation. This issue does not implement N2.

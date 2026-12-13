@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0185](../../src/roadmap/phase-20/M-0185.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner; slices on master 2026-12-12 (`6fd93131`, `c24257e6`, `f3fbb22c`, `816c4779`); valid steady-state bench shows about 9× lower p50 with the phantom-scan block skip (`5cddc00a`); earlier 'no gain' result superseded (see M-0185) |
+| **Status** | closed 2026-12-13 with M-0185 at `5cddc00a`; approved 2026-12-11 by the owner; slices on master 2026-12-12 (`6fd93131`, `c24257e6`, `f3fbb22c`, `816c4779`); valid steady-state bench shows about 9× lower p50 with the phantom-scan block skip (`5cddc00a`); earlier 'no gain' result superseded (see M-0185) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 2; §3.3 |
 
 ## Summary

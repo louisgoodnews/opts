@@ -17,7 +17,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | [M-0183](M-0183.md) | Measurement trustworthiness | 🟠 High | ISS-155, ISS-185 | (a) |
 | [M-0184](M-0184.md) | Determinism rules for order and float paths | 🟠 High | ISS-188 | (m) |
-| [M-0185](M-0185.md) | Traffic tick data structures | 🟠 High | ISS-156, ISS-166, ISS-184 | (b) |
+| [M-0185](M-0185.md) | Traffic tick data structures | ✅ Done 2026-12-13 | ISS-156, ISS-184 | (b) |
 | [M-0186](M-0186.md) | Tile spawn budget | 🟠 High | ISS-157, ISS-165, ISS-177, ISS-181 | (c) |
 | [M-0187](M-0187.md) | Mirror-camera cost | 🟠 High | ISS-158, ISS-171, ISS-180, ISS-189 | (d) |
 | [M-0188](M-0188.md) | Tile coordinator and load path | 🟠 High | ISS-160, ISS-169, ISS-186 | (f) |
@@ -51,7 +51,7 @@ C6 (`opts-gpu-cull`) is deferred and has no milestone: [ISS-179](../../../dev/is
 | Top 10 recommendation 9 (zero-copy read) | M-0192 | ISS-163 |
 | Top 10 recommendation 10 (derived data) | M-0193 | ISS-164 |
 | N1 frame ledger | M-0186 | ISS-165 |
-| N2 snapshot-then-commit traffic | M-0185 | ISS-166 |
+| N2 snapshot-then-commit traffic | none (research spike) | ISS-190 |
 | N3 script tape | M-0194 | ISS-167 |
 | N4 content-addressed store | M-0193 | ISS-168 |
 | N5 index sidecar | M-0188 | ISS-169 |
