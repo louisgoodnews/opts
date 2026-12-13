@@ -91,7 +91,7 @@ The audit proposes ADR 0065 to 0069 for the new crates. Two more are needed. Non
 | 0067 | C3 `opts-derived`, cache rule and clean-room | M-0198 | Q8 |
 | 0068 | C4 `opts-frame-ledger`, or extension of `opts-stream-budget` | M-0199 | Q2 |
 | 0069 | C5 `opts-simd-math`, scalar reference and float rules | M-0200 | Q3 and M-0184 |
-| 0070 | Determinism rules (replaces the stub's gap); proposed, `docs/decisions/0070-determinism-rules.md`, not accepted | M-0184 | Q9 |
+| 0070 | Determinism rules (replaces the stub's gap); accepted 2026-12-13 (option A), `docs/decisions/0070-determinism-rules.md` | M-0184 | Q9 |
 | 0071 | `unsafe` exception policy (only if Q3 chooses option B) | M-0190 | Q3 |
 
 If Q1 accepts a mirror-ladder change, it is recorded in the M-0187 milestone and needs no ADR unless the owner asks for one.

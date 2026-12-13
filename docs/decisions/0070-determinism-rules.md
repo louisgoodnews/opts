@@ -1,8 +1,8 @@
 # 0070: Determinism rules for order and float paths
 
-- **Status:** proposed
+- **Status:** accepted (option A, 2026-12-13)
 - **Date:** 2026-12-13
-- **Decided by:** not yet accepted (owner decides; see "What the owner must decide")
+- **Decided by:** the owner, 2026-12-13 (answers recorded below)
 - **Scope:** M-0184 (determinism rules), and the order-changing and float-changing work it gates: N2 (ISS-166, snapshot-then-commit traffic phases), C5 (ISS-178, `opts-simd-math`); the test `crates/opts-traffic/tests/determinism_baseline.rs`
 - **Supersedes:** none
 
@@ -78,6 +78,15 @@ The owner's choice between options A, B and C sets the scope in item 1 and the b
 4. **Worker counts:** confirm that 1, 2, 4 and 8 workers are the required set, and on which machine the checks run (section 7 says the same machine).
 5. **Replays:** whether a replay format is wanted now (which would need its own decision and a check against section 6), or whether no feature may claim replay support until one exists, as the page says.
 6. **Who signs off a rule change:** the owner, as the page's opening paragraph requires, or a delegated reviewer.
+
+## Owner decisions (2026-12-13)
+
+1. **Option A:** the rules in the page, sections 1 to 7, are binding.
+2. **Scope:** all crates that advance simulation state.
+3. **Gate:** yes, the golden-hash test is the acceptance gate for N2 and C5; the 1, 2, 4 and 8 worker and scalar and SIMD lists are confirmed.
+4. **Machine:** the current machine runs the checks. No dedicated worker machine is set up.
+5. **Replays:** a replay format is wanted now. It is not designed yet, so it needs its own decision record and a check against section 6 before any feature may claim replay support. Until then no feature claims replay support.
+6. **Rule changes:** signed off by a delegated reviewer agent, not by the owner for each change.
 
 ## Links
 
