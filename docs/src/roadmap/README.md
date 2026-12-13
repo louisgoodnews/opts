@@ -325,7 +325,7 @@ Note: **🎓 Tutorials & Examples**
   - [~] Looks *Vivid* (default), *Natural*, *Bevy default*, live-switchable and persisted (implemented; reviewed 2026-10-25: the effect is too weak and needs expanding; *Natural* equals *Bevy default* until the calibration).
   - [ ] Physically calibrated sun, sky and exposure with cited reference values; reference-surface tests.
 - [ ] **🌑 Shadow Quality and Realism** — [M-0091](phase-8/M-0091.md)
-  - [ ] Assess and improve shadows with presets and measurements (R-40); a live *Shadow distance* setting exists since 2026-10-24 (`4d2a4955`).
+  - [ ] Assess and improve shadows with presets and measurements (R-40); on master: the *Shadows* setting `graphics.shadows` with presets (`c923d2de`, 2026-12-05) and a live *Shadow distance* setting (`4d2a4955`, 2026-10-24). Open: the before/after comparison on three scenes (visual, project lead), the cost per preset and the texture-quality doc.
 - [x] **🌳 Trees Move in the Wind** — [M-0144](phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension) (`509b43db`)
   - [x] Specification: [vegetation wind](../architecture/vegetation-wind.md).
   - [x] `[tree]` billboards bend in a vertex stage (shadows included) with the weather's wind; setting `graphics.tree_wind` (2026-10-26).
@@ -656,11 +656,11 @@ Note: Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts-omsi/src/f
 - [x] Split `bus.rs` (583 lines) and `world_parse.rs` (689 lines) to comply with 500-line file limit (F-006) — bus.rs 490 code lines (58fa24ba); world_parse.rs (now crates/opts-omsi/tests/) 393 code lines; both under the 500-line-of-code rule
 - [ ] Consolidate entity spawning boilerplate between `spawn` and `spawn_child` in `opts-gui` widgets (F-007)
 - [x] Execute link normalization sweep across `docs/src/roadmap/README.md` and meta reports (F-011) — check_links.py: 0 broken links in 519 files (`8ab2a3db`)
-- [ ] Reconcile stale Open Questions in promoted specifications (`o3d.md`, `x.md`, `bus.md`) into Resolved Questions (F-012)
+- [ ] Reconcile stale Open Questions in promoted specifications (`o3d.md`, `x.md`, `bus.md`) into Resolved Questions (F-012) — status 2026-12-13: nothing on master answers the remaining open rows (`o3d.md` Q-007–Q-010, `x.md` Q-X04–Q-X06, `bus.md` U-001 and U-003); `x.md` Q-X03 is half answered and says where; `o3d.md` Q-012 is resolved inline (Addendum 14) but still listed in its open table
 - [x] Integrate automated markdown link checker and mdBook validation step into CI workflow (F-015) — docs-links job in ci.yml (68bb7c6b); mdBook builds in deploy-docs.yml on docs pushes
 - [x] Create `rust-toolchain.toml` (pinned to stable) and `.editorconfig` in repository root (F-016) — a54b900d (pinned to 1.97.1, not "stable")
 - [x] Add `windows-latest` to GitHub Actions CI test matrix for cross-platform validation (F-017) — windows job in ci.yml (a54b900d, M-0042)
-- [ ] Control protocol follow-ups (M-0043): `entity.*`/`resource.*`/`asset.*` via reflection or `bevy_remote`, `debug.*`, event streaming (`opts-cli watch`), vehicle-state snapshot on hot reload — sim.set_time done (opts-game/src/control_environment.rs); entity.*/resource.*/asset.*/debug.* are in the CLI table but answer "not implemented"
+- [ ] Control protocol follow-ups (M-0043): `entity.*`/`resource.*`/`asset.*` via reflection or `bevy_remote`, `debug.*`, event streaming (`opts-cli watch`), vehicle-state snapshot on hot reload — sim.set_time done (opts-game/src/control_environment.rs); entity.*/resource.*/asset.*/debug.* are in the CLI table with no handler and answer `1007 UNSUPPORTED` ("not implemented in this build", `opts-bevy/src/control/channel.rs:33`); `opts-cli watch` exits with "needs the event stream" (`opts-cli/src/run.rs:173`)
 - [x] **🔎 Scene Trace** — [M-0087](phase-5/M-0087.md) (`ee800adc`)
   - [x] Opt-in debug mode that records and logs which mesh is placed where (tile, record, file, position, materials, decode quality), with `trace.pick/tile/find` in the control protocol (R-30).
 
