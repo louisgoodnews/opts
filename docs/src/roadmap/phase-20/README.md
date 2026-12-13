@@ -16,7 +16,7 @@
 | Milestone | Title | Priority | Issues | Request group |
 | :--- | :--- | :--- | :--- | :--- |
 | [M-0183](M-0183.md) | Measurement trustworthiness | 🟠 High | ISS-155, ISS-185 | (a) |
-| [M-0184](M-0184.md) | Determinism rules for order and float paths | 🟠 High | ISS-188 | (m) |
+| [M-0184](M-0184.md) | Determinism rules for order and float paths | 🟠 High | ISS-188, ISS-191 | (m) |
 | [M-0185](M-0185.md) | Traffic tick data structures | ✅ Done 2026-12-13 | ISS-156, ISS-184 | (b) |
 | [M-0186](M-0186.md) | Tile spawn budget | 🟠 High | ISS-157, ISS-165, ISS-177, ISS-181 | (c) |
 | [M-0187](M-0187.md) | Mirror-camera cost | 🟠 High | ISS-158, ISS-171, ISS-180, ISS-189 | (d) |
