@@ -19,6 +19,8 @@ pub use args::{CliArgs, MIN_WINDOW_SIZE};
 #[cfg(feature = "client")]
 pub mod client;
 pub mod commands;
+#[cfg(feature = "client")]
+pub mod completions;
 pub mod exit;
 #[cfg(feature = "client")]
 pub mod group;
