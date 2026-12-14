@@ -245,7 +245,7 @@ This sample has **not** been loaded in OMSI.
 
 | ID | Question | Priority |
 | :--- | :--- | :--- |
-| Q-X03 | Binary `.x` (26 files): does OMSI read them, and do they use compressed (`bzip`/`zlib`) sections? | 🟡 Medium |
+| Q-X03 | Binary `.x` (26 files): does OMSI read them, and do they use compressed (`bzip`/`zlib`) sections? *Partly answered:* none of the 26 uses compressed sections, and compressed variants are rejected (see the binary section above, line 318). Still open: whether OMSI loads them in-engine. | 🟡 Medium |
 | Q-X04 | Why do 17 of 2,686 sampled `Mesh` blocks fail the strict count check (parser limit vs. genuine anomalies)? | 🟡 Medium |
 | Q-X05 | Encoding of texture names with bytes above `0x7F` (CP1252?). | 🟢 Low |
 | Q-X06 | Which of the rare blocks (`MeshVertexColors`, skinning, animation, `DeclData`) does OMSI honour? | 🟡 Medium |
