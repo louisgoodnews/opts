@@ -95,6 +95,8 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _Work actively being executed in the current session._
 
+- [~] 🟡 **ISS-192: opts-cli shell completions and `--dry-run`** (M-0182, ISS-152 Story C) — started 2026-12-14 on epic branch `agent/iss152`; tasks `agent/iss152--iss192-completions` and `agent/iss152--iss192-dry-run`. Open: the `app`/`debug`/`log`/`config` groups (ISS-192 items 1 and 4).
+
 - [~] 🟡 **M-0161 Rail control scheme** (GAP-09) — started 2026-12-01 on `agent/m0161-rail-controls`. The lever, direction and keys were built on 2026-10-22 (`RailControls`, rail actions in the Help table); slice done in `e2ea8406`: a test that a lever step reaches the tram's `throttle` and `brake` script variables, and the key table in vehicle-controls.md. Open for a game run: the feel of the lever and the on-screen controls on the NF6D. [M-0161](../src/roadmap/phase-17/M-0161.md).
 - [~] 🟡 **M-0159 Passenger greetings and voices** (GAP-16) — started 2026-12-01 on `agent/m0159-voices`: first slice (one greeting per boarding from the pack's voice folder, read at runtime; cue fallback) per [decision 0020](../decisions/0020-m0159-voices-runtime-reference.md). [M-0159](../src/roadmap/phase-16/M-0159.md).
 - [~] 🟡 **M-0153 Stop request and stop-door interlocks** (GAP-08) — started 2026-12-01 on `agent/m0153-stop-request`; the stop request part is done (recorded in Recently Done, `7b945eb4`). Rear button routing and the door-lock cases for the rear button and baby switch are done in `892097cc` (on `agent/m0153-rear-doors`). Open: the in-game lamp check, the in-game rear-door and baby-switch interlock check (script-driven, no host test), and the rear button lamp in game. [M-0153](../src/roadmap/phase-16/M-0153.md).
