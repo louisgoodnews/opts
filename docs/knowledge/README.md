@@ -47,4 +47,4 @@ The evidence tags are:
 2. Check the term first: search the glossary files and the spec pages; if it exists, extend it rather than adding a second entry.
 3. Cite a source for every claim, using the template in strategy section 5. Mark anything unverified with ❓ and its question ID.
 4. Do not quote OMSI scripts, text or assets, and do not open OMSI executables (ADR-0002). File names and key names are fine.
-5. Run the hub checks once they exist (ISS-108), and open a pull request against `master` with the entry's `Verified` date.
+5. Run `python3 scripts/knowledge_check.py --check` (stdlib only, no build) and fix every finding before you open a pull request against `master` with the entry's `Verified` date. The check covers relative links and anchors, the source tag and citation of each entry, the strategy 5.1 fields, the strategy 5.4 "Not to be confused with" lines, that each Code home path and Spec anchor exists, and that no `Verified` date is older than the last commit to its Spec page or Code home path (this last check needs git; without it the check prints a note). Add `--install PATH` to re-run the report 01 census on an OMSI install (read-only).
