@@ -13,7 +13,7 @@
 | Phase | Goal | Status | Folder |
 | :--- | :--- | :--- | :--- |
 | 🏗️ **Phase 0** — Foundation & Documentation Infrastructure | skeleton, workspace, governance, docs pipeline | 🟢 complete — repository on GitHub, Pages live (https://louisgoodnews.github.io/opts/, `deploy-docs` green since 2026-10-13) | [`phase-0/`](phase-0/README.md) |
-| 📝 **Phase 1** — OMSI Format Specification | document every OMSI 2 format before writing parsers | 🟢 🟡 nearly complete — 11 of 12 milestones done (M-0004: GTFS notes open); 20 format pages 🟢 Specified, 23 🟡 Draft; maintainer review and ADR-0002 provenance check open | [`phase-1/`](phase-1/README.md) |
+| 📝 **Phase 1** — OMSI Format Specification | document every OMSI 2 format before writing parsers | 🟡 nearly complete — 11 of 12 milestones done (M-0004: GTFS notes open); 20 format pages 🟢 Specified, 23 🟡 Draft; maintainer review and ADR-0002 provenance check open | [`phase-1/`](phase-1/README.md) |
 | ⚙️ **Phase 2** — `opts-core` Implementation | parsers and data model | 🟢 complete (code lives in `opts-omsi` since Phase 13; `opts-core` is a re-export facade) | [`phase-2/`](phase-2/README.md) |
 | 🎨 **Phase 3** — `opts-bevy` Integration | loaders, coordinates, rendering, GUI foundation | 🟢 complete | [`phase-3/`](phase-3/README.md) |
 | 🚌 **Phase 4** — `opts-sim` & `opts-game` | simulation and the game binary | 🟡 in progress — 16 of 33 milestones done: [done](phase-4/README.md#done) and [open](phase-4/README.md#open) lists | [`phase-4/`](phase-4/README.md) |
