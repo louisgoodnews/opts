@@ -2,7 +2,7 @@
 
 *Goal: record the owner's decisions on the OMSI 2 and LOTUS Simulator feature research, and open a proposed milestone for each item the owner placed in scope.*
 
-**Status:** 📝 Proposed 2026-11-22. The owner's decisions are recorded from the [feature research report](../../../audit/feature-research-omsi-lotus-2026-11-22.md) (section 4). Nothing here is approved to start, and no milestone of this phase has code. The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 18); this page holds the details.
+**Status:** 📝 Proposed 2026-11-22. The owner's decisions are recorded from the [feature research report](../../../audit/feature-research-omsi-lotus-2026-11-22.md) (section 4). Only M-0170 is started (2026-12-02, first slice `bf4401a4`); nothing else here is approved to start and no other milestone has code. The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 18); this page holds the details.
 
 ## Milestones
 
@@ -27,7 +27,7 @@ Collision response (RG-03) and challenges and scoring (RG-07) were given their o
 
 *Mirrored from the [roadmap](../README.md), which is canonical; update it there first.*
 
-*Goal: record the owner's decisions on the OMSI 2 and LOTUS Simulator feature research, and open a proposed milestone for each item the owner placed in scope. Status: proposed 2026-11-22 from the [feature research report](../../../audit/feature-research-omsi-lotus-2026-11-22.md); nothing here is approved to start. Documents: [phase page](README.md).*
+*Goal: record the owner's decisions on the OMSI 2 and LOTUS Simulator feature research, and open a proposed milestone for each item the owner placed in scope. Status: proposed 2026-11-22 from the [feature research report](../../../audit/feature-research-omsi-lotus-2026-11-22.md); only M-0170 is started (2026-12-02), nothing else here is approved to start. Documents: [phase page](README.md).*
 
 - [ ] **🛞 ABS and ASR driver aids (RG-02)** — [M-0165](M-0165.md) (ISS-043), proposed
 - [ ] **🎯 TrackIR head tracking (RG-04)** — [M-0166](M-0166.md) (ISS-045), proposed
