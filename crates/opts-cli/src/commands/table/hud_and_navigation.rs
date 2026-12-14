@@ -15,7 +15,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "query",
         "What the HUD shows: widgets, texts, alert, speed, gear",
         "",
-    ),
+    ).read_only(),
     c(
         "hud.minimap",
         "scene",

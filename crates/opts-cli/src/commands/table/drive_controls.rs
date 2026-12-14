@@ -8,7 +8,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "drive",
         "List every vehicle control by name with its kind, range and current value",
         "",
-    )
+    ).read_only()
     .since("1.1")
     .result("`{vehicle, controls:[{name, kind, range?, value, bound?}], triggers:[{name, key, held}]}`")
     .doc("`throttle`, `brake`, `steer`, `gear`, `parking_brake` are built in; `triggers` are the script triggers the vehicle's keyboard bindings can raise (doors, lights, indicators, horn, ... named as in the vehicle's scripts), usable with `drive.trigger` and `drive.set`."),
@@ -51,7 +51,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "drive",
         "List the vehicle key actions with their keys, defaults and triggers",
         "",
-    )
+    ).read_only()
     .since("1.1")
     .result("`{actions:[{action, setting, trigger, key, default, held}], other:[{trigger, key, held}]}`")
     .doc("`actions` are the rebindable ones (setting `controls.vehicle.<action>`, change with `settings.set`; a key that another action or OPTS itself uses is refused); `other` are the remaining `keyboard.cfg` vehicle bindings (IBIS, destination blinds, cash desk)."),
@@ -60,7 +60,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "drive",
         "Speed, position, heading, gear, pedals, parking brake, distance, camera and HUD state",
         "",
-    )
+    ).read_only()
     .since("1.1")
     .result("`{speed_kmh, signed_speed_kmh, x, y, z, heading_deg, gear, throttle, brake, steer, parking_brake, rpm?, distance_m, camera, paused, time_scale, sim_time, alert?, route, stops}`")
     .doc("`distance_m` is the path length driven since the session (or the last `vehicle.reset`) started. `route` and `stops` are `null`: the timetable is not implemented yet (`not available yet`); `alert` is the HUD alert on screen, if any."),

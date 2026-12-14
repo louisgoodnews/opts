@@ -28,6 +28,13 @@ pub struct CommandSpec {
     pub doc: &'static str,
     /// A debug command that deliberately skips the input layer and its gates (documented as such).
     pub debug: bool,
+    /// The method only reads state: it changes no state of the application, writes no file, sends
+    /// no input and changes no setting or mode. The rule used for the table: queries, listings,
+    /// waits and the meta calls (`ping`, `help`, `commands` ...) are read-only; a method whose
+    /// optional parameter changes state (`repair`, `reset`, `redetect`) has side effects.
+    /// `false` by default, so an unmarked method counts as having side effects. See
+    /// `docs/crates/opts-cli.md`.
+    pub read_only: bool,
 }
 
 impl CommandSpec {
@@ -57,6 +64,20 @@ impl CommandSpec {
     pub const fn debug(mut self) -> Self {
         self.debug = true;
         self
+    }
+
+    /// Marks a method that only reads state (see [`CommandSpec::read_only`]).
+    #[must_use]
+    pub const fn read_only(mut self) -> Self {
+        self.read_only = true;
+        self
+    }
+
+    /// Whether the method may change state: `true` for every method not marked read-only and for
+    /// a method this table does not know.
+    #[must_use]
+    pub fn has_side_effects(&self) -> bool {
+        !self.read_only
     }
 
     /// The parameters as `{name, type, required, position, aliases, values}` objects.
@@ -120,6 +141,7 @@ const fn c(
         result: "",
         doc: "",
         debug: false,
+        read_only: false,
     }
 }
 

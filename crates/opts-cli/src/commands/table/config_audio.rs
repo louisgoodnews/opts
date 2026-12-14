@@ -8,7 +8,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "scene",
         "List the saved bus configurations (vehicle, repaint, equipment options) with their check against the installation",
         "",
-    )
+    ).read_only()
     .since("1.9")
     .result("`{count, configurations: [{id, name, vehicle, vehicle_name, repaint, setvars, notes, favourite, created, last_used, usable, problems: [{code, message}]}]}`")
     .doc("The configurations are kept in `bus_configurations.json` beside the drive history. Every one is checked when listed: `usable` is false when its vehicle is not installed (any more); `problems` also names a repaint the vehicle no longer offers (`repaint_missing`, the default is used) and equipment values the vehicle's catalogue no longer accepts (`setvar_unknown`, `setvar_rejected`: not applied). `1008` when the file cannot be read (damaged, or from a newer version)."),
@@ -69,7 +69,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "query",
         "The cockpit controls of the player's vehicle that react to the mouse (hot-spots)",
         "contains:s@0?",
-    )
+    ).read_only()
     .since("1.20")
     .result("`{count, hotspots:[{name, meshes, position}], hovered}`")
     .doc("`name` is the `[mouseevent]` trigger name a click raises (`<name>`, then `<name>_drag` while the mouse moves and `<name>_off` on release); `meshes` counts the meshes that carry it, `position` is the first one's place (Bevy metres). `contains` filters by a substring of the name (case-insensitive). `hovered` (1.21) is the name of the control under the mouse cursor in the cockpit and passenger views, `null` when none (the HUD shows the same label). `1001` without a player vehicle."),
@@ -96,7 +96,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "query",
         "The sound engine: volumes, voice budget, listener and the loudest emitters",
         "",
-    )
+    ).read_only()
     .since("1.19")
     .result("`{enabled, volumes:{master, effects, ambience, engine, interface}, voices:{budget, emitters, audible, with_voice, virtualized, playing}, listener, clips_cached, clips:{ready, loading, failed, bytes}, scenery:{voices, playing, one_shots, cold_misses, unsupported_conditions, files_not_found}, traffic:{voices, playing}, player:{voices, loops, one_shots, cold_misses, unsupported, files_not_found, listener_inside}, top:[{entity, bus, gain, distance, voice}]}`")
     .doc("`gain` is the level an emitter computes: its own gain × the distance fade × its bus' volume × the master volume (volumes are percent, squared into a gain). `voices.playing` counts voices whose sink exists, that is the sound card accepted them: on a machine without an output it stays 0 while `with_voice` rises. `listener` is the main camera's position (Bevy metres) or `null`. `clips` counts the sound files the worker threads decoded, are decoding or could not decode, with the bytes held; `scenery` reports the sound definitions of placed objects (M-0139): all of them, the continuous ones playing now, the one-shots started by script triggers, triggers that found their file still decoding, definitions waiting for a `[conditionSingle]` (not supported yet) and files not found; `traffic` the continuous sound voices of AI vehicles (engine, rolling noise) and how many have an emitter now (M-0140); `player` those of the player's vehicle (M-0102): voice entities, loops with an emitter, one-shots started by script events or conditions, definitions left out for an unsupported condition mode or a missing file, and whether the listener is inside the vehicle."),
@@ -131,5 +131,5 @@ pub(super) const PART: &[CommandSpec] = &[
         "query",
         "Page, choices and free entry points of the in-game vehicle menu",
         "",
-    ),
+    ).read_only(),
 ];
