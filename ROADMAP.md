@@ -47,7 +47,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
 Note: **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
   - [x] Initialize Cargo workspace with `opts-core`, `opts-bevy`, `opts-sim`, `opts-tools`, `opts-utils`, and `opts-game`. *(Annotation 2026-10-10: `opts-utils` and other placeholder crates were removed in `07de1b0`; the workspace now has bevy, catalogue, cli, core, game, gui, logging, sim, tools.) (Status sync 2026-10-25: 17 members — benchmark, bevy, catalogue, cli, core (facade), game, gui, hardware, importer, l10n, logging, model, omsi, sim, tools, traffic, types.)*
   - [x] Configure root `Cargo.toml` with shared dependencies and build profiles.
-- [ ] **📚 Documentation Pipeline**
+- [x] **📚 Documentation Pipeline** (`9d41deec`)
   - [x] Set up `mdBook` in the `docs/` directory. *(`docs/book.toml` was a 0-byte file until M-0007; `mdbook build docs` succeeds locally with mdbook 0.5.4, verified 2026-10-25, warnings only)*
   - [x] Configure `SUMMARY.md` to outline the entire project.
   - [x] Set up GitHub Actions to build and deploy `mdBook` to GitHub Pages on push. *(workflow `deploy-docs.yml` present; triggers on `main` and `master`; green on GitHub since 2026-10-13)*
@@ -246,11 +246,11 @@ Note: **🎓 Tutorials & Examples**
   - [x] Migrate Bevy 0.14 → 0.19.1 (done in one step; see [M-0044](docs/src/roadmap/phase-5/M-0044.md)).
 - [x] **⬆️ Bevy 0.20** — [M-0047](docs/src/roadmap/phase-5/M-0047.md) (plan: [strategy](docs/src/architecture/bevy-0-20-dlss.md)) (`178b166c`)
 - [ ] **🎞️ DLSS upscaling (optional feature)** — [M-0048](docs/src/roadmap/phase-5/M-0048.md)
-- [ ] **🧹 Audit-Driven Hardening (audit 5037f89a, 2026-10-10)**
+- [x] **🧹 Audit-Driven Hardening (audit 5037f89a, 2026-10-10)** (`f2004274`)
   - [x] Code-quality debt (rustdoc, panics, fixtures, stubs, Bevy bundle links and file splits done — 0 files over 500 lines of code; function splits and `SystemParam` grouping done by M-0150; done 2026-11-05): size limits, panics in library code, stubs, rustdoc — [M-0040](docs/src/roadmap/phase-5/M-0040.md) (F-005, F-006, F-009–F-012).
   - [x] Documentation repair and developer switch reference — [M-0041](docs/src/roadmap/phase-5/M-0041.md) (F-013, F-018, F-020–F-023).
   - [x] CI and toolchain hardening (done 2026-11-05; running on GitHub since 2026-10-13; every job green since 2026-10-25, the Windows test failures were test assumptions about line ends, letter case, Unix paths and timing; `binrw` removed and `cargo-deny-action` added 2026-10-28; broken-link proof done 2026-10-30): link check, mdBook build, toolchain pin, Windows job — [M-0042](docs/src/roadmap/phase-5/M-0042.md) (F-024–F-026).
-- [ ] **🧾 Critical-Review Work (critical review 2026-10-11, [report](docs/src/meta/critical-review-2026-10-11.md))**
+- [x] **🧾 Critical-Review Work (critical review 2026-10-11, [report](docs/src/meta/critical-review-2026-10-11.md))** (`0b35a6d9`)
   - [x] 🟡 GitHub hosts the repository (2026-10-24), CI runs on every branch, commits can be gated on the staged tree (`scripts/install-hooks.sh`); Pages deploys and the site is live; `ci.yml` fully green since 2026-10-25; the remote broken-push proof is done (2026-10-30, run 41105973084); done 2026-11-05 — [M-0052](docs/src/roadmap/phase-5/M-0052.md) (F-001, F-018, F-019, F-020).
   - [x] Stop the size and lint-allow growth: fail CI on new size violations (file/function/inline-test/allow ratchets in `local-ci.sh`, `pre-commit` and `ci.yml` since 2026-10-28, M-0125/M-0147), group load-job parameters (done: 0 signature allows since M-0150, 2026-10-30), fix stale Bevy rustdoc links (done, `3c760f73`) (appended to [M-0040](docs/src/roadmap/phase-5/M-0040.md); F-005–F-007).
   - [x] Decide and execute the `bevy-0.20` → `master` merge (appended to [M-0047](docs/src/roadmap/phase-5/M-0047.md); F-019) — fast-forwarded 2026-10-11.
@@ -582,7 +582,7 @@ Note: **🎓 Tutorials & Examples**
 
 - [ ] **🧱 Standard Crates: cli, logging, debugging** — [M-0182](docs/src/roadmap/phase-19/M-0182.md) — 📝 proposed 2026-12-09 ([ISS-152](docs/dev/issues/ISS-152-epic-align-opts-to-template-project.md))
   - Decided D1 to D3 (2026-12-09: extend `opts-cli`, extend `opts-logging`, keep `opts-debugger` and create `opts-debugging`).
-  - [ ] Decision D4: the dependency record in `docs/decisions/`.
+  - [x] Decision D4: the dependency record in `docs/decisions/` (`de5532bd`, [decision 0058](docs/decisions/0058-iss152-d4-standard-crate-dependencies.md)).
   - [ ] `opts-logging`: levels, structured events, sinks, scopes, spans, bounded queue, redaction, configuration precedence.
   - [ ] `opts-debugging`: crash reports, invariants, timing, introspection, health checks, feature-gated helpers.
   - [ ] `opts-cli`: command groups `app`, `debug`, `log`, `config`, `version`; `--dry-run`, `--format json`, exit codes, completions.
@@ -647,7 +647,7 @@ Note: Write the 36 chapters that `SUMMARY.md` lists as mdBook *draft chapters* �
 Note: Set a real date in ADR-0002 (`2026-10-04`) (M-0007 / freeze pass)
 Note: Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
 Note: Remove or replace the 0-byte `docs/crates/book.toml` (populated in M-0007)
-- [ ] Install `mdbook` and run `mdbook build docs` once to confirm the book builds with `create-missing = false` (M-0007)
+- [x] Install `mdbook` and run `mdbook build docs` once to confirm the book builds with `create-missing = false` (M-0007; `docs/book.toml:23` sets it, build verified 2026-10-25; `9d41deec`)
 Note: Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts-omsi/src/formats/x/parse.rs:388`) (F-001) — no .unwrap() left in crates/opts-omsi/src/formats/x/ (2026-10-25)
 - [x] Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — reviewed in M-0129, ADR-0015 keeps every crate (`e1e3a682`)
 - [ ] Provide `opts_bevy::testing::TestAppBuilder` helper for headless `FixedUpdate` time stepping (F-003)
