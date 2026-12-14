@@ -35,7 +35,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "capture",
         "Progress of a recording",
         "recording_id:s@0=id",
-    )
+    ).read_only()
     .since("1.5")
     .result("`{recording_id, state, frame_count, elapsed_ms, dropped, bytes, fps_measured, degraded, stopped_by?}`")
     .doc("`state` is `recording`, `finishing`, `finished` or `failed`; a finished recording returns its final result (the last 8 are kept). Never waits."),
@@ -54,7 +54,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "meta",
         "Every command with its argument schema, result and documentation",
         "group:s?",
-    )
+    ).read_only()
     .since("1.1")
     .result("`{protocol_version, count, commands:[{method, group, summary, since, args, result, doc, debug, implemented}]}`")
     .doc("The machine-readable form of the generated reference. `args` entries are `{name, type, required, position, aliases, values?}`; `debug` marks commands that skip the input layer on purpose."),
