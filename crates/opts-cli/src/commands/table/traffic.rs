@@ -8,7 +8,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "drive",
         "The AI vehicles on the lanes (unscheduled and scheduled): lane, position, speed, waiting and stuck time, pose",
         "limit:i?",
-    )
+    ).read_only()
     .since("1.33")
     .result("`{available, baseline, lanes, agents, shown: [{id, lane, s, speed_ms, accel, waiting_s, stuck_s, changing_lane, lateral, x, y, heading_deg}]}`")
     .doc("The first `limit` vehicles (default 50, at most 500) of the traffic world by id order, `agents` counts all of them. `lanes` is the size of the lane graph of the resident tiles, `baseline` the traffic setting (`gameplay.traffic`, or the value `traffic.set_density` gave). `s` is the front bumper's position along its lane (m), `waiting_s` the time spent at a conflict zone, `stuck_s` the time standing without a red light ahead. `x`, `y` and `heading_deg` are `null` when the vehicle's lane is gone. `available` is false outside a drive (no traffic world). M-0049."),
