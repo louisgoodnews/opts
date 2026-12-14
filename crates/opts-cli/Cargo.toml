@@ -14,7 +14,7 @@ workspace = true
 [features]
 default = ["client"]
 # The remote-control client (binary `opts-cli`). Game crates depend on this crate without it.
-client = ["dep:rustyline", "dep:directories"]
+client = ["dep:rustyline", "dep:directories", "dep:clap_complete"]
 
 [[bin]]
 name = "opts-cli"
@@ -23,6 +23,7 @@ required-features = ["client"]
 
 [dependencies]
 clap = { workspace = true }
+clap_complete = { workspace = true, optional = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 rustyline = { version = "14", features = ["derive"], optional = true }
