@@ -586,6 +586,7 @@ Note: **🎓 Tutorials & Examples**
   - [ ] `opts-logging`: levels, structured events, sinks, scopes, spans, bounded queue, redaction, configuration precedence.
   - [ ] `opts-debugging`: crash reports, invariants, timing, introspection, health checks, feature-gated helpers.
   - [ ] `opts-cli`: command groups `app`, `debug`, `log`, `config`, `version`; `--dry-run`, `--format json`, exit codes, completions.
+  - [ ] Tracked as [ISS-192](docs/dev/issues/ISS-192-opts-cli-command-groups.md): the missing groups, `--dry-run` and generated completions.
 
 ---
 
