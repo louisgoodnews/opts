@@ -510,6 +510,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 
 ### 🗄️ Recently Done
 
+**2026-12-14 — ISS-193 closed as obsolete (`agent/iss193`)**
+
+- [x] 🟢 **ISS-193: remove the orphan `transmap_log.rs`** (no milestone; found in the M-0006 deferred cleanup) — owner decision 2026-12-14 (option A): the file was never compiled (WIP commit `18b7d933`), so its wrong mode-3 label never reached a log; removed in `d25eb25d`. The live spawn log already prints the real `AlphaMode`. [Issue file](issues/ISS-193-transmap-mode3-log-label.md).
+
 **2026-12-14 — finished cards moved here from In Progress, Ready and Backlog (board cleanup)**
 
 - [x] 🔴 **CI red on `master` since 2026-10-30** (M-0042, chore) — done 2026-12-08: PR #8 merged as `c2d81bee`; the hosted Windows job and the documentation-links job are green on `master`. Fixes: full-depth checkout in `docs-links`, 37 Rustdoc errors in 13 crates, Windows test assumptions, a `bus_path_allowed` bypass for rooted and drive-relative paths, and Rustdoc now runs in the pre-commit hook and `scripts/premerge_gate.sh`.
