@@ -29,6 +29,7 @@ line-editor dependency.
 | `args` | `CliArgs` (clap): map/vehicle/screenshot/log/window flags plus the control and hot-reload flags |
 | `protocol` | `Request`, `Response`, `RpcError`, `code::*`, `parse_line`, `PROTOCOL_VERSION`, limits |
 | `transport` | blocking TCP, one JSON message per line, 1 MiB line cap |
+| `completions` | `completions <shell>`: the completion script for bash, zsh, fish, elvish or powershell, generated from `run::Cli` (`clap_complete`) |
 | `client` | `Client::call`, `Client::batch`; request ids, `auth`, one reconnect after a broken connection |
 | `commands` | the table of all 54 methods (incl. the five `ui.*` commands) (`COMMANDS`) and `build_params` (command-line words → JSON) |
 | `output` | human and JSON rendering of results and errors |
@@ -77,6 +78,11 @@ opts-cli [--host H] [--port P] [--token T] [--format human|json] [--json] [--qui
   locally, `version` typed as a command never reaches the server; the server's own `version` method (the app
   version of the running game) is still sent by `batch`, e.g. `[{"method": "version"}]` on stdin. A method this build does not know is still sent, with `--name value` /
   `name=value` pairs as parameters (JSON when it parses), so the client works against newer servers.
+* **`completions`** (command group `completions`, `src/completions.rs`) prints a shell completion script:
+  `opts-cli completions bash|zsh|fish|elvish|powershell`. The script is generated from the same clap definition
+  that parses the arguments (`clap_complete` 4.6.12, decision 0058). It needs no connection and exits `0`; the
+  script is plain text whatever `--format` says. No shell, or an unknown one, is a usage error (exit `2`).
+  Install example: `opts-cli completions zsh > "${fpath[1]}/_opts-cli"`.
 * **Arguments**: positional values, `--flag value`, `--flag=value`, `name=value`, or `--json '{…}'` for a
   whole parameter object. Booleans accept `true/false/on/off/1/0`; a bare `--flag` means `true`.
 * **Output**: `--format human` (default; `key: value` lines, one log line per row) or `--format json`

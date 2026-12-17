@@ -103,7 +103,7 @@ pub fn execute(client: &mut Client, mode: OutputMode, words: &[String]) -> u8 {
         .map(String::as_str)
         .and_then(CommandGroup::from_word)
     {
-        return group.run(mode);
+        return group.run(mode, &words[1..]);
     }
     let Some((method, rest)) = split_method(words) else {
         errln!("no command given; try `opts-cli list`");

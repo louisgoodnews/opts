@@ -56,7 +56,7 @@ OPTS already has crates with these names or close to them. The epic cannot start
 - [ ] Every command works without a prompt: inputs from flags, arguments or stdin.
 - [ ] `--dry-run` on every command with side effects.
 - [ ] `--format json` on every command; human-readable output by default.
-- [ ] Shell completions generated from the command definitions.
+- [x] Shell completions generated from the command definitions (`clap_complete` 4.6.12, decision 0058): `opts-cli completions bash|zsh|fish|elvish|powershell`, `crates/opts-cli/src/completions.rs`, the `completions` group in `group.rs`. Tests: `tests/completions_test.rs`, `completions::tests`, `group::tests`.
 - [ ] An integration test per command in the crate's `tests/`.
 - [ ] The application binary (`opts`, `crates/opts-game`) is a thin wrapper that hands its arguments to `opts-cli`.
 
