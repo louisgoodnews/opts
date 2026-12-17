@@ -4,12 +4,13 @@ use std::io::Read;
 
 use serde_json::Value;
 
+use super::dry_run;
 use crate::client::{Client, ClientError};
 use crate::output::{render_error, render_result, OutputMode};
 use crate::protocol::RpcError;
 use crate::run::out;
 
-pub(super) fn run_batch(client: &mut Client, mode: OutputMode) -> u8 {
+pub(super) fn run_batch(client: &mut Client, mode: OutputMode, dry: bool) -> u8 {
     let mut input = String::new();
     if let Err(e) = std::io::stdin().read_to_string(&mut input) {
         errln!("cannot read stdin: {e}");
@@ -36,6 +37,12 @@ pub(super) fn run_batch(client: &mut Client, mode: OutputMode) -> u8 {
             method.to_string(),
             item.get("params").cloned().unwrap_or(Value::Null),
         ));
+    }
+    if dry {
+        if let Some(text) = dry_run::render_batch(mode, &commands) {
+            out(&text);
+        }
+        return crate::exit::SUCCESS;
     }
     match client.batch(&commands, false) {
         Ok(results) => print_batch(mode, &commands, &results),

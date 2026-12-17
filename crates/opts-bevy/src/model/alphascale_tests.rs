@@ -104,3 +104,20 @@ fn only_alpha_materials_are_overlays() {
         "Dirt_Norm overlay"
     );
 }
+
+/// `[matl_alpha] 3` is undocumented (`docs/src/formats/text/sco.md`, `[matl_alpha]` row; the wiki
+/// lists 0–2 only, Q-CC02). The code treats every mode other than 0 as texture-alpha use
+/// (`crate::material::uses_texture_alpha`), so a mode 3 overlay is an alpha overlay that follows
+/// its variable like modes 1 and 2. Pinned as current behaviour, not as a documented rule.
+#[test]
+fn alpha_mode_3_is_an_alpha_overlay_that_follows_its_variable() {
+    assert!(crate::material::uses_texture_alpha(Some(3)));
+    let o = over(Some(3), None, true);
+    assert!(o.is_alpha_overlay(), "mode 3 uses texture alpha");
+    assert!(o.is_weather_overlay_part(), "Dirt_Norm overlay");
+    assert_eq!(o.runtime_alpha_variable(), Some("Dirt_Norm"));
+    assert!(
+        !over(Some(3), None, false).is_weather_overlay_part(),
+        "no variable"
+    );
+}

@@ -89,7 +89,7 @@ Answered by the project lead on 2026-10-12. Where the answer differs from the or
   - [x] Hover/focus/pressed/disabled/error states and keyboard operability in every widget (part B, 2026-10-12, `agent/ui-widgets`).
   - [x] Action layer, UI ids with `ui.tree`/`ui.click` in the control protocol, CI rules (target size, contrast, keyboard traversal), localisation scaffold (2026-10-12).
   - [ ] Open: layer-model section of the design-system page, single bundle-returning builders, first-run UI-scale suggestion.
-- [ ] **🧭 App Shell & Flow** — [M-0062](M-0062.md)
+- [~] **🧭 App Shell & Flow** — [M-0062](M-0062.md) — 🟡 in progress 2026-12-13 (delegated agent decision, not an owner decision): deliverables implemented; acceptance open (two-size goldens, not three; click counts not recorded). Steam detection path and commit corrected in the milestone.
   - [x] Shell part (2026-10-12, `agent/ui-shell`): navigation rail and screen registry, Home with *Continue*, first run, pause overlay, end-of-session summary, Help and About with F1, notifications; stubs and developer copy removed.
   - [x] Four-step *Plan a drive*, honest loading screen, master-detail pattern (wizard part, 2026-10-12, `agent/ui-wizard`); acceptance goldens at three sizes open.
   - [x] Find OMSI 2 through Steam's library configuration (every library, Linux/macOS/Windows) and use it without asking; ask only when Steam does not know it (project lead 2026-10-25, done the same day; Windows registry path untested on real Windows).

@@ -1,9 +1,9 @@
 //! Command groups of `opts-cli` that run locally, without a control server, modelled as data.
 //!
-//! The template groups are `app`, `debug`, `log`, `config` and `version`. Only `version` exists
-//! so far, plus `completions` (shell completion scripts, ISS-152 Story C); the control-protocol
-//! methods stay one group that is sent to the server (decision D1 of ISS-152). A word that names a
-//! local group is handled here before any connection is made.
+//! The template groups are `app`, `debug`, `log`, `config` and `version`. `version` and
+//! `completions` exist so far; the control-protocol methods stay one group that is sent to the
+//! server (decision D1 of ISS-152). A word that names a local group is handled here before any
+//! connection is made.
 
 use crate::output::OutputMode;
 
@@ -12,28 +12,36 @@ use crate::output::OutputMode;
 pub enum CommandGroup {
     /// `opts-cli version`: the versions of this client, the protocol and the toolchain.
     Version,
-    /// `opts-cli completions <shell>`: the completion script of the named shell.
+    /// `opts-cli completions <shell>`: a shell completion script generated from the commands.
     Completions,
 }
 
 impl CommandGroup {
-    /// The group a first command word names, or `None` when the word is a protocol method.
+    /// Every local group, in the order the help lists them.
+    pub const ALL: &'static [Self] = &[Self::Version, Self::Completions];
+
+    /// The word on the command line that names the group.
     #[must_use]
-    pub fn from_word(word: &str) -> Option<Self> {
-        match word {
-            "version" => Some(Self::Version),
-            "completions" => Some(Self::Completions),
-            _ => None,
+    pub const fn word(self) -> &'static str {
+        match self {
+            Self::Version => "version",
+            Self::Completions => "completions",
         }
     }
 
-    /// Runs the group's command and prints its result; `args` are the words after the group name.
-    /// Returns the process exit code.
+    /// The group a first command word names, or `None` when the word is a protocol method.
     #[must_use]
-    pub fn run(self, mode: OutputMode, args: &[String]) -> u8 {
+    pub fn from_word(word: &str) -> Option<Self> {
+        Self::ALL.iter().copied().find(|g| g.word() == word)
+    }
+
+    /// Runs the group's command and prints its result; `rest` holds the words after the group
+    /// name. Returns the process exit code.
+    #[must_use]
+    pub fn run(self, mode: OutputMode, rest: &[String]) -> u8 {
         match self {
             Self::Version => crate::version::show(mode),
-            Self::Completions => crate::completions::show(args),
+            Self::Completions => crate::completions::run(rest),
         }
     }
 }
@@ -43,7 +51,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn only_version_is_a_local_group() {
+    fn only_version_and_completions_are_local_groups() {
         assert_eq!(
             CommandGroup::from_word("version"),
             Some(CommandGroup::Version)

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | none yet: research spike, moved out of [M-0185](../../src/roadmap/phase-20/M-0185.md) when M-0185 closed (2026-12-13) |
-| **Status** | open: research spike, not started. Depends on the M-0184 rules page (`determinism-replays.md`, on master). |
+| **Status** | research spike done 2026-12-13: recommendation no-go for N2 as specified (proposed, the owner decides); findings in [iss190-n2-spike-findings.md](../audits/iss190-n2-spike-findings.md). Hash criterion not tested (needs N2 code). |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N2 |
 | **Supersedes** | [ISS-166](ISS-166-perf-n2-snapshot-commit-traffic.md), kept for history |
 
@@ -14,7 +14,7 @@ Each traffic step reads an immutable snapshot, computes new states into a second
 
 ## Starting point (2026-12-13)
 
-- The steady-state breakdown measured before the phantom-scan change was about 95 % `add_phantoms` and about 2 % accel. Accel is the part N2 would change.
+- Superseded 2026-12-13: the breakdown after the phantom-scan block skip shows `add_phantoms` at 43 to 55 % and IDM accel at 19 to 23 %. The earlier "about 2 % accel" figure was wrong for the current code. See the findings note.
 - Remeasure the breakdown on current master (`5cddc00a` or later) before any N2 work. If accel is still a small share, the case for N2 is weak and the spike should say so.
 
 ## Owner decision (2026-12-11, carried over)

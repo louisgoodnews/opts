@@ -107,8 +107,13 @@ pub fn run(config: WorkerConfig, sink: EventSink) -> Result<()> {
 }
 
 /// Test hook for the supervisor's crash and hang recovery: `OPTS_BENCH_INJECT` holds
-/// `crash:<text>` or `hang:<text>`; an object whose path contains `<text>` aborts the worker or
+/// `crash:<text>` or `hang:<text>`; an object whose path contains `<text>` ends the worker or
 /// blocks it forever. Unset in normal runs.
+///
+/// The crash is a plain exit, not `abort()`: an abort writes a core dump, and the kernel keeps the
+/// process (and its stdout pipe) alive until the dump is written. Under load that can outlast the
+/// object timeout, so the supervisor records `F-TIMEOUT` instead of `F-CRASH` (test
+/// `crash_is_recorded_and_the_run_continues`, M-0054).
 fn inject_fault(sco: &str) {
     let Ok(spec) = std::env::var("OPTS_BENCH_INJECT") else {
         return;
@@ -120,7 +125,7 @@ fn inject_fault(sco: &str) {
         return;
     }
     match kind {
-        "crash" => std::process::abort(),
+        "crash" => std::process::exit(134),
         "hang" => loop {
             std::thread::sleep(Duration::from_secs(3600));
         },

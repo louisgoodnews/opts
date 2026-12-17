@@ -9,8 +9,10 @@
 
 pub mod history;
 pub mod io;
+pub mod project;
 pub mod tile;
 
 pub use history::History;
 pub use io::{load_tile, save_tile, IoError};
+pub use project::{Project, ProjectError, RecoveryReport};
 pub use tile::{EditError, TileDocument};

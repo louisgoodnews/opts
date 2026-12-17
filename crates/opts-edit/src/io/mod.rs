@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 
 use opts_model::{NativeTile, NativeTileError};
 
+pub(crate) use atomic::temp_path;
 pub use atomic::{write_atomic, AtomicFs, SaveFailure, SaveStep, StdFs};
 
 /// A native tile file could not be read, validated or saved.

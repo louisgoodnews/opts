@@ -44,6 +44,8 @@ A mesh that was *read through the decoder* (OPTS's reconstruction of a scrambled
 * **Atomic:** write to `<name>.tmp` in the same folder, fsync, rename over the target.
 * **Backups:** the previous version is kept as `<name>.bak` in the project's `.opts-editor/backups/<timestamp>/`, never next to files in the OMSI install.
 * **No partial states:** *Save all* writes in dependency order (textures, meshes, documents, manifest) and, on a failure, reports exactly what was written; the journal allows resuming.
+* **Project layout (slice S3, as built):** `project.opts.toml` at the root (schema version, name, `next_free_id`); tiles in `content/<name>.toml`; `.opts-editor/journal.log` and `.opts-editor/backups/<stamp>-<seq>/<name>.toml`. Tile names are plain file names (letters, digits, `-`, `_`).
+* **Journal:** each save appends `begin` (with the backup path, or `-` for a first save), writes atomically, then appends `commit`. A `begin` without a `commit` is an unfinished save. Opening a project recovers it: the leftover `<name>.toml.tmp` is removed, a damaged target is restored from its backup, and the save is marked `recovered`. A last journal line without a newline is ignored.
 * **Case-insensitive collisions:** two files that differ only by case are refused on case-insensitive file systems and warned on others.
 
 ## 5. Round-trip guarantee and how it is tested
