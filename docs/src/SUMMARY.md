@@ -167,7 +167,6 @@
 - [Overview](architecture/overview.md)
 - [Crate Structure](architecture/crate-structure.md)
 - [Crate Dependency Graph](architecture/crate-graph.md)
-- [opts-debugging: runtime debugging toolkit](architecture/opts-debugging.md)
 - [Refactoring Plan, Cycle 1](architecture/refactoring-plan.md)
 - [AI-Agent Token Optimization & Source File Budgets](architecture/ai-token-optimization.md)
 - [Coordinate Systems](architecture/coordinates.md)

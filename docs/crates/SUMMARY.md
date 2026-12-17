@@ -20,6 +20,7 @@
   - [opts-l10n](opts-l10n.md)
   - [opts-logging](opts-logging.md)
   - [opts-hardware](opts-hardware.md)
+  - [opts-debugging](opts-debugging.md)
 - [Model]()
   - [opts-core](opts-core/README.md) (temporary re-export facade)
   - [opts-model](opts-model.md)
