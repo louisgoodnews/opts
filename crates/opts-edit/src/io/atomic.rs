@@ -87,7 +87,7 @@ impl AtomicFs for StdFs {
 }
 
 /// The temporary path of `path`: the same folder, the same name with `.tmp` appended.
-fn temp_path(path: &Path) -> io::Result<PathBuf> {
+pub(crate) fn temp_path(path: &Path) -> io::Result<PathBuf> {
     let name = path
         .file_name()
         .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "the path has no file name"))?;
