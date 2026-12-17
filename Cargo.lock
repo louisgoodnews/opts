@@ -5383,12 +5383,14 @@ dependencies = [
  "globset",
  "image",
  "opts-bevy",
+ "opts-bevy-ground",
  "opts-catalogue",
  "opts-core",
  "opts-game",
  "opts-importer",
  "opts-model",
  "opts-sim",
+ "opts-traffic",
  "serde",
  "serde_json",
  "sha2",
@@ -5593,6 +5595,10 @@ dependencies = [
  "clap",
  "thiserror 1.0.69",
 ]
+
+[[package]]
+name = "opts-debugging"
+version = "0.1.0"
 
 [[package]]
 name = "opts-edit"

@@ -13,6 +13,8 @@
 
 ## Measuring
 
+The protocol for every measurement (idle-machine gate, five repetitions, the 5 % rule, the profiling limit) is in the [performance measurement protocol](performance-measurement-protocol.md). A run under load is invalid.
+
 1. `OPTS_DBG_FRAMES=<file>` writes one CSV line per frame (time, frame time, position, speed, fixed steps).
 2. A profiling build prints the busy time of every Bevy system:
 

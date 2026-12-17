@@ -32,6 +32,7 @@
 | 🏙️ **Phase 17** — Feature parity: world, traffic and vehicle systems | close the remaining OMSI parity gaps in the world, traffic, rail and vehicle systems; reuses in-progress milestones where they exist | 📝 proposed 2026-11-18 (GAP-02, 04, 05, 09, 10, 11, 12, 13, 15, 17, 18); M-0053, M-0115, M-0111, M-0050 and M-0121 already in progress | [`phase-17/`](docs/src/roadmap/phase-17/README.md) |
 | 🧪 **Phase 18** — Feature research backlog (proposed 2026-11-22) | record the owner's decisions on the OMSI 2 and LOTUS feature research; one proposed milestone for each item placed in scope (ABS and ASR, TrackIR, career, driver's desk, component swaps, stop-dependent fares, collision response, scenario editor scoring, roaming emergency vehicles, Help and Settings alignment (QoL)) | 📝 proposed 2026-11-22 (M-0165 to M-0174); nothing approved to start | [`phase-18/`](docs/src/roadmap/phase-18/README.md) |
 | 🧱 **Phase 19** — Template Alignment (standard crates) | the three standard crates of the template as `opts-cli`, `opts-logging` and `opts-debugging`, with the template's acceptance rules (ISS-152) | 📝 proposed 2026-12-09; D1 to D3 decided 2026-12-09 (extend `opts-cli` and `opts-logging`; `opts-debugger` kept, `opts-debugging` created); D4 open | [`phase-19/`](docs/src/roadmap/phase-19/README.md) |
+| ⚡ **Phase 20** — Performance and machine utilisation | measurement trustworthiness, traffic tick, tile spawn budget, mirror cost, static merging, coordinator, ground composition, allocation, zero-copy reads, derived data; research and ADR-gated crates (audit `docs/dev/audits/perf-paradigms-2026-12-11.md`) | 📝 proposed 2026-12-11; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189); nothing started | [`phase-20/`](docs/src/roadmap/phase-20/README.md) |
 | ♾️ **Phase 999** — Refactoring Taskforce (continuous) | a structural cleanup without behaviour change at the end of every development cycle and before every versioned release | ♾️ continuous; set-up and cycle 1 done 2026-10-19 (63 → 0 files over 500 lines of code, still 0 on 2026-10-25); cycle 2 not started | [`phase-999/`](docs/src/roadmap/phase-999/README.md) |
 
 Each phase folder holds a README with that phase's checklist (mirrored from the sections below, which are canonical) and its milestone files.
@@ -46,7 +47,7 @@ Each phase folder holds a README with that phase's checklist (mirrored from the 
 Note: **📦 Workspace Setup** *(`cargo check --workspace --offline` passes, verified 2026-10-04)*
   - [x] Initialize Cargo workspace with `opts-core`, `opts-bevy`, `opts-sim`, `opts-tools`, `opts-utils`, and `opts-game`. *(Annotation 2026-10-10: `opts-utils` and other placeholder crates were removed in `07de1b0`; the workspace now has bevy, catalogue, cli, core, game, gui, logging, sim, tools.) (Status sync 2026-10-25: 17 members — benchmark, bevy, catalogue, cli, core (facade), game, gui, hardware, importer, l10n, logging, model, omsi, sim, tools, traffic, types.)*
   - [x] Configure root `Cargo.toml` with shared dependencies and build profiles.
-- [ ] **📚 Documentation Pipeline**
+- [x] **📚 Documentation Pipeline** (`9d41deec`)
   - [x] Set up `mdBook` in the `docs/` directory. *(`docs/book.toml` was a 0-byte file until M-0007; `mdbook build docs` succeeds locally with mdbook 0.5.4, verified 2026-10-25, warnings only)*
   - [x] Configure `SUMMARY.md` to outline the entire project.
   - [x] Set up GitHub Actions to build and deploy `mdBook` to GitHub Pages on push. *(workflow `deploy-docs.yml` present; triggers on `main` and `master`; green on GitHub since 2026-10-13)*
@@ -245,11 +246,11 @@ Note: **🎓 Tutorials & Examples**
   - [x] Migrate Bevy 0.14 → 0.19.1 (done in one step; see [M-0044](docs/src/roadmap/phase-5/M-0044.md)).
 - [x] **⬆️ Bevy 0.20** — [M-0047](docs/src/roadmap/phase-5/M-0047.md) (plan: [strategy](docs/src/architecture/bevy-0-20-dlss.md)) (`178b166c`)
 - [ ] **🎞️ DLSS upscaling (optional feature)** — [M-0048](docs/src/roadmap/phase-5/M-0048.md)
-- [ ] **🧹 Audit-Driven Hardening (audit 5037f89a, 2026-10-10)**
+- [x] **🧹 Audit-Driven Hardening (audit 5037f89a, 2026-10-10)** (`f2004274`)
   - [x] Code-quality debt (rustdoc, panics, fixtures, stubs, Bevy bundle links and file splits done — 0 files over 500 lines of code; function splits and `SystemParam` grouping done by M-0150; done 2026-11-05): size limits, panics in library code, stubs, rustdoc — [M-0040](docs/src/roadmap/phase-5/M-0040.md) (F-005, F-006, F-009–F-012).
   - [x] Documentation repair and developer switch reference — [M-0041](docs/src/roadmap/phase-5/M-0041.md) (F-013, F-018, F-020–F-023).
   - [x] CI and toolchain hardening (done 2026-11-05; running on GitHub since 2026-10-13; every job green since 2026-10-25, the Windows test failures were test assumptions about line ends, letter case, Unix paths and timing; `binrw` removed and `cargo-deny-action` added 2026-10-28; broken-link proof done 2026-10-30): link check, mdBook build, toolchain pin, Windows job — [M-0042](docs/src/roadmap/phase-5/M-0042.md) (F-024–F-026).
-- [ ] **🧾 Critical-Review Work (critical review 2026-10-11, [report](docs/src/meta/critical-review-2026-10-11.md))**
+- [x] **🧾 Critical-Review Work (critical review 2026-10-11, [report](docs/src/meta/critical-review-2026-10-11.md))** (`0b35a6d9`)
   - [x] 🟡 GitHub hosts the repository (2026-10-24), CI runs on every branch, commits can be gated on the staged tree (`scripts/install-hooks.sh`); Pages deploys and the site is live; `ci.yml` fully green since 2026-10-25; the remote broken-push proof is done (2026-10-30, run 41105973084); done 2026-11-05 — [M-0052](docs/src/roadmap/phase-5/M-0052.md) (F-001, F-018, F-019, F-020).
   - [x] Stop the size and lint-allow growth: fail CI on new size violations (file/function/inline-test/allow ratchets in `local-ci.sh`, `pre-commit` and `ci.yml` since 2026-10-28, M-0125/M-0147), group load-job parameters (done: 0 signature allows since M-0150, 2026-10-30), fix stale Bevy rustdoc links (done, `3c760f73`) (appended to [M-0040](docs/src/roadmap/phase-5/M-0040.md); F-005–F-007).
   - [x] Decide and execute the `bevy-0.20` → `master` merge (appended to [M-0047](docs/src/roadmap/phase-5/M-0047.md); F-019) — fast-forwarded 2026-10-11.
@@ -324,7 +325,7 @@ Note: **🎓 Tutorials & Examples**
   - [~] Looks *Vivid* (default), *Natural*, *Bevy default*, live-switchable and persisted (implemented; reviewed 2026-10-25: the effect is too weak and needs expanding; *Natural* equals *Bevy default* until the calibration).
   - [ ] Physically calibrated sun, sky and exposure with cited reference values; reference-surface tests.
 - [ ] **🌑 Shadow Quality and Realism** — [M-0091](docs/src/roadmap/phase-8/M-0091.md)
-  - [ ] Assess and improve shadows with presets and measurements (R-40); a live *Shadow distance* setting exists since 2026-10-24 (`4d2a4955`).
+  - [ ] Assess and improve shadows with presets and measurements (R-40); on master: the *Shadows* setting `graphics.shadows` with presets (`c923d2de`, 2026-12-05) and a live *Shadow distance* setting (`4d2a4955`, 2026-10-24). Open: the before/after comparison on three scenes (visual, project lead), the cost per preset and the texture-quality doc.
 - [x] **🌳 Trees Move in the Wind** — [M-0144](docs/src/roadmap/phase-8/M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension) (`509b43db`)
   - [x] Specification: [vegetation wind](docs/src/architecture/vegetation-wind.md).
   - [x] `[tree]` billboards bend in a vertex stage (shadows included) with the weather's wind; setting `graphics.tree_wind` (2026-10-26).
@@ -340,7 +341,7 @@ Note: **🎓 Tutorials & Examples**
   - [x] Hover/focus/pressed/disabled/error states and keyboard operability in every widget (part B, 2026-10-12, `agent/ui-widgets`).
   - [x] Action layer, UI ids with `ui.tree`/`ui.click` in the control protocol, CI rules (target size, contrast, keyboard traversal), localisation scaffold (2026-10-12).
   - [ ] Open: layer-model section of the design-system page, single bundle-returning builders, first-run UI-scale suggestion.
-- [ ] **🧭 App Shell & Flow** — [M-0062](docs/src/roadmap/phase-9/M-0062.md)
+- [~] **🧭 App Shell & Flow** — [M-0062](docs/src/roadmap/phase-9/M-0062.md) — 🟡 in progress 2026-12-13 (delegated agent decision, not an owner decision): deliverables implemented; acceptance open (two-size goldens, not three; click counts not recorded). Steam detection path and commit corrected in the milestone.
   - [x] Shell part (2026-10-12, `agent/ui-shell`): navigation rail and screen registry, Home with *Continue*, first run, pause overlay, end-of-session summary, Help and About with F1, notifications; stubs and developer copy removed.
   - [x] Four-step *Plan a drive*, honest loading screen, master-detail pattern (wizard part, 2026-10-12, `agent/ui-wizard`); acceptance goldens at three sizes open.
   - [x] Find OMSI 2 through Steam's library configuration (every library, Linux/macOS/Windows) and use it without asking; ask only when Steam does not know it (project lead 2026-10-25, done the same day; Windows registry path untested on real Windows).
@@ -415,7 +416,7 @@ Note: **🎓 Tutorials & Examples**
 
 - [~] **🧬 OMSI Event System Research and Consolidation** — [M-0118](docs/src/roadmap/phase-11/M-0118.md) — 🚧 in progress 2026-11-16: research and design drafted; census, base-engine classification, review and two acceptance items open. 2026-11-23: census script and base-engine table merged (`82b893b1`).
   - [~] Event taxonomy, dispatch, base event set, parameter formats, ordering, then a consolidation design (documents).
-- [ ] **🔁 Dev Agent Roadmap Review Process** — [M-0119](docs/src/roadmap/phase-11/M-0119.md) — 🟡 delivered (`2c7a03a`), dry run 2026-10-20, awaiting the project lead's review
+- [ ] **🔁 Dev Agent Roadmap Review Process** — [M-0119](docs/src/roadmap/phase-11/M-0119.md) — 🟡 approved by delegated agent decision 2026-12-13, pending the project lead's reading of docs/src/meta/roadmap-review-2026-10-20.md (delivered `2c7a03ab`, dry run 2026-10-20); not ticked, see M-0119 Notes
   - [x] Prompt P-1010, CONTRIBUTING note, workflow reference and cadence (process).
 - [x] **🧰 QoL Suite** — [M-0109](docs/src/roadmap/phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed (`bf27bccd`)
   - [x] Door camera (done 2026-10-20).
@@ -432,8 +433,8 @@ Note: **🎓 Tutorials & Examples**
   - [~] Audit, then obstacle braking, conservative lane change and traffic lights with `[rowdy_factor]` on top of M-0095/M-0049.
 - [~] **🧭 Hybrid Tile and Object Streaming** — [M-0114](docs/src/roadmap/phase-11/M-0114.md) — 🟡 in progress 2026-11-16 (policy implemented; baselines, comparison runs and overlay pending)
   - [~] Streaming strategy that adapts to the player's speed: tiles at speed, objects when slow.
-- [ ] **🌦️ Real Weather Research** — [M-0116](docs/src/roadmap/phase-11/M-0116.md) — 🟡 research complete, pending review (2026-11-16)
-  - [ ] Providers, licensing, offline policy, mapping to `.owt` presets, location source, go/no-go (research only).
+- [ ] **🌦️ Real Weather Research** — [M-0116](docs/src/roadmap/phase-11/M-0116.md) — 🟡 research complete; no-go for network weather recorded by delegated agent decision 2026-12-13 (not an owner decision; feature not planned; reopen condition: MET Norway licence confirmed on the live page)
+  - [x] Providers, licensing, offline policy, mapping to `.owt` presets, location source, go/no-go (research only). Delegated agent decision 2026-12-13: no-go accepted per `docs/src/architecture/real-weather.md` (`d90d9897`); the feature is not planned.
 - [~] **🌧️ Weather Effects on Driving and Exhaust** — [M-0117](docs/src/roadmap/phase-11/M-0117.md) — 🚧 in progress 2026-11-16 (grip, AI, HUD hint and exhaust puffs with the setting and cap done; outlet from the vehicle data and on-screen checks open). 2026-11-23: `weather-2` merged (`28f16a6b`): the model's `[smoke]` emitter drives the exhaust outlet; a short block is a model warning (`fdb3508b`); `opts-wav` and `opts-debounce` split out. 2026-11-24: the trailer's own `[smoke]` emitter sets the outlet (`c09f37c0`), and the German `auspuff` names count as exhaust (`d43c1cf5`, ISS-038); rail consists not covered. 2026-11-24: the trailer emitter fix is merged (`d43c1cf5`); rail consists remain open.
   - [~] Wet and snow grip, fog visibility hint, exhaust particles.
 - [x] **🚏 Scheduled AI Traffic** — [M-0112](docs/src/roadmap/phase-11/M-0112.md) — ✅ done 2026-10-23 (`93ef14aa`)
@@ -452,7 +453,7 @@ Note: **🎓 Tutorials & Examples**
   - [ ] Dynamic mass from the passenger count into acceleration, braking, steering effort and ride height. *Status 2026-11-15 (owner decision):* the toggle exists (`gameplay.passenger_weight`, a bool, default on: `crates/opts-game/src/settings_registry/builtin/interface/gameplay.rs:137`, read in `crates/opts-game/src/passengers/weight.rs:13`), and the mass reaches acceleration and braking (`crates/opts-sim/src/vehicle/step.rs:145`, `crates/opts-sim/src/vehicle/consist_ops.rs:77`). **Not built:** the steer-axle load input for the load-dependent steering effort. The handling part is built on 2026-11-16 (`agent/m0124`): `steering_authority` in `crates/opts-sim/src/vehicle/step.rs` scales the yaw response by the unladen mass over the mass with passengers (1 with no load). Before that, the steering code had no mass term (checked by reading, 2026-11-15).
 - [~] **⛽ Fuel and Battery State** — [M-0123](docs/src/roadmap/phase-12/M-0123.md) — 🚧 in progress 2026-11-16 (fourth pass: bar gauge `fuel-bar`, `tank_percent` fed to the scripts, refuel key F12): simulation core, setting, save section, control command and HUD readout (`fuel`, `fuel-low`, text only) done; bar gauge, `tank_percent` and refuel key F12 built; on-screen checks, script authority, refuel-when-stopped and audit open. 2026-11-23: `fuel-battery-2` merged (`dd8349ca`): refuel refused above 0.5 m/s; removal check not yet run. 2026-11-24: removal check of the speed guard on master (`f246e59e`); refusal feedback open on an unmerged branch. 2026-11-24: refusal feedback merged (`438d4d2c`): toast on F12 and `refused` in `vehicle.fuel`; on-screen check open.
   - [~] Fuel/battery depletion, torque cut at empty, `tank_percent` to scripts, HUD gauge, Off/Realistic/Accelerated, session save.
-- [ ] **🪟 Glass Ignores Ambient Occlusion** — [M-0175](docs/src/roadmap/phase-12/M-0175.md) — 📝 proposed 2026-12-03: window glass ignores screen-space occlusion in its shader (no depth prepass change), so the AO speckle on panes goes; blocks the AO deliverable of M-0122.
+- [ ] **🪟 Glass Ignores Ambient Occlusion** — [M-0175](docs/src/roadmap/phase-12/M-0175.md) — 🚧 in progress 2026-12-04: glass shades with its own normal (`a9a5f0f9`, ISS-136). Scope for the player's bus accepted by delegated agent decision 2026-12-13 (not an owner decision); traffic, trains and scenery moved to M-0176. Remaining sign-off: the project lead's visual look at the before and after images (criterion 4) and the ISS-135 check; the line stays unticked until then. Blocks the AO deliverable of M-0122.
 - [ ] **🪟 Glass Shades With Its Own Normal on All Vehicles and Scenery** — [M-0176](docs/src/roadmap/phase-12/M-0176.md) — 📝 proposed 2026-12-04: the glass copy with the pane's own normal on AI traffic, trains and scenery.
 - [~] **✨ Graphics Overhaul** — [M-0122](docs/src/roadmap/phase-12/M-0122.md) — 🚧 in progress 2026-11-16: bloom done; PBR, AO, AA, measurements and ladder placement open. 2026-11-23: `graphics-2` merged (`99412aba`): position tag in `opts-position-tag`, staged bloom test. 2026-11-24: frame times measured on a loaded machine: the 16.7 ms criterion is not met at any bloom setting; rerun on an idle machine open. 2026-11-24: loaded measurement merged (`84f608d4`): the criterion is not met at any setting; idle rerun open.
   - [~] PBR audit, ambient occlusion, anti-aliasing decision, restrained bloom; benchmarked on an RTX 3060 at 1080p against the reference ([design brief](docs/src/architecture/graphics-overhaul.md)).
@@ -506,7 +507,7 @@ Note: **🎓 Tutorials & Examples**
 - [x] **🧩 Batch 3: Function Size Ratchet (< 80 Lines) & ECS `SystemParam` Bundling** — [M-0150](docs/src/roadmap/phase-15/M-0150.md) — ✅ done 2026-10-30: `function-known.txt` empty, 0 functions over 80 lines, 0 signature allows. (`0d2ecf87`)
   - [x] Decompose the production functions > 80 code lines into helpers and replace the `too_many_arguments`/`type_complexity` allows with `#[derive(SystemParam)]` structs: done 2026-10-30 (M-0150); `python3 scripts/structure_audit.py check` on 2026-11-15 reports 0 functions > 80 LOC and 0 signature allows.
 - [x] **📏 Batch 4: Source Files to the 150-Line Rule** — [M-0151](docs/src/roadmap/phase-15/M-0151.md) — 🟢 Complete (2026-11-16): all files under the 150-line limit; acceptance 3 (`//!` module doc, enforced by `structure_audit.py`) and G1 (`./scripts/local-ci.sh` passes on the final tree) met (`8e5faa67`)
-  - [ ] Split the source files over 150 code lines by concern, one batch per crate, largest first (2026-11-15 baseline: 536 of 2,153 `crates/**/*.rs` files over the limit, 736 at the owner decision). Checked 2026-11-16: `docs/dev/structure-known.txt` is empty and `python3 scripts/structure_audit.py check` reports 0 files over 150 LOC; the milestone lists the criteria still open.
+  - [x] Split the source files over 150 code lines by concern, one batch per crate, largest first (2026-11-15 baseline: 536 of 2,153 `crates/**/*.rs` files over the limit, 736 at the owner decision). Checked 2026-11-16: `docs/dev/structure-known.txt` is empty and `python3 scripts/structure_audit.py check` reports 0 files over 150 LOC; the milestone lists the criteria still open. Closed 2026-12-13 (`17d8a78b`): the split is complete under the standard (audit: 0 files over 150 code lines, 0 functions over 80; no file needed splitting). Still open under M-0151: acceptance 4, `./scripts/local-ci.sh` on the final tree, not yet run.
 
 ---
 
@@ -581,10 +582,37 @@ Note: **🎓 Tutorials & Examples**
 
 - [ ] **🧱 Standard Crates: cli, logging, debugging** — [M-0182](docs/src/roadmap/phase-19/M-0182.md) — 📝 proposed 2026-12-09 ([ISS-152](docs/dev/issues/ISS-152-epic-align-opts-to-template-project.md))
   - Decided D1 to D3 (2026-12-09: extend `opts-cli`, extend `opts-logging`, keep `opts-debugger` and create `opts-debugging`).
-  - [ ] Decision D4: the dependency record in `docs/decisions/`.
+  - [x] Decision D4: the dependency record in `docs/decisions/` (`de5532bd`, [decision 0058](docs/decisions/0058-iss152-d4-standard-crate-dependencies.md)).
   - [ ] `opts-logging`: levels, structured events, sinks, scopes, spans, bounded queue, redaction, configuration precedence.
   - [ ] `opts-debugging`: crash reports, invariants, timing, introspection, health checks, feature-gated helpers.
   - [ ] `opts-cli`: command groups `app`, `debug`, `log`, `config`, `version`; `--dry-run`, `--format json`, exit codes, completions.
+  - [ ] Tracked as [ISS-192](docs/dev/issues/ISS-192-opts-cli-command-groups.md): the missing groups, `--dry-run` and generated completions.
+
+---
+
+## ⚡ Phase 20: Performance and machine utilisation
+*Goal: turn the performance paradigm audit (`docs/dev/audits/perf-paradigms-2026-12-11.md`) into measured work: trustworthy measurements first, then the traffic tick, tile spawn budget, mirror cost, coordinator and the measured work that follows. Status: proposed 2026-12-11; nothing started; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189).*
+
+- [~] **⚡ Measurement trustworthiness** — [M-0183](docs/src/roadmap/phase-20/M-0183.md) — 🟡 in progress on `agent/m0183-protocol` (protocol page and gate script done; frame runs open) ([ISS-155](docs/dev/issues/ISS-155-perf-measurement-trustworthy.md))
+- [~] **⚡ Determinism rules** — [M-0184](docs/src/roadmap/phase-20/M-0184.md) — 🟡 in progress 2026-12-12: rules page and baseline test written; ADR 0070 accepted 2026-12-13; ADR 0071 replay format proposed on master, review in progress; replay format open ([ISS-188](docs/dev/issues/ISS-188-perf-q9-determinism-page.md), [ISS-191](docs/dev/issues/ISS-191-perf-replay-format.md))
+- [x] **⚡ Traffic tick data structures** — [M-0185](docs/src/roadmap/phase-20/M-0185.md) — ✅ closed 2026-12-13 at `5cddc00a`: four behaviour-preserving slices and a phantom-scan block skip on master; golden hashes unchanged; valid steady-state bench shows about 9× lower p50 at 1k, 5k and 10k agents (earlier 'no gain' result superseded). N2 research spike moved to ISS-190. [ISS-190](docs/dev/issues/ISS-190-perf-n2-snapshot-commit-spike.md)
+- [ ] **⚡ Tile spawn budget** — [M-0186](docs/src/roadmap/phase-20/M-0186.md) — 📝 proposed 2026-12-11 ([ISS-157](docs/dev/issues/ISS-157-perf-tile-spawn-spikes.md))
+- [ ] **⚡ Mirror-camera cost** — [M-0187](docs/src/roadmap/phase-20/M-0187.md) — 📝 proposed 2026-12-11 ([ISS-158](docs/dev/issues/ISS-158-perf-mirror-cost.md))
+- [ ] **⚡ Tile coordinator and load path** — [M-0188](docs/src/roadmap/phase-20/M-0188.md) — 📝 proposed 2026-12-11 ([ISS-160](docs/dev/issues/ISS-160-perf-tile-coordinator-quadratic.md))
+- [ ] **⚡ Static merging and instancing** — [M-0189](docs/src/roadmap/phase-20/M-0189.md) — 📝 proposed 2026-12-11 ([ISS-159](docs/dev/issues/ISS-159-perf-static-merging.md))
+- [ ] **⚡ Ground composition off the frame thread** — [M-0190](docs/src/roadmap/phase-20/M-0190.md) — 📝 proposed 2026-12-11 ([ISS-161](docs/dev/issues/ISS-161-perf-ground-compose-frame-thread.md))
+- [ ] **⚡ Allocation and scratch buffers** — [M-0191](docs/src/roadmap/phase-20/M-0191.md) — 📝 proposed 2026-12-11 ([ISS-162](docs/dev/issues/ISS-162-perf-allocation-per-step.md))
+- [ ] **⚡ Zero-copy read path** — [M-0192](docs/src/roadmap/phase-20/M-0192.md) — 📝 proposed 2026-12-11 ([ISS-163](docs/dev/issues/ISS-163-perf-zero-copy-omsi-read.md))
+- [ ] **⚡ Content-addressed derived-data store** — [M-0193](docs/src/roadmap/phase-20/M-0193.md) — 📝 proposed 2026-12-11 ([ISS-164](docs/dev/issues/ISS-164-perf-content-addressed-derived-data.md))
+- [ ] **⚡ Script-tape compilation (research)** — [M-0194](docs/src/roadmap/phase-20/M-0194.md) — 📝 proposed 2026-12-11 ([ISS-167](docs/dev/issues/ISS-167-perf-n3-script-tape.md))
+- [ ] **⚡ Arc-length lane tables (research)** — [M-0195](docs/src/roadmap/phase-20/M-0195.md) — 📝 proposed 2026-12-11 ([ISS-172](docs/dev/issues/ISS-172-perf-n8-arc-length-tables.md))
+- [ ] **⚡ New crate C1: opts-spatial-lanes** — [M-0196](docs/src/roadmap/phase-20/M-0196.md) — 📝 proposed 2026-12-11 ([ISS-174](docs/dev/issues/ISS-174-perf-c1-opts-spatial-lanes.md))
+- [ ] **⚡ New crate C2: opts-omsi-view** — [M-0197](docs/src/roadmap/phase-20/M-0197.md) — 📝 proposed 2026-12-11 ([ISS-175](docs/dev/issues/ISS-175-perf-c2-opts-omsi-view.md))
+- [ ] **⚡ New crate C3: opts-derived** — [M-0198](docs/src/roadmap/phase-20/M-0198.md) — 📝 proposed 2026-12-11 ([ISS-176](docs/dev/issues/ISS-176-perf-c3-opts-derived.md))
+- [ ] **⚡ New crate C4: opts-frame-ledger** — [M-0199](docs/src/roadmap/phase-20/M-0199.md) — 📝 proposed 2026-12-11 ([ISS-177](docs/dev/issues/ISS-177-perf-c4-opts-frame-ledger.md))
+- [ ] **⚡ New crate C5: opts-simd-math** — [M-0200](docs/src/roadmap/phase-20/M-0200.md) — 📝 proposed 2026-12-11 ([ISS-178](docs/dev/issues/ISS-178-perf-c5-opts-simd-math.md))
+  - C6 (`opts-gpu-cull`) is deferred: [ISS-179](docs/dev/issues/ISS-179-perf-c6-opts-gpu-cull-deferred.md).
+  - ADRs to be written when their milestone starts: 0065 to 0069 (new crates), 0070 (determinism), 0071 (`unsafe`); see the phase page.
 
 ---
 
@@ -615,12 +643,12 @@ Note: Reconcile the BOARD's Ready/Backlog items with the specs already drafted (
 Note: Fill the empty root `README.md` and the empty phase README stubs under `docs/src/roadmap/` (M-0006) — done in M-0007
 Note: Tick the Phase 0 items that exist on disk (ADR-0001/0002, GitHub workflows) or document why they stay open (M-0006) — done in M-0007
 Note: Rename `docs/src/roadmap/phase N/` folders to the `phase-N` form used by `PROMPTS.md` and `SUMMARY.md`, then fix the 48 broken `SUMMARY.md` links (M-0006) — done in M-0007
-- [ ] Decide whether to obtain the unofficial SDK intersection manual the wiki cites (not installed; legal status unchecked) (M-0006)
+- [ ] Decide whether to obtain the unofficial SDK intersection manual the wiki cites (not installed; legal status unchecked) (M-0006) — declined by delegated decision 2026-12-13 (not an owner decision); reopen only after a licence check (CLAUDE.md section 8, ADR-0002)
 Note: Write the 36 chapters that `SUMMARY.md` lists as mdBook *draft chapters* — reconciled in freeze pass: 9 stubs created in Architecture/Contributing, 5 unwritten sections commented out (2026-10-06)
 Note: Set a real date in ADR-0002 (`2026-10-04`) (M-0007 / freeze pass)
 Note: Align the CI/Pages branch (`main`) with the repository's actual default branch (`master` locally) (F-014 — resolved 2026-10-08)
 Note: Remove or replace the 0-byte `docs/crates/book.toml` (populated in M-0007)
-- [ ] Install `mdbook` and run `mdbook build docs` once to confirm the book builds with `create-missing = false` (M-0007)
+- [x] Install `mdbook` and run `mdbook build docs` once to confirm the book builds with `create-missing = false` (M-0007; `docs/book.toml:23` sets it, build verified 2026-10-25; `9d41deec`)
 Note: Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts-omsi/src/formats/x/parse.rs:388`) (F-001) — no .unwrap() left in crates/opts-omsi/src/formats/x/ (2026-10-25)
 - [x] Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — reviewed in M-0129, ADR-0015 keeps every crate (`e1e3a682`)
 - [ ] Provide `opts_bevy::testing::TestAppBuilder` helper for headless `FixedUpdate` time stepping (F-003)
@@ -629,11 +657,11 @@ Note: Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts-omsi/src/f
 - [x] Split `bus.rs` (583 lines) and `world_parse.rs` (689 lines) to comply with 500-line file limit (F-006) — bus.rs 490 code lines (58fa24ba); world_parse.rs (now crates/opts-omsi/tests/) 393 code lines; both under the 500-line-of-code rule
 - [ ] Consolidate entity spawning boilerplate between `spawn` and `spawn_child` in `opts-gui` widgets (F-007)
 - [x] Execute link normalization sweep across `docs/src/roadmap/README.md` and meta reports (F-011) — check_links.py: 0 broken links in 519 files (`8ab2a3db`)
-- [ ] Reconcile stale Open Questions in promoted specifications (`o3d.md`, `x.md`, `bus.md`) into Resolved Questions (F-012)
+- [ ] Reconcile stale Open Questions in promoted specifications (`o3d.md`, `x.md`, `bus.md`) into Resolved Questions (F-012) — status 2026-12-13: nothing on master answers the remaining open rows (`o3d.md` Q-007–Q-010, `x.md` Q-X04–Q-X06, `bus.md` U-001 and U-003); `x.md` Q-X03 is half answered and says where; `o3d.md` Q-012 is resolved inline (Addendum 14) but still listed in its open table
 - [x] Integrate automated markdown link checker and mdBook validation step into CI workflow (F-015) — docs-links job in ci.yml (68bb7c6b); mdBook builds in deploy-docs.yml on docs pushes
 - [x] Create `rust-toolchain.toml` (pinned to stable) and `.editorconfig` in repository root (F-016) — a54b900d (pinned to 1.97.1, not "stable")
 - [x] Add `windows-latest` to GitHub Actions CI test matrix for cross-platform validation (F-017) — windows job in ci.yml (a54b900d, M-0042)
-- [ ] Control protocol follow-ups (M-0043): `entity.*`/`resource.*`/`asset.*` via reflection or `bevy_remote`, `debug.*`, event streaming (`opts-cli watch`), vehicle-state snapshot on hot reload — sim.set_time done (opts-game/src/control_environment.rs); entity.*/resource.*/asset.*/debug.* are in the CLI table but answer "not implemented"
+- [ ] Control protocol follow-ups (M-0043): `entity.*`/`resource.*`/`asset.*` via reflection or `bevy_remote`, `debug.*`, event streaming (`opts-cli watch`), vehicle-state snapshot on hot reload — sim.set_time done (opts-game/src/control_environment.rs); entity.*/resource.*/asset.*/debug.* are in the CLI table with no handler and answer `1007 UNSUPPORTED` ("not implemented in this build", `opts-bevy/src/control/channel.rs:33`); `opts-cli watch` exits with "needs the event stream" (`opts-cli/src/run.rs:173`)
 - [x] **🔎 Scene Trace** — [M-0087](docs/src/roadmap/phase-5/M-0087.md) (`ee800adc`)
   - [x] Opt-in debug mode that records and logs which mesh is placed where (tile, record, file, position, materials, decode quality), with `trace.pick/tile/find` in the control protocol (R-30).
 

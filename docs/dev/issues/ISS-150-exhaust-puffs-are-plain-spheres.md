@@ -21,6 +21,7 @@ Observed 2026-12-08 on the MAN SD200 in the cockpit and external views.
 ## Story 5.1: a smoke look
 
 - [ ] Choose a smoke look: a soft textured billboard with a per-puff alpha curve, or a mesh with noise. Verified by: a decision in `docs/decisions/` and an example capture.
+  - Proposed 2026-12-10, owner decision open: [decision 0064](../../decisions/0064-iss150-exhaust-smoke-look.md).
 - [ ] Keep the cost bounded: the cap and the nearest-N choice stay. Verified by: the frame time at the current cap.
 
 ## Done when

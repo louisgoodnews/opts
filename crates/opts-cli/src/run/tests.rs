@@ -32,3 +32,48 @@ fn a_cli_recording_defaults_to_30_seconds() {
     apply_cli_defaults("state", &mut p);
     assert!(p.is_null());
 }
+
+fn parse(args: &[&str]) -> Result<Cli, clap::Error> {
+    let mut v = vec!["opts-cli"];
+    v.extend_from_slice(args);
+    Cli::try_parse_from(v)
+}
+
+#[test]
+fn format_flag_and_json_alias_select_the_same_output() {
+    let human = parse(&["--format", "human", "state"]).expect("parse");
+    assert_eq!(human.mode(), OutputMode::Human);
+    let json = parse(&["--format", "json", "state"]).expect("parse");
+    assert_eq!(json.mode(), OutputMode::Json);
+    let alias = parse(&["--json", "state"]).expect("parse");
+    assert_eq!(alias.mode(), OutputMode::Json);
+    assert_eq!(
+        alias.format, None,
+        "--json is an alias, not a second format"
+    );
+    let quiet = parse(&["--format", "human", "--quiet", "state"]).expect("parse");
+    assert_eq!(quiet.mode(), OutputMode::Quiet);
+}
+
+#[test]
+fn an_unknown_format_is_a_usage_error_and_json_conflicts_with_format() {
+    assert!(parse(&["--format", "xml", "state"]).is_err());
+    assert!(parse(&["--json", "--format", "json", "state"]).is_err());
+    assert!(parse(&["--json", "--format", "human", "state"]).is_err());
+}
+
+#[test]
+fn missing_command_and_bad_arguments_exit_with_the_usage_code() {
+    let cli = parse(&[]).expect("parse");
+    assert_eq!(run(&cli), crate::exit::USAGE);
+    let mut c = Client::new(ClientConfig {
+        host: "127.0.0.1".into(),
+        port: 1,
+        token: None,
+        timeout: Duration::from_millis(50),
+    });
+    assert_eq!(
+        execute(&mut c, OutputMode::Quiet, &words(&["sim.step", "--bogus"])),
+        crate::exit::USAGE
+    );
+}

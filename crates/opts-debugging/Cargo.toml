@@ -1,0 +1,19 @@
+[package]
+name = "opts-debugging"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Runtime debugging toolkit for OPTS: invariant macros that check in debug builds (ISS-152 story D)."
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+# Turns the invariant macros on in every build, release included. Off by default.
+invariants = []
+
+[dependencies]

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-08 |
+| **Status** | closed 2026-12-10: fixed on `master` in `ff2777dc` (same root cause as ISS-154); the owner's in-game check passed |
 
 ## Problem
 
@@ -28,3 +28,9 @@ Working hypothesis, not confirmed: the menu root or its panel is not spawned wit
 ## Done when
 
 - The menu has its panel and button fills, a click on each entry runs it, and a test or a checked run shows it, and the owner has looked, and the gates pass.
+
+## Closure (2026-12-10)
+
+- The owner tested the menu in the game after `ff2777dc` and reports it works: the panel shows and the entries respond to the mouse.
+- Story 1.1 (the node dump) was not taken: the fix was confirmed by the owner's check, not by the dump. The two checkboxes stay unticked for that reason.
+- The regression test for the root cause is `actions/tests.rs::an_idle_action_pass_does_not_mark_the_menu_changed` (see ISS-154).

@@ -174,6 +174,7 @@
 - [Bevy 0.20 and DLSS Strategy](architecture/bevy-0-20-dlss.md)
 - [Graphics Overhaul (Design Brief)](architecture/graphics-overhaul.md)
 - [Performance Profiling and Frame Pacing](architecture/performance-profiling.md)
+- [Performance Measurement Protocol](architecture/performance-measurement-protocol.md)
 - [Hardware Probe: Privacy Charter](architecture/hardware-probe.md)
 - [Texture Quality and Colour (Proposal)](architecture/texture-quality.md)
 - [Visual A/B Procedure and Image Metrics](architecture/visual-ab.md)

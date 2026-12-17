@@ -103,6 +103,9 @@ pub struct WorldLoadJob {
     /// Transform and object of everything placed on the tile being built, by ID code: the parents
     /// of its `[attachObj]` children.
     pub(super) placed: HashMap<u64, (Transform, Arc<SceneryRecord>)>,
+    /// The map file (`.sli` profile or `.sco` object) of each rail source id code, recorded once
+    /// when the lanes are built, so the spawn log can name the track (see `rail::network`).
+    pub(super) rail_source_names: HashMap<u64, Arc<str>>,
     /// The road surfaces of the tile being built: `[rendertype] on_surface` objects (road
     /// markings, text on the road) are laid on them.
     pub(super) tile_ground: Option<GroundIndex>,

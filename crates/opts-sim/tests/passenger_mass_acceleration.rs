@@ -129,8 +129,10 @@ fn a_loaded_bus_covers_less_ground_in_ten_seconds_as_the_mass_model_gives() {
     assert!(d_l < d_e, "loaded {d_l:.2} m, empty {d_e:.2} m");
 
     // Owner-set thresholds (2026-11-24): the loaded bus covers at least 25 % less ground in 10 s,
-    // and its distance ratio matches the mass-ratio prediction within 15 %. At a constant force
-    // over a fixed time the distance scales with 1/m, so the predicted ratio is m_empty / m_loaded.
+    // and its distance ratio matches the mass-ratio prediction within 15 %. The prediction
+    // m_empty / m_loaded is the constant-force limit (distance scales with 1/m). It leaves out the
+    // speed-dependent tractive force and the rolling resistance, which scales with mass, so the
+    // measured ratio deviates from it by the amount the 15 % tolerance allows (13.4 %).
     let shorter = 1.0 - d_l / d_e;
     assert!(
         shorter >= MIN_LESS_DISTANCE_FRACTION,

@@ -1,0 +1,12 @@
+[name]
+Demo Depot
+
+[global_strings]
+3
+Demo_Announcements
+Demo_Rollband
+Demo_Sidesign
+
+[addbusstop_list]
+Hbf	HBF	Hauptbahnhof		Hauptbahnhof
+[end]

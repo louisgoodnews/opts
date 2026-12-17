@@ -13,24 +13,24 @@ pub(super) fn run_batch(client: &mut Client, mode: OutputMode) -> u8 {
     let mut input = String::new();
     if let Err(e) = std::io::stdin().read_to_string(&mut input) {
         errln!("cannot read stdin: {e}");
-        return 1;
+        return crate::exit::FAILURE;
     }
     let value: Value = match serde_json::from_str(&input) {
         Ok(v) => v,
         Err(e) => {
             errln!("stdin is not JSON: {e}");
-            return 1;
+            return crate::exit::USAGE;
         }
     };
     let Some(items) = value.as_array() else {
         errln!("batch input must be a JSON array of {{\"method\", \"params\"}} objects");
-        return 1;
+        return crate::exit::USAGE;
     };
     let mut commands = Vec::new();
     for item in items {
         let Some(method) = item.get("method").and_then(Value::as_str) else {
             errln!("every batch entry needs a `method`");
-            return 1;
+            return crate::exit::USAGE;
         };
         commands.push((
             method.to_string(),
@@ -41,7 +41,7 @@ pub(super) fn run_batch(client: &mut Client, mode: OutputMode) -> u8 {
         Ok(results) => print_batch(mode, &commands, &results),
         Err(ClientError::Rpc(e)) => {
             errln!("{}", render_error(mode, &e));
-            1
+            crate::exit::FAILURE
         }
         Err(e) => {
             errln!("{e}");
@@ -81,5 +81,9 @@ fn print_batch(
             }
         }
     }
-    u8::from(failed)
+    if failed {
+        crate::exit::FAILURE
+    } else {
+        crate::exit::SUCCESS
+    }
 }

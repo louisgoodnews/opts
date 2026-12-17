@@ -100,7 +100,8 @@ fn try_spawn(
     let Some((head, composition, _)) = build_train(spec, job, commands, assets, false) else {
         return;
     };
-    tracing::info!(vehicle = %spec.name, units = spec.units.len(), lane, bike, "AI rail/cycle vehicle spawned");
+    let track = crate::rail::network::source_name(&job.rail_source_names, source).unwrap_or("-");
+    tracing::info!(vehicle = %spec.name, units = spec.units.len(), lane, source, track, bike, "AI rail/cycle vehicle spawned");
     commands.entity(head).insert(AiTrain {
         bike,
         train: Train::new(lane, s, dir),

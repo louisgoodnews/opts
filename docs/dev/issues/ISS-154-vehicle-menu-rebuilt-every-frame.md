@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | fix on branch `agent/vehicle-menu-background`, not merged; regression test in place |
+| **Status** | closed 2026-12-10: fixed on `master` in `ff2777dc`; regression test in place; the owner's in-game mouse check passed |
 
 ## Problem
 
@@ -23,5 +23,5 @@ Evidence (2026-12-09, Wuppertal2, control protocol and a per-frame probe): the m
 
 ## Open
 
-- The mouse path is not yet confirmed in a live session. The protocol click works; hover through the protocol reports not hovered. A real mouse check is the owner's.
+- Resolved 2026-12-10: the owner's real mouse check in the game passed (the protocol click worked before; hover through the protocol still reports not hovered, which is a protocol limit, not the menu).
 - Other per-frame writers may exist elsewhere in the menu. This fix covers the one the probe found.

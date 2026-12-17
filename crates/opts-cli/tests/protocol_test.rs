@@ -53,7 +53,7 @@ fn a_closed_port_is_a_connection_error() {
     let mut c = client(free, None);
     let e = c.call("ping", Value::Null).expect_err("refused");
     assert!(matches!(e, ClientError::Connection(_)));
-    assert_eq!(e.exit_code(), 2);
+    assert_eq!(e.exit_code(), 3);
 }
 
 #[test]
@@ -62,7 +62,7 @@ fn garbage_replies_are_protocol_errors() {
     let mut c = client(server.port, None);
     let e = c.call("ping", Value::Null).expect_err("garbage");
     assert!(matches!(e, ClientError::Protocol(_)), "{e}");
-    assert_eq!(e.exit_code(), 3);
+    assert_eq!(e.exit_code(), 4);
 }
 
 #[test]
@@ -124,8 +124,8 @@ fn execute_maps_outcomes_to_exit_codes() {
     assert_eq!(execute(&mut c, OutputMode::Quiet, &words(&["boom"])), 1);
     assert_eq!(
         execute(&mut c, OutputMode::Quiet, &words(&["sim.step"])),
-        1,
-        "missing parameter"
+        2,
+        "missing parameter is a usage error"
     );
     assert_eq!(
         execute(&mut c, OutputMode::Quiet, &words(&["echo", "--text", "hi"])),

@@ -1,0 +1,18 @@
+[friendlyname]
+MAN
+NL202
+BVG Standard
+
+[description]
+Standard
+[end]
+[coupling_front]
+0
+4.5
+0.3
+
+[coupling_front_character]
+52.5
+-20
+20
+1
