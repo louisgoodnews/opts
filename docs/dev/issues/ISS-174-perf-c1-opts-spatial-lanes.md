@@ -1,0 +1,21 @@
+# ISS-174: C1: new crate `opts-spatial-lanes` (L2) for lane grids, arc-length tables and CSR collision
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P1 |
+| **Milestone** | [M-0196](../../src/roadmap/phase-20/M-0196.md) (phase 20) |
+| **Status** | approved: create with the traffic tick work (owner, 2026-12-11) |
+| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C1 |
+
+## Summary
+
+Replaces the linear scans in `opts-traffic` (`gaps.rs:38`, `obstacles.rs:57-68`, `:88-92`) and the `HashMap` grid in `opts-collision/src/grid.rs:10-12`. Dependency-free; L2, no Bevy.
+
+
+## Owner decision (2026-12-11)
+
+C1 decided 2026-12-11: create `opts-spatial-lanes`, together with the traffic tick work (M-0185). ADR 0065 approved (Q5); the ADR file is written when the crate is created.
+## Decision needed
+
+- ADR 0065 (not yet written; proposed number).
+- Obstacle pass at 5k agents, 50 obstacles, below 1 ms per step (estimate, to be set from the baseline).

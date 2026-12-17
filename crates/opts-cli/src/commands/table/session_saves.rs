@@ -17,7 +17,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "query",
         "The list of saves, the registered save sections and the state of a restore",
         "",
-    )
+    ).read_only()
     .since("1.3")
     .result("`{dir, running, saves:[{id, name, map, vehicles, play_time_s, saved_unix, sections, unknown_sections, from_backup, issues}|{id, error}], sections:[{id, version, about}], restore:{state, id?, warnings?}}`")
     .doc("Most recent first. A file that cannot be read is listed with its `error` (`kind`: `corrupt`, `newer_format`, ...). `issues` name missing or changed content (`MissingMap`, `MissingVehicle`, `Changed`)."),

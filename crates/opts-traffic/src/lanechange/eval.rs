@@ -61,7 +61,13 @@ impl TrafficWorld {
         let leader_now = self.leader(i, &look, by_lane);
         let a_now = own.acceleration(a.speed, cap_now, leader_now);
         let old_follower = by_lane.get(&a.lane).and_then(|l| {
-            let pos = l.iter().position(|&j| j == i)?;
+            // Sorted by (s, id) in `refill_agents_by_lane`: the same agent, found by binary search.
+            let pos = l
+                .binary_search_by(|&j| {
+                    let o = &self.agents[j];
+                    o.s.total_cmp(&a.s).then(o.id.cmp(&a.id))
+                })
+                .ok()?;
             pos.checked_sub(1).map(|p| l[p])
         });
         let a_o_diff = old_follower.map_or(0.0, |j| {

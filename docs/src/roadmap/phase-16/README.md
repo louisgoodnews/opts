@@ -2,7 +2,7 @@
 
 *Goal: close the gaps between OPTS and OMSI 2 in bus operation (boarding, stops, tickets, timetable discipline, breakdowns and service), in the order of player impact.*
 
-**Status:** 📝 Proposed 2026-11-18 from the [OMSI parity matrix](../../../audit/omsi-parity-matrix-2026-11-18.md) (GAP-01 to GAP-20). No milestone of this phase has code yet. The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 16); this page holds the details.
+**Status:** 🟡 In progress. Proposed 2026-11-18 from the [OMSI parity matrix](../../../audit/omsi-parity-matrix-2026-11-18.md) (GAP-01 to GAP-20). M-0155 is done in code (`4cd96cd1`); M-0152, M-0153, M-0154, M-0156, M-0157, M-0158 and M-0159 are in progress, all on `master`. The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 16); this page holds the details.
 
 ## Why this phase
 
@@ -41,7 +41,7 @@ Ranked by the parity gap rank (GAP number). Earlier rows first.
 
 *Mirrored from the [roadmap](../README.md), which is canonical; update it there first.*
 
-*Goal: close the OMSI 2 bus-operation gaps in the order of player impact (boarding, failures, cash, timetable circuits, stops, stop sequence, voices, depot service). Status: proposed 2026-11-18 from the [OMSI parity matrix](../../../audit/omsi-parity-matrix-2026-11-18.md); no milestone of this phase has code yet. Documents: [phase page](README.md).*
+*Goal: close the OMSI 2 bus-operation gaps in the order of player impact (boarding, failures, cash, timetable circuits, stops, stop sequence, voices, depot service). Status: proposed 2026-11-18 from the [OMSI parity matrix](../../../audit/omsi-parity-matrix-2026-11-18.md); since 2026-11-22 every milestone of this phase has code on `master` (M-0155 done, the other seven in progress). Documents: [phase page](README.md).*
 
 - [~] **🎫 Free-drive boarding rule** — [M-0152](M-0152.md) — rule decided 2026-11-22; done 2026-11-22 on `agent/free-drive` (rule) and `agent/free-drive-rig` (boarding-path tests); in-game check open. (GAP-01, ISS-036)
   - [x] Rule: a free drive boards anyone whose destination the stop serves; implemented, with an `admits` test for a bus with no timetable run.

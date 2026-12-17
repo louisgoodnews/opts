@@ -17,6 +17,9 @@ codes listed here).
 
 Exit codes are the same for every command, in human and JSON output. Scripts may rely on them.
 
+The local command `version` (see [the client page](opts-cli.md)) never connects: it exits `0` with or without a
+server running.
+
 Changed in ISS-152 (2026-12): connection errors were `2` and protocol errors `3`; usage errors were `1`.
 Scripts that tested `== 2` for "cannot connect" must test `== 3`, and `== 3` for protocol errors `== 4`.
 

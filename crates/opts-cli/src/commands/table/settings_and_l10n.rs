@@ -8,13 +8,13 @@ pub(super) const PART: &[CommandSpec] = &[
         "settings",
         "List the settings with their values (optionally one category)",
         "category:s@0?",
-    ),
+    ).read_only(),
     c(
         "settings.get",
         "settings",
         "Value, default and options of one setting",
         "key:s@0",
-    ),
+    ).read_only(),
     c(
         "settings.set",
         "settings",
@@ -71,7 +71,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "settings",
         "The settings that differ from their defaults",
         "",
-    )
+    ).read_only()
     .since("1.7")
     .result("`{count, differences: [{key, value, default}]}`")
     .doc("Visible settings only (internal state such as the last map is left out)."),
@@ -80,7 +80,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "settings",
         "A profile of the changed settings, to import later",
         "all:b?",
-    )
+    ).read_only()
     .since("1.7")
     .result("`{format: \"opts-settings\", version: 1, count, settings: {key: value}}`")
     .doc("Without `all` only the settings that differ from the defaults; with `all: true` every visible setting. Hand the result (its `settings` object) to `settings.import`."),
@@ -107,7 +107,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "l10n",
         "List the languages (built in and installed packs) with completeness, authors and problems",
         "",
-    )
+    ).read_only()
     .since("1.1")
     .result("`{current, packs_dir, languages:[{code, name, native_name, direction, builtin, from_pack, authors, version, total, translated, copied, missing, percent, errors, warnings, outdated, missing_fonts, selectable, current, dir}], problems:[{folder, issues}]}`")
     .doc("`translated` counts messages that are really translated, `copied` those that are still the English text, `missing` those that show English. `selectable` is false for right-to-left packs. `problems` lists pack folders that cannot be used (no valid `pack.json`). Packs are files in `<data dir>/lang/<code>/`, see the localisation packs page."),

@@ -1,5 +1,7 @@
 //! Unit tests for `super` (`run.rs`).
 
+use super::execute::execute;
+use super::method::{apply_cli_defaults, split_method};
 use super::*;
 
 fn words(w: &[&str]) -> Vec<String> {
@@ -76,4 +78,12 @@ fn missing_command_and_bad_arguments_exit_with_the_usage_code() {
         execute(&mut c, OutputMode::Quiet, &words(&["sim.step", "--bogus"])),
         crate::exit::USAGE
     );
+}
+
+#[test]
+fn dry_run_is_a_global_flag_before_the_command() {
+    let on = parse(&["--dry-run", "capture", "burst", "3"]).expect("parse");
+    assert!(on.dry_run);
+    assert_eq!(on.words, ["capture", "burst", "3"]);
+    assert!(!parse(&["state"]).expect("parse").dry_run);
 }

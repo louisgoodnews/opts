@@ -28,6 +28,8 @@ pub struct TrafficWorld {
     pub(crate) obstacles: Vec<crate::obstacles::Obstacle>,
     /// Phantom agents of the last step (diagnostics).
     pub(crate) last_phantoms: usize,
+    /// Agents per lane of the current step, kept between steps so its lists are reused.
+    pub(crate) by_lane: HashMap<LaneId, Vec<usize>>,
     /// Seconds standing without a light ahead after which an agent counts as stuck.
     pub(super) stuck_after_s: f64,
     /// Counters for the behaviour audit ([`TrafficStats`]).
@@ -65,6 +67,7 @@ impl TrafficWorld {
             open_road_speed: opts_car_following::OPEN_ROAD_SPEED,
             obstacles: Vec::new(),
             last_phantoms: 0,
+            by_lane: HashMap::new(),
             stats: TrafficStats::default(),
             weather: crate::weather::WeatherState::default(),
         }

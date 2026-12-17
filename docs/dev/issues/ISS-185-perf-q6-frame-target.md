@@ -1,0 +1,19 @@
+# ISS-185: Owner decision Q6: frame target for 60 fps versus 30 fps on the lower settings
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P0 |
+| **Milestone** | [M-0183](../../src/roadmap/phase-20/M-0183.md) (phase 20) |
+| **Status** | decided 2026-12-11 by the owner |
+| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 6; §7.4 |
+
+## Summary
+
+Which frame target applies to 60 fps and to 30 fps on the lower settings? Needed before any frame target in §7.4 is a pass or fail rule.
+
+## Decision (owner, 2026-12-11)
+
+Frame target: 60 fps on high settings, 30 fps on low settings.
+
+The options list from the audit is kept below for the record.
+

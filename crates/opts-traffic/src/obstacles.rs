@@ -14,6 +14,9 @@ use crate::agent::{Agent, AgentId, TrafficWorld, LANE_CHANGE_DURATION_S};
 use crate::graph::LaneId;
 use opts_car_following::IdmParams;
 
+mod footprint;
+use footprint::{arc_samples, footprint_span};
+
 /// Half the width of a typical AI vehicle (m): a lane is blocked when its centre line comes closer
 /// to the footprint's axis than half the obstacle's width plus this.
 pub const AI_HALF_WIDTH_M: f64 = 0.95;
@@ -83,14 +86,19 @@ impl TrafficWorld {
         if self.obstacles.is_empty() {
             return;
         }
+        let grids: Vec<(LaneId, Vec<f64>)> = self
+            .graph
+            .lane_ids()
+            .filter_map(|id| Some((id, arc_samples(self.graph.lane(id)?.geometry.length))))
+            .collect();
         let mut next = u64::MAX;
         let mut phantoms = Vec::new();
         for o in &self.obstacles {
             let axis = DVec2::new(o.heading.sin(), o.heading.cos());
             let right = DVec2::new(o.heading.cos(), -o.heading.sin());
             let reach = o.length * 0.5 + o.width + 4.0;
-            for id in self.graph.lane_ids().collect::<Vec<LaneId>>() {
-                let Some(lane) = self.graph.lane(id) else {
+            for (id, samples) in &grids {
+                let Some(lane) = self.graph.lane(*id) else {
                     continue;
                 };
                 let g = &lane.geometry;
@@ -99,18 +107,7 @@ impl TrafficWorld {
                 if g.point_at(g.length * 0.5).distance(o.centre) > g.length * 0.5 + reach {
                     continue;
                 }
-                let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
-                let mut s = 0.0;
-                while s <= g.length + 1e-9 {
-                    let r = g.point_at(s) - o.centre;
-                    if r.dot(axis).abs() <= o.length * 0.5
-                        && r.dot(right).abs() <= o.width * 0.5 + AI_HALF_WIDTH_M
-                    {
-                        lo = lo.min(s);
-                        hi = hi.max(s);
-                    }
-                    s += STEP_M;
-                }
+                let (lo, hi) = footprint_span(g, samples, o, axis, right);
                 if lo > hi {
                     continue;
                 }
@@ -122,7 +119,7 @@ impl TrafficWorld {
                 };
                 phantoms.push(Agent::phantom(
                     AgentId(next),
-                    id,
+                    *id,
                     hi + STEP_M * 0.5,
                     speed,
                     params,

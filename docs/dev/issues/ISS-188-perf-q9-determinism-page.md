@@ -1,0 +1,19 @@
+# ISS-188: Owner decision Q9: write `determinism-replays.md` before N2 and C5?
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P0 |
+| **Milestone** | [M-0184](../../src/roadmap/phase-20/M-0184.md) (phase 20) |
+| **Status** | decided 2026-12-11 by the owner |
+| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 9; §8 |
+
+## Summary
+
+Should `docs/src/architecture/determinism-replays.md` be written before N2 (order change) and C5 (float path change)? The page is a stub.
+
+## Decision (owner, 2026-12-11)
+
+Write `docs/src/architecture/determinism-replays.md` first, as a prerequisite for N2 and C5 (M-0184).
+
+The options list from the audit is kept below for the record.
+

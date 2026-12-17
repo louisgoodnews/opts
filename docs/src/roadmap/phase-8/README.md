@@ -6,7 +6,7 @@
 
 The checklist for this phase lives in the [roadmap](../README.md); this page lists its milestones.
 
-- [M-0091 — Shadow Quality and Realism](M-0091.md) — 🟡 In progress (R-40): presets and setting in `3d37663e`
+- [M-0091 — Shadow Quality and Realism](M-0091.md) — 🟡 In progress (R-40): presets and setting on master in `c923d2de`
 - [M-0144 — Trees Move in the Wind](M-0144.md) — ✅ `[tree]` billboards and mesh trees sway since 2026-10-26 (project lead request)
 
 ## Decisions (project lead, 2026-10-12)
@@ -43,7 +43,7 @@ Background, measurements and rejected options: [Texture Quality and Colour (prop
   - [~] Looks *Vivid* (default), *Natural*, *Bevy default*, live-switchable and persisted (implemented; reviewed 2026-10-25: the effect is too weak and needs expanding; *Natural* equals *Bevy default* until the calibration).
   - [ ] Physically calibrated sun, sky and exposure with cited reference values; reference-surface tests.
 - [ ] **🌑 Shadow Quality and Realism** — [M-0091](M-0091.md)
-  - [ ] Assess and improve shadows with presets and measurements (R-40); a live *Shadow distance* setting exists since 2026-10-24 (`4d2a4955`).
+  - [ ] Assess and improve shadows with presets and measurements (R-40); on master: the *Shadows* setting `graphics.shadows` with presets (`c923d2de`, 2026-12-05) and a live *Shadow distance* setting (`4d2a4955`, 2026-10-24). Open: the before/after comparison on three scenes (visual, project lead), the cost per preset and the texture-quality doc.
 - [x] **🌳 Trees Move in the Wind** — [M-0144](M-0144.md) — requested by the project lead 2026-10-26 (OMSI's trees are static: an OPTS extension) (`509b43db`)
   - [x] Specification: [vegetation wind](../../architecture/vegetation-wind.md).
   - [x] `[tree]` billboards bend in a vertex stage (shadows included) with the weather's wind; setting `graphics.tree_wind` (2026-10-26).

@@ -50,6 +50,7 @@ OPTS already has crates with these names or close to them. The epic cannot start
 
 - [ ] Command groups as data: one enum per group (`app`, `debug`, `log`, `config`, `version`), dispatch to plain functions. The existing control-protocol commands become the `app` group, or a `control` group if D1 keeps them apart.
 - [ ] `debug` drives `opts-debugging` (story D). `log` shows and changes log levels and tails log files (story L). `config` shows and validates configuration. `version` prints the versions.
+- [x] `version` group (first slice, branch `agent/iss152-version`): `opts-cli version` prints the `opts-cli`, protocol and `rust-version` versions with no server, human or `--format json`, exit `0`. Tests: `tests/version_test.rs`, `group::tests`, `version::tests`.
 - [x] Exit codes fixed and documented in one place (D5): `crates/opts-cli/src/exit.rs` and [the reference page](../../crates/opts-cli-exit-codes-and-output.md); usage errors return `2`. Tests: `run::tests::missing_command_and_bad_arguments_exit_with_the_usage_code`, `tests/protocol_test.rs` (codes 3 and 4).
 - [x] `--format human|json` on every command (a global flag), `--json` kept as an alias (D6). Tests: `run::tests::format_flag_and_json_alias_select_the_same_output`, `run::tests::an_unknown_format_is_a_usage_error_and_json_conflicts_with_format`.
 - [ ] Every command works without a prompt: inputs from flags, arguments or stdin.
