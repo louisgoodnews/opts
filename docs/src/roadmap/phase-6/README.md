@@ -2,7 +2,7 @@
 
 *Goal: Empower content creators to build, package, validate, and share vehicles, scenery objects, maps, and repaints with comprehensive documentation and native modding pipelines.*
 
-**Status:** ⏳ Planned — depends on Phase 5
+**Status:** 🟡 In progress — M-0032 (repaints) and M-0051 (editor mode, Sprint 1 started 2026-12-09) are in progress; M-0055, M-0056 and M-0092 are specified, not started
 
 The checklist for this phase lives in the [roadmap](../README.md); this page lists its milestones.
 

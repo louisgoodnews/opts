@@ -70,15 +70,25 @@ impl AtomicFs for StdFs {
     }
 
     fn sync_file(&self, path: &Path) -> io::Result<()> {
-        File::open(path)?.sync_all()
+        // Windows flushes buffers only through a handle with write access: a read-only
+        // handle fails with "Access is denied" (os error 5). Unix accepts either.
+        fs::OpenOptions::new().write(true).open(path)?.sync_all()
     }
 
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
         fs::rename(from, to)
     }
 
+    #[cfg(not(windows))]
     fn sync_dir(&self, dir: &Path) -> io::Result<()> {
         File::open(dir)?.sync_all()
+    }
+
+    /// Windows cannot open a directory as a file, and NTFS has no directory flush; the rename
+    /// is journaled by the file system, so there is nothing to sync here.
+    #[cfg(windows)]
+    fn sync_dir(&self, _dir: &Path) -> io::Result<()> {
+        Ok(())
     }
 
     fn remove_file(&self, path: &Path) -> io::Result<()> {
