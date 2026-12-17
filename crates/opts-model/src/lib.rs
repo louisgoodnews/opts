@@ -32,6 +32,7 @@ pub mod mesh_x;
 pub mod model_cfg;
 pub mod native_tile;
 pub mod native_tile_toml;
+pub mod project_manifest;
 pub mod route_hof;
 pub mod route_timetable;
 pub mod route_timetable_tree;
@@ -41,6 +42,7 @@ pub mod scenery_light;
 pub mod scenery_mesh;
 pub mod scenery_path;
 pub mod scenery_signal;
+pub mod schema_registry;
 pub mod source;
 pub mod spline;
 pub mod spline_profile;
@@ -71,6 +73,7 @@ pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVe
 pub use model_cfg::ModelConfigRecord;
 pub use native_tile::{NativeObject, NativeTile, NATIVE_TILE_SCHEMA};
 pub use native_tile_toml::NativeTileError;
+pub use project_manifest::{ManifestError, ProjectManifest, PROJECT_FILE, PROJECT_SCHEMA};
 pub use route_hof::{HofBusStop, HofFile, HofRoute, HofTerminus};
 pub use route_timetable::{ActiveSchedule, ScheduledStop, TtBusStop};
 pub use route_timetable_tree::{
@@ -84,6 +87,7 @@ pub use scenery_data::{
 pub use scenery_light::SceneryLightRecord;
 pub use scenery_path::{ScenePathRecord, SplineHelperRecord};
 pub use scenery_signal::{TrafficLightGroupRecord, TrafficPhaseRecord, TrafficProgramRecord};
+pub use schema_registry::{SchemaEntry, REGISTRY};
 pub use source::{ContentError, ContentSource};
 pub use spline::{SplineRecord, SplineTextureRecord, SurfaceSegmentRecord};
 pub use spline_profile::{

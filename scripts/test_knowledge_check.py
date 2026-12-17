@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
-"""Unit tests for scripts/knowledge_check.py, run against temporary hubs (stdlib unittest only).
+"""Unit tests for scripts/knowledge_check.py and scripts/knowledge_check_fields.py, on temporary hubs
+(stdlib unittest only).
 
 Run: python3 scripts/test_knowledge_check.py
-The temporary directories live under ~/.local/share/opts/benchmark/test-scratch (never the system temp dir).
+Temporary folders live under $KNOWLEDGE_CHECK_TEST_SCRATCH, or ~/.local/share/opts/benchmark/test-scratch
+when that is unset. Never the system temp dir.
 """
+import contextlib
 import io
 import os
-import contextlib
+import re
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-# Scratch for temporary test folders: the benchmark area under HOME, never the system temp dir.
-_SCRATCH = Path.home() / ".local/share/opts/benchmark/test-scratch"
+_SCRATCH = Path(os.environ.get("KNOWLEDGE_CHECK_TEST_SCRATCH")
+                or Path.home() / ".local/share/opts/benchmark/test-scratch")
 _SCRATCH.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import knowledge_check as kc  # noqa: E402
+import knowledge_check_fields as kf  # noqa: E402
+from knowledge_common import read  # noqa: E402
 
 SPEC = "# Spec\n\n## Section One\n\nBody.\n"
 
@@ -45,6 +51,15 @@ HUB_README = """# Hub
 - [missing anchor](glossary/terms.md#no-such-heading)
 """
 
+# A complete strategy 5.1 entry; a test overrides a field with a value, or None to drop its row.
+BASE_FIELDS = {
+    "Kind": "OPTS concept", "Domain": "Engine and project", "Definition": "A test term.",
+    "Spec": "[spec](../../src/spec.md#section-one)", "Report": "-",
+    "Code home": "`crates/demo/src/lib.rs:1` (checked by read, 2026-11-27)",
+    "Evidence": "[K]", "Status": "🟢 Specified", "Open": "-", "Aliases": "-",
+    "Not to be confused with": "-", "Verified": "2026-11-27, spec and code, glossary editor", "Related": "-",
+}
+
 
 def make_hub(root, files):
     for rel, text in files.items():
@@ -52,6 +67,23 @@ def make_hub(root, files):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(text)
+
+
+def entry(title, over=None):
+    """One glossary entry in the strategy 5.1 table layout."""
+    vals = {**BASE_FIELDS, **(over or {})}
+    rows = "".join(f"| **{k}** | {v} |\n" for k, v in vals.items() if v is not None)
+    return f"### {title}\n\n| Field | Value |\n| :--- | :--- |\n{rows}\n"
+
+
+def project(root, *entries):
+    """A hub with a spec page, a repository holding the Code home file, and a glossary of the entries."""
+    make_hub(root, {
+        "docs/src/spec.md": SPEC,
+        "crates/demo/src/lib.rs": "fn main() {}\n",
+        "Cargo.toml": "[workspace]\n",
+        "docs/knowledge/glossary/terms.md": "# Glossary: test\n\n## Index\n\n" + "".join(entries),
+    })
 
 
 def fixture(root):
@@ -63,13 +95,8 @@ def fixture(root):
 
 
 def clean_hub(root):
-    make_hub(root, {
-        "docs/src/spec.md": SPEC,
-        "docs/knowledge/README.md": "[g](glossary/terms.md)\n",
-        "docs/knowledge/glossary/terms.md": GLOSSARY.replace(
-            "### Untagged term\n\nDefined in [spec](../../src/spec.md#section-one) with no evidence tag.\n", ""
-        ),
-    })
+    project(root, entry("Good term"))
+    make_hub(root, {"docs/knowledge/README.md": "[g](glossary/terms.md)\n"})
 
 
 class LinkAndGlossaryTests(unittest.TestCase):
@@ -120,6 +147,142 @@ class LinkAndGlossaryTests(unittest.TestCase):
             self.assertEqual(kc.main(["--check"], root=tmp), 0)
         with contextlib.redirect_stdout(out):
             self.assertEqual(kc.main(["--check"], root=self.root), 1)
+
+
+class EntryChecksTests(unittest.TestCase):
+    """Field, homonym, Code home and Spec anchor checks (knowledge_check_fields.py)."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
+        self.root = self._tmp.name
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def findings(self, *entries):
+        project(self.root, *entries)
+        return kf.check_entries(self.root)
+
+    def test_complete_entries_pass(self):
+        out = self.findings(entry("Good term"), entry("Route", {"Not to be confused with": "`Lane` is the OPTS unit"}))
+        self.assertEqual(out, [])
+
+    def test_missing_field_is_reported(self):
+        out = self.findings(entry("Term", {"Related": None}))
+        self.assertEqual(len(out), 1, out)
+        self.assertTrue(out[0].startswith("field:"))
+        self.assertIn("lacks Related (strategy 5.1)", out[0])
+
+    def test_entry_without_field_table_is_reported(self):
+        out = self.findings("### Bullet term\n\n- **Spec page.** [spec](../../src/spec.md)\n\n")
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("has no field table", out[0])
+
+    def test_homonym_without_line_is_reported(self):
+        out = self.findings(entry("Route", {"Not to be confused with": "-"}))
+        self.assertEqual(len(out), 1, out)
+        self.assertTrue(out[0].startswith("homonym:"))
+        self.assertIn("homonym 'Route' (strategy 5.4)", out[0])
+
+    def test_homonym_heading_with_parenthesis_is_matched(self):
+        out = self.findings(entry("Event (Bevy)", {"Not to be confused with": None}))
+        hits = [f for f in out if f.startswith("homonym:")]
+        self.assertEqual(len(hits), 1, out)
+        self.assertIn("homonym 'Event'", hits[0])
+
+    def test_homonym_bullet_line_is_accepted(self):
+        bullet = "### Trip\n\n- **Not to be confused with.** A run is one instance of a trip.\n\n"
+        self.assertEqual([f for f in self.findings(bullet) if f.startswith("homonym:")], [])
+
+    def test_non_homonym_needs_no_line(self):
+        self.assertEqual(self.findings(entry("Asset", {"Not to be confused with": "-"})), [])
+
+    def test_missing_code_home_path_is_reported(self):
+        out = self.findings(entry("Term", {"Code home": "`crates/demo/src/gone.rs` (checked by ls, 2026-11-27)"}))
+        self.assertEqual(len(out), 1, out)
+        self.assertTrue(out[0].startswith("code-home:"))
+        self.assertIn("Code home path `crates/demo/src/gone.rs` does not exist", out[0])
+
+    def test_patterns_and_shorthand_are_not_checked(self):
+        out = self.findings(entry("Term", {"Code home": "`crates/*/Cargo.toml`, `plugin.rs`, `derive(Bundle)`"}))
+        self.assertEqual(out, [])
+
+    def test_missing_spec_anchor_is_reported(self):
+        out = self.findings(entry("Term", {"Spec": "[spec](../../src/spec.md#no-such)"}))
+        self.assertEqual(len(out), 1, out)
+        self.assertTrue(out[0].startswith("spec:"))
+        self.assertIn("Spec anchor #no-such names no heading in docs/src/spec.md", out[0])
+
+
+class FreshnessTests(unittest.TestCase):
+    """Freshness needs git: the fixture commits the spec and the Code home file on 2026-12-01."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
+        self.root = self._tmp.name
+        project(self.root, entry("Stale", {"Verified": "2026-11-27, spec and code, glossary editor"}),
+                entry("Fresh", {"Verified": "2026-12-01, spec and code, glossary editor"}))
+        self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("-c", "commit.gpgsign=false", "commit", "-q", "-m", "fixture", date="2026-12-01T10:00:00+00:00")
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def git(self, *args, date=None):
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
+        if date:
+            env.update(GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+        subprocess.run(["git", *args], cwd=self.root, env=env, check=True, capture_output=True)
+
+    def test_older_verified_date_is_reported_per_path(self):
+        out, note = kf.check_freshness(self.root)
+        self.assertIsNone(note)
+        self.assertEqual(len(out), 2, out)
+        self.assertTrue(all(f.startswith("fresh:") and "'Stale'" in f for f in out), out)
+        text = " ".join(out)
+        self.assertIn("predates the last commit to docs/src/spec.md (2026-12-01)", text)
+        self.assertIn("predates the last commit to crates/demo/src/lib.rs (2026-12-01)", text)
+
+    def test_equal_date_is_not_reported(self):
+        out, _ = kf.check_freshness(self.root)
+        self.assertFalse(any("'Fresh'" in f for f in out), out)
+
+    def test_malformed_verified_date_is_reported(self):
+        project(self.root, entry("Bad", {"Verified": "soon"}))
+        out, _ = kf.check_freshness(self.root)
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("Verified has no YYYY-MM-DD date", out[0])
+
+    def test_no_git_is_a_note_not_a_finding(self):
+        out, note = kf.check_freshness(self.root, git=os.path.join(self.root, "no-such-git"))
+        self.assertEqual(out, [])
+        self.assertIn("freshness skipped", note)
+
+    def test_not_a_repository_is_a_note(self):
+        with tempfile.TemporaryDirectory(dir=_SCRATCH) as tmp:
+            project(tmp, entry("Stale"))
+            out, note = kf.check_freshness(tmp)
+        self.assertEqual(out, [])
+        self.assertIn("freshness skipped", note)
+
+
+class StrategyTests(unittest.TestCase):
+    """The field and homonym lists in knowledge_check_fields.py are the ones strategy.md states."""
+
+    def setUp(self):
+        self.text = read(os.path.join(kc.ROOT, "docs/knowledge/strategy.md"))
+
+    def test_fields_are_the_template_of_section_5_1(self):
+        block = self.text.split("### 5.1 Template", 1)[1].split("```markdown", 1)[1].split("```", 1)[0]
+        self.assertEqual(list(kf.FIELDS), re.findall(r"^\| \*\*(.+?)\*\* \|", block, flags=re.M))
+
+    def test_homonyms_are_the_terms_of_section_5_4(self):
+        table = self.text.split("### 5.4 ", 1)[1].split("## 6.", 1)[0]
+        names = re.findall(r"^\| \*\*(.+?)\*\* \|", table, flags=re.M)
+        terms = {t.strip() for name in names for t in name.split("/")}
+        self.assertEqual(set(kf.HOMONYMS), terms)
 
 
 class CensusTests(unittest.TestCase):

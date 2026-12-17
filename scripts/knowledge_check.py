@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Checks the knowledge hub (`docs/knowledge/`) and re-runs the census counts it quotes.
 
-Three kinds of finding, one line each:
-  link     a relative Markdown link in `docs/knowledge/**/*.md` names a file that does not exist, or a
-           `#anchor` that matches no heading (GitHub slug) or `<a id>` in the target file.
-  source   a `###` entry in `docs/knowledge/glossary/*.md` has no evidence tag (strategy section 3.1:
-           [C] [S] [H] [K] [M] [R], 📚, 🌐, ❓) or no link / `file:line` citation.
-  census   the file count and the extension-key count that `reports/01-installation-inventory.md`
-           states are recomputed on an OMSI install, read-only, names and counts only:
-             files: `find <install> -type f | wc -l` (regular files, symlinks not followed)
-             keys:  distinct lower-case text after the last dot of each file name, with
-                    "(no extension)" for names without a dot (report 01, Extension census).
-           Skipped with a note, not an error, when no `--install PATH` is given or it is absent.
+Finding kinds, one line each (the entry checks are in scripts/knowledge_check_fields.py):
+  link       a relative Markdown link in `docs/knowledge/**/*.md` names a file that does not exist.
+  anchor     a `#anchor` in such a link matches no heading (GitHub slug) or `<a id>` in the target file.
+  source     a `###` entry in `docs/knowledge/glossary/*.md` has no evidence tag (strategy section 3.1:
+             [C] [S] [H] [K] [M] [R], 📚, 🌐, ❓) or no link / `file:line` citation.
+  field      an entry lacks a field of the strategy 5.1 template.
+  homonym    an entry for a strategy 5.4 homonym lacks its "Not to be confused with" line.
+  code-home  a Code home path does not exist in the repository.
+  spec       a Spec anchor names no heading in its page.
+  fresh      a Verified date is older than the last commit to the entry's Spec page or Code home path
+             (needs git; without it a note is printed instead).
+  census     the file count and the extension-key count that `reports/01-installation-inventory.md`
+             states are recomputed on an OMSI install, read-only, names and counts only:
+               files: `find <install> -type f | wc -l` (regular files, symlinks not followed)
+               keys:  distinct lower-case text after the last dot of each file name, with
+                      "(no extension)" for names without a dot (report 01, Extension census).
+             Skipped with a note, not an error, when no `--install PATH` is given or it is absent.
 
 Exit 0 when clean, 1 with one line per finding. `--check` is the default mode and may be passed
 explicitly. Usage: python3 scripts/knowledge_check.py [--check] [--install PATH]
@@ -22,38 +28,14 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import knowledge_check_fields as kf  # noqa: E402
+from knowledge_common import HUB, anchors, glossary_entries, glossary_files, read, strip_fences  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HUB = os.path.join("docs", "knowledge")
 CENSUS_REPORT = os.path.join("reports", "01-installation-inventory.md")
 EVIDENCE = re.compile(r"\[(?:C|S|H|K|M|R)(?:\]|:)|📚|🌐|❓")
 CITATION = re.compile(r"\]\([^)\s]+\)|\w[\w./\\-]*\.\w+:\d+")
-
-
-def read(path):
-    with open(path, encoding="utf-8", errors="replace") as fh:
-        return fh.read()
-
-
-def strip_fences(text):
-    """Blank out fenced code blocks, keeping the line numbers of everything else."""
-    return re.sub(r"```.*?```", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
-
-
-def slug(heading):
-    """GitHub-style heading slug: lower case, punctuation dropped, spaces to hyphens."""
-    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
-
-
-def anchors(path):
-    text = strip_fences(read(path))
-    seen, out = {}, set()
-    for m in re.finditer(r"^#{1,6}\s+(.*?)\s*$", text, flags=re.M):
-        base = slug(m.group(1))
-        n = seen.get(base, 0)
-        out.add(base if n == 0 else f"{base}-{n}")
-        seen[base] = n + 1
-    out.update(re.findall(r'<a\s+(?:name|id)="([^"]+)"', text))
-    return out
 
 
 def check_links(root):
@@ -83,23 +65,9 @@ def check_links(root):
     return findings
 
 
-def glossary_entries(path):
-    """Yield (title, line number, body lines) for each `###` entry; a level 1-3 heading ends it."""
-    entries, cur = [], None
-    for n, line in enumerate(strip_fences(read(path)).split("\n"), 1):
-        if line.startswith("### "):
-            cur = (line[4:].strip(), n, [])
-            entries.append(cur)
-        elif re.match(r"#{1,3} ", line):
-            cur = None
-        elif cur is not None:
-            cur[2].append(line)
-    return entries
-
-
 def check_glossary(root):
     findings = []
-    for f in sorted(glob.glob(os.path.join(root, HUB, "glossary", "*.md"))):
+    for f in glossary_files(root):
         rel = os.path.relpath(f, root)
         for title, n, body in glossary_entries(f):
             text = "\n".join(body)
@@ -165,21 +133,19 @@ def main(argv=None, root=ROOT):
     ap.add_argument("--install", metavar="PATH", help="OMSI 2 install to re-run the census on (read-only)")
     args = ap.parse_args(argv)
 
-    link = check_links(root)
-    source = check_glossary(root)
     cen, note = check_census(root, args.install)
-    if note:
-        print(note)
-    findings = link + source + cen
+    fresh, fresh_note = kf.check_freshness(root)
+    notes = [n for n in (note, fresh_note) if n]
+    findings = check_links(root) + check_glossary(root) + kf.check_entries(root) + fresh + cen
+    for n in notes:
+        print(n)
     for f in findings:
         print(f)
-    kinds = {
-        "link": sum(f.startswith("link:") for f in findings),
-        "anchor": sum(f.startswith("anchor:") for f in findings),
-        "source": sum(f.startswith("source:") for f in findings),
-        "census": sum(f.startswith("census:") for f in findings),
-    }
-    print(f"{len(findings)} finding(s): " + ", ".join(f"{k} {v}" for k, v in kinds.items()))
+    kinds = {}
+    for f in findings:
+        kind = f.split(":", 1)[0]
+        kinds[kind] = kinds.get(kind, 0) + 1
+    print(f"{len(findings)} finding(s): " + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())))
     return 1 if findings else 0
 
 

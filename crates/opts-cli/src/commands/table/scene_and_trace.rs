@@ -71,7 +71,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "trace",
         "Scene trace: what is under a screen pixel or the crosshair",
         "x:f? y:f? limit:i?",
-    )
+    ).read_only()
     .since("1.4")
     .result("`{hit, parents, candidates, ray, ground, pixel, view}`; `hit` is the full record of the nearest object on the ray")
     .doc("`x`, `y` are physical pixels as in a `screenshot`; without them the centre of the view (the crosshair) is used. `hit.file` is the `.sco`, `hit.meshes[*].file` the `.o3d` with its decode `stage` and texture-coordinate quality. `candidates` lists the next objects on the ray; `ground.tile` names the tile under the pixel. Needs the trace on (`1001` otherwise)."),
@@ -80,7 +80,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "trace",
         "Scene trace: counts and records of one tile",
         "tile:j kind:s? file:s? stage:s? issues_only:b? full:b? limit:i?",
-    )
+    ).read_only()
     .since("1.4")
     .result("`{tile, summary, count, records}`"),
     c(
@@ -88,7 +88,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "trace",
         "Scene trace: records by file pattern, kind, decode stage or tile",
         "file:s? kind:s? stage:s? tile:j? issues_only:b? full:b? limit:i?",
-    )
+    ).read_only()
     .since("1.4")
     .result("`{count, records}`")
     .doc("At least one criterion is required. `file` is matched against the placed thing's file and its mesh files (substring or `*`). `stage` is one of `plain`, `twin`, `decode-cache`, `decode-background`, `decoded-now`, `decode-deferred`, `rejected`, `extent`, `read-failed`, `parse-failed`, `hidden`, `cached`."),
@@ -97,7 +97,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "trace",
         "Scene trace: records within a radius of a ground point",
         "radius:f x:f? z:f? kind:s? file:s? stage:s? issues_only:b? full:b? limit:i?",
-    )
+    ).read_only()
     .since("1.4")
     .result("`{center, radius, count, records}`"),
     c(

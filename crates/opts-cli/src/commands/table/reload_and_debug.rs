@@ -8,7 +8,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "l10n",
         "Completeness and every finding of one language",
         "code:s@0?",
-    )
+    ).read_only()
     .since("1.1")
     .result("`{language, missing_keys, copied_keys, issues:[{severity, code, file, line, key, message}], issue_lines}`")
     .doc("Without `code` the current language. `issue_lines` are the same findings as `file:line: error[code]: message` text, as `opts-tools l10n check` prints them."),
@@ -53,7 +53,7 @@ pub(super) const PART: &[CommandSpec] = &[
     ),
     c("watch.add", "reload", "Watch another path", "path:s@0"),
     c("watch.remove", "reload", "Stop watching a path", "path:s@0"),
-    c("watch.list", "reload", "List watched paths", ""),
+    c("watch.list", "reload", "List watched paths", "").read_only(),
     c(
         "debug.wireframe",
         "debug",
@@ -66,7 +66,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "Toggle normal visualisation",
         "enabled:b@0",
     ),
-    c("debug.stats", "debug", "Render and loader statistics", ""),
+    c("debug.stats", "debug", "Render and loader statistics", "").read_only(),
     c(
         "screenshot",
         "output",

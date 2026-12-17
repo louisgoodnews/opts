@@ -8,14 +8,14 @@ pub(super) const PART: &[CommandSpec] = &[
         "query",
         "Position, heading and speed of the player vehicle (absolute OMSI coordinates)",
         "",
-    )
+    ).read_only()
     .result("`{x, y, z, heading_deg, speed_kmh}`"),
     c(
         "vehicle.script_vars",
         "query",
         "Script variables of the player vehicle (substring filter; `unit` picks a car of a consist)",
         "contains:s@0? unit:i?",
-    ),
+    ).read_only(),
     c(
         "vehicle.script_textures",
         "query",
@@ -30,7 +30,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "query",
         "The session's user vehicles: id, name, repaint, spawn entry point, lifecycle, active marker",
         "",
-    )
+    ).read_only()
     .since("1.2")
     .result("`{active, count, vehicles:[{id, name, catalogue_id, repaint, setvars, spawn_entry_name, spawn_point, lifecycle (spawning|alive|despawned|failed), despawn_reason, error, active, trailers}], place_label}`")
     .doc("The registry of the vehicles the user spawned (the wizard's choice, the pause menu, `session.spawn`); parked and AI vehicles are not listed. Despawned vehicles stay in the list as history. `place_label` is what the HUD shows for the active vehicle (the entry point it was spawned at) or `null`."),
@@ -93,7 +93,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "scene",
         "Check a train formation against the installation (every problem is listed)",
         "saved:s? zug:s? cars:j? name:s? reverse:b?",
-    )
+    ).read_only()
     .since("1.6")
     .result("`{ok, name, cars, issues:[{key, car, message}]}`; `car` is the 0-based car or null")
     .doc("The formation is a saved one (`saved`, its id from `formation.list`), a `.zug` of the installation (`zug`, a path relative to the OMSI root such as `Trains\\X10_112_IC-8.zug`) or `cars`, an array of vehicle files or `{vehicle, orientation, powered}` objects (`orientation` `forward` or `backward`; `powered` true or false says whether the car pulls, else the first car and every multi-file car pull and single-file cars behind the head are hauled). `reverse` runs the train the other way round (order reversed, every car turned). Rules: at least two cars; every file exists and is a rail vehicle (`[type]` 2 with `[boogies]`); the first car has a driver camera and is not turned; each car has the coupling point towards a neighbour; no vehicle group names; at most 64 vehicle files in total counting the parts of multi-file cars; a multi-file car (a multiple unit) can be turned, mirrored as a whole. Needs a running session (the installation index)."),
@@ -120,7 +120,7 @@ pub(super) const PART: &[CommandSpec] = &[
         "scene",
         "List the saved train formations, newest first",
         "",
-    )
+    ).read_only()
     .since("1.6")
     .result("`{dir, formations:[{id, name, cars, modified} | {id, error, modified}]}`; `modified` is Unix seconds")
     .doc("A file that cannot be read is listed with its `error` and kept."),
