@@ -73,7 +73,7 @@ OPTS already has crates with these names or close to them. The epic cannot start
 
 ### Story D: `opts-debugging` (template crate 3)
 
-- [ ] Crash reports: a panic hook records message, location, backtrace, version, command line, redacted configuration and the last log lines; writes a crash report file and logs the same content.
+- [x] Crash reports: a panic hook records message, location, backtrace, version, command line, redacted configuration and the last log lines; writes a crash report file and logs the same content. Done in `crates/opts-debugging/src/crash/` (tests `tests/crash_report.rs`, `src/crash/recent.rs`): the file is written with message, location, backtrace, version, redacted command line and recent lines. Not yet: the redacted configuration, and the copy of the report through `opts-logging`.
 - [x] Invariants: macros that check conditions in debug builds, name the failed invariant, compile to nothing in release unless a feature enables them. Tests: `crates/opts-debugging/src/invariant.rs` (the disabled-path test runs only with `cargo test --release`).
 - [ ] Timing: spans that record how long a named operation took and emit it as a log event.
 - [ ] Introspection: components register named, data-only snapshot providers; `cli debug dump` prints all of them as JSON.
