@@ -956,6 +956,7 @@ Only files with a metadata sidecar and burst or recording directories with a `ma
 | [`vehicle.key`](#vehiclekey) | `action?` (string)<br>`key?` (string)<br>`hold_ms?` (integer) | 1.1 | Press a vehicle key (engine start, lights, indicators, doors, ...) by action or by key |
 | [`vehicle.keys`](#vehiclekeys) | - | 1.1 | List the vehicle key actions with their keys, defaults and triggers |
 | [`drive.state`](#drivestate) | - | 1.1 | Speed, position, heading, gear, pedals, parking brake, distance, camera and HUD state |
+| [`drive.log`](#drivelog) | `path?` (string) | 1.1 | Write the drive state of every frame to a JSON-lines file (no path stops it) |
 | [`vehicle.teleport`](#vehicleteleport) *(debug)* | `x` (number)<br>`y` (number)<br>`heading_deg?` (number) | 1.1 | Place the player vehicle at an absolute OMSI position and heading, standing still |
 | [`vehicle.reset`](#vehiclereset) *(debug)* | - | 1.1 | Put the player vehicle back where the session placed it, standing still |
 | [`vehicle.passengers`](#vehiclepassengers) *(debug)* | `spawn?` (integer)<br>`arrive?` (boolean)<br>`entry?` (integer)<br>`mass_count?` (integer) | 1.25 | Read the passengers of the player's vehicle, or send some to its doors |
@@ -1030,6 +1031,14 @@ Speed, position, heading, gear, pedals, parking brake, distance, camera and HUD 
 **Result:** `{speed_kmh, signed_speed_kmh, x, y, z, heading_deg, gear, throttle, brake, steer, parking_brake, rpm?, distance_m, camera, paused, time_scale, sim_time, alert?, route, stops}`
 
 `distance_m` is the path length driven since the session (or the last `vehicle.reset`) started. `route` and `stops` are `null`: the timetable is not implemented yet (`not available yet`); `alert` is the HUD alert on screen, if any.
+
+### `drive.log`
+
+Write the drive state of every frame to a JSON-lines file (no path stops it).
+
+**Result:** `{active, path?}`
+
+One line per frame: `frame`, `dt_s` (real frame time), `state` (the `drive.state` document), `step_m` (the distance moved since the last frame) and `jump` (true when that step is over 2 m, the ISS-040 check). Starting a log replaces a running one; stopping flushes the file. Frames are written only while a player vehicle drives.
 
 ### `vehicle.teleport`
 

@@ -25,6 +25,8 @@ pub struct GameControlPlugin;
 
 impl Plugin for GameControlPlugin {
     fn build(&self, app: &mut App) {
+        app.init_resource::<crate::drive_trace::DriveLog>()
+            .add_systems(Last, crate::drive_trace::record_drive_frame);
         let Some(mut registry) = app.world_mut().get_resource_mut::<ControlRegistry>() else {
             return;
         };
@@ -46,6 +48,7 @@ impl Plugin for GameControlPlugin {
         crate::language_packs::register(&mut registry);
         crate::control_ui::register(&mut registry);
         crate::control_drive::register(&mut registry);
+        crate::drive_trace::register(&mut registry);
         crate::viewpoints::protocol::register(&mut registry);
         crate::control_session::register(&mut registry);
         crate::control_environment::register(&mut registry);
