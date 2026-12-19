@@ -67,9 +67,9 @@ With **61 open milestones** (39 in progress, 22 planned or proposed) spanning 15
 | **S2** | ISS-022, ISS-023 | Fails-on-parent rule in the Definition of Done; record the live test failure on the parent of `3420545e`; log hook skips | open (blocker, process) | The inert joint shipped on a green unrelated suite; the rule stops it recurring. |
 | **S3** | ISS-011, ISS-037 ([M-0053](docs/src/roadmap/phase-4/M-0053.md)) | Trailer-front seam: multi-angle, multi-trailer live test; pivot-at-H assertion; pitch and roll | yaw, render and sim fixed on `master`; seam unverified | The board says done; a visibly broken articulated bus would not be caught. |
 | **S4** | ISS-014 ([M-0160](docs/src/roadmap/phase-17/M-0160.md)) | Battery-off path: script-rig test; four HH109 `cockpit.osc` checks | untested | Electrics claimed working with no test of the off path. |
-| **S5** | ISS-005, ISS-006 | Text X parser bound on file-supplied counts; huge-count test; fuzz targets for untrusted formats | open or unverified | A crash on a malformed installation file. |
+| **S5** | ISS-005, ISS-006 | Text X parser bound on file-supplied counts; huge-count test; fuzz targets for untrusted formats | fixed on master (`0e7efdb5`; fuzz targets `94392045`) | A crash on a malformed installation file. |
 | **S6** | ISS-012 ([M-0115](docs/src/roadmap/phase-11/M-0115.md)) | Tile loader feeds splines to zone detection; label one real tunnel | open (detector not wired) | Zones and `zones.query` answer empty in play. |
-| **S7** | ISS-013 | Door arming claim: locate its source; readback test | unverified | A claimed behaviour with no Rust code and no test. |
+| **S7** | ISS-013 | Door arming claim: locate its source; readback test | resolved 2026-11-22 (`9f38f95c`): arming is in the scripts; readback test added | A claimed behaviour with no Rust code and no test. |
 | **S8** | ISS-024, ISS-025, ISS-026, ISS-027 | Worktrees and `agent/residual`; hashes on `[x]` lines; M-0053 one status (done 2026-11-18); M-0124 reopened or evidenced | partly done | Records that cannot be checked make the board unreliable. |
 
 ---
