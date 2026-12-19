@@ -12,8 +12,8 @@ use std::path::PathBuf;
 
 use bevy::prelude::*;
 use bevy::time::{Real, Time};
-use opts_cli::protocol::{code, RpcError};
 use opts_bevy::control::state::{ControlRegistry, Outcome};
+use opts_cli::protocol::{code, RpcError};
 use serde_json::{json, Value};
 
 use crate::control_drive::drive_state_json;
