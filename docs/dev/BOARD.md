@@ -325,7 +325,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 - [x] 🟡 **Implement terrain elevation mesh tessellation** (M-0025, code) — `build_terrain_mesh` in `opts-bevy/src/terrain.rs` (verified by M-0037).
 - [x] 🟡 **Implement multi-layer ground texture splatting** (M-0025, code) — layered ground shader (`ground_material.rs`, WESL on 0.20). Commit `69e94b25`.
 - [~] 🟡 **Implement GroundElevationQuery raycasting interface** (M-0025, code) — needed by vehicles and M-0053. `GroundElevationQuery` exists and is tested but the game uses `GroundIndex` (a second copy of the carved terrain); open: make it the one height service ([terrain-rendering.md §5](../src/architecture/terrain-rendering.md)).
-- [ ] 🟢 **Stitch the terrain normals across tile borders** (M-0025, code) — measured 2026-10-19: 22 % of the matching border vertices differ by more than 1° (up to 25°); first a screenshot of a steep border to see whether it shows (Q-TR-01).
+- [~] 🟢 **Stitch the terrain normals across tile borders** (M-0025, code) — stitched in code since `1336008b` (ISS-071); two-tile agreement test on `agent/m0025-border-normals`. Open: whether the seam shows (Q-TR-01), a screenshot of a steep border that needs a game run. Earlier measurement: measured 2026-10-19: 22 % of the matching border vertices differ by more than 1° (up to 25°); first a screenshot of a steep border to see whether it shows (Q-TR-01).
 - [x] 🟡 **Implement water surface planar meshes** (M-0025, code) — Construct translucent water planes from `.map.water` level data. Drawn since 2026-10-16, depth tint 2026-10-18 (`6d892618`, M-0067).
 
 #### M-0027 — Vehicle & Environmental Spatial Audio Simulation (`opts-bevy`)

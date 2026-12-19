@@ -105,3 +105,27 @@ fn a_neighbour_of_another_size_or_missing_is_not_held() {
     let b = TileBeyond::from_neighbours(60, Some(&small), None, None, None);
     assert_eq!(b, TileBeyond::default());
 }
+
+#[test]
+fn the_two_tiles_of_a_border_agree_on_its_normals_once_stitched() {
+    // One continuous ground: the west tile covers x in 0..300, the east tile x in 300..600, and
+    // each grid point is the ground at its absolute position. With each tile holding the other,
+    // both tiles light the shared border from the same central difference.
+    let ground = |x: f32, y: f32| 0.01 * x * x + 0.2 * y;
+    let west = grid(|x, y| ground(x, y));
+    let east = grid(|x, y| ground(300.0 + x, y));
+    let west_beyond = TileBeyond::from_neighbours(60, None, Some(&east), None, None);
+    let east_beyond = TileBeyond::from_neighbours(60, Some(&west), None, None, None);
+
+    let west_normals = field_normals(&west, CELL, &west_beyond);
+    let east_normals = field_normals(&east, CELL, &east_beyond);
+    for j in 0..DIM {
+        assert_vec(at(&west_normals, 60, j), at(&east_normals, 0, j));
+    }
+
+    // Without the neighbours the two sides disagree: the one-sided slopes are 5.95 and 6.05, a
+    // difference of about 4e-4 in the unit normal, which is well above float noise.
+    let west_alone = field_normals(&west, CELL, &TileBeyond::default());
+    let east_alone = field_normals(&east, CELL, &TileBeyond::default());
+    assert!((at(&west_alone, 60, 30) - at(&east_alone, 0, 30)).length() > 1e-4);
+}
