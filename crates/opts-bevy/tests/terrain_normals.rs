@@ -112,7 +112,7 @@ fn the_two_tiles_of_a_border_agree_on_its_normals_once_stitched() {
     // each grid point is the ground at its absolute position. With each tile holding the other,
     // both tiles light the shared border from the same central difference.
     let ground = |x: f32, y: f32| 0.01 * x * x + 0.2 * y;
-    let west = grid(|x, y| ground(x, y));
+    let west = grid(ground);
     let east = grid(|x, y| ground(300.0 + x, y));
     let west_beyond = TileBeyond::from_neighbours(60, None, Some(&east), None, None);
     let east_beyond = TileBeyond::from_neighbours(60, Some(&west), None, None, None);
