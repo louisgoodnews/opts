@@ -90,32 +90,4 @@ pub(super) fn choose_branch(
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use opts_sim::pedestrian::{FootLane, Travel};
-
-    fn network_with_one_lane() -> PedestrianNet {
-        let lane = FootLane::new(
-            vec![Vec3::ZERO, Vec3::new(10.0, 0.0, 0.0)],
-            Travel::Both,
-            2.0,
-        )
-        .expect("a two-point lane");
-        let mut net = PedestrianNet::default();
-        net.insert_tile((0, 0), vec![lane]);
-        net
-    }
-
-    #[test]
-    fn the_heading_of_a_lane_in_the_network_is_found() {
-        let net = network_with_one_lane();
-        assert!(track_heading(&net, 0, 5.0).is_some());
-    }
-
-    #[test]
-    fn a_lane_missing_from_the_network_is_refused_without_a_panic() {
-        let net = network_with_one_lane();
-        assert_eq!(track_heading(&net, 99, 5.0), None);
-        assert_eq!(track_heading(&PedestrianNet::default(), 0, 0.0), None);
-    }
-}
+mod tests;
