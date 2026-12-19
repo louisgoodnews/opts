@@ -34,6 +34,7 @@ pub mod control_trace;
 pub mod control_traffic;
 pub mod control_ui;
 pub mod drive_history;
+pub mod drive_trace;
 pub mod driver_aids;
 pub mod entry;
 pub mod first_run;
