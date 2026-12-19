@@ -12,7 +12,7 @@
 mod rig;
 
 use bevy::prelude::{EulerRot, Transform};
-use rig::{controller, crossing_bus, render_at, turning_bus};
+use rig::{body_step_on_flat, controller, render_at, turning_bus};
 
 const EPS: f32 = 1e-5;
 
@@ -58,9 +58,10 @@ fn root_yaw_interpolates_between_physics_steps() {
 }
 
 #[test]
-#[ignore = "not verified: heave stays 0 on the ridge (the sim gives no body heave there) and pitch steps are about 1e-5 rad, under the 1e-4 guard; the heave and pitch interpolation is implemented but no passing test covers it. Thresholds unchanged."]
 fn heave_and_pitch_interpolate_between_physics_steps() {
-    let (mut world, prev, curr) = crossing_bus();
+    // The body is set directly after a step on flat ground: the ground adds no heave, pitch or
+    // roll, so the rendered values must be the body's own, lerped.
+    let (mut world, prev, curr) = body_step_on_flat(0.02, 0.03, -0.02);
     let heave_step = (curr.heave_m - prev.heave_m).abs();
     let pitch_step = (curr.pitch_rad - prev.pitch_rad).abs();
     assert!(
