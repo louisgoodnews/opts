@@ -65,6 +65,15 @@ pub(super) const PART: &[CommandSpec] = &[
     .result("`{speed_kmh, signed_speed_kmh, x, y, z, heading_deg, gear, throttle, brake, steer, parking_brake, rpm?, distance_m, camera, paused, time_scale, sim_time, alert?, route, stops}`")
     .doc("`distance_m` is the path length driven since the session (or the last `vehicle.reset`) started. `route` and `stops` are `null`: the timetable is not implemented yet (`not available yet`); `alert` is the HUD alert on screen, if any."),
     c(
+        "drive.log",
+        "drive",
+        "Write the drive state of every frame to a JSON-lines file (no path stops it)",
+        "path:s@0?",
+    )
+    .since("1.1")
+    .result("`{active, path?}`")
+    .doc("One line per frame: `frame`, `dt_s` (real frame time), `state` (the `drive.state` document), `step_m` (the distance moved since the last frame) and `jump` (true when that step is over 2 m, the ISS-040 check). Starting a log replaces a running one; stopping flushes the file. Frames are written only while a player vehicle drives."),
+    c(
         "vehicle.teleport",
         "drive",
         "Place the player vehicle at an absolute OMSI position and heading, standing still",
