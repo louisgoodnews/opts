@@ -131,6 +131,12 @@ pub fn crossing_bus() -> (World, RenderPose, RenderPose) {
         {
             return (world, prev, curr);
         }
+        // The game runs the ground follower once per frame, between fixed steps. It writes the
+        // ground under each wheel that the next physics step reads; without this the body never
+        // sees the terrain.
+        world
+            .run_system_once(follow_ground)
+            .expect("follow runs between steps");
     }
     panic!("the bus must cross the ridge within 600 steps");
 }
