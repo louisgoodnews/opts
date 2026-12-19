@@ -63,7 +63,7 @@ With **61 open milestones** (39 in progress, 22 planned or proposed) spanning 15
 
 | Rank | Issue / milestone | Item | Current state | Priority rationale |
 | ---: | :--- | :--- | :--- | :--- |
-| **S1** | ISS-001, ISS-002, ISS-003, ISS-004 | Control server: refuse empty and short tokens and non-loopback binds; throttle `auth`; read timeout and connection cap; token on loopback and out of argv | open (blocker for any non-loopback bind) | Any LAN peer can drive the game once bound; a one-line guard comes first. |
+| **S1** | ISS-001, ISS-002, ISS-003, ISS-004 | Control server: refuse empty and short tokens and non-loopback binds; throttle `auth`; read timeout and connection cap; token on loopback and out of argv | closed: ISS-001, ISS-003, ISS-004 done 2026-11-22; ISS-002 closed 2026-12-03 (browser drive-by check PASS on master `2283b200`, [ISS-002](docs/dev/issues/ISS-002-control-loopback-token.md)) | Any LAN peer can drive the game once bound; a one-line guard comes first. |
 | **S2** | ISS-022, ISS-023 | Fails-on-parent rule in the Definition of Done; record the live test failure on the parent of `3420545e`; log hook skips | open (blocker, process) | The inert joint shipped on a green unrelated suite; the rule stops it recurring. |
 | **S3** | ISS-011, ISS-037 ([M-0053](docs/src/roadmap/phase-4/M-0053.md)) | Trailer-front seam: multi-angle, multi-trailer live test; pivot-at-H assertion; pitch and roll | yaw, render and sim fixed on `master`; seam unverified | The board says done; a visibly broken articulated bus would not be caught. |
 | **S4** | ISS-014 ([M-0160](docs/src/roadmap/phase-17/M-0160.md)) | Battery-off path: script-rig test; four HH109 `cockpit.osc` checks | untested | Electrics claimed working with no test of the off path. |
