@@ -119,24 +119,25 @@ pub fn turning_bus() -> (World, RenderPose, RenderPose) {
     (world, prev, curr)
 }
 
-/// A bus driving straight up a ridge: the first physics step (within 600) that moves both the
-/// heave and the pitch of the body, with the step's pose before and after.
-pub fn crossing_bus() -> (World, RenderPose, RenderPose) {
-    let mut world = world_with_bus(0.12);
+/// A bus on flat ground after one physics step, with the body's heave, pitch and roll then set to
+/// the given values: the step's pose before (what the frame interpolates from) and after. Setting
+/// the body directly keeps the ground out of it, so the interpolation is the only thing measured.
+pub fn body_step_on_flat(
+    heave_m: f32,
+    pitch_rad: f32,
+    roll_rad: f32,
+) -> (World, RenderPose, RenderPose) {
+    let mut world = world_with_bus(0.0);
     warm_up(&mut world);
-    for _ in 0..600 {
-        let (prev, curr) = measured_step(&mut world, 0.0, 1.0);
-        if (curr.heave_m - prev.heave_m).abs() > 1e-4
-            && (curr.pitch_rad - prev.pitch_rad).abs() > 1e-4
-        {
-            return (world, prev, curr);
-        }
-        // The game runs the ground follower once per frame, between fixed steps. It writes the
-        // ground under each wheel that the next physics step reads; without this the body never
-        // sees the terrain.
-        world
-            .run_system_once(follow_ground)
-            .expect("follow runs between steps");
+    let (prev, _) = measured_step(&mut world, 0.0, 1.0);
+    {
+        let mut q = world.query::<&mut VehicleController>();
+        let mut c = q.single_mut(&mut world).expect("one vehicle");
+        let body = c.sim.body.as_mut().expect("the bus has a suspension body");
+        body.heave_m = heave_m;
+        body.pitch_rad = pitch_rad;
+        body.roll_rad = roll_rad;
     }
-    panic!("the bus must cross the ridge within 600 steps");
+    let curr = controller(&mut world).pose();
+    (world, prev, curr)
 }
