@@ -74,6 +74,12 @@ pub struct Client {
 }
 
 impl Client {
+    /// The settings this client connects with (the token is never printed by the CLI).
+    #[must_use]
+    pub fn config(&self) -> &ClientConfig {
+        &self.config
+    }
+
     /// Creates a client; nothing is connected yet.
     #[must_use]
     pub fn new(config: ClientConfig) -> Self {

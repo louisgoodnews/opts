@@ -1,10 +1,11 @@
 //! Command groups of `opts-cli` that run locally, without a control server, modelled as data.
 //!
-//! The template groups are `app`, `debug`, `log`, `config` and `version`. `version` and
+//! The template groups are `app`, `debug`, `log`, `config` and `version`. `version`, `config` and
 //! `completions` exist so far; the control-protocol methods stay one group that is sent to the
 //! server (decision D1 of ISS-152). A word that names a local group is handled here before any
 //! connection is made.
 
+use crate::client::ClientConfig;
 use crate::output::OutputMode;
 
 /// A command group that is answered by the client itself.
@@ -14,11 +15,13 @@ pub enum CommandGroup {
     Version,
     /// `opts-cli completions <shell>`: a shell completion script generated from the commands.
     Completions,
+    /// `opts-cli config show`: the settings this client connects with (ISS-192).
+    Config,
 }
 
 impl CommandGroup {
     /// Every local group, in the order the help lists them.
-    pub const ALL: &'static [Self] = &[Self::Version, Self::Completions];
+    pub const ALL: &'static [Self] = &[Self::Version, Self::Completions, Self::Config];
 
     /// The word on the command line that names the group.
     #[must_use]
@@ -26,6 +29,7 @@ impl CommandGroup {
         match self {
             Self::Version => "version",
             Self::Completions => "completions",
+            Self::Config => "config",
         }
     }
 
@@ -38,10 +42,11 @@ impl CommandGroup {
     /// Runs the group's command and prints its result; `rest` holds the words after the group
     /// name. Returns the process exit code.
     #[must_use]
-    pub fn run(self, mode: OutputMode, rest: &[String]) -> u8 {
+    pub fn run(self, mode: OutputMode, rest: &[String], config: &ClientConfig) -> u8 {
         match self {
             Self::Version => crate::version::show(mode),
             Self::Completions => crate::completions::run(rest),
+            Self::Config => crate::config::run(mode, rest, config),
         }
     }
 }
@@ -60,6 +65,7 @@ mod tests {
             CommandGroup::from_word("completions"),
             Some(CommandGroup::Completions)
         );
+        assert_eq!(CommandGroup::from_word("config"), Some(CommandGroup::Config));
         assert_eq!(CommandGroup::from_word("state"), None);
         assert_eq!(CommandGroup::from_word("meta.version"), None);
     }
