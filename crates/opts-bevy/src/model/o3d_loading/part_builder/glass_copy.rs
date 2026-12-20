@@ -21,11 +21,7 @@ impl ContentLoader<'_> {
         base: &Handle<StandardMaterial>,
         part: &ModelPart,
     ) -> Option<Handle<crate::glass::ext::GlassMaterial>> {
-        // A light-mapped part is copied too (ISS-142): its light map is carried by the extension
-        // and driven there. Alpha, free-texture and rendered-text parts are not yet.
-        let runtime_edited =
-            part.alpha_variable.is_some() || part.free_texture.is_some() || part.image.is_some();
-        if runtime_edited
+        if is_runtime_edited(part)
             || crate::glass::surface_kind(base.id()) != Some(crate::glass::SurfaceKind::Glass)
         {
             return None;
@@ -44,5 +40,73 @@ impl ContentLoader<'_> {
             crate::glass::register_extension(base.id(), handle.id());
             Some(handle)
         })
+    }
+}
+
+/// Whether run-time systems edit `part`, so it keeps the standard material (ISS-132, ISS-142). A
+/// light-mapped part is not among them: its light map is carried by the extension and driven
+/// there. Alpha, free-texture and rendered-text parts are.
+pub(super) fn is_runtime_edited(part: &ModelPart) -> bool {
+    part.alpha_variable.is_some() || part.free_texture.is_some() || part.image.is_some()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A part with no run-time binding, as the loader builds a plain window pane.
+    fn plain() -> ModelPart {
+        ModelPart {
+            mesh: Handle::default(),
+            material: Handle::default(),
+            vertices: 0,
+            light_variable: None,
+            alpha_variable: None,
+            image: None,
+            free_texture: None,
+            pivot: None,
+            glass_ext: None,
+        }
+    }
+
+    #[test]
+    fn a_plain_part_is_not_runtime_edited() {
+        assert!(!is_runtime_edited(&plain()));
+    }
+
+    #[test]
+    fn an_alpha_bound_part_is_runtime_edited() {
+        let part = ModelPart {
+            alpha_variable: Some("alphascale".into()),
+            ..plain()
+        };
+        assert!(is_runtime_edited(&part));
+    }
+
+    #[test]
+    fn a_free_texture_part_is_runtime_edited() {
+        let part = ModelPart {
+            free_texture: Some(("texname".into(), None)),
+            ..plain()
+        };
+        assert!(is_runtime_edited(&part));
+    }
+
+    #[test]
+    fn a_rendered_text_part_is_runtime_edited() {
+        let part = ModelPart {
+            image: Some(Handle::default()),
+            ..plain()
+        };
+        assert!(is_runtime_edited(&part));
+    }
+
+    #[test]
+    fn a_light_mapped_part_is_not_runtime_edited() {
+        let part = ModelPart {
+            light_variable: Some("lightmap".into()),
+            ..plain()
+        };
+        assert!(!is_runtime_edited(&part));
     }
 }
