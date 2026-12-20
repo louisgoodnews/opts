@@ -19,11 +19,13 @@ pub enum CommandGroup {
     Config,
     /// `opts-cli log tail <file>`: the last lines of a log file, read locally (ISS-192).
     Log,
+    /// `opts-cli debug crashes <dir>`: the crash reports in a folder, newest first (ISS-192).
+    Debug,
 }
 
 impl CommandGroup {
     /// Every local group, in the order the help lists them.
-    pub const ALL: &'static [Self] = &[Self::Version, Self::Completions, Self::Config, Self::Log];
+    pub const ALL: &'static [Self] = &[Self::Version, Self::Completions, Self::Config, Self::Log, Self::Debug];
 
     /// The word on the command line that names the group.
     #[must_use]
@@ -33,6 +35,7 @@ impl CommandGroup {
             Self::Completions => "completions",
             Self::Config => "config",
             Self::Log => "log",
+            Self::Debug => "debug",
         }
     }
 
@@ -51,6 +54,7 @@ impl CommandGroup {
             Self::Completions => crate::completions::run(rest),
             Self::Config => crate::config::run(mode, rest, config),
             Self::Log => crate::logs::run(mode, rest),
+            Self::Debug => crate::debug::run(mode, rest),
         }
     }
 }
@@ -71,6 +75,7 @@ mod tests {
         );
         assert_eq!(CommandGroup::from_word("config"), Some(CommandGroup::Config));
         assert_eq!(CommandGroup::from_word("log"), Some(CommandGroup::Log));
+        assert_eq!(CommandGroup::from_word("debug"), Some(CommandGroup::Debug));
         assert_eq!(CommandGroup::from_word("state"), None);
         assert_eq!(CommandGroup::from_word("meta.version"), None);
     }

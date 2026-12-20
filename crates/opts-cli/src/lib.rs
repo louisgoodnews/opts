@@ -24,6 +24,8 @@ pub mod completions;
 #[cfg(feature = "client")]
 pub mod config;
 #[cfg(feature = "client")]
+pub mod debug;
+#[cfg(feature = "client")]
 pub mod logs;
 pub mod exit;
 #[cfg(feature = "client")]
