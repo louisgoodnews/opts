@@ -23,6 +23,8 @@ pub mod commands;
 pub mod completions;
 #[cfg(feature = "client")]
 pub mod config;
+#[cfg(feature = "client")]
+pub mod logs;
 pub mod exit;
 #[cfg(feature = "client")]
 pub mod group;
