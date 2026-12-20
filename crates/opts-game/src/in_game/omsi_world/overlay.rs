@@ -6,6 +6,9 @@ mod position;
 mod readout;
 mod wheel_vars;
 
+#[cfg(test)]
+mod tests;
+
 pub use panel::{
     spawn_debug_overlay, toggle_developer_detail, toggle_developer_panel, DebugOverlayText,
 };
