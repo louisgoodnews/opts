@@ -74,6 +74,7 @@ bevy = { workspace = true }
 # Serialization & Assets
 serde = { workspace = true }
 serde_json = { workspace = true }
+smol_str = "0.2"
 ron = { workspace = true }
 directories = "5.0"
 toml = "0.8"
@@ -86,7 +87,7 @@ chrono = { workspace = true }
 tracing = { workspace = true }
 
 # CLI arguments for the game
-opts-cli = { workspace = true }
+opts-cli = { workspace = true, features = ["client"] }
 
 [features]
 # Fixtures for integration tests (miniature OMSI installation); not part of the shipped game.

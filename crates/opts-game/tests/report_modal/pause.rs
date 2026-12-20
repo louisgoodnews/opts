@@ -18,7 +18,7 @@ fn f1_pauses_gates_opens_and_cancel_resumes() {
     assert!(app.world().resource::<ModalActive>().0);
     let roots = app
         .world_mut()
-        .query::<&opts_bevy::reporting::modal::ReportModalRoot>()
+        .query::<&opts_game::report_modal::ReportModalRoot>()
         .iter(app.world())
         .count();
     assert_eq!(roots, 1, "exactly one modal");
@@ -41,7 +41,7 @@ fn f1_pauses_gates_opens_and_cancel_resumes() {
     );
     let roots = app
         .world_mut()
-        .query::<&opts_bevy::reporting::modal::ReportModalRoot>()
+        .query::<&opts_game::report_modal::ReportModalRoot>()
         .iter(app.world())
         .count();
     assert_eq!(roots, 0, "modal removed");

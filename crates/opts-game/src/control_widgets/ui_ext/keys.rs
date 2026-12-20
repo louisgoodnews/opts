@@ -30,7 +30,7 @@ pub(super) fn key(world: &mut World, params: &Value) -> Outcome {
         let name = str_param(params, "key")?;
         let main = parse_key(name).ok_or_else(|| {
             RpcError::invalid_params(format!("unknown key `{name}`"))
-                .with_data(json!({ "valid": crate::control::keys::key_names() }))
+                .with_data(json!({ "valid": opts_bevy::control::keys::key_names() }))
         })?;
         let ms = opt_u64(params, "duration_ms")?.unwrap_or(50).min(600_000);
         let mut keys = Vec::new();

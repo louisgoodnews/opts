@@ -28,10 +28,10 @@ use opts_gui::ui_tree::{find_entity, rect_of, snapshot, UiNode, UiRole};
 use serde_json::{json, Value};
 use std::time::{Duration, Instant};
 
-use crate::control::handlers::input::primary_window_or_placeholder;
-use crate::control::keys::parse_key;
-use crate::control::params::{opt_bool, opt_f64, opt_str, opt_u64, str_param};
-use crate::control::state::{ControlRegistry, ControlState, Outcome, Release};
+use opts_bevy::control::handlers::input::primary_window_or_placeholder;
+use opts_bevy::control::keys::parse_key;
+use opts_bevy::control::params::{opt_bool, opt_f64, opt_str, opt_u64, str_param};
+use opts_bevy::control::state::{ControlRegistry, ControlState, Outcome, Release};
 
 /// Registers the methods.
 pub fn register(r: &mut ControlRegistry) {

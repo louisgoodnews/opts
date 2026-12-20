@@ -1,6 +1,8 @@
 //! The refuel key F12 (M-0123): a refuel refused because the vehicle moves says so with a toast
 //! and fills nothing; a stopped vehicle is filled without one.
 
+use bevy::ecs::message::Messages;
+use opts_bevy::toast_request::ToastRequest;
 use std::time::Duration;
 
 use bevy::ecs::system::RunSystemOnce;
@@ -14,6 +16,7 @@ use opts_sim::vehicle::fuel::{FuelKind, FuelMode};
 /// A world with the player's bus at an empty diesel store, moving at `speed` m/s (forward).
 fn world_with_bus(speed: f32) -> World {
     let mut world = World::new();
+    world.init_resource::<Messages<ToastRequest>>();
     world.init_resource::<ButtonInput<KeyCode>>();
     world.init_resource::<Time>();
     world.init_resource::<RemoteControls>();
@@ -38,6 +41,9 @@ fn press_refuel(world: &mut World) {
     world
         .run_system_once(vehicle_input_system)
         .expect("the keyboard system runs");
+    world
+        .run_system_once(opts_game::toast_bridge::show_toast_requests)
+        .expect("the toast bridge runs");
 }
 
 fn level(world: &mut World) -> f32 {

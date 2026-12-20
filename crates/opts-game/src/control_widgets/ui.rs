@@ -17,8 +17,8 @@ use opts_gui::{
 };
 use serde_json::{json, Value};
 
-use crate::control::params::{opt_bool, opt_str, str_param};
-use crate::control::state::{ControlRegistry, Outcome};
+use opts_bevy::control::params::{opt_bool, opt_str, str_param};
+use opts_bevy::control::state::{ControlRegistry, Outcome};
 
 /// Registers the `ui.*` methods.
 pub fn register(r: &mut ControlRegistry) {

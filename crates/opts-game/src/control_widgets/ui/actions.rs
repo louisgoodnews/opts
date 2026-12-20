@@ -7,7 +7,7 @@ pub(super) fn click(world: &mut World, params: &Value) -> Outcome {
         Ok(i) => i.to_string(),
         Err(e) => return Outcome::err(e),
     };
-    let count = match crate::control::params::opt_u64(params, "count") {
+    let count = match opts_bevy::control::params::opt_u64(params, "count") {
         Ok(c) => c.unwrap_or(1).clamp(1, 1000),
         Err(e) => return Outcome::err(e),
     };
@@ -18,11 +18,11 @@ pub(super) fn click(world: &mut World, params: &Value) -> Outcome {
     let Some(node) = snap.find(&id) else {
         return not_found(&id);
     };
-    let modals = super::super::ui_ext::open_modals(world);
+    let modals = crate::control_widgets::ui_ext::open_modals(world);
     if !modals.is_empty()
         && !modals
             .iter()
-            .any(|m| super::super::ui_ext::is_inside(world, entity, *m))
+            .any(|m| crate::control_widgets::ui_ext::is_inside(world, entity, *m))
     {
         return Outcome::err(RpcError::new(
             code::GATED,

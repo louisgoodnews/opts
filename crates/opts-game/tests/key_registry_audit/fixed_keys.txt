@@ -13,8 +13,8 @@ crates/opts-game/src/help/controls/driving.rs | * | help rows: the default keys 
 crates/opts-game/src/help/controls/panels.rs | * | help rows: the default keys the rows show (reads go through the registry)
 crates/opts-bevy/src/action_keys.rs | KeyY, KeyZ | the letters a German keyboard prints on the Z and Y keys (layout guess)
 crates/opts-bevy/src/control/handlers/input/keyboard.rs | Unidentified | key events of a key without a code
-crates/opts-bevy/src/control/handlers/ui_ext/keys.rs | Unidentified | key events of a key without a code
-crates/opts-bevy/src/control/handlers/ui_ext/text_input/text.rs | * | synthesised key events of the text field
+crates/opts-game/src/control_widgets/ui_ext/keys.rs | Unidentified | key events of a key without a code
+crates/opts-game/src/control_widgets/ui_ext/text_input/text.rs | * | synthesised key events of the text field
 crates/opts-gui/src/components/text_area/input.rs | * | editing keys of the text field (interface widget, fixed by design)
 crates/opts-gui/src/actions/keys.rs | * | navigation keys of dialogs and lists (interface, fixed by design)
 # Fixed keys: the interface, the modifiers, and the keys that are open items of M-0142.

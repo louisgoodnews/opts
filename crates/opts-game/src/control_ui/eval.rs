@@ -73,7 +73,7 @@ pub(super) fn eval(world: &mut World, c: &Cond) -> (bool, Value) {
             node_condition(world, c)
         }
         "items_above" => {
-            let n = opts_bevy::control::handlers::ui_ext::scrollable_item_count(
+            let n = crate::control_widgets::ui_ext::scrollable_item_count(
                 world,
                 c.id.as_deref().unwrap_or_default(),
             );

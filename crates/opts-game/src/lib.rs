@@ -12,6 +12,7 @@ pub mod career;
 pub use opts_catalogue_service as catalogue_service;
 pub mod content_facts;
 pub mod control;
+pub mod control_widgets;
 pub mod control_audio;
 pub mod control_breakdown;
 pub mod control_configs;

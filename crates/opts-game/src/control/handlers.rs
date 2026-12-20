@@ -16,7 +16,7 @@ pub(super) fn ui_navigate(world: &mut World, params: &Value) -> Outcome {
         Err(e) => return Outcome::err(e),
     };
     // The rail is behind an open dialog for a person; the command is too.
-    if !opts_bevy::control::handlers::ui_ext::open_modals(world).is_empty() {
+    if !crate::control_widgets::ui_ext::open_modals(world).is_empty() {
         return Outcome::err(RpcError::new(
             code::GATED,
             "a dialog is open and blocks navigation (answer it first: `ui.screen` lists its buttons)",

@@ -98,7 +98,8 @@ fn app() -> App {
     .init_asset::<Image>()
     .init_asset::<Font>()
     .init_asset::<Mesh>()
-    .add_plugins(ReportingPlugin);
+    .add_plugins(ReportingPlugin)
+    .add_plugins(opts_game::report_modal::ReportModalPlugin);
     app.world_mut().spawn((Window::default(), PrimaryWindow));
     app.update();
     app
@@ -151,7 +152,7 @@ fn deliver_frame(app: &mut App) {
     panic!("modal never opened, state {:?}", state(app));
 }
 
-#[path = "reporting/pause.rs"]
+#[path = "report_modal/pause.rs"]
 mod pause;
-#[path = "reporting/save.rs"]
+#[path = "report_modal/save.rs"]
 mod save;

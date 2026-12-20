@@ -47,6 +47,7 @@ impl Plugin for GameControlPlugin {
         crate::passengers::register(&mut registry);
         crate::language_packs::register(&mut registry);
         crate::control_ui::register(&mut registry);
+        crate::control_widgets::register(&mut registry);
         crate::control_drive::register(&mut registry);
         crate::drive_trace::register(&mut registry);
         crate::viewpoints::protocol::register(&mut registry);

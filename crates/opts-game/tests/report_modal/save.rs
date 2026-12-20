@@ -12,7 +12,7 @@ fn report_button_saves_both_files_and_closes() {
     deliver_frame(&mut app);
     let btn = app
         .world_mut()
-        .query_filtered::<Entity, With<opts_bevy::reporting::modal::ReportButton>>()
+        .query_filtered::<Entity, With<opts_game::report_modal::ReportButton>>()
         .single(app.world())
         .unwrap();
     app.world_mut().write_message(ButtonClicked(btn));

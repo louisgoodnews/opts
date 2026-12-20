@@ -8,7 +8,7 @@ use bevy::input::keyboard::{Key, KeyboardInput};
 use bevy::input::ButtonState;
 use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
-use opts_bevy::reporting::modal::ReportButton;
+use opts_game::report_modal::ReportButton;
 use opts_bevy::reporting::{ReportContext, ReportModalState, ReportingPlugin, ReportsDir};
 use opts_gui::prelude::*;
 
