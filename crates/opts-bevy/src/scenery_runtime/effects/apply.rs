@@ -1,7 +1,7 @@
 //! Applying an object's variables to its meshes, lights and light maps, after each tick.
 
-use super::*;
 use super::glass_light;
+use super::*;
 
 impl EffectTargets<'_, '_> {
     /// Applies the object's variables to its meshes, lights and light maps. `dt_s` is the time

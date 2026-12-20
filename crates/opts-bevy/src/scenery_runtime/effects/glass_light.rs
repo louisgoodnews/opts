@@ -64,8 +64,15 @@ mod tests {
         let mut b = binding(false);
         apply(&mut b, &mut material, Some(&mut glass), 2.0);
         assert_ne!(material.0, shared, "the part got its own copy");
-        assert_eq!(glass.get(&shared).unwrap().extension.light.x, 0.0, "the shared copy is unchanged");
-        assert_eq!(glass.get(&material.0).unwrap().extension.light.x, 2.0 * LIGHT_MAP_GAIN);
+        assert_eq!(
+            glass.get(&shared).unwrap().extension.light.x,
+            0.0,
+            "the shared copy is unchanged"
+        );
+        assert_eq!(
+            glass.get(&material.0).unwrap().extension.light.x,
+            2.0 * LIGHT_MAP_GAIN
+        );
         assert!(b.in_place);
     }
 
@@ -77,7 +84,10 @@ mod tests {
         let mut b = binding(true);
         apply(&mut b, &mut material, Some(&mut glass), 1.5);
         assert_eq!(material.0, own, "no new copy");
-        assert_eq!(glass.get(&own).unwrap().extension.light.x, 1.5 * LIGHT_MAP_GAIN);
+        assert_eq!(
+            glass.get(&own).unwrap().extension.light.x,
+            1.5 * LIGHT_MAP_GAIN
+        );
     }
 
     #[test]
