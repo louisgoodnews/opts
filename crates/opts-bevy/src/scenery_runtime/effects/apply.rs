@@ -1,6 +1,7 @@
 //! Applying an object's variables to its meshes, lights and light maps, after each tick.
 
 use super::*;
+use super::glass_light;
 
 impl EffectTargets<'_, '_> {
     /// Applies the object's variables to its meshes, lights and light maps. `dt_s` is the time
@@ -55,6 +56,10 @@ impl EffectTargets<'_, '_> {
         }
         for &e in &rt.light_maps {
             let Ok((mut binding, mut material)) = self.light_maps.get_mut(e) else {
+                if let Ok((mut binding, mut material)) = self.glass_light_maps.get_mut(e) {
+                    let f = value(binding.var);
+                    glass_light::apply(&mut binding, &mut material, self.glass.as_deref_mut(), f);
+                }
                 continue;
             };
             let f = value(binding.var).clamp(0.0, MAX_BRIGHTNESS);

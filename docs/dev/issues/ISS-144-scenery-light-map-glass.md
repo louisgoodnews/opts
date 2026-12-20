@@ -13,7 +13,7 @@ Scenery parts with light maps (`light_variable`) keep the standard material (ISS
 ## Story 4.1: trace the scenery light-map systems
 
 - [x] Find the systems that edit scenery light maps and their material queries. Verified by: the list below. Done 2026-12-20.
-- [ ] Decide whether the exclusion stays. Verified by: a decision in `docs/decisions/`. Open: owner decision (see Finding).
+- [x] Decide whether the exclusion stays. Verified by: `docs/decisions/0072-iss144-scenery-glass-light-maps.md`. Done 2026-12-20: option 2, the owner's choice; scenery glass with a light map is driven through its copy (`scenery_runtime/effects/glass_light.rs`, four unit tests).
 
 ### Trace (2026-12-20, code on master `deb4c66f`)
 
