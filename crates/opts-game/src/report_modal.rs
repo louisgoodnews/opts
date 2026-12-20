@@ -1,15 +1,16 @@
 //! The report modal UI and its button/Escape handling.
 
 use bevy::prelude::*;
-use bevy::tasks::{block_on, futures_lite::future, AsyncComputeTaskPool, Task};
+use bevy::tasks::{block_on, futures_lite::future, AsyncComputeTaskPool};
 use opts_gui::interaction::{events::ButtonClicked, focus::FocusEvent};
 use opts_gui::l10n::{L10nKey, Localization};
 use opts_gui::prelude::*;
 
-use super::format::{format_report, now_stamp, ReportMeta};
-use super::keys;
-use super::save::{save_report, SavedReport};
-use super::state::{ReportContext, ReportModalData, ReportModalState};
+use opts_bevy::reporting::format::{format_report, now_stamp, ReportMeta};
+use opts_bevy::reporting::keys;
+use opts_bevy::reporting::save::save_report;
+use opts_bevy::reporting::state::{ReportContext, ReportModalData, ReportModalState};
+use opts_bevy::reporting::{ReportsDir, SaveTask};
 
 mod actions;
 mod poll;
@@ -28,14 +29,6 @@ pub struct ReportButton;
 /// Marker on the Cancel button.
 #[derive(Component)]
 pub struct CancelButton;
-
-/// Where reports are written (resolved and created at start-up).
-#[derive(Resource, Debug, Default, Clone)]
-pub struct ReportsDir(pub Option<std::path::PathBuf>);
-
-/// A save running on the task pool.
-#[derive(Resource, Default)]
-pub struct SaveTask(Option<Task<std::io::Result<SavedReport>>>);
 
 /// The inline error line of the dialog.
 #[derive(Component)]
@@ -89,5 +82,23 @@ pub fn sync_error(data: Res<ReportModalData>, mut lines: Query<&mut Text, With<R
         if line.0 != text {
             line.0 = text;
         }
+    }
+}
+
+/// Registers the report dialog: it opens with the report, its buttons, text and save task run
+/// while it is open, and it goes when the report ends. The state, the save directory and the
+/// capture stay in `opts-bevy` (`ReportingPlugin`).
+pub struct ReportModalPlugin;
+
+impl Plugin for ReportModalPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(
+            Update,
+            (sync_text, handle_modal_actions, poll_save, sync_error)
+                .chain()
+                .run_if(in_state(ReportModalState::Open)),
+        )
+        .add_systems(OnEnter(ReportModalState::Open), spawn_modal)
+        .add_systems(OnEnter(ReportModalState::Inactive), despawn_modal);
     }
 }

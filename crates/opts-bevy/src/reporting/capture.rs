@@ -9,6 +9,7 @@ use bevy::tasks::{block_on, futures_lite::future, AsyncComputeTaskPool, Task};
 use bevy::window::PrimaryWindow;
 
 use super::state::{ReportModalData, ReportModalState};
+use crate::toast_request::ToastRequest;
 
 /// A capture that is not delivered within this time is treated as failed.
 pub const CAPTURE_TIMEOUT: Duration = Duration::from_secs(3);
@@ -81,18 +82,19 @@ pub fn request_screenshot(
 }
 
 /// Nothing opens when the capture fails, so say so (a toast; there is no screen to put it on).
-fn capture_failed(commands: &mut Commands, loc: Option<&opts_gui::l10n::Localization>) {
-    let text = super::modal::tr(loc, super::keys::CAPTURE_FAILED, &[]);
-    let toast = opts_gui::prelude::ToastBuilder::new(text)
-        .with_duration(8.0)
-        .spawn(commands);
-    commands.entity(toast).insert(GlobalZIndex(2000));
+fn capture_failed(toasts: &mut Option<ResMut<Messages<ToastRequest>>>) {
+    if let Some(toasts) = toasts.as_mut() {
+        toasts.write(ToastRequest {
+            key: super::keys::CAPTURE_FAILED,
+            duration_secs: 8.0,
+            above_modal: true,
+        });
+    }
 }
 
 /// Collects the frame, encodes it off-thread, then opens the modal.
 pub fn poll_capture(
-    mut commands: Commands,
-    loc: Option<Res<opts_gui::l10n::Localization>>,
+    mut toasts: Option<ResMut<Messages<ToastRequest>>>,
     channel: Res<CaptureChannel>,
     mut task: ResMut<EncodeTask>,
     mut data: ResMut<ReportModalData>,
@@ -101,7 +103,7 @@ pub fn poll_capture(
 ) {
     if data.capture_started_at.elapsed() > CAPTURE_TIMEOUT {
         tracing::error!("report: screenshot did not arrive in time; report cancelled");
-        capture_failed(&mut commands, loc.as_deref());
+        capture_failed(&mut toasts);
         task.0 = None;
         next.set(ReportModalState::Inactive);
         return;
@@ -129,7 +131,7 @@ pub fn poll_capture(
             }
             None => {
                 tracing::error!("report: could not encode the screenshot as PNG");
-                capture_failed(&mut commands, loc.as_deref());
+                capture_failed(&mut toasts);
                 next.set(ReportModalState::Inactive);
             }
         }

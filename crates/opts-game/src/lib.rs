@@ -1,6 +1,8 @@
 //! OPTS Game - Core application orchestration, state management, and consumer UI screens.
 
 pub mod action_settings;
+pub mod report_modal;
+pub mod toast_bridge;
 pub mod app;
 pub mod app_state;
 pub mod audio_content;

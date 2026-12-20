@@ -84,6 +84,7 @@ pub mod text_texture;
 pub mod texture;
 pub mod texture_filter;
 pub use opts_bevy_texture_sentinel as texture_sentinel;
+pub mod toast_request;
 pub mod tree_wind;
 pub mod vehicle;
 pub mod vehicle_anim;

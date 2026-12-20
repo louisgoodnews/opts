@@ -141,6 +141,7 @@ pub fn build_app(args: CliArgs) -> App {
             .add_plugins(opts_bevy::moon_material::MoonMaterialPlugin)
             .add_plugins(opts_bevy::tree_wind::TreeWindPlugin)
             .add_plugins(opts_bevy::reporting::ReportingPlugin)
+            .add_plugins(crate::report_modal::ReportModalPlugin)
             .add_systems(Update, crate::report_context::update_report_context);
     }
 

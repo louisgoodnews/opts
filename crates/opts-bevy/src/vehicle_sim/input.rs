@@ -1,13 +1,12 @@
 //! Keyboard driver input ingestion for the player's vehicle.
 
 use bevy::prelude::*;
-use opts_gui::components::toast::ToastBuilder;
-use opts_gui::l10n::Localization;
 use opts_sim::vehicle::inputs::GearPosition;
 use opts_sim::VehicleInputs;
 
 use super::controller::{PlayerVehicle, VehicleController, VehicleInputConfig};
 use crate::action_keys::ActionKeys;
+use crate::toast_request::ToastRequest;
 
 /// What the keyboard input system reads and writes of the player's vehicle.
 type PlayerInput<'a> = (
@@ -23,8 +22,7 @@ pub fn vehicle_input_system(
     time: Res<Time>,
     mut remote: ResMut<crate::vehicle_remote::RemoteControls>,
     mut query: Query<PlayerInput, With<PlayerVehicle>>,
-    mut commands: Commands,
-    loc: Option<Res<Localization>>,
+    mut toasts: Option<ResMut<Messages<ToastRequest>>>,
 ) {
     let dt = time.delta_secs();
     if dt <= 0.0 {
@@ -40,11 +38,13 @@ pub fn vehicle_input_system(
         if crate::action_keys::resolve(&action_keys).just_pressed(&keyboard, "refuel")
             && !controller.sim.refuel()
         {
-            let text = loc
-                .as_deref()
-                .and_then(|l| l.format("hud-refuel-refused", &[]))
-                .unwrap_or_else(|| "Refuel refused: stop the vehicle first.".to_owned());
-            ToastBuilder::new(text).spawn(&mut commands);
+            if let Some(toasts) = toasts.as_mut() {
+                toasts.write(ToastRequest {
+                    key: ("hud-refuel-refused", "Refuel refused: stop the vehicle first."),
+                    duration_secs: 4.0,
+                    above_modal: false,
+                });
+            }
         }
         let inputs = controller.inputs_mut();
         // A rail vehicle has a power lever and a direction selector, no pedals, no parking brake

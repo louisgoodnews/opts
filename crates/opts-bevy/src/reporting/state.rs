@@ -114,3 +114,11 @@ mod tests {
         assert!(!sys.run((), &mut world).unwrap());
     }
 }
+
+/// Where reports are written (resolved and created at start-up).
+#[derive(Resource, Debug, Default, Clone)]
+pub struct ReportsDir(pub Option<std::path::PathBuf>);
+
+/// A save running on the task pool.
+#[derive(Resource, Default)]
+pub struct SaveTask(pub Option<bevy::tasks::Task<std::io::Result<super::save::SavedReport>>>);

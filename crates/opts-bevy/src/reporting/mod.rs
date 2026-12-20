@@ -6,12 +6,12 @@
 //! [`ReportContext`] with session facts; systems that read input should run with
 //! [`not_modal_active`].
 //!
-//! Requires `opts_gui::OptsGuiPlugin` and Bevy's default plugins (window, render, UI, states).
+//! The state, the capture and the save directory. The dialog that shows them is `opts-game`'s
+//! `report_modal`; this module needs Bevy only.
 
 pub mod capture;
 pub mod format;
 pub mod keys;
-pub mod modal;
 pub mod pause;
 pub mod save;
 pub mod state;
@@ -20,7 +20,7 @@ pub mod trigger;
 use bevy::prelude::*;
 
 pub use format::{format_report, ReportMeta};
-pub use modal::ReportsDir;
+pub use state::{ReportsDir, SaveTask};
 pub use save::{ensure_reports_dir, reports_dir, save_report, SavedReport};
 pub use state::{
     not_modal_active, MenuModalActive, ModalActive, ReportContext, ReportModalData,
@@ -41,33 +41,18 @@ impl Plugin for ReportingPlugin {
             .init_resource::<ReportContext>()
             .init_resource::<capture::CaptureChannel>()
             .init_resource::<capture::EncodeTask>()
-            .init_resource::<modal::SaveTask>()
-            .init_resource::<modal::ReportsDir>()
+            .init_resource::<SaveTask>()
+            .init_resource::<ReportsDir>()
             .add_systems(Startup, init_reports_dir)
             .add_systems(
                 Update,
                 capture::poll_capture.run_if(in_state(ReportModalState::Capturing)),
             )
             .add_systems(
-                Update,
-                (
-                    modal::sync_text,
-                    modal::handle_modal_actions,
-                    modal::poll_save,
-                    modal::sync_error,
-                )
-                    .chain()
-                    .run_if(in_state(ReportModalState::Open)),
-            )
-            .add_systems(
                 OnEnter(ReportModalState::Capturing),
                 (pause::on_report_start, capture::request_screenshot).chain(),
             )
-            .add_systems(OnEnter(ReportModalState::Open), modal::spawn_modal)
-            .add_systems(
-                OnEnter(ReportModalState::Inactive),
-                (pause::on_report_end, modal::despawn_modal),
-            );
+            .add_systems(OnEnter(ReportModalState::Inactive), pause::on_report_end);
     }
 }
 

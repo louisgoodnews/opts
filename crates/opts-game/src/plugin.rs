@@ -51,6 +51,8 @@ impl Plugin for OptsGamePlugin {
         // Register core states and plugins
         app.init_state::<AppState>()
             .add_plugins(OptsGuiPlugin)
+            .add_message::<opts_bevy::toast_request::ToastRequest>()
+            .add_systems(Update, crate::toast_bridge::show_toast_requests)
             .add_plugins(settings_registry::SettingsRegistryPlugin)
             .add_plugins(map_profiles::MapProfilesPlugin)
             .add_plugins(hardware::HardwarePlugin)
