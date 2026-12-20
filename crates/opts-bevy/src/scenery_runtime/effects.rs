@@ -8,8 +8,8 @@ use opts_traffic::SignalProgram;
 
 use super::clock::{HostVar, VarRef};
 use super::scripts::HostValues;
-use crate::vehicle_anim::{animation_matrix_from_values, MeshAnimation};
 use crate::glass::ext::GlassMaterial;
+use crate::vehicle_anim::{animation_matrix_from_values, MeshAnimation};
 use crate::vehicle_lights::MAX_BRIGHTNESS;
 
 mod apply;
