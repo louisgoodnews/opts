@@ -194,6 +194,10 @@ _2026-12-14: nothing is blocked. Earlier "see Blocked" mentions (M-0115, M-0124)
 
 _Work that is planned but not yet ready — dependencies unmet, scope unclear, or lower priority than Ready items._
 
+- [ ] 🟠 **ISS-194: Tempomat: hold the current speed on `t`** (no milestone) — owner story 2026-12-21; open questions and draft acceptance in the issue; not Ready.
+
+- [ ] 🟢 **ISS-195: Spurhalteassistent (lane-keeping assistant)** (no milestone) — owner story 2026-12-21; the lane source is undecided, so acceptance cannot be written yet; not Ready.
+
 - [~] 🟠 **Align OPTS to the template project: the standard crates `opts-cli`, `opts-logging` and `opts-debugging` (M-0182)** — proposed 2026-12-09 by the project lead; D1 to D3 decided 2026-12-09 (extend `opts-cli` and `opts-logging`; keep `opts-debugger`, create `opts-debugging`); D4 dependencies decided ([decision 0058](../decisions/0058-iss152-d4-standard-crate-dependencies.md)); 2026-12-11 in progress on `agent/iss152-cli-codes`: D5 exit codes (template codes, `crates/opts-cli/src/exit.rs`) and D6 `--format human|json` with `--json` alias done in the first Story C slice, reference page `docs/crates/opts-cli-exit-codes-and-output.md`; the `version` command group is done (no server needed, `tests/version_test.rs`); the other Story C items and Story L remain; Story D's invariant macros are done on `agent/iss152-debugging` (`crates/opts-debugging`, tests in `src/invariant.rs`), Story D's crash reports are done on `agent/iss152-crash-report` (`crates/opts-debugging/src/crash/`, tests `tests/crash_report.rs` and `src/crash/recent.rs`), and the crate page moved to `docs/src/architecture/opts-debugging.md` (Story W); the other Story D items remain; 2026-12-13 owner decisions A (redaction `auth` rule), B (merge `agent/iss152-logging-redaction`) and C (split the crash-report item) are open per the status memo on `agent/iss152-assess` (`94a8e776`, not merged); shell completions for Story C in progress on `agent/iss152-story-c` — [ISS-152](issues/ISS-152-epic-align-opts-to-template-project.md), [Phase 19](../src/roadmap/phase-19/README.md).
 
 
