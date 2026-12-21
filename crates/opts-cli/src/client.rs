@@ -1,11 +1,13 @@
 //! High-level control client: request ids, authentication, reconnection and batches.
 
-use std::time::Duration;
-
 use serde_json::{json, Value};
+
+use std::time::Duration;
 
 use crate::protocol::{parse_response_line, Request, RpcError};
 use crate::transport::{Connection, TransportError};
+
+mod settings;
 
 /// Why a call failed.
 #[derive(Debug)]
@@ -42,28 +44,7 @@ impl ClientError {
 }
 
 /// Connection settings.
-#[derive(Debug, Clone)]
-pub struct ClientConfig {
-    /// Host name or address of the control server.
-    pub host: String,
-    /// TCP port.
-    pub port: u16,
-    /// Token for `auth`, when the server requires one.
-    pub token: Option<String>,
-    /// Connect and read timeout.
-    pub timeout: Duration,
-}
-
-impl Default for ClientConfig {
-    fn default() -> Self {
-        Self {
-            host: "127.0.0.1".into(),
-            port: crate::protocol::DEFAULT_PORT,
-            token: None,
-            timeout: Duration::from_secs(10),
-        }
-    }
-}
+pub use settings::ClientConfig;
 
 /// A control client. Connects lazily and reconnects once when the connection broke.
 pub struct Client {
@@ -74,6 +55,12 @@ pub struct Client {
 }
 
 impl Client {
+    /// The settings this client connects with (the token is never printed by the CLI).
+    #[must_use]
+    pub fn config(&self) -> &ClientConfig {
+        &self.config
+    }
+
     /// Creates a client; nothing is connected yet.
     #[must_use]
     pub fn new(config: ClientConfig) -> Self {

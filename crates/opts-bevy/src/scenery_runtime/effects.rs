@@ -8,10 +8,12 @@ use opts_traffic::SignalProgram;
 
 use super::clock::{HostVar, VarRef};
 use super::scripts::HostValues;
+use crate::glass::ext::GlassMaterial;
 use crate::vehicle_anim::{animation_matrix_from_values, MeshAnimation};
 use crate::vehicle_lights::MAX_BRIGHTNESS;
 
 mod apply;
+mod glass_light;
 #[cfg(test)]
 mod tests;
 
@@ -157,6 +159,18 @@ pub struct EffectTargets<'w, 's> {
             &'static mut SceneryLightMap,
             &'static mut MeshMaterial3d<StandardMaterial>,
         ),
+        Without<MeshMaterial3d<GlassMaterial>>,
+    >,
+    /// Window-glass parts with a light map (ISS-144).
+    glass_light_maps: Query<
+        'w,
+        's,
+        (
+            &'static mut SceneryLightMap,
+            &'static mut MeshMaterial3d<GlassMaterial>,
+        ),
+        With<MeshMaterial3d<GlassMaterial>>,
     >,
     materials: ResMut<'w, Assets<StandardMaterial>>,
+    glass: Option<ResMut<'w, Assets<GlassMaterial>>>,
 }

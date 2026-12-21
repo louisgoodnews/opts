@@ -23,7 +23,7 @@ pub fn execute_with(client: &mut Client, mode: OutputMode, words: &[String], dry
         .map(String::as_str)
         .and_then(CommandGroup::from_word)
     {
-        return group.run(mode, &words[1..]);
+        return group.run(mode, &words[1..], client.config());
     }
     let Some((method, rest)) = split_method(words) else {
         errln!("no command given; try `opts-cli list`");

@@ -7,6 +7,7 @@ mod engine;
 mod host;
 mod language;
 mod loader;
+mod unclosed_if;
 
 fn run(body: &str) -> ScriptEngine {
     let (mut e, diags) =
