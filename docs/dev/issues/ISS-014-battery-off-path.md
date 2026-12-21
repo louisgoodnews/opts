@@ -6,7 +6,7 @@
 | **Severity** | major (correctness) |
 | **Milestone** | [M-0160](../../src/roadmap/phase-17/M-0160.md) Battery-off path test and cockpit script check |
 | **Feature audit** | FEAT-08 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
-| **Status** | Rig test done 2026-11-22 at `9e29cfb9` (removal check FAILED on the off branch, file restored). Open for the owner: the four HH109 `cockpit.osc` files have an unclosed `{if}` in the battery toggle trigger (parser check below). Nothing in the HH109 game files was edited. |
+| **Status** | Rig test done 2026-11-22 at `9e29cfb9` (removal check FAILED on the off branch, file restored). Decided 2026-12-21 ([decision 0073](../../decisions/0073-iss014-assume-missing-endif.md)): OPTS assumes the missing `{endif}` at the end of the block, so the `{else}` is the off branch; pinned by `script_vm::unclosed_if`. The owner does not edit the game files. Nothing in the HH109 game files was edited. |
 
 ## Problem
 
