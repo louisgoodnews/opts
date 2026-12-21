@@ -5,7 +5,7 @@
 | **Issue** | ISS-058 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (player) |
 | **Milestone** | to be triaged |
-| **Status** | open, reported 2026-11-24 |
+| **Status** | fixed in code: `82079af5` on master (blend threshold 0.99 keeps the roof opaque; test `a_diffuse_alpha_of_099_is_opaque_and_clearly_translucent_blends`). In-game check not recorded; close after a visual check (triage 2026-12-21). |
 
 ## Problem
 

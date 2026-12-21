@@ -5,7 +5,7 @@
 | **Issue** | ISS-104 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation accuracy; `.rdy` is large) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-27; not started |
+| **Status** | reader exists for all six types on master (ISS-110 to ISS-115); spec status stays draft (triage 2026-12-21). Owner decision needed only for `.rdy` (Q-MS07: keep the cache or rebuild from `.map.terrain`). |
 
 ## Problem
 

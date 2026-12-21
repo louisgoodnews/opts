@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-09; found in the Wuppertal2 map with the owner's screenshot; Story 1 answered (scheduled trips); Story 2 decided by the owner ([decision 0061](../../decisions/0061-iss153-rail-groups-on-their-own-track.md)); Story 3 committed as `d01e6ade` (fix in code, hook passed); log run of unscheduled AI pending |
+| **Status** | code fixed on master (`e5641ea5`, `b2890743`). Game check open (triage 2026-12-21): run Wuppertal2 and confirm unscheduled rail AI stays on its group's track. No owner decision needed. |
 
 ## Problem
 

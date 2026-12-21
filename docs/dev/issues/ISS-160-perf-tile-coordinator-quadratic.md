@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0188](../../src/roadmap/phase-20/M-0188.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner (not started) |
+| **Status** | approved 2026-12-11, not started (triage 2026-12-21): `is_known` is still a linear scan (`map_stream/coordinator.rs:77-81`). No owner decision needed. Game run: cold and warm timings of the three reference maps. |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 6; §7.2 item 3 |
 
 ## Summary

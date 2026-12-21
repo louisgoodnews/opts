@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-08 |
+| **Status** | open (triage 2026-12-21): not fixed; the snow state has no camera term and the cause is unconfirmed. Owner decision: is distance-based snow a defect or a documented rule. Game run: three captures at fixed weather and time. |
 
 ## Problem
 

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0186](../../src/roadmap/phase-20/M-0186.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner (not started) |
+| **Status** | approved, not started (triage 2026-12-21): no entity-count budget exists; only the time budget `FrameBudget`. Next: split the terrain step and add a per-frame entity cap. Game run: p99 frame time on the 60 s drive. |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 3; §5 N1 |
 
 ## Summary

@@ -5,7 +5,7 @@
 | **Issue** | ISS-083 (owner request, 2026-11-26) |
 | **Severity** | major (architecture and maintainability) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-26 (owner: "new issue: audit against coding rules") |
+| **Status** | open (triage 2026-12-21): not closable as covered. Existing audits cover some rules; the rest needs a per-rule checklist. Owner decision: the Bevy placement rule for four crates (CLAUDE.md section 9), and `/tmp` in tests (section 3). |
 
 ## Problem
 

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner (not started) |
+| **Status** | approved, not started (triage 2026-12-21): the ladder still renders mirrors every 2nd frame on levels 0 to 3 (`ladder.rs:44-45`). Owner decision: cut at level 1 or 2. Game run: five-repetition Spandau measurement. |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 4; §7.4 |
 
 ## Summary

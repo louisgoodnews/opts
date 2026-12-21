@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-08; the cab rain is not yet reproduced |
+| **Status** | open, P3, not reproduced (triage 2026-12-21): cab rain plausible but unconfirmed; snow uses its own dot material. Owner decision: cab precipitation rule and snow-setting wording. Game run: cab capture in Rainy Afternoon and Winter Snowfall. |
 
 ## Problem
 
