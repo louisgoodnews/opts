@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0190](../../src/roadmap/phase-20/M-0190.md) (phase 20) |
-| **Status** | approved 2026-12-11; premise to re-check (triage 2026-12-21): `compose_tile_ground` is per pixel, but the frame path calls `compose_tile_material`, and a bench exists. Owner decision: re-scope or close. Game run: frame time at a tile spawn. |
+| **Status** | owner decision 2026-12-21: re-scope after a trace. Approved premise unconfirmed: the frame path calls compose_tile_material; trace which function does the per-pixel work at tile spawn first. |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 7; §3.1 |
 
 ## Summary

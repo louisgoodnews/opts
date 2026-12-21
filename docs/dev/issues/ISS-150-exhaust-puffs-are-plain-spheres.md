@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | [M-0117](../../src/roadmap/phase-11/M-0117.md) |
-| **Status** | open (triage 2026-12-21): no code on master; puffs are still grey spheres (`crates/opts-exhaust/src/emit.rs`). Owner decision: look choice in decision 0064 (proposed). Game run: cockpit and external captures, frame time. |
+| **Status** | owner decision 2026-12-21: option A (soft billboard, decision 0064 accepted). Not yet implemented; game capture and frame-time check still to do. |
 
 ## Problem
 

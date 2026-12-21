@@ -1,6 +1,6 @@
 # 0064: ISS-150: the look of the exhaust puffs (smoke, not spheres)
 
-- **Status:** proposed
+- **Status:** accepted 2026-12-21 (owner chose option A)
 - **Date:** 2026-12-10
 - **Decided by:** research agent proposal, not yet accepted; the owner decides (see "What the owner must decide")
 - **Scope:** ISS-150 (Story 5.1), milestone M-0117; the code in `crates/opts-exhaust` (`emit.rs` `puff_assets`, the puff entity and its per-frame update in `lib.rs` and `emit.rs`)
