@@ -6,6 +6,9 @@ mod load;
 mod part_builder;
 mod validate;
 
+#[cfg(test)]
+mod validate_tests;
+
 /// Parameters for loading an O3D model into model parts.
 pub(crate) struct O3dPartsArgs<'a> {
     pub o3d_path: &'a Path,
