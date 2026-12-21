@@ -382,7 +382,7 @@ Note: **🎓 Tutorials & Examples**
 ## 🧩 Phase 10: Sessions, World Completeness & Vehicle Dynamics
 *Goal: Turn the driving demo into a session-based simulator: water and correct content in the world, sessions with several user vehicles that can be saved and restored, and vehicles whose own mass, axles, suspension and brakes are respected by a shared world physics. Status: planned 2026-10-13 from the project lead's [field report](../quality/field-report-2026-10-13.md); in progress (status sync 2026-10-25: M-0068/69/73/78/106 done, M-0066 awaiting acceptance, M-0079/M-0138 deferred, M-0104 obsolete). Documents: [phase page](phase-10/README.md).*
 
-- [~] **🚗 Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns** — [M-0066](phase-10/M-0066.md) — 🟡 in progress: all tasks done and merged 2026-10-19; awaiting the project lead's acceptance (not yet accepted)
+- [x] **🚗 Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns** — [M-0066](phase-10/M-0066.md) — ✅ complete 2026-12-21 by owner request: all tasks done and merged 2026-10-19 (`06078494`, `ccc15ae1`); project-lead sign-off in [ISS-197](../../dev/issues/ISS-197-m0066-lead-signoff-and-size-limit-test.md) (not yet accepted)
   - [ ] Parked cars: no scrambled, missing or transparent meshes (R-01); BRT Citaro UV/mesh issues (R-09); flipped or misaligned building meshes (R-17); scrambled lantern posts (R-18); fixes with regression tests, remaining content defects registered.
 - [ ] **🔬 UV Decoder Fleet Validation** — [M-0079](phase-10/M-0079.md) — ⏸ deferred by the project lead 2026-10-13
   - [ ] Decode every keyed `.o3d` of an installation, coverage report with the per-mesh table and the known-broken list, `opts-cli validate-uvs`, visual spot-checks, CI item. The heuristic decoder (P-1013 phases A–C) was retired 2026-10-16 (exact decoding, o3d.md Addendum 15), so this validation has no subject; candidate for retirement.
@@ -528,7 +528,7 @@ Note: **🎓 Tutorials & Examples**
   - [~] Rear-door and baby-switch interlocks: the host holds back door openers above 3 km/h and not the rear button or the baby switch (test in `opts-bevy`). The script interlocks (`door-3.osc:73-76, 104-106, 407-413`) are open for a game check; no host test.
 - [~] **🗺️ Alighting on the real stop sequence** — [M-0154](phase-16/M-0154.md) (GAP-14)
   - [~] Passengers on a timetable run alight at a later stop of the run, coupled to the run's stop index (`bus.set_stop`); free drives keep the ride length. Three-stop tests in `opts-sim-passengers`. Slice in `b7944581` on `agent/m0154-alighting`; in-game check open.
-- [~] **🔊 Passenger greetings and voices** — [M-0159](phase-16/M-0159.md) (GAP-16) — first slice `f65b84f1`; game-run checks open
+- [x] **🔊 Passenger greetings and voices** — [M-0159](phase-16/M-0159.md) (GAP-16) — closed 2026-12-21 by owner request; first slice `f65b84f1`; game-run check moved to [ISS-196](../../dev/issues/ISS-196-m0159-greeting-game-run-and-spatial-playback.md)
   - [ ] Greeting on boarding, voice per ticket pack, through the audio system.
 - [~] **🧽 Depot wash and tanking** — [M-0158](phase-16/M-0158.md) (GAP-19) — in progress on `agent/m0158-depot-places`: the depot wash and timed tanking model; `[depot]` placed objects give depot places, but the corpus check is mixed (5 of 10 sampled are depot-like, 3 are not), so no in-game caller yet.
   - [ ] Wash in a depot zone (`veh_wash`); tanking takes a modelled time at a depot or station.
