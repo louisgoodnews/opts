@@ -66,4 +66,4 @@ Each worktree was classified with `git worktree list`, `git status --short` and 
 ## Notes
 - The hook for this commit runs cargo, so the commit went through the lock wrapper `seq-run.sh`. The wrapper is not on `PATH`; it was used from its scratch location `/mnt/nvme2n1/nvme2n1p1/louisgoodnews/Dokumente/opts-scratch/work/seq-run.sh`.
 - The `agent/residual` and bellow/doors commits were not built in this decision. They are already on master, where the full gate applies.
-- ISS-024 stays open on the board until the owner decides the `roadmap-038` tree and the other kept worktrees. The board note records the open part.
+- ISS-024 stayed open until the owner decided the `roadmap-038` tree and the other kept worktrees. Owner decision 2026-12-21: merge them into `master` and remove the worktrees. Done: the seven already-merged worktrees were removed; `agent/opts-gui-out-of-bevy` was merged (`0beb4d49`, full gate exit 0, 4014 passed) and its worktree removed. The `roadmap-038` tree was not in the worktree list on 2026-12-21, so no worktree of it remained to merge.
