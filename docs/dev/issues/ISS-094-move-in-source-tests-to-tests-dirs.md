@@ -5,7 +5,7 @@
 | **Issue** | ISS-094 (owner decision, 2026-11-26) |
 | **Severity** | major (budget accounting; the split counts depend on it) |
 | **Milestone** | none; owned by ISS-093 (code audit, restructuring and monitoring) |
-| **Status** | owner decision 2026-12-21: move all test modules into tests/ directories, including the 362 sibling tests.rs files, one crate at a time. Open: the pub(crate) widening policy for private items. |
+| **Status** | owner decisions 2026-12-21: move all test modules into tests/ directories, including the 362 sibling tests.rs files, one crate at a time; widen private items to pub(crate) where a test needs them, and list every widening in the issue before merging. |
 
 ## Problem
 

@@ -5,7 +5,7 @@
 | **Issue** | ISS-083 (owner request, 2026-11-26) |
 | **Severity** | major (architecture and maintainability) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | owner decision 2026-12-21: change the four crates (opts-ambient-occlusion, opts-anti-alias, opts-bevy-core, opts-game-state) so Bevy is not a dependency there. Open: the /tmp-in-tests question, and the per-rule checklist. |
+| **Status** | owner decisions 2026-12-21: change the four crates (opts-ambient-occlusion, opts-anti-alias, opts-bevy-core, opts-game-state) so Bevy is not a dependency there; move the /tmp-writing tests (opts-bevy capture_record/burst.rs, opts-cli args/tests.rs) to CARGO_TARGET_TMPDIR. Open: the per-rule checklist. |
 
 ## Problem
 
