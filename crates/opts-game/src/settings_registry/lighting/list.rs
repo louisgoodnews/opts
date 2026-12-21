@@ -14,6 +14,7 @@ pub fn descriptors() -> Vec<D> {
         super::overlays::descriptors(),
         super::exhaust::descriptors(),
         super::ambient::descriptors(),
+        super::material_model::descriptors(),
     ]
     .concat()
 }

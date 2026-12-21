@@ -47,6 +47,7 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `graphics.overlays` | Window and body overlays | `off`, `simple`, `full` | `full` | at once | available | Dirt, rain on the windows and condensation on vehicles. Off draws none of them and costs nothing. Simple draws the window overlays only. Full draws both. A raised setting applies to vehicles loaded from then on. |
 | `graphics.exhaust` | Engine exhaust | `off`, `on` | `on` | at once | available | The exhaust plume of the vehicle you drive: puffs from the back of the engine on a cold start and under heavy throttle. Off draws none and costs nothing. On draws the plume, within the cap below. |
 | `graphics.exhaust_particles` | Most exhaust puffs | whole number 4 to 48 | `12` | at once | available | How many exhaust puffs may be alive at the same time, from 4 to 48. The emitter waits when the cap is reached, so a lower value costs less and shows a thinner plume. |
+| `graphics.material_model` | Material model | `legacy`, `audited` | `legacy` | at the next map load | available | How OMSI materials map to shine and reflection. Legacy keeps the look of earlier builds; Audited makes materials without a specular colour matte. Applies at the next map load. |
 
 ## Audio
 

@@ -78,3 +78,7 @@ set-ao = Ambient occlusion
 set-ao-desc = Darkens creases and contact areas, such as under the bus and in the cabin. Needs anti-aliasing Off or SMAA; with MSAA 4x it has no effect.
 set-opt-ao-off = Off
 set-opt-ao-on = On
+set-material-model = Material model
+set-material-model-desc = How OMSI materials map to shine and reflection. Legacy keeps the look of earlier builds; Audited makes materials without a specular colour matte. Applies at the next map load.
+set-opt-matmodel-legacy = Legacy
+set-opt-matmodel-audited = Audited

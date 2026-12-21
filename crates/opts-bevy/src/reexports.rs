@@ -42,6 +42,7 @@ pub use crate::loader::{
     DdsAssetLoader, O3dAssetLoader, O3dLoaderError, OptsImageLoader, TextureLoaderError,
     XAssetLoader, XLoaderError,
 };
+pub use crate::material::pbr_audit::MaterialModel;
 pub use crate::material::{
     o3d_material_to_standard_material, specular_power_to_roughness, x_material_to_standard_material,
 };

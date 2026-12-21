@@ -57,7 +57,7 @@ fn every_visible_setting_has_a_working_control() {
         assert_eq!(text(&app, d.key), alt, "{} did not take {alt}", d.key);
         if !matches!(
             d.apply,
-            Apply::Live | Apply::OnRestart | Apply::WithRevert(_)
+            Apply::Live | Apply::OnRestart | Apply::NextLoad | Apply::WithRevert(_)
         ) {
             unreachable!();
         }

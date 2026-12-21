@@ -78,3 +78,7 @@ set-ao = Umgebungsverdeckung
 set-ao-desc = Dunkelt Ritzen und Kontaktflächen ab, etwa unter dem Bus und im Innenraum. Braucht Kantenglättung Aus oder SMAA; mit MSAA 4x ohne Wirkung.
 set-opt-ao-off = Aus
 set-opt-ao-on = Ein
+set-material-model = Materialmodell
+set-material-model-desc = Wie OMSI-Materialien auf Glanz und Spiegelung abgebildet werden. Legacy behält das Bild früherer Versionen bei; Audited macht Materialien ohne Glanzfarbe matt. Wirkt ab dem nächsten Laden der Karte.
+set-opt-matmodel-legacy = Legacy
+set-opt-matmodel-audited = Audited

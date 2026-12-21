@@ -238,3 +238,11 @@ impl WorldLoadJob {
             .unwrap_or("")
     }
 }
+
+impl WorldLoadJob {
+    /// Sets the OMSI-to-PBR material mapping the job's materials are built with (M-0122).
+    /// `opts-game` sets it from the settings before the first tile is read.
+    pub fn set_material_model(&mut self, model: opts_bevy::MaterialModel) {
+        self.cache.material_model = model;
+    }
+}

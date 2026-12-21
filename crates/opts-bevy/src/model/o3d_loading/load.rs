@@ -20,6 +20,8 @@ impl ContentLoader<'_> {
             args.slots,
             args.bend.map(|b| b.0),
         );
+        // The material model changes the parts built from the same file (M-0122).
+        let key = (key.0, format!("{}{:?}", key.1, self.cache.material_model));
         if let Some(parts) = self.cache.parts.get(&key) {
             sc.stage = "parts-cache";
             if self.cache.protected.contains(args.o3d_path) {

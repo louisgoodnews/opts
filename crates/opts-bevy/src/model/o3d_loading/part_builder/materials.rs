@@ -37,7 +37,8 @@ impl ContentLoader<'_> {
         blended_by_map: bool,
     ) -> StandardMaterial {
         let textured = tex.is_some();
-        let mut material = o3d_material_to_standard_material(base, tex);
+        let mut material =
+            o3d_material_to_standard_material_with(base, tex, self.cache.material_model);
         if textured {
             material.base_color = bevy::color::Color::srgba(
                 1.0,

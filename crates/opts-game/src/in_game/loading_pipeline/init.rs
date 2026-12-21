@@ -37,6 +37,13 @@ fn configure_job(env: &LoadEnv, job: &mut WorldLoadJob, no_vehicle: bool) {
         crate::world_session_ops::GameSessionVehicleOps,
     ));
     job.no_vehicle = no_vehicle;
+    // The OMSI-to-PBR material mapping (M-0122); a change of the setting applies at the next load.
+    job.set_material_model(
+        env.settings
+            .as_deref()
+            .map(crate::settings_registry::lighting::material_model_of)
+            .unwrap_or_default(),
+    );
     // The share of the parking bays that hold a vehicle (setting *Parked vehicles*).
     job.parked_permille = env
         .settings

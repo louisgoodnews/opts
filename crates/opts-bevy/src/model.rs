@@ -23,7 +23,7 @@ use opts_importer::mesh_o3d::{decode_exact_record, parsed_from_record};
 use opts_model::model_cfg::LightMapRecord;
 use opts_model::{BaseSurfaceRecord, MeshVertexLayout, O3dMaterialRecord, O3dRecord};
 
-use crate::material::o3d_material_to_standard_material;
+use crate::material::o3d_material_to_standard_material_with;
 
 /// Meshes larger than this along any axis are rejected as corrupt (metres). Road and crossing
 /// models are legitimately hundreds of metres long and skyline backdrops kilometres (up to

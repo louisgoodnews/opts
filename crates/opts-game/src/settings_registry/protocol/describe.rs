@@ -41,6 +41,7 @@ pub(in crate::settings_registry) fn describe(
     let apply = match d.apply {
         Apply::Live => json!("live"),
         Apply::OnRestart => json!("restart"),
+        Apply::NextLoad => json!("next_load"),
         Apply::WithRevert(s) => json!({ "revert_after_s": s }),
     };
     let available = match d.available {

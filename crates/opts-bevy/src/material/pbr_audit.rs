@@ -69,3 +69,24 @@ pub fn map_roughness_reflectance(
         }
     }
 }
+
+impl MaterialModel {
+    /// The settings word of this model (`legacy` or `audited`).
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Legacy => "legacy",
+            Self::Audited => "audited",
+        }
+    }
+
+    /// The model a settings word names (surrounding spaces ignored); `None` for any other word.
+    #[must_use]
+    pub fn parse(word: &str) -> Option<Self> {
+        match word.trim() {
+            "legacy" => Some(Self::Legacy),
+            "audited" => Some(Self::Audited),
+            _ => None,
+        }
+    }
+}

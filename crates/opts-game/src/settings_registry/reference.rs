@@ -46,6 +46,7 @@ pub fn markdown_with(registry: &SettingsRegistry, loc: &opts_gui::l10n::Localiza
             let applies = match d.apply {
                 Apply::Live => "at once".to_string(),
                 Apply::OnRestart => "after restart".to_string(),
+                Apply::NextLoad => "at the next map load".to_string(),
                 Apply::WithRevert(s) => format!("at once, {s} s to confirm"),
             };
             let status = match d.available {

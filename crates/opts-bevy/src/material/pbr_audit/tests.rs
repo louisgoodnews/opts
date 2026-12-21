@@ -91,3 +91,15 @@ fn the_audited_model_makes_a_black_specular_matte_while_legacy_keeps_it_glossy()
     let (legacy_r, _) = map_roughness_reflectance(MaterialModel::Legacy, 500.0, [0.0; 3]);
     assert!(legacy_r < 0.5);
 }
+
+#[test]
+fn the_settings_words_round_trip_and_unknown_words_are_rejected() {
+    for model in [MaterialModel::Legacy, MaterialModel::Audited] {
+        assert_eq!(MaterialModel::parse(model.as_str()), Some(model));
+    }
+    assert_eq!(
+        MaterialModel::parse(" audited "),
+        Some(MaterialModel::Audited)
+    );
+    assert_eq!(MaterialModel::parse("glossy"), None);
+}

@@ -134,6 +134,8 @@ pub enum Apply {
     Live,
     /// After a restart; the row says so.
     OnRestart,
+    /// At the next map load; the row says so.
+    NextLoad,
     /// At once, but the user must confirm within this many seconds or the old value returns.
     WithRevert(u32),
 }
