@@ -363,7 +363,7 @@ Note: **🎓 Tutorials & Examples**
   - [x] Replace the hard-coded place string by the entry point name of the active vehicle's spawn; hidden once it has moved away or is despawned (R-12).
 - [x] **⏳ Loading Screen Vehicle** — [M-0076](phase-9/M-0076.md) (`f36b04c2`)
   - [x] Show the selected vehicle (or none) from the first frame; remove the MAN SD77 default (R-13).
-- [ ] **🌍 Language Packs** — [M-0083](phase-9/M-0083.md)
+- [x] **🌍 Language Packs** — [M-0083](phase-9/M-0083.md) — ✅ closed 2026-12-21 on owner acceptance (`b15db6f8`)
   - [x] Contributors and AI agents add languages as validated files in the user folder (`<data>/lang/<code>/`); `opts-tools l10n export|check|new|import|stats`; discovery at start and on reload; language list with completeness; `l10n.*` control methods (R-25, 2026-10-13, `feat/language-packs`, [architecture](../architecture/localisation-packs.md)).
   - [ ] Trial in the running app with a real second language; right-to-left layout and fonts beyond Latin, Greek and Cyrillic.
 - [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](phase-9/M-0086.md) (`04fc6a79`)
@@ -416,7 +416,7 @@ Note: **🎓 Tutorials & Examples**
 
 - [~] **🧬 OMSI Event System Research and Consolidation** — [M-0118](phase-11/M-0118.md) — 🚧 in progress 2026-11-16: research and design drafted; census, base-engine classification, review and two acceptance items open. 2026-11-23: census script and base-engine table merged (`82b893b1`).
   - [~] Event taxonomy, dispatch, base event set, parameter formats, ordering, then a consolidation design (documents).
-- [ ] **🔁 Dev Agent Roadmap Review Process** — [M-0119](phase-11/M-0119.md) — 🟡 approved by delegated agent decision 2026-12-13, pending the project lead's reading of docs/src/meta/roadmap-review-2026-10-20.md (delivered `2c7a03ab`, dry run 2026-10-20); not ticked, see M-0119 Notes
+- [x] **🔁 Dev Agent Roadmap Review Process** — [M-0119](phase-11/M-0119.md) — ✅ closed 2026-12-21 on owner acceptance of the dry-run report (delivered `2c7a03ab`, dry run `35c4d275`)
   - [x] Prompt P-1010, CONTRIBUTING note, workflow reference and cadence (process).
 - [x] **🧰 QoL Suite** — [M-0109](phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed (`bf27bccd`)
   - [x] Door camera (done 2026-10-20).
@@ -433,7 +433,7 @@ Note: **🎓 Tutorials & Examples**
   - [~] Audit, then obstacle braking, conservative lane change and traffic lights with `[rowdy_factor]` on top of M-0095/M-0049.
 - [~] **🧭 Hybrid Tile and Object Streaming** — [M-0114](phase-11/M-0114.md) — 🟡 in progress 2026-11-16 (policy implemented; baselines, comparison runs and overlay pending)
   - [~] Streaming strategy that adapts to the player's speed: tiles at speed, objects when slow.
-- [ ] **🌦️ Real Weather Research** — [M-0116](phase-11/M-0116.md) — 🟡 research complete; no-go for network weather recorded by delegated agent decision 2026-12-13 (not an owner decision; feature not planned; reopen condition: MET Norway licence confirmed on the live page)
+- [x] **🌦️ Real Weather Research** — [M-0116](phase-11/M-0116.md) — ✅ closed 2026-12-21 on owner acceptance (`d90d9897`); no-go for network weather (delegated decision 2026-12-13, accepted by the owner; feature not planned)
   - [x] Providers, licensing, offline policy, mapping to `.owt` presets, location source, go/no-go (research only). Delegated agent decision 2026-12-13: no-go accepted per `docs/src/architecture/real-weather.md` (`d90d9897`); the feature is not planned.
 - [~] **🌧️ Weather Effects on Driving and Exhaust** — [M-0117](phase-11/M-0117.md) — 🚧 in progress 2026-11-16 (grip, AI, HUD hint and exhaust puffs with the setting and cap done; outlet from the vehicle data and on-screen checks open). 2026-11-23: `weather-2` merged (`28f16a6b`): the model's `[smoke]` emitter drives the exhaust outlet; a short block is a model warning (`fdb3508b`); `opts-wav` and `opts-debounce` split out. 2026-11-24: the trailer's own `[smoke]` emitter sets the outlet (`c09f37c0`), and the German `auspuff` names count as exhaust (`d43c1cf5`, ISS-038); rail consists not covered. 2026-11-24: the trailer emitter fix is merged (`d43c1cf5`); rail consists remain open.
   - [~] Wet and snow grip, fog visibility hint, exhaust particles.

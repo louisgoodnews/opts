@@ -44,7 +44,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 - [M-0071 — HUD Layout Rework: Bottom-Left Cluster, Bottom-Right Mini Map](M-0071.md) — ✅ Implemented (R-08)
 - [M-0075 — HUD Place Label from the Spawn Entry Point](M-0075.md) — ✅ Implemented 2026-10-13 (R-12)
 - [M-0076 — Loading Screen Shows the Selected Vehicle from the Start](M-0076.md) — ✅ Implemented 2026-10-13 (R-13)
-- [M-0083 — Language Packs: Community and AI Translations as Files](M-0083.md) — 🟡 Implemented (R-25); trial in the running app with a real second language open
+- [M-0083 — Language Packs: Community and AI Translations as Files](M-0083.md) — ✅ Complete (2026-12-21, owner accepted); R-25
 - [M-0086 — Searchable Dropdowns and Honest Catalogue Counts](M-0086.md) — ✅ Implemented on `feat/combobox-search` (R-24, R-28, R-29)
 - [M-0088 — No Blocking Work on the Main Thread (Settings Content Page Freeze)](M-0088.md) — ✅ Implemented 2026-10-13 on `fix/settings-content-freeze` (R-31)
 - [M-0130 — Per-Map Configuration Profiles and Load Profiler](M-0130.md) — 🟢 Accepted 2026-10-22 (project lead; was top priority; design first, checkpoints after each phase)
@@ -111,7 +111,7 @@ Answered by the project lead on 2026-10-12. Where the answer differs from the or
   - [x] Replace the hard-coded place string by the entry point name of the active vehicle's spawn; hidden once it has moved away or is despawned (R-12).
 - [x] **⏳ Loading Screen Vehicle** — [M-0076](M-0076.md) (`f36b04c2`)
   - [x] Show the selected vehicle (or none) from the first frame; remove the MAN SD77 default (R-13).
-- [ ] **🌍 Language Packs** — [M-0083](M-0083.md)
+- [x] **🌍 Language Packs** — [M-0083](M-0083.md) — ✅ closed 2026-12-21 on owner acceptance (`b15db6f8`)
   - [x] Contributors and AI agents add languages as validated files in the user folder (`<data>/lang/<code>/`); `opts-tools l10n export|check|new|import|stats`; discovery at start and on reload; language list with completeness; `l10n.*` control methods (R-25, 2026-10-13, `feat/language-packs`, [architecture](../../architecture/localisation-packs.md)).
   - [ ] Trial in the running app with a real second language; right-to-left layout and fonts beyond Latin, Greek and Cyrillic.
 - [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](M-0086.md) (`04fc6a79`)
