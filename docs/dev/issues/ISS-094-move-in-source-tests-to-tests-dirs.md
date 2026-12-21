@@ -5,7 +5,7 @@
 | **Issue** | ISS-094 (owner decision, 2026-11-26) |
 | **Severity** | major (budget accounting; the split counts depend on it) |
 | **Milestone** | none; owned by ISS-093 (code audit, restructuring and monitoring) |
-| **Status** | open (scope 2026-12-21): 545 files with `#[cfg(test)]` on master; 362 already use a sibling `tests.rs`; about 183 need moving, batched by crate. Owner decision: `pub(crate)` widenings, and whether sibling-file cases move too. |
+| **Status** | owner decision 2026-12-21: move all test modules into tests/ directories, including the 362 sibling tests.rs files, one crate at a time. Open: the pub(crate) widening policy for private items. |
 
 ## Problem
 

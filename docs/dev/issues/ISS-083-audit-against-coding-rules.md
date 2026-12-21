@@ -5,7 +5,7 @@
 | **Issue** | ISS-083 (owner request, 2026-11-26) |
 | **Severity** | major (architecture and maintainability) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open (triage 2026-12-21): not closable as covered. Existing audits cover some rules; the rest needs a per-rule checklist. Owner decision: the Bevy placement rule for four crates (CLAUDE.md section 9), and `/tmp` in tests (section 3). |
+| **Status** | owner decision 2026-12-21: change the four crates (opts-ambient-occlusion, opts-anti-alias, opts-bevy-core, opts-game-state) so Bevy is not a dependency there. Open: the /tmp-in-tests question, and the per-rule checklist. |
 
 ## Problem
 
