@@ -206,6 +206,7 @@
 - [Train Formation Editor (design)](architecture/train-formation-editor.md)
 - [Articulated Vehicles](architecture/articulation.md)
 - [Articulation Physics (design)](architecture/articulation-physics.md)
+- [Vehicle Profiles: Patch Layer over a Base Vehicle (design)](architecture/vehicle-profiles.md)
 - [Bellows Census and Capabilities](architecture/bellows-census.md)
 - [UV Decoder (retired 2026-10-16)](architecture/uv-decoder.md)
 - [UV Decoder: Texture Evidence (obsolete design)](architecture/uv-decoder-texture-evidence.md)
