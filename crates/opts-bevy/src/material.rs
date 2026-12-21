@@ -16,6 +16,8 @@ use bevy::prelude::AlphaMode;
 
 use opts_model::O3dMaterialRecord;
 
+use self::pbr_audit::{map_roughness_reflectance, MaterialModel};
+
 /// Converts a Blinn-Phong specular power exponent to PBR perceptual roughness.
 ///
 /// Direct3D models use shininess exponents where higher values imply glossier/smoother surfaces.
@@ -61,6 +63,16 @@ pub fn o3d_material_to_standard_material(
     mat: &O3dMaterialRecord,
     texture_handle: Option<Handle<Image>>,
 ) -> StandardMaterial {
+    o3d_material_to_standard_material_with(mat, texture_handle, MaterialModel::Legacy)
+}
+
+/// [`o3d_material_to_standard_material`] under the OMSI-to-PBR mapping `model` (M-0122).
+#[must_use]
+pub fn o3d_material_to_standard_material_with(
+    mat: &O3dMaterialRecord,
+    texture_handle: Option<Handle<Image>>,
+    model: MaterialModel,
+) -> StandardMaterial {
     let [r, g, b, a] = mat.diffuse;
     let a = effective_diffuse_alpha(a);
     let base_color = Color::srgba(
@@ -73,7 +85,8 @@ pub fn o3d_material_to_standard_material(
     let [er, eg, eb] = mat.emissive;
     let emissive = LinearRgba::new(er.max(0.0), eg.max(0.0), eb.max(0.0), 1.0);
 
-    let perceptual_roughness = specular_power_to_roughness(mat.power);
+    let (perceptual_roughness, reflectance) =
+        map_roughness_reflectance(model, mat.power, mat.specular);
 
     // Within 0.01 of opaque is opaque, as `effective_diffuse_alpha` reads within 0.01 of zero.
     // A blended mesh writes no depth, so a 0.99 roof let the seats and the framing behind it show.
@@ -89,7 +102,7 @@ pub fn o3d_material_to_standard_material(
         base_color_texture: texture_handle,
         emissive,
         perceptual_roughness,
-        reflectance: specular_to_reflectance(mat.specular),
+        reflectance,
         metallic: 0.0,
         alpha_mode,
         ..Default::default()

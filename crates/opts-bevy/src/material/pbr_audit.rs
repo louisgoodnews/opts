@@ -40,3 +40,32 @@ pub fn audited_roughness(power: f32, spec_luma: f32) -> f32 {
 pub fn audited_reflectance(spec_luma: f32) -> f32 {
     (spec_luma / 0.5).clamp(0.0, 1.0) * 0.5
 }
+
+/// Which OMSI-to-PBR mapping a material conversion uses.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum MaterialModel {
+    /// The mapping before M-0122: roughness from the power alone, reflectance from the halved luma.
+    #[default]
+    Legacy,
+    /// The audited mapping of this module.
+    Audited,
+}
+
+/// The perceptual roughness and reflectance of an OMSI material under `model`.
+#[must_use]
+pub fn map_roughness_reflectance(
+    model: MaterialModel,
+    power: f32,
+    specular: [f32; 3],
+) -> (f32, f32) {
+    match model {
+        MaterialModel::Legacy => (
+            super::specular_power_to_roughness(power),
+            super::specular_to_reflectance(specular),
+        ),
+        MaterialModel::Audited => {
+            let luma = specular_luma(specular);
+            (audited_roughness(power, luma), audited_reflectance(luma))
+        }
+    }
+}

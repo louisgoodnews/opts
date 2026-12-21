@@ -63,3 +63,31 @@ fn smoothstep_is_clamped_and_hits_both_ends() {
     assert_eq!(smoothstep(0.0, 1.0, 5.0), 1.0);
     assert!((smoothstep(0.0, 1.0, 0.5) - 0.5).abs() < 1e-6);
 }
+
+#[test]
+fn the_default_model_is_the_legacy_mapping() {
+    assert_eq!(MaterialModel::default(), MaterialModel::Legacy);
+}
+
+#[test]
+fn the_legacy_model_reproduces_the_previous_mapping_exactly() {
+    for power in [0.0, 5.0, 50.0, 500.0] {
+        for specular in [[0.0; 3], [0.2; 3], [1.0; 3], [0.5, 0.3, 0.1]] {
+            assert_eq!(
+                map_roughness_reflectance(MaterialModel::Legacy, power, specular),
+                (
+                    specular_power_to_roughness(power),
+                    specular_to_reflectance(specular)
+                ),
+            );
+        }
+    }
+}
+
+#[test]
+fn the_audited_model_makes_a_black_specular_matte_while_legacy_keeps_it_glossy() {
+    let (audited_r, audited_f) = map_roughness_reflectance(MaterialModel::Audited, 500.0, [0.0; 3]);
+    assert_eq!((audited_r, audited_f), (1.0, 0.0));
+    let (legacy_r, _) = map_roughness_reflectance(MaterialModel::Legacy, 500.0, [0.0; 3]);
+    assert!(legacy_r < 0.5);
+}
