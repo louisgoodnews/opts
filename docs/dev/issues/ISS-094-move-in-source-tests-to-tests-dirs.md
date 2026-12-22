@@ -5,7 +5,7 @@
 | **Issue** | ISS-094 (owner decision, 2026-11-26) |
 | **Severity** | major (budget accounting; the split counts depend on it) |
 | **Milestone** | none; owned by ISS-093 (code audit, restructuring and monitoring) |
-| **Status** | owner decisions 2026-12-21: move all test modules into tests/ directories, including the 362 sibling tests.rs files, one crate at a time; widen private items to pub(crate) where a test needs them, and list every widening in the issue before merging. |
+| **Status** | owner decisions 2026-12-21 and 2026-12-22: move all test modules into tests/ directories, including the 362 sibling tests.rs files (2026-12-22: the issue's count is the target; the planning count of 355 is not used), one crate at a time; where a moved test needs a private item, make it `pub` and hide it from the rustdoc (widening route A, owner decision 2026-12-22), and list every widening in the issue before merging. |
 
 ## Problem
 
