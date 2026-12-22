@@ -39,3 +39,5 @@ the limit. In `opts-traffic`, 2,394 of 6,103 counted lines are tests (see the cr
 - Every moved test still exists, unedited.
 
 **Batch B1 (2026-12-22, `agent/iss094-batch1`):** `opts-wav` moved: `src/tests.rs` to `tests/decode.rs`, six tests pass (`cargo test -p opts-wav`); 0 widenings needed.
+
+**Skipped gate (batch B1, merged 2026-12-22 on the opts-wav result):** the full workspace gate (`cargo test --workspace --all-features --no-fail-fast`) did not complete. Three fresh-environment attempts ran out of disk during the build (about 69 GB needed). The owner approved the merge on the opts-wav result. Run by hand: `cargo test -p opts-wav` passed 6 of 6, exit 0 (2026-12-22). Still to run: the full workspace gate before the next batch merges.
