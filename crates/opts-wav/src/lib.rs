@@ -141,5 +141,3 @@ pub fn decode(bytes: &[u8]) -> Result<Wav, WavError> {
     })
 }
 
-#[cfg(test)]
-mod tests;

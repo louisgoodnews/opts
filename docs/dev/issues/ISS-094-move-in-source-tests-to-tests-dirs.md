@@ -37,3 +37,5 @@ the limit. In `opts-traffic`, 2,394 of 6,103 counted lines are tests (see the cr
 - The structure audit's `code` column no longer includes test code in any crate.
 - Each crate's budget is at its measured size, and no budget was raised.
 - Every moved test still exists, unedited.
+
+**Batch B1 (2026-12-22, `agent/iss094-batch1`):** `opts-wav` moved: `src/tests.rs` to `tests/decode.rs`, six tests pass (`cargo test -p opts-wav`); 0 widenings needed.
