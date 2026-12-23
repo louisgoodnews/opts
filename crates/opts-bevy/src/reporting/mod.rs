@@ -20,12 +20,12 @@ pub mod trigger;
 use bevy::prelude::*;
 
 pub use format::{format_report, ReportMeta};
-pub use state::{ReportsDir, SaveTask};
 pub use save::{ensure_reports_dir, reports_dir, save_report, SavedReport};
 pub use state::{
     not_modal_active, MenuModalActive, ModalActive, ReportContext, ReportModalData,
     ReportModalState,
 };
+pub use state::{ReportsDir, SaveTask};
 pub use trigger::request_report;
 
 /// Registers the reporting feature.

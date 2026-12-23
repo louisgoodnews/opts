@@ -26,7 +26,11 @@ fn app() -> (App, u16, Arc<AtomicUsize>) {
         token: Some(TEST_TOKEN.to_string()),
         ..ControlConfig::default()
     }));
-    opts_game::control_widgets::register(&mut app.world_mut().resource_mut::<opts_bevy::control::state::ControlRegistry>());
+    opts_game::control_widgets::register(
+        &mut app
+            .world_mut()
+            .resource_mut::<opts_bevy::control::state::ControlRegistry>(),
+    );
     let clicks = Arc::new(AtomicUsize::new(0));
     let c = clicks.clone();
     let (start, quit, load) = {
