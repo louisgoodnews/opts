@@ -140,6 +140,32 @@ class CrossTools(unittest.TestCase):
         self.assertEqual({k for k in keys if "x86_64_pc_windows_msvc" not in k}, {"PKG_CONFIG_ALLOW_CROSS"})
 
 
+class OtherOsWithoutTools(unittest.TestCase):
+    """The real module 65-other-os.py with an empty PATH (no cargo, no rustup): a system named with
+    `--os` fails the module, without `--os` the module still skips (ISS-198)."""
+
+    def run_module(self, asked):
+        with tempfile.TemporaryDirectory(dir=_SCRATCH) as tmp:
+            env = {**os.environ, "PATH": tmp}
+            env.pop("CI_OS_TARGETS", None)
+            if asked:
+                env["CI_OS_TARGETS"] = asked
+            done = subprocess.run([sys.executable, str(CHECKS / "65-other-os.py")], env=env, cwd=tmp,
+                                  capture_output=True, encoding="utf-8", errors="replace", check=False)
+        return done.returncode, done.stdout + done.stderr
+
+    def test_a_named_system_fails_when_cargo_is_missing(self):
+        code, out = self.run_module("x86_64-pc-windows-msvc")
+        self.assertEqual(code, 1, out)
+        self.assertIn("cargo is not installed. Install: https://rustup.rs", out)
+        self.assertIn("RESULT fail:", out)
+
+    def test_without_os_the_module_still_skips(self):
+        code, out = self.run_module(None)
+        self.assertEqual(code, 77, out)
+        self.assertIn("cargo is not installed", out)
+
+
 class RealModules(unittest.TestCase):
     def test_every_module_has_its_header_and_a_readme_row(self):
         readme = (CHECKS.parent / "README.md").read_text(encoding="utf-8")

@@ -21,10 +21,10 @@ The scripts of item 3 are the owner's Linux tools and are not ported. They stop 
 
 ## Acceptance
 
-- [ ] `65-other-os.py` fails when `--os` names a system and `cargo` or `rustup` is missing; without `--os` (`--all`, `--only other-os`) it still skips. A test in `scripts/test_local_ci.py` covers both and fails on the parent commit.
-- [ ] `scripts/ci/README.md` says which target `--os macos` checks and how to check Intel Macs.
-- [ ] Every script that starts the game with `XDG_*` variables stops on a system other than Linux before it creates a folder or starts a program. A test runs each of them with a faked system name, and fails on the parent commit.
-- [ ] The script headers and `docs/src/architecture/visual-ab.md` say that the scripts need Linux.
+- [x] `65-other-os.py` fails when `--os` names a system and `cargo` or `rustup` is missing; without `--os` (`--all`, `--only other-os`) it still skips. A test in `scripts/test_local_ci.py` covers both and fails on the parent commit.
+- [x] `scripts/ci/README.md` says which target `--os macos` checks and how to check Intel Macs.
+- [x] Every script that starts the game with `XDG_*` variables stops on a system other than Linux before it creates a folder or starts a program. A test runs each of them with a faked system name, and fails on the parent commit.
+- [x] The script headers and `docs/src/architecture/visual-ab.md` say that the scripts need Linux.
 - [ ] `scripts/local-ci.sh` passes on the final commit.
 
 ---

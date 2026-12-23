@@ -14,7 +14,10 @@
 #   DECODER_CACHE (a copy of ~/.cache/opts/descramble's parent), HOUR (12), WARM (20), SETTLE (4),
 #   SAMPLE (10), PORT, POSES (lines "name forward_m right_m up_m yaw_offset_deg pitch_deg").
 # Results: $OUT/result.json (one object), $OUT/<pose>.png, $OUT/game.log.
+# Needs Linux: the game reads its folders from XDG_* on Linux only (see require-linux.sh).
 set -euo pipefail
+# shellcheck source=require-linux.sh
+source "$(dirname "${BASH_SOURCE[0]}")/require-linux.sh"
 label=$1; mode=$2; map=$3; entry=$4; veh=$5
 OMSI=${OMSI:-"/home/louisgoodnews/nvme2n1/steamapps/common/OMSI 2"}
 BIN=${OPTS_BIN:-target/release/opts-game}

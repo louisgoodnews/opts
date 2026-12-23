@@ -15,7 +15,8 @@ Environment: OMSI (install), OPTS_BIN (target/release/opts-game), OUT (default
 of the `opts/descramble` cache; XDG_CACHE_HOME of the game), PORT (44261), EXTRA_ENV (k=v,k=v),
 EXTRA_ARGS (extra game arguments). The game runs with throw-away XDG config/data directories, no
 traffic, no pedestrians, the simulation paused and hot reload off, so the only moving thing is the
-camera, the observer of the streamer. A 'leg' flies `--leg-s` seconds at `--speed` m/s in the chosen
+camera, the observer of the streamer. Needs Linux (the game reads XDG_* on Linux only); `analyse`
+runs everywhere. A 'leg' flies `--leg-s` seconds at `--speed` m/s in the chosen
 direction, the next leg flies back (second visit: caches warm). Results: <OUT>/trace.jsonl,
 <OUT>/summary.json, <OUT>/game.log.
 """
@@ -23,6 +24,7 @@ import argparse
 import json
 import math
 import os
+import platform
 import re
 import shutil
 import socket
@@ -36,6 +38,16 @@ from pathlib import Path
 
 HOME = Path.home()
 DEFAULT_OMSI = "/home/louisgoodnews/nvme2n1/steamapps/common/OMSI 2"
+
+
+def require_linux():
+    """Stops with exit code 2 unless the system is Linux: the game reads XDG_* on Linux only, so
+    elsewhere it would use the user's own settings and caches (ISS-198). Nothing is started."""
+    system = platform.system()
+    if system != "Linux":
+        print(f"{Path(sys.argv[0]).name} needs Linux: the game ignores the XDG_* folders on {system} "
+              "and would use the user's own settings and caches. Nothing was started.", file=sys.stderr)
+        sys.exit(2)
 
 
 class Client:
@@ -148,6 +160,7 @@ def analyse(path, phases=None, top=12, frame_bounds=None):
 
 
 def run(a):
+    require_linux()
     omsi = os.environ.get("OMSI", DEFAULT_OMSI)
     binp = os.environ.get("OPTS_BIN", "target/release/opts-game")
     port = int(os.environ.get("PORT", "44261"))
