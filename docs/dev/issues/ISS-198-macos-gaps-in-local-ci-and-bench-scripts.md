@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none; follow-up of the modular local CI (pull request 32, `66aa8b91`) |
-| **Status** | in progress on `agent/macos-ci-gaps` |
+| **Status** | done 2026-12-23: `0d849987`, merged as `4863f23c` (pull request 33) |
 | **Area** | `scripts/ci/` (other-os check), scripts that start the game with `XDG_*` variables |
 
 ## Summary
@@ -25,7 +25,7 @@ The scripts of item 3 are the owner's Linux tools and are not ported. They stop 
 - [x] `scripts/ci/README.md` says which target `--os macos` checks and how to check Intel Macs.
 - [x] Every script that starts the game with `XDG_*` variables stops on a system other than Linux before it creates a folder or starts a program. A test runs each of them with a faked system name, and fails on the parent commit.
 - [x] The script headers and `docs/src/architecture/visual-ab.md` say that the scripts need Linux.
-- [ ] `scripts/local-ci.sh` passes on the final commit.
+- [x] `scripts/local-ci.sh` passes on the final commit: `0d849987`, 13 modules passed, none skipped.
 
 ---
 
