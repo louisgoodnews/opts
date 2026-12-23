@@ -5,7 +5,7 @@
 | **Issue** | ISS-045. Research item RG-04 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0166](../../src/roadmap/phase-18/M-0166.md) TrackIR Head Tracking (proposed 2026-11-22) |
-| **Status** | owner decision 2026-11-22: in scope, milestone M-0166 (not approved to start) |
+| **Status** | owner decision 2026-11-22: in scope, milestone M-0166 (not approved to start); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -27,3 +27,13 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Nothing f
 
 - The owner's yes or no is recorded in the parity matrix row for TrackIR.
 - If yes, a proposed milestone exists in the roadmap and ISS-049 is linked to it.
+
+## Research (2026-12-23)
+
+Desk research note: [TrackIR, opentrack UDP and head-tracking state](../research/iss045-049-input-devices-2026-12-23.md).
+
+- Answered: the only route covering Linux, Windows and macOS on the OPTS side is a UDP receiver fed by opentrack (§2.3). The TrackIR SDK is Windows-only in practice (§2.1).
+- Answered: the head-tracking code already exists (`crates/opts-bevy/src/head_track/`, cockpit camera, settings `controls.head_tracking`). The backend is a no-op, so no pose ever arrives (§9).
+- Open for the owner: whether a native TrackIR backend is wanted besides the UDP receiver (the feature itself is in scope since 2026-11-22). The SDK terms were not retrieved (§8).
+- Open for the researcher: the opentrack UDP packet layout. It is only a snippet, not confirmed (§2.2).
+- Open for licence review: opentrack's licence. Its README says ISC; the licence files were not read (§2.2).

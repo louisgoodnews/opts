@@ -6,7 +6,7 @@
 | **Severity** | feature (proposed; no defect) |
 | **Milestone** | [M-0181](../../src/roadmap/phase-14/M-0181.md), Phase 14 (assigned 2026-12-08 by the project lead's request) |
 | **Depends on** | [M-0051 Editor Mode](../../src/roadmap/phase-6/M-0051.md) (Specified, not started): the editor must exist before a builder tool can live in it. Related: [M-0137](../../src/roadmap/phase-14/M-0137.md) (in-game visual mesh editor, proposed) |
-| **Status** | proposed 2026-12-08; blocked until the editor is implemented; nothing started |
+| **Status** | proposed 2026-12-08; blocked until the editor is implemented; nothing started; desk research 2026-12-23, see Research below |
 
 ## Request
 
@@ -33,3 +33,14 @@ The project lead asked for a builder tool inside the editor that generates map c
 2. Each generator is deterministic for a seed.
 3. The asset library has a documented format and at least one asset per category.
 4. The builder places generated content in a map in the editor, and the result loads in the game.
+
+## Research (2026-12-23)
+
+Desk research note: [iss145-procedural-builder-2026-12-23](../research/iss145-procedural-builder-2026-12-23.md).
+
+- Native model (Q1): only objects and the project manifest exist. Splines, terrain, attachments, rules and light maps are not in `opts-model`; vegetation fits `NativeObject` now, streets and rails need the spline record first (section 2).
+- Methods (Q2): OpenDRIVE spiral and cubic lane width for streets; CGA shape and split grammar for houses; Bridson Poisson-disk for vegetation; straight skeleton for roofs; WFC not needed for v1 (section 3). Rail numeric limits are not verified: the EBO §6 snippets conflict, and the official texts were not reachable (section 3.2).
+- Determinism (Q3): the project already has SplitMix64 (`opts-traffic-density/src/rng.rs`). `rand` is transitive only, and its docs say `StdRng` and `SmallRng` are not portable. Proposed: reuse SplitMix64 with a golden test (section 4).
+- Regeneration (Q4): UUID v7 for new splines (decision 0063) is time-ordered, so a rerun would mint new IDs. Proposed: stable keyed IDs for generated elements plus an override layer. Houdini's docs were not retrieved (section 5).
+- Assets (Q5): Poly Haven, ambientCG and Kenney state CC0 on their pages (snippets); OSM data is ODbL. Whether OSM-derived roads are an adapted database is a legal question for the owner (section 6).
+- Still open for the owner: the native spline segment layout, the mesh format, terrain height, and the ID rule for generated splines. Proposed generator order: vegetation, houses, streets, walkways, rails (section 7).

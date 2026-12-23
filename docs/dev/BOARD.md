@@ -194,7 +194,9 @@ _2026-12-14: nothing is blocked. Earlier "see Blocked" mentions (M-0115, M-0124)
 
 _Work that is planned but not yet ready — dependencies unmet, scope unclear, or lower priority than Ready items._
 
-- [~] 🟡 **Modular local CI: `scripts/local-ci.sh` runs the modules in `scripts/ci/checks/`** (no milestone; continues the closed CI work) — owner request 2026-12-23, `agent/local-ci`: runner, modules, logs, `scripts/test_local_ci.py`, rules in CLAUDE.md and CONTRIBUTING.md. Remaining: a full run on this branch; `local-ci.ps1` still has the older checks.
+- [~] 🟡 **Modular local CI: `scripts/local-ci.sh` runs the modules in `scripts/ci/checks/`** (no milestone; continues the closed CI work) — owner request 2026-12-23, `agent/local-ci`: runner, modules, logs, `scripts/test_local_ci.py`, rules in CLAUDE.md and CONTRIBUTING.md. Full run on `198ca05e` passed. Remaining: `local-ci.ps1` still has the older checks.
+
+- [ ] 🟡 **Desk research of 2026-12-23: act on 14 notes covering 38 issues** (no milestone) — each issue has a "Research (2026-12-23)" section that links its note `docs/dev/research/iss*-2026-12-23.md`. Research only: no build, test or game run. Remaining: owner decisions on the proposals, and the stale lines each note lists under "Follow-ups for other files"; not Ready.
 
 - [ ] 🟠 **ISS-194: Tempomat: hold the current speed on `t`** (no milestone) — owner story 2026-12-21; open questions and draft acceptance in the issue; not Ready.
 

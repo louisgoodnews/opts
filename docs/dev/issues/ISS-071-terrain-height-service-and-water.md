@@ -5,7 +5,7 @@
 | **Issue** | ISS-071 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; floating objects are visible) |
 | **Milestone** | [M-0025](../../src/roadmap/phase-4/M-0025.md) Terrain Heightmap and Water Surface |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit) |
+| **Status** | open, reported 2026-11-26 (Phase 4 status audit); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -42,3 +42,12 @@ The terrain mesh, carve, layered ground and water with depth tint work. Four thi
   from both paths before the change is removed.
 - A tile border shows no normal seam in a recorded screenshot.
 - The Rheinhausen object is fixed or closed with evidence in M-0025.
+
+## Research (2026-12-23)
+
+Desk research note: [ISS-070 and ISS-071: height service, normals, water, tile streaming threads (2026-12-23)](../research/iss070-071-terrain-streaming-2026-12-23.md).
+
+- Answered: the game already reads its heights through `GroundIndex`, which holds a `GroundElevationQuery` (§2.1). The two-source claim is stale. Proposed single service: `GroundIndex::height_at`; the per-tile terrain clone remains (§2.3).
+- Answered: normals are stitched at tile borders (`border_normals.rs:41-57`); the transient seam depends on build order, the final state does not (§3.3). Visibility is still unseen.
+- Answered: waves exist (`water/waves.rs`, since `d5b24fbf`). Vertex displacement at a 5 to 6.5 m grid is under-sampled; proposed: fragment-shader waves, or flat by decision (§4.3). Owner decides.
+- Open: the Rheinhausen object is not reproduced; the entry point "Juliansberg" and a camera position are needed (§5.3). A possible cause (absolute-height crossings) is an inference, not verified.

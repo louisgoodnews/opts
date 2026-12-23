@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0195](../../src/roadmap/phase-20/M-0195.md) (phase 20) |
-| **Status** | approved: research spike first, against C1 (owner, 2026-12-11) |
+| **Status** | approved: research spike first, against C1 (owner, 2026-12-11); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N8 |
 
 ## Summary
@@ -19,3 +19,12 @@ N8 decided 2026-12-11: research spike first, measured against the lane index of 
 
 - Outputs agree to 1e-9 m; falsified if speed-up is below 3×.
 - Memory per lane measured on the three maps.
+
+## Research (2026-12-23)
+
+Desk research note: [iss162-178-sim-data-structures-2026-12-23](../research/iss162-178-sim-data-structures-2026-12-23.md).
+
+- Answered: `point_at` is closed form on one line or arc; `s` is already arc length; no cumulative table exists (section 4.1).
+- Stale premises: `blocked_by_obstacle` is spawn-only (`spawn.rs:26`); `gaps.rs:38` is a binary search now (section 4.2).
+- Accuracy: a 1 m table on arcs has chord error about h²/(8R), so the 1e-9 m criterion cannot hold. Proposed no-go for the table; go (small) to cache per-lane sample lists (section 4.4, 4.5).
+- Open for measurement: obstacle-pass split (sample build vs O(obstacles × lanes) scan); bench `traffic_obstacle_pass` in `traffic_step.rs`.

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0188](../../src/roadmap/phase-20/M-0188.md) (phase 20) |
-| **Status** | approved 2026-12-11, not started (triage 2026-12-21): `is_known` is still a linear scan (`map_stream/coordinator.rs:77-81`). No owner decision needed. Game run: cold and warm timings of the three reference maps. |
+| **Status** | approved 2026-12-11, not started (triage 2026-12-21): `is_known` is still a linear scan (`map_stream/coordinator.rs:77-81`). No owner decision needed. Game run: cold and warm timings of the three reference maps.; desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 6; §7.2 item 3 |
 
 ## Summary
@@ -20,3 +20,12 @@ R6 approved: go ahead: key set for the queue lookup, in-flight prefetch limit fr
 - Coordinator bench at 100, 1,000, 5,000 queued tiles shows no quadratic growth.
 - In-flight limit from logical core count (`opts-hardware`), recorded.
 - Cold and warm times of the three reference maps recorded (Q7).
+
+## Research (2026-12-23)
+
+Desk research note: [spawn cost and tile coordinator, 2026-12-23](../research/iss157-161-170-spawn-cost-2026-12-23.md).
+
+- Answered: the linear scan is real, but the game keeps the coordinator at no more than two keys per frame (`streaming.rs:24-30`), so it is quadratic only for a direct caller such as the existing bench (§5.1-§5.2).
+- Answered: FIFO order must be kept by any key set; `cancel` and `retain` must update it too (§5.3).
+- Answered: `PREFETCH_IN_FLIGHT` is a constant 2, not a core count; `opts-hardware` exposes `logical_cores`, but `opts-world-load` does not depend on it (§5.4-§5.5).
+- Open for the owner: the bench run, and cold and warm timings of the three maps (§5.6).

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0188](../../src/roadmap/phase-20/M-0188.md) (phase 20) |
-| **Status** | approved: research spike first (owner, 2026-12-11) |
+| **Status** | approved: research spike first (owner, 2026-12-11); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N5; §6 C2 |
 
 ## Summary
@@ -19,3 +19,12 @@ N5 decided 2026-12-11: research spike first (measure the gain before any sidecar
 
 - Falsified if not at least 2× faster for used records, or if building the index costs more than it saves in the first run.
 - Safe variant (reused buffer) first; mmap needs Q3.
+
+## Research (2026-12-23)
+
+Full note: [iss163-175 file read and derived store](../research/iss163-175-file-read-and-derived-store-2026-12-23.md).
+
+- Answered: OMSI tile records cannot be skipped by offset. Record length depends on count fields and on `[version]`, and some records bind to earlier ones (note §7, from `docs/src/formats/map/tiles.md` and the parser).
+- A loaded tile spawns every object (`tile_build/steps/objects.rs:15-40`), so there are no unused records to skip at tile level.
+- Proposed: no-go for the offset sidecar as specified. Measure the allocation cost of the tile scanner first (note §8).
+- Still open for the owner: the allocation count and the scanner timing on one tile, using the procedure in note §8.

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none; moved from [M-0159](../../src/roadmap/phase-16/M-0159.md), which closed 2026-12-21 by owner request |
-| **Status** | open. Not Ready: three open questions below need an owner decision (rule 2). |
+| **Status** | open. Not Ready: three open questions below need an owner decision (rule 2).; desk research 2026-12-23, see Research below |
 | **Area** | `opts-game` passenger greetings (`passengers/greeting.rs`, `passengers/feed.rs`); audio playback |
 | **Decisions** | [0020](../../decisions/0020-m0159-voices-runtime-reference.md), [0029](../../decisions/0029-m0159-voice-rule.md) |
 
@@ -32,3 +32,13 @@ Not yet testable. Once question 1 is decided, write the criteria: the greeting p
 ---
 
 *Source: M-0159 triage, 2026-12-21.*
+
+## Research (2026-12-23)
+
+Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retarder](../research/iss073-196-sound-events-2026-12-23.md).
+
+- The greeting is non-spatial today (`passengers/greeting.rs:44-46`, no `.spatial` and no `Transform`).
+- Smallest change (section 6.4): pass `PassengerRig::door_world(entry, frames)` (`passengers/rig/doors.rs:56`) into the greeter, add `.spatial(Distance::new(1, 41))` and a `Transform`. Keep the `1/max` Bevy scale (`opts-audio/src/engine.rs:95`).
+- Engine: Bevy 0.20.0 with rodio 0.22.2 (`Cargo.lock:642`, `:7243`). Bevy's public source says spatial audio is stereo panning only; rodio applies `min(1, 1/d²)` per ear (section 6.3).
+- Distance rule and tests proposed (section 6.6): reference 1 m, inverse-distance fall-off, 41 m max. Speech level at 1 m is only snippet-level (section 6.5), so the calibration is open.
+- Still open for the owner: the meaning of "distance" in acceptance 2, the voice-file licence, and the game run (G5, G6), which was not done here.

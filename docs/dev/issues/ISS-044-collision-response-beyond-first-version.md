@@ -5,7 +5,7 @@
 | **Issue** | ISS-044. Research item RG-03 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0171](../../src/roadmap/phase-18/M-0171.md) Collision Response: Passengers, Police and Ambulance (proposed 2026-11-22) |
-| **Status** | milestone M-0171 proposed (owner decision 2026-11-22: a new milestone for collisions with extra behaviour, not an extension of the current collision work) |
+| **Status** | milestone M-0171 proposed (owner decision 2026-11-22: a new milestone for collisions with extra behaviour, not an extension of the current collision work); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -33,3 +33,13 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Any respo
 
 - The collisions page's "Not yet" list has each item marked either in scope with a milestone, or out of scope with a reason.
 - If the chain push is in scope, a test shows the push spreads along the chain and fails when the spread is removed.
+
+## Research (2026-12-23)
+
+Research note: [collisions, emergency vehicles and passenger thresholds (ISS-044, ISS-054)](../research/iss044-054-collisions-emergency-2026-12-23.md).
+
+- Answered: the chain push is built (`push_part`, `crates/opts-world-load/src/collision/player/chain.rs:12`) and the AI already brakes for the player's boxes as phantom agents (`crates/opts-traffic/src/obstacles.rs:84`); the page's "Not yet" and item 4 are stale (section 4).
+- Answered: each "Not yet" entry has a proposed scope. In scope: contact events and `coll_energy` (first step), a test for the chain push, and protected collision meshes (count first). Out of scope: sound, pedestrians, `[crashmode_pole]`, per-wheel blocking, trees as ghosts (section 4).
+- Answered: a push on trailer k turns it about its hitch up to its joint limit and passes the rest forward to the head, which is translated only (section 4.8). No test covers it yet.
+- Open for the owner: whether the head should yaw from a push on a trailer, and whether the collision energy event goes into M-0171 or the audio milestone.
+- Open for a run: the test in section 4.8 has not been written or run (no build here).

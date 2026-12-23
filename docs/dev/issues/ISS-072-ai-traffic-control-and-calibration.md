@@ -5,7 +5,7 @@
 | **Issue** | ISS-072 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0049](../../src/roadmap/phase-4/M-0049.md) AI Road Traffic (depth in [M-0111](../../src/roadmap/phase-11/M-0111.md)) |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit) |
+| **Status** | open, reported 2026-11-26 (Phase 4 status audit); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -38,3 +38,13 @@ scheduled AI are done. Four things in M-0049 stay open:
 - Each listed method has a test in the control table and a line in the docs.
 - The corpus count of `[splinehelper]` arms handled is in M-0049.
 - Q-AI04 has a recorded answer.
+
+## Research (2026-12-23)
+
+Full note: [ISS-072 and ISS-078 AI traffic research](../research/iss072-078-ai-traffic-2026-12-23.md).
+
+- Item 1 (control methods): neither M-0049 nor control-protocol.md names a missing method; only dump and set_density are named, both built. Proposed: one read-only `traffic.density` (note section 2).
+- Item 2 (`[splinehelper]`): these are junction arms, spline profiles inside `.sco` objects, not AI scripts. They are parsed but not turned into lanes. No corpus count of arms exists (note section 3).
+- Item 3 (legacy `[ailist]`): the parser reads it (`lists.rs:68-71`), so "still skipped" is stale. Proposed: close as read (note section 4).
+- Item 4 (Q-AI04): the spawn count is the baseline setting, capped at 25 m per vehicle. The L0 = 80 m formula only feeds a trace line, so L0 calibration does not change counts. Literature check against Wikipedia traffic-flow bands is in section 5.
+- Still open for the owner: OMSI measurement (protocol A9), an installation scan for `[ailist]` and `[splinehelper]`, and the hourly-profile check (no source reached).

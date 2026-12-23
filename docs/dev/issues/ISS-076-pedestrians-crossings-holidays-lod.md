@@ -5,7 +5,7 @@
 | **Issue** | ISS-076 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0050](../../src/roadmap/phase-4/M-0050.md) Pedestrians |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit) |
+| **Status** | open, reported 2026-11-26 (Phase 4 status audit); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -31,3 +31,14 @@ holidays, a reaction between walkers, separation, and LOD.
 
 - Walkers wait at a signal-controlled crossing in a recorded game run.
 - Holidays and LOD are either built with a test or recorded as decided.
+
+## Research (2026-12-23)
+
+Full note: [ISS-076 pedestrians research](../research/iss076-pedestrians-2026-12-23.md).
+
+- Built since 2026-11-27 (§2): crossing registration and holds, separation as a same-lane speed-follow rule, frozen walkers beyond 60 m, holiday calendar read. The issue's "Next" 1 is done in code. Still missing: a game-run check, yielding of AI traffic to walkers, and crossings on splines (no light program).
+- Signal link (§3): footpath `[path]` with `[use_traffic_light]` shares the light key with road lanes. A walker rule is proposed (§3.4): hold on red and yellow before entry; the stop-line end is open until OMSI's path direction is read.
+- Literature (§4): RiLSA 1.2 m/s and MUTCD 3.5 ft/s are confirmed only from secondary snippets; OPTS adult walkers average about 1.4 m/s. StVO §26 from snippets. No pedestrian critical gap found.
+- Holidays (§6): decision 0015 covers the timetable, not walkers. Walkers read the holiday kind, but the map's passenger curve has no day field, so holidays change nothing.
+- LOD (§7): frozen pose skips only the gait; no measurement exists. Procedure proposed; the owner runs it.
+- Open for the owner: a game run that shows a walker holding at red, and the LOD measurement.

@@ -5,7 +5,7 @@
 | **Issue** | ISS-047. Research item RG-06 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | major (planning) |
 | **Milestone** | [M-0167](../../src/roadmap/phase-18/M-0167.md) Career and Progression (proposed 2026-11-22; owner confirmation of its scope still to come) |
-| **Status** | owner decision 2026-11-22: in scope, milestone M-0167 (not approved to start) |
+| **Status** | owner decision 2026-11-22: in scope, milestone M-0167 (not approved to start); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -32,3 +32,13 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md), section 6 
 
 - The owner's decision is recorded in the vision.
 - If yes, a proposed milestone exists, with a first-slice scope and a link to M-0156.
+
+
+## Research (2026-12-23)
+
+[Gameplay scope note, 2026-12-23](../research/iss046-050-gameplay-scope-2026-12-23.md)
+
+- Answered: the state a first slice needs and the code that is already on `master` (`crates/opts-game/src/career.rs` and its save section, active in the game with placeholder values, no integration test). Section 3.1.
+- Answered: what the session save stores; `career` is not in session-save.md section 4. Section 3.2.
+- Answered: the money relation to M-0156. Two money fields exist; the desk ledger is built on base. Proposed single model fed from the desk. Section 3.3.
+- Still open for the owner: confirm M-0167 scope, and define costs and fare. Section 3.4 is a proposed first slice.

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0192](../../src/roadmap/phase-20/M-0192.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner (not started) |
+| **Status** | approved 2026-12-11 by the owner (not started); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 9; §4 items 7, 8 |
 
 ## Summary
@@ -20,3 +20,13 @@ R9 approved for measurement only: measure the parser and cold-load gain first. N
 - Parser benches and cold load of three maps before and after.
 - Proceed only if the margin set by the owner is met.
 - Safe reader first; `unsafe` only after Q3 and ADR 0071.
+
+## Research (2026-12-23)
+
+Full note: [iss163-175 file read and derived store](../research/iss163-175-file-read-and-derived-store-2026-12-23.md).
+
+- Premise: `opts-omsi-reader/src/read.rs:32` is not on the map path (no production caller). The map tile read is `map_stream/parse.rs:28` on the pool. O3D, texture, terrain and the tile fallback reads run on the frame thread and were not in this issue (note §2.1).
+- Safe copy removals identified, none needing `unsafe` (note §2.2, C2 to C11). Their cost is not measured.
+- mmap: memmap2 says modification of the file is undefined behaviour and truncation gives SIGBUS (note §6). Proposed: no-go for mmap.
+- Proposed: measure first (read plus copy share of cold load, threshold 10 % proposed for the owner; note §8).
+- ADR 0071 is the replay format, not the unsafe exception (ISS-182 is wrong on this).

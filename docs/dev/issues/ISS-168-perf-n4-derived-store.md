@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) (phase 20) |
-| **Status** | adopt (owner, changed 2026-12-11) |
+| **Status** | adopt (owner, changed 2026-12-11); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N4; §6 C3 |
 
 ## Summary
@@ -19,3 +19,11 @@ N4 decided 2026-12-11: adopt, prototyped on the instancing meshes first (M-0189,
 
 - Warm at least 2× faster on two of three maps, or falsified.
 - Invalidation when the generator changes is tested.
+
+## Research (2026-12-23)
+
+Full note: [iss163-175 file read and derived store](../research/iss163-175-file-read-and-derived-store-2026-12-23.md).
+
+- Answered: key composition (kind, generator version with dependency fingerprint, input hashes, options, platform), invalidation, writers, corruption, eviction (note §4.2 to §4.3). Proposed for sign-off.
+- Public prior art with the read mode of each source (Bazel, Unreal DDC, Bevy processor): note §4.4. Most sources were search snippets only.
+- Still open: which product is worth the store first (the cold-cost split is not measured; R36 H1 is open), and whether the two other maps show the same split.
