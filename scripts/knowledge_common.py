@@ -10,6 +10,11 @@ import re
 HUB = os.path.join("docs", "knowledge")
 
 
+def rel_path(path: str, root: str) -> str:
+    """The path below `root` with `/`, also on Windows: as the documents and git write it."""
+    return os.path.relpath(path, root).replace(os.sep, "/")
+
+
 def read(path):
     with open(path, encoding="utf-8", errors="replace") as fh:
         return fh.read()

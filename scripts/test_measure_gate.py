@@ -113,8 +113,8 @@ class Gate(unittest.TestCase):
 
     def test_a_system_without_load_average_is_not_called_idle(self) -> None:
         err = io.StringIO()
-        with mock.patch("os.getloadavg", create=True), contextlib.redirect_stderr(err):
-            del os.getloadavg
+        with mock.patch.dict(os.__dict__), contextlib.redirect_stderr(err):
+            os.__dict__.pop("getloadavg", None)
             self.assertEqual(mg.main([]), mg.EXIT_UNKNOWN)
         self.assertIn("no load average", err.getvalue())
 
