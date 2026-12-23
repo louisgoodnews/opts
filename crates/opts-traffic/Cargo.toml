@@ -24,4 +24,3 @@ opts-traffic-lanes = { workspace = true }
 glam = { workspace = true }
 
 # Error handling & logging
-thiserror = { workspace = true }

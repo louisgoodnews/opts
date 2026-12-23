@@ -1,0 +1,4 @@
+# False alarms of the secrets check (scripts/ci/checks/88-secrets.py), one gitleaks fingerprint per
+# line. Say what each one is. Never list a real key here: revoke it instead.
+# Benchmark case names ("o3d_keyed_v7", "building_10k_faces"), not a key (ISS-199).
+5fc294f15998691acd9c96fc7284e54aa468a2df:crates/opts-benchmark/benches/meshes.rs:generic-api-key:193

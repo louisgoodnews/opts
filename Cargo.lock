@@ -5656,7 +5656,6 @@ dependencies = [
  "opts-collision",
  "opts-core",
  "opts-exhaust",
- "opts-fleet-number",
  "opts-game-state",
  "opts-gui",
  "opts-hardware",
@@ -5667,7 +5666,6 @@ dependencies = [
  "opts-load-problem",
  "opts-logging",
  "opts-map-advice",
- "opts-mesh-dir",
  "opts-minimap-zoom-canvas",
  "opts-model",
  "opts-new-game-types",
@@ -5675,9 +5673,7 @@ dependencies = [
  "opts-passenger-spec",
  "opts-pause-report",
  "opts-repaints",
- "opts-road-surf",
  "opts-save-error",
- "opts-scripted-drive",
  "opts-settings-io",
  "opts-shell-calendar",
  "opts-shell-dialog",
@@ -5692,10 +5688,7 @@ dependencies = [
  "opts-traffic",
  "opts-traffic-schedule",
  "opts-vehicle-gears",
- "opts-vehicle-script-texture",
  "opts-world-load",
- "opts-world-session",
- "opts-world-stats",
  "rfd",
  "ron 0.8.1",
  "rusqlite",
@@ -5858,7 +5851,6 @@ name = "opts-mesh-dir"
 version = "0.1.0"
 dependencies = [
  "opts-bevy",
- "opts-core",
  "opts-model",
  "tracing",
 ]
@@ -6327,7 +6319,6 @@ version = "0.1.0"
 dependencies = [
  "opts-bevy-core",
  "opts-spatial-zones-core",
- "serde",
  "serde_json",
  "tracing",
 ]
@@ -6409,7 +6400,6 @@ dependencies = [
  "opts-traffic-weather",
  "opts-types",
  "opts-vehicle-traits",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -7486,9 +7476,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.152"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1741ab7a6cc54a03a89b5d563ed60075c277d9e3cfa73ad0c1f23f23974703c6"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
