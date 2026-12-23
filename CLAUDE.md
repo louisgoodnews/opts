@@ -62,6 +62,8 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   on the commit that is merged. Its logs are in `target/local-ci/`; read the summary and
   name every `SKIP` line in the hand-back, because a skipped module checked nothing.
   `--fast` compiles nothing: use it while working, never as the merge gate.
+  A change to `cfg(windows)`, `cfg(target_os = ...)` or `cfg(unix)` code, or to dependencies,
+  also needs `--os all`: it checks the workspace for Linux, macOS and Windows (nothing is run there).
   *Source:* owner instruction 2026-12-23; modules in [scripts/ci/README.md](scripts/ci/README.md).
 - A check added to `.github/workflows/` also gets a module in `scripts/ci/checks/`, in the same
   change. `scripts/test_local_ci.py` fails when a workflow command has no module.

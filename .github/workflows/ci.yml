@@ -163,6 +163,39 @@ jobs:
       - name: Run tests (hardware probe and core)
         run: cargo test -p opts-hardware -p opts-core
 
+  local-ci:
+    name: Local CI script on ${{ matrix.os }}
+    # Proves that the script itself works on each system; nothing is compiled here.
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+
+    steps:
+      # Full history: the roadmap audit resolves the commit hashes cited by `[x]` lines.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install rustfmt for the pinned toolchain
+        run: rustup component add rustfmt
+
+      - name: Fast checks through the PowerShell launcher
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/local-ci.ps1 --fast
+
+      - name: Fast checks through the shell launcher
+        if: runner.os != 'Windows'
+        run: ./scripts/local-ci.sh --fast
+
   hardware-targets:
     name: Hardware probe cross-target check
     runs-on: ubuntu-latest

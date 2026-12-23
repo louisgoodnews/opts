@@ -101,7 +101,8 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
   ```bash
   ./scripts/local-ci.sh      # Linux / macOS
   ./scripts/local-ci.sh --fast   # checks that compile nothing, about 20 seconds
-  .\scripts\local-ci.ps1     # Windows PowerShell (older, fewer checks)
+  .\scripts\local-ci.ps1     # Windows PowerShell, same options
+  ./scripts/local-ci.sh --os all # also checks the code for Linux, macOS and Windows
   ```
   The modules, options and logs are described in [scripts/ci/README.md](scripts/ci/README.md).
 - **Git pre-commit hook (opt-in):** `scripts/install-hooks.sh` sets `core.hooksPath` to `scripts`. The hook checks the **staged** tree (exported to `target/precommit-tree` when you have unstaged changes, so they cannot hide a broken commit; no `git stash`): formatting, Clippy and Rustdoc with `-D warnings`, the roadmap copies, links, roadmap audit and crate graph. `OPTS_PRECOMMIT_TESTS=1` adds the test suite (CI always runs it). `git commit --no-verify` skips it; CI does not skip.
