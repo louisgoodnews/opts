@@ -20,7 +20,8 @@ IGNORED = {
 
 def main() -> int:
     os.chdir(ROOT)
-    files = glob.glob("docs/**/*.md", recursive=True) + glob.glob("*.md")
+    found = glob.glob("docs/**/*.md", recursive=True) + glob.glob("*.md")
+    files = [f.replace(os.sep, "/") for f in found]  # as in IGNORED, also on Windows
     broken = []
     for f in sorted(files):
         if f in IGNORED:
