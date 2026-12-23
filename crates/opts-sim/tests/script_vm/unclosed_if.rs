@@ -31,10 +31,7 @@ fn the_if_branch_runs_when_the_key_is_on() {
 
 #[test]
 fn the_missing_endif_is_reported_as_a_warning_not_an_error() {
-    let (_, diags) = ScriptEngine::from_sources(&[(
-        "t.osc",
-        &format!("{{init}}\n{TOGGLE}"),
-    )]);
+    let (_, diags) = ScriptEngine::from_sources(&[("t.osc", &format!("{{init}}\n{TOGGLE}"))]);
     assert!(diags
         .iter()
         .any(|d| d.severity == Severity::Warning && d.message.contains("without {endif}")));

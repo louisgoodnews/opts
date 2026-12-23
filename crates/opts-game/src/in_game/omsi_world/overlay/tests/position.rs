@@ -53,16 +53,28 @@ fn the_vehicle_lands_in_the_tile_under_it() {
     // Bevy x east, z = -north, both from the start tile's corner.
     let (p, _) = tracked(Quat::IDENTITY, Vec3::new(310.0, 2.0, -20.0));
     assert_eq!(p.tile, (3, -1));
-    assert!((p.local - Vec2::new(10.0, 20.0)).length() < 1e-3, "{:?}", p.local);
+    assert!(
+        (p.local - Vec2::new(10.0, 20.0)).length() < 1e-3,
+        "{:?}",
+        p.local
+    );
     assert_eq!(p.world, Vec3::new(910.0, -280.0, 2.0));
 }
 
 #[test]
 fn the_heading_turns_clockwise_from_north() {
     // A Bevy turn of +90° about +Y faces −X: west, which is 270° clockwise from north.
-    for (yaw, heading) in [(0.0_f32, 0.0_f32), (90.0, 270.0), (-90.0, 90.0), (180.0, 180.0)] {
+    for (yaw, heading) in [
+        (0.0_f32, 0.0_f32),
+        (90.0, 270.0),
+        (-90.0, 90.0),
+        (180.0, 180.0),
+    ] {
         let (_, h) = tracked(Quat::from_rotation_y(yaw.to_radians()), Vec3::ZERO);
         let diff = (h - heading).rem_euclid(360.0);
-        assert!(diff.min(360.0 - diff) < 1e-3, "yaw {yaw}: heading {h}, expected {heading}");
+        assert!(
+            diff.min(360.0 - diff) < 1e-3,
+            "yaw {yaw}: heading {h}, expected {heading}"
+        );
     }
 }

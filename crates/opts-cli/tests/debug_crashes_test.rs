@@ -18,7 +18,11 @@ fn the_folder_lists_reports_newest_first_and_skips_other_files() {
     for name in ["opts-crash-100-1.txt", "opts-crash-300-2.txt", "readme.txt"] {
         std::fs::write(dir.join(name), "x").expect("write");
     }
-    let times: Vec<u64> = list(&dir).expect("list").iter().map(|r| r.unix_time).collect();
+    let times: Vec<u64> = list(&dir)
+        .expect("list")
+        .iter()
+        .map(|r| r.unix_time)
+        .collect();
     assert_eq!(times, vec![300, 100]);
 }
 

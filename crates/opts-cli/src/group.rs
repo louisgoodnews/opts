@@ -25,7 +25,13 @@ pub enum CommandGroup {
 
 impl CommandGroup {
     /// Every local group, in the order the help lists them.
-    pub const ALL: &'static [Self] = &[Self::Version, Self::Completions, Self::Config, Self::Log, Self::Debug];
+    pub const ALL: &'static [Self] = &[
+        Self::Version,
+        Self::Completions,
+        Self::Config,
+        Self::Log,
+        Self::Debug,
+    ];
 
     /// The word on the command line that names the group.
     #[must_use]
@@ -73,7 +79,10 @@ mod tests {
             CommandGroup::from_word("completions"),
             Some(CommandGroup::Completions)
         );
-        assert_eq!(CommandGroup::from_word("config"), Some(CommandGroup::Config));
+        assert_eq!(
+            CommandGroup::from_word("config"),
+            Some(CommandGroup::Config)
+        );
         assert_eq!(CommandGroup::from_word("log"), Some(CommandGroup::Log));
         assert_eq!(CommandGroup::from_word("debug"), Some(CommandGroup::Debug));
         assert_eq!(CommandGroup::from_word("state"), None);
