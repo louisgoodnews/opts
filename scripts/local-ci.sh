@@ -1,158 +1,126 @@
 #!/usr/bin/env bash
-# OPTS Local CI Script
-# Runs code formatting, linting, tests, documentation checks, and mdBook checks.
-# Exit code: 0 on success, non-zero on failure.
-
+# OPTS local CI: runs the check modules in scripts/ci/checks/ and logs every command.
+# What each module checks, and how to add one: scripts/ci/README.md.
+#
+# Usage: scripts/local-ci.sh [options]
+#   (none)          the `fast` and `build` groups: what GitHub CI checks on Linux
+#   --fast          only the `fast` group (nothing is compiled)
+#   --all           also the `extra` group (more tools, network)
+#   --only a,b      only these modules (name with or without its number, any group)
+#   --skip a,b      leave these modules out
+#   --fail-fast     stop after the first failing module
+#   --strict        a skipped module fails the run
+#   --list          print the modules and exit
+#   -h, --help      print this help
+#
+# Exit code: 0 passed, 1 a module failed (or was skipped with --strict), 2 wrong usage.
+# Logs: target/local-ci/<time>/<module>.log and summary.txt; target/local-ci/latest names the run.
 set -uo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT_DIR"
+cd "$ROOT_DIR" || exit 2
+export CI_ROOT="$ROOT_DIR"
+CHECKS_DIR="${CI_CHECKS_DIR:-scripts/ci/checks}" # the variables are for test_local_ci.py
+LOG_ROOT="${CI_LOG_ROOT:-target/local-ci}"
 
-echo "=== Running Local CI ==="
+GROUPS_ON="fast build" ONLY="" SKIP="" FAIL_FAST=0 STRICT=0 LIST=0
 
-STATUS_FMT="pending"
-STATUS_CLIPPY="pending"
-STATUS_TEST="pending"
-STATUS_DOC="pending"
-STATUS_MDBOOK="pending"
-FAILED=0
+usage_error() { echo >&2 "local-ci: $1 (see --help)"; exit 2; }
 
-# 1. Format Check
-echo
-echo "--- Checking formatting (cargo fmt) ---"
-if cargo fmt --all -- --check; then
-    STATUS_FMT="✓"
-else
-    STATUS_FMT="✗"
-    FAILED=1
-fi
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --fast) GROUPS_ON="fast" ;;
+        --all) GROUPS_ON="fast build extra" ;;
+        --only | --skip)
+            [ -n "${2:-}" ] || usage_error "$1 needs a module name"
+            if [ "$1" = "--only" ]; then ONLY="$2"; else SKIP="$2"; fi
+            shift ;;
+        --fail-fast) FAIL_FAST=1 ;;
+        --strict) STRICT=1 ;;
+        --list) LIST=1 ;;
+        -h | --help) sed -n '2,/^set /p' "${BASH_SOURCE[0]}" | sed '$d; s/^# \{0,1\}//'; exit 0 ;;
+        *) usage_error "unknown option $1" ;;
+    esac
+    shift
+done
 
-# 2. Clippy
-echo
-echo "--- Running Clippy (cargo clippy) ---"
-if cargo clippy --workspace --all-targets --all-features -- -D warnings; then
-    STATUS_CLIPPY="✓"
-else
-    STATUS_CLIPPY="✗"
-    FAILED=1
-fi
+field() { sed -n "s/^# $2: //p" "$1" | head -1; }
+in_list() { # in_list <module> <a,b>: matches `50-clippy` and `clippy`
+    case ",$2," in *",$1,"* | *",${1#*-},"*) return 0 ;; *) return 1 ;; esac
+}
 
-# 3. Tests
-echo
-echo "--- Running tests (cargo test) ---"
-if cargo test --workspace --all-features; then
-    STATUS_TEST="✓"
-else
-    STATUS_TEST="✗"
-    FAILED=1
-fi
+ALL=()
+for file in "$CHECKS_DIR"/*.sh; do [ -e "$file" ] && ALL+=("$(basename "$file" .sh)"); done
+[ "${#ALL[@]}" -gt 0 ] || usage_error "no modules in $CHECKS_DIR"
 
-# 4. Doc
-echo
-echo "--- Checking rustdoc (cargo doc) ---"
-if RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps; then
-    STATUS_DOC="✓"
-else
-    STATUS_DOC="✗"
-    FAILED=1
-fi
+# A misspelt name must not turn into a run that checks nothing and passes.
+IFS=',' read -ra NAMED <<<"$ONLY,$SKIP"
+for name in "${NAMED[@]}"; do
+    [ -n "$name" ] || continue
+    known=0
+    for module in "${ALL[@]}"; do in_list "$module" "$name" && known=1; done
+    [ "$known" -eq 1 ] || usage_error "no module named '$name'"
+done
 
-# 5. mdBook
-echo
-echo "--- Checking mdBook documentation ---"
-if command -v mdbook >/dev/null 2>&1; then
-    MDBOOK_OK=1
-    if ! mdbook build docs; then
-        echo >&2 "mdbook build failed"
-        MDBOOK_OK=0
+SELECTED=()
+for module in "${ALL[@]}"; do
+    group="$(field "$CHECKS_DIR/$module.sh" group)"
+    if [ "$LIST" -eq 1 ]; then
+        printf '%-20s %-6s %-62s %s\n' "$module" "$group" \
+            "$(field "$CHECKS_DIR/$module.sh" desc)" "$(field "$CHECKS_DIR/$module.sh" mirrors)"
+        continue
     fi
-    # If mdbook test is available, run it as well
-    if ! mdbook test docs >/dev/null 2>&1; then
-        # Note: sketch snippets in format specs may be non-executable rustdoc doctests per book.toml
-        echo "INFO: mdbook test completed (some documentation sketches are non-compiling by design)"
-    fi
-    # Also verify relative markdown links if Python script is present
-    if command -v python3 >/dev/null 2>&1 && [ -f scripts/check_links.py ]; then
-        if ! python3 scripts/check_links.py; then
-            echo >&2 "Relative link check failed"
-            MDBOOK_OK=0
-        fi
-    fi
-    if [ "$MDBOOK_OK" -eq 1 ]; then
-        STATUS_MDBOOK="✓"
+    if [ -n "$ONLY" ]; then
+        in_list "$module" "$ONLY" || continue
     else
-        STATUS_MDBOOK="✗"
-        FAILED=1
+        case " $GROUPS_ON " in *" $group "*) ;; *) continue ;; esac
     fi
-else
-    echo "WARN: mdbook is not installed; skipping mdBook build"
-    STATUS_MDBOOK="skipped (not installed)"
-fi
+    [ -n "$SKIP" ] && in_list "$module" "$SKIP" && continue
+    SELECTED+=("$module")
+done
+[ "$LIST" -eq 1 ] && exit 0
+[ "${#SELECTED[@]}" -gt 0 ] || usage_error "the options leave no module to run"
 
-# 6. Roadmap and architecture documents (M-0074)
-echo
-echo "--- Checking roadmap copies, roadmap drift and the crate graph ---"
-if command -v python3 >/dev/null 2>&1; then
-    ROADMAP_OK=1
-    for check in "gen_roadmap_copy.py --check" "roadmap_audit.py --check" "crate_graph.py --check" "omsi_uses.py --check"; do
-        # shellcheck disable=SC2086
-        if ! python3 scripts/$check; then
-            echo >&2 "scripts/$check failed"
-            ROADMAP_OK=0
-        fi
-    done
-    if [ "$ROADMAP_OK" -eq 1 ]; then
-        STATUS_ROADMAP="✓"
-    else
-        STATUS_ROADMAP="✗"
-        FAILED=1
-    fi
-else
-    echo "WARN: python3 is not installed; skipping the roadmap checks"
-    STATUS_ROADMAP="skipped (no python3)"
-fi
+RUN_DIR="$LOG_ROOT/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+mkdir -p "$RUN_DIR" || exit 2
+echo "$RUN_DIR" >"$LOG_ROOT/latest"
 
-# 7. Structure: file/function/inline-test/allow ratchets (M-0125, M-0147)
-echo
-echo "--- Checking the structure of the code (Phase 15 ratchets) ---"
-if command -v python3 >/dev/null 2>&1; then
-    STRUCT_OK=1
-    python3 scripts/test_structure_audit.py >/dev/null 2>&1 || { echo >&2 "scripts/test_structure_audit.py failed"; STRUCT_OK=0; }
-    python3 scripts/test_bench_compare.py >/dev/null 2>&1 || { echo >&2 "scripts/test_bench_compare.py failed"; STRUCT_OK=0; }
-    python3 scripts/test_measure_gate.py >/dev/null 2>&1 || { echo >&2 "scripts/test_measure_gate.py failed"; STRUCT_OK=0; }
-    python3 scripts/test_roadmap_audit.py >/dev/null 2>&1 || { echo >&2 "scripts/test_roadmap_audit.py failed"; STRUCT_OK=0; }
-    if ! python3 scripts/structure_audit.py check; then
-        echo >&2 "A file, inline-test block, function, or allow grew beyond docs/dev/structure-known.txt or function-known.txt."
-        echo >&2 "Split by concern or extract helpers (standards.md §3.7 & §3.14); see the FAIL lines above."
-        STRUCT_OK=0
-    fi
-    if [ "$STRUCT_OK" -eq 1 ]; then
-        STATUS_STRUCTURE="✓"
-    else
-        STATUS_STRUCTURE="✗"
-        FAILED=1
-    fi
-else
-    echo "WARN: python3 is not installed; skipping the structure check"
-    STATUS_STRUCTURE="skipped (no python3)"
-fi
+{
+    echo "=== OPTS local CI ==="
+    echo "commit:   $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD))"
+    echo "changes:  $(git status --porcelain | wc -l | tr -d ' ') uncommitted path(s)"
+    echo "started:  $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    echo "system:   $(uname -sm)"
+    echo "rust:     $(rustc --version 2>/dev/null || echo 'not installed')"
+    echo "modules:  ${SELECTED[*]}"
+    echo "logs:     $RUN_DIR"
+} | tee "$RUN_DIR/summary.txt"
 
-echo
-echo "=== Local CI Summary ==="
-printf "  fmt:      %s\n" "$STATUS_FMT"
-printf "  clippy:   %s\n" "$STATUS_CLIPPY"
-printf "  test:     %s\n" "$STATUS_TEST"
-printf "  doc:      %s\n" "$STATUS_DOC"
-printf "  mdbook:   %s\n" "$STATUS_MDBOOK"
-printf "  roadmap:  %s\n" "$STATUS_ROADMAP"
-printf "  structure: %s\n" "$STATUS_STRUCTURE"
+ROWS=() FAILED=0 SKIPPED=0 RUN_START=$SECONDS index=0
+for module in "${SELECTED[@]}"; do
+    index=$((index + 1))
+    file="$CHECKS_DIR/$module.sh"
+    log="$RUN_DIR/$module.log"
+    printf '\n=== [%d/%d] %s: %s ===\n' "$index" "${#SELECTED[@]}" "$module" "$(field "$file" desc)"
+    start=$SECONDS
+    bash "$file" 2>&1 | tee "$log"
+    code=${PIPESTATUS[0]}
+    case "$code" in
+        0) result=pass ;;
+        77) result=SKIP SKIPPED=$((SKIPPED + 1)) ;;
+        *) result=FAIL FAILED=$((FAILED + 1)) ;;
+    esac
+    ROWS+=("$(printf '%-6s %-20s %5d s  %s' "$result" "$module" "$((SECONDS - start))" "$log")")
+    [ "$result" = "FAIL" ] && [ "$FAIL_FAST" -eq 1 ] && break
+done
 
-if [ "$FAILED" -ne 0 ]; then
-    echo
-    echo "Local CI FAILED"
-    exit 1
-fi
-
-echo
-echo "Local CI PASSED"
-exit 0
+VERDICT="PASSED" EXIT=0
+if [ "$FAILED" -gt 0 ] || { [ "$STRICT" -eq 1 ] && [ "$SKIPPED" -gt 0 ]; }; then VERDICT="FAILED" EXIT=1; fi
+{
+    printf '\n=== Summary ===\n'
+    printf '%s\n' "${ROWS[@]}"
+    [ "$index" -lt "${#SELECTED[@]}" ] && echo "not run: ${SELECTED[*]:$index}"
+    [ "$SKIPPED" -gt 0 ] && echo "$SKIPPED module(s) skipped: not checked. The log names the missing tool."
+    echo "Local CI $VERDICT in $((SECONDS - RUN_START)) s: $FAILED failed, $SKIPPED skipped, commit $(git rev-parse --short HEAD)"
+} | tee -a "$RUN_DIR/summary.txt"
+exit "$EXIT"

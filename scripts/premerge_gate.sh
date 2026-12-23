@@ -7,7 +7,7 @@
 set -uo pipefail
 
 ROOT_DIR="$(git rev-parse --show-toplevel)"
-cd "$ROOT_DIR"
+cd "$ROOT_DIR" || exit 2
 
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
     echo >&2 "premerge gate: tracked files have uncommitted changes; commit or discard them first (the gate checks HEAD)."
