@@ -5,7 +5,7 @@
 | **Issue** | ISS-050. Research item RG-09 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | none (long-term vision item) |
-| **Status** | owner decision 2026-11-22: long-term vision item, no milestone |
+| **Status** | owner decision 2026-11-22: long-term vision item, no milestone; desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -28,3 +28,13 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Nothing f
 ## Done when
 
 - The owner's answer is recorded in the parity matrix row and in the vision.
+
+
+## Research (2026-12-23)
+
+[Gameplay scope note, 2026-12-23](../research/iss046-050-gameplay-scope-2026-12-23.md)
+
+- Answered: the owner's answer is in the vision (vision.md:92). The parity matrix has no VR row, so the second half of Done when is open. Section 5.1.
+- Answered: bevy_mod_openxr 0.6.0 targets Bevy 0.19, not OPTS's 0.20; bevy_oxr 0.3.0 targets 0.14. Platforms not verified. Section 5.2.
+- Answered: a 90 Hz headset needs 11.1 ms per frame, which the ISS-185 60 fps high target (16.7 ms) does not meet. Section 5.3.
+- Still open: a VR row in the parity matrix (docs), and a VR frame target only if VR is ever picked up (owner).

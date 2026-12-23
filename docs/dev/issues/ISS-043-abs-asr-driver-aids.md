@@ -5,7 +5,7 @@
 | **Issue** | ISS-043. Research item RG-02 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor (provisional; rises to major if the scripts supply the aids and OPTS does not run them) |
 | **Milestone** | [M-0165](../../src/roadmap/phase-18/M-0165.md) ABS and ASR Driver Aids (proposed 2026-11-22) |
-| **Status** | owner decision 2026-11-22: in scope, milestone M-0165 (not approved to start) |
+| **Status** | owner decision 2026-11-22: in scope, milestone M-0165 (not approved to start); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -31,3 +31,15 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The scrip
 - The catalogue records, in prose, which script drives ABS and ASR, and whether OPTS runs it.
 - The severity is confirmed (minor or major) and the milestone decision is recorded on the register.
 - Any code change is in its own issue.
+
+## Research (2026-12-23)
+
+Desk research: [ABS, ASR and electric state of charge: open questions](../research/iss042-043-abs-asr-soc-2026-12-23.md).
+
+- Answered: wheel speeds are per wheel only for the head's axles, under script drive while moving; trailer axles and the non-script path use chassis speed (section 2.1).
+- Answered: ABS and ASR logic is on master (`aids.rs`, `forces.rs:74-117`, commit `53241a8e`), off by default. Its commit body says the pre-commit gate was skipped, and a grep finds no test that names it. The "no ABS logic" claim above is stale (section 2.3).
+- Proposed severity: keep minor. The major trigger is not met on repo evidence; the script side is unverified (section 2.7).
+- Open, for the owner with an OMSI install: which script drives ABS and ASR, and whether the stock ABS acts on OPTS's wheel speeds (work item 1; section 6).
+- Open, for the test phase: add tests for the aid (none exist), read the thresholds against a source, and run the gate (section 6).
+- Open, for the owner: UNECE R13 para 5.2.1.22 and Annex 13 text (snippet only; hosts not reachable), and the heavy-vehicle slip band (not found).
+

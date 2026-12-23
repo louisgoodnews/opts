@@ -5,7 +5,7 @@
 | **Issue** | ISS-042. Research item RG-01 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0123](../../src/roadmap/phase-12/M-0123.md) Fuel and Battery State (assigned 2026-11-25, owner decision) |
-| **Status** | open: milestone assigned (M-0123, owner decision 2026-11-25); variable name recorded in fuel-battery.md; the code item is open |
+| **Status** | open: milestone assigned (M-0123, owner decision 2026-11-25); variable name recorded in fuel-battery.md; the code item is open; desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -29,3 +29,14 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Reading v
 
 - The open item in `fuel-battery.md` is closed with the variable name, or the page records that electric charge is out of M-0123 with the milestone that takes it.
 - The decision is on the M-0123 card.
+
+## Research (2026-12-23)
+
+Desk research: [ABS, ASR and electric state of charge: open questions](../research/iss042-043-abs-asr-soc-2026-12-23.md).
+
+- Answered: the docs name `electric_battery` (absolute units over `electric_battery_capacity` = 250) and `elec_battery_load` (fraction) as the electric charge families (section 4.1, from the 2026-11-24 note; not re-read here).
+- Answered: master reads the charge of one family. Commit `8c0df16d` (on master, gate skipped) reads `electric_battery` (`crates/opts-sim/src/vehicle/fuel/charge.rs:11-31`); family `elec_battery_load` is not read, and no test names the charge code (section 4.2).
+- Not met: the open item in `fuel-battery.md:35` is still open, and the M-0123 card records no decision (section 4.4).
+- Proposed: name both variables and units on the fuel page, and decide whether the wired family stays (section 4.5). Owner decision.
+- Plausibility: fetched sources give 170 to 288 kWh for city-bus packs (the 250 constant fits; 135 is below it). Urban consumption about 1.1 to 3.05 kWh/km is from search snippets only (section 5).
+

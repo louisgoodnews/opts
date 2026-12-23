@@ -194,6 +194,8 @@ _2026-12-14: nothing is blocked. Earlier "see Blocked" mentions (M-0115, M-0124)
 
 _Work that is planned but not yet ready — dependencies unmet, scope unclear, or lower priority than Ready items._
 
+- [ ] 🟡 **Desk research of 2026-12-23: act on 14 notes covering 38 issues** (no milestone) — each issue has a "Research (2026-12-23)" section that links its note `docs/dev/research/iss*-2026-12-23.md`. Research only: no build, test or game run. Remaining: owner decisions on the proposals, and the stale lines each note lists under "Follow-ups for other files"; not Ready.
+
 - [ ] 🟠 **ISS-194: Tempomat: hold the current speed on `t`** (no milestone) — owner story 2026-12-21; open questions and draft acceptance in the issue; not Ready.
 
 - [ ] 🟢 **ISS-195: Spurhalteassistent (lane-keeping assistant)** (no milestone) — owner story 2026-12-21; the lane source is undecided, so acceptance cannot be written yet; not Ready.

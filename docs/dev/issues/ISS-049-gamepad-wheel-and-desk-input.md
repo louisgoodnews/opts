@@ -5,7 +5,7 @@
 | **Issue** | ISS-049. Research item RG-08 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0035](../../src/roadmap/phase-7/M-0035.md) for gamepad and wheel (owner decision 2026-11-22; [M-0142](../../src/roadmap/phase-7/M-0142.md) status line now agrees); [M-0168](../../src/roadmap/phase-18/M-0168.md) Driver's Desk Hardware Interface (proposed 2026-11-22) for the desk |
-| **Status** | owner decision 2026-11-22: gamepad and wheel in M-0035; desk interface in scope, milestone M-0168 (not approved to start) |
+| **Status** | owner decision 2026-11-22: gamepad and wheel in M-0035; desk interface in scope, milestone M-0168 (not approved to start); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -32,3 +32,15 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Device su
 
 - M-0142's status and its out-of-scope section say the same thing about gamepad and wheel.
 - The desk interface has either a recorded decision (out of scope) or a proposed milestone.
+
+## Research (2026-12-23)
+
+Desk research note: [gamepad, wheel, desk and force feedback](../research/iss045-049-input-devices-2026-12-23.md).
+
+- Answered: gamepads come from gilrs 0.11.2 through bevy_gilrs 0.20.0. The candidate licences pass `deny.toml`. Rumble is two motors on Linux and Windows only (§3, §6).
+- Answered: analogue pad axes for throttle, brake and steering already exist (`gamepad_input`). The "not rebindable" statement is stale (§5).
+- Answered: script force feedback already reaches a device abstraction (`crates/opts-game/src/force_feedback.rs`), whose only device does nothing (§6).
+- Open for the owner: whether desk input goes through the registry or the control protocol (§4.2, §8). The desk itself is in scope since 2026-11-22.
+- Open for a wheel test: wheel axis codes on Linux and Windows, and the dead zone (§3.2, §8).
+- Open for licence review: the hidapi C library and its `build.rs` GPL header (§4.3).
+

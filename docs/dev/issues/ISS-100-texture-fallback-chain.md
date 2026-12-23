@@ -5,7 +5,7 @@
 | **Issue** | ISS-100 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which textures render, and where a missing texture is hidden) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | partly done 2026-12-01 in `dfc7c169` (on `integration`, not yet on master). Implemented: `find_texture` tries the exact name, then the stem with `dds`, `bmp`, `tga`, `png`, `jpg` (each folder before the next extension), then a same-named file elsewhere in the install; every step stays inside the install root. A missing name is reported once per name (`reported_missing`); every miss still counts for the missing-texture sentinel. Against `textures.md`, the spec records only `.bmp` to `.dds` (T204); the other steps and the name search are an OPTS superset, kept as an owner decision (decision (c)). Tests: `texture_fallback_chain`. Open: the in-game OMSI fallback test (runtime, not run). Earlier: open, reported 2026-11-27; code path, install counts and log evidence in `docs/dev/research/iss100-texture-chain-2026-11-29.md`. |
+| **Status** | partly done 2026-12-01 in `dfc7c169` (on `integration`, not yet on master). Implemented: `find_texture` tries the exact name, then the stem with `dds`, `bmp`, `tga`, `png`, `jpg` (each folder before the next extension), then a same-named file elsewhere in the install; every step stays inside the install root. A missing name is reported once per name (`reported_missing`); every miss still counts for the missing-texture sentinel. Against `textures.md`, the spec records only `.bmp` to `.dds` (T204); the other steps and the name search are an OPTS superset, kept as an owner decision (decision (c)). Tests: `texture_fallback_chain`. Open: the in-game OMSI fallback test (runtime, not run). Earlier: open, reported 2026-11-27; code path, install counts and log evidence in `docs/dev/research/iss100-texture-chain-2026-11-29.md`; desk research 2026-12-23, see Research below. |
 
 ## Problem
 
@@ -36,3 +36,11 @@ The fallback rule that OMSI runs is recorded with a test ID, and the code either
 - [ ] `find_texture`, `road_surf_load.rs` and `refs.rs` follow the recorded rule, or a written deviation exists in `textures.md` and in each function's doc comment. Partly done: the deviation is written in `textures.md` (OPTS line). Not done: the function doc comments and the code (no code change in this review).
 - [ ] Q-R03 is closed in a new report or left open with its remaining case named. Left open: whether OMSI tries `.tga`, `.png` or `.jpg` alternates before logging a miss (see the research note, section 6).
 - [x] Line 52 of `textures.md` states whether the 888 substitutions are an install count or a load rule. Done 2026-11-29: an install sample count, not a load rule.
+
+## Research (2026-12-23)
+
+Desk research note: [iss051-100-106 community facts](../research/iss051-100-106-community-facts-2026-12-23.md).
+
+- Answered: no community source found lists OMSI's fallback extensions. One German forum reply says `.bmp` first, then other formats; it conflicts with the spec and is unverified (section 3).
+- Still open: Q-R03 (whether `.tga`, `.png` or `.jpg` alternates are tried). The runtime test (fixtures plus log check) is restated in section 3 of the note and is not run.
+- Stale line numbers: `find_texture` is now at `texture_load.rs:85`, not 75-80 (section 7 follow-ups).

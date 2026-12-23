@@ -5,7 +5,7 @@
 | **Issue** | ISS-054. Owner request 2026-11-22 (new feature; not a research item) |
 | **Severity** | minor (provisional; the groups already spawn, so the gap is the setting and the siren rule) |
 | **Milestone** | [M-0173](../../src/roadmap/phase-18/M-0173.md) Roaming Emergency and Service Vehicles (global.cfg) (proposed 2026-11-22); collision response with police and ambulance in [M-0171](../../src/roadmap/phase-18/M-0171.md) |
-| **Status** | milestone M-0173 proposed (owner request 2026-11-22; not approved to start) |
+| **Status** | milestone M-0173 proposed (owner request 2026-11-22; not approved to start); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -34,3 +34,13 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The forma
 - The format page states, in prose, whether `global.cfg` controls roaming or service vehicles, and which file does if not.
 - One map is checked, and the result is recorded in M-0173.
 - The siren priority is decided, with the milestone that holds it.
+
+## Research (2026-12-23)
+
+Research note: [collisions, emergency vehicles and passenger thresholds (ISS-044, ISS-054)](../research/iss044-054-collisions-emergency-2026-12-23.md).
+
+- Answered: `global.cfg` has no roaming or service key. The parser accepts 20 keywords and none is one of them; the groups come from `ailists.cfg`, `unsched_vehgroups.txt` and `unsched_trafficdens.txt` (section 2.1).
+- Answered: groups spawn through the pool in `crates/opts-world-load/src/traffic_variant/groups.rs:54`; density applies (group factor times curve, or the road curve), and emergency groups use the same path (section 2.2).
+- Answered: `TrafficPriority` and `TrafficPriorityWarningNeeded` are not read or written by any system; they are zero-fed input rows (`crates/opts-sim/src/script/inputs/table/cab.rs:49`). The siren item is open in M-0049 Phase E (`docs/src/roadmap/phase-4/M-0049.md:67`), not in M-0111 (section 2.4).
+- Answered from public sources (German Wikipedia, StVO text not reached): §11(2) free lane, §38 clear the way, §35 special rights; a proposed AI priority rule is in section 3.
+- Open: whether one map spawns and drives the emergency groups (needs the game and OMSI), and the StVO texts from gesetze-im-internet.de (host did not resolve here).

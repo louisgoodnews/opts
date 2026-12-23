@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0190](../../src/roadmap/phase-20/M-0190.md) (phase 20) |
-| **Status** | owner decision 2026-12-21: re-scope after a trace. Approved premise unconfirmed: the frame path calls compose_tile_material; trace which function does the per-pixel work at tile spawn first. |
+| **Status** | owner decision 2026-12-21: re-scope after a trace. Approved premise unconfirmed: the frame path calls compose_tile_material; trace which function does the per-pixel work at tile spawn first.; desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 7; §3.1 |
 
 ## Summary
@@ -20,3 +20,11 @@ R7 approved: go ahead with ground composition off the frame thread. Scalar path 
 - Compose bench at 256 and 512 pixels, four layers, before and after.
 - Frame time at a tile spawn recorded; no regression.
 - Scalar reference kept for any SIMD path.
+
+## Research (2026-12-23)
+
+Desk research note: [spawn cost and tile coordinator, 2026-12-23](../research/iss157-161-170-spawn-cost-2026-12-23.md).
+
+- Answered: `compose_tile_ground` has no game caller; the frame path calls `compose_tile_material` (`tile_ground/terrain.rs:82`), whose per-pixel CPU work is `mask_array` and `resample`. The blend is on the GPU (`ground_layers.wesl:60-63`) (§2.1-§2.3).
+- Nothing from this path runs on a task pool; only the `.map` parse does (§2.2).
+- Open: a runtime trace of the `terrain.material` span, and a bench of `mask_array` instead of `compose_tile_ground` (§2.4, §7).

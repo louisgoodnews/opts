@@ -5,7 +5,7 @@
 | **Issue** | ISS-051. Research item RG-10 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [Phase 6](../../src/roadmap/phase-6/README.md) Modding Ecosystem; depends on [M-0051](../../src/roadmap/phase-6/M-0051.md) Editor Mode (E1 to E6 open, not started). Scheduled after the editor, per the owner 2026-11-26. |
-| **Status** | open (proposed 2026-11-22 from the feature research; planned under Phase 6) |
+| **Status** | open (proposed 2026-11-22 from the feature research; planned under Phase 6); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -26,3 +26,12 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Packaging
 ## Done when
 
 - The M-0031 scope has a sharing and distribution section, and the first-version decision is recorded in the Phase 6 page.
+
+## Research (2026-12-23)
+
+Desk research note: [iss051-100-106 community facts](../research/iss051-100-106-community-facts-2026-12-23.md).
+
+- Answered: a first-version sharing option comparison (manual files, git or static index, mod.io, Steam Workshop) with cost, account, licence, moderation, integrity and offline criteria. Proposed: manual files plus a static git index for the first version, with mod.io and Workshop deferred (section 6 of the note).
+- Answered in part: no Steam Workshop for OMSI 2 was found (medium-low confidence; store page and SteamDB did not load). Community sharing is by manual copy and fan sites (snippets).
+- Still open for the owner: whether to host anything at all in a first version, and the ADR-0002 risk of repackaged OMSI assets (mitigations listed, not decided).
+- Still open: the Steam store and Workshop tab, to confirm the Workshop answer.

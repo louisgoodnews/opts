@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0200](../../src/roadmap/phase-20/M-0200.md) (phase 20) |
-| **Status** | measure first (owner, changed 2026-12-11) |
+| **Status** | measure first (owner, changed 2026-12-11); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C5 |
 
 ## Summary
@@ -19,3 +19,12 @@ C5 decided 2026-12-11: measure first. Changed 2026-12-11: replaces the earlier "
 
 - ADR 0069 (not yet written; proposed number).
 - FMA and `unsafe` consequences (§8) answered; bit-equality test against the scalar path.
+
+## Research (2026-12-23)
+
+Desk research note: [iss162-178-sim-data-structures-2026-12-23](../research/iss162-178-sim-data-structures-2026-12-23.md).
+
+- Answered: `std::simd` is nightly-only per search snippets (not fetched; `doc.rust-lang.org` did not resolve); pinned toolchain is 1.97.1 (section 6.1).
+- Stable alternative `wide` 1.8.0: Zlib OR Apache-2.0 OR MIT, Rust 1.90 (section 6.2). Autovectorisable SoA scalar code needs no crate and no `unsafe`.
+- Determinism: `powf` in IDM (`lib.rs:149`) must stay per lane or use one shared formula to keep bits; FMA rule not confirmed from a fetched source (section 6.3, 6.4).
+- Proposed: measure first. Bench proposed: `crates/opts-benchmark/benches/idm_batch.rs` with a bit test (section 6.5). Open: the owner decision on ADR 0069 and the `unsafe` scope.

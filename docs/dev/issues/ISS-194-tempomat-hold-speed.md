@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | open, intake. Not Ready: no milestone (Ready rule 1), and the acceptance below is a draft the owner has not confirmed (rule 2). |
+| **Status** | open, intake. Not Ready: no milestone (Ready rule 1), and the acceptance below is a draft the owner has not confirmed (rule 2).; desk research 2026-12-23, see Research below |
 | **Area** | `opts-bevy` vehicle input and simulation; key bindings in `control/keys` |
 
 ## Summary
@@ -27,3 +27,13 @@ When the player presses `t` while driving, the bus holds the speed it has at tha
 - The brake pedal or the throttle cancels it; a second `t` cancels it.
 - A test covers engage, hold, brake cancel and `t` cancel in the headless simulation.
 - No file over 150 code lines and no function over 80 (`scripts/structure_audit.py check`).
+
+## Research (2026-12-23)
+
+Desk research note: [Driver assists research](../research/iss194-195-driver-assists-2026-12-23.md).
+
+- Answered: `t` is **not** free. It is the default of the `ticket` action (`crates/opts-game/src/vehicle_keys/table.rs:118`), and OMSI's ticket trigger still fires on it because `T` is not reserved (note section 2.1).
+- Answered (proposed only): the hold would act on the pedal values in `crates/opts-bevy/src/vehicle_sim/input.rs:85-108`. Scripted and built-in drive both read those values (note section 4).
+- Proposed, owner to decide: engage from 20 km/h; service brake, second `t` and gear to neutral cancel; throttle overrides (note section 3.1 to 3.4).
+- Still open for the owner: the speed range and cancel rules of real city buses and coaches. No public source was retrieved (note section 3).
+- Still open, needs the OMSI install: whether `keyboard.cfg` binds a cruise trigger or another key in the free set A, C, I, J, K, O, U, V, Y (note section 3.5).

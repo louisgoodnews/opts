@@ -5,7 +5,7 @@
 | **Issue** | ISS-048. Research item RG-07 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0172](../../src/roadmap/phase-18/M-0172.md) Scenario Editor: Scenarios, Challenges and Scoring (proposed 2026-11-22) |
-| **Status** | milestone M-0172 proposed (owner decision 2026-11-22: challenges and scoring in a new scenario-editor milestone) |
+| **Status** | milestone M-0172 proposed (owner decision 2026-11-22: challenges and scoring in a new scenario-editor milestone); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -28,3 +28,13 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The chall
 
 - The owner's decision is recorded in the vision and in the editor README.
 - If yes, the first challenge rule set is written and a proposed milestone exists.
+
+
+## Research (2026-12-23)
+
+[Gameplay scope note, 2026-12-23](../research/iss046-050-gameplay-scope-2026-12-23.md)
+
+- Answered: the three challenge crates exist, were split under ISS-089, and have no caller. The problem statement is stale. Section 2.1.
+- Answered: public punctuality definitions differ; the scorer's symmetric 60 s window is not one of them. Proposed on-time window -60 s to +300 s. Section 2.2.
+- Answered: proposed five-rule set with inputs and OPTS sources; stop-time record and missed-stop detector are gaps. Comfort is log-only: no public bus jerk limit found. Section 2.3.
+- Still open for the owner: challenge scope in vision and editor README (not recorded), and the scoring output. Section 2.4.
