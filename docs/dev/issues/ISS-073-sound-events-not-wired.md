@@ -49,4 +49,3 @@ Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retar
 - `Snd_*` (section 3): three names documented; scripts write them, and nothing in the host reads them.
 - Still open for the owner: brake squeal's data field (section 5.1, low confidence), retarder mode 5 (Q-AU06), `[onlyone]` and `[checkloading]` (parsed, never used) and clip eviction (no code).
 - Open for an OMSI experiment: the announcement payload's missing-file and overlap behaviour (Q-EV-5, Q-EV-6).
-

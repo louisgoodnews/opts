@@ -43,4 +43,3 @@ Desk research note: [gamepad, wheel, desk and force feedback](../research/iss045
 - Open for the owner: whether desk input goes through the registry or the control protocol (§4.2, §8). The desk itself is in scope since 2026-11-22.
 - Open for a wheel test: wheel axis codes on Linux and Windows, and the dead zone (§3.2, §8).
 - Open for licence review: the hidapi C library and its `build.rs` GPL header (§4.3).
-

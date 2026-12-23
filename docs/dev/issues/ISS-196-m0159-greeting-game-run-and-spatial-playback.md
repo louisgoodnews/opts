@@ -42,4 +42,3 @@ Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retar
 - Engine: Bevy 0.20.0 with rodio 0.22.2 (`Cargo.lock:642`, `:7243`). Bevy's public source says spatial audio is stereo panning only; rodio applies `min(1, 1/d²)` per ear (section 6.3).
 - Distance rule and tests proposed (section 6.6): reference 1 m, inverse-distance fall-off, 41 m max. Speech level at 1 m is only snippet-level (section 6.5), so the calibration is open.
 - Still open for the owner: the meaning of "distance" in acceptance 2, the voice-file licence, and the game run (G5, G6), which was not done here.
-

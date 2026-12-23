@@ -42,4 +42,3 @@ Desk research: [ABS, ASR and electric state of charge: open questions](../resear
 - Open, for the owner with an OMSI install: which script drives ABS and ASR, and whether the stock ABS acts on OPTS's wheel speeds (work item 1; section 6).
 - Open, for the test phase: add tests for the aid (none exist), read the thresholds against a source, and run the gate (section 6).
 - Open, for the owner: UNECE R13 para 5.2.1.22 and Annex 13 text (snippet only; hosts not reachable), and the heavy-vehicle slip band (not found).
-

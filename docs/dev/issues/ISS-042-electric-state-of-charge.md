@@ -39,4 +39,3 @@ Desk research: [ABS, ASR and electric state of charge: open questions](../resear
 - Not met: the open item in `fuel-battery.md:35` is still open, and the M-0123 card records no decision (section 4.4).
 - Proposed: name both variables and units on the fuel page, and decide whether the wired family stays (section 4.5). Owner decision.
 - Plausibility: fetched sources give 170 to 288 kWh for city-bus packs (the 250 constant fits; 135 is below it). Urban consumption about 1.1 to 3.05 kWh/km is from search snippets only (section 5).
-

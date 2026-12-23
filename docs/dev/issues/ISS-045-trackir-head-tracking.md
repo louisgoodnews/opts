@@ -37,4 +37,3 @@ Desk research note: [TrackIR, opentrack UDP and head-tracking state](../research
 - Open for the owner: whether a native TrackIR backend is wanted besides the UDP receiver (the feature itself is in scope since 2026-11-22). The SDK terms were not retrieved (§8).
 - Open for the researcher: the opentrack UDP packet layout. It is only a snippet, not confirmed (§2.2).
 - Open for licence review: opentrack's licence. Its README says ISC; the licence files were not read (§2.2).
-
