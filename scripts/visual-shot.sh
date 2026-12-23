@@ -7,7 +7,10 @@
 #   CAM (default ego), DELAY (screenshot delay in seconds, default 12), OUT (default
 #   ~/.local/share/opts/benchmark/dev-visual/shots), DECODER_CACHE (a COPY of the descramble cache).
 # Never touches the user's settings or caches: a throw-away config/data directory is used.
+# Needs Linux: the game reads its folders from XDG_* on Linux only (see require-linux.sh).
 set -euo pipefail
+# shellcheck source=require-linux.sh
+source "$(dirname "${BASH_SOURCE[0]}")/require-linux.sh"
 name=$1; map=$2; veh=$3; shift 3
 OMSI=${OMSI:-"/home/louisgoodnews/nvme2n1/steamapps/common/OMSI 2"}
 BIN=${OPTS_BIN:-target/debug/opts-game}

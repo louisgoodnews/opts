@@ -198,6 +198,8 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 - [ ] 🟡 **Desk research of 2026-12-23: act on 14 notes covering 38 issues** (no milestone) — each issue has a "Research (2026-12-23)" section that links its note `docs/dev/research/iss*-2026-12-23.md`. Research only: no build, test or game run. Remaining: owner decisions on the proposals, and the stale lines each note lists under "Follow-ups for other files"; not Ready.
 
+- [~] 🟡 **ISS-198: macOS gaps in the local CI and the benchmark scripts** (no milestone) — `agent/macos-ci-gaps`: `--os` must not pass without a check; scripts that rely on `XDG_*` stop on other systems than Linux. [Issue](issues/ISS-198-macos-gaps-in-local-ci-and-bench-scripts.md)
+
 - [ ] 🟠 **ISS-194: Tempomat: hold the current speed on `t`** (no milestone) — owner story 2026-12-21; open questions and draft acceptance in the issue; not Ready.
 
 - [ ] 🟢 **ISS-195: Spurhalteassistent (lane-keeping assistant)** (no milestone) — owner story 2026-12-21; the lane source is undecided, so acceptance cannot be written yet; not Ready.

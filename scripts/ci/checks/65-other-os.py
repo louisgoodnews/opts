@@ -12,10 +12,11 @@ import os
 
 import crosstools
 
-ci.need("cargo", "https://rustup.rs")
-ci.need("rustup", "https://rustup.rs")
 # `--os` names the targets; without it (`--all`, `--only other-os`) every desktop system is meant.
 asked = os.environ.get("CI_OS_TARGETS")
+# A system named with `--os` must be checked: a missing tool fails the module then, it does not skip.
+ci.need("cargo", "https://rustup.rs", required=bool(asked))
+ci.need("rustup", "https://rustup.rs", required=bool(asked))
 targets = asked.split(",") if asked else sorted(crosstools.OS_TARGETS.values())
 installed = ci.output(["rustup", "target", "list", "--installed"]).split()
 missing = [t for t in targets if t not in installed]

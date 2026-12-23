@@ -34,6 +34,10 @@ each of them. Only this check: `--only other-os --os windows`. Each target must 
 rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin x86_64-unknown-linux-gnu
 ```
 
+`macos` means Apple Silicon (`aarch64-apple-darwin`). Intel Macs are checked with
+`--os x86_64-apple-darwin`, which needs `rustup target add x86_64-apple-darwin`. A system named
+with `--os` must be checked: when `cargo` or `rustup` is missing, the module fails and does not skip.
+
 This finds code that does not compile there and Clippy warnings in code that only exists there,
 such as `cfg(windows)` parts. It needs no Windows or Apple SDK, because nothing is linked:
 [crosstools.py](crosstools.py) stands in for the C tools of the other system.

@@ -16,11 +16,13 @@ docs/src/formats/text/vehicles/setvars.md).
 
 Environment: OMSI (install, default below), OPTS_BIN (target/debug/opts-game), PORT (44271).
 Needs ImageMagick (`compare`). The game opens a window; throw-away XDG directories are used.
+Needs Linux: the game reads its folders from XDG_* on Linux only; other systems are refused.
 Results: <out>/before.png, <out>/after_<name>.png, <out>/options.json, <out>/report.json.
 """
 import argparse
 import json
 import os
+import platform
 import secrets
 import shutil
 import socket
@@ -31,6 +33,16 @@ import time
 from pathlib import Path
 
 DEFAULT_OMSI = "/home/louisgoodnews/nvme2n1/steamapps/common/OMSI 2"
+
+
+def require_linux():
+    """Stops with exit code 2 unless the system is Linux: the game reads XDG_* on Linux only, so
+    elsewhere it would use the user's own settings and caches (ISS-198). Nothing is started."""
+    system = platform.system()
+    if system != "Linux":
+        print(f"{Path(sys.argv[0]).name} needs Linux: the game ignores the XDG_* folders on {system} "
+              "and would use the user's own settings and caches. Nothing was started.", file=sys.stderr)
+        sys.exit(2)
 
 
 class Client:
@@ -82,6 +94,7 @@ def main():
     ap.add_argument("--crop", default="0.15,0.18,0.85,0.65", help="x0,y0,x1,y1 as fractions of the screenshot")
     ap.add_argument("changes", nargs="+", metavar="NAME=VALUE")
     a = ap.parse_args()
+    require_linux()
     frac = tuple(float(x) for x in a.crop.split(","))
     omsi = os.environ.get("OMSI", DEFAULT_OMSI)
     binp = os.environ.get("OPTS_BIN", "target/debug/opts-game")

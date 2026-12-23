@@ -66,13 +66,16 @@ def step(name: str, action, env=None, quiet=False) -> bool:
     return code == 0
 
 
-def need(tool: str, install: str) -> None:
-    """Skips the whole module when the tool is not installed."""
+def need(tool: str, install: str, required: bool = False) -> None:
+    """Skips the whole module when the tool is not installed; with `required`, fails it instead."""
     if not shutil.which(tool):
+        if required:
+            fail(f"{tool} is not installed. Install: {install}")
+            done()
         skip(f"{tool} is not installed. Install: {install}")
-    done = subprocess.run([tool, "--version"], capture_output=True, text=True, encoding="utf-8",
-                          errors="replace", check=False)
-    log(f"tool  {tool}: {((done.stdout or done.stderr).splitlines() or ['?'])[0]}")
+    version = subprocess.run([tool, "--version"], capture_output=True, text=True, encoding="utf-8",
+                             errors="replace", check=False)
+    log(f"tool  {tool}: {((version.stdout or version.stderr).splitlines() or ['?'])[0]}")
 
 
 def fail(reason: str) -> None:

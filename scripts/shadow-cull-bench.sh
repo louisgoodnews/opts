@@ -12,7 +12,10 @@
 #   the poses: the mirror and quality controls only act with PRE="graphics.light_quality_mode=custom"), ROUNDS (3), HOUR (12), WARM (20), SETTLE (3), SAMPLE (8), PORT (44253), POSES (as in
 #   instancing-bench.sh: "name forward_m right_m up_m yaw_offset_deg pitch_deg" per line).
 # Results: $OUT/samples.jsonl (one line per pose, round and setting), $OUT/game.log.
+# Needs Linux: the game reads its folders from XDG_* on Linux only (see require-linux.sh).
 set -euo pipefail
+# shellcheck source=require-linux.sh
+source "$(dirname "${BASH_SOURCE[0]}")/require-linux.sh"
 label=$1; map=$2; entry=$3; veh=$4
 OMSI=${OMSI:-"/home/louisgoodnews/nvme2n1/steamapps/common/OMSI 2"}
 BIN=${OPTS_BIN:-target/release/opts-game}
