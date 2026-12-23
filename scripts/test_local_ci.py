@@ -11,6 +11,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Scratch for temporary test folders: the benchmark area under HOME, never the system temp dir.
+_SCRATCH = Path.home() / ".local/share/opts/benchmark/test-scratch"
+_SCRATCH.mkdir(parents=True, exist_ok=True)
 CHECKS = ROOT / "scripts" / "ci" / "checks"
 sys.path.insert(0, str(ROOT / "scripts" / "ci"))
 import crosstools  # noqa: E402
@@ -32,7 +35,7 @@ NOT_MIRRORED = ("apt-get", "rustup", "set -o", "cargo test --workspace --no-fail
 
 class Runner(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
+        tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
         self.addCleanup(tmp.cleanup)
         self.checks, self.logs = Path(tmp.name) / "checks", Path(tmp.name) / "logs"
         self.checks.mkdir()
@@ -120,7 +123,7 @@ class CrossTools(unittest.TestCase):
     def test_stand_ins_answer_and_write_the_files_the_real_tools_would(self):
         env = crosstools.environment("aarch64-apple-darwin")
         cc, ar, pkg = (env[f"{k}_aarch64_apple_darwin"] for k in ("CC", "AR", "PKG_CONFIG"))
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(dir=_SCRATCH) as tmp:
             def written(name, *command):
                 subprocess.run(command, check=True, capture_output=True)
                 return (Path(tmp) / name).is_file()
