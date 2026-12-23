@@ -30,7 +30,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import knowledge_check_fields as kf  # noqa: E402
-from knowledge_common import HUB, anchors, glossary_entries, glossary_files, read, strip_fences  # noqa: E402
+from knowledge_common import HUB, anchors, glossary_entries, glossary_files, read, rel_path, strip_fences  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CENSUS_REPORT = os.path.join("reports", "01-installation-inventory.md")
@@ -42,7 +42,7 @@ def check_links(root):
     findings = []
     anchor_cache = {}
     for f in sorted(glob.glob(os.path.join(root, HUB, "**", "*.md"), recursive=True)):
-        rel = os.path.relpath(f, root)
+        rel = rel_path(f, root)
         text = strip_fences(read(f))
         for m in re.finditer(r"\]\(([^)\s]+)\)", text):
             url = m.group(1)
@@ -60,7 +60,7 @@ def check_links(root):
                 if frag not in anchor_cache[target]:
                     findings.append(
                         f"anchor: {rel}:{line}: {url} names no heading in "
-                        f"{os.path.relpath(target, root)}"
+                        f"{rel_path(target, root)}"
                     )
     return findings
 
@@ -68,7 +68,7 @@ def check_links(root):
 def check_glossary(root):
     findings = []
     for f in glossary_files(root):
-        rel = os.path.relpath(f, root)
+        rel = rel_path(f, root)
         for title, n, body in glossary_entries(f):
             text = "\n".join(body)
             if not EVIDENCE.search(text):

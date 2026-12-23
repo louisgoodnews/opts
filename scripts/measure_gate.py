@@ -4,7 +4,8 @@ a run that would not be evidence; it takes and holds no lock.
 
 Prints one JSON line (timestamp, `uptime`, load averages, thread count, state of `game.lock` and
 `heavy.lock`, verdict) so that a report can paste it. Exit code 0 when the 1-minute load average is
-below the limit (default 2.0, for 16 threads), 3 when it is not (the run is invalid, CLAUDE.md §5).
+below the limit (default 2.0, for 16 threads), 3 when it is not (the run is invalid, CLAUDE.md §5), 2 when the system
+has no load average (Windows), so nothing can be said about the run.
 
 The gate reads one moment only. The protocol asks for 60 s below the limit before a run; the
 operator waits for that, then runs this script right before the run and pastes its line.
@@ -27,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXIT_OK = 0
 EXIT_BUSY = 3
+EXIT_UNKNOWN = 2
 DEFAULT_MAX_LOAD = 2.0
 
 
@@ -83,6 +85,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-load", type=float, default=DEFAULT_MAX_LOAD,
                         help="refuse when the 1-minute load average is at or above this (default 2.0)")
     args = parser.parse_args(argv)
+    if not hasattr(os, "getloadavg"):
+        print("measure_gate: this system has no load average; the run cannot be judged", file=sys.stderr)
+        return EXIT_UNKNOWN
     loads = os.getloadavg()
     locks = {
         "game.lock": lock_state(lock_dir("OPTS_SCRATCH") / "game.lock"),

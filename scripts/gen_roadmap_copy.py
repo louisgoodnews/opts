@@ -36,7 +36,7 @@ def rewrite_links(text: str, target_dir: str) -> str:
         if re.match(r"^(https?:|mailto:|#)", target):
             return m.group(0)
         path, _, frag = target.partition("#")
-        new = os.path.relpath(os.path.normpath(path), target_dir)
+        new = os.path.relpath(os.path.normpath(path), target_dir).replace(os.sep, "/")
         return f"{m.group(1)}({new}{'#' + frag if frag else ''})"
 
     return LINK.sub(fix, text)
@@ -96,7 +96,7 @@ def main() -> int:
         if old != new:
             stale.append(path)
             if not check:
-                with open(path, "w", encoding="utf-8") as f:
+                with open(path, "w", encoding="utf-8", newline="\n") as f:
                     f.write(new)
     if check and stale:
         print("out of date (run python3 scripts/gen_roadmap_copy.py):", *stale, sep="\n  ")

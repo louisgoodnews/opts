@@ -16,7 +16,7 @@ import os
 import re
 import subprocess
 
-from knowledge_common import HUB, anchors, glossary_entries, glossary_files
+from knowledge_common import HUB, anchors, glossary_entries, glossary_files, rel_path
 
 # Strategy 5.1 template, in order (the test suite compares this with strategy.md).
 FIELDS = (
@@ -96,13 +96,13 @@ def spec_findings(root, f, where, value):
         return []
     if target.startswith(os.path.join(root, HUB) + os.sep) or frag in anchors(target):
         return []
-    return [f"spec: {where} Spec anchor #{frag} names no heading in {os.path.relpath(target, root)}"]
+    return [f"spec: {where} Spec anchor #{frag} names no heading in {rel_path(target, root)}"]
 
 
 def check_entry(root, f, n, title, body):
     """The non-git findings for one glossary entry."""
     fields = table_fields(body)
-    where = f"{os.path.relpath(f, root)}:{n}: entry '{title}'"
+    where = f"{rel_path(f, root)}:{n}: entry '{title}'"
     out = []
     if not fields:
         out.append(f"field: {where} has no field table (strategy 5.1)")
@@ -145,7 +145,7 @@ def fresh_paths(root, f, fields):
     paths = []
     hit = spec_target(f, fields.get("Spec", ""))
     if hit and os.path.exists(hit[0]):
-        paths.append(os.path.relpath(hit[0], root))
+        paths.append(rel_path(hit[0], root))
     code = code_home_paths(root, fields.get("Code home", ""))
     return paths + [p for p in code if os.path.exists(os.path.join(root, p))]
 
@@ -156,7 +156,7 @@ def check_freshness(root, git="git"):
     for f in glossary_files(root):
         for title, n, body in glossary_entries(f):
             fields = table_fields(body)
-            where = f"{os.path.relpath(f, root)}:{n}: entry '{title}'"
+            where = f"{rel_path(f, root)}:{n}: entry '{title}'"
             if "Verified" not in fields:
                 continue
             m = DATE.match(fields["Verified"].strip())

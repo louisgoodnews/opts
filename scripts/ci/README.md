@@ -1,0 +1,114 @@
+# Local CI
+
+The local CI runs the checks of GitHub CI on your own machine. It is the merge gate
+(CLAUDE.md, section 4). It runs on Linux, macOS and Windows and needs Python 3.11 or newer.
+
+| System | Start it with |
+| :--- | :--- |
+| Linux, macOS | `scripts/local-ci.sh` |
+| Windows (PowerShell) | `.\scripts\local-ci.ps1` |
+| any | `python scripts/local_ci.py` |
+
+All three take the same options:
+
+```bash
+scripts/local-ci.sh                    # the gate: groups `fast` and `build`
+scripts/local-ci.sh --fast             # compiles nothing, about 20 seconds
+scripts/local-ci.sh --os all           # the gate, and the checks for Linux, macOS and Windows
+scripts/local-ci.sh --all              # everything: also the `os` and `extra` groups
+scripts/local-ci.sh --only clippy,test # single modules
+scripts/local-ci.sh --list             # all modules, their group and the CI step they mirror
+scripts/local-ci.sh --help             # all options
+```
+
+On a machine with the build lock, start it as `seq-run.sh bash scripts/local-ci.sh`. The modules
+call plain `cargo`, so the lock is taken once, for the whole run.
+
+## Checking for other operating systems
+
+`--os` takes `windows`, `macos`, `linux`, `all`, or the name of any Rust target, for example
+`--os windows,x86_64-unknown-freebsd`. It runs Clippy on the whole workspace, tests included, for
+each of them. Only this check: `--only other-os --os windows`. Each target must be installed once:
+
+```bash
+rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin x86_64-unknown-linux-gnu
+```
+
+This finds code that does not compile there and Clippy warnings in code that only exists there,
+such as `cfg(windows)` parts. It needs no Windows or Apple SDK, because nothing is linked:
+[crosstools.py](crosstools.py) stands in for the C tools of the other system.
+
+**It does not run anything there.** The tests, the linking and the C code of dependencies are only
+checked by running the local CI on that system.
+
+## Result and logs
+
+Each run writes to `target/local-ci/<time>-<pid>/`: one log per module and `summary.txt`.
+`target/local-ci/latest` holds the path of the last run. Every command is logged with its folder,
+exit code and duration.
+
+| Result | Meaning |
+| :--- | :--- |
+| `pass` | every step of the module passed |
+| `FAIL` | at least one step failed; the other steps and modules still ran |
+| `SKIP` | a tool is missing, so **nothing was checked**; the log says how to install it |
+
+A skip does not fail the run. `--strict` makes it fail.
+
+## Modules
+
+| Module | Group | Checks | GitHub CI |
+| :--- | :--- | :--- | :--- |
+| `10-hygiene` | fast | conflict markers, whitespace errors of the branch | no |
+| `15-format` | fast | `cargo fmt` | yes |
+| `20-docs` | fast | links, roadmap copies and audit, crate graph | yes |
+| `25-structure` | fast | file and function limits, OMSI boundary, size report | yes |
+| `30-script-tests` | fast | all `scripts/test_*.py` | one of them |
+| `35-shell` | fast | syntax of the shell scripts | no |
+| `40-lockfile` | fast | `Cargo.lock` matches the manifests | no |
+| `45-deny` | fast | licences, bans and sources (needs `cargo-deny`) | yes |
+| `50-clippy` | build | Clippy, warnings are errors | yes |
+| `55-check` | build | all targets with default features | yes |
+| `60-test` | build | the full test suite with `--no-fail-fast` | yes |
+| `65-other-os` | os | the workspace for other systems (`--os`) | in part |
+| `70-rustdoc` | build | rustdoc, warnings are errors | yes |
+| `75-mdbook` | build | both books (needs `mdbook`) | yes |
+| `80-advisories` | extra | known vulnerabilities (needs `cargo-deny` and network) | no |
+| `82-workflows` | extra | workflow files (needs `actionlint`) | no |
+| `84-shellcheck` | extra | shell lint (needs `shellcheck`) | no |
+| `86-unused-deps` | extra | unused dependencies (needs `cargo-machete`) | no |
+| `88-secrets` | extra | secrets in the history (needs `gitleaks`) | no |
+| `90-hardware-targets` | extra | the hardware probe for six other targets | yes |
+
+The modules that GitHub CI does not have follow what other Rust projects run in theirs
+(2026-12-23): Bevy, tokio, mdBook and ripgrep check formatting, lints, tests, rustdoc and
+`--locked` builds, and among them `cargo deny` or `cargo audit`, typos, unused dependencies and
+minimal feature sets.
+
+**Not covered:** running the tests on another system than this one, CodeQL, and publishing the book.
+
+## Add a module
+
+Create `scripts/ci/checks/NN-name.py`; the number sets the order. The runner finds it by itself.
+
+```python
+#!/usr/bin/env python3
+# desc: One line for --list and the log
+# group: fast
+# mirrors: ci.yml: job / step (or: local only)
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import cilib as ci  # noqa: E402
+
+ci.need("some-tool", "how to install it")  # skips the module when the tool is missing
+ci.step("what it checks", "some-tool --check")
+
+ci.done()
+```
+
+Use `fast` for checks without compiling, `build` for compiling, `os` for other systems, and `extra`
+for checks that need network or must not decide a merge. Add the module to the table above. Do not
+call a shell: modules must work on Windows. A module also runs alone:
+`python scripts/ci/checks/NN-name.py`.

@@ -29,7 +29,7 @@ def run(loads: tuple[float, float, float], *args: str) -> tuple[int, dict]:
     """Exit code and the parsed JSON line, with the load average mocked."""
     out = io.StringIO()
     err = io.StringIO()
-    with mock.patch("os.getloadavg", return_value=loads), \
+    with mock.patch("os.getloadavg", create=True, return_value=loads), \
             mock.patch.object(mg, "uptime_line", return_value="fixture uptime"), \
             contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         code = mg.main(list(args))
@@ -70,7 +70,7 @@ class Gate(unittest.TestCase):
 
     def test_refusal_message_goes_to_stderr(self) -> None:
         err = io.StringIO()
-        with mock.patch("os.getloadavg", return_value=(5.0, 5.0, 5.0)), \
+        with mock.patch("os.getloadavg", create=True, return_value=(5.0, 5.0, 5.0)), \
                 mock.patch.object(mg, "uptime_line", return_value=None), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
             self.assertEqual(mg.main([]), 3)
@@ -111,14 +111,22 @@ class Gate(unittest.TestCase):
         self.assertTrue(lock.exists())
         self.assertEqual(lock.stat().st_mtime_ns, before)
 
+    def test_a_system_without_load_average_is_not_called_idle(self) -> None:
+        err = io.StringIO()
+        with mock.patch.dict(os.__dict__), contextlib.redirect_stderr(err):
+            os.__dict__.pop("getloadavg", None)
+            self.assertEqual(mg.main([]), mg.EXIT_UNKNOWN)
+        self.assertIn("no load average", err.getvalue())
+
     def test_custom_limit_is_used(self) -> None:
         code, record = run((1.5, 1.5, 1.5), "--max-load", "1.0")
         self.assertEqual(code, 3)
         self.assertEqual(record["max_load_1m"], 1.0)
 
     def test_lock_directory_defaults_to_the_nvme_scratch_folder(self) -> None:
+        # Before the environment is cleared: on Windows it names the home folder.
+        expected = Path(os.path.expanduser("~/nvme2n1/Dokumente/opts-scratch"))
         with mock.patch.dict(os.environ, {}, clear=True):
-            expected = Path(os.path.expanduser("~/nvme2n1/Dokumente/opts-scratch"))
             self.assertEqual(mg.lock_dir("OPTS_SCRATCH"), expected)
             self.assertEqual(mg.SCRATCH_DEFAULT, expected)
 

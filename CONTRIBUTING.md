@@ -100,8 +100,11 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
 - Run the local CI suite before submitting or committing:
   ```bash
   ./scripts/local-ci.sh      # Linux / macOS
-  .\scripts\local-ci.ps1     # Windows PowerShell
+  ./scripts/local-ci.sh --fast   # checks that compile nothing, about 20 seconds
+  .\scripts\local-ci.ps1     # Windows PowerShell, same options
+  ./scripts/local-ci.sh --os all # also checks the code for Linux, macOS and Windows
   ```
+  The modules, options and logs are described in [scripts/ci/README.md](scripts/ci/README.md).
 - **Git pre-commit hook (opt-in):** `scripts/install-hooks.sh` sets `core.hooksPath` to `scripts`. The hook checks the **staged** tree (exported to `target/precommit-tree` when you have unstaged changes, so they cannot hide a broken commit; no `git stash`): formatting, Clippy and Rustdoc with `-D warnings`, the roadmap copies, links, roadmap audit and crate graph. `OPTS_PRECOMMIT_TESTS=1` adds the test suite (CI always runs it). `git commit --no-verify` skips it; CI does not skip.
 - **Disk:** `target/` grows to over 100 GB with several worktrees. Share one with `CARGO_TARGET_DIR`, and trim it with `cargo clean -p <crate>` or `cargo sweep --time 14` (`cargo install cargo-sweep`).
 
@@ -196,9 +199,9 @@ By contributing to this project, you **affirm** that:
    - **Confirm the Legal Affirmation** (checkbox provided in the template).
    - Describe how you tested the changes.
 5. **Wait for review:** A maintainer will review your PR. We may request changes.
-6. **Merge:** Once approved and CI passes, your PR will be merged.
+6. **Merge:** Once approved and `scripts/local-ci.sh` passes on the commit, your PR will be merged. GitHub CI is extra information, not the gate.
 
-**Pre-merge gate:** Before any merge into `master`, run `scripts/premerge_gate.sh` on the branch. It runs Clippy and Rustdoc with `-D warnings` on the HEAD tree and must exit 0.
+**Pre-merge gate:** Before any merge into `master`, run `scripts/local-ci.sh` on the branch; it must exit 0. `scripts/premerge_gate.sh` is the shorter form without tests (Clippy and Rustdoc with `-D warnings` on the HEAD tree) and does not replace it.
 
 ---
 

@@ -110,7 +110,7 @@ class RoadmapRatchet(unittest.TestCase):
 
 def scratch_dir() -> str:
     """Scratch parent for temporary test trees (the machine's `/tmp` is not used)."""
-    path = Path("/home/louisgoodnews/nvme2n1/Dokumente/opts-scratch/work")
+    path = Path.home() / ".local/share/opts/benchmark/test-scratch"
     path.mkdir(parents=True, exist_ok=True)
     return str(path)
 
