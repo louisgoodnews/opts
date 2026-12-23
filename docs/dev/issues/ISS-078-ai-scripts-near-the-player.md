@@ -5,7 +5,7 @@
 | **Issue** | ISS-078 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0103](../../src/roadmap/phase-4/M-0103.md) AI Scripts Near the Player |
-| **Status** | open, narrowed 2026-11-26 by the code check; 2026-11-30: items 1 and 4 closed, items 2, 3 and 5 open (see Next) |
+| **Status** | open, narrowed 2026-11-26 by the code check; 2026-11-30: items 1 and 4 closed, items 2, 3 and 5 open (see Next); desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -38,3 +38,12 @@ answer:
 
 - The phase card says which AI vehicles are script-driven and which use the fallback, with counts.
 - The load-time gate has a test that fails without it.
+
+## Research (2026-12-23)
+
+Full note: [ISS-072 and ISS-078 AI traffic research](../research/iss072-078-ai-traffic-2026-12-23.md).
+
+- Item 2 (gate test): the claims are mostly right. Two are wrong: `SpawnLocals` and the others are tuple aliases with no `pub(super)` fields, and `job_for_tests` is `pub(crate)`. Proposed seam: a predicate `!scheduled && is_fallback(path)` in `ai_script/fallback.rs`, unit-tested in-crate, with no `test-support` feature (note section 6.2). The call site stays untested.
+- Item 3 (options A and B): proposed A, keep scheduled vehicles out of the drive. Option B as written changes nothing, because no listed vehicle is a bus, and it would double-attach the script engine (note section 6.3).
+- Car-following defaults: T, s0 and δ match the IDM example; a and b are higher than the example (note section 7).
+- Still open for the owner: whether a scheduled bus's script writes `M_Wheel` (OMSI observation), and whether to add an App-based call-site test.

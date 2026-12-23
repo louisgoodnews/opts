@@ -5,7 +5,7 @@
 | **Issue** | ISS-046. Research item RG-05 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | none (vision only) |
-| **Status** | owner decision 2026-11-22: vision item, no milestone |
+| **Status** | owner decision 2026-11-22: vision item, no milestone; desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -28,3 +28,13 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The desig
 ## Done when
 
 - The vision entry has either a scope note with the decided roles, or a "deferred" or "dropped" mark with the owner's decision date.
+
+
+## Research (2026-12-23)
+
+[Gameplay scope note, 2026-12-23](../research/iss046-050-gameplay-scope-2026-12-23.md)
+
+- Answered: the determinism rules permit lockstep in principle but claim bit equality only on one machine, so cross-machine lockstep is not supported (section 4.1).
+- Answered: public Bevy networking crates and their Bevy versions (bevy_replicon, lightyear, bevy_renet, bevy_quinnet target Bevy 0.20; bevy_matchbox 0.15 targets 0.19). Section 4.2.
+- Proposed first state for a dispatcher and driver: timetable run state, vehicle pose, boarding counts; stop requests not built (section 4.3).
+- Decided already (2026-11-22): vision item, no milestone. Still open for the owner, if it is ever picked up: lockstep or server-authoritative. The vision entry (vision.md:91) has no scope note yet.

@@ -5,7 +5,7 @@
 | **Issue** | ISS-106 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; the OMSI 2 glossary entry cannot give a version until this is settled) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done 2026-11-29: the hub states engine build 2.3.004 (report 06). Open items: Steam build mapping, rail claim citing 2.2.032 |
+| **Status** | done 2026-11-29: the hub states engine build 2.3.004 (report 06). Open items: Steam build mapping, rail claim citing 2.2.032; desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -36,3 +36,11 @@ The hub states one version rule: which string names the build, and which build e
 - [ ] Every spec header that cites a version names the observation source. Not done here: `coordinates.md`, `x.md`, `o3d.md`, `M-0002.md` cite 2.3.004 without a source note. Left for the spec owner.
 - [x] The OMSI 2 glossary entry, when written, cites report 06 and uses 2.3.004 only. No OMSI 2 entry exists yet; the options-file entry now points to report 06.
 - [ ] `docs/src/simulation/rail-vehicles.md` line 101 (2.2.032) checked against the current build. Open, owner decision.
+
+## Research (2026-12-23)
+
+Desk research note: [iss051-100-106 community facts](../research/iss051-100-106-community-facts-2026-12-23.md).
+
+- Answered: no public changelog found that ties 2.3.004 or 2.2.032 to a date or Steam build. Only one store listing snippet shows v2.3.004 for the base game (section 4).
+- Still open: the Steam build mapping (SteamDB patch notes not reachable from this run). The source for the rail-feature version is not found; the only 2.2.032 statement is the repo's own, tagged [SDK] without a source.
+- Still open for the owner: a runtime check of user-driven trains on a named build. Not run here.

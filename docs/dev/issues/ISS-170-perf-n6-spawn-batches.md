@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
-| **Status** | approved: research spike first (owner, 2026-12-11) |
+| **Status** | approved: research spike first (owner, 2026-12-11); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N6 |
 
 ## Summary
@@ -19,3 +19,12 @@ N6 decided 2026-12-11: research spike first (measure the apply cost before any b
 
 - Apply time per 1,000 entities falls by at least 40 % on Spandau, with the `profile` layer, or falsified.
 - Handle indices stable across the batch; deterministic spawn order.
+
+## Research (2026-12-23)
+
+Desk research note: [spawn cost and tile coordinator, 2026-12-23](../research/iss157-161-170-spawn-cost-2026-12-23.md).
+
+- Answered: Bevy 0.20.x provides `Commands::spawn_batch` and `insert_batch`, with the bounds and the `ChildOf` case (§4.2). OPTS uses neither.
+- Answered: transform static-subtree optimisation is on by default and not changed by OPTS (§4.3).
+- Open: Bevy 0.20 release notes were not read (blocked). The 40 % falsifier needs the apply cost measured apart from recording: procedure in §4.5.
+- Open for the owner: a micro bench, then a Spandau profile run on an idle machine.

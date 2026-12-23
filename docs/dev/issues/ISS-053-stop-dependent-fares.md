@@ -5,7 +5,7 @@
 | **Issue** | ISS-053. Research item RG-12 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0170](../../src/roadmap/phase-18/M-0170.md) Stop-Dependent Fares (proposed 2026-11-22), kept separate from [M-0156](../../src/roadmap/phase-16/M-0156.md) Cash Desk and Change, which is not extended |
-| **Status** | in progress 2026-12-02 (M-0170, `agent/m0170-bystops`): first slice `bf4401a4` builds stop-dependent fares by stops; zone fares are not built ([decision 0035](../../decisions/0035-m0170-bystops-only.md)). Open: game run, price-rise claim |
+| **Status** | in progress 2026-12-02 (M-0170, `agent/m0170-bystops`): first slice `bf4401a4` builds stop-dependent fares by stops; zone fares are not built ([decision 0035](../../decisions/0035-m0170-bystops-only.md)). Open: game run, price-rise claim; desk research 2026-12-23, see Research below |
 
 ## Problem
 
@@ -30,3 +30,12 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Fare rule
 
 - M-0156's scope says whether fare computation is in, with a recorded decision.
 - If in, the fare rule spec exists on the card, and the price-rise claim is either checked or marked unverified.
+
+## Research (2026-12-23)
+
+Desk research note: [iss051-100-106 community facts](../research/iss051-100-106-community-facts-2026-12-23.md).
+
+- Answered: the 1986 to 1994 span is public (publisher chronology text), but no public source found says fares rise. The repo's "prices rise" claim rests on the base manual, which is not in this worktree; it stays unverified (section 5.1).
+- Answered: the repo's ticket and chrono docs show a map or chrono entry can name a ticket pack for a period; prices come from the `.otp` pack (section 5.2).
+- Still open: which pack wins when two active chrono entries each name one. Needs a runtime test or OMSI rule source.
+- Historical BVG fares found only as fragments (context only, section 5.3). Not for any spec.

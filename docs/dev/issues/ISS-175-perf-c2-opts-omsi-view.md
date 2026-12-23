@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0197](../../src/roadmap/phase-20/M-0197.md) (phase 20) |
-| **Status** | approved: measure first, no crate yet (owner, 2026-12-11) |
+| **Status** | approved: measure first, no crate yet (owner, 2026-12-11); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C2 |
 
 ## Summary
@@ -19,3 +19,12 @@ C2 decided 2026-12-11: measure first (zero-copy measurements, R9). No crate befo
 
 - ADR 0066 (not yet written; proposed number).
 - Recommendation in the audit: safe reader with reused buffer first.
+
+## Research (2026-12-23)
+
+Full note: [iss163-175 file read and derived store](../research/iss163-175-file-read-and-derived-store-2026-12-23.md).
+
+- The safe copy removals need no new crate; they fit in the existing reader and parser crates (note §2.2).
+- Proposed: no-go for a new crate now. ADR 0066 is not needed until a measurement justifies it (note §8).
+- The audit's file list is partly wrong: `read.rs:32` is not on the map path, and `compose_tile_ground` has no game caller (note, Follow-ups).
+- ADR 0071 is the replay format, not the unsafe exception.
