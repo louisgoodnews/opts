@@ -25,11 +25,11 @@ pub mod completions;
 pub mod config;
 #[cfg(feature = "client")]
 pub mod debug;
-#[cfg(feature = "client")]
-pub mod logs;
 pub mod exit;
 #[cfg(feature = "client")]
 pub mod group;
+#[cfg(feature = "client")]
+pub mod logs;
 #[cfg(feature = "client")]
 pub mod output;
 pub mod reference;

@@ -140,4 +140,3 @@ pub fn decode(bytes: &[u8]) -> Result<Wav, WavError> {
         samples,
     })
 }
-

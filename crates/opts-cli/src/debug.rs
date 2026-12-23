@@ -54,7 +54,12 @@ pub fn list(dir: &Path) -> std::io::Result<Vec<CrashReport>> {
         .filter_map(Result::ok)
         .filter_map(|e| parse_name(&e.file_name().to_string_lossy()))
         .collect();
-    reports.sort_by(|a, b| b.unix_time.cmp(&a.unix_time).then(b.pid.cmp(&a.pid)).then(b.file.cmp(&a.file)));
+    reports.sort_by(|a, b| {
+        b.unix_time
+            .cmp(&a.unix_time)
+            .then(b.pid.cmp(&a.pid))
+            .then(b.file.cmp(&a.file))
+    });
     Ok(reports)
 }
 
@@ -124,7 +129,12 @@ mod tests {
 
     #[test]
     fn other_names_are_not_reports() {
-        for name in ["notes.txt", "opts-crash-x-1.txt", "opts-crash-1-2-3-4.txt", "opts-crash-1-2.log"] {
+        for name in [
+            "notes.txt",
+            "opts-crash-x-1.txt",
+            "opts-crash-1-2-3-4.txt",
+            "opts-crash-1-2.log",
+        ] {
             assert!(parse_name(name).is_none(), "{name}");
         }
     }

@@ -1,18 +1,17 @@
 //! OPTS Game - Core application orchestration, state management, and consumer UI screens.
 
 pub mod action_settings;
-pub mod report_modal;
-pub mod toast_bridge;
 pub mod app;
 pub mod app_state;
 pub mod audio_content;
 pub mod bus_config;
 pub mod bus_config_spawn;
 pub mod career;
+pub mod report_modal;
+pub mod toast_bridge;
 pub use opts_catalogue_service as catalogue_service;
 pub mod content_facts;
 pub mod control;
-pub mod control_widgets;
 pub mod control_audio;
 pub mod control_breakdown;
 pub mod control_configs;
@@ -36,6 +35,7 @@ pub mod control_tiles;
 pub mod control_trace;
 pub mod control_traffic;
 pub mod control_ui;
+pub mod control_widgets;
 pub mod drive_history;
 pub mod drive_trace;
 pub mod driver_aids;

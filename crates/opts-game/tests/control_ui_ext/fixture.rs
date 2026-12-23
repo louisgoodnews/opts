@@ -53,7 +53,11 @@ pub(super) fn fixture() -> Fixture {
         token: Some(TEST_TOKEN.to_string()),
         ..ControlConfig::default()
     }));
-    opts_game::control_widgets::register(&mut app.world_mut().resource_mut::<opts_bevy::control::state::ControlRegistry>());
+    opts_game::control_widgets::register(
+        &mut app
+            .world_mut()
+            .resource_mut::<opts_bevy::control::state::ControlRegistry>(),
+    );
     let chord = Chord::default();
     let seen = chord.0.clone();
     app.insert_resource(chord).add_systems(Update, watch_chord);

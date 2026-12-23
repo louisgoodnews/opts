@@ -40,7 +40,10 @@ pub fn vehicle_input_system(
         {
             if let Some(toasts) = toasts.as_mut() {
                 toasts.write(ToastRequest {
-                    key: ("hud-refuel-refused", "Refuel refused: stop the vehicle first."),
+                    key: (
+                        "hud-refuel-refused",
+                        "Refuel refused: stop the vehicle first.",
+                    ),
                     duration_secs: 4.0,
                     above_modal: false,
                 });

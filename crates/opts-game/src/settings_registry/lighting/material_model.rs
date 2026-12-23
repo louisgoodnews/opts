@@ -33,7 +33,15 @@ pub fn descriptors() -> Vec<D> {
         115,
         "set-material-model",
         "set-material-model-desc",
-        &["material", "pbr", "roughness", "gloss", "specular", "reflectance", "paint"],
+        &[
+            "material",
+            "pbr",
+            "roughness",
+            "gloss",
+            "specular",
+            "reflectance",
+            "paint",
+        ],
     );
     entry.apply = Apply::NextLoad;
     vec![entry]
