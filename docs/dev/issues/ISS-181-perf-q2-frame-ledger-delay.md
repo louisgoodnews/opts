@@ -17,3 +17,7 @@ Frame ledger across systems (N1, C4 in M-0199), with a visible spawn delay accep
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss181-2026-12-24.md](../research/iss181-2026-12-24.md). Partly carried out: the decision is recorded, but no frame ledger exists in code (`crates/opts-stream-budget/src/frame.rs`), and the 30 % threshold has no metric yet. ISS-177 still says C4 is deferred.

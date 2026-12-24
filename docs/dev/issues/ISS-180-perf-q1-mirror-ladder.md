@@ -17,3 +17,7 @@ Mirror refresh is halved from ladder level 1 or 2 (option 1). Implement in M-018
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss180-2026-12-24.md](../research/iss180-2026-12-24.md). Not carried out: the ladder in `crates/opts-light-quality/src/ladder.rs:44-45` is unchanged. Open: start at level 1 or 2, and whether ambient panes follow the ladder.

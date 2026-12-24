@@ -17,3 +17,7 @@ Write `docs/src/architecture/determinism-replays.md` first, as a prerequisite fo
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss188-2026-12-24.md](../research/iss188-2026-12-24.md). Carried out: `docs/src/architecture/determinism-replays.md` exists (written 2026-12-12) and ADR 0070 makes its rules binding. Open: three stale citations on the page and the replay format (ADR 0071, proposed).

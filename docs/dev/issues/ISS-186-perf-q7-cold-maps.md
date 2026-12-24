@@ -17,3 +17,7 @@ Measure the two other reference maps cold before any load-time decision.
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss186-2026-12-24.md](../research/iss186-2026-12-24.md). Not carried out: only Köln has a cold-cache measurement (BOARD.md:322, the issue cites :320). The method is in the protocol page §8; no run was made.

@@ -17,3 +17,7 @@ Static merging is productised now, behind a user setting.
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss183-2026-12-24.md](../research/iss183-2026-12-24.md). Not carried out: merging is still the `OPTS_INSTANCING=merge` environment variable (`crates/opts-bevy-instancing/src/lib.rs:27-35`), with no settings key. Open: default value and scope.

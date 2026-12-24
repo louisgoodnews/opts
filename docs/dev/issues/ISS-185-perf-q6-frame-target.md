@@ -17,3 +17,7 @@ Frame target: 60 fps on high settings, 30 fps on low settings.
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss185-2026-12-24.md](../research/iss185-2026-12-24.md). Not carried out in code: the governor takes one target (`crates/opts-light-quality/src/governor/constants.rs:4-8`) and nothing maps high or low settings to it. The protocol page records the decision but is not accepted.
