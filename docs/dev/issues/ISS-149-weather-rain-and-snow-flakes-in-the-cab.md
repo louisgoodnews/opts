@@ -156,3 +156,7 @@ The owner decides whether the cab view must be clear of precipitation, or whethe
 The decision file under `docs/decisions/` is not written: the answer to point 2 depends on the
 motion-streak question, which only a clip can settle. If the clip shows that snow has its own dot
 and is not drawn with the rain material, no new material is needed, and a decision may be unnecessary.
+
+## Research (2026-12-24)
+
+Desk note: [../research/iss149-2026-12-24.md](../research/iss149-2026-12-24.md). Confirms that the cab particle layer has no view scope and that snow has its own dot material. The cab capture and the snow-streak clip stay open.

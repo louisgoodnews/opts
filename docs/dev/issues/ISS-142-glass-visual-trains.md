@@ -22,3 +22,7 @@ The glass copies on trains (ISS-139) have no visual check. A train window seen f
 ## Done when
 
 - All stories above are checked, the owner has looked, and the gates pass.
+
+## Research (2026-12-24)
+
+Desk note: [../research/iss142-2026-12-24.md](../research/iss142-2026-12-24.md). Covers the train store path and the shared vehicle rule. No train capture was possible from desk research, so the view and the crop stay open.

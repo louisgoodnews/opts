@@ -51,3 +51,7 @@ Decided by the owner (2026-12-08): the stop brake (Haltestellenbremse) releases 
 ## Done when
 
 - Flat ground at zero throttle gives no movement in drive or neutral, a slope is held by the brake, the measurements above are repeated, the owner has looked, and the gates pass.
+
+## Research (2026-12-24)
+
+Desk note: [../research/iss151-2026-12-24.md](../research/iss151-2026-12-24.md). The throttle gate (step.rs) and the parking-brake hold (forces.rs) are in the code. The script reading (Story 6.1) and the game measurements stay open.

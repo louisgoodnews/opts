@@ -27,3 +27,7 @@ Observed 2026-12-08 on the MAN SD200 in the cockpit and external views.
 ## Done when
 
 - The puffs read as exhaust at idle and at speed in the cockpit and external views, the frame time stays within the target, and the owner has looked, and the gates pass.
+
+## Research (2026-12-24)
+
+Desk note: [../research/iss150-2026-12-24.md](../research/iss150-2026-12-24.md). Decision 0064 (option A) is accepted but not built. The note lists the code at emit.rs and the open frame-time and capture steps.

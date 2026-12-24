@@ -39,3 +39,7 @@ The code is unchanged in this branch; the finding is recorded only.
 ## Done when
 
 - All stories above are checked, the owner has looked, and the gates pass.
+
+## Research (2026-12-24)
+
+Desk note: [../research/iss144-2026-12-24.md](../research/iss144-2026-12-24.md). Decision 0072 (option 2) is in the code; the note lists what remains (a night capture, and ISS-140's stale wording).

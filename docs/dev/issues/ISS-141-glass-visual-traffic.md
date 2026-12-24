@@ -38,3 +38,7 @@ The glass copies on AI traffic (ISS-138) have no visual check yet. The camera mu
 ## Done when
 
 - All stories above are checked, the owner has looked, and the gates pass.
+
+## Research (2026-12-24)
+
+Desk note: [../research/iss141-2026-12-24.md](../research/iss141-2026-12-24.md). Covers the coordinate frames, the recorded same-traffic pairs, the glass-copy gate and the alpha and sync gap, with four options. The owner's look and the skipped traffic panes stay open.
