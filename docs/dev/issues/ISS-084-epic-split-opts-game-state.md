@@ -77,3 +77,7 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 - `opts-game-state` is at or below its budget, measured by `scripts/structure_audit.py check`.
 - Each new crate has a budget entry at its measured size and a crate-graph row.
 - `scripts/crate_graph.py --check` passes, and no consumer path changed.
+
+## Research (2026-12-24)
+
+Note: [iss084-2026-12-24.md](../research/iss084-2026-12-24.md). The split has already landed (eight commits on 2026-11-26), and the budget it targets was dropped on 2026-11-27.

@@ -65,3 +65,7 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 - `opts-audio` is at or below its budget (measured).
 - `opts-audio-curves` has a budget entry and a crate-graph row, and depends on no Bevy crate.
 - No consumer path changed (`opts-bevy` builds with the re-exports).
+
+## Research (2026-12-24)
+
+Note: [iss088-2026-12-24.md](../research/iss088-2026-12-24.md). The curves split (`opts-audio-curves`, no dependencies, no Bevy type) has landed on 2026-11-26; the 3-line overrun it fixed no longer fails any gate.

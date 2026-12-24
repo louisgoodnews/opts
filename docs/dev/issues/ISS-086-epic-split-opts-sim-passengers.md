@@ -68,3 +68,7 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 - `opts-sim-passengers` is at or below its budget (measured).
 - `opts-sim-passenger-model` has a budget entry and a crate-graph row, and is pure.
 - No consumer path changed.
+
+## Research (2026-12-24)
+
+Note: [iss086-2026-12-24.md](../research/iss086-2026-12-24.md). Stage 1 (`opts-sim-passenger-model`, pure, glam only) has landed on 2026-11-26; the budget it targeted was dropped on 2026-11-27.

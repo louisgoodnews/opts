@@ -72,3 +72,7 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 - `opts-challenge` is at or below its budget (measured).
 - Both new crates have budget entries and crate-graph rows; both are pure.
 - No consumer path changed.
+
+## Research (2026-12-24)
+
+Note: [iss089-2026-12-24.md](../research/iss089-2026-12-24.md). Both stages (model and scorer, facade of 5 lines) have landed on 2026-11-26, before M-0172; nothing in the workspace consumes `opts-challenge` yet.

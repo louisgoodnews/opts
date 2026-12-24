@@ -83,3 +83,7 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 - `opts-traffic` is at or below its budget, measured by the audit.
 - Each split-out crate has a budget entry and a crate-graph row.
 - No consumer path changed; `opts-traffic-lanes` depends on no Bevy crate.
+
+## Research (2026-12-24)
+
+Note: [iss085-2026-12-24.md](../research/iss085-2026-12-24.md). Stages 0 and 1 have landed (Blinker went to the lanes crate, not `opts-vehicle-traits`); stage 2 is not started and the budget it served was dropped on 2026-11-27.
