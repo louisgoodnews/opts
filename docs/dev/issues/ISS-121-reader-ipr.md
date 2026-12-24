@@ -36,3 +36,7 @@ the home of this reader.
 - [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists
   (no consumers yet, so the row lists none).
 - [x] `python3 scripts/structure_audit.py check` exits 0 (`f38bc613`).
+
+## Review (2026-12-24)
+
+[Review note](../research/review-121-2026-12-24.md): ready for the human review.

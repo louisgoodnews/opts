@@ -35,3 +35,7 @@ the home of this reader.
 - [x] The spec page's status line and parser metadata match the code (status 🟡 Draft; parser `opts-omsi-itx`).
 - [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: none yet (no consumer crate exists; `crate_graph.py --check` reports 0 differences).
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+[Review note](../research/review-120-2026-12-24.md): needs fixes first (the spec page has a wrong `BadPath` rule for an empty destination, a wrong "cut mid-entry" claim, and a file count that reads as 11).

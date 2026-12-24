@@ -45,3 +45,7 @@ the home of this reader.
 ## Research (2026-12-24)
 
 [Research note](../research/iss119-2026-12-24.md). The reader exists (`2df4f6df`; 13 test attributes, not run) and matches the XML finding. The crate-graph table row at line 492 still says placeholder.
+
+## Review (2026-12-24)
+
+[Review note](../research/review-119-2026-12-24.md): needs fixes first (the spec page says "no dependency"; the reader depends on `thiserror`).

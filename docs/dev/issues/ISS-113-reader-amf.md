@@ -35,3 +35,8 @@ the home of this reader.
 - [x] The spec page's status line and parser metadata match the code (`misc-types.md`, `.amf` entry: 🟡 draft, `opts-omsi-amf`, `opts_omsi_amf::parse`).
 - [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists (`a8088ec9`: the crate's dependency on `opts-omsi-scan` and the row).
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+- Review note: [review-113-2026-12-24.md](../research/review-113-2026-12-24.md)
+- Verdict: needs fixes first (the feedback rule in `[feedback]` is stricter than the spec says; see the note).

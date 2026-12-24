@@ -36,3 +36,8 @@ the home of this reader.
 - [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: none exist yet, and the
   graph says so.
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+- Review note: [review-115-2026-12-24.md](../research/review-115-2026-12-24.md)
+- Verdict: ready for the human review (no contradictions; four gaps to record, see the note).

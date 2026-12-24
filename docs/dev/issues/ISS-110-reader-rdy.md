@@ -49,3 +49,7 @@ the home of this reader.
   the crate graph row and node are updated.
 - Commit: see the git log of `agent/iss110-rdy` (the reader commit `feat(opts-omsi-rdy, ISS-110)` and
   the docs commit that records this).
+
+## Review (2026-12-24)
+
+Review note: [review-110-2026-12-24.md](../research/review-110-2026-12-24.md). Verdict: needs fixes first.
