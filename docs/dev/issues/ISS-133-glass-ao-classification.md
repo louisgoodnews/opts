@@ -23,3 +23,9 @@ Only glass receives the occlusion override, and the decision is a pure function 
 ## Done when
 
 - All stories above are checked, and the gates pass.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss133-2026-12-24.md)
+
+No pure classification function exists in `glass/look.rs`: the decision is in `glass_copy_of`, which also reads the run-time bindings, and the mirror, plain and water exclusions have no tests.
