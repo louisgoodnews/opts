@@ -29,3 +29,7 @@ the articulated reference.
 
 - The rig result for the SD200 is in M-0097 with the numbers, inside or outside the range.
 - Any change has a test that fails without it.
+
+## Research (2026-12-24)
+
+Desk research: [SD200 acceleration range](../research/iss080-2026-12-24.md). The rig result (16.2 s to 50 km/h) is already in M-0097; the open decision is the range itself, because the report says the 8 to 14 s figure has no source.
