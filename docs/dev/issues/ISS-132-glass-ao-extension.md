@@ -25,3 +25,9 @@ Glass needs an extended material whose fragment shader sets the PBR occlusion te
 ## Done when
 
 - All stories above are checked, and the gates pass.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss132-2026-12-24.md)
+
+The extension, its shader and the routing exist, but the routing is in `model/o3d_loading/part_builder/glass_copy.rs`, not `glass/sync.rs`; the normal override, not the occlusion term, is the working fix (ISS-136).
