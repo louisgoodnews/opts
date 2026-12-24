@@ -38,3 +38,7 @@ Give the key column one sizing rule shared by all Help rows: a fixed chip width 
 - The width-fit test is an estimate (9 px per character), not a measurement. The widest default chip (`F7 / Shift+F7 / Ctrl+F7`) is covered by it.
 - Not verified: the 1920x1080 screenshot, the real text width of the chips, and the rebound (longer) key texts. No game was run. Screenshot path: not recorded.
 - Settings screen: not checked and not changed. Its key rows still need the same review.
+
+## Research (2026-12-24)
+
+See the [research note](../research/iss055-2026-12-24.md). The fixed 240 px key chip is on this branch and the cited line numbers are stale; the Settings rows still have no shared rule and the screenshot is not recorded.

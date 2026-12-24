@@ -76,3 +76,7 @@ they are not in the labelled set; their length range is 0 to 164 m.
 * No labelled roofed negative exists on these maps. Lowering the minimum needs a precision test on a map that has
   bridges, canopies or station roofs.
 * Labels for the tall negatives above are by profile shape, not verified by placement.
+
+## Research (2026-12-24)
+
+See the [research note](../research/iss012-2026-12-24.md). The rule and its constants check out in code; no U-Bahn tunnel exists on Spandau, and the 10 m misses cannot be settled without a roofed non-tunnel map.

@@ -43,3 +43,7 @@ The M-0101 card was read against the tests by their names and bodies; the tests 
 M-0101 criteria 2 and 3 are therefore not evidenced, so this issue stays in progress. The M-0101 status and board line say so. The M-0124 card, its README row, its ROADMAP entry and the board line were compared and agree (reopened; ride height and steering tested; acceleration and braking margins not evidenced). Two stale sentences on the M-0124 card were corrected: M-0101 "not started" and steering "not built" (both contradicted the card's own status).
 
 Still open for closure: the M-0124 acceleration check (10 s distance, margin from the mass ratio) and braking check (margin, mass-ratio bound), and M-0101 acceptance 2 and 3 tests.
+
+## Research (2026-12-24)
+
+See the [research note](../research/iss027-2026-12-24.md). Master has the owner thresholds for criteria 2 and 3 and the card records them; the board line and this file still show the older open state, and the tests were not run here.
