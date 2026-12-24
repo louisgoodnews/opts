@@ -26,3 +26,7 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The swap 
 ## Done when
 
 - M-0135 has a scope note that says whether component swaps are in its scope, or a new proposed item exists and is linked.
+
+## Research (2026-12-24)
+
+See the [research note](../research/iss052-2026-12-24.md). The M-0135 scope note of 2026-11-25 meets the Done-when item; M-0169 still says "not approved to start", which conflicts with it.

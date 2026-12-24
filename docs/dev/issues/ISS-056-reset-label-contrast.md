@@ -40,3 +40,7 @@ Keep the disabled look, but do not let the scrim reduce the reset label below th
 
 - The disabled and enabled reset labels meet 4.5:1 on the light and the dark theme (and 7:1 in the high-contrast theme, as the audit requires).
 - The audit measures the disabled reset label on each theme, and the result is in the audit table.
+
+## Research (2026-12-24)
+
+See the [research note](../research/iss056-2026-12-24.md). The code follows decision 0018 (a measured blend, not the OnSurfaceVariant colour this issue describes); the audit still skips disabled labels.
