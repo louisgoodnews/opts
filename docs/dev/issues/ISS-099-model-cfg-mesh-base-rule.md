@@ -39,3 +39,7 @@ One `[mesh]` base rule, confirmed for each named family and for the rest of the 
 - `model_cfg.md` line 104 states one rule, tagged, and cites the report.
 - The doc comment in `opts-mesh-dir` matches that rule (a reviewer compares them).
 - Q-R01 is closed with its evidence, or stays open with a blocking label and its remaining count.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss099-2026-12-24.md). The code in `mesh_base_dir` implements the verdict rule. The doc comments of `model_mesh_dir` and `mesh_base_dir` do not state it, and Q-R01 stays open until the in-game check.
