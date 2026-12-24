@@ -5,7 +5,7 @@
 | **Issue** | ISS-061 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | to be triaged |
-| **Status** | open, reported 2026-11-25 |
+| **Status** | open, reported 2026-11-25; stages 1 and 2 on master, budget gate removed 2026-11-27 ([research note](../research/iss061-2026-12-24.md)) |
 
 ## Problem
 

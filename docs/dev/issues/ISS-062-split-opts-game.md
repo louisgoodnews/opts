@@ -5,7 +5,7 @@
 | **Issue** | ISS-062 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | to be triaged |
-| **Status** | open, reported 2026-11-25 |
+| **Status** | open, reported 2026-11-25; stage 1 leaves on master, stage 2 is the `opts-game-state` facade ([research note](../research/iss062-2026-12-24.md)) |
 
 ## Problem
 

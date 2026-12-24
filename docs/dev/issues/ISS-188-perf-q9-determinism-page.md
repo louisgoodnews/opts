@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0184](../../src/roadmap/phase-20/M-0184.md) (phase 20) |
-| **Status** | decided 2026-12-11 by the owner |
+| **Status** | decided 2026-12-11 by the owner; page written 2026-12-12 (`docs/src/architecture/determinism-replays.md`), ADR 0070 binding ([research note](../research/iss188-2026-12-24.md)) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 9; §8 |
 
 ## Summary

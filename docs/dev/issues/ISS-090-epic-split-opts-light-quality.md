@@ -5,7 +5,7 @@
 | **Issue** | ISS-090 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 2-line overrun) |
 | **Milestone** | none; epic (split of `opts-bevy`, [ISS-061](ISS-061-split-opts-bevy.md)) |
-| **Status** | open, reported 2026-11-26 (owner: split up the crates) |
+| **Status** | open, reported 2026-11-26 (owner: split up the crates); Bevy-free core landed 2026-11-26, ladder and resolve stayed in the facade ([research note](../research/iss090-2026-12-24.md)) |
 
 ## Problem
 

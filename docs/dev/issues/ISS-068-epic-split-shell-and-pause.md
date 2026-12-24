@@ -5,7 +5,7 @@
 | **Issue** | ISS-068 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic under [ISS-064](ISS-064-epic-split-opts-game.md) |
-| **Status** | open, reported 2026-11-25 (owner: "split them up") |
+| **Status** | open, reported 2026-11-25 (owner: "split them up"); shell leaves done, pause menu open ([research note](../research/iss068-2026-12-24.md)) |
 
 ## Problem
 

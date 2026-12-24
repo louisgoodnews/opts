@@ -5,7 +5,7 @@
 | **Issue** | ISS-066 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic. Builds on the earlier opts-sim split plan (`docs/dev/crate-split-sim.md`) |
-| **Status** | open, reported 2026-11-25 (owner: "one epic per crate") |
+| **Status** | open, reported 2026-11-25 (owner: "one epic per crate"); stages 1 to 3 on master ([research note](../research/iss066-2026-12-24.md)) |
 
 ## Problem
 

@@ -5,7 +5,7 @@
 | **Issue** | ISS-064 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic. Supersedes the open stages of [ISS-062](ISS-062-split-opts-game.md) |
-| **Status** | open, reported 2026-11-25 (owner: "new epic") |
+| **Status** | open, reported 2026-11-25 (owner: "new epic"); stages 1 and 2 done on master, stage 3 open ([research note](../research/iss064-2026-12-24.md)) |
 
 ## Problem
 

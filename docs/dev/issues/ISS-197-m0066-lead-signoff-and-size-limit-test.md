@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none; moved from [M-0066](../../src/roadmap/phase-10/M-0066.md), which closed 2026-12-21 by owner request |
-| **Status** | open. Two small items, one of them a sign-off. |
+| **Status** | open. Two small items, one of them a sign-off.; the size-limit regression test exists in `validate_tests.rs` ([research note](../research/iss197-2026-12-24.md)) |
 | **Area** | `opts-bevy` mesh validation (`crates/opts-bevy/src/model.rs:33`, the `MAX_PLAUSIBLE_EXTENT_M` limit); mesh audit registry |
 
 ## Summary

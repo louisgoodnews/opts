@@ -5,7 +5,7 @@
 | **Issue** | ISS-087 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; small overrun) |
 | **Milestone** | none; epic (follows the split of `opts-omsi` in [docs/dev/crate-split-omsi.md](../crate-split-omsi.md)) |
-| **Status** | open, reported 2026-11-26 (owner: split up the crates) |
+| **Status** | open, reported 2026-11-26 (owner: split up the crates); all four stages landed 2026-11-26 ([research note](../research/iss087-2026-12-24.md)) |
 
 ## Problem
 

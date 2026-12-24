@@ -5,7 +5,7 @@
 | **Issue** | ISS-063 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture decision) |
 | **Milestone** | none; owner decision needed before any code |
-| **Status** | decided 2026-11-25 by the owner: option 1 for the shared game-state crate, which may depend on Bevy directly (approved). Rule 4 amendment to name the exempt crates is still to be written |
+| **Status** | decided 2026-11-25 by the owner: option 1 for the shared game-state crate, which may depend on Bevy directly (approved). Rule 4 amendment to name the exempt crates is still to be written; research note finds rule 4 already names the exempt crates, which conflicts with the sentence above, owner to settle ([research note](../research/iss063-2026-12-24.md)) |
 
 ## Problem
 

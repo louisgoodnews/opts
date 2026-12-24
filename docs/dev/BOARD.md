@@ -1,6 +1,6 @@
 # 🗂️ OPTS Development Board
 
-_Last updated: 2026-12-20 by Agent (planning regeneration, `claude/project-thread-lye33a`: full git history fetched so board commit hashes resolve; `scripts/roadmap_audit.py --check` passes with 22 explained findings; ROADMAP copies up to date; ISS-029 line updated to partly done; read-only Haiku audits of ISS-024, ISS-029 and ISS-098 to ISS-130 found no other board/issue mismatch). Before that, 2026-12-14 by Agent (board cleanup, `claude/exciting-gauss-0qjyo5`: finished cards moved to Recently Done, stale "on `integration`" wording corrected, health metrics refreshed, milestone status markers normalised to 🟢 / 🟡 / 📝 / ⏸ / ⛔). Before that, 2026-12-10 by Agent (planning batch, `agent/planning-batch`, docs only): vehicle menu (ISS-147, ISS-154) closed; settings pane fix merged in `b1aa8c72` (ISS-146, gate `dd73c7b7`); the 2026-12 batch (ISS-148, ISS-149, ISS-150) deployed on `agent/iss148-snow-trace`, `agent/iss149-cab-precip` and `agent/iss150-smoke-look` (code and docs only, no merge). Before that, 2026-12-01 by Agent (M-0158 slice done in `fbe2eb17`, `agent/m0158-depot-wash`).
+_Last updated: 2026-12-24 by Agent (planning regeneration, `agent/planning-regen`: ROADMAP copies checked, no change needed; `scripts/roadmap_audit.py --check` passes with 22 explained findings; crate graph checked; health table recounted from the board sections; the 2026-12-24 desk research notes are linked from their issue files on `master`). Before that, 2026-12-20 by Agent (planning regeneration, `claude/project-thread-lye33a`: full git history fetched so board commit hashes resolve; `scripts/roadmap_audit.py --check` passes with 22 explained findings; ROADMAP copies up to date; ISS-029 line updated to partly done; read-only Haiku audits of ISS-024, ISS-029 and ISS-098 to ISS-130 found no other board/issue mismatch). Before that, 2026-12-14 by Agent (board cleanup, `claude/exciting-gauss-0qjyo5`: finished cards moved to Recently Done, stale "on `integration`" wording corrected, health metrics refreshed, milestone status markers normalised to 🟢 / 🟡 / 📝 / ⏸ / ⛔). Before that, 2026-12-10 by Agent (planning batch, `agent/planning-batch`, docs only): vehicle menu (ISS-147, ISS-154) closed; settings pane fix merged in `b1aa8c72` (ISS-146, gate `dd73c7b7`); the 2026-12 batch (ISS-148, ISS-149, ISS-150) deployed on `agent/iss148-snow-trace`, `agent/iss149-cab-precip` and `agent/iss150-smoke-look` (code and docs only, no merge). Before that, 2026-12-01 by Agent (M-0158 slice done in `fbe2eb17`, `agent/m0158-depot-wash`).
 
 ---
 
@@ -770,13 +770,13 @@ and the milestone file.
 
 The agent should check these during P-001 audits:
 
-| Metric | Target | Red Flag | 2026-12-14 |
+| Metric | Target | Red Flag | 2026-12-24 |
 | :--- | :--- | :--- | :--- |
-| **WIP (In Progress count)** | ≤ 1 | > 1 means context switching | 18 items (plus 5 started items still listed under Ready) ⚠️; the target has not held since the parallel agent branches began |
+| **WIP (In Progress count)** | ≤ 1 | > 1 means context switching | 18 items (all `[~]`) ⚠️; the target has not held since the parallel agent branches began |
 | **Blocked count** | ≤ 3 | > 3 means dependencies are tangled | 0 |
-| **Ready count** | ≥ 3 | < 3 means the plan is under-specified | 4 not started (9 listed, 5 of them already `[~]`) |
-| **Review age** | ≤ 1 cycle | Older means reviews are neglected | 24 items, oldest 2026-10-11 (M-0022, M-0032) ⚠️; 16 of them (ISS-110 to ISS-125) wait only for the spec-page review, their code is on `master` |
-| **Deferred Cleanup size** | ≤ 10 items | Larger means cleanup is being ignored | not recounted in this pass (9 open on 2026-10-29) |
+| **Ready count** | ≥ 3 | < 3 means the plan is under-specified | 4 not started, plus 3 already `[~]` in Ready |
+| **Review age** | ≤ 1 cycle | Older means reviews are neglected | 21 open items; their dates were not recounted in this pass |
+| **Deferred Cleanup size** | ≤ 10 items | Larger means cleanup is being ignored | 8 open |
 
 --- | :--- | :--- | :--- |
 | **WIP (In Progress count)** | ≤ 1 | > 1 means context switching | 2 items, one milestone (M-0141/M-0100) ⚠️ |
@@ -798,6 +798,7 @@ The agent should check these during P-001 audits:
 ---
 
 ## 📝 Changelog
+- `2026-12-24` — planning regeneration (`agent/planning-regen`, docs only): ROADMAP copies regenerated (no change), `roadmap_audit.py --check` passes with 22 explained findings, board health table recounted (18 in progress, 0 blocked, 4 ready not started, 21 review, 8 deferred cleanup). The 43 desk research notes from 2026-12-24 are linked from their issue files on `master` (`59ed4f7a`).
 - `2026-12-03` — ISS-002 closed (`agent/iss002-close`, docs only): the browser drive-by check (`scripts/ui-checks/iss002-browser-drive-by.sh`) PASS on master `2283b200`; the issue file's Status and Outcome record it.
 - `2026-12-02` — ISS-130 (`agent/iss-130-texchange`): texchange masters resolve to their default entry (decision [0046](../decisions/0046-texchange-default-entry.md), format [texchange](../src/formats/text/texchange.md)); variable-driven choice open.
 - `2026-12-02` — M-0170 first slice (`agent/m0170-bystops`): stop-dependent fares by stops from the active pack, in `bf4401a4`; zone fares not built (`ByZones` returns a not-built error; `ZONE_TICKET_INDEX` and `FareStop.zone` removed); day tickets never price a single ride. Card, phase page, ROADMAP, ISS-053 and decision 0035 updated; M-0170 stays In Progress until the game run.

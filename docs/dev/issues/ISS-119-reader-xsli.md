@@ -5,7 +5,7 @@
 | **Issue** | ISS-119 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in `integration`: reader `feat(opts-omsi-xsli, ISS-119)` (2df4f6df), spec in `docs(formats, ISS-119)`; 5 of 5 sample files parse; 13 tests pass |
+| **Status** | on master: reader `feat(opts-omsi-xsli, ISS-119)` (2df4f6df), spec in `docs(formats, ISS-119)`; 5 of 5 sample files parse; 13 tests pass |
 
 ## Problem
 
