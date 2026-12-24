@@ -29,3 +29,7 @@ show it is done (`crates/opts-bevy/src/vehicle_anim.rs:22`, `crates/opts-bevy/sr
 
 - The screenshot comparison is recorded in M-0045 with the positions and the result.
 - Any axis rule that differs has a fix with a test, or a recorded decision.
+
+## Research (2026-12-24)
+
+Desk research: [in-game screenshot check of SD200 animation](../research/iss081-2026-12-24.md). Only the OMSI screenshot comparison is open; the axis rules and the `delay` units are still recorded as unverified in the docs.
