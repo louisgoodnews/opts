@@ -19,3 +19,9 @@ Trains load through `rail/ai/train.rs` and `scheduled/spawn/train.rs` with `None
 ## Done when
 
 - All stories above are checked, and the gates pass.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss139-2026-12-24.md)
+
+Both train paths receive the glass store and the run-time exclusion rule is pinned by five unit tests; which train parts are actually edited, and the train visual check (ISS-142), are not verified.
