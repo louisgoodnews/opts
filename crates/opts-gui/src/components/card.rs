@@ -105,45 +105,42 @@ impl CardBuilder {
         }
     }
 
+    /// Components shared by both spawn paths, plus the optional outline border.
+    fn parts(&self) -> (impl Bundle, Option<BorderRole>) {
+        let (bg_role, elevation) = self.roles();
+        let border = (self.variant == CardVariant::Outlined)
+            .then_some(BorderRole(ColorRole::OutlineVariant));
+        (
+            (
+                self.style(),
+                M3Card {
+                    variant: self.variant,
+                },
+                BackgroundRole(bg_role),
+                RadiusToken(RadiusLevel::Medium),
+                ElevationToken(elevation),
+            ),
+            border,
+        )
+    }
+
     /// Spawns the card container into the Bevy ECS world using top-level [`Commands`].
     pub fn spawn(self, commands: &mut Commands) -> Entity {
-        let (bg_role, elevation) = self.roles();
-        let is_outlined = self.variant == CardVariant::Outlined;
-        let mut entity_commands = commands.spawn((
-            (self.style()),
-            M3Card {
-                variant: self.variant,
-            },
-            BackgroundRole(bg_role),
-            RadiusToken(RadiusLevel::Medium),
-            ElevationToken(elevation),
-        ));
-
-        if is_outlined {
-            entity_commands.insert(BorderRole(ColorRole::OutlineVariant));
+        let (bundle, border) = self.parts();
+        let mut entity_commands = commands.spawn(bundle);
+        if let Some(border) = border {
+            entity_commands.insert(border);
         }
-
         entity_commands.id()
     }
 
     /// Spawns the card container as a child inside a parent [`ChildSpawnerCommands`].
     pub fn spawn_child(self, parent: &mut ChildSpawnerCommands) -> Entity {
-        let (bg_role, elevation) = self.roles();
-        let is_outlined = self.variant == CardVariant::Outlined;
-        let mut entity_commands = parent.spawn((
-            (self.style()),
-            M3Card {
-                variant: self.variant,
-            },
-            BackgroundRole(bg_role),
-            RadiusToken(RadiusLevel::Medium),
-            ElevationToken(elevation),
-        ));
-
-        if is_outlined {
-            entity_commands.insert(BorderRole(ColorRole::OutlineVariant));
+        let (bundle, border) = self.parts();
+        let mut entity_commands = parent.spawn(bundle);
+        if let Some(border) = border {
+            entity_commands.insert(border);
         }
-
         entity_commands.id()
     }
 }
