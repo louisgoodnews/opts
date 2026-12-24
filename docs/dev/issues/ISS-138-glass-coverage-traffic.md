@@ -23,3 +23,9 @@ AI traffic vehicles load through the segment path with `None` for the glass stor
 ## Done when
 
 - All stories above are checked, and the gates pass.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss138-2026-12-24.md)
+
+The glass store reaches traffic as the issue says; the traffic check at 20 to 30 m with a bus is still open, and ISS-141 measured a van and a car at 10 to 15 m only.
