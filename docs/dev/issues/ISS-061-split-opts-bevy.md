@@ -66,3 +66,9 @@ Modules that depend on other modules (`environment`, `weather`, `camera`, `vehic
 
 - Moving code is code-only work. Tests move with their module and are not edited.
 - This issue does not change any other crate's budget.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss061-2026-12-24.md).
+
+The moves in this issue are already on master and `opts-bevy` is about 40,600 lines, but the budget gate that set the target was removed on 2026-11-27; the issue can likely close as superseded by ISS-065.

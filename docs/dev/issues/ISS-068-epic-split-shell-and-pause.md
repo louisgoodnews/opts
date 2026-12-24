@@ -56,3 +56,9 @@ feature modules listed in ISS-064 stage 3. They have to be split before stage 3.
 - The shell and pause code left in `opts-game` is at most 800 code lines.
 - Every split-out crate has a budget entry and a crate-graph row.
 - No consumer path changed (checked in the test phase).
+
+## Research (2026-12-24)
+
+[Research note](../research/iss068-2026-12-24.md).
+
+The shell is about 370 lines and its leaves are done; the pause menu (about 1,660 lines) is the remaining work, and the two calls from the help screen can be re-pointed first.

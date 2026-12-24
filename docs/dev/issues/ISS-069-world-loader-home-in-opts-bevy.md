@@ -41,3 +41,9 @@ crate. `opts-bevy` still does not own the loader, and it still depends on `opts-
 - `crates/opts-bevy/Cargo.toml` no longer lists `opts-gui` (or the owner has accepted it).
 - The Phase 4 checklist line for the world-loader extraction names the crate it ended in.
 - Related epics: ISS-064 (split `opts-game`), ISS-065 (split `opts-bevy`).
+
+## Research (2026-12-24)
+
+[Research note](../research/iss069-2026-12-24.md).
+
+Item 1 is decided (`opts-world-load`), and item 2 looks done: commit `051ee6e0` removed `opts-gui` from `opts-bevy`, which the decision record and the Phase 4 checklist do not yet say.

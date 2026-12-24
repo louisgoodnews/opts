@@ -55,3 +55,9 @@ rather than stating it.
 ## Owner decision (2026-11-25)
 
 Approved: the shared game-state crate `opts-game-state` (ISS-064 stage 2) depends on `bevy` directly, because its types derive Bevy traits. Rule 4 is to be amended to list the exempt crates (Bevy-facing types only, no engine logic). The amendment itself is a docs change and is not yet made.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss063-2026-12-24.md).
+
+Option 1 is in effect: rule 4 names the exempt crates, with `opts-bevy-core` as the facade; `opts-ambient-occlusion` and `opts-anti-alias` declare `bevy` and are on no exempt list.

@@ -62,3 +62,9 @@ feature modules that depend on it, so it has to be split first.
 - The `omsi_world` code left in `opts-game` is at most 6,000 code lines.
 - Every split-out crate has a budget entry and a crate-graph row.
 - No consumer path changed (checked in the test phase).
+
+## Research (2026-12-24)
+
+[Research note](../research/iss067-2026-12-24.md).
+
+The `omsi_world` code left in `opts-game` is 936 lines; the 20,000 lines moved to `opts-world-load`, so the epic needs retargeting to that crate.

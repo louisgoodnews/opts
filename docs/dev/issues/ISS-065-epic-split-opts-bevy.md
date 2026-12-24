@@ -69,3 +69,9 @@ marker moved out as well (estimated 41,700). Neither is merged.
 
 - Stage 3 changes which crate owns the shared component and resource types; it is a design decision
   and no code is written for it before the owner decides.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss065-2026-12-24.md).
+
+Stages 1 and 2 are on master and `opts-bevy` is about 40,600 lines; stage 3 (shared component types) is the open decision, and the 35,000 target has no gate.
