@@ -23,3 +23,9 @@ The override must not change behaviour when ambient occlusion is off or the anti
 ## Done when
 
 - All stories above are checked, and the gates pass.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss134-2026-12-24.md)
+
+`ao_for` is unchanged and has tests; the override is independent of the AO setting by crate layering, but no test asserts it, and the `msaa4` byte-identical claim has no test or step.
