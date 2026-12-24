@@ -19,3 +19,7 @@ C3 decided 2026-12-11: follows once the N4 design (ISS-168) is signed off, then 
 
 - ADR 0067 (not yet written; proposed number).
 - Cache size and clean-room rule written into the crate docs.
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss176-2026-12-24.md): the model caches are unbounded maps with no eviction beyond hot reload. An L1 crate would need `sha2` and `directories` unless the file store stays in `opts-bevy`, and the N4 design is not yet signed off.

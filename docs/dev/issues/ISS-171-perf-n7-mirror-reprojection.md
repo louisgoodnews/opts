@@ -19,3 +19,7 @@ N7 decided 2026-12-11: adopt, together with the mirror refresh change (Q1, ISS-1
 
 - Frame CPU at rate 1, rate 2 and reprojection; visual diff against full-rate reference within the shadow-test noise floor.
 - Falsified if a stale mirror is visible (`lod-culling.md:129`). Needs owner approval (Q10).
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss171-2026-12-24.md): mirror pictures are plain render targets on a standard material, so reprojection needs a custom material and virtual panels must be excluded. A plane warp is exact only for rotation, so the visual check must include translation.

@@ -19,3 +19,7 @@ C4 decided 2026-12-11: follows once the N1 design (ISS-165) is signed off, then 
 
 - ADR 0068 (not yet written; proposed number), recording crate or extension.
 - p99 below 25 ms during streaming (estimate).
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss177-2026-12-24.md): the only budget is `FrameBudget` (8 ms, one tile per frame at zero). Crate or extension depends on which systems call the ledger, and the N1 design it depends on is still missing.

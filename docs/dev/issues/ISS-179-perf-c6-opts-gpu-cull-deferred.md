@@ -19,3 +19,7 @@ C6 decided 2026-12-11: deferred, recorded as deferred. Not created in phase 20.
 
 - Not created in phase 20. No ADR number reserved.
 - Re-opened only by a measured extraction share in the `profile` layer (M-0183 protocol).
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss179-2026-12-24.md): Bevy already picks GPU culling for the adapter and OPTS does not override it. Bevy's `NoCpuCulling` switch is unused and worth testing before any custom pass; the revisit needs a timing-layer share that `render.stats` does not give.
