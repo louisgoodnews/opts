@@ -40,7 +40,6 @@ impl TestAppBuilder {
 
     /// Builds the app: [`MinimalPlugins`], a manual clock that advances by one tick per update,
     /// and `Time<Fixed>` set to the same tick.
-    #[must_use]
     pub fn build(self) -> App {
         let mut app = App::new();
         app.add_plugins(MinimalPlugins)
