@@ -37,3 +37,7 @@ the home of this reader.
 - [ ] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: not applicable yet,
   no crate consumes `opts-omsi-rra` (the crate's own dependencies are shown there).
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+Review note: [review-111-2026-12-24.md](../research/review-111-2026-12-24.md). Verdict: ready for the human review.
