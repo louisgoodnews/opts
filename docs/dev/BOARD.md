@@ -487,7 +487,7 @@ _Proposed from the OMSI 2 and LOTUS Simulator feature research. Nothing here is 
 
 ### 🧹 Deferred Cleanup
 
-- [ ] 🟡 **Vehicle assets are not released on despawn** (found 2026-10-19 by the M-0108 leak check) — every `session.spawn` of the same vehicle adds about 24 images and 29 meshes that `session.despawn` leaves in `Assets` (images 358, 379, 400, 421 and meshes 1640, 1669, 1698, 1727 over three despawn/spawn cycles on Grundorf; `entities_live` is back to 5,115 each time); a map change adds 91 images per switch for the same reason. Likely a content cache that keeps the handles; find the owner (`ContentCache`, script textures) and free what no vehicle uses
+- [ ] 🟡 **Vehicle assets are not released on despawn** (found 2026-10-19 by the M-0108 leak check) — every `session.spawn` of the same vehicle adds about 24 images and 29 meshes that `session.despawn` leaves in `Assets` (images 358, 379, 400, 421 and meshes 1640, 1669, 1698, 1727 over three despawn/spawn cycles on Grundorf; `entities_live` is back to 5,115 each time); a map change adds 91 images per switch for the same reason. Likely a content cache that keeps the handles; find the owner (`ContentCache`, script textures) and free what no vehicle uses — located 2026-12-24 (no fix yet): the strong caches keyed by source `AssetId` in `crates/opts-bevy/src/model/cache.rs` (`opaque` :40, `clamped` :42, `composed` :47, `glass_split` :53) gain a new key per spawn of a per-vehicle image (`texture_and_material.rs:28`) and never evict; the fix is a policy (skip non-path-backed sources or hold weak handles) plus a per-vehicle spawn/despawn test.
 
 _Small items discovered during implementation that don't warrant a milestone._
 
