@@ -37,3 +37,7 @@ Desk research note: [Driver assists research](../research/iss194-195-driver-assi
 - Proposed, owner to decide: engage from 20 km/h; service brake, second `t` and gear to neutral cancel; throttle overrides (note section 3.1 to 3.4).
 - Still open for the owner: the speed range and cancel rules of real city buses and coaches. No public source was retrieved (note section 3).
 - Still open, needs the OMSI install: whether `keyboard.cfg` binds a cruise trigger or another key in the free set A, C, I, J, K, O, U, V, Y (note section 3.5).
+
+## Research (2026-12-24)
+
+Desk research note: [tempomat key and cancel questions](../research/iss194-2026-12-24.md). `t` is the default of the `ticket` action, so it is not free, and no hold-speed code exists in the vehicle input.

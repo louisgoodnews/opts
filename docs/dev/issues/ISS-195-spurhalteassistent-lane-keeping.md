@@ -34,3 +34,7 @@ Desk research note: [Driver assists research](../research/iss194-195-driver-assi
 - Answered: AI traffic does not measure lateral offset; it sits on the centre line (note section 6.1). The player matcher picks a lane by distance, heading and course bonus (note section 6.2).
 - Still open for the owner: activation speed and steering override. R79 and R130 texts could not be read here (note section 5.3).
 - Still open, needs an OMSI install or a corpus check: whether the `[path]` width is the full lane width (note section 2.2).
+
+## Research (2026-12-24)
+
+Desk research note: [lane-keeping code and open questions](../research/iss195-2026-12-24.md). The `[path]` width is parsed and copied into lanes but traffic does not read it; no lane-keeping code exists.
