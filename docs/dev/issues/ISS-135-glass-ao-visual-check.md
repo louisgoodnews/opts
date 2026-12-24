@@ -25,3 +25,9 @@ The speckle must be gone at the cabin pose, and the interior must still be shade
 ## Done when
 
 - All stories above are checked, and the gates pass.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss135-2026-12-24.md)
+
+The cabin-pose numbers are in ISS-136 and M-0175, but the Story 4.1 boxes are unticked, no after-fix seat value exists, and the owner sign-off conflicts with the 2026-12-13 note in M-0175.
