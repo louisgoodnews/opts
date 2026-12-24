@@ -38,3 +38,7 @@ so those references pointed nowhere; this issue replaces them.
 
 - The pitch and roll seam has recorded numbers within the tolerance stated in the articulation spec.
 - M-0053 says where the parked-trailer and `[couple_front]` search ended.
+
+## Research (2026-12-24)
+
+Desk research: [trailer-front seam, pitch and roll, and unsupported trailers](../research/iss075-2026-12-24.md). The sweep already covers pitch and roll, so the gap is recorded numbers and a stated tolerance; `[couple_front]` is parsed into the model but read by no runtime crate.
