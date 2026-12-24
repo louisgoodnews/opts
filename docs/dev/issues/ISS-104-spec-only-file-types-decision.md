@@ -39,3 +39,7 @@ Each type has a status that matches the code, and a recorded decision on whether
 - The `.rdy` decision is recorded with the name of the deciding role and the date.
 - No page claims a module that does not exist (cross-check with ISS-103).
 - The ✅ mark for `.rra` is removed or justified in the page.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss104-2026-12-24.md). All six types have reader crates on this branch, so the 'no reader' premise is stale, and no game crate uses them. Still open: record the `.rdy` decision in `misc-types.md` and fix the stale crate-graph placeholders.
