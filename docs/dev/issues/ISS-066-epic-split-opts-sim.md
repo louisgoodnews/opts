@@ -65,3 +65,9 @@ The collision module was already moved out to `opts-collision` (per `docs/dev/cr
 ## Notes
 
 - Stage 5 changes the owner of the vehicle types and needs the owner's decision before code is written.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss066-2026-12-24.md).
+
+Stages 1 to 3 are on master, and the `script` module has no code dependency on `vehicle`, so it can move before the vehicle split.

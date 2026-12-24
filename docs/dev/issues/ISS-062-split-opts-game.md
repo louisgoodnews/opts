@@ -81,3 +81,9 @@ checked again after stage 2.
 - Stage 2 changes the dependency direction of `app_state` and `settings`; it needs the owner's
   agreement before code is written.
 - Moving code is code-only work. Tests move with their module and are not edited.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss062-2026-12-24.md).
+
+Stage 1 leaves are on master, and stage 2 exists as the `opts-game-state` facade; the feature modules (weather, passengers, help, save) are still in `opts-game` and are tracked by ISS-084 and ISS-064.

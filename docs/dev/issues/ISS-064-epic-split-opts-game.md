@@ -66,3 +66,9 @@ merged), before the pending feature branches (ISS-042 to ISS-054), which add sev
 - Stage 2 changes the dependency direction of the settings and state types. It is a design decision;
   no code is written for it before the owner decides.
 - The epic supersedes the open stages of ISS-062; that issue stays as the record of stage 1.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss064-2026-12-24.md).
+
+Stages 1 and 2 are done (stage 2 as a facade under ISS-084) and the stage 3 modules are still in `opts-game`; the 80,000 target looks met on grep counts, but its gate was removed.
