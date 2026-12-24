@@ -39,3 +39,7 @@ the home of this reader.
 ## Log
 
 - 2026-11-29: reader `opts-omsi-off` (keyword-block on `opts-omsi-scan`), tests, spec draft. Code: `e131497a`. Spec and this page: see the docs commit on `agent/iss118-off`.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss118-2026-12-24.md). The reader and its tests exist (`e131497a`; 14 test attributes, not run). The crate-graph diagram and table still call the crate a placeholder or planned, and the file count differs (5 vs 7).
