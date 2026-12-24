@@ -27,3 +27,9 @@ Scenery objects (`tile/meshes.rs`) and tile vehicle models (`tile/meshes/vehicle
 ## Done when
 
 - All stories above are checked, and the gates pass.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss140-2026-12-24.md)
+
+The store is threaded through the scenery and tile-model paths, and the scenery light-map question is answered by ISS-144 (decision 0072, option 2); the four visual checks and the owner's look remain open.
