@@ -46,3 +46,7 @@ moved part must not depend on `opts-bevy`.
 - The spatial-zones split is done (its Bevy-free part) or recorded as not possible with the reason.
 - ISS-090 and ISS-092 say which part moved and which stays, with the cycle check result.
 - The rule above is in the epic method for every remaining epic.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss095-2026-12-24.md). The spatial-zones cycle no longer exists: `opts-spatial-zones` reaches Bevy through `opts-bevy-core` (ISS-127), not `opts-bevy`. The note suggests closing ISS-095 as superseded, after a cargo-resolved check.
