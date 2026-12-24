@@ -23,3 +23,7 @@ The coding rules are written down ([standards](../../src/contributing/standards.
 - Every rule in the coding standards has a recorded check result (pass, fail with locations, or not checkable with the reason).
 - Each violation is either fixed or has its own issue.
 - The owner has decided on every rule that is wrong or out of date.
+
+## Research (2026-12-24)
+
+Desk research: [audit against the coding rules](../research/iss083-2026-12-24.md). Approximate counts show about 10 files over 150 code lines with an empty ratchet, 8 dead-code allows, and four Bevy-dependent crates, one of which conflicts with an owner note; the audit script, clippy and tests were not run.

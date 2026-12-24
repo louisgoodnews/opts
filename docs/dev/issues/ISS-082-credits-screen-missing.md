@@ -27,3 +27,7 @@ Credits screen. No milestone card covers it.
 
 - The owner has assigned it a milestone or closed it as out of scope.
 - If built: the menu opens the screen and a test covers its navigation.
+
+## Research (2026-12-24)
+
+Desk research: [Credits screen](../research/iss082-2026-12-24.md). A Credits tab already exists on the Help page (commit `c782b47b`, on `master`); the owner must decide whether that suffices or a main-menu screen is wanted, and the build state is unverified.

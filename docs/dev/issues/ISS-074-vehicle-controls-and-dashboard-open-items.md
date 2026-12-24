@@ -38,3 +38,7 @@ items recorded on the two milestone cards are:
 
 - Every open item on M-0141 and M-0100 has a test, a screenshot record, or a decision in its card.
 - The Phase 4 checklist line for the controls names only what is still open.
+
+## Research (2026-12-24)
+
+Desk research: [vehicle controls, start procedures and dashboards: open items](../research/iss074-2026-12-24.md). Most open items need a test or a recorded decision rather than a game run; no per-vehicle override table exists, and the board checks, E2/E3 and the frame budget need owner references and decisions.

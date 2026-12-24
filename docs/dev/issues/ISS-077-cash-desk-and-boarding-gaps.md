@@ -29,3 +29,7 @@ experiment note that the status sync did not find.
 
 - The cash desk works in a recorded game run and has a test.
 - The E6 item is either written or withdrawn in M-0101.
+
+## Research (2026-12-24)
+
+Desk research: [cash desk and open boarding items](../research/iss077-2026-12-24.md). The cash desk model, change rule and paid and unpaid tests are on `master` (`8f548da4`); the driver-facing interaction and `GivenTicket` remain open, and the passengers page still says "not built".
