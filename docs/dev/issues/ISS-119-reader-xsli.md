@@ -41,3 +41,7 @@ the home of this reader.
 - [x] The spec page's status line and parser metadata match the code (docs commit after `2df4f6df`).
 - [x] `docs/src/architecture/crate-graph.md` shows the crate row (no consumers yet; its own row is updated).
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss119-2026-12-24.md). The reader exists (`2df4f6df`; 13 test attributes, not run) and matches the XML finding. The crate-graph table row at line 492 still says placeholder.

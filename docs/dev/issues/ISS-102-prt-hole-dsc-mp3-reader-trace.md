@@ -49,3 +49,7 @@ Full method, evidence and open questions: `docs/dev/research/iss102-readers-2026
 Runtime questions (c): whether OMSI itself opens `.map.prt`, `.o3d.hole`, `global_<LANG>.dsc` or an MP3 needs a log of opened paths from a live game; the `.prt`/`.hole`/`.dsc` config-name counts were not completed.
 
 The report 03 reference `folder.rs:22` is wrong; the reader is at lines 155-171.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss102-2026-12-24.md). The spec pages do not carry the 2026-11-29 verdicts. Non-test code has no reader for `.prt`, `.hole` or `.mp3`, and reads `.dsc` only for weather and chrono files; the runtime question stays open.
