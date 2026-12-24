@@ -1,6 +1,6 @@
 # 🗂️ OPTS Development Board
 
-_Last updated: 2026-12-24 by Agent (planning regeneration, `agent/planning-regen`: ROADMAP copies checked, no change needed; `scripts/roadmap_audit.py --check` passes with 22 explained findings; crate graph checked; health table recounted from the board sections; the 2026-12-24 desk research notes are linked from their issue files on `master`). Before that, 2026-12-20 by Agent (planning regeneration, `claude/project-thread-lye33a`: full git history fetched so board commit hashes resolve; `scripts/roadmap_audit.py --check` passes with 22 explained findings; ROADMAP copies up to date; ISS-029 line updated to partly done; read-only Haiku audits of ISS-024, ISS-029 and ISS-098 to ISS-130 found no other board/issue mismatch). Before that, 2026-12-14 by Agent (board cleanup, `claude/exciting-gauss-0qjyo5`: finished cards moved to Recently Done, stale "on `integration`" wording corrected, health metrics refreshed, milestone status markers normalised to 🟢 / 🟡 / 📝 / ⏸ / ⛔). Before that, 2026-12-10 by Agent (planning batch, `agent/planning-batch`, docs only): vehicle menu (ISS-147, ISS-154) closed; settings pane fix merged in `b1aa8c72` (ISS-146, gate `dd73c7b7`); the 2026-12 batch (ISS-148, ISS-149, ISS-150) deployed on `agent/iss148-snow-trace`, `agent/iss149-cab-precip` and `agent/iss150-smoke-look` (code and docs only, no merge). Before that, 2026-12-01 by Agent (M-0158 slice done in `fbe2eb17`, `agent/m0158-depot-wash`).
+_Last updated: 2026-12-24 by Agent (board update, `agent/board-update`: swarm items `f1c14b22`, `0f9efc0f`, `593b837f` and `5dc4ccc4` on `master`; ISS-199 closed as `26264dce`; F-005, F-015 and the `nom`/`binrw` item closed by existing commits. Before that, planning regeneration, `agent/planning-regen`: ROADMAP copies checked, no change needed; `scripts/roadmap_audit.py --check` passes with 22 explained findings; crate graph checked; health table recounted from the board sections; the 2026-12-24 desk research notes are linked from their issue files on `master`). Before that, 2026-12-20 by Agent (planning regeneration, `claude/project-thread-lye33a`: full git history fetched so board commit hashes resolve; `scripts/roadmap_audit.py --check` passes with 22 explained findings; ROADMAP copies up to date; ISS-029 line updated to partly done; read-only Haiku audits of ISS-024, ISS-029 and ISS-098 to ISS-130 found no other board/issue mismatch). Before that, 2026-12-14 by Agent (board cleanup, `claude/exciting-gauss-0qjyo5`: finished cards moved to Recently Done, stale "on `integration`" wording corrected, health metrics refreshed, milestone status markers normalised to 🟢 / 🟡 / 📝 / ⏸ / ⛔). Before that, 2026-12-10 by Agent (planning batch, `agent/planning-batch`, docs only): vehicle menu (ISS-147, ISS-154) closed; settings pane fix merged in `b1aa8c72` (ISS-146, gate `dd73c7b7`); the 2026-12 batch (ISS-148, ISS-149, ISS-150) deployed on `agent/iss148-snow-trace`, `agent/iss149-cab-precip` and `agent/iss150-smoke-look` (code and docs only, no merge). Before that, 2026-12-01 by Agent (M-0158 slice done in `fbe2eb17`, `agent/m0158-depot-wash`).
 
 ---
 
@@ -198,7 +198,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 - [ ] 🟡 **Desk research of 2026-12-23: act on 14 notes covering 38 issues** (no milestone) — each issue has a "Research (2026-12-23)" section that links its note `docs/dev/research/iss*-2026-12-23.md`. Research only: no build, test or game run. Remaining: owner decisions on the proposals, and the stale lines each note lists under "Follow-ups for other files"; not Ready.
 
-- [~] 🟡 **ISS-199: findings of the first run of the advisories, unused-dependency and secrets checks** (no milestone) — in progress on `agent/dependency-findings`: `serde_json` 1.0.157, ten unused manifest entries removed, one false alarm listed. [Issue](issues/ISS-199-first-run-of-the-extra-checks.md)
+- [x] 🟡 **ISS-199: findings of the first run of the advisories, unused-dependency and secrets checks** (no milestone) — done, merged as `26264dce` (pull request 35); commit `f0674d9d`: `serde_json` 1.0.157, ten unused manifest entries removed, one false alarm listed. [Issue](issues/ISS-199-first-run-of-the-extra-checks.md)
 
 - [x] 🟡 **ISS-198: macOS gaps in the local CI and the benchmark scripts** (no milestone) — done 2026-12-23, `0d849987`, merged as `4863f23c`: `--os` fails when `cargo` or `rustup` is missing; the six scripts that rely on `XDG_*` stop on other systems than Linux. Faked systems in the tests, not run on a Mac. [Issue](issues/ISS-198-macos-gaps-in-local-ci-and-bench-scripts.md)
 
@@ -347,7 +347,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 #### M-0046 — World Loader Extraction (with M-0024 / M-0025 additions of audit 5037f89a)
 - [ ] 🟠 **Extract the world loader from `opts-game/in_game` into `opts-bevy`, including traffic, pedestrians, articulation and repaint discovery** (M-0046/M-0024, code) — F-016, critical review F-009.
-- [ ] 🟡 **Move the reporting modal out of `opts-bevy` to drop the `opts-gui` dependency** (M-0024, code) — F-015.
+- [x] 🟡 **Move the reporting modal out of `opts-bevy` to drop the `opts-gui` dependency** (M-0024, code) — F-015. — done in `051ee6e0`; `opts-bevy` no longer depends on `opts-gui`.
 - [~] 🟡 **Verify spline-attachment repeater span/count against an OMSI reference** (M-0025, spec) — F-004. Measured over the corpus; the OMSI reference is open.
 - [ ] 🟡 **Reproduce and fix floating crossing/object on Rheinhausen** (M-0025, code) — needs entry point and camera position; F-007.
 - [~] 🟡 **Read `Weather/*.owt` fog and `clouds.cfg`; remove hard-coded fallback lighting** (M-0025, code) — F-008. Reading done 2026-10-17; the hard-coded fallback lighting stays.
@@ -493,28 +493,28 @@ _Small items discovered during implementation that don't warrant a milestone._
 
 - `[x]` 🟢 Fix typo `moddeling/` → `modding/` in `docs/src/` (chore) — verified absent 2026-10-04
 - `[x]` 🟢 Convert `crates/*/src/main.rs` to `lib.rs` for library crates (chore) — verified: library crates use `lib.rs`
-- `[ ]` 🟢 `clap` is in `[workspace.dependencies]` and used by `opts-cli`; only `opts-tools` still has it commented out — use it there or drop the comment (chore)
+- `[x]` 🟢 `clap` is in `[workspace.dependencies]` and used by `opts-cli`; only `opts-tools` still has it commented out — use it there or drop the comment (chore) — done in `f1c14b22`: the commented-out lines are removed from `opts-tools`, which parses its subcommands by hand.
 - `[x]` 🟢 Set a real date in ADR-0002 (2026-10-04) (chore)
 - `[x]` 🟢 Align the CI/Pages branch (`main`) with the repository's default branch (`master` locally) (F-014 — resolved 2026-10-08)
 - `[x]` 🟢 Remove or replace the 0-byte `docs/crates/book.toml` (chore) — Populated in M-0007
 - `[x]` 🟢 Install `mdbook` and run `mdbook build docs` once (chore) — done 2026-10-25 (mdbook 0.5.4, warnings only)
 - `[x]` 🟡 Replace bare `.unwrap()` with `?` in `parse_mesh` (`crates/opts-omsi/src/formats/x/parse.rs:388`) (F-001) — done in M-0040; scan finds no `unwrap`/`expect` in non-test library code *(reconciled 2026-10-11, critical review)*
 - `[x]` 🟠 Audit and prune premature stub crates from workspace `members` in root `Cargo.toml` (F-002) — done in `07de1b0` *(reconciled 2026-10-11, critical review)*
-- `[ ]` 🟡 Provide `opts_bevy::testing::TestAppBuilder` helper for headless `FixedUpdate` time stepping (F-003)
+- `[x]` 🟡 Provide `opts_bevy::testing::TestAppBuilder` helper for headless `FixedUpdate` time stepping (F-003) — done in `0f9efc0f`, clippy fix in `5dc4ccc4`; one test in `opts-bevy`.
 - `[x]` 🟠 Decompose monolithic parser and `from_text` in `crates/opts-omsi-scenery/src/formats/scenery/sco.rs` (F-004) — superseded by M-0040 (now 1,243 lines / `from_text` 625) *(reconciled 2026-10-11, critical review)* — resolved by M-0127/M-0128 (2026-10-19; `from_text` is 28 lines)
-- `[ ]` 🟡 Refactor monolithic parsing functions (>80 lines) in `bus.rs`, `sli.rs`, `global.rs`, `tile.rs`, `model/parse.rs`, `paths.rs` (F-005) — superseded by M-0040 *(reconciled 2026-10-11, critical review)*
+- `[x]` 🟡 Refactor monolithic parsing functions (>80 lines) in `bus.rs`, `sli.rs`, `global.rs`, `tile.rs`, `model/parse.rs`, `paths.rs` (F-005) — superseded by M-0040 *(reconciled 2026-10-11, critical review)* — done: superseded by M-0040; the structure gate (`25-structure`) enforces 0 functions over 80 lines, and it passes on `5dc4ccc4`.
 - `[x]` 🟡 Split `bus.rs` (now 784 lines since the `VehicleExtras` keywords of M-0095; `parse` is 316 lines) to comply with the 500-line file limit (F-006) — superseded by M-0040 *(reconciled 2026-10-11, critical review; numbers updated 2026-10-14)* — resolved by M-0127/M-0128 (2026-10-19; the structure ratchet passes)
 - `[x]` 🟡 Split `opts-game/src/in_game/omsi_world/traffic.rs` (841 lines; `spawn_traffic` is far over 80 lines) — the pool, spawn and move systems are the natural parts; new AI code already lives in `traffic_variant.rs` and `traffic_chain.rs` (M-0095, 2026-10-14) — superseded by M-0040 — resolved by M-0127/M-0128 (`d538a8f3`, now `omsi_world/traffic/`)
 - `[ ]` 🟠 Pending OMSI verification: [list](../src/architecture/pending-omsi-verification.md) — Q-AIC-002 (`[rowdy_factor]`: Aachen median 45 km/h until measured), `M_Wheel` unit, `ST*` arguments, route data; run the batched sessions of the [experiment protocol](../src/architecture/omsi-experiment-protocol.md) (chore, needs the project lead and a running OMSI)
 - `[x]` 🟢 Ignore `crates/*/tests/golden/_failed/` and untrack the failed-golden images that a failing run overwrote (chore, 2026-10-14)
-- `[ ]` 🟢 Consolidate entity spawning boilerplate between `spawn` and `spawn_child` in `opts-gui` widgets (F-007)
+- `[ ]` 🟢 Consolidate entity spawning boilerplate between `spawn` and `spawn_child` in `opts-gui` widgets (F-007) — partly done in `593b837f` (the `CardBuilder` pair only); the button, switch and text-field pairs still duplicate spawn logic.
 - `[x]` 🟠 Execute link normalization sweep across `docs/src/roadmap/README.md` and meta reports (F-011) — done (audit 5037f89a Phase D; 0 broken links) *(reconciled 2026-10-11, critical review)*
 - `[ ]` 🟡 Reconcile stale Open Questions in promoted specifications (`o3d.md`, `x.md`, `bus.md`) into Resolved Questions (F-012)
 - `[x]` 🟠 Integrate automated markdown link checker and mdBook validation step into CI workflow (F-015) — `docs-links` job and `deploy-docs.yml`; never executed (M-0052) *(reconciled 2026-10-11, critical review)*
 - `[x]` 🟡 Create `rust-toolchain.toml` (pinned to stable) and `.editorconfig` in repository root (F-016) — both exist (1.97.1) *(reconciled 2026-10-11, critical review)*
 - `[x]` 🟡 Add `windows-latest` to GitHub Actions CI test matrix for cross-platform validation (F-017) — job written; green on GitHub since 2026-10-25 (M-0042) (M-0052) *(reconciled 2026-10-11, critical review)*
 - `[x]` 🟢 Fix the mdbook warnings: unclosed `<var>` tags in `architecture/control-protocol.md` (chore, found 2026-10-25) — done 2026-10-25 (`agent/loose-ends`): pipes inside table code spans escaped, a bare `<map>` escaped; only the search-index size note remains
-- `[ ]` 🟢 Remove the unused `nom` and `binrw` from the root `[workspace.dependencies]` (the parsers are hand-written), or document why they stay (chore, found 2026-10-25)
+- `[x]` 🟢 Remove the unused `nom` and `binrw` from the root `[workspace.dependencies]` (the parsers are hand-written), or document why they stay (chore, found 2026-10-25) — done: `binrw` was removed in `0d9e26ae`, and neither crate is in any `Cargo.toml` on `master`.
 
 ---
 
@@ -776,7 +776,7 @@ The agent should check these during P-001 audits:
 | **Blocked count** | ≤ 3 | > 3 means dependencies are tangled | 0 |
 | **Ready count** | ≥ 3 | < 3 means the plan is under-specified | 4 not started, plus 3 already `[~]` in Ready |
 | **Review age** | ≤ 1 cycle | Older means reviews are neglected | 21 open items; their dates were not recounted in this pass |
-| **Deferred Cleanup size** | ≤ 10 items | Larger means cleanup is being ignored | 8 open |
+| **Deferred Cleanup size** | ≤ 10 items | Larger means cleanup is being ignored | 4 open (after `f1c14b22`, `0f9efc0f`, `593b837f`; the 80-line limit and the `nom`/`binrw` item are closed by existing commits) |
 
 --- | :--- | :--- | :--- |
 | **WIP (In Progress count)** | ≤ 1 | > 1 means context switching | 2 items, one milestone (M-0141/M-0100) ⚠️ |
@@ -798,6 +798,7 @@ The agent should check these during P-001 audits:
 ---
 
 ## 📝 Changelog
+- `2026-12-24` — board update (`agent/board-update`): the swarm items are closed or partly closed (`f1c14b22` clap in `opts-tools`; `0f9efc0f` and the clippy fix `5dc4ccc4` for `TestAppBuilder`; `593b837f` the `CardBuilder` spawn helper, partly). Closed by existing commits: the 80-line function limit (M-0040, enforced by `25-structure`), the `opts-gui` dependency of `opts-bevy` (`051ee6e0`), `binrw` removed (`0d9e26ae`). ISS-199 closed as `26264dce` (pull request 35).
 - `2026-12-24` — planning regeneration (`agent/planning-regen`, docs only): ROADMAP copies regenerated (no change), `roadmap_audit.py --check` passes with 22 explained findings, board health table recounted (18 in progress, 0 blocked, 4 ready not started, 21 review, 8 deferred cleanup). The 43 desk research notes from 2026-12-24 are linked from their issue files on `master` (`59ed4f7a`).
 - `2026-12-03` — ISS-002 closed (`agent/iss002-close`, docs only): the browser drive-by check (`scripts/ui-checks/iss002-browser-drive-by.sh`) PASS on master `2283b200`; the issue file's Status and Outcome record it.
 - `2026-12-02` — ISS-130 (`agent/iss-130-texchange`): texchange masters resolve to their default entry (decision [0046](../decisions/0046-texchange-default-entry.md), format [texchange](../src/formats/text/texchange.md)); variable-driven choice open.
