@@ -98,3 +98,7 @@ The first checkbox stays open. The list covers the code path (rows 1 to 30) with
 ## Done when
 
 - The snow cover does not change with the camera distance, or the change is a documented rule, and the owner has looked, and the gates pass.
+
+## Research (2026-12-24)
+
+Desk note: [../research/iss148-2026-12-24.md](../research/iss148-2026-12-24.md). Re-checks the code trace (no road or ground distance rule) and sets out the options. The three distance captures stay open and come first.

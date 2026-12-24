@@ -22,3 +22,7 @@ The glass copies on scenery objects (ISS-140) have no visual check. A building w
 ## Done when
 
 - All stories above are checked, the owner has looked, and the gates pass.
+
+## Research (2026-12-24)
+
+Desk note: [../research/iss143-2026-12-24.md](../research/iss143-2026-12-24.md). Covers the scenery glass copy path and the options for a facade check. The facade choice and the capture stay open.
