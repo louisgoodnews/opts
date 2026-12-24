@@ -25,3 +25,7 @@ Also: no fleet-wide audit rerun after the fixes is cited in the registry. Rerun 
 ---
 
 *Source: M-0066 triage, 2026-12-21.*
+
+## Research (2026-12-24)
+
+Desk research note: [extent limit, sign-off and audit rerun](../research/iss197-2026-12-24.md). The size-limit regression test already exists in `validate_tests.rs`, so the second item is stale; the lead sign-off and the audit rerun are still open.

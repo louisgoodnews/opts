@@ -29,3 +29,7 @@ Replay format wanted now. It needs its own decision record and a check against �
 - A decision record `docs/decisions/0071-replay-format.md` with options, the recommended format, and the check against §6, marked proposed. The owner or the delegated reviewer accepts it.
 - The page §8 is updated to point to the decision, and no feature is allowed to claim replay support before the format is accepted and has a passing check.
 - No replay code is written in this issue. Implementation is a separate milestone once the decision is accepted.
+
+## Research (2026-12-24)
+
+Desk research note: [replay format check against ADR 0071 and the code](../research/iss191-2026-12-24.md). The traffic step has one random draw, and the vehicle step has no bit-equality test; the decision stays with the owner or reviewer.
