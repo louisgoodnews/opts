@@ -24,7 +24,6 @@ opts-anti-alias = { workspace = true }
 opts-ambient-occlusion = { workspace = true }
 opts-bevy = { workspace = true }
 opts-stream-budget = { workspace = true }
-opts-scripted-drive = { workspace = true }
 opts-hardware = { workspace = true }
 rfd = { workspace = true }
 opts-gui = { workspace = true, features = ["serde"] }
@@ -38,10 +37,6 @@ opts-map-advice = { workspace = true }
 opts-theme-files = { workspace = true }
 opts-exhaust = { workspace = true }
 opts-game-state = { workspace = true }
-opts-fleet-number = { workspace = true }
-opts-mesh-dir = { workspace = true }
-opts-road-surf = { workspace = true }
-opts-world-session = { workspace = true }
 opts-shell-calendar = { workspace = true }
 opts-shell-dialog = { workspace = true }
 opts-shell-icons = { workspace = true }
@@ -63,8 +58,6 @@ opts-minimap-zoom-canvas = { workspace = true }
 opts-save-error = { workspace = true }
 opts-shell-keys = { workspace = true }
 opts-vehicle-gears = { workspace = true }
-opts-vehicle-script-texture = { workspace = true }
-opts-world-stats = { workspace = true }
 opts-world-load = { workspace = true }
 opts-passenger-spec = { workspace = true }
 

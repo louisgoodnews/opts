@@ -80,8 +80,8 @@ A skip does not fail the run. `--strict` makes it fail.
 | `80-advisories` | extra | known vulnerabilities (needs `cargo-deny` and network) | no |
 | `82-workflows` | extra | workflow files (needs `actionlint`) | no |
 | `84-shellcheck` | extra | shell lint (needs `shellcheck`) | no |
-| `86-unused-deps` | extra | unused dependencies (needs `cargo-machete`) | no |
-| `88-secrets` | extra | secrets in the history (needs `gitleaks`) | no |
+| `86-unused-deps` | extra | unused dependencies (needs `cargo-machete` 0.9.2: 0.10 does not compile with Rust 1.97.1) | no |
+| `88-secrets` | extra | secrets in the history (needs `gitleaks`; false alarms are listed in `.gitleaksignore`) | no |
 | `90-hardware-targets` | extra | the hardware probe for six other targets | yes |
 
 The modules that GitHub CI does not have follow what other Rust projects run in theirs

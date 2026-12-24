@@ -198,6 +198,8 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 - [ ] 🟡 **Desk research of 2026-12-23: act on 14 notes covering 38 issues** (no milestone) — each issue has a "Research (2026-12-23)" section that links its note `docs/dev/research/iss*-2026-12-23.md`. Research only: no build, test or game run. Remaining: owner decisions on the proposals, and the stale lines each note lists under "Follow-ups for other files"; not Ready.
 
+- [~] 🟡 **ISS-199: findings of the first run of the advisories, unused-dependency and secrets checks** (no milestone) — in progress on `agent/dependency-findings`: `serde_json` 1.0.157, ten unused manifest entries removed, one false alarm listed. [Issue](issues/ISS-199-first-run-of-the-extra-checks.md)
+
 - [x] 🟡 **ISS-198: macOS gaps in the local CI and the benchmark scripts** (no milestone) — done 2026-12-23, `0d849987`, merged as `4863f23c`: `--os` fails when `cargo` or `rustup` is missing; the six scripts that rely on `XDG_*` stop on other systems than Linux. Faked systems in the tests, not run on a Mac. [Issue](issues/ISS-198-macos-gaps-in-local-ci-and-bench-scripts.md)
 
 - [ ] 🟠 **ISS-194: Tempomat: hold the current speed on `t`** (no milestone) — owner story 2026-12-21; open questions and draft acceptance in the issue; not Ready.
