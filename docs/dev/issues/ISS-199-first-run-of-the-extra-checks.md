@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none; follow-up of the modular local CI (pull request 32, `66aa8b91`) |
-| **Status** | in progress on `agent/dependency-findings` |
+| **Status** | done in `f0674d9d` on `agent/dependency-findings`; merge pending |
 | **Area** | `Cargo.lock`, four crate manifests, `scripts/ci/checks/` (86-unused-deps, 88-secrets) |
 
 ## Summary
@@ -24,7 +24,7 @@ The advisories check also warns about seven locked versions that were withdrawn 
 - [x] The ten entries are removed and the crate graph is regenerated.
 - [x] The false alarm is listed in `.gitleaksignore` with its reason; the check still reads the whole history.
 - [x] The install hint and `scripts/ci/README.md` name a `cargo-machete` version that compiles.
-- [ ] `scripts/local-ci.sh --all` passes on the final commit. It builds and tests the workspace without the ten entries and checks it for Linux, macOS and Windows.
+- [x] `scripts/local-ci.sh --all` passes on the final commit `f0674d9d`: 20 of 20 modules, none skipped, 4,021 tests passed, 7 ignored. It builds and tests the workspace without the ten entries and checks it for Linux, macOS and Windows.
 
 ---
 
