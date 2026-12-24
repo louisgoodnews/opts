@@ -35,3 +35,8 @@ the home of this reader.
 - [x] The spec page's status line and parser metadata match the code (`opts-omsi-oop`, `opts_omsi_oop::parse`).
 - [x] `docs/src/architecture/crate-graph.md` shows the crate and its dependency (`opts-omsi-scan`). The crate has no consumers yet, so no consumer edge is shown.
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+- Review note: [review-114-2026-12-24.md](../research/review-114-2026-12-24.md)
+- Verdict: needs fixes first (the spec says bare keywords are read as flags; the reader keeps them as empty values; see the note).
