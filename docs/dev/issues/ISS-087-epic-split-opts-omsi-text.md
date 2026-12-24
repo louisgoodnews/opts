@@ -71,3 +71,7 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 - `opts-omsi-text` is at or below its budget (measured).
 - Each new crate has a budget entry and a crate-graph row.
 - No consumer path changed; the `opts-omsi-*` consumers build with the facade paths.
+
+## Research (2026-12-24)
+
+Note: [iss087-2026-12-24.md](../research/iss087-2026-12-24.md). All four stages (scanner, timetable, weather, sound) have landed on 2026-11-26; the scanner also depends on `opts-omsi-reader`, which the issue did not mention.

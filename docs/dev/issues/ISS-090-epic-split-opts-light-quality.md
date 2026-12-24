@@ -68,3 +68,7 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 - `opts-light-quality` is at or below its budget (measured).
 - `opts-light-quality-core` has a budget entry and a crate-graph row.
 - No consumer path changed (`opts-bevy` builds with the re-exports).
+
+## Research (2026-12-24)
+
+Note: [iss090-2026-12-24.md](../research/iss090-2026-12-24.md). A Bevy-free core (`levels` only, no dependencies) has landed on 2026-11-26; `ladder` and `resolve` stayed in the facade, so the planned Bevy exemption is not needed.
