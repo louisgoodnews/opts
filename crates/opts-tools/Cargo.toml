@@ -22,9 +22,6 @@ opts-l10n = { workspace = true }
 opts-hardware = { workspace = true }
 serde_json = { workspace = true }
 
-# CLI Argument Parsing (Add clap to workspace dependencies later)
-# clap = { version = "4.5", features = ["derive"] } 
-
 # Error Handling & Logging
 
 # Image handling (if converting textures)
