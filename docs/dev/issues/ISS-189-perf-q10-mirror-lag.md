@@ -17,3 +17,7 @@ A slightly delayed mirror picture via reprojection (N7) is accepted, provided it
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss189-2026-12-24.md](../research/iss189-2026-12-24.md). Not carried out: there is no reprojection code (`reproject` finds nothing in `crates/`). The decision accepts the idea, subject to a visual check in M-0187; ISS-171 and M-0187 read differently on whether N7 is to be built.

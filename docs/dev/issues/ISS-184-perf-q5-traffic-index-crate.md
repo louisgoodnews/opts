@@ -17,3 +17,7 @@ ADR 0065 is approved and `opts-spatial-lanes` becomes a new crate (C1). The ADR 
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss184-2026-12-24.md](../research/iss184-2026-12-24.md). Not carried out: ADR 0065 and `opts-spatial-lanes` do not exist, and M-0196 is still proposed. Part of the traffic speed-up landed without the crate (M-0185), so the crate-or-module question needs re-checking.

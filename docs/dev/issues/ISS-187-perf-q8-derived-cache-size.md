@@ -17,3 +17,7 @@ Q8 decided 2026-12-11: keep the existing 4 GiB limit. Changed 2026-12-11: replac
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss187-2026-12-24.md](../research/iss187-2026-12-24.md). Partly carried out: the 4 GiB cap is `DEFAULT_CAP_BYTES` (`crates/opts-bevy/src/texture/chain_cache.rs:32`), for the DXT chain cache only. Open: whether 4 GiB is one total across products or per store.

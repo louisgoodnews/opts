@@ -17,3 +17,7 @@
 
 The options list from the audit is kept below for the record.
 
+
+## Research (2026-12-24)
+
+Note: [iss182-2026-12-24.md](../research/iss182-2026-12-24.md). Not carried out: `Cargo.toml:170-171` still denies `unsafe_code`, and no ADR records the exception. ADR 0071 is the replay format, so the issue's reference to it is wrong.
