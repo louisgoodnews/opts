@@ -19,3 +19,9 @@ Each glass part currently adds a new copy to the glass store (`glass_copy_of` ha
 ## Done when
 
 - All stories above are checked, and the gates pass.
+
+## Research (2026-12-24)
+
+[Research note](../research/iss137-2026-12-24.md)
+
+The pool exists and is per load job; it reuses copies within a job when the parts cache returns the same handles, but misses on new base ids when `OPTS_INSTANCING` is off, and no test covers the loader path.
