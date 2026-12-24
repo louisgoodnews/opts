@@ -80,6 +80,7 @@ pub use opts_spatial_zones as spatial_zones;
 pub mod sun_rays;
 pub mod terrain;
 pub mod terrain_query;
+pub mod testing;
 pub mod text_texture;
 pub mod texture;
 pub mod texture_filter;
