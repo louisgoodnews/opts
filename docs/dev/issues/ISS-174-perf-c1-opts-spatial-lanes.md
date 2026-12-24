@@ -19,3 +19,7 @@ C1 decided 2026-12-11: create `opts-spatial-lanes`, together with the traffic ti
 
 - ADR 0065 (not yet written; proposed number).
 - Obstacle pass at 5k agents, 50 obstacles, below 1 ms per step (estimate, to be set from the baseline).
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss174-2026-12-24.md): the leader scan the issue names has already changed, and the remaining cost is the per-step arc samples and the obstacle-by-lane pass. Measure before creating the crate; ADR 0065 is not written.

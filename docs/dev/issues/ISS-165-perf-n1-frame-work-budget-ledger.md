@@ -19,3 +19,7 @@ N1 decided 2026-12-11: adopt, as the frame ledger of M-0186. Changed 2026-12-11:
 
 - Falsified if p99 does not fall on the 60 s drive, or time to the last tile grows beyond the owner's threshold.
 - Deterministic order from `opts-stream-budget/src/order.rs` kept.
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss165-2026-12-24.md): the only budget today is the 8 ms wall-clock streaming budget, and frame times are already held in the render stats. The written design still needs the frame target, the cost classes and the p90 window.

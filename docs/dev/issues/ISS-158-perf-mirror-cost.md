@@ -20,3 +20,7 @@ R4 approved: halve the mirror refresh from ladder level 1 or 2 (option 1, Q1).
 - Option 1 measured with `render.stats` at the same map and pose, five repetitions.
 - No change to the default ladder without the owner's approval (Q1).
 - Estimate to confirm: two mirrors below 5 ms of frame CPU on Spandau.
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss158-2026-12-24.md): the 2026-12-21 refresh change is not in `ladder.rs` yet. The existing data puts rate 4 at about 4 ms of frame time saved for two mirrors, short of the 5 ms estimate, and it also changes the ambient mirrors.

@@ -22,3 +22,7 @@ R1 approved: measure first on an idle machine. This goes first, before any other
 - [x] Five frame runs on Spandau and Bad Hügelsdorf at fixed quality, under the load-before-only rule (2026-12-11, all ten exit 0, all pre-run gates valid). Berlin-Spandau average 11.312 to 11.633 ms (spread 0.321 ms, 2.8 %); Bad Hügelsdorf average 8.647 to 8.909 ms (spread 0.262 ms, 3.0 %). Two earlier attempts with an after-run gate were invalid: the game's own load pushed the post-run reading above 2 in every run.
 - New benches of §7.2 (traffic, compose, coordinator) exist in `crates/opts-benchmark/benches/` (`traffic_step.rs`, `ground_compose.rs`, `coordinator.rs`), merged with this change; spawn and script benches follow with their milestones.
 - Every report names load average and lock state.
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss155-2026-12-24.md): the protocol and the idle gate exist, but the gate reads one load sample instead of the 60 s the protocol asks for, and the five 2026-12-11 runs have no raw output in the repository.

@@ -102,3 +102,7 @@ OPTS already has crates with these names or close to them. The epic cannot start
 
 - Changing the template itself. The template is read-only input for this epic.
 - The game's behaviour. Migrating existing game code to the new logging API is a follow-up, story by story, and each step keeps the game working.
+
+## Research (2026-12-24)
+
+[Desk research note](../research/iss152-2026-12-24.md): the three crates against their stories. Exit codes, `--format` and the local groups are in place; size rolling, redaction, the `opts-debugging` timing and health checks are not. The gate named in story W, `scripts/check.sh`, does not exist.
