@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | in progress: cadence in code (8e925e37); five-repetition Spandau measurement open |
+| **Status** | in progress: mirror cadence merged in `962e766f` (PR #39; code `8e925e37`); five-repetition Spandau measurement open |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 4; §7.4 |
 
 ## Summary
