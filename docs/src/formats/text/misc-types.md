@@ -8,7 +8,7 @@
 | **Parser Module** | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}`, `opts_omsi_weather` (`.owt`), `opts_omsi_scenery::formats::trains::zug`, `opts_omsi_oop::parse` (`.oop`), `opts_omsi_olf::parse` (`.olf`), `opts_omsi_ocu::parse` (`.ocu`), `opts_omsi_rra::parse` (`.rra`), `opts_omsi_amf::parse` (`.amf`), `opts_omsi_rdy::parse` (`.rdy`); `.ovh`: none (spec only) |
 | **Encoding** | CP1252 mostly; UTF-8, UTF-8+BOM and UTF-16LE occur — detect per file |
 | **Status** | 🟡 Draft — structure corpus-verified (`.rra` 2026-11-29: three families, reader in `opts-omsi-rra`); value meanings partly unverified |
-| **Last Updated** | 2026-11-29 |
+| **Last Updated** | 2026-12-25 |
 
 ---
 
@@ -211,9 +211,11 @@ Parser: `opts-omsi-amf`. The header is read by the crate (the scanner ignores li
 
 ### `.rdy`
 
-**8,186** files named `tile_<x>_<y>.map.terrain_0.rdy` (2026-11-29; 5,581 earlier ❓) or `…_2.rdy` (9), and 3 further `.rdy` names; the 8,198 are all under `maps/`. Each is a valid **[`.o3d`](../binary/o3d.md)** mesh: header `84 19 07 01` (5,089) or `84 19 05 01` (501), then 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2), one empty material and 32-bit indices. All 5,590 parse to EOF with the `.o3d` layout. They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C] (This also confirms the 32-bit-index flag on v5 headers.)
+**8,186** files named `tile_<x>_<y>.map.terrain_0.rdy` (2026-11-29; 5,581 earlier ❓) or `…_2.rdy` (9), and 3 further `.rdy` names; the 8,198 are all under `maps/`. The container is the **[`.o3d`](../binary/o3d.md)** format. The header is the magic `84 19`, a version byte, a flags byte and a 4-byte stamp, so 8 bytes in all for every version ≥ 4; the mesh chunk follows it. Version bytes in the installation (2026-11-29, 8,198 files): `07` on 7,403 files, `05` on 794 and `06` on 1. The flags byte is `01` (32-bit indices) on the parsed files. Each parsed file has 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2) and one empty material. **8,197 of 8,198 parse without error.** The one that does not is version 6: the reader accepts only versions 1, 3, 4, 5 and 7, so it returns `UnsupportedVersion(6)`. Its file name is not recorded on this page yet (to be taken from the installation). They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C]
 
-**Correction (2026-10-26, Winsenburg):** not every cache is the plain grid. The header has four more bytes before the `0x17` chunk (`84 19 05 01 00 00 00 00`), and 103 of Winsenburg's 292 caches hold more vertices (3,744 … 4,809) and other triangle counts (6,667 … 7,183): the terrain **shaped to the tile's `[spline_terrain_align]` splines**, re-meshed along their `[heightprofile]` strips (87 % of those tiles have aligned splines, the plain ones none). Vertices are `(x, height, y)` in tile metres. OPTS does the shaping itself ([terrain carving §10](../../architecture/terrain-carving.md#10-terrain-aligned-to-splines-2026-10-26)); 52 Winsenburg tiles have no cache.
+Parser: `opts_omsi_rdy::parse` in crate `opts-omsi-rdy` (ISS-110). It delegates to the `.o3d` reader (`opts_omsi_binary::formats::o3d::parse`) and returns that reader's mesh under the `.rdy` name. The `.o3d` reader also repairs some damaged files (leading junk before the magic, text-mode transfer damage); the mesh does not record that a repair happened. The stamp is an opaque `u32`: the reader keeps it as the mesh's `encryption_key` unless it is `FF FF FF FF`. What the stamp means is open; see the `.o3d` page.
+
+**Winsenburg (2026-10-26):** not every cache is the plain grid. 103 of Winsenburg's 292 caches hold more vertices (3,744 … 4,809) and other triangle counts (6,667 … 7,183): the terrain **shaped to the tile's `[spline_terrain_align]` splines**, re-meshed along their `[heightprofile]` strips (87 % of those tiles have aligned splines, the plain ones none). Vertices are `(x, height, y)` in tile metres. OPTS does the shaping itself ([terrain carving §10](../../architecture/terrain-carving.md#10-terrain-aligned-to-splines-2026-10-26)); 52 Winsenburg tiles have no cache.
 
 ### Backup copies
 
@@ -300,7 +302,7 @@ Facts marked 📚 come from the OMSI community wiki (`reboot.omsi-webdisk.de`, C
 - **Community cross-check (M-0006, 2026-10-04):** wiki pages `122-zugverkehr-in-omsi-2`, `141-ki-menschen`, `75-fahrkarten`, `18-auskommentieren`; corpus location tally of `.zug` and apostrophe-led line tally.
 - **Corpus:** `/…/steamapps/common/OMSI 2/`, entire tree, scanned 2026-10-04.
 - **Files inspected** (relative to the install): `Humans/aXYZ/man01.hum`, `TicketPacks/Berlin_1/Berlin_1.otp`, `laststn.osn.owt`, `option_presets/PC 2006.oop`, `Splines/DUS_BR422.zug`, `maps/Berlin-Spandau/car_use/{A_92_19890106,C_Behindertengerecht_145}.ocu`, `Sceneryobjects/ADDON_Gladbeck_Yufa/conti1.amf`, `Addons/Thueringer_Wald/Sonstiges/DIN_Narrow.oft`, `Humans/aXYZ/texture/CGirl0002/texvarianten.cti`, `Vehicles/MAN_NL_NG/Texture/Werbung_EN92/HVL.cti`, `Languages/DEU_basic.olf`, `Sceneryobjects/HB_76_Objekte/Baustelle/LKW_Kipper.ovh`, `maps/Berlin-Spandau/tile_2383_11285.map.terrain_0.rdy`.
-- **Techniques:** per-extension survey (count, size range, encoding, binary-vs-text), keyword census (files per keyword, parameter-line counts) for each text type, header decode for binary types, parse of all 5,590 `.rdy` (the 2026-10-04 set, not re-run ❓) with the `.o3d` walker (all pass).
+- **Techniques:** per-extension survey (count, size range, encoding, binary-vs-text), keyword census (files per keyword, parameter-line counts) for each text type, header decode for binary types, parse of all 5,590 `.rdy` of the 2026-10-04 set with the `.o3d` walker (all pass at that run; not re-run, and superseded by the 2026-11-29 count in the `.rdy` section: 8,197 of 8,198 parse).
 - **Not done:** no mutation tests; `.hum`/`.owt`/`.otp` values not exercised in OMSI.
 
 ---
