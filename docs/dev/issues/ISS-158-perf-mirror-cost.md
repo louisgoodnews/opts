@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | open: owner decision 2026-12-21: mirror refresh every 4th frame from level 1; not implemented, five-repetition Spandau measurement to do |
+| **Status** | in progress: cadence in code (8e925e37); five-repetition Spandau measurement open |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 4; §7.4 |
 
 ## Summary
