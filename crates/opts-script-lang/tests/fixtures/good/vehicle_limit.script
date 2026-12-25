@@ -1,0 +1,14 @@
+script vehicle "city-bus-a" {
+  let limit: kmh = 50 kmh
+
+  on tick(ctx) {
+    if self.speed > limit and self.speed > 0.5 kmh {
+      self.throttle = 0.0
+    } else if self.speed == 0 kmh or ctx.step % 2 == 1 {
+      self.throttle = -(1.5 - 2) * 3 / 4
+    } else {
+      let gap: m = 2.5 m
+      self.board_next(gap, 2 s, 2.50 EUR)
+    }
+  }
+}

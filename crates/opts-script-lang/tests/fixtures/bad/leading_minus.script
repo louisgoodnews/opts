@@ -1,0 +1,6 @@
+script object "x" {
+  on tick(ctx) {
+    let a = 1
+    -2
+  }
+}

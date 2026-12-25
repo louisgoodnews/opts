@@ -13,6 +13,7 @@ const BAD: &[(&str, ErrorCode, u32, u32)] = &[
     ("event_handler", E::Unsupported, 2, 6),
     ("generic_type", E::Unsupported, 2, 19),
     ("if_without_brace", E::ExpectedToken, 3, 15),
+    ("leading_minus", E::NoEffect, 4, 5),
     ("match_statement", E::Unsupported, 3, 5),
     ("missing_brace", E::ExpectedToken, 5, 1),
     ("missing_expression", E::ExpectedExpression, 4, 3),

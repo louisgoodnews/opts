@@ -1,5 +1,5 @@
 script object "x" {
   on tick(ctx) {
-    let a = 
+    let a =
   }
 }
