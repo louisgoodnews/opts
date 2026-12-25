@@ -5,7 +5,7 @@
 | **Issue** | ISS-117 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done in code: reader commit `f33bc2d1` (`feat(opts-omsi-kyb, ISS-117)`) and spec draft commit `docs(formats, ISS-117)` are in `integration` |
+| **Status** | done in code: reader commit `f33bc2d1` (`feat(opts-omsi-kyb, ISS-117)`) and spec draft commit `docs(formats, ISS-117)` are in `integration` Review 2026-12-24 found spec errors, but its notes and fixes were lost before merge and are not on master; re-review needed. |
 
 ## Problem
 

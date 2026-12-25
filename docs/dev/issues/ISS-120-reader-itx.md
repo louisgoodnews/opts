@@ -5,7 +5,7 @@
 | **Issue** | ISS-120 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done: reader `feat(opts-omsi-itx, ISS-120)` (475545d2) and spec commit `docs(formats, ISS-120)` are in `integration` |
+| **Status** | done: reader `feat(opts-omsi-itx, ISS-120)` (475545d2) and spec commit `docs(formats, ISS-120)` are in `integration` Review 2026-12-24: needs spec fixes first; the fixes are not on master yet (see Review section). |
 
 ## Problem
 
