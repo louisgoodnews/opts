@@ -1,5 +1,7 @@
 # 🎯 OPTS Curated Roadmap Priority List
 
+> **This is a dated snapshot, not the current status.** Counts and statuses below are as of the dates they carry. Current status: [`docs/dev/BOARD.md`](docs/dev/BOARD.md) and [`ROADMAP.md`](ROADMAP.md).
+
 | Metadata | Value |
 | :--- | :--- |
 | **Date** | 2026-10-28 (status sync 2026-10-29; refreshed 2026-11-15) |

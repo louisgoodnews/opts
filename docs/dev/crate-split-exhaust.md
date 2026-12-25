@@ -1,5 +1,7 @@
 # Crate split: opts-exhaust (M-0117 nearest-N)
 
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](issues/ISS-034-total-line-budget.md)).
+
 Branch `agent/m0117-nearest`, based on `master` (`e6ea612f`). Purpose: the nearest-N exhaust
 (the player's vehicle and the nearest vehicles with an outlet) adds lines to the exhaust code, and
 `opts-game` is at its line budget (ISS-034, `docs/dev/crate-budget.txt`). The budget is not raised.

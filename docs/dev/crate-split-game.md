@@ -1,5 +1,7 @@
 # Crate split: opts-game to opts-vdf
 
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](issues/ISS-034-total-line-budget.md)).
+
 Branch `agent/split-game`, from `master` 192780bc. Purpose: make room in the `opts-game` total
 line budget (`docs/dev/crate-budget.txt`, ISS-034) for the tunnel branch `agent/tunnel-2`, which
 adds +84 code lines to `opts-game`. The budget is not raised.

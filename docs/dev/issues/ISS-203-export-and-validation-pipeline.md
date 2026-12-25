@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | open: proposed 2026-12-25 |
+| **Status** | done: report [203-export-and-validation.md](../research/blender-toolkit/203-export-and-validation.md); combined in the ISS-206 strategy |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 

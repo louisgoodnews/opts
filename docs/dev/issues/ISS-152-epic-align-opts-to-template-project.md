@@ -88,7 +88,7 @@ OPTS already has crates with these names or close to them. The epic cannot start
 - [ ] Every `.rs` file at most 150 lines and every function at most 80 (the existing structure ratchet, `docs/dev/structure-known.txt`); the current exceptions in `opts-cli` and `opts-logging` are removed as the crates are split.
 - [ ] Every item has a `///` comment; every crate has a page under `docs/src/`, and a `README.md` that says what it does, how to use it and what it does not do.
 - [ ] The `opts-cli` command list is documented in `docs/src/` and in its README, and both match the code (a test compares them).
-- [ ] `cargo test` passes in every crate, and `scripts/check.sh` (the workspace gate) passes.
+- [ ] `cargo test` passes in every crate, and `scripts/local-ci.sh` (the workspace gate) passes.
 
 ## 4. Acceptance
 
@@ -105,4 +105,4 @@ OPTS already has crates with these names or close to them. The epic cannot start
 
 ## Research (2026-12-24)
 
-[Desk research note](../research/iss152-2026-12-24.md): the three crates against their stories. Exit codes, `--format` and the local groups are in place; size rolling, redaction, the `opts-debugging` timing and health checks are not. The gate named in story W, `scripts/check.sh`, does not exist.
+[Desk research note](../research/iss152-2026-12-24.md): the three crates against their stories. Exit codes, `--format` and the local groups are in place; size rolling, redaction, the `opts-debugging` timing and health checks are not. The workspace gate is `scripts/local-ci.sh` (an earlier text named a `scripts/check.sh` that does not exist).

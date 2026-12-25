@@ -18,19 +18,19 @@ Copy this file to `M-NNNN.md` (the next free milestone id) in this folder, repla
 Bring the codebase back within the structural standards after the development cycle <name> without a change of behaviour.
 
 ## 📊 Audit (before)
-Output of `python3 scripts/structure_audit.py report` committed as `docs/src/meta/structure-audit-<date>.md`; summary: files over 500 lines <n>, over 800 <n>, functions over 80 lines <n>, crates with anomalies <n>.
+Output of `python3 scripts/structure_audit.py report` committed as `docs/src/meta/structure-audit-<date>.md`; summary: files over 150 lines <n>, over 800 <n>, functions over 80 lines <n>, crates with anomalies <n>.
 
 ## 📦 Batches
 | Batch | Targets | Risk | Line-count goal | Session |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 low risk | ... | low | each under 500 | 1 |
+| 1 low risk | ... | low | each under 150 | 1 |
 | 2 medium | ... | medium | ... | 1 |
 | 3 high risk | ... | high | ... | 1-2 |
 | 4 structural | single-file modules, misplaced files, test files | low | ... | 1 |
 | 5 crate level | ADRs only unless approved | - | - | separate |
 
 ## ✅ Acceptance Criteria
-1. Files over 500 lines of code: <before> -> <after>, each remaining one recorded in `docs/dev/structure-known.txt` with a reason.
+1. Files over 150 lines of code: <before> -> <after>, each remaining one recorded in `docs/dev/structure-known.txt` with a reason.
 2. All tests and goldens pass on every commit; no test edited to pass.
 3. Public-API diff: zero removed items (moved items re-exported).
 4. The ratchet (`structure_audit.py check`) is not worse than after the previous cycle.
@@ -39,7 +39,7 @@ Output of `python3 scripts/structure_audit.py report` committed as `docs/src/met
 ## 📈 After
 | Metric | Before | After |
 | :--- | ---: | ---: |
-| Files over 500 lines | | |
+| Files over 150 lines | | |
 | Files over 800 lines | | |
 | Functions over 80 lines | | |
 | Modules with a single file | | |

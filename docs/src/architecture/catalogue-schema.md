@@ -1026,7 +1026,7 @@ Below are 7 realistic, high-impact queries exercising the schema, covering prima
 
 ## ✅ Implementation Notes (2026-10-09)
 
-Crate: `crates/opts-catalogue`. Game wiring: `crates/opts-game/src/catalogue_service.rs`. Database: `<config dir>/catalogue.db` (WAL), separate from `settings.db`.
+Crate: `crates/opts-catalogue`. Game wiring: `crates/opts-catalogue-service/src/lib.rs`. Database: `<config dir>/catalogue.db` (WAL), separate from `settings.db`.
 
 **Measured on the local installation (release build, NVMe):** 622,298 files, 23,263 directories, 66,309 entities (2,537 vehicles, 42 maps, 49,802 scenery objects, 12,382 splines, …), 244,711 references (5,299 unresolved) — full scan **≈ 5.3 s** (walk 0.14 s, content detection 0.5 s, SQLite write ≈ 4 s). The database is ≈ 213 MB.
 

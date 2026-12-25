@@ -3,8 +3,9 @@
 //! crate allowed to know both; the engine crates ask the model's `ContentSource` and the game (the
 //! composition root) plugs an OMSI-backed source in.
 //!
-//! Skeleton: one vehicle (`.bus`) with its names, mass and axles. The scan functions of
-//! [`scenery`], [`spline`], [`map`] and [`bus`] return the native scan records of `opts-model`.
+//! It imports a vehicle (`.bus`) with its names, mass and axles. The scan functions of
+//! [`scenery`], [`spline`], [`map`], [`bus`] and the other modules return the native records of
+//! `opts-model`.
 
 #![warn(missing_docs)]
 #![deny(unsafe_code)]

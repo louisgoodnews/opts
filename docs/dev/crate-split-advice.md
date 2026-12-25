@@ -1,5 +1,7 @@
 # Crate split: budget room for the trailer exhaust outlet (M-0117, ISS-038)
 
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](issues/ISS-034-total-line-budget.md)).
+
 Branch `agent/iss038-trailer-smoke`. The trailer's own `[smoke]` emitter now sets the exhaust
 outlet (`opts-game` `in_game/weather/exhaust/outlet.rs`, `chain_outlet`; spawn in
 `omsi_world/vehicle/trailers/follower.rs`). That added about 56 code lines to `opts-game`, whose

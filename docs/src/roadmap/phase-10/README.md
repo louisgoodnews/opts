@@ -14,7 +14,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 - [M-0106 — Train Formation Editor v1](M-0106.md) — ✅ Implemented 2026-10-15 on `feat/train-formation-editor`; merge awaiting approval
 - [M-0138 — BRT C2 Full Fix (mesh completeness and accuracy)](M-0138.md) — 📝 Requested by the project lead 2026-10-20, 🔴 high
 - [M-0090 — Content Fidelity Pass: Pedestrians, Traffic Cars, Parked Cars, Hamburg, Wuppertal](M-0090.md) — 🟡 In progress since 2026-10-18, 🔴 high (R-34 … R-42)
-- [M-0067 — Water Rendering (`.water` Tiles)](M-0067.md) — 📝 Planned, 🔴 high (R-02)
+- [M-0067 — Water Rendering (`.water` Tiles)](M-0067.md) — 🟡 In progress (Q-M07, Q-M08 open), 🔴 high (R-02)
 - [M-0068 — Session Vehicles: Map-Only Start, Switching and Despawn](M-0068.md) — ✅ Implemented 2026-10-13, 🔴 high (R-03, R-04)
 - [M-0069 — Session Save and Restore](M-0069.md) — ✅ Done 2026-10-13, 🔴 high (R-05)
 - [M-0073 — Vehicle Dynamics: Individual Mass, Axles, Suspension and Brakes](M-0073.md) — 🟢 Complete 2026-10-18, 🔴 high (R-11)
@@ -29,7 +29,7 @@ Suggested order: M-0068 (sessions) before M-0069 (save needs the registry); M-00
 
 *Mirrored from the [roadmap](../README.md), which is canonical; update it there first.*
 
-*Goal: Turn the driving demo into a session-based simulator: water and correct content in the world, sessions with several user vehicles that can be saved and restored, and vehicles whose own mass, axles, suspension and brakes are respected by a shared world physics. Status: planned 2026-10-13 from the project lead's [field report](../../quality/field-report-2026-10-13.md); in progress (status sync 2026-10-25: M-0068/69/73/78/106 done, M-0066 awaiting acceptance, M-0079/M-0138 deferred, M-0104 obsolete). Documents: [phase page](README.md).*
+*Goal: Turn the driving demo into a session-based simulator: water and correct content in the world, sessions with several user vehicles that can be saved and restored, and vehicles whose own mass, axles, suspension and brakes are respected by a shared world physics. Status: planned 2026-10-13 from the project lead's [field report](../../quality/field-report-2026-10-13.md); in progress (status sync 2026-10-25: M-0068/69/73/78/106 done, M-0066 complete 2026-12-21, M-0079/M-0138 deferred, M-0104 obsolete). Documents: [phase page](README.md).*
 
 - [x] **🚗 Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns** — [M-0066](M-0066.md) — ✅ complete 2026-12-21 by owner request: all tasks done and merged 2026-10-19 (`06078494`, `ccc15ae1`); project-lead sign-off in [ISS-197](../../../dev/issues/ISS-197-m0066-lead-signoff-and-size-limit-test.md) (not yet accepted)
   - [ ] Parked cars: no scrambled, missing or transparent meshes (R-01); BRT Citaro UV/mesh issues (R-09); flipped or misaligned building meshes (R-17); scrambled lantern posts (R-18); fixes with regression tests, remaining content defects registered.

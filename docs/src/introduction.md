@@ -5,7 +5,7 @@ Welcome to **OPTS** — the **Open Public Transport Simulator**.
 OPTS is a free, open-source public transport simulator written in **Rust** and built on the **Bevy** game engine. Its goal is to let you build, drive, and manage buses, trams, and other vehicles in detailed, living cities — starting with the ability to natively load assets created for the classic bus simulator **OMSI 2**.
 
 > 🚧 **Project Status: Early Development.** 
-> OPTS is in its foundational phase. We are currently writing specifications, designing the architecture, and preparing the codebase. There is no playable build yet. If you want to follow along or help build it, you're in exactly the right place.
+> OPTS is in its foundational phase. There is a runnable prototype, not a release: it loads OMSI 2 maps and lets you drive (see the [README](../../README.md) for what works today). If you want to follow along or help build it, you're in exactly the right place.
 
 ---
 
@@ -50,7 +50,7 @@ You make buses, maps, or scenery objects and want to bring them into OPTS.
 
 ### 💻 Rust & Bevy Developers
 You want to contribute code, understand the architecture, or extend the engine. 
-→ Start with the **Architecture *(planned)*** section and the **Contributing Guide *(planned)***.
+→ Start with the [crate graph](architecture/crate-graph.md) and the [Contributing Guide](../../CONTRIBUTING.md).
 
 ### 🧑‍🔬 Simulation & Transport Researchers
 You're interested in the simulation model, routing algorithms, or transit data standards like GTFS. 
@@ -83,7 +83,7 @@ Here are some good starting points, depending on what you want to do:
 | Understand *why* we chose Rust and Bevy | [ADR-0001](adr/0001-why-bevy-and-rust.md) |
 | Understand our legal and ethical boundaries | [ADR-0002](adr/0002-clean-room-policy.md) |
 | See how OMSI file formats are structured | [OMSI Formats](formats/overview.md) |
-| Contribute code or documentation | Contributing *(planned)* |
+| Contribute code or documentation | [Contributing Guide](../../CONTRIBUTING.md) |
 
 ---
 
@@ -91,7 +91,7 @@ Here are some good starting points, depending on what you want to do:
 
 OPTS is being built in the open, and we welcome contributors of all skill levels — whether you're a Rust expert, a transit nerd, a documentation enthusiast, or just someone who loves buses.
 
-If you'd like to help, please read the **Contributing Guide *(planned)*** and the **[Code of Conduct](../../CODE_OF_CONDUCT.md)**.
+If you'd like to help, please read the [Contributing Guide](../../CONTRIBUTING.md) and the **[Code of Conduct](../../CODE_OF_CONDUCT.md)**.
 
 The project is young, but the vision is big. If you've ever wanted to help build the spiritual successor to OMSI 2, now is the time.
 

@@ -155,7 +155,7 @@ Measured over every theme and every accent preset (all pass; the lowest pair of 
 | **Icons** | Material Icons (Apache 2.0), a separate font |
 | **Family stack** | `fonts::UI_FONT_STACK = "Noto Sans, DejaVu Sans"`; text selects the face by family and `FontWeight` |
 
-**How it was decided.** The font files had to be obtainable offline, so the candidates were the licensed fonts present on the build machine: Noto Sans (full static weight set), Inter (only Regular and SemiBold available, from the JetBrains Runtime), DejaVu Sans and Open Sans; IBM Plex Sans was not available. `crates/opts-gui/examples/font_compare.rs` draws the same specimen lines (German text, sizes 12, 13, 16, 20 px, the four weights, numerals, instrument readouts) in each candidate with the real Bevy text stack and saves a PNG; the result was inspected at 14 px:
+**How it was decided.** The font files had to be obtainable offline, so the candidates were the licensed fonts present on the build machine: Noto Sans (full static weight set), Inter (only Regular and SemiBold available, from the JetBrains Runtime), DejaVu Sans and Open Sans; IBM Plex Sans was not available. `crates/opts-gui/examples/font_compare/main.rs` draws the same specimen lines (German text, sizes 12, 13, 16, 20 px, the four weights, numerals, instrument readouts) in each candidate with the real Bevy text stack and saves a PNG; the result was inspected at 14 px:
 
 | Candidate | What the rendering showed |
 | :--- | :--- |

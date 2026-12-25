@@ -5,7 +5,7 @@
 | **Issue** | ISS-131 (first-run log review, 2026-12-02) |
 | **Severity** | minor (the game runs; menus and the driver lookup lose the catalogue for the session) |
 | **Milestone** | none fits; closest phase 9 ([M-0088](../../src/roadmap/phase-9/M-0088.md)), see [decision 0044](../../decisions/0044-catalogue-open-retry-notice.md) |
-| **Status** | in progress on `agent/iss-131-retry` (implemented, awaiting the coordinator's gate and merge) |
+| **Status** | implemented and merged to `master` (`071f5428`) |
 
 ## Problem
 

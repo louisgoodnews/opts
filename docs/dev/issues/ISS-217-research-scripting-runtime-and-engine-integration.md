@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | open: proposed 2026-12-25 |
+| **Status** | done: report `28c23244` in [217-runtime-and-engine.md](../research/opts-scripting/217-runtime-and-engine.md) |
 | **Area** | scripting language, runtime, editor (no code yet) |
 | **Kind** | research |
 

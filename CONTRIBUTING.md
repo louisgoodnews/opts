@@ -19,7 +19,8 @@ If you want to add a new feature, parse a new OMSI format, or change the archite
 ## 🚀 Getting Started
 
 ### Prerequisites
-- **Rust:** Install the latest stable toolchain via [rustup](https://rustup.rs/).
+- **Rust:** Install [rustup](https://rustup.rs/); it installs the toolchain pinned in [`rust-toolchain.toml`](rust-toolchain.toml).
+- **Python 3.11 or newer:** for the local CI.
 - **Git:** For version control.
 - **OSM/GTFS Data (Optional):** Useful for testing simulation logic.
 
@@ -51,29 +52,29 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
 | `opts-logging` | L0 | Structured logging, non-blocking writers, subsystem routing, panic hook. | Zero internal OPTS dependencies |
 | `opts-types` | L1 | Shared geometry, tile-grid and install-relative path rules used by both the legacy readers and the native model. No file formats. | `glam`, `tracing` |
 | `opts-l10n` | L1 | Localisation without the engine: Fluent-subset parser, language packs, checks. | `serde_json`, `directories` |
-| `opts-omsi` | L1 | **Leaf adapter**: the legacy OMSI readers and the OMSI-shaped data they fill. Zero Bevy, zero file I/O. | `opts-types`, `serde`, `glam`, `thiserror`, `image`, `tracing` |
+| `opts-omsi` | L1 | **Leaf adapter**: the legacy OMSI readers and the OMSI-shaped data they fill. Zero Bevy, zero file I/O. | `glam`, `opts-wav`, the `opts-omsi-*` reader crates |
 | `opts-model` | L1 | The native content model and its TOML form. Knows nothing of OMSI. | `opts-types`, `serde`, `toml`, `thiserror` |
 | `opts-edit` | L2 | The editor's document layer: native tile documents, moves with undo, the native load and the atomic save (`io` is the only module with file access). No Bevy. | `opts-model`, `thiserror` (dev: `opts-importer`, `sha2`, `tempfile`) |
-| `opts-importer` | L1 | Turns `opts-omsi` output into `opts-model` values; the only crate that knows both. Also the install-relative lookup (`install`: `find_file`, `walk`, `list_dir`, re-exported from `opts-omsi-reader`). | `opts-omsi`, `opts-model`, `opts-omsi-reader` |
+| `opts-importer` | L1 | Turns `opts-omsi` output into `opts-model` values; the only crate that knows both. Also the install-relative lookup (`install`: `find_file`, `walk`, `list_dir`, re-exported from `opts-omsi-reader`). | `opts-omsi`, `opts-model`, `opts-omsi-reader`, `glam` |
 | `opts-core` | L1 | **Temporary facade** re-exporting `opts-omsi` and `opts-l10n` at the old paths. No code of its own; do not add any. | `opts-omsi`, `opts-l10n` |
 | `opts-sim` | L2 | Engine-agnostic vehicle simulation logic, kinematics, drivetrain, script VM. Zero Bevy. | `opts-importer` (script set inputs, vehicle inputs), `opts-model`, `opts-sim-passengers`, `opts-sim-pedestrian`, `opts-sim-rail`, `glam`, `serde`, `bincode`, `tracing` (dev: `opts-kinematic`, `serde_json`) |
-| `opts-traffic` | L2 | AI road traffic, lane graph from OMSI paths, car following, conflict zones. Zero Bevy. | `opts-types`, `opts-logging`, `glam`, `petgraph` |
-| `opts-catalogue` | L2 | Scans local OMSI directories into a searchable asset catalogue. Zero Bevy. | `opts-core`, `opts-importer`, `opts-model`, `opts-types`, `opts-logging`, `rusqlite` |
-| `opts-hardware` | L2 | Privacy-respecting hardware capability detection and preset defaults. Zero Bevy. | `opts-logging` |
-| `opts-gui` | L2 | Material Design 3 GUI widget library, design tokens, layout primitives. | `bevy`, `opts-core`, `opts-logging` |
-| `opts-bevy` | L2/L3 | Bevy plugin, 3D asset loaders, coordinates, ECS vehicle physics bridge, control server. | `opts-core`, `opts-importer`, `opts-sim`, `opts-traffic`, `bevy`, `image`, `ddsfile`, `opts-logging` |
-| `opts-game` | L3 | The main interactive simulator executable that ties everything together. | `opts-core`, `opts-importer` (dev only), `opts-sim`, `opts-bevy`, `opts-gui`, `opts-catalogue`, `opts-traffic`, `opts-logging`, `bevy` |
-| `opts-cli` | L3 | Command-line client for remote controlling a running simulator via JSON-RPC. | `opts-logging`, `clap`, `serde_json` |
-| `opts-tools` | L3 | Developer CLI utilities: asset validation (`opts inspect`), metrics, and localization. | `opts-core`, `opts-logging`, `clap`, `anyhow` |
-| `opts-benchmark` | L3 | Performance profiling harness and off-screen scenery object verification. | `opts-core`, `opts-bevy`, `opts-sim`, `opts-logging` |
+| `opts-traffic` | L2 | AI road traffic, lane graph from OMSI paths, car following, conflict zones. Zero Bevy. | `opts-types`, `opts-traffic-lanes`, `opts-traffic-weather`, `opts-car-following`, `opts-signals`, `opts-vehicle-traits`, `glam` |
+| `opts-catalogue` | L2 | Scans local OMSI directories into a searchable asset catalogue. Zero Bevy. | `opts-importer`, `opts-model`, `opts-types`, `rusqlite`, `rayon`, `thiserror`, `tracing` |
+| `opts-hardware` | L2 | Privacy-respecting hardware capability detection and preset defaults. Zero Bevy. | `serde`, `serde_json`, `sysinfo` |
+| `opts-gui` | L2 | Material Design 3 GUI widget library, design tokens, layout primitives. | `bevy`, `opts-l10n`, `accesskit`, `arboard`, `chrono`, `image`, `ron`, `serde`, `tracing` |
+| `opts-bevy` | L2/L3 | Bevy plugin, 3D asset loaders, coordinates, ECS vehicle physics bridge, control server. | `bevy`, `opts-core`, `opts-importer`, `opts-model`, `opts-sim`, `opts-traffic`, `opts-cli`, `opts-logging`, its helper crates (see its `Cargo.toml`) |
+| `opts-game` | L3 | The main interactive simulator executable that ties everything together. | Any engine crate (see its `Cargo.toml`); `opts-importer` as a dev-dependency only |
+| `opts-cli` | L3 | Command-line client for remote controlling a running simulator via JSON-RPC; also holds the game's arguments and the protocol types, which `opts-bevy` and `opts-game` use. | `clap`, `clap_complete`, `rustyline`, `directories`, `serde`, `serde_json` |
+| `opts-tools` | L3 | Developer CLI utilities: `opts-tools inspect`, `hardware report`, `image-metrics` and `l10n`. | `opts-core`, `opts-hardware`, `opts-l10n`, `image`, `serde_json` |
+| `opts-benchmark` | L3 | Performance profiling harness and off-screen scenery object verification. | Any engine crate, including `opts-game` (see its `Cargo.toml`) |
 
 **Keeping the code navigable:** the maximum is **150 lines of code per `.rs` source file** (comments and blank lines not counted; test code counts) and **80 lines of code per function**, both measured by `scripts/structure_audit.py` ([standards 3.7](docs/src/contributing/standards.md)). The 150-line limit covers test and example files too (`crates/*/tests/`, `crates/*/examples/`). Existing files over 150 lines are grandfathered in `docs/dev/structure-known.txt`. `./scripts/local-ci.sh` runs `scripts/structure_audit.py check`, a ratchet over `docs/dev/structure-known.txt`: known big files may only shrink, a new file over the limit fails. At the end of every development cycle, and before every public release, a **refactoring cycle** ([Phase 999](docs/src/roadmap/phase-999/README.md), prompt [P-1015](docs/dev/prompts/process/P-1015-refactoring-cycle.md)) cleans up without changing behaviour; its release gate is in [`release-process.md`](docs/src/contributing/release-process.md). Do not refactor while implementing a feature: note a structural problem on the BOARD.
 
 **⚠️ Important Boundary Invariants:**
-- `opts-types`, `opts-omsi`, `opts-model`, `opts-sim`, `opts-traffic`, `opts-catalogue`, and `opts-hardware` must **never** depend on Bevy, and must not perform synchronous file I/O.
+- `opts-types`, `opts-omsi`, `opts-model`, `opts-sim`, `opts-traffic`, `opts-catalogue`, and `opts-hardware` must **never** depend on Bevy. `opts-types`, `opts-omsi` and `opts-traffic` also perform no file I/O.
 - **Legacy vs. native ([ADR-0014](docs/src/adr/0014-data-model-separation.md)):** `opts-omsi` is a leaf adapter and `opts-model` knows nothing of OMSI; they never depend on each other, only on `opts-types`. `opts-bevy`, `opts-sim`, `opts-traffic`, `opts-gui` and `opts-catalogue` must **never** depend on `opts-omsi` (directly or through the `opts-core` facade) in new code: a new import of `opts_omsi` or `opts_core::formats` in those crates fails `scripts/omsi_uses.py`, which counts the **uses** of OMSI types (occurrences, so moving code does not change the number) against `docs/dev/omsi-uses-known.txt` (the numbers may only fall). `opts-game` is the composition root and may wire the OMSI source through `opts-importer`.
 - `opts-logging` must **never** depend on any OPTS internal crate.
-- Only `opts-bevy`, `opts-gui`, `opts-game`, and `opts-benchmark` are permitted to depend on Bevy.
+- Bevy is a direct dependency only of `opts-bevy`, `opts-gui`, `opts-game`, `opts-bevy-core` (which re-exports it for the leaf crates), `opts-game-state`, `opts-ambient-occlusion` and `opts-anti-alias`.
 
 ---
 
@@ -105,7 +106,7 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
   ./scripts/local-ci.sh --os all # also checks the code for Linux, macOS and Windows
   ```
   The modules, options and logs are described in [scripts/ci/README.md](scripts/ci/README.md).
-- **Git pre-commit hook (opt-in):** `scripts/install-hooks.sh` sets `core.hooksPath` to `scripts`. The hook checks the **staged** tree (exported to `target/precommit-tree` when you have unstaged changes, so they cannot hide a broken commit; no `git stash`): formatting, Clippy and Rustdoc with `-D warnings`, the roadmap copies, links, roadmap audit and crate graph. `OPTS_PRECOMMIT_TESTS=1` adds the test suite (CI always runs it). `git commit --no-verify` skips it; CI does not skip.
+- **Git pre-commit hook (opt-in):** `scripts/install-hooks.sh` sets `core.hooksPath` to `scripts`. The hook checks the **staged** tree (exported to `target/precommit-tree` when you have unstaged changes, so they cannot hide a broken commit; no `git stash`): conflict markers, formatting, Clippy and Rustdoc with `-D warnings`, the roadmap copies, links, roadmap audit, crate graph, structure limits and OMSI boundary. `OPTS_PRECOMMIT_TESTS=1` adds the test suite (CI always runs it). `git commit --no-verify` skips it; CI does not skip.
 - **Disk:** `target/` grows to over 100 GB with several worktrees. Share one with `CARGO_TARGET_DIR`, and trim it with `cargo clean -p <crate>` or `cargo sweep --time 14` (`cargo install cargo-sweep`).
 
 ### 🤖 AI Agent Sessions: One Work Station Each
@@ -167,7 +168,7 @@ By contributing to this project, you **affirm** that:
 ### Rust
 - **Formatting:** Run `cargo fmt` on all code.
 - **Linting:** Run `cargo clippy --all-targets --all-features -- -D warnings`. Fix all warnings.
-- **Error Handling:** Use `thiserror` for library crates (`opts-core`, `opts-sim`) and `anyhow` for binary crates (`opts-game`, `opts-tools`).
+- **Error Handling:** Use `thiserror` for the error types of library crates (for example `opts-model`, `opts-catalogue`); `anyhow` is used only in `opts-benchmark`.
 - **Documentation:** All public items must have rustdoc comments (`///`). Use `#![warn(missing_docs)]` in `lib.rs`.
 
 ### Markdown & Documentation Standards
@@ -194,9 +195,9 @@ By contributing to this project, you **affirm** that:
 1. **Create a branch:** Use a descriptive name (e.g., `feat/o3d-parser`, `docs/sco-spec`).
 2. **Commit your changes:** Write clear, concise commit messages. Reference the issue number if applicable (e.g., `Fixes #42`).
 3. **Push to your fork** and open a Pull Request against the `master` branch. (Agents do not push or merge; the maintainer merges into `master` as decision [0009](docs/decisions/0009-merge-flow-master.md) describes.)
-4. **Fill out the PR template:** 
+4. **Describe the pull request:**
    - Link to the relevant issue or milestone.
-   - **Confirm the Legal Affirmation** (checkbox provided in the template).
+   - **Confirm the legal affirmation** of *Legal & Ethical Guidelines* above.
    - Describe how you tested the changes.
 5. **Wait for review:** A maintainer will review your PR. We may request changes.
 6. **Merge:** Once approved and `scripts/local-ci.sh` passes on the commit, your PR will be merged. GitHub CI is extra information, not the gate.
