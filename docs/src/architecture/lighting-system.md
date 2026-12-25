@@ -439,7 +439,7 @@ scenery clock (NightlightA) -> map-light pool (exclude lamps over the vehicle; i
 | Level | Name | What runs |
 | ---: | :--- | :--- |
 | 0 | **Full** | rays 16 steps (day: sun, night: moon if "night shafts" is on), cones 64 (cap 96), mirrors ≤ 2 every 2nd frame, bloom off (bloom is a Custom setting only; the ladder never turns it on) |
-| 1 | **Fewer cones** | cones 48, then 24; far cones at 4 steps; mirrors every 2nd frame at 256×128 |
+| 1 | **Fewer cones** | cones 48, then 24; far cones at 4 steps; mirrors every 4th frame (from this level on, ISS-158) at 256×128 |
 | 2 | **Headlights only** | lanterns' cones off, vehicle headlight cones only (cap 16) |
 | 3 | **Cones off** | glows and point/spot lights only |
 | 4 | **Sun rays only** | 8 steps, no bloom, one mirror picture every 4th frame |
