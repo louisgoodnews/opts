@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | approved: adopt with the mirror refresh change (owner, 2026-12-11) |
+| **Status** | open: adopted 2026-12-11 with the mirror refresh change; no reprojection code yet (M-0187 not started) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N7 |
 
 ## Summary

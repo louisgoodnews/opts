@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | none (moved out of M-0185 on 2026-12-13) |
-| **Status** | superseded 2026-12-13 by [ISS-190](ISS-190-perf-n2-snapshot-commit-spike.md); kept for history. Previously: approved research spike after M-0184 (owner, 2026-12-11) |
+| **Status** | superseded: replaced 2026-12-13 by [ISS-190](ISS-190-perf-n2-snapshot-commit-spike.md); kept for history |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N2 |
 
 ## Summary

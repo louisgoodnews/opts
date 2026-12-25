@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | owner decision 2026-12-21: a defect, to fix. Not yet implemented; the three-distance game capture comes first to confirm the cause. |
+| **Status** | in progress: code trace only (`f28d5441`); owner decision 2026-12-21: a defect, to fix; no fix yet, the three-distance game capture comes first |
 
 ## Problem
 

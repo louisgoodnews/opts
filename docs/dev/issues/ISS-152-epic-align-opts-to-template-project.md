@@ -6,7 +6,7 @@
 | **Severity** | feature (epic; no defect) |
 | **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md), Phase 19 (proposed 2026-12-09 by the project lead's request) |
 | **Template** | `local/agentic-starter-for-rust-main` (untracked in this repository; the template's own rules are in its `docs/prompts/standard-crates.md`, `docs/rules/principles.md` and `docs/rules/rust.md`) |
-| **Status** | proposed 2026-12-09; D1 to D3 decided 2026-12-09; the five template-alignment decisions (merge model, mdBook source, tests and line counting, hand-written board, numbering) approved 2026-12-09 as [decision 0059](../../decisions/0059-template-alignment-decisions.md); that decision amends the test and line-counting text of this issue to keep same-file tests and code-line counting; D4 decided 2026-12-09 as [decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md) (keep `tracing`, std-only debugging, add `clap_complete`); nothing implemented yet |
+| **Status** | in progress: D1 to D4 decided ([0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md), [0059](../../decisions/0059-template-alignment-decisions.md)); parts of the CLI and crash reports are committed (`7d2b9835`, `218d3a28`), many stories open |
 
 ## 1. Request
 

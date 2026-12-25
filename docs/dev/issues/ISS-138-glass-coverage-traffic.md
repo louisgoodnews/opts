@@ -5,7 +5,7 @@
 | **Issue** | ISS-138 (Epic 2 of [M-0176](../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
 | **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | proposed 2026-12-04 |
+| **Status** | in progress: glass store reaches AI traffic (`0b3392b6`); visual check with a bus at 20 to 30 m open (story 2.2) |
 
 ## Goal
 

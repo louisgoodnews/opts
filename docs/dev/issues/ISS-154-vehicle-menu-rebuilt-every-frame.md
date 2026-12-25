@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | closed 2026-12-10: fixed on `master` in `ff2777dc`; regression test in place; the owner's in-game mouse check passed |
+| **Status** | done: fixed in `ff2777dc`, regression test in place; the owner's in-game mouse check passed, closed 2026-12-10 |
 
 ## Problem
 

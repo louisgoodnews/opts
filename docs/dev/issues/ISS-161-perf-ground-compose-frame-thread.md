@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0190](../../src/roadmap/phase-20/M-0190.md) (phase 20) |
-| **Status** | owner decision 2026-12-21: re-scope after a trace. Approved premise unconfirmed: the frame path calls compose_tile_material; trace which function does the per-pixel work at tile spawn first.; desk research 2026-12-23, see Research below |
+| **Status** | open: approved 2026-12-11, not started; owner decision 2026-12-21: re-scope after a trace of the per-pixel work at tile spawn; desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 7; §3.1 |
 
 ## Summary

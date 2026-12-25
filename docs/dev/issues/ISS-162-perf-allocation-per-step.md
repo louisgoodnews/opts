@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0191](../../src/roadmap/phase-20/M-0191.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner (not started); desk research 2026-12-23, see Research below |
+| **Status** | open: approved 2026-12-11; no allocation counts recorded (M-0185 reused some traffic buffers, `f3fbb22c`, `6fd93131`); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 8; §4 item 3 |
 
 ## Summary

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0200](../../src/roadmap/phase-20/M-0200.md) (phase 20) |
-| **Status** | decided 2026-12-11 by the owner |
+| **Status** | done: owner decided 2026-12-11: `unsafe` allowed in one reviewed crate; recorded in `docs/src/roadmap/phase-20/M-0200.md` |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 3; §8 |
 
 ## Summary
