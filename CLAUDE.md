@@ -27,6 +27,10 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
 
 - Agents do not push, and do not merge into `master` unless the user asks for that
   step in so many words.
+- Every pull request step goes through `scripts/pr-lifecycle.py` (open, advance, merge,
+  reject; see `scripts/prflow/README.md`). AI agents use it instead of GitHub CI. The
+  local gate on the exact commit decides, and GitHub's checks are not consulted. Do not
+  open, merge or close a pull request by hand with `gh api`.
 - The flow is: the agent branch is merged straight into `master`. `integration` is no
   longer the merge target; it stays where it is (an ancestor of `master`). Merges that
   fast-forward skip the commit hook, so run the gate first (section 4).

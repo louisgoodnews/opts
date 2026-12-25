@@ -199,7 +199,7 @@ By contributing to this project, you **affirm** that:
    - **Confirm the Legal Affirmation** (checkbox provided in the template).
    - Describe how you tested the changes.
 5. **Wait for review:** A maintainer will review your PR. We may request changes.
-6. **Merge:** Once approved and `scripts/local-ci.sh` passes on the commit, your PR will be merged. GitHub CI is extra information, not the gate.
+6. **Merge:** Once approved and `scripts/local-ci.sh` passes on the commit, your PR will be merged. GitHub CI is extra information, not the gate. The steps above are run with `scripts/pr-lifecycle.py` (open, advance, merge, reject; see `scripts/prflow/README.md`), which runs the same gate on the exact commit.
 
 **Pre-merge gate:** Before any merge into `master`, run `scripts/local-ci.sh` on the branch; it must exit 0. `scripts/premerge_gate.sh` is the shorter form without tests (Clippy and Rustdoc with `-D warnings` on the HEAD tree) and does not replace it.
 
