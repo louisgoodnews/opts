@@ -63,6 +63,7 @@ At `b = 0` this is nearest-first, as before. At `b = 1` the tile ahead comes bef
 - **Hard cap** `resident_cap(r, ahead) = (2r+1)^2 + 3 ahead`. Tiles beyond the cap are evicted farthest first (`cap::over_cap`). In practice the distance rule evicts first; the cap binds only if the ring and strips together exceed the budget.
 - **Seams**: unchanged. The seams depend on the grid geometry, not the load order; tile carving still reads the neighbours' splines (map-streaming §5 step 3).
 - **Budgets**: the per-frame millisecond budget (`advanced.streaming_budget_ms`, default 8 ms) and the refill of `REFILL` candidates are unchanged. The policy changes *which* tiles come next, not how much work a frame may do. A separate per-regime budget is **not** implemented.
+- **Entity cap** (ISS-157): a streaming frame with a time budget also starts no further item of a tile build once it has spawned `TILE_SPAWN_ENTITY_CAP` (500) entities: scenery children and the model parts under them. A build step or an object is not split, so the item that reaches the cap can pass it by its own size. Lights and other helper children are not counted. The loading screen and the zero-budget mode are not capped.
 
 ## 6. Object order in the object regime
 

@@ -87,6 +87,9 @@ pub struct WorldLoadJob {
     pub(super) missing_tiles: HashSet<(i32, i32)>,
     /// The tile whose build is in progress (it is already in `resident`, with its root entity).
     pub(super) building: Option<tile_build::TileBuild>,
+    /// Model part entities spawned under placed objects and not yet charged to the frame's
+    /// entity cap (ISS-157).
+    pub(super) parts_spawned: usize,
     /// How long streaming may work on tiles in one frame (zero: one whole tile per frame).
     pub stream_budget: std::time::Duration,
     /// `streaming.mode` (M-0114): auto follows the speed, tile or object forces the regime.

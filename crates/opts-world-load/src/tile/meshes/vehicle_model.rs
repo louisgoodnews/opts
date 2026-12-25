@@ -106,6 +106,7 @@ pub(in crate::tile) fn spawn_vehicle_model(
         return;
     }
     children.push(root);
+    job.parts_spawned += count;
     stats.scene_vertices += verts;
     stats.objects_loaded += 1;
 }

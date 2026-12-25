@@ -5,7 +5,7 @@
 //! (`docs/src/architecture/streaming-performance.md`). The build is now a `TileBuild` kept on the
 //! job: terrain, splines, surfaces, attachments, registries, then the scenery objects one by one,
 //! then the objects attached to other objects. `advance` runs steps until the frame's
-//! [`FrameBudget`] says stop; the next frame continues. The tile root exists from the first step
+//! [`FrameBudget`] says stop (time, or its entity cap, ISS-157); the next frame continues. The tile root exists from the first step
 //! and the children are added to it after every call, so unloading a half-built tile (the camera
 //! moved on, a hot reload) despawns everything the build spawned so far.
 
@@ -23,6 +23,9 @@ use super::tile_ground::{ensure_surfaces, load_terrain, TerrainInput, NEIGHBOURH
 use super::{WorldLoadJob, WorldStats};
 
 mod begin;
+#[cfg(test)]
+mod cap_tests;
+mod charge;
 mod steps;
 mod terrain;
 pub(super) use begin::begin;
@@ -67,6 +70,8 @@ pub(super) struct TileBuild {
     pub(super) root: Entity,
     /// Children spawned since the last call, not yet added to the root.
     pub(super) children: Vec<Entity>,
+    /// How many of `children` are charged to the frame's entity cap.
+    pub(super) charged: usize,
     pub(super) terrain: Option<TileTerrain>,
     /// What the terrain read produced, until the terrain is built.
     pub(super) terrain_input: Option<TerrainInput>,
@@ -111,6 +116,7 @@ pub(super) fn advance(
     };
     let _t_total = opts_logging::stream_trace::span("tile.build");
     opts_bevy::set_loading_tile(Some(b.key));
+    job.parts_spawned = 0;
     let finished = loop {
         // A new step starts only while the frame has time left (the first one always does).
         if b.phase != Phase::Finish && !budget.allow() {
@@ -153,10 +159,12 @@ pub(super) fn advance(
                 break true;
             }
         }
+        b.charge_spawned(job, budget);
     };
     if !b.children.is_empty() {
         commands.entity(b.root).add_children(&b.children);
         b.children.clear();
+        b.charged = 0;
     }
     opts_bevy::set_loading_tile(None);
     if finished {
