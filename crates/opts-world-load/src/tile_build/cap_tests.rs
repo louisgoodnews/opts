@@ -22,8 +22,10 @@ fn build_of(root: Entity) -> TileBuild {
         roll_deg: None,
         string_vars: Vec::new(),
     };
-    let mut record = MapTileRecord::default();
-    record.objects = (0..OBJECTS).map(object).collect();
+    let record = MapTileRecord {
+        objects: (0..OBJECTS).map(object).collect(),
+        ..Default::default()
+    };
     TileBuild {
         key: (0, 0),
         tile: TileParts::new(record),
