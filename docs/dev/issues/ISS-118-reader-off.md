@@ -5,7 +5,7 @@
 | **Issue** | ISS-118 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader committed in `e131497a` (`feat(opts-omsi-off, ISS-118)`), on master; spec page is 🟡 draft with the observed structure Review 2026-12-24 found spec errors, but its notes and fixes were lost before merge and are not on master; re-review needed. |
+| **Status** | reader committed in `e131497a` (`feat(opts-omsi-off, ISS-118)`), on master; spec page is 🟡 draft with the observed structure. in progress: spec fixes applied, awaiting human review. |
 
 ## Problem
 
@@ -38,7 +38,7 @@ the home of this reader.
 
 ## Log
 
-- 2026-11-29: reader `opts-omsi-off` (keyword-block on `opts-omsi-scan`), tests, spec draft. Code: `e131497a`. Spec and this page: see the docs commit on `agent/iss118-off`.
+- 2026-11-29: reader `opts-omsi-off` (keyword-block on `opts-omsi-scan`), tests, spec draft. Code: `e131497a`. Spec and this page: `c0f432f5`, on `master`.
 
 ## Research (2026-12-24)
 
@@ -47,3 +47,5 @@ the home of this reader.
 ## Review (2026-12-24)
 
 Review note: [review-118-2026-12-24.md](../research/review-118-2026-12-24.md). Verdict: needs fixes first.
+
+Review fixes applied on 2026-12-25: the branch reference is replaced by the commits, and the file count is 7 (2026-11-29) in the spec, this issue and the crate graph. The graph no longer calls the crate a placeholder.

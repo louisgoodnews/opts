@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (keyword-block) |
 | **File Extensions** | `.off` |
-| **Parser Crate** | `opts-omsi-off` (ISS-118; reader and tests committed on `agent/iss118-off`) |
+| **Parser Crate** | `opts-omsi-off` (ISS-118; reader `e131497a` and spec `c0f432f5`, both on `master`) |
 | **Parser Module** | `opts-omsi-off::parse` (`crates/opts-omsi-off/src/lib.rs`) |
 | **Encoding** | UTF-8 (2 files) or CP1252 (5 files) ; no BOM; no UTF-16 |
 | **Status** | 🟡 Draft — structure established from the installation by observation (counts, sizes, shapes); the meaning of the fields is ❓ |
