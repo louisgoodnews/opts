@@ -5,7 +5,7 @@
 | **Issue** | ISS-118 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader committed in `e131497a` (`feat(opts-omsi-off, ISS-118)`), on master; spec page is 🟡 draft with the observed structure |
+| **Status** | reader committed in `e131497a` (`feat(opts-omsi-off, ISS-118)`), on master; spec page is 🟡 draft with the observed structure Review 2026-12-24 found spec errors, but its notes and fixes were lost before merge and are not on master; re-review needed. |
 
 ## Problem
 
@@ -43,3 +43,7 @@ the home of this reader.
 ## Research (2026-12-24)
 
 [Research note](../research/iss118-2026-12-24.md). The reader and its tests exist (`e131497a`; 14 test attributes, not run). The crate-graph diagram and table still call the crate a placeholder or planned, and the file count differs (5 vs 7).
+
+## Review (2026-12-24)
+
+Review note: [review-118-2026-12-24.md](../research/review-118-2026-12-24.md). Verdict: needs fixes first.

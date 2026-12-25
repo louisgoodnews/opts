@@ -5,7 +5,7 @@
 | **Issue** | ISS-121 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done: `feat(opts-omsi-ipr, ISS-121)` (f38bc613) and spec commit `docs(formats, ISS-121)` are in `integration` |
+| **Status** | reader done: `feat(opts-omsi-ipr, ISS-121)` (f38bc613) and spec commit `docs(formats, ISS-121)` are in `integration` Review 2026-12-24: ready for the human review (see Review section). |
 
 ## Problem
 

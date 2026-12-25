@@ -5,7 +5,7 @@
 | **Issue** | ISS-117 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done in code: reader commit `f33bc2d1` (`feat(opts-omsi-kyb, ISS-117)`) and spec draft commit `docs(formats, ISS-117)` are in `integration` |
+| **Status** | done in code: reader commit `f33bc2d1` (`feat(opts-omsi-kyb, ISS-117)`) and spec draft commit `docs(formats, ISS-117)` are in `integration` Review 2026-12-24 found spec errors, but its notes and fixes were lost before merge and are not on master; re-review needed. |
 
 ## Problem
 
@@ -34,3 +34,7 @@ the home of this reader.
 - [x] The spec page's status line and parser metadata match the code (`opts_omsi_kyb::parse`).
 - [x] `docs/src/architecture/crate-graph.md` shows the crate and its one dependency (`opts-omsi-scan`); no consumers exist yet.
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+Review note: [review-117-2026-12-24.md](../research/review-117-2026-12-24.md). Verdict: needs fixes first.

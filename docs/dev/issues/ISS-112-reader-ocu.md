@@ -5,7 +5,7 @@
 | **Issue** | ISS-112 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done in `opts-omsi-ocu` (commit 3a0cf23d, `feat(opts-omsi-ocu, ISS-112)`); all 9 installed files parse; in `integration` with its docs commit `docs(formats, ISS-112)` |
+| **Status** | reader done in `opts-omsi-ocu` (commit 3a0cf23d, `feat(opts-omsi-ocu, ISS-112)`); all 9 installed files parse; in `integration` with its docs commit `docs(formats, ISS-112)` Review 2026-12-24: needs spec fixes first; the fixes are not on master yet (see Review section). |
 
 ## Problem
 

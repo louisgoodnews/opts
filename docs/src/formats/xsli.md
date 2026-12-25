@@ -8,7 +8,7 @@
 | **Parser Module** | `opts_omsi_xsli::parse` (crate root; typed result `SplineProject`) |
 | **Encoding** | UTF-8, no byte order mark, CRLF line ends |
 | **Status** | 🟡 Draft — structure measured on the 5-file sample; reader parses all 5; OMSI behaviour not tested |
-| **Last Updated** | 2026-11-29 |
+| **Last Updated** | 2026-12-25 |
 
 > ⚠️ **Draft.** The structure below is measured on the five installed files (counts, sizes, element names, value shapes only; no content copied). Nothing was tested in OMSI. Statements marked ❓ are guesses.
 
@@ -58,7 +58,7 @@ Top-level counts per file (measured by the reader): height profiles 7, 7, 3, 3, 
 | Shared vocabulary | height profiles and textures by name, not by keyword | the same concepts, as keywords and blocks |
 | Keyword mapping | not established (Q-02) | — |
 
-The `.sli` keyword format and the `.xsli` XML are different grammars with overlapping concepts, so the `.sli` reader (`opts-omsi-scenery`) is **not reused**. `opts-omsi-xsli` has its own small strict XML reader (no dependency) that parses the subset the files use into a typed `SplineProject`. The `.sli` keyword scan (`opts-omsi-scan`) is not used either.
+The `.sli` keyword format and the `.xsli` XML are different grammars with overlapping concepts, so the `.sli` reader (`opts-omsi-scenery`) is **not reused**. `opts-omsi-xsli` has its own small strict XML reader (no XML crate; its only dependency is `thiserror`, for the error type) that parses the subset the files use into a typed `SplineProject`. The `.sli` keyword scan (`opts-omsi-scan`) is not used either.
 
 ## ✅ Reader
 
