@@ -4,7 +4,7 @@
 //! Work happens in [`TileParseCoordinator::poll`], which the frame calls. A poll first collects the
 //! jobs that finished since the last poll, then starts queued jobs while there are free slots.
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
 
 use bevy::tasks::{block_on, futures_lite::future, AsyncComputeTaskPool, Task, TaskPool};
@@ -18,6 +18,8 @@ pub type TileKey = (i32, i32);
 pub struct TileParseCoordinator {
     max_in_flight: usize,
     queued: VecDeque<(TileKey, PathBuf)>,
+    /// The keys in `queued`, so that a lookup does not scan the queue (ISS-160).
+    queued_keys: HashSet<TileKey>,
     running: HashMap<TileKey, Task<TileParseResult>>,
     finished: HashMap<TileKey, TileParseResult>,
 }
@@ -29,6 +31,7 @@ impl TileParseCoordinator {
         Self {
             max_in_flight: max_in_flight.max(1),
             queued: VecDeque::new(),
+            queued_keys: HashSet::new(),
             running: HashMap::new(),
             finished: HashMap::new(),
         }
@@ -41,6 +44,7 @@ impl TileParseCoordinator {
             return false;
         }
         self.queued.push_back((key, path));
+        self.queued_keys.insert(key);
         true
     }
 
@@ -59,6 +63,7 @@ impl TileParseCoordinator {
     /// and a finished result. Used when the tile is no longer wanted.
     pub fn cancel(&mut self, key: TileKey) {
         self.queued.retain(|(k, _)| *k != key);
+        self.queued_keys.remove(&key);
         self.running.remove(&key);
         self.finished.remove(&key);
     }
@@ -67,7 +72,13 @@ impl TileParseCoordinator {
     /// this with the keys it still wants, so that results of tiles that fell out of the queue do
     /// not stay in memory.
     pub fn retain(&mut self, keep: impl Fn(&TileKey) -> bool) {
-        self.queued.retain(|(k, _)| keep(k));
+        self.queued.retain(|(k, _)| {
+            let wanted = keep(k);
+            if !wanted {
+                self.queued_keys.remove(k);
+            }
+            wanted
+        });
         self.running.retain(|k, _| keep(k));
         self.finished.retain(|k, _| keep(k));
     }
@@ -75,7 +86,7 @@ impl TileParseCoordinator {
     /// Whether `key` is queued, running or finished and not yet taken.
     #[must_use]
     pub fn is_known(&self, key: TileKey) -> bool {
-        self.queued.iter().any(|(k, _)| *k == key)
+        self.queued_keys.contains(&key)
             || self.running.contains_key(&key)
             || self.finished.contains_key(&key)
     }
@@ -120,6 +131,7 @@ impl TileParseCoordinator {
             let Some((key, path)) = self.queued.pop_front() else {
                 break;
             };
+            self.queued_keys.remove(&key);
             let task = pool.spawn(async move { parse_tile_file(&path) });
             self.running.insert(key, task);
         }
