@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
-| **Status** | open: approved 2026-12-11 by the owner; not started, no implementation commit |
+| **Status** | open: the setting `graphics.static_merging` is in (ISS-183, `87bf1ea6`); bench and game check open |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 5; §3.1 |
 
 ## Summary
