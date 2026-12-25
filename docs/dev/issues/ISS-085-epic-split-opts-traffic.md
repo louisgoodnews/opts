@@ -5,7 +5,7 @@
 | **Issue** | ISS-085 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (budget, architecture) |
 | **Milestone** | none; epic (traffic features: [M-0049](../../src/roadmap/phase-4/M-0049.md), [M-0111](../../src/roadmap/phase-11/M-0111.md)) |
-| **Status** | open, reported 2026-11-26 (owner: split up the crates); stages 0 and 1 landed, stage 2 not started ([research note](../research/iss085-2026-12-24.md)) |
+| **Status** | in progress: stages 0 and 1 landed (`40b770c0`, `0d8a0843`); optional stage 2 not started ([research note](../research/iss085-2026-12-24.md)) |
 
 ## Problem
 

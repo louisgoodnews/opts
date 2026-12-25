@@ -5,7 +5,7 @@
 | **Issue** | ISS-124 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done: reader `c6c46db0` (`feat(opts-omsi-dat, ISS-124)`) and spec commit `fd7d27c9` (`docs(formats, ISS-124)`) are in `integration`; the spec stays 🟡 Draft Review 2026-12-24 found spec errors, but its notes and fixes were lost before merge and are not on master; re-review needed. |
+| **Status** | in progress: reader on `master` (`c6c46db0`); review 2026-12-24 ([note](../research/review-124-2026-12-24.md)) says needs fixes first; no spec fix commit found |
 
 ## Problem
 

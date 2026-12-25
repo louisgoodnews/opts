@@ -5,7 +5,7 @@
 | **Issue** | ISS-132 (Epic 1 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
 | **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
-| **Status** | proposed 2026-12-03 |
+| **Status** | in progress: glass copy with its shader exists (`d6640869`); the unticked story boxes below remain |
 
 ## Goal
 

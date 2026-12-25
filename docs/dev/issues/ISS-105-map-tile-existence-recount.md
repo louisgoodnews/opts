@@ -5,7 +5,7 @@
 | **Issue** | ISS-105 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (one figure in a draft spec; affects every map-level claim that cites it) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | resolved in part, 2026-11-29: both figures defined and re-run; the spec's 11,471 figure is not reproduced; route-required is open |
+| **Status** | in progress: resolved in part 2026-11-29 (`bf4383b3`); the spec's 11,471 figure is not reproduced; route-required is open |
 
 ## Problem
 

@@ -5,7 +5,7 @@
 | **Issue** | ISS-133 (Epic 2 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
 | **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
-| **Status** | proposed 2026-12-03 |
+| **Status** | open: proposed 2026-12-03; no classification commit found, only a desk note ([note](../research/iss133-2026-12-24.md)) |
 
 ## Goal
 

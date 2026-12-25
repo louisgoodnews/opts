@@ -5,7 +5,7 @@
 | **Issue** | ISS-129 (split from [ISS-025](ISS-025-roadmap-hash-check.md), scope decision 2026-11-30) |
 | **Severity** | minor (records) |
 | **Milestone** | none: a records and tooling question for the owner |
-| **Status** | done (2026-12-02): the baseline is zero (decisions [0036](../../decisions/0036-roadmap-baseline-categories.md) and [0038](../../decisions/0038-roadmap-baseline-remaining-27.md)). The extension of `09300cc8` stays unmerged. |
+| **Status** | done: the baseline is zero (`311e3588`, decisions [0036](../../decisions/0036-roadmap-baseline-categories.md) and [0038](../../decisions/0038-roadmap-baseline-remaining-27.md)); the extension of `09300cc8` stays unmerged |
 
 ## Problem
 

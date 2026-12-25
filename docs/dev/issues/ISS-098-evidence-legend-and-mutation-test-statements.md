@@ -5,7 +5,7 @@
 | **Issue** | ISS-098 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (the hub's source policy depends on which mutation claims are valid) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | partly resolved 2026-11-29 (branch `agent/iss098-legend`): legend and the three headers reconciled. Open for the owner: the mutation records (not in the repository) and the contradictions listed under "Left for the owner" |
+| **Status** | in progress: legend and three headers reconciled (`e9e30085`); open for the owner: the mutation records (not in the repository) and the items under "Left for the owner" |
 
 ## Problem
 

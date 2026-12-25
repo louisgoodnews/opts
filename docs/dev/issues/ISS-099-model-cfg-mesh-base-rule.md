@@ -5,7 +5,7 @@
 | **Issue** | ISS-099 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which mesh files load for every vehicle) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | decided 2026-11-29 from install counts (verdict below); the in-game check Q-R01 stays open |
+| **Status** | in progress: decided 2026-11-29 from install counts (`c0a3b88e`, verdict below); the in-game check Q-R01 stays open |
 
 ## Verdict (2026-11-29)
 

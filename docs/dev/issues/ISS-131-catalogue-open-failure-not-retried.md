@@ -5,7 +5,7 @@
 | **Issue** | ISS-131 (first-run log review, 2026-12-02) |
 | **Severity** | minor (the game runs; menus and the driver lookup lose the catalogue for the session) |
 | **Milestone** | none fits; closest phase 9 ([M-0088](../../src/roadmap/phase-9/M-0088.md)), see [decision 0044](../../decisions/0044-catalogue-open-retry-notice.md) |
-| **Status** | implemented and merged to `master` (`071f5428`) |
+| **Status** | done: locked catalogue open is retried and reported (`071f5428`); a timed re-open is left to the owner |
 
 ## Problem
 

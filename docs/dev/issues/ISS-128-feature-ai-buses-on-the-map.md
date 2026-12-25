@@ -5,7 +5,7 @@
 | **Issue** | ISS-128 (owner story, 2026-11-30) |
 | **Severity** | feature (player-visible; no change to the simulation) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress 2026-12-01 on `agent/iss128-hover`: stages 1 (`feat(opts-world-load, ISS-128)` caf982db), 2 (ca4f8e64, mini map), 3 (846cea3f, map menu) and 4 (`8f7c9ebf`, hover, map menu) are done; stages 5 and 6 open |
+| **Status** | in progress: stages 1 to 4 done (`caf982db`, `ca4f8e64`, `846cea3f`, `8f7c9ebf`); stages 5 and 6 open |
 
 ## Story (owner, verbatim)
 

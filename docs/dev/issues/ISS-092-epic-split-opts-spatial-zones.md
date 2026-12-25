@@ -5,7 +5,7 @@
 | **Issue** | ISS-092 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 6-line overrun) |
 | **Milestone** | none; epic (split of `opts-bevy`, [ISS-061](ISS-061-split-opts-bevy.md)) |
-| **Status** | open, reported 2026-11-26 (owner: split up the crates) |
+| **Status** | in progress: Bevy-free parts moved to `opts-spatial-zones-core` and `-model` (`45a3f729`), not the planned `-view` crate; the change is not recorded as closing the epic |
 
 ## Problem
 

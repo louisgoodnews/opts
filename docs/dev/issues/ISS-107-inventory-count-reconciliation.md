@@ -5,7 +5,7 @@
 | **Issue** | ISS-107 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (counts disagree; no code depends on them) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | resolved in part, 2026-11-29: counts re-run and dated; 8 earlier values explained, 18 unexplained (❓) |
+| **Status** | in progress: resolved in part 2026-11-29 (`bf4383b3`); 8 earlier values explained, 18 unexplained (❓) |
 
 ## Problem
 

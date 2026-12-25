@@ -5,7 +5,7 @@
 | **Issue** | ISS-106 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; the OMSI 2 glossary entry cannot give a version until this is settled) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done 2026-11-29: the hub states engine build 2.3.004 (report 06). Open items: Steam build mapping, rail claim citing 2.2.032; desk research 2026-12-23, see Research below |
+| **Status** | done: the hub states engine build 2.3.004 (`c0036e6f`, report 06); left for the owner: Steam build mapping, the rail claim citing 2.2.032 and source notes in four spec headers |
 
 ## Problem
 

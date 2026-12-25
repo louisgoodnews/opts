@@ -5,7 +5,7 @@
 | **Issue** | ISS-095 (owner request, 2026-11-26: investigate the opts-bevy cycle, create issues, fix) |
 | **Severity** | major (architecture; blocks the epics ISS-090 and ISS-092) |
 | **Milestone** | none; owned by ISS-093 (code audit, restructuring and monitoring) |
-| **Status** | open, reported 2026-11-26; the rule is decided, the spatial-zones part is in progress |
+| **Status** | in progress: rule recorded (`de19c188`); the spatial-zones cycle is gone and the research note suggests closing as superseded, not yet decided ([research note](../research/iss095-2026-12-24.md)) |
 
 ## Problem
 

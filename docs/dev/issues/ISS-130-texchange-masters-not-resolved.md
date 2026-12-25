@@ -5,7 +5,7 @@
 | **Issue** | ISS-130 (first-run log review, 2026-12-02) |
 | **Severity** | minor (visual; the meshes load with the material colour) |
 | **Milestone** | [M-0120](../../src/roadmap/phase-12/M-0120.md) (Material Overlays and Light Maps); owner to confirm, decision [0046](../../decisions/0046-texchange-default-entry.md) |
-| **Status** | in progress (default entry resolved on `agent/iss-130-texchange`; variable-driven selection open) |
+| **Status** | in progress: default entry resolved (`5599cbf4`); variable-driven selection open |
 
 ## Problem
 

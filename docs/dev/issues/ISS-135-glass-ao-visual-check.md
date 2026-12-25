@@ -5,7 +5,7 @@
 | **Issue** | ISS-135 (Epic 4 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
 | **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
-| **Status** | proposed 2026-12-03 |
+| **Status** | in progress: the owner accepted the before and after images (`fc48e17f`); Story 4.1 and bookkeeping boxes are unticked, and M-0175 (2026-12-13) still asks for a human sign-off |
 
 ## Goal
 

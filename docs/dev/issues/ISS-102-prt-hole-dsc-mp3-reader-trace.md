@@ -5,7 +5,7 @@
 | **Issue** | ISS-102 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (`.prt` covers about 16,000 tile companion files) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | traced 2026-11-29 (verdicts below); runtime questions open. Note: `docs/dev/research/iss102-readers-2026-11-29.md` |
+| **Status** | in progress: traced 2026-11-29 (`e8cd905d`, verdicts below, [note](../research/iss102-readers-2026-11-29.md)); runtime questions open |
 
 ## Problem
 
