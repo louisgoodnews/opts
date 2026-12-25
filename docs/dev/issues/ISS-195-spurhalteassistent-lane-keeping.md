@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | open, intake. Not Ready: no milestone (Ready rule 1), and acceptance cannot be written until the lane source is decided (rule 2).; desk research 2026-12-23, see Research below |
+| **Status** | open: intake, desk research only, no code. Not Ready: no milestone (Ready rule 1), and acceptance cannot be written until the lane source is decided (rule 2). |
 | **Area** | `opts-bevy` vehicle input and steering; road data in the map loader |
 
 ## Summary

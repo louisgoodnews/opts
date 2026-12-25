@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | open, intake. Not Ready: no milestone (Ready rule 1), and the acceptance below is a draft the owner has not confirmed (rule 2).; desk research 2026-12-23, see Research below |
+| **Status** | open: intake, desk research only, no code. Not Ready: no milestone (Ready rule 1), and the owner has not confirmed the draft acceptance (rule 2). |
 | **Area** | `opts-bevy` vehicle input and simulation; key bindings in `control/keys` |
 
 ## Summary

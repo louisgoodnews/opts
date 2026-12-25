@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | done: report `9bd0389d` in [219-strategy.md](../research/opts-scripting/219-strategy.md); owner accepted D1 to D8 2026-12-25; implementation ISS-220 to ISS-227 |
+| **Status** | done: report `9bd0389d` in [219-strategy.md](../research/opts-scripting/219-strategy.md); owner accepted D1 to D8 2026-12-25; implementation ISS-220 to ISS-227. |
 | **Area** | scripting language, runtime, editor (no code yet) |
 | **Kind** | research |
 

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none; follow-up of the modular local CI (pull request 32, `66aa8b91`) |
-| **Status** | done 2026-12-23: `0d849987`, merged as `4863f23c` (pull request 33) |
+| **Status** | done: 2026-12-23, `0d849987`, merged as `4863f23c` (pull request 33). |
 | **Area** | `scripts/ci/` (other-os check), scripts that start the game with `XDG_*` variables |
 
 ## Summary
