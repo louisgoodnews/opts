@@ -5,7 +5,7 @@
 | **Issue** | ISS-122 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done in `1c143998` (crate `opts-omsi-kennz`: `parse`, typed `KennzFile` and `KennzError`; synthetic-fixture tests); both installed files parse; spec page is 🟡 draft; OMSI behaviour untested. in progress: spec fixes applied, awaiting human review. |
+| **Status** | reader done in `1c143998` (crate `opts-omsi-kennz`: `parse`, typed `KennzFile` and `KennzError`; synthetic-fixture tests); both installed files parse; spec page is 🟡 draft; OMSI behaviour untested. in progress: spec fixes applied, awaiting human review (`f375b4a8`). |
 
 ## Problem
 

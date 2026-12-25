@@ -5,7 +5,7 @@
 | **Issue** | ISS-124 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done: reader `c6c46db0` (`feat(opts-omsi-dat, ISS-124)`) and spec commit `fd7d27c9` (`docs(formats, ISS-124)`) are in `integration`; the spec stays 🟡 Draft. in progress: spec fixes applied except the decimal-place remainder, which needs the install. |
+| **Status** | done: reader `c6c46db0` (`feat(opts-omsi-dat, ISS-124)`) and spec commit `fd7d27c9` (`docs(formats, ISS-124)`) are in `integration`; the spec stays 🟡 Draft. in progress: spec fixes applied except the decimal-place remainder, which needs the install (`ac59a4b5`). |
 
 ## Problem
 
