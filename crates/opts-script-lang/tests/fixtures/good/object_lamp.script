@@ -1,0 +1,17 @@
+// The slice behaviour: print once, then toggle one output every few ticks.
+script object "lamp" {
+  let period: int = 25
+  let ticks = 0
+
+  on spawn {
+    print("lamp ready")
+  }
+
+  on tick(ctx) {
+    ticks = ticks + 1
+    if ticks >= period {
+      ticks = 0
+      self.lit = not self.lit
+    }
+  }
+}

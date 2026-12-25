@@ -128,6 +128,7 @@ members = [
     "crates/opts-shell-keys-help",
     "crates/opts-vehicle-gears",
     "crates/opts-session-vehicles",
+    "crates/opts-script-lang",
     "crates/opts-sim",
     "crates/opts-sim-passengers",
     "crates/opts-sim-passenger-model",

@@ -1,0 +1,3 @@
+script object "x" {
+  let goal: Option<Stop> = 1
+}

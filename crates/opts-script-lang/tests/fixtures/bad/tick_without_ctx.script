@@ -1,0 +1,4 @@
+script object "x" {
+  on tick {
+  }
+}

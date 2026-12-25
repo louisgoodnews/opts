@@ -1,0 +1,6 @@
+script object "x" {
+  on tick(ctx) {
+    match self.a {
+    }
+  }
+}

@@ -1,0 +1,9 @@
+script person "passenger" {
+  on tick(ctx) {
+    let count = 0
+    while count < 3 and true != false {
+      count = count + 1
+    }
+    self.walk_toward(world.nearest(self.position), "a \"b\"\n")
+  }
+}

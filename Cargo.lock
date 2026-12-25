@@ -6189,6 +6189,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "opts-script-lang"
+version = "0.1.0"
+dependencies = [
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "opts-scripted-drive"
 version = "0.1.0"
 
