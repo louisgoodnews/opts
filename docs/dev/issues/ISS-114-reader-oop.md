@@ -5,7 +5,7 @@
 | **Issue** | ISS-114 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done (reader in `opts-omsi-oop`, commit d66abe69; spec page 🟡 draft with the structure evidence); the Done-when items below are checked against it |
+| **Status** | done (reader in `opts-omsi-oop`, commit d66abe69; spec page 🟡 draft with the structure evidence); the Done-when items below are checked against it Review 2026-12-24: needs spec fixes first; the fixes are not on master yet (see Review section). |
 
 ## Problem
 

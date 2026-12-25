@@ -5,7 +5,7 @@
 | **Issue** | ISS-116 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done in `bd5ffc6e` (`feat(opts-omsi-html, ISS-116)`, committed with `--no-verify`); spec and metadata in `docs(formats, ISS-116)`; all in `integration` |
+| **Status** | reader done in `bd5ffc6e` (`feat(opts-omsi-html, ISS-116)`, committed with `--no-verify`); spec and metadata in `docs(formats, ISS-116)`; all in `integration` Review 2026-12-24 found spec errors, but its notes and fixes were lost before merge and are not on master; re-review needed. |
 
 ## Problem
 
@@ -37,3 +37,7 @@ the home of this reader.
 - [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: none (no crate depends on
   `opts-omsi-html`; its row and node now say the reader exists).
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+Review note: [review-116-2026-12-24.md](../research/review-116-2026-12-24.md). Verdict: needs fixes first.
