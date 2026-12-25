@@ -1,0 +1,27 @@
+# ISS-214: Module `29-blender-export` (extra): re-export and compare
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P3 |
+| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
+| **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
+| **Status** | blocked: waiting for ISS-208, ISS-210 |
+| **Area** | agent tooling, Blender, content authoring |
+| **Strategy item** | S8 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
+
+## Summary
+
+Module `29-blender-export` (extra): re-export and compare. This is one step of the first vertical slice (one static bench) in the strategy report. It does not start until its dependency is decided or done.
+
+## Depends on
+
+- ISS-208, ISS-210
+
+## Acceptance criteria
+
+- Passes on the pinned Blender; without it, the module skips and names the missing binary.
+- The module or tool follows the rules in `CLAUDE.md` (agent worktree, one build at a time, no attribution in commits or PRs).
+
+## Clean-room note
+
+Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | open: proposed 2026-12-25 |
+| **Status** | done: strategy `f686b275` in [206-strategy.md](../research/blender-toolkit/206-strategy.md); owner decisions D1 to D7 open |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 

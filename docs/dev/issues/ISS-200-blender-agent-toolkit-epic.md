@@ -15,7 +15,14 @@ An AI agent creates OPTS content (scenery objects, vehicles, interiors) in Blend
 ## Children
 
 - ISS-201 to ISS-206 (research and strategy)
-- Implementation issues: created by ISS-206
+- [ISS-207](ISS-207-pin-the-blender-cli-version-sha-256-and-record-the-verified-flags.md) — Pin the Blender CLI (version, SHA-256) and record the verified flags
+- [ISS-208](ISS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) — Bench kit `sdk/kits/bench.py`: spec check and glTF export
+- [ISS-209](ISS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) — Module `28-assets` (fast): Khronos validator and stdlib counts and bounds
+- [ISS-210](ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) — Committed fixtures `assets/test/bench/` and `expected.json`
+- [ISS-211](ISS-211-tool-wrappers-blender_run-and-asset_validate-job-folder-timeout-hash-l.md) — Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log
+- [ISS-212](ISS-212-sdk-primer-topic-index-and-size-guard.md) — SDK primer, topic index and size guard
+- [ISS-213](ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) — OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`)
+- [ISS-214](ISS-214-module-29-blender-export-extra-re-export-and-compare.md) — Module `29-blender-export` (extra): re-export and compare
 
 ## Acceptance criteria
 
