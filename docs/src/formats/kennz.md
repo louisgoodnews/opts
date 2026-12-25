@@ -42,8 +42,9 @@ The whole file is 206 bytes: 12 CRLF-terminated lines of 14 bytes each plus a 13
 
 The reader is line-based and self-contained. Its shape comes from the structure above: every line is one record with a marker, a code field, a brace, a number and a letter code. The shape is decided on the 13-record sample; no keyword or binary structure appears in it.
 
-- Input: bytes. A UTF-16 or UTF-8 byte order mark, a NUL byte, or a byte outside printable ASCII after the marker is a `KennzError::Encoding`.
-- A line that does not match the record layout (no marker, a missing brace, no number, no letter code, extra text, or a blank line) is a `KennzError::Record` with its line number. A file cut inside a record has this shape.
+- Input: bytes. A UTF-16 or UTF-8 byte order mark, or a byte outside printable ASCII (a NUL byte included) after the marker, is a `KennzError::Encoding`. A NUL byte at the start of a line is a `KennzError::Record`, because the marker check fails first.
+- A line that does not match the record layout (no marker, a missing brace, no number, no letter code, extra text, or a blank line) is a `KennzError::Record` with its line number. A file cut inside a record has this shape when the last line is left without its brace, number or letter code. A cut after the first letter of a two-letter code still parses, with a one-letter code.
+- The reader enforces neither the gap width nor the record length of the table above: both are observations, not rules.
 - A file cut at a line boundary parses. The format has no end marker and no record count ❓, so a cut at a boundary cannot be detected.
 - Fixtures are synthetic and built in code (`crates/opts-omsi-kennz/tests/parse.rs`).
 

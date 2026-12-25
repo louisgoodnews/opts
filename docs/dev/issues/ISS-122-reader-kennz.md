@@ -5,7 +5,7 @@
 | **Issue** | ISS-122 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: reader on `master` (`1c143998`, both installed files parse; OMSI behaviour untested); review 2026-12-24 ([note](../research/review-122-2026-12-24.md)) says needs fixes first; no spec fix commit found |
+| **Status** | reader done in `1c143998` (crate `opts-omsi-kennz`: `parse`, typed `KennzFile` and `KennzError`; synthetic-fixture tests); both installed files parse; spec page is 🟡 draft; OMSI behaviour untested. in progress: spec fixes applied, awaiting human review (`f375b4a8`). |
 
 ## Problem
 
@@ -39,3 +39,5 @@ the home of this reader.
 ## Review (2026-12-24)
 
 [Review note](../research/review-122-2026-12-24.md): needs fixes first.
+
+Spec fixes 1 and 2 of the review applied on 2026-12-25. The review also says a cut inside the number can parse; `record.rs` rejects it (no letter code follows), so the spec says only the letter-code case.

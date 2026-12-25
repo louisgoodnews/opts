@@ -38,7 +38,7 @@ The names suggest "visible" and "invisible" ❓; the name pair is the only evide
 
 **Credit line:** the first line of every file is a credit in `°°…°°` marks (UTF-8 bytes `C2 B0`). It is not a keyword and the reader ignores it.
 
-**Block shape:** a keyword line, then value lines until the next keyword line. Value lines seen are integers, decimals, file names, and lines with two numbers separated by a space (the profile points). ❓ The meaning of each value is not established.
+**Block shape:** a keyword line, then value lines until the next keyword line. Not every line in between is a value: indented lines are comments, lines beginning `#` or `//` are dropped, and blank lines are skipped. Value lines seen are integers, decimals, file names, and lines with two numbers separated by a space (the profile points). ❓ The meaning of each value is not established.
 
 **Alpha mode:** the one differing value is `[matl_alpha]`, `0` or `1`. Reading `0` as "ignore alpha" and `1` as "honour alpha" is a guess ❓ — see [`community-crosscheck`](community-crosscheck.md) Q-CC02.
 

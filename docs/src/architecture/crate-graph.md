@@ -58,7 +58,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
         opts_omsi_olf["opts-omsi-olf<br/>• `.olf` language tables (reader, ISS-115)<br/>• `.olf` files (42)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_html["opts-omsi-html<br/>• `.html` structural reader (ISS-116)<br/>• `.html` files (1,318)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_kyb["opts-omsi-kyb<br/>• Key-name table reader (ISS-117)<br/>• `.kyb` files (2)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_off["opts-omsi-off<br/>• Keyword-block item-list reader (ISS-118)<br/>• `.off` files (7)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_off["opts-omsi-off<br/>• Keyword-block item-list reader (ISS-118)<br/>• `.off` files (7 on 2026-11-29)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_xsli["opts-omsi-xsli<br/>• XML reader (`.xsli`, 5 files)<br/>• No internal dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_itx["opts-omsi-itx<br/>• Line-based texture download list reader (ISS-120)<br/>• `.itx` files (10)<br/>• No internal dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_ipr["opts-omsi-ipr<br/>• Line-based HTTP-date reader (ISS-121)<br/>• `.ipr` files (10)<br/>• Depends on thiserror · Zero Bevy · Zero File I/O"]:::domain
@@ -488,7 +488,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-omsi-olf`** | L1 | Reader for the `.olf` language string tables (42 files; spec `docs/src/formats/text/misc-types.md`; ISS-115) | *None* | *None* | Pure Rust |
 | **`opts-omsi-html`** | L1 | Structural reader for the `.html` pages (1,318 files; spec `docs/src/formats/html.md`; ISS-116) | *None* | *None* | Pure Rust |
 | **`opts-omsi-kyb`** | L1 | Reader for the `.kyb` key-name tables (2 files; spec `docs/src/formats/kyb.md`; ISS-117; line-based) | `opts-omsi-scan` | *None* | Pure Rust |
-| **`opts-omsi-off`** | L1 | Reader for the `.off` keyword-block item lists (7 files; spec `docs/src/formats/off.md`; ISS-118) | `opts-omsi-scan` | *None* | Pure Rust |
+| **`opts-omsi-off`** | L1 | Reader for the `.off` keyword-block item lists (7 files on 2026-11-29; spec `docs/src/formats/off.md`; ISS-118) | `opts-omsi-scan` | *None* | Pure Rust |
 | **`opts-omsi-xsli`** | L1 | XML reader for the `.xsli` spline project files (5 files; spec `docs/src/formats/xsli.md`; ISS-119) | `thiserror` | *None* | Pure Rust |
 | **`opts-omsi-itx`** | L1 | Line-based reader for the `.itx` texture download lists (10 files; spec `docs/src/formats/itx.md`; ISS-120) | `thiserror` | *None* | Pure Rust |
 | **`opts-omsi-ipr`** | L1 | Line-based reader for the `.ipr` HTTP-date files (10 files; spec `docs/src/formats/ipr.md`; ISS-121) | `thiserror` | *None* | Pure Rust |

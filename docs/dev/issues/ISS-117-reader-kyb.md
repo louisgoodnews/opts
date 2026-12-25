@@ -5,7 +5,7 @@
 | **Issue** | ISS-117 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: reader on `master` (`f33bc2d1`); review 2026-12-24 ([note](../research/review-117-2026-12-24.md)) says needs fixes first; no spec fix commit found |
+| **Status** | done in code: reader commit `f33bc2d1` (`feat(opts-omsi-kyb, ISS-117)`) and spec draft commit `docs(formats, ISS-117)` are in `integration`. in progress: spec fixes applied, awaiting human review (`d3a78fd7`). |
 
 ## Problem
 
@@ -38,3 +38,5 @@ the home of this reader.
 ## Review (2026-12-24)
 
 Review note: [review-117-2026-12-24.md](../research/review-117-2026-12-24.md). Verdict: needs fixes first.
+
+Spec fixes 1 and 2 of the review applied on 2026-12-25. Whether to change the code comment in `engine_config.rs` is left to the owner.

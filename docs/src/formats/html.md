@@ -6,7 +6,7 @@
 | **File Extensions** | `.html` (1,318 files: 1,317 under `Tutorials/` and `Addons/`, plus one readme under `OmniNavigation/`) |
 | **Parser Crate** | `opts-omsi-html` (structural reader, ISS-116) |
 | **Parser Module** | `opts-omsi-html::parse` → `HtmlDocument` or `HtmlError` |
-| **Encoding** | UTF-8 (737 files; 288 with a BOM), UTF-16 with a BOM (291), single-byte (2); see Structure |
+| **Encoding** | UTF-8 without a BOM (737 files), UTF-8 with a BOM (288), UTF-16 with a BOM (291), single-byte (2); see Structure |
 | **Status** | 🟡 Draft — structure from the installation (counts below) and a structural reader; nothing tested in OMSI |
 | **Last Updated** | 2026-11-29 |
 
@@ -56,7 +56,7 @@ Tag names (occurrences; number of files containing the name):
 | `a` | 1 | 1 |
 | one non-standard name | 1 | 1 |
 
-What the structure shows: every file is one `<html>` element with `<head>` and `<body>`. The 157 `Addons/` pages all carry a `<!DOCTYPE>`, a `<title>`, a `<style>` and sectioning elements (`section`, `header`, `article`, `footer`) with `span` text. The 1,160 `Tutorials/` pages carry a `<style>` but no `<!DOCTYPE>` and no `<title>`, and use `<p>` and `<li>` text in `<body>`. 1,316 of 1,318 files pass a strict nesting check; the two exceptions are the `Tutorials/` files listed in the reader result. The readme under `OmniNavigation/` has a `<title>` and no `<style>`.
+What the structure shows: every file is one `<html>` element with `<head>` and `<body>`. The 157 `Addons/` pages all carry a `<!DOCTYPE>`, a `<title>`, a `<style>` and sectioning elements (`section`, `header`, `article`, `footer`) with `span` text. The 1,160 `Tutorials/` pages carry a `<style>` but no `<!DOCTYPE>` and no `<title>`, and use `<p>` and `<li>` text in `<body>`. 1,316 of 1,318 files pass a strict nesting check; the two exceptions are the `Tutorials/` files with `MismatchedEndTag` and `UnclosedElement` in the reader result. The count of 1,316 includes the 2 single-byte files. The reader rejects those two with an Encoding error before its own nesting check, so 1,314 files pass in the reader; how the census checked the other two is not recorded. The readme under `OmniNavigation/` has a `<title>` and no `<style>`.
 
 ## 🔤 General Structure
 
@@ -73,7 +73,7 @@ The `Tutorials/` pages are minimal: a `<head>` with a content-type meta tag and 
 | `title` | text of the first `<title>`, whitespace collapsed; `None` if there is none |
 | `body_children` | number of elements whose parent is `<body>` (`0` when there is no body) |
 
-Errors: `Empty`; `Encoding { reason }` (accepted: UTF-8 with or without BOM, UTF-16 with a BOM; a single-byte file or a NUL byte without a mark is an error); `NoElement`; `Malformed { line, kind }` with `kind` one of `UnexpectedEndTag`, `MismatchedEndTag`, `UnclosedElement`, `UnterminatedTag`, `UnterminatedComment`, `UnterminatedRawText`. A truncated file is `Malformed` (its open elements never close). No input panics.
+Errors: `Empty`; `Encoding { reason }` (accepted: UTF-8 with or without BOM, UTF-16 with a BOM; a single-byte file or a NUL byte without a mark is an error); `NoElement`; `Malformed { line, kind }` with `kind` one of `UnexpectedEndTag`, `MismatchedEndTag`, `UnclosedElement`, `UnterminatedTag`, `UnterminatedComment`, `UnterminatedRawText`. A truncated file is `Malformed` (its open elements never close). No panic was found by reading the source; truncation is tested only on the prefixes of one fixture.
 
 **Not parsed:**
 - The content of `<script>` and `<style>` (skipped as raw text up to their end tag).

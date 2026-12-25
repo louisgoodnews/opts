@@ -16,7 +16,7 @@
 
 ## 📖 Overview
 
-One file per interface language. Each file maps a **numeric index to a display name**. It sits in `Inputs/` next to `keyboard.cfg`, `keyboard_reset.cfg` and `gamectrler.cfg`. `keyboard.cfg` is a different format (keyword blocks, see below), so the two are not the same file type. The indices are probably the classic PC keyboard scan codes ❓ (see Q-03).
+One file per interface language. Each file maps a **numeric index to a display name**. It sits in `Inputs/` next to `keyboard.cfg`, `keyboard_reset.cfg` and `gamectrler.cfg`. `keyboard.cfg` is a different format (keyword blocks, see below), so the two are not the same file type. The indices are probably keyboard scan codes ❓: DirectInput (as a code comment in `engine_config.rs` says) or classic PC codes (see Q-03).
 
 ## 🔤 General Structure
 
@@ -51,7 +51,7 @@ Decoding is UTF-8 with a CP1252 fallback, from `opts-omsi-scan`.
 
 ## 🔀 Comparison with `keyboard.cfg`
 
-Structure only (same folder; 655 lines, CRLF). `keyboard.cfg` is a keyword-block file: 132 `[section]` lines, and every other line is a bare integer (no tab, no `=`). `engine_config` reads it (`crates/opts-omsi-text/src/formats/engine_config.rs`). Its scan codes index into the tables of `.kyb`. The two files are therefore different formats that refer to each other.
+Structure only (same folder; 655 lines, CRLF). `keyboard.cfg` is a keyword-block file: 132 `[section]` lines, and every other line is a bare integer (no tab, no `=`). `engine_config` reads it (`crates/opts-omsi-text/src/formats/engine_config.rs`). The two files are therefore different formats. Its scan codes may index into the tables of `.kyb` ❓: this is a reading of the doc comment on `KeyBinding::scan_code` in that file, not an established fact (see Q-03).
 
 ## ❓ Open Questions
 

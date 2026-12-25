@@ -5,7 +5,7 @@
 | **Issue** | ISS-116 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: reader on `master` (`bd5ffc6e`, committed with `--no-verify`); review 2026-12-24 ([note](../research/review-116-2026-12-24.md)) says needs fixes first; no spec fix commit found |
+| **Status** | reader done in `bd5ffc6e` (`feat(opts-omsi-html, ISS-116)`, committed with `--no-verify`); spec and metadata in `docs(formats, ISS-116)`; all in `integration`. in progress: spec fixes applied, awaiting human review (`dfdb74e7`). |
 
 ## Problem
 
@@ -41,3 +41,5 @@ the home of this reader.
 ## Review (2026-12-24)
 
 Review note: [review-116-2026-12-24.md](../research/review-116-2026-12-24.md). Verdict: needs fixes first.
+
+Spec fixes 1 to 3 of the review applied on 2026-12-25. Item 4 (no reason logged for `--no-verify` on `bd5ffc6e`) is left to the owner.
