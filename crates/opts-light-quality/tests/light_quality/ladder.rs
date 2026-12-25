@@ -8,9 +8,9 @@ fn the_ladder_table_is_exact() {
     #[rustfmt::skip]
     let table = [
         (0, Shafts::Medium, true, true, true, 64, true, 2, 2, true, BloomLevel::Off),
-        (1, Shafts::Medium, true, true, true, 48, true, 2, 2, true, BloomLevel::Off),
-        (2, Shafts::Medium, true, false, true, 16, false, 2, 2, true, BloomLevel::Off),
-        (3, Shafts::Medium, true, false, false, 0, false, 2, 2, true, BloomLevel::Off),
+        (1, Shafts::Medium, true, true, true, 48, true, 2, 4, true, BloomLevel::Off),
+        (2, Shafts::Medium, true, false, true, 16, false, 2, 4, true, BloomLevel::Off),
+        (3, Shafts::Medium, true, false, false, 0, false, 2, 4, true, BloomLevel::Off),
         (4, Shafts::Low, false, false, false, 0, false, 1, 4, true, BloomLevel::Off),
         (5, Shafts::Off, false, false, false, 0, false, 1, 4, true, BloomLevel::Off),
     ];
