@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) (phase 20) |
-| **Status** | done: owner decided 2026-12-11: keep the 4 GiB limit; recorded in `docs/src/roadmap/phase-20/M-0193.md` |
+| **Status** | open: owner decided 2026-12-11: keep the 4 GiB limit; recorded in `docs/src/roadmap/phase-20/M-0193.md` |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 8; §5 N4 |
 
 ## Summary

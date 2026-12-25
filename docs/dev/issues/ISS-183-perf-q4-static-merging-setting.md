@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
-| **Status** | done: owner decided 2026-12-11: productise static merging behind a user setting; not yet in code (M-0189); recorded in `docs/src/roadmap/phase-20/M-0189.md` |
+| **Status** | open: owner decided 2026-12-11: productise static merging behind a user setting; not yet in code (M-0189); recorded in `docs/src/roadmap/phase-20/M-0189.md` |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 4 |
 
 ## Summary

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | done: owner decided 2026-12-11: halve the mirror refresh from level 1 or 2; not yet in code (M-0187); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
+| **Status** | open: owner decided 2026-12-11: halve the mirror refresh from level 1 or 2; not yet in code (M-0187); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 1 |
 
 ## Summary
