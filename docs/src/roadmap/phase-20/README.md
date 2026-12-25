@@ -2,7 +2,7 @@
 
 *Goal: turn the performance paradigm audit into measured work. First make every measurement trustworthy on an idle machine, then remove the traffic tick scans, the tile spawn spikes, the mirror cost and the coordinator scan, then the work that the measurements justify (merging, ground composition, allocation, zero-copy reads, derived data). Each change must beat its own before and after figures outside the run-to-run spread.*
 
-**Status:** 🟡 In progress. Proposed 2026-12-11 from the [performance paradigm audit](../../../dev/audits/perf-paradigms-2026-12-11.md) (read-only; no source file was edited, no build run, no game started). M-0185 is done (2026-12-13, `5cddc00a`), M-0183, M-0184 and M-0186 are in progress; M-0187 to M-0200 are not started. The owner answered all ten questions of section 9 of the audit on 2026-12-11; each answer is recorded in its decision issue (ISS-180 to ISS-189) and in the milestone it affects. The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 20); this page holds the details.
+**Status:** 🟡 In progress. Proposed 2026-12-11 from the [performance paradigm audit](../../../dev/audits/perf-paradigms-2026-12-11.md) (read-only; no source file was edited, no build run, no game started). M-0185 is done (2026-12-13, `5cddc00a`), M-0183, M-0184, M-0186 and M-0188 are in progress; the other milestones of M-0187 to M-0200 are not started. The owner answered all ten questions of section 9 of the audit on 2026-12-11; each answer is recorded in its decision issue (ISS-180 to ISS-189) and in the milestone it affects. The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 20); this page holds the details.
 
 ## Sequencing (owner, 2026-12-11)
 

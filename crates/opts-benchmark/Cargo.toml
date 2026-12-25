@@ -63,7 +63,7 @@ harness = false
 required-features = ["scenery"]
 
 [[bench]]
-# M-0183: the coordinator's is_known scan at 100, 1k and 10k queued tiles (audit §7.2).
+# M-0183, ISS-160: the coordinator's is_known lookup at 100, 1k and 10k queued tiles (audit §7.2).
 name = "coordinator"
 harness = false
 required-features = ["scenery"]
