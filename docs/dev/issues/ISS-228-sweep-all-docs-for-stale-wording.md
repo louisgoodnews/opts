@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none (documentation hygiene; CLAUDE.md section 10) |
-| **Status** | in progress: owner request 2026-12-25, "sweep every doc in the repo, so no stale wording may remain"; doc sweeps are on master (`1c88595a`, `537fdd2f`), the sweep is not closed. |
+| **Status** | done: sweeps merged (`1c88595a`, the sweep branches, and the status sweep on this branch) |
 | **Area** | documentation |
 
 ## Summary
