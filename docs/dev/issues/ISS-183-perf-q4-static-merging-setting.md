@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
-| **Status** | in progress: setting `graphics.static_merging` implemented, off by default; game check open |
+| **Status** | in progress: setting `graphics.static_merging` merged in `87bf1ea6` (PR #40), off by default; game check open |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 4 |
 
 ## Summary

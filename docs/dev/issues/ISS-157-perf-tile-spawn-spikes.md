@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0186](../../src/roadmap/phase-20/M-0186.md) (phase 20) |
-| **Status** | open: approved 2026-12-11 by the owner; not started, no implementation commit; only the time budget `FrameBudget` exists, no entity cap; desk research 2026-12-23, see Research below |
+| **Status** | in progress: entity cap per streaming frame merged in `a7bfeb65` (PR #38); measurement and game check open |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 3; §5 N1 |
 
 ## Summary
