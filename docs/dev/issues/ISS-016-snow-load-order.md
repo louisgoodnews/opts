@@ -6,7 +6,7 @@
 | **Severity** | major (correctness) |
 | **Milestone** | [M-0121](../../src/roadmap/phase-12/M-0121.md) Wetness and snow on vehicles and scenery |
 | **Feature audit** | FEAT-09 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
-| **Status** | done (agent/snow-refresh, 2026-11-22, from master b8a4b706; on-screen evidence open on M-0121) |
+| **Status** | done: scenery textures follow the snow cover (`6395d448`); on-screen evidence stays on M-0121, as this issue's Done-when says. |
 
 ## Problem
 

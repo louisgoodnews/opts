@@ -6,7 +6,7 @@
 | **Severity** | major (robustness) |
 | **Milestone** | [M-0018](../../src/roadmap/phase-3/M-0018.md) 3D Mesh Asset Loaders and Conversion Bridge (`.o3d` and `.x`); the `.bus`, `.sli` and `.hof` readers are owned by their own milestones and are covered here only for truncation |
 | **Feature audit** | none (project audit PRJ-04, architecture 2) |
-| **Status** | done 2026-11-22 for truncation tests; cargo-fuzz targets run 2026-11-30 (all five; the map tile crash is fixed under ISS-005) |
+| **Status** | done: truncation tests in `0e7efdb5`, fuzz targets in `7f5810ec` and `94392045`; runs recorded in `58a7a6f0`. |
 
 ## Problem
 

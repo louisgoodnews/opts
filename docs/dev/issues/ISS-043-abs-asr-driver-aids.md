@@ -5,7 +5,7 @@
 | **Issue** | ISS-043. Research item RG-02 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor (provisional; rises to major if the scripts supply the aids and OPTS does not run them) |
 | **Milestone** | [M-0165](../../src/roadmap/phase-18/M-0165.md) ABS and ASR Driver Aids (proposed 2026-11-22) |
-| **Status** | owner decision 2026-11-22: in scope, milestone M-0165 (not approved to start); desk research 2026-12-23, see Research below |
+| **Status** | open: in scope by owner decision 2026-11-22, milestone M-0165 proposed (not approved to start); desk research 2026-12-23, see Research below. |
 
 ## Problem
 

@@ -5,7 +5,7 @@
 | **Issue** | ISS-030 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (test hygiene) |
 | **Milestone** | [M-0063](../../src/roadmap/phase-9/M-0063.md) Settings registry (the page under test); the frame budget is from [M-0088](../../src/roadmap/phase-9/M-0088.md) |
-| **Status** | done 2026-11-22 on `agent/settings-test-hygiene` |
+| **Status** | done: the frame-time check is relative to an idle baseline (`4b729a36`). |
 
 ## Problem
 

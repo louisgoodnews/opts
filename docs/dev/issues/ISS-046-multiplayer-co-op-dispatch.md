@@ -5,7 +5,7 @@
 | **Issue** | ISS-046. Research item RG-05 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | none (vision only) |
-| **Status** | owner decision 2026-11-22: vision item, no milestone; desk research 2026-12-23, see Research below |
+| **Status** | deferred: owner decision 2026-11-22: vision item, no milestone (board line RG-05); desk research 2026-12-23, see Research below. |
 
 ## Problem
 

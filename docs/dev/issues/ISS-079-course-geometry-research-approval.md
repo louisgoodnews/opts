@@ -5,7 +5,7 @@
 | **Issue** | ISS-079 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (research; no player-visible change yet) |
 | **Milestone** | [M-0105](../../src/roadmap/phase-4/M-0105.md) Course Geometry and Path Recognition |
-| **Status** | approved 2026-11-26 (owner): M-0105 goes ahead; first code on `master` (`c26f80e9`, `2f85a771`, `3d51ca26`); the rest is open, see [M-0105](../../src/roadmap/phase-4/M-0105.md) |
+| **Status** | done: the owner approved M-0105 on 2026-11-26 (`a46a5df3`); research record `docs/src/architecture/minimap-path-recognition.md`. The remaining code is tracked on [M-0105](../../src/roadmap/phase-4/M-0105.md). |
 
 ## Problem
 

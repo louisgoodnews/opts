@@ -6,7 +6,7 @@
 | **Severity** | major (correctness) |
 | **Milestone** | [M-0115](../../src/roadmap/phase-11/M-0115.md) Tunnel Detection and Spatial Zones |
 | **Feature audit** | FEAT-06 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
-| **Status** | feed fixed 2026-11-22 on `agent/tunnel-zones`; real-data test run 2026-11-22 on `agent/tunnel-real-data` (ran, 2 zones, removal FAILED). Still in progress: `zones.query` in play, thresholds, precision and recall, on-screen check. See Outcome |
+| **Status** | in progress: feed fixed (`cd2ccceb`) and real-data run done (`4bcfe9e4`); `zones.query` in play, thresholds, precision and recall and the on-screen check are open (see Outcome). |
 
 ## Problem
 

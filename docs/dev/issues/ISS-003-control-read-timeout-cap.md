@@ -6,7 +6,7 @@
 | **Severity** | major (safety) |
 | **Milestone** | [M-0043](../../src/roadmap/phase-5/M-0043.md) CLI Control Protocol & Hot Reload (owns [ADR-0006](../../src/adr/0006-control-protocol.md) and the [control protocol](../../src/architecture/control-protocol.md)) |
 | **Audit** | PRJ-07, safety 3 in [project-audit-2026-11-18](../../audit/project-audit-2026-11-18.md) |
-| **Status** | done (2026-11-22; started on `agent/control-server-2` from `ecefa84b`, closed on `agent/control-server-3`) |
+| **Status** | done: read timeout and connection cap in `5f9aab3f`; open connections closed on server stop in `08adaef4`. |
 
 ## Problem
 

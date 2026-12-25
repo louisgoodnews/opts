@@ -6,7 +6,7 @@
 | **Severity** | major (safety) |
 | **Milestone** | [M-0043](../../src/roadmap/phase-5/M-0043.md) CLI Control Protocol & Hot Reload (owns [ADR-0006](../../src/adr/0006-control-protocol.md) and the [control protocol](../../src/architecture/control-protocol.md)) |
 | **Audit** | PRJ-06, safety 2 in [project-audit-2026-11-18](../../audit/project-audit-2026-11-18.md) |
-| **Status** | closed 2026-12-03: token on every bind done; browser drive-by check PASS on master `2283b200` (see Outcome) |
+| **Status** | done: token on every bind (`5f9aab3f`); browser drive-by check PASS on master `2283b200`, closed 2026-12-03 (see Outcome). |
 
 ## Problem
 

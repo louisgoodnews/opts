@@ -5,7 +5,7 @@
 | **Issue** | ISS-076 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0050](../../src/roadmap/phase-4/M-0050.md) Pedestrians |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit); desk research 2026-12-23, see Research below |
+| **Status** | in progress: crossings, holds, separation and holidays are in code (`f3ef8075`, `12f24830`, `c2e49332`); the game run and LOD measurement are open; desk research 2026-12-23, see Research below. |
 
 ## Problem
 

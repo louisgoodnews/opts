@@ -6,7 +6,7 @@
 | **Severity** | minor (correctness, docs) |
 | **Milestone** | [M-0122](../../src/roadmap/phase-12/M-0122.md) Graphics overhaul (bloom); the setting is in the [settings registry](../../src/roadmap/phase-9/M-0063.md) (M-0063) |
 | **Feature audit** | FEAT-11 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
-| **Status** | in progress 2026-11-22 on `agent/settings-test-hygiene` |
+| **Status** | done: HDR dependency documented and removal test added in `8a0148dc`; bloom intensities stay marked unmeasured; desk research 2026-12-24, see Research below. |
 
 ## Problem
 

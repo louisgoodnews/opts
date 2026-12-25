@@ -5,7 +5,7 @@
 | **Issue** | ISS-042. Research item RG-01 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0123](../../src/roadmap/phase-12/M-0123.md) Fuel and Battery State (assigned 2026-11-25, owner decision) |
-| **Status** | open: milestone assigned (M-0123, owner decision 2026-11-25); variable name recorded in fuel-battery.md; the code item is open; desk research 2026-12-23, see Research below |
+| **Status** | in progress: `8c0df16d` reads the `electric_battery` family; `elec_battery_load`, the open item in `fuel-battery.md` and the M-0123 decision are open; desk research 2026-12-23, see Research below. |
 
 ## Problem
 

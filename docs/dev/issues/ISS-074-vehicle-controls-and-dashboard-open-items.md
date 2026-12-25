@@ -5,7 +5,7 @@
 | **Issue** | ISS-074 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; the driver's workplace) |
 | **Milestone** | [M-0141](../../src/roadmap/phase-4/M-0141.md) Vehicle Controls and Systems; dashboards also [M-0100](../../src/roadmap/phase-4/M-0100.md) |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit) |
+| **Status** | in progress: start recipe tests in `c3d6f406`; the M-0141 and M-0100 open items are not all covered; desk research 2026-12-24, see Research below. |
 
 ## Problem
 

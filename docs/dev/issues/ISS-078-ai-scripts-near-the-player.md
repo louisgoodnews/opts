@@ -5,7 +5,7 @@
 | **Issue** | ISS-078 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0103](../../src/roadmap/phase-4/M-0103.md) AI Scripts Near the Player |
-| **Status** | open, narrowed 2026-11-26 by the code check; 2026-11-30: items 1 and 4 closed, items 2, 3 and 5 open (see Next); desk research 2026-12-23, see Research below |
+| **Status** | in progress: items 1 and 4 closed (`9b779f06`); items 2, 3 and 5 open (see Next); desk research 2026-12-23, see Research below. |
 
 ## Problem
 
