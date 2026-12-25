@@ -1,0 +1,19 @@
+# ISS-219: Strategy: scripting design, first slice and owner decisions
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
+| **Status** | open: proposed 2026-12-25 |
+| **Area** | scripting language, runtime, editor (no code yet) |
+| **Kind** | research |
+
+## Summary
+
+Read ISS-216 to ISS-218 and propose one design: language, runtime, editor, the first slice (one script kind, one run path, one editor feature set), the owner decisions and the implementation issues.
+
+## Acceptance criteria
+
+- A strategy names the language, runtime and editor, and the first slice with its acceptance tests.
+- Owner decisions are listed with a recommendation for each.
+- Implementation issues for the first slice are created in the tracker.

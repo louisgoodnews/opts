@@ -5,7 +5,7 @@
 | **Priority** | P3 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
 | **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
-| **Status** | blocked: waiting for D4 (Node.js in local CI) |
+| **Status** | open: owner decisions D1 to D7 answered 2026-12-25 (see strategy section 9); ready to start in order |
 | **Area** | agent tooling, Blender, content authoring |
 | **Strategy item** | S3 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
 

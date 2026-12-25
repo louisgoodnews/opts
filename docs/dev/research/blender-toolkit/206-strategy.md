@@ -198,3 +198,20 @@ URLs cited by the reports (search snippets or unfetched pages unless noted in th
 - https://github.com/ideamans/page-regression-tester, https://socket.dev/npm/package/jest-image-snapshot, https://www.testmuai.com/blog/ssim/ (R205)
 - https://scancode-licensedb.aboutcode.org/tencent-hunyuan-3d-2.0-cla.html, https://huggingface.co/tencent/Hunyuan3D-2/blob/main/LICENSE (R205)
 - https://docs-cortex.paloaltonetworks.com/r/Cortex-Cloud-Posture-Management/Cortex-Cloud-Application-Security/Open-source-software-license-categories (R205)
+
+## 9. Owner decisions (2026-12-25)
+
+The owner answered D1 to D7. The answers replace the recommendations in section 5.
+
+- **D1, output target: accepted.** glTF is the slice output. No native format.
+- **D2, Blender licence: accepted.** OPTS calls a user-installed Blender and never bundles Blender or `bpy`.
+- **D3, Blender version: changed.** OPTS is not bound to one Blender version. The SDK detects the installed version, supports a stated range, and records the version in every export. This replaces the single pin and hash of S1.
+- **D4, Node.js: accepted, with a version floor.** Any Node.js at or above the stated minimum is accepted. The acceptance rule is built into the check itself, so a newer Node needs no change to the repository.
+- **D5, platforms: accepted.** Linux first for Blender and the sandbox; the stdlib module runs on all three OSes.
+- **D6, bounding box: accepted.** Half-extents, as the scenery page states, with a check in the game before the slice closes.
+- **D7, kit language: accepted.** Blender Python.
+
+### Consequences for the implementation issues
+
+- S1 (ISS-207) becomes "detect and record the Blender version; declare the supported range", not "pin one version".
+- The slice's exports record the Blender version and the glTF validator version in their manifest, so a result can be reproduced.

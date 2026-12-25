@@ -34,6 +34,7 @@
 | 🧱 **Phase 19** — Template Alignment (standard crates) | the three standard crates of the template as `opts-cli`, `opts-logging` and `opts-debugging`, with the template's acceptance rules (ISS-152) | 📝 proposed 2026-12-09; D1 to D3 decided 2026-12-09 (extend `opts-cli` and `opts-logging`; `opts-debugger` kept, `opts-debugging` created); D4 open | [`phase-19/`](docs/src/roadmap/phase-19/README.md) |
 | ⚡ **Phase 20** — Performance and machine utilisation | measurement trustworthiness, traffic tick, tile spawn budget, mirror cost, static merging, coordinator, ground composition, allocation, zero-copy reads, derived data; research and ADR-gated crates (audit `docs/dev/audits/perf-paradigms-2026-12-11.md`) | 🟡 in progress — proposed 2026-12-11; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189); M-0185 done 2026-12-13 (`5cddc00a`), M-0183 and M-0184 in progress, M-0186 to M-0200 proposed | [`phase-20/`](docs/src/roadmap/phase-20/README.md) |
 | 🧰 **Phase 21** — Content authoring tooling | an AI agent creates OPTS content in Blender with an SDK and the local CI as its check; research and strategy first (M-0201, ISS-200) | 📝 proposed 2026-12-25; research stories ISS-201 to ISS-206 not started |
+| 🧩 **Phase 22** — OPTS scripting language and built-in editor | an OPTS scripting language for vehicle, person and object scripts and the core application, with an IDE-like editor; research and strategy first (M-0202, ISS-215) | 📝 proposed 2026-12-25; research stories ISS-216 to ISS-219 not started
 | ♾️ **Phase 999** — Refactoring Taskforce (continuous) | a structural cleanup without behaviour change at the end of every development cycle and before every versioned release | ♾️ continuous; set-up and cycle 1 done 2026-10-19 (63 → 0 files over 500 lines of code, still 0 on 2026-10-25); cycle 2 not started | [`phase-999/`](docs/src/roadmap/phase-999/README.md) |
 
 Each phase folder holds a README with that phase's checklist (mirrored from the sections below, which are canonical) and its milestone files.
@@ -621,6 +622,11 @@ Note: **🎓 Tutorials & Examples**
 *Goal: let an AI agent create OPTS content (scenery objects, vehicles, interiors) in Blender, with the project documentation as its SDK and the local CI as the check. Status: proposed 2026-12-25; research first.*
 
 - [ ] **🧰 Blender agent toolkit: research and strategy** — [M-0201](docs/src/roadmap/phase-21/M-0201.md) — 📝 proposed 2026-12-25 ([ISS-200](docs/dev/issues/ISS-200-blender-agent-toolkit-epic.md)); reports in [docs/dev/research/blender-toolkit/](docs/dev/research/blender-toolkit/)
+
+## 🧩 Phase 22: OPTS scripting language and built-in editor
+*Goal: an OPTS scripting language, easy to learn and use, for scripts on vehicles, people and objects and for extending the core application, with a built-in IDE-like editor. Status: proposed 2026-12-25; research first.*
+
+- [ ] **🧩 Scripting language: research and strategy** — [M-0202](docs/src/roadmap/phase-22/M-0202.md) — 📝 proposed 2026-12-25 ([ISS-215](docs/dev/issues/ISS-215-epic-opts-scripting-language-and-built-in-editor.md))
 
 ## ♾️ Phase 999: Refactoring Taskforce (continuous)
 *Goal: keep the code navigable by running a structural cleanup (no behaviour change) at the end of every development cycle, before each versioned public release; the phase never closes. Baseline 2026-10-19: 846 `.rs` files, 87 over 500 total lines, 19 over 1,000 ([Phase 999 README](docs/src/roadmap/phase-999/README.md)).*
