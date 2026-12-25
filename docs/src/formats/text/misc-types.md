@@ -138,14 +138,14 @@ Option preset (75 files, `option_presets/…`). **Status 🟡 draft.** Reader: `
 - **Encoding:** 75/75 without BOM; CRLF line ends in 75/75; 74 pure ASCII, 1 with one non-ASCII byte that decodes as CP1252 (not UTF-8). 69 end in CRLF, 6 have no final line break.
 - **Size:** 1,243 / 1,578 / 1,773 bytes (min / median / max); 127–169 lines per file.
 - **Header:** the first 8 bytes are identical in 75/75 files (a banner comment line, `20 47 45 4E 45 52 41 4C`).
-- **Blocks:** 3,408 keyword blocks (37–53 per file); 68 distinct keywords; no keyword occurs twice in one file.
+- **Blocks:** 3,408 keyword blocks (37–53 per file); 68 distinct keywords; no keyword occurs twice in one file. The reader does not enforce this: it accepts a repeated keyword, and its lookup returns the first block of that name.
 - **Values per block:** 0 = 902, 1 = 2,061, 2 = 295 (`[texture]`, `[texfilter]` (70 files), `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`), 4 = 75 (`[smokesystems]`), 9 = 75 (`[AIMaxCountRandom]`). The earlier "0–1 values" was wrong: a block holds 0 to 9 value lines.
 - **Value lines:** 3,626 in total: integer 2,305, decimal 675, text 444, path-like (`\` or `/`) 198, other 4. No tab-separated value; no value starts with `#` or `//`.
-- **Comments:** 515 indented lines; they are not values.
+- **Comments:** 515 lines that start with a space or a tab; they are not values. The reader treats a tab-led line as a comment too, as it does a space-led one.
 
-The reader types each value by its shape (`OopValue::Integer`, `Decimal`, `Text`) and keeps the keyword names in lower case with their line number. **Meaning of the keywords and values is ❓ unverified**; name them by key, not by a guessed field. Keyword names, as seen in the earlier reading of the spec (meanings ❓):
+The reader types each value by its shape (`OopValue::Integer`, `Decimal`, `Text`) and keeps the keyword names in lower case with their line number. **Meaning of the keywords and values is ❓ unverified**; name them by key, not by a guessed field. Keyword names, as seen in the earlier reading of the spec (meanings ❓; the list is not complete and was not re-checked against the install):
 
-`[last_map]`, `[last_driver]`, `[currWeather_ICAO]`, `[driverview_smooth]`, `[driverview_moving]`, `[no_collision_terrain]`, `[ticketselling]`, `[see_own_driver]`, `[language]`, `[performance_realreflexions]`, `[performance_reflTexSize]`, `[no_stencilbuffer]`, `[no_humans_on_rain_refl]`, `[shadow_stencil]`, `[performance_tiledistmax]`, `[performance_maxObjDist]`, `[performance_minObjSize]`, `[performance_minObjSizeRefl]`, `[maxcomplexity]`, `[maxcomplexity_map]`, `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`, `[maxFPS]`, `[texture]`, `[texture_uselow]`, `[texmemlimit]`, `[smokesystems]`, `[sound_maxcount]`, `[sound_vol_master]`, `[sound_stereo]`, `[sound_doppler]`, `[gamectrleron]`, `[AIMaxCountRandom]`, `[AIMaxCountParked]`, `[AIPassFactor]`, `[AIMaxCountScheduled]`, `[AIPriorityScheduled]`, `[useLowAIList]`. Bare keywords (0 values) are read as boolean flags ❓ (34 keywords have 0 values in at least one file). Not needed to render; OPTS can ignore.
+`[last_map]`, `[last_driver]`, `[currWeather_ICAO]`, `[driverview_smooth]`, `[driverview_moving]`, `[no_collision_terrain]`, `[ticketselling]`, `[see_own_driver]`, `[language]`, `[performance_realreflexions]`, `[performance_reflTexSize]`, `[no_stencilbuffer]`, `[no_humans_on_rain_refl]`, `[shadow_stencil]`, `[performance_tiledistmax]`, `[performance_maxObjDist]`, `[performance_minObjSize]`, `[performance_minObjSizeRefl]`, `[maxcomplexity]`, `[maxcomplexity_map]`, `[performance_dyn_redrefl]`, `[performance_dyn_tile_red]`, `[maxFPS]`, `[texture]`, `[texture_uselow]`, `[texmemlimit]`, `[texfilter]`, `[smokesystems]`, `[sound_maxcount]`, `[sound_vol_master]`, `[sound_stereo]`, `[sound_doppler]`, `[gamectrleron]`, `[AIMaxCountRandom]`, `[AIMaxCountParked]`, `[AIPassFactor]`, `[AIMaxCountScheduled]`, `[AIPriorityScheduled]`, `[useLowAIList]`. A bare keyword (0 values) is kept as a block with an empty value list. The reader has no flag type; any flag meaning is for the caller ❓ (34 keywords have 0 values in at least one file). Not needed to render; OPTS can ignore.
 
 ### `.olf`
 
@@ -200,14 +200,14 @@ Encoding and layout [C]: all 43 files are CRLF, end with a line break, and have 
 
 Layout, in this order:
 
-1. A header of `KEY=value` lines before any keyword. The five keys occur in all 43 files: `ID` (a whole number), `MAJOR`, `MINOR`, `REVISION` (whole numbers; seven `MAJOR` and eight `MINOR` values carry a trailing space) and `BETA` (`True` in 3 files, `False` in 40).
+1. A header of `KEY=value` lines before any keyword. The five keys occur in all 43 files: `ID` (a whole number), `MAJOR`, `MINOR`, `REVISION` (whole numbers; seven `MAJOR` and eight `MINOR` values carry a trailing space) and `BETA` (`True` in 3 files, `False` in 40). The reader rejects a header line without `=`, a repeated key and a missing one of the five keys.
 2. `[requires]` … `[requires_end]`, optional: 41 files. Plain lines (add-on IDs ❓); 2 lines in total across the install.
 3. `[uninstall]` … `[uninstall_end]`, in all 43 files: 860 backslash-led paths in total (installed files).
-4. `[feedback]`, optional: 11 files. Free text with **no** end marker; it runs to the next keyword or the end of the file. Its lines are author notes; the content is not recorded here.
+4. `[feedback]`, optional: 11 files. Free text with **no** end marker; it runs to the next keyword or the end of the file. Its lines are author notes; the content is not recorded here. A feedback line may **not** start with `[`: the reader checks every line that starts with `[`, feedback included, and fails on one that does not end with `]` or that names none of the five keywords. (The scanner is looser: it reads only a line that ends in `]` as a keyword.) `[uninstall]` is required: a file without it is an error.
 
-The section order is `[requires]`, `[feedback]`, `[uninstall]` (11 files) or `[requires]`, `[uninstall]` (30) or `[uninstall]` alone (2). No other keyword occurs. Used by the OMSI add-on installer; not needed at run time. [H]
+The section order seen in the install is `[requires]`, `[feedback]`, `[uninstall]` (11 files) or `[requires]`, `[uninstall]` (30) or `[uninstall]` alone (2). This is an observation only: the reader accepts the sections in any order. No other keyword occurs. Used by the OMSI add-on installer; not needed at run time. [H]
 
-Parser: `opts-omsi-amf`. The header is read by the crate (the scanner ignores lines before the first keyword); the blocks come from `opts-omsi-scan`. Open ❓: what `ID` and the version numbers mean to the installer; what the `[requires]` IDs name; whether the scanner's drop of `//` and `#` lines loses feedback text (not measured).
+Parser: `opts-omsi-amf`. The header is read by the crate (the scanner ignores lines before the first keyword); the blocks come from `opts-omsi-scan`. Open ❓: what `ID` and the version numbers mean to the installer; what the `[requires]` IDs name. The scanner drops lines that start with `//` or `#` (`opts-omsi-scan`, `blocks.rs:85-87`), so the reader drops them from `[feedback]` as well; whether the game shows such lines is not measured.
 
 ### `.rdy`
 

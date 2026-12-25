@@ -52,18 +52,18 @@ opts_passenger_spec["opts-passenger-spec<br/>• Passenger files as sim specs<br
 opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>• Crossings, separation, level of detail<br/>• Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_rdy["opts-omsi-rdy<br/>• `.rdy` terrain-mesh reader (ISS-110)<br/>• `.o3d`-format container, delegates to opts-omsi-binary<br/>• Parsers over byte slices · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_rra["opts-omsi-rra<br/>• `.rra` reader: keyword text, BMP, OLE2 (listed)<br/>• `.rra` files (74)<br/>• Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_ocu["opts-omsi-ocu<br/>• Placeholder: no reader yet<br/>• `.ocu` files (9)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_amf["opts-omsi-amf<br/>• Placeholder: no reader yet<br/>• `.amf` files (22)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_oop["opts-omsi-oop<br/>• Placeholder: no reader yet<br/>• `.oop` files (75)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_ocu["opts-omsi-ocu<br/>• Keyword-block list reader (ISS-112)<br/>• `.ocu` files (9)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_amf["opts-omsi-amf<br/>• Add-on manifest reader (ISS-113)<br/>• `.amf` files (43)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_oop["opts-omsi-oop<br/>• Option-preset reader (ISS-114)<br/>• `.oop` files (75)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_olf["opts-omsi-olf<br/>• `.olf` language tables (reader, ISS-115)<br/>• `.olf` files (42)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_html["opts-omsi-html<br/>• `.html` structural reader (ISS-116)<br/>• `.html` files (1,318)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_kyb["opts-omsi-kyb<br/>• Key-name table reader (ISS-117)<br/>• `.kyb` files (2)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_off["opts-omsi-off<br/>• Placeholder: no reader yet<br/>• `.off` files (5)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_off["opts-omsi-off<br/>• Keyword-block item-list reader (ISS-118)<br/>• `.off` files (7)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_xsli["opts-omsi-xsli<br/>• XML reader (`.xsli`, 5 files)<br/>• No internal dependencies · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_itx["opts-omsi-itx<br/>• Placeholder: no reader yet<br/>• `.itx` files (10)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_itx["opts-omsi-itx<br/>• Line-based texture download list reader (ISS-120)<br/>• `.itx` files (10)<br/>• No internal dependencies · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_ipr["opts-omsi-ipr<br/>• Line-based HTTP-date reader (ISS-121)<br/>• `.ipr` files (10)<br/>• Depends on thiserror · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_kennz["opts-omsi-kennz<br/>• Line-record reader (`.kennz`, 2 files)<br/>• No internal dependencies · Zero Bevy · Zero File I/O"]:::domain
-        opts_omsi_sichtbar["opts-omsi-sichtbar<br/>• Placeholder: no reader yet<br/>• `.sichtbar` files (6)<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::domain
+        opts_omsi_sichtbar["opts-omsi-sichtbar<br/>• Keyword-block spline reader (ISS-123)<br/>• `.sichtbar` files (6)<br/>• Depends on opts-omsi-scan · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_dat["opts-omsi-dat<br/>• Star-table reader (`helper/stars.dat`)<br/>• `.dat` files (5; 1 OMSI-owned)<br/>• thiserror · Zero Bevy · Zero File I/O"]:::domain
         opts_omsi_scan["opts-omsi-scan<br/>• OMSI keyword-block scanner and text decoding<br/>• Positional value parsers<br/>• No Bevy · File reads only through `opts-omsi-reader`"]:::domain
         opts_omsi_timetable["opts-omsi-timetable<br/>• OMSI timetable readers: Busstops.cfg, .ttp, .ttl, .ttr<br/>• Timetable query model and interpolation<br/>• No Bevy · Zero File I/O (folder loader excepted)"]:::domain
@@ -488,12 +488,12 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-omsi-olf`** | L1 | Reader for the `.olf` language string tables (42 files; spec `docs/src/formats/text/misc-types.md`; ISS-115) | *None* | *None* | Pure Rust |
 | **`opts-omsi-html`** | L1 | Structural reader for the `.html` pages (1,318 files; spec `docs/src/formats/html.md`; ISS-116) | *None* | *None* | Pure Rust |
 | **`opts-omsi-kyb`** | L1 | Reader for the `.kyb` key-name tables (2 files; spec `docs/src/formats/kyb.md`; ISS-117; line-based) | `opts-omsi-scan` | *None* | Pure Rust |
-| **`opts-omsi-off`** | L1 | Reader for the `.off` keyword-block lists (7 files; spec `docs/src/formats/off.md`; reader planned in ISS-118) | `opts-omsi-scan` | *None* | Pure Rust |
-| **`opts-omsi-xsli`** | L1 | Placeholder for the `.xsli` reader (5 files; spec `docs/src/formats/xsli.md`; reader planned in ISS-119) | *None* | *None* | Pure Rust |
-| **`opts-omsi-itx`** | L1 | Placeholder for the `.itx` reader (10 files; spec `docs/src/formats/itx.md`; reader planned in ISS-120) | *None* | *None* | Pure Rust |
+| **`opts-omsi-off`** | L1 | Reader for the `.off` keyword-block item lists (7 files; spec `docs/src/formats/off.md`; ISS-118) | `opts-omsi-scan` | *None* | Pure Rust |
+| **`opts-omsi-xsli`** | L1 | XML reader for the `.xsli` spline project files (5 files; spec `docs/src/formats/xsli.md`; ISS-119) | `thiserror` | *None* | Pure Rust |
+| **`opts-omsi-itx`** | L1 | Line-based reader for the `.itx` texture download lists (10 files; spec `docs/src/formats/itx.md`; ISS-120) | `thiserror` | *None* | Pure Rust |
 | **`opts-omsi-ipr`** | L1 | Line-based reader for the `.ipr` HTTP-date files (10 files; spec `docs/src/formats/ipr.md`; ISS-121) | `thiserror` | *None* | Pure Rust |
 | **`opts-omsi-kennz`** | L1 | Reader for the `.kennz` line-record files (2 files, byte-identical; spec `docs/src/formats/kennz.md`; ISS-122) | *None* | *None* | Pure Rust |
-| **`opts-omsi-sichtbar`** | L1 | Placeholder for the `.sichtbar` reader (6 files; spec `docs/src/formats/sichtbar.md`; reader planned in ISS-123) | `opts-omsi-scan` | *None* | Pure Rust |
+| **`opts-omsi-sichtbar`** | L1 | Reader for the `.sichtbar` and `.unsichtbar` keyword-block splines (6 files; spec `docs/src/formats/sichtbar.md`; ISS-123) | `opts-omsi-scan` | *None* | Pure Rust |
 | **`opts-omsi-dat`** | L1 | Star-table reader for `helper/stars.dat` (5 `.dat` files in the install, 1 OMSI-owned; spec `docs/src/formats/dat.md`; ISS-124) | `thiserror` | *None* | Pure Rust |
 | **`opts-omsi-scenery`** | L1 | OMSI scenery readers (`.sco`, `.sli`, crossings) and the train consist reader, split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)) | `opts-omsi-binary`, `opts-omsi-text`, `opts-omsi-vehicles`, `opts-types` | `opts-omsi` | Pure Rust |
 | **`opts-omsi-text`** | L1 | OMSI text readers: the text-only parsers (`.cfg`, `.cti`, `.oft`, `.org`) split out of `opts-omsi` ([plan](../../dev/crate-split-omsi.md)); re-exports the scanner, the timetable, the weather and the sound readers as `formats::text`, `formats::timetable`, `formats::weather` and `formats::sound` | `opts-omsi-scan`, `opts-omsi-sound`, `opts-omsi-timetable`, `opts-omsi-weather` | `opts-omsi`, `opts-omsi-binary`, `opts-omsi-map`, `opts-omsi-scenery`, `opts-omsi-vehicles` | Pure Rust |
