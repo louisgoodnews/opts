@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | open: owner decided 2026-12-11: halve the mirror refresh from level 1 or 2; not yet in code (M-0187); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
+| **Status** | in progress: owner decided 2026-12-11: halve the mirror refresh from level 1 or 2; in code from level 1 (`8e925e37`, ISS-158), measurement open with ISS-158 ([reconciliation](../research/iss180-189-reconciliation-2026-12-25.md)); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 1 |
 
 ## Summary
