@@ -75,7 +75,7 @@ Milestones still in progress, approved, or planned.
 - [~] **🚶 Pedestrians** — [M-0050](M-0050.md): walking pedestrians on footpath lanes with gait animation done ([design](../../simulation/pedestrians.md)); `[trafficdensity_passenger]` applied; stops and boarding through M-0101 (first slice 2026-10-21); crossings/signals, holidays and LOD open; walkers keep to the right of their lane since 2026-10-29, a reaction between walkers is open.
 - [~] **🎮 The Game Binary** *(status corrected 2026-10-11, critical review F-014)*
   - [x] Assemble `opts-game/src/main.rs` by adding the `opts-bevy` and game plugins to the Bevy `App` (`crates/opts-game/src/app.rs:129-130`); `opts-sim` is Bevy-free and has no plugin.
-  - [~] Implement the main menu, loading screens, and basic HUD — menu (`menu/`), new-game screen, loading pipeline and in-game HUD exist; Load game opens the saves overlay (M-0069); there is no Credits screen.
+  - [~] Implement the main menu, loading screens, and basic HUD — menu (`menu/`), new-game screen, loading pipeline and in-game HUD exist; Load game opens the saves overlay (M-0069); Credits are a tab of Help (ISS-082).
 - [x] **📦 Delivered outside milestones (reconciled 2026-10-10, [M-0037](M-0037.md))** — shipped after M-0023 without their own milestone; no earlier status changed. (`3405f4fe`)
   - [x] Workspace modularisation, `opts-catalogue` (map/vehicle catalogue) and `opts-logging` — `07de1b0`, [report](../../meta/modularization-2026-10-09.md).
   - [x] Real OMSI asset loading, tile streaming (`stream_world_tiles`), terrain mesh, data-driven sky, layered ground shader, spline attachments, camera system, humans/ego perspective — `69e94b2`, `780cae4` (crates `opts-bevy`, `opts-game`).
@@ -89,7 +89,7 @@ Milestones still in progress, approved, or planned.
   - [x] Render `[texttexture]` text on signs, stops and displays — [M-0039](M-0039.md) (F-002).
   - [~] Script-driven animation, lights and doors (all but the in-game screenshot check done; `delay` damping done 2026-10-30) — [M-0045](M-0045.md).
   - [ ] World loader extraction — [M-0046](M-0046.md).
-  - [ ] Extract the world loader into `opts-bevy` and decouple `opts-bevy` from `opts-gui` (ISS-069: the loader went to `crates/opts-world-load`, not here, and `opts-bevy` still depends on `opts-gui` (`crates/opts-bevy/Cargo.toml:19`); appended to [M-0024](M-0024.md); F-015, F-016).
+  - [ ] Extract the world loader into `opts-bevy` and decouple `opts-bevy` from `opts-gui` (ISS-069: the loader went to `crates/opts-world-load`, not here; `opts-bevy` no longer depends on `opts-gui`; appended to [M-0024](M-0024.md); F-015, F-016).
   - [~] Verify spline-attachment repeaters, fix floating objects, read weather/fog (appended to [M-0025](M-0025.md); F-004, F-007, F-008). — weather/fog read since 2026-10-17, repeater layout measured over the corpus; Rheinhausen floating object and an OMSI check open
 - [ ] **🧾 Critical-Review Work (critical review 2026-10-11, [report](../../meta/critical-review-2026-10-11.md))**
   - [x] Host callbacks of the vehicle scripts — timetable, termini, bus stops, tickets, IBIS (`NrSpecRandom` done): destination displays and cabin monitors show their text — [M-0093](M-0093.md) (complete 2026-10-14).

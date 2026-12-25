@@ -6,8 +6,7 @@
 //! themselves. Design and numbers: `docs/src/architecture/audio-system.md`.
 //!
 //! The engine knows no file format: the game decodes OMSI's WAV files to [`PcmClip`]s and adds
-//! emitters; later milestones place them (scenery objects and splines, AI traffic, the player's
-//! vehicle).
+//! emitters (scenery objects and splines, AI traffic, the player's vehicle).
 
 pub mod clip;
 pub use opts_audio_curves as curves;
