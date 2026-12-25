@@ -1,13 +1,12 @@
 //! Criterion benchmark of `TileParseCoordinator::is_known` (M-0183, audit §7.2 item 3).
 //!
 //! The bench fills the queue with `request` (100, 1 000 and 10 000 tiles) and times `is_known` for
-//! a key that is not in the queue. That is the worst case: `is_known` scans every queued entry
-//! before it answers no. The audit's quadratic behaviour follows from this scan, because `request`
-//! calls `is_known` once for each new tile.
+//! a key that is not in the queue. The queue was scanned entry by entry until ISS-160; `is_known`
+//! now looks the key up in an index, so the times should not grow with the queue length.
 //!
 //! Limit: only the public API of `opts_bevy::map_stream` is used. `poll` is not benched, because it
 //! starts parse jobs on the async compute pool and those read tile files. The running and finished
-//! maps are empty in this bench, so the measured cost is the queue scan alone.
+//! maps are empty in this bench.
 //!
 //! The bench ids carry the queue length. Run with
 //! `cargo bench -p opts-benchmark --bench coordinator`.
