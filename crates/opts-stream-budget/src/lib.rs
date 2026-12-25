@@ -6,7 +6,8 @@
 //! work per frame.
 //!
 //! * [`FrameBudget`]: wall-clock budget of one frame; work items are started while it is not
-//!   exhausted (at least one item per frame, so progress is guaranteed).
+//!   exhausted (at least one item per frame, so progress is guaranteed). It can also carry an
+//!   entity cap ([`TILE_SPAWN_ENTITY_CAP`] for tile subtree spawns).
 //! * [`wanted_tiles`]: the tiles a streamer should have resident, nearest and most-in-view first,
 //!   with an optional look-ahead along the direction of travel.
 //! * [`evictable`]: resident tiles beyond the radius plus hysteresis.
@@ -26,7 +27,7 @@ mod hybrid_tests;
 mod tests;
 
 pub use cap::{evict_keys, over_cap, resident_cap};
-pub use frame::FrameBudget;
+pub use frame::{FrameBudget, TILE_SPAWN_ENTITY_CAP};
 pub use motion::Motion;
 pub use spread::Spread;
 pub use wanted::{

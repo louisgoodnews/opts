@@ -6520,6 +6520,7 @@ dependencies = [
  "opts-world-session",
  "opts-world-stats",
  "serde_json",
+ "tempfile",
  "tracing",
 ]
 
