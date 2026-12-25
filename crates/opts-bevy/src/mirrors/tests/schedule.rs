@@ -116,3 +116,31 @@ fn a_mirror_out_of_view_does_not_take_the_budget_from_one_in_view() {
     }
     assert_eq!(s.app.world().resource::<MirrorStats>().selected, 1);
 }
+
+/// The automatic ladder's cadence: level 0 renders one of its two mirrors every frame, every
+/// level from 1 on renders each mirror once in four frames (ISS-158).
+#[test]
+fn the_ladder_cadence_is_honoured_by_the_schedule() {
+    use crate::light_quality::ladder_preset;
+    let pictures = |level: u8| {
+        let q = ladder_preset(level);
+        (0..8)
+            .map(|f| renders_in_frame(f, q.mirror_count, q.mirror_every))
+            .sum::<usize>()
+    };
+    assert_eq!(pictures(0), 8, "level 0");
+    for level in 1..=3 {
+        assert_eq!(
+            pictures(level),
+            4,
+            "level {level}: two mirrors, every 4th frame"
+        );
+    }
+    for level in 4..=5 {
+        assert_eq!(
+            pictures(level),
+            2,
+            "level {level}: one mirror, every 4th frame"
+        );
+    }
+}

@@ -330,7 +330,7 @@ keeps it.
 
 **Fallback ladder** (automatic on a measured GPU frame time above 11 ms for 30 frames, with hysteresis, and manual
 in the settings): (0) full: 16-32 steps, 96 cones, mirrors every frame; (1) fewer cones: 48 then 24, far
-cones 4 steps, mirrors every 2nd frame; (2) cones off for lanterns, vehicle headlights only (cap 16);
+cones 4 steps, mirrors every 4th frame (ISS-158); (2) cones off for lanterns, vehicle headlights only (cap 16);
 (3) cones off; (4) sun rays only (8 steps, no bloom); (5) all volumetrics off (the
 `VolumetricFog` component removed from the cameras and the `VolumetricLight` from the carrier), `Hdr` stays.
 
