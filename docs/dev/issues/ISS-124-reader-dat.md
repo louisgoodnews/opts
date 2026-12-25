@@ -37,3 +37,7 @@ the home of this reader.
 - [x] `python3 scripts/structure_audit.py check` exits 0.
 
 Commits: reader `c6c46db0`; spec and tracking `docs(formats, ISS-124): record the .dat structure and the reader`.
+
+## Review (2026-12-24)
+
+[Review note](../research/review-124-2026-12-24.md): needs fixes first.

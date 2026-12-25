@@ -35,3 +35,7 @@ the home of this reader.
 - [x] The spec page's status line and parser metadata match the code (spec commit, see the log).
 - `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
 - `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+[Review note](../research/review-123-2026-12-24.md): needs fixes first.
