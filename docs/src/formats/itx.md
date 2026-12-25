@@ -3,13 +3,13 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Format Family** | Text (line pairs) |
-| **File Extensions** | `.itx` (10 files under `Texture/`, one in `Texture/PAD-Labs/`) |
+| **File Extensions** | `.itx` (10 files: 9 under `Texture/`, 1 under `Texture/PAD-Labs/`) |
 | **Parser Crate** | `opts-omsi-itx` (`crates/opts-omsi-itx`) |
 | **Parser Module** | `parse` in `src/lib.rs`; tests in `tests/parse.rs` |
 | **Encoding** | ASCII (UTF-8 accepted; UTF-16 and invalid UTF-8 rejected) |
 | **Line ends** | CRLF in every installed file; LF accepted by the reader |
 | **Status** | 🟡 Draft: reader written from structure evidence; purpose and consumer unknown |
-| **Last Updated** | 2026-11-29 |
+| **Last Updated** | 2026-12-25 |
 
 > ⚠️ **Draft.** The structure below was observed on the 10 installed files (counts, sizes, encodings and key shapes only). Nothing was fetched and nothing was tested in OMSI. Statements marked ❓ are guesses.
 
@@ -26,6 +26,7 @@ An `.itx` file is a list of **remote textures and their local destinations**. Ea
 - **Shape:** line-based. Entries are two lines, then one blank line before the next entry:
   1. a source URL starting with `http://` (all observed URLs use this scheme; no `https://` seen);
   2. a destination path with `\` separators (no leading `\`).
+  The blank line between entries is what the files show; the reader does not require it.
 - **End of file:** the last destination line has no line break. The format has no end marker.
 - **Empty file:** one file (`Bremen-Nord.itx`) is zero bytes and has no entries.
 
@@ -59,10 +60,11 @@ Structure check (run on the install, counts only): every entry is a URL line, a 
 
 - UTF-16 BOM, a NUL byte, or invalid UTF-8 → `ItxError::Encoding`.
 - A line where a URL is expected does not start with `http://`, or contains whitespace → `UrlExpected`.
-- A URL with no destination line after it (end of file, blank line, or another URL) → `MissingPath`. A file cut off mid-entry has this shape.
-- A destination that is empty, has no `\`, starts with `\`, or holds a control character → `BadPath`.
+- A URL with no destination line after it, or with an empty or blank destination line (end of file, blank line, another URL, or only spaces) → `MissingPath`. A file cut right after a URL line has this shape.
+- A destination that has no `\`, starts with `\`, or holds a control character → `BadPath`.
 - Blank lines are skipped wherever an entry may start. A zero-byte file parses to zero entries.
-- A file cut off between entries parses to the entries before the cut.
+- A file cut between entries parses to the entries before the cut.
+- A file cut inside a destination line is **not detected**: the cut line still contains a `\` and no control character, so it parses with no error and a shortened path. The format has no end marker, so a reader cannot tell this cut from a complete entry.
 
 ## ❓ Open Questions
 
