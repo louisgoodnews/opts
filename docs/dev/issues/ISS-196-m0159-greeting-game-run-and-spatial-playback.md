@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none; moved from [M-0159](../../src/roadmap/phase-16/M-0159.md), which closed 2026-12-21 by owner request |
-| **Status** | open. Not Ready: three open questions below need an owner decision (rule 2).; desk research 2026-12-23, see Research below |
+| **Status** | open: desk research only, no code. Not Ready: three open questions below need an owner decision (rule 2). |
 | **Area** | `opts-game` passenger greetings (`passengers/greeting.rs`, `passengers/feed.rs`); audio playback |
 | **Decisions** | [0020](../../decisions/0020-m0159-voices-runtime-reference.md), [0029](../../decisions/0029-m0159-voice-rule.md) |
 

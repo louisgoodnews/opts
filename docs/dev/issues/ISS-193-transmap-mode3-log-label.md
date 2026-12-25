@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none assigned. Found during the `[matl_alpha]` test work (ROADMAP line near 638, deferred cleanup of M-0006). |
-| **Status** | closed 2026-12-14 as obsolete (owner decision): the orphan file was removed in `d25eb25d`. Opened 2026-12-13. |
+| **Status** | done: closed 2026-12-14 as obsolete (owner decision); the orphan file was removed in `d25eb25d`. Opened 2026-12-13. |
 | **Area** | `opts-bevy` model loading, transmap composition log |
 
 ## Summary

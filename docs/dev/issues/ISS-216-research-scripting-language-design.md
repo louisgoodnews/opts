@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | done: report `629b9417` in [216-language-design.md](../research/opts-scripting/216-language-design.md) |
+| **Status** | done: report `629b9417` in [216-language-design.md](../research/opts-scripting/216-language-design.md). |
 | **Area** | scripting language, runtime, editor (no code yet) |
 | **Kind** | research |
 

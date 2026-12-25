@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none; follow-up of the modular local CI (pull request 32, `66aa8b91`) |
-| **Status** | done: `f0674d9d`, merged as `26264dce` (pull request 35) on 2026-12-24 |
+| **Status** | done: `f0674d9d`, merged as `26264dce` (pull request 35) on 2026-12-24. |
 | **Area** | `Cargo.lock`, four crate manifests, `scripts/ci/checks/` (86-unused-deps, 88-secrets) |
 
 ## Summary

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md) (phase 19, Template Alignment) |
-| **Status** | in progress 2026-12-14 on `agent/iss152` (items 2 and 3: `--dry-run` and shell completions). Opened 2026-12-13. Found by the roadmap audit of unchecked lines (ROADMAP.md, opts-cli command groups). Shell completions are in progress on `agent/iss152-story-c` (not merged). |
+| **Status** | in progress: `--dry-run`, shell completions and the `config`, `log` and `debug` groups are on master (`4c8e613e`, `40c37360`, `8db77042`, `ad9a657f`, `90c519ff`); the `app` group and `debug` introspection and health checks are open (BOARD). |
 | **Parent** | [ISS-152](ISS-152-epic-align-opts-to-template-project.md), Story C |
 
 ## Summary

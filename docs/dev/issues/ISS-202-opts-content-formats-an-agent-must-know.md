@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | done: report [202-opts-content-formats.md](../research/blender-toolkit/202-opts-content-formats.md); combined in the ISS-206 strategy |
+| **Status** | done: report [202-opts-content-formats.md](../research/blender-toolkit/202-opts-content-formats.md); combined in the ISS-206 strategy. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 

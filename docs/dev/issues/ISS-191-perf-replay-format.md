@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0184](../../src/roadmap/phase-20/M-0184.md) (phase 20) |
-| **Status** | open: owner decided 2026-12-13 that a replay format is wanted now (ADR 0070, question 5). Proposed decision: [ADR 0071](../../decisions/0071-replay-format.md), option C (input log with keyframes), status proposed, not accepted. Owner or reviewer must accept it before any feature claims replay support. |
+| **Status** | in progress: owner wants a replay format (2026-12-13, ADR 0070 question 5); [ADR 0071](../../decisions/0071-replay-format.md) drafted in `63b3a65b` (option C, input log with keyframes), status proposed, not accepted. The owner or reviewer must accept it before any feature claims replay support. |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §8; [determinism-replays.md](../../src/architecture/determinism-replays.md) §8 |
 | **Depends on** | [ADR 0070](../../decisions/0070-determinism-rules.md) (accepted 2026-12-13, option A) |
 
