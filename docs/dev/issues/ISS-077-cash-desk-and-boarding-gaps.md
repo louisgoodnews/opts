@@ -5,7 +5,7 @@
 | **Issue** | ISS-077 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0101](../../src/roadmap/phase-4/M-0101.md) Doors, Passengers, Tickets and Cash |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit); cash desk model on master (`8f548da4`), driver interaction open ([research note](../research/iss077-2026-12-24.md)) |
+| **Status** | in progress: cash desk model on master (`8f548da4`); driver interaction and the game run are open; desk research 2026-12-24, see Research below. |
 
 ## Problem
 

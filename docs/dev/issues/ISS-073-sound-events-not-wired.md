@@ -5,7 +5,7 @@
 | **Issue** | ISS-073 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (audible; no crash) |
 | **Milestone** | [M-0102](../../src/roadmap/phase-4/M-0102.md) Sound Events and Force Feedback; also [M-0139](../../src/roadmap/phase-4/M-0139.md) and [M-0140](../../src/roadmap/phase-4/M-0140.md) |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit); desk research 2026-12-23, see Research below |
+| **Status** | in progress: scenery viewpoint gate in `7ba888ed`, vibration variables in `4f9ed6a7`; announcements, `Snd_*`, squeal and retarder have no code; desk research 2026-12-23, see Research below. |
 
 ## Problem
 

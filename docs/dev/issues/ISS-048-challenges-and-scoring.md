@@ -5,7 +5,7 @@
 | **Issue** | ISS-048. Research item RG-07 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0172](../../src/roadmap/phase-18/M-0172.md) Scenario Editor: Scenarios, Challenges and Scoring (proposed 2026-11-22) |
-| **Status** | milestone M-0172 proposed (owner decision 2026-11-22: challenges and scoring in a new scenario-editor milestone); desk research 2026-12-23, see Research below |
+| **Status** | in progress: the challenge model and scorer crates exist (`e34b4f9a`) but have no caller; milestone M-0172 is proposed and the scope is not in the vision or editor README; desk research 2026-12-23, see Research below. |
 
 ## Problem
 

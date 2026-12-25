@@ -5,7 +5,7 @@
 | **Issue** | ISS-067 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic under [ISS-064](ISS-064-epic-split-opts-game.md) |
-| **Status** | open, reported 2026-11-25 (owner: "split them up"); the moved code is in `opts-world-load`, so the epic needs retargeting ([research note](../research/iss067-2026-12-24.md)) |
+| **Status** | in progress: first moves on master (`6c141435`); the code is now in `opts-world-load`, so the epic needs retargeting ([research note](../research/iss067-2026-12-24.md)). |
 
 ## Problem
 

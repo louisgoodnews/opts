@@ -5,7 +5,7 @@
 | **Issue** | ISS-070 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (frame cost is already measured and fixed by M-0089) |
 | **Milestone** | [M-0024](../../src/roadmap/phase-4/M-0024.md) OMSI Map Tile Grid and Chunk Streaming |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit); desk research 2026-12-23, see Research below |
+| **Status** | in progress: async tile parse job in `6594cbb7`; the measurement in Done-when and the M-0024 test are open; desk research 2026-12-23, see Research below. |
 
 ## Problem
 

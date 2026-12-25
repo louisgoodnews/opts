@@ -5,7 +5,7 @@
 | **Issue** | ISS-047. Research item RG-06 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | major (planning) |
 | **Milestone** | [M-0167](../../src/roadmap/phase-18/M-0167.md) Career and Progression (proposed 2026-11-22; owner confirmation of its scope still to come) |
-| **Status** | owner decision 2026-11-22: in scope, milestone M-0167 (not approved to start); desk research 2026-12-23, see Research below |
+| **Status** | open: in scope by owner decision 2026-11-22, milestone M-0167 proposed (not approved to start); desk research 2026-12-23, see Research below. |
 
 ## Problem
 

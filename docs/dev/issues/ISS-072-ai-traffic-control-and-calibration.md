@@ -5,7 +5,7 @@
 | **Issue** | ISS-072 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0049](../../src/roadmap/phase-4/M-0049.md) AI Road Traffic (depth in [M-0111](../../src/roadmap/phase-11/M-0111.md)) |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit); desk research 2026-12-23, see Research below |
+| **Status** | in progress: legacy AI list reader in `be8ece11`; control methods, `[splinehelper]` arms and calibration are open; desk research 2026-12-23, see Research below. |
 
 ## Problem
 

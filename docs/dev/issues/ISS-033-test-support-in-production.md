@@ -6,7 +6,7 @@
 | **Severity** | minor (architecture, test hygiene) |
 | **Milestone** | [M-0040](../../src/roadmap/phase-5/M-0040.md) Code-quality debt (test support feature-gated 2026-10-11, commit 28249ea8); the structure ratchet is [M-0147](../../src/roadmap/phase-15/README.md) |
 | **Audit** | Project audit 2026-11-18, architecture 6 (PRJ-13) |
-| **Status** | done 2026-12-02 in `471ae479` (gate, feature, optional `image`, removal check) and `5e324f63` (`test-support` under [dev-dependencies] in opts-game and opts-bevy). Gate `cargo test --workspace --all-features --no-fail-fast`: 497 test binaries, 3594 passed, 0 failed, 8 ignored; `scenes::screens_match_their_goldens_at_1280x720` passes; `cargo check --workspace --all-targets` without features passes; structure, crate graph and roadmap audits pass. Both dead-code allows were already resolved before this change (Problem 2). Decision 0030 (`docs/decisions/0030-opts-gui-test-support-feature.md`) records option b. |
+| **Status** | done: `testing` module gated behind `test-support` (`471ae479`, `5e324f63`); [decision 0030](../../decisions/0030-opts-gui-test-support-feature.md) records option b. Both dead-code allows were already resolved before. |
 
 ## Problem
 

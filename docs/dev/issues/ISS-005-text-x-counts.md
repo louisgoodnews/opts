@@ -6,7 +6,7 @@
 | **Severity** | major (robustness) |
 | **Milestone** | [M-0018](../../src/roadmap/phase-3/M-0018.md) 3D Mesh Asset Loaders and Conversion Bridge (`.o3d` and `.x`), which owns the `.x` reader |
 | **Feature audit** | none (project audit PRJ-04, safety 6) |
-| **Status** | done 2026-11-22 (bound and tests; see outcome) |
+| **Status** | done: counts bounded by the tokens left, with truncation tests, in `0e7efdb5` (see Outcome). |
 
 ## Problem
 

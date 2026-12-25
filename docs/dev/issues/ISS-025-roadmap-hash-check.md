@@ -5,7 +5,7 @@
 | **Issue** | ISS-025 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (records) |
 | **Milestone** | none of its own: a records fix to [`roadmap_audit.py`](../../../scripts/roadmap_audit.py) and the board |
-| **Status** | done 2026-11-22 (rule in `bb72edfa`; hashes and board split in `2aa34e86`). 39 of the 56 legacy lines cite the commit that delivered them; 17 stay explained in `roadmap-audit-known.txt`, with the reasons below. Scope decided 2026-11-30: the rule stays on the board; the roadmap extension is [ISS-129](ISS-129-roadmap-x-line-hash.md), open. |
+| **Status** | done: hash rule in `bb72edfa`, hashes and board split in `2aa34e86`; 17 legacy lines stay explained in `roadmap-audit-known.txt`. The roadmap extension is [ISS-129](ISS-129-roadmap-x-line-hash.md). |
 
 ## Problem
 

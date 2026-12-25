@@ -5,7 +5,7 @@
 | **Issue** | ISS-071 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; floating objects are visible) |
 | **Milestone** | [M-0025](../../src/roadmap/phase-4/M-0025.md) Terrain Heightmap and Water Surface |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit); desk research 2026-12-23, see Research below |
+| **Status** | in progress: height query, border normals and waves are on master (`0c31321d`, `1336008b`, `d5b24fbf`); the seam screenshot and the Rheinhausen object are open; desk research 2026-12-23, see Research below. |
 
 ## Problem
 

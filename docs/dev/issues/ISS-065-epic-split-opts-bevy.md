@@ -5,7 +5,7 @@
 | **Issue** | ISS-065 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic. Supersedes [ISS-061](ISS-061-split-opts-bevy.md) |
-| **Status** | open, reported 2026-11-25 (owner: "one epic per crate"); stages 1 and 2 on master, stage 3 open ([research note](../research/iss065-2026-12-24.md)) |
+| **Status** | in progress: stages 1 and 2 on master, stage 3 open ([research note](../research/iss065-2026-12-24.md)). |
 
 ## Problem
 

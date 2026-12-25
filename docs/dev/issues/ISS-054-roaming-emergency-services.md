@@ -5,7 +5,7 @@
 | **Issue** | ISS-054. Owner request 2026-11-22 (new feature; not a research item) |
 | **Severity** | minor (provisional; the groups already spawn, so the gap is the setting and the siren rule) |
 | **Milestone** | [M-0173](../../src/roadmap/phase-18/M-0173.md) Roaming Emergency and Service Vehicles (global.cfg) (proposed 2026-11-22); collision response with police and ambulance in [M-0171](../../src/roadmap/phase-18/M-0171.md) |
-| **Status** | milestone M-0173 proposed (owner request 2026-11-22; not approved to start); desk research 2026-12-23, see Research below |
+| **Status** | open: milestone M-0173 proposed (owner request 2026-11-22; not approved to start); desk research 2026-12-23, see Research below. |
 
 ## Problem
 

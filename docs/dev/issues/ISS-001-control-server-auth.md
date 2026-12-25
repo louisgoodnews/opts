@@ -6,7 +6,7 @@
 | **Severity** | blocker (safety) |
 | **Milestone** | [M-0043](../../src/roadmap/phase-5/M-0043.md) CLI Control Protocol & Hot Reload (owns [ADR-0006](../../src/adr/0006-control-protocol.md) and the [control protocol](../../src/architecture/control-protocol.md)) |
 | **Audit** | PRJ-02 in [project-audit-2026-11-18](../../audit/project-audit-2026-11-18.md), safety note 1 |
-| **Status** | done (commit `0c6f1fbb` on agent/control-server-auth, from master `b8a4b706`; started and finished 2026-11-22) |
+| **Status** | done: commit `0c6f1fbb` (short tokens refused, failed `auth` calls throttled), 2026-11-22. |
 
 ## Problem
 

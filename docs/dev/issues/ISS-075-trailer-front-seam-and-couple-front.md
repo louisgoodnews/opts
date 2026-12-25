@@ -5,7 +5,7 @@
 | **Issue** | ISS-075 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; visible on articulated buses) |
 | **Milestone** | [M-0053](../../src/roadmap/phase-4/M-0053.md) Articulated Vehicle Completion |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit) |
+| **Status** | in progress: trailer tests and `[couple_front]` reader on master (`c4690d73`, `6221c0ca`, `f4e99701`); recorded pitch and roll numbers and the game check are open; desk research 2026-12-24, see Research below. |
 
 ## Problem
 

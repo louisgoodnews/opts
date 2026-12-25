@@ -5,7 +5,7 @@
 | **Issue** | ISS-044. Research item RG-03 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0171](../../src/roadmap/phase-18/M-0171.md) Collision Response: Passengers, Police and Ambulance (proposed 2026-11-22) |
-| **Status** | milestone M-0171 proposed (owner decision 2026-11-22: a new milestone for collisions with extra behaviour, not an extension of the current collision work); desk research 2026-12-23, see Research below |
+| **Status** | open: milestone M-0171 proposed (owner decision 2026-11-22, separate from the current collision work; not approved to start); desk research 2026-12-23, see Research below. |
 
 ## Problem
 

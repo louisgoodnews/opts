@@ -5,7 +5,7 @@
 | **Issue** | ISS-027 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (records) |
 | **Milestone** | [M-0124](../../src/roadmap/phase-12/M-0124.md) Passenger Load Physics |
-| **Status** | in progress 2026-11-22 (`agent/records-2`). M-0124 stays reopened, its evidence stated item by item; the M-0101 half is checked and not evidenced (acceptance 2 and 3). |
+| **Status** | in progress: M-0124 margin tests are on master (`deaa875f`, `73d3b82a`), but the card and board still say reopened and M-0101 criteria 2 and 3 are not evidenced; see Research below. |
 
 ## Problem
 
