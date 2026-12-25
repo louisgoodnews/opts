@@ -603,7 +603,7 @@ Note: **🎓 Tutorials & Examples**
 - [~] **⚡ Tile coordinator and load path** — [M-0188](docs/src/roadmap/phase-20/M-0188.md) — 🟡 in progress 2026-12-25: indexed coordinator lookup; in-flight limit, load timings and N5 open ([ISS-160](docs/dev/issues/ISS-160-perf-tile-coordinator-quadratic.md))
 - [~] **⚡ Static merging and instancing** — [M-0189](docs/src/roadmap/phase-20/M-0189.md) — 🟡 in progress: setting in (ISS-183), game check open ([ISS-159](docs/dev/issues/ISS-159-perf-static-merging.md))
 - [ ] **⚡ Ground composition off the frame thread** — [M-0190](docs/src/roadmap/phase-20/M-0190.md) — 📝 proposed 2026-12-11 ([ISS-161](docs/dev/issues/ISS-161-perf-ground-compose-frame-thread.md))
-- [ ] **⚡ Allocation and scratch buffers** — [M-0191](docs/src/roadmap/phase-20/M-0191.md) — 📝 proposed 2026-12-11 ([ISS-162](docs/dev/issues/ISS-162-perf-allocation-per-step.md))
+- [~] **⚡ Allocation and scratch buffers** — [M-0191](docs/src/roadmap/phase-20/M-0191.md) — 🚧 in progress: allocation counts per step recorded; fix not started ([ISS-162](docs/dev/issues/ISS-162-perf-allocation-per-step.md))
 - [ ] **⚡ Zero-copy read path** — [M-0192](docs/src/roadmap/phase-20/M-0192.md) — 📝 proposed 2026-12-11 ([ISS-163](docs/dev/issues/ISS-163-perf-zero-copy-omsi-read.md))
 - [ ] **⚡ Content-addressed derived-data store** — [M-0193](docs/src/roadmap/phase-20/M-0193.md) — 📝 proposed 2026-12-11 ([ISS-164](docs/dev/issues/ISS-164-perf-content-addressed-derived-data.md))
 - [ ] **⚡ Script-tape compilation (research)** — [M-0194](docs/src/roadmap/phase-20/M-0194.md) — 📝 proposed 2026-12-11 ([ISS-167](docs/dev/issues/ISS-167-perf-n3-script-tape.md))

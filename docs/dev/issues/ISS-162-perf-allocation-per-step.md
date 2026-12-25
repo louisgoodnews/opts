@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0191](../../src/roadmap/phase-20/M-0191.md) (phase 20) |
-| **Status** | open: approved 2026-12-11; no allocation counts recorded (M-0185 reused some traffic buffers, `f3fbb22c`, `6fd93131`); desk research 2026-12-23, see Research below |
+| **Status** | in progress: allocation counts per step recorded ([report](../research/iss162-allocations-2026-12-25.md)); per-bake count and fix not started |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 8; §4 item 3 |
 
 ## Summary
@@ -29,3 +29,7 @@ Desk research note: [iss162-178-sim-data-structures-2026-12-23](../research/iss1
 - Proposed go: buffer reuse (already approved, R8). Measure first: allocator choice; no `mimalloc` without the count.
 - Bench proposed: `crates/opts-benchmark/benches/traffic_alloc.rs` with `stats_alloc` (section 2.4).
 - Open for the owner: whether a bench counter may use `unsafe` (ISS-182 scope). Open for measurement: allocation counts per step and per bake (idle machine).
+
+## Measurement (2026-12-25)
+
+[iss162-allocations-2026-12-25](../research/iss162-allocations-2026-12-25.md): 1,181.5, 5,646.1 and 11,225.3 allocations and reallocations per step at 1k, 5k and 10k agents. Per bake: not measured.
