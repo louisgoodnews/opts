@@ -44,6 +44,12 @@ fn configure_job(env: &LoadEnv, job: &mut WorldLoadJob, no_vehicle: bool) {
             .map(crate::settings_registry::lighting::material_model_of)
             .unwrap_or_default(),
     );
+    // Static merging (ISS-183), off by default; a change applies at the next load.
+    job.set_static_merging(
+        env.settings
+            .as_deref()
+            .is_some_and(crate::settings_registry::static_merging_of),
+    );
     // The share of the parking bays that hold a vehicle (setting *Parked vehicles*).
     job.parked_permille = env
         .settings

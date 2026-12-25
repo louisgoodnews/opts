@@ -29,6 +29,7 @@ mod change;
 mod messages;
 mod plugin;
 mod registry;
+mod static_merging;
 mod write;
 
 pub use api::SettingsApi;
@@ -39,6 +40,7 @@ pub use descriptor::{
 pub use messages::{add_messages, localization};
 pub use plugin::{SettingsAppExt, SettingsRegistryPlugin};
 pub use registry::SettingsRegistry;
+pub use static_merging::{static_merging_of, STATIC_MERGING_KEY};
 pub use value::{normalize, SettingError, SettingValue};
 
 /// Where a change came from.

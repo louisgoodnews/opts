@@ -441,7 +441,7 @@ _Proposed from the [performance paradigm audit](audits/perf-paradigms-2026-12-11
 - [~] 🟠 **Tile spawn budget (M-0186)** — phase 20; first slice (500-entity cap per streaming frame) on `agent/wave-157`, measurement and game check open · [ISS-157](issues/ISS-157-perf-tile-spawn-spikes.md)
 - [~] 🟠 **Mirror-camera cost (M-0187)** — phase 20; mirrors refresh every 4th frame from ladder level 1 (8e925e37), five-repetition Spandau measurement open · [ISS-158](issues/ISS-158-perf-mirror-cost.md)
 - [~] 🟠 **Tile coordinator and load path (M-0188)** — phase 20, proposed 2026-12-11; indexed coordinator lookup on `agent/wave-160`; in-flight limit, load timings and N5 open · [ISS-160](issues/ISS-160-perf-tile-coordinator-quadratic.md)
-- [ ] 🟡 **Static merging and instancing (M-0189)** — phase 20, proposed 2026-12-11; nothing started · [ISS-159](issues/ISS-159-perf-static-merging.md)
+- [~] 🟡 **Static merging and instancing (M-0189)** — phase 20; the setting `graphics.static_merging` (off by default) is in (ISS-183), game check open, bench and N6 not started · [ISS-159](issues/ISS-159-perf-static-merging.md)
 - [ ] 🟡 **Ground composition off the frame thread (M-0190)** — phase 20, proposed 2026-12-11; nothing started · [ISS-161](issues/ISS-161-perf-ground-compose-frame-thread.md)
 - [ ] 🟡 **Allocation and scratch buffers (M-0191)** — phase 20, proposed 2026-12-11; nothing started · [ISS-162](issues/ISS-162-perf-allocation-per-step.md)
 - [ ] 🟢 **Zero-copy read path for OMSI tiles and meshes (M-0192)** — phase 20, proposed 2026-12-11; nothing started · [ISS-163](issues/ISS-163-perf-zero-copy-omsi-read.md)

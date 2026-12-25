@@ -10,6 +10,10 @@
 //! | `merge` | (a) plus (c) static scenery baked into one mesh per (material, 64 m cell, tile) |
 //!
 //! Layer (b), Bevy's automatic batching, is always on; the prototype only measures it.
+//!
+//! The user setting `graphics.static_merging` (off by default) turns on (a) and (c) for a map load,
+//! like `merge`, through [`AssetPool::set_sharing`] and [`StaticMerger::set_enabled`].
+//! [`mode_name`], and so `render.stats`, reports the environment variable only.
 
 use std::sync::OnceLock;
 
@@ -57,6 +61,8 @@ mod merge;
 mod pool;
 
 pub mod render_stats;
+#[cfg(test)]
+mod switch_tests;
 
 pub use keys::*;
 pub use merge::*;

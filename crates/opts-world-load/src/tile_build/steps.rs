@@ -19,7 +19,7 @@ pub(super) fn finish(
     commands: &mut Commands,
     meshes: &mut Assets<Mesh>,
 ) {
-    if opts_bevy::instancing::merge() {
+    if job.cache.merger.active() {
         let merged = job.cache.merger.flush(commands, meshes);
         b.children.extend(merged);
         let st = job.cache.merger.stats;

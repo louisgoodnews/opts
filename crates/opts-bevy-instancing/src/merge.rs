@@ -42,9 +42,21 @@ pub struct StaticMerger {
     pub(super) groups: HashMap<(AssetId<StandardMaterial>, i32, i32, usize), MergeGroup>,
     /// Counters.
     pub stats: MergeStats,
+    enabled: bool,
 }
 
 impl StaticMerger {
+    /// Turns merging on for this merger (the `graphics.static_merging` setting).
+    pub fn set_enabled(&mut self, on: bool) {
+        self.enabled = on;
+    }
+
+    /// Whether static scenery is merged: switched on, or `OPTS_INSTANCING=merge`.
+    #[must_use]
+    pub fn active(&self) -> bool {
+        self.enabled || crate::merge()
+    }
+
     /// Whether a mesh has the layout the merger can bake (triangle list with indices and exactly
     /// position, normal and uv0).
     #[must_use]

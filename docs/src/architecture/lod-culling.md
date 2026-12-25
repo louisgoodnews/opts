@@ -101,7 +101,7 @@ In a city street most buildings are hidden behind the first row. Bevy's GPU occl
 
 **De-duplication (layer (a)) is not made the default.** The prototype already exists and works behind `OPTS_INSTANCING=dedupe` (`AssetPool`, used for `.o3d` parts, glass, trees, spline water and vehicle overrides). The research measured what it buys on three maps ([research](instancing-research.md) §5): assets −28 to −32 %, but process CPU time per frame "within noise", resident memory "unchanged within noise" and the load time inside the run-to-run spread; draw calls do not change because Bevy already batches. Turning it on would change the material of every part in the game for a saving nobody measured, and it needs a hand-written key: the current key is the material's `Debug` text, which is robust (a field Bevy adds in an upgrade is included automatically) and a field-by-field hash is not (a forgotten field would let two different materials share one handle). So the same rule as §3.1 applies, measure then switch, and the switch stays `off` until a measurement shows a gain in load time or memory on a quiet machine. It is not a code task; it is a measurement task (Q-LC-07).
 
-Static merging (c) stays behind a setting, off, until a tile-spawn profile justifies it. A custom instancing pipeline is rejected (research §6).
+Static merging (c) is behind the setting `graphics.static_merging`, off by default (owner decision Q4, ISS-183); a tile-spawn profile would have to justify turning it on by default. A custom instancing pipeline is rejected (research §6).
 
 ### 3.6 Mirror cameras are the largest single cost on a big map
 

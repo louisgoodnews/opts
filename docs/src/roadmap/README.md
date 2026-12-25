@@ -601,7 +601,7 @@ Note: **🎓 Tutorials & Examples**
 - [ ] **⚡ Tile spawn budget** — [M-0186](phase-20/M-0186.md) — 🟡 in progress: entity cap per streaming frame; measurement open ([ISS-157](../../dev/issues/ISS-157-perf-tile-spawn-spikes.md))
 - [ ] **⚡ Mirror-camera cost** — [M-0187](phase-20/M-0187.md) — 🚧 in progress: refresh cadence in code, measurement open ([ISS-158](../../dev/issues/ISS-158-perf-mirror-cost.md))
 - [~] **⚡ Tile coordinator and load path** — [M-0188](phase-20/M-0188.md) — 🟡 in progress 2026-12-25: indexed coordinator lookup; in-flight limit, load timings and N5 open ([ISS-160](../../dev/issues/ISS-160-perf-tile-coordinator-quadratic.md))
-- [ ] **⚡ Static merging and instancing** — [M-0189](phase-20/M-0189.md) — 📝 proposed 2026-12-11 ([ISS-159](../../dev/issues/ISS-159-perf-static-merging.md))
+- [~] **⚡ Static merging and instancing** — [M-0189](phase-20/M-0189.md) — 🟡 in progress: setting in (ISS-183), game check open ([ISS-159](../../dev/issues/ISS-159-perf-static-merging.md))
 - [ ] **⚡ Ground composition off the frame thread** — [M-0190](phase-20/M-0190.md) — 📝 proposed 2026-12-11 ([ISS-161](../../dev/issues/ISS-161-perf-ground-compose-frame-thread.md))
 - [ ] **⚡ Allocation and scratch buffers** — [M-0191](phase-20/M-0191.md) — 📝 proposed 2026-12-11 ([ISS-162](../../dev/issues/ISS-162-perf-allocation-per-step.md))
 - [ ] **⚡ Zero-copy read path** — [M-0192](phase-20/M-0192.md) — 📝 proposed 2026-12-11 ([ISS-163](../../dev/issues/ISS-163-perf-zero-copy-omsi-read.md))
