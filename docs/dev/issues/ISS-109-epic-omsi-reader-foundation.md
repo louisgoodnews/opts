@@ -5,7 +5,7 @@
 | **Issue** | ISS-109 (owner decision, 2026-11-27) |
 | **Severity** | minor (structure; no player-visible change) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done (stages 1 to 4). Stage 4 is the commit `docs(adr, ISS-109): record the OMSI reader foundation decision` (its hash is in the git log: a commit cannot name its own hash). One *Done when* item is open: `opts-omsi-binary` does not depend on `opts-omsi-reader` (ADR-0016, owner to confirm). Stage hashes are in the stage list. |
+| **Status** | in progress: stages 1 to 4 landed (ADR `c7a669a0`); one *Done when* item open: `opts-omsi-binary` does not depend on `opts-omsi-reader` (ADR-0016, owner to confirm) |
 
 ## Problem
 

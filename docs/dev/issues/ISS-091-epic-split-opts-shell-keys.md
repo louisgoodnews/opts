@@ -5,7 +5,7 @@
 | **Issue** | ISS-091 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 5-line overrun) |
 | **Milestone** | none; epic (follows [ISS-062](ISS-062-split-opts-game.md), stage 1) |
-| **Status** | open, reported 2026-11-26 (owner: split up the crates) |
+| **Status** | done: the single planned stage landed (`1d942c47`); budget criterion dropped in `6780c232` |
 
 ## Problem
 

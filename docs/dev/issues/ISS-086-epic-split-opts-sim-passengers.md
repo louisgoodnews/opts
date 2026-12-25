@@ -5,7 +5,7 @@
 | **Issue** | ISS-086 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; small overrun) |
 | **Milestone** | none; epic (passenger model, [ISS-066](ISS-066-epic-split-opts-sim.md)) |
-| **Status** | open, reported 2026-11-26 (owner: split up the crates); stage 1 landed 2026-11-26 ([research note](../research/iss086-2026-12-24.md)) |
+| **Status** | done: the single planned stage landed (`ade3e2cb`); budget criterion dropped in `6780c232`; test moves are ISS-094 |
 
 ## Problem
 

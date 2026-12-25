@@ -5,7 +5,7 @@
 | **Issue** | ISS-081 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0045](../../src/roadmap/phase-4/M-0045.md) Script-Driven Vehicle Animation, Lights and Doors |
-| **Status** | open, reported 2026-11-26 (Phase 4 status audit) |
+| **Status** | open: the SD200 screenshot comparison has not been run; only a desk note exists ([research note](../research/iss081-2026-12-24.md)) |
 
 ## Problem
 

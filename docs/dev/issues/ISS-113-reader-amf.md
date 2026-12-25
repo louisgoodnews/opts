@@ -5,7 +5,7 @@
 | **Issue** | ISS-113 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done in `a8088ec9` (`feat(opts-omsi-amf, ISS-113)`); spec page 🟡 draft; the 43 installed files parse. Stage 3 spec status and metadata are in the docs commit that cites `a8088ec9`. Review 2026-12-24: needs spec fixes first; the fixes are not on master yet (see Review section). |
+| **Status** | in progress: reader on `master` (`a8088ec9`, 43 installed files parse); fixes for the findings are in `92bfb7df`, not re-reviewed; spec page 🟡 draft, awaiting the human review |
 
 ## Problem
 

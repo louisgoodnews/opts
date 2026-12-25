@@ -5,7 +5,7 @@
 | **Issue** | ISS-104 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation accuracy; `.rdy` is large) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | owner decision 2026-12-21: keep the .rdy cache (Q-MS07 answered); readers exist for all six types on master (ISS-110 to ISS-115). Spec status stays draft. |
+| **Status** | in progress: owner decision 2026-12-21: keep the .rdy cache; readers exist for all six types (ISS-110 to ISS-115); spec status stays draft and the done-when items are not all checked ([research note](../research/iss104-2026-12-24.md)) |
 
 ## Problem
 

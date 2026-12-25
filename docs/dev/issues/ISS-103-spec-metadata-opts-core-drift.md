@@ -5,7 +5,7 @@
 | **Issue** | ISS-103 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; misleads readers who follow a parser row) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | metadata rows corrected on `agent/iss103-metadata` (52 pages, 6 commits) and in `integration`; spec prose corrected by `docs(formats, ISS-103): correct the opts-core mentions in the spec prose` (2026-11-30). Done-when 1 and 2 met 2026-11-30; 3 and 4 open (see Done when) |
+| **Status** | in progress: metadata rows and spec prose corrected (`18703f1a`); Done-when 1 and 2 met 2026-11-30, 3 and 4 open |
 
 ## Progress (2026-11-29)
 

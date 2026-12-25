@@ -5,11 +5,11 @@
 | **Issue** | ISS-093 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (structure gate, coding rules) |
 | **Milestone** | none; epic (follows [ISS-083](ISS-083-audit-against-coding-rules.md) and [M-0151](../../src/roadmap/phase-15/M-0151.md)) |
-| **Status** | done: won't do (owner decision 2026-11-27). The per-crate budget monitoring is dropped with the per-crate budget (ISS-034 superseded); the remaining scope is closed as won't do. The file and function overruns cleared earlier stay cleared. |
+| **Status** | done: closed as won't do (owner decision 2026-11-27, `7bc7e5c4`). The per-crate budget monitoring is dropped with the per-crate budget (ISS-034 superseded). The file and function overruns cleared earlier stay cleared. |
 
 ## Problem
 
-Three things are open at the same time, and each has its own list:
+Three things were open at the same time when this was filed, and each had its own list:
 
 1. The structure gate reports 4 files and 6 functions over their size limits (150 lines per file, 80 per
    function). The ratchet files `docs/dev/structure-known.txt` and `function-known.txt` are empty, so

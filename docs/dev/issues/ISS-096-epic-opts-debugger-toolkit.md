@@ -5,7 +5,7 @@
 | **Issue** | ISS-096 (owner request, 2026-11-26) |
 | **Severity** | minor (development tooling; no player-visible change) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | open, reported 2026-11-26; research first |
+| **Status** | in progress: the crate has the `frames` and `escapes` tools (`092d018b`, `358b4bb0`); further tools, the server dump commands and the done-when items remain |
 
 ## Problem
 

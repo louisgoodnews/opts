@@ -5,7 +5,7 @@
 | **Issue** | ISS-126 (owner decision: the facade rule below, binding; it replaces "wrappers plus decoupling" of 2026-11-27) |
 | **Severity** | major (architecture; the five crates did not build on `integration` because of the derive path resolution, and they break ISS-084 and ISS-095) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress; not closed. Stages 1 and 2 and the consumer-path step are on `master`, with the compile fixes listed under "Remaining work". Stages 4 to 7 (texture and tonemapping, theme, camera, close) are open, and so is one `opts-game` test. The epic closes when the "Done when" list holds. Last status update 2026-11-29. |
+| **Status** | in progress: stages 1 and 2 and the consumer-path step are on `master` (`3305691d`, `97bdc7a2`); stages 4 to 7 and one `opts-game` test are open (status as of 2026-11-29) |
 
 ## Decision in force: the opts-bevy facade rule
 
