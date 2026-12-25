@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0183](../../src/roadmap/phase-20/M-0183.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner (not started) |
+| **Status** | protocol page, idle gate, three benches and frame runs done (`26229920`, `b1fefaa0`; done on the BOARD); spawn and script benches follow with their milestones; see the desk research note below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 1; §7; §2.3 |
 
 ## Summary

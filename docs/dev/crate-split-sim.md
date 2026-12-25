@@ -1,5 +1,7 @@
 # Split plan: opts-sim to opts-collision (ISS-034 budget room)
 
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](issues/ISS-034-total-line-budget.md)).
+
 | Field | Value |
 | :--- | :--- |
 | **Goal** | Move code out of `opts-sim` so that its total code lines fall by at least 35, and the fuel-rule work (`agent/fuel-battery`, +35 lines in `opts-sim`) fits the existing budget. |

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | open: proposed 2026-12-25 |
+| **Status** | open: strategy accepted by the owner 2026-12-25; implementation ISS-220 to ISS-227 |
 | **Area** | scripting language, runtime, editor (no code yet) |
 | **Kind** | epic |
 

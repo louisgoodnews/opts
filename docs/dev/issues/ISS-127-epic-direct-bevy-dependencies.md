@@ -5,7 +5,7 @@
 | **Issue** | ISS-127 (follow-up of ISS-126; owner decisions of 2026-11-27 and the facade decisions recorded below). ISS-126 is not changed by this issue |
 | **Severity** | major (architecture: 25 crates declare `bevy` directly against rule 4 of the crate graph) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress. Stages 0 to 3 are merged on `integration`: stage 1 `3a0de5ab`, stage 2 `41b5cab6`, stage 3 `c6e6abe4` (merge `a09b6364`). Stage 4 (rule 4 text) is not done: the exempt crates still declare `bevy`. Open runtime checks and the owner sign-off are listed in the State section below. Not closed |
+| **Status** | in progress. Stages 0 to 3 are merged on `master`: stage 1 `3a0de5ab`, stage 2 `41b5cab6`, stage 3 `c6e6abe4` (merge `a09b6364`). Stage 4 (rule 4 text) is not done: the exempt crates still declare `bevy`. Open runtime checks and the owner sign-off are listed in the State section below. Not closed |
 
 ## State at integration `a09b6364` (checked 2026-12-01)
 

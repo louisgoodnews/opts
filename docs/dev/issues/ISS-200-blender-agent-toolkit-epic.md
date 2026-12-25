@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | open: proposed 2026-12-25 |
+| **Status** | open: strategy accepted (D1 to D7 answered 2026-12-25); implementation ISS-207 to ISS-214 |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | epic |
 

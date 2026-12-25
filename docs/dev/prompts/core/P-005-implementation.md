@@ -46,14 +46,15 @@ Execute the implementation plan step by step. For each step:
 4. Follow the crate boundary rules:
    - `opts-core` has no Bevy dependency
    - `opts-sim` has no Bevy dependency
-   - `opts-bevy` is the only crate that touches Bevy
+   - Bevy is a dependency only of `opts-bevy`, `opts-gui` and `opts-game`
 5. Use `thiserror` for library errors and `anyhow` for binary errors.
 6. Emit diagnostics via `tracing`, never `println!`.
 
 ### After each step
 1. Run `cargo check`, `cargo clippy`, `cargo fmt`, and `cargo test`
    for the touched crates.
-2. Fix any failures before proceeding.
+2. Fix any failures before proceeding. Before a merge,
+   `scripts/local-ci.sh` must exit 0 on the merged commit.
 3. Update the corresponding work item in dev/BOARD.md to "Review"
    or "Done" as appropriate.
 

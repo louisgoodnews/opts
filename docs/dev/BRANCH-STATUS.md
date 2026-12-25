@@ -17,4 +17,6 @@ Rules that apply to every branch below: work in the branch's own worktree (never
 
 ### `agent/c2-full-fix` (M-0138)
 
+*2026-12-25: neither the branch nor the commit is in the repository any more; the paragraph below records the state of 2026-10-25.*
+
 Worktree `opts-wt-c2-full-fix`. 1 commit ahead (`f8e77c40`, WIP: C2 census, texture-governed alpha, MI-0064), about 220 behind. **Deferred by the project lead on 2026-10-20**; do not merge until the project lead resumes M-0138. To resume: merge master, re-run the census against the exact decoder, then follow [M-0138](../src/roadmap/phase-10/M-0138.md).
