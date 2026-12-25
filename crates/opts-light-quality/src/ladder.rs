@@ -2,14 +2,19 @@
 
 use super::*;
 
+/// The first ladder level at which the mirrors refresh less often (ISS-158).
+const MIRROR_SHED_LEVEL: u8 = 1;
+/// Mirror cadence from [`MIRROR_SHED_LEVEL`] on: a picture renders every 4th frame.
+const MIRROR_SHED_EVERY: u8 = 4;
+
 /// The unified fallback ladder of `lighting-system.md` section 9 (automatic mode).
 ///
 /// | level | name | rays | night | lanterns | headlights | cap | depth fade | mirrors | glass | bloom |
 /// | ---: | :--- | :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- | :--- |
 /// | 0 | Full | medium (16) | on | on | on | 64 | on | 2 every 2nd | on | off |
-/// | 1 | Fewer cones | medium | on | on | on | 48 | on | 2 every 2nd | on | off |
-/// | 2 | Headlights only | medium | on | off | on | 16 | off | 2 every 2nd | on | off |
-/// | 3 | Cones off | medium | on | off | off | 0 | off | 2 every 2nd | on | off |
+/// | 1 | Fewer cones | medium | on | on | on | 48 | on | 2 every 4th | on | off |
+/// | 2 | Headlights only | medium | on | off | on | 16 | off | 2 every 4th | on | off |
+/// | 3 | Cones off | medium | on | off | off | 0 | off | 2 every 4th | on | off |
 /// | 4 | Sun rays only | low (8) | off | off | off | 0 | off | 1 every 4th | on | off |
 /// | 5 | All volumetrics off | off | off | off | off | 0 | off | 1 every 4th | on | off |
 ///
@@ -39,10 +44,14 @@ pub fn ladder_preset(level: u8) -> LightQuality {
             _ => 0,
         },
         cone_depth_fade: level <= 1,
-        // The lowest rungs keep the mirrors live at a quarter of the rate (one picture every 4th
-        // frame, shared by the mirrors in view): a fixed stock picture in a mirror reads as a bug.
+        // Below level 0 the mirrors stay live at a quarter of the frame rate, and the lowest
+        // rungs keep one camera: a fixed stock picture in a mirror reads as a bug.
         mirror_count: if level <= 3 { 2 } else { 1 },
-        mirror_every: if level <= 3 { 2 } else { 4 },
+        mirror_every: if level < MIRROR_SHED_LEVEL {
+            2
+        } else {
+            MIRROR_SHED_EVERY
+        },
         glass_reflections: true,
         bloom: BloomLevel::Off,
     }
