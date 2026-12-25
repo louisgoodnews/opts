@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0191](../../src/roadmap/phase-20/M-0191.md) (phase 20) |
-| **Status** | in progress: allocation counts recorded (`cb8b1cd1`); fix not started |
+| **Status** | in progress: allocation counts per step recorded ([report](../research/iss162-allocations-2026-12-25.md)); per-bake count and fix not started |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 8; §4 item 3 |
 
 ## Summary

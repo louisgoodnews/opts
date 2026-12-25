@@ -443,7 +443,7 @@ _Proposed from the [performance paradigm audit](audits/perf-paradigms-2026-12-11
 - [~] 🟠 **Tile coordinator and load path (M-0188)** — phase 20, proposed 2026-12-11; indexed coordinator lookup on `agent/wave-160`; in-flight limit, load timings and N5 open · [ISS-160](issues/ISS-160-perf-tile-coordinator-quadratic.md)
 - [~] 🟡 **Static merging and instancing (M-0189)** — phase 20; the setting `graphics.static_merging` (off by default) is in (ISS-183), game check open, bench and N6 not started · [ISS-159](issues/ISS-159-perf-static-merging.md)
 - [ ] 🟡 **Ground composition off the frame thread (M-0190)** — phase 20, proposed 2026-12-11; nothing started · [ISS-161](issues/ISS-161-perf-ground-compose-frame-thread.md)
-- [ ] 🟡 **Allocation and scratch buffers (M-0191)** — phase 20, proposed 2026-12-11; nothing started · [ISS-162](issues/ISS-162-perf-allocation-per-step.md)
+- [~] 🟡 **Allocation and scratch buffers (M-0191)** — phase 20; allocation counts per step recorded, per-bake count and fix not started · [ISS-162](issues/ISS-162-perf-allocation-per-step.md)
 - [ ] 🟢 **Zero-copy read path for OMSI tiles and meshes (M-0192)** — phase 20, proposed 2026-12-11; nothing started · [ISS-163](issues/ISS-163-perf-zero-copy-omsi-read.md)
 - [ ] 🟡 **Content-addressed derived-data store (M-0193)** — phase 20, proposed 2026-12-11; nothing started · [ISS-164](issues/ISS-164-perf-content-addressed-derived-data.md)
 - [ ] 🟢 **Script-tape compilation (research) (M-0194)** — phase 20, proposed 2026-12-11; nothing started · [ISS-167](issues/ISS-167-perf-n3-script-tape.md)
