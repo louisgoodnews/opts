@@ -1,0 +1,4 @@
+script object "x" {
+  on event button.pressed(key: Key) {
+  }
+}

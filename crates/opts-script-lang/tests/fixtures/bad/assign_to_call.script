@@ -1,0 +1,5 @@
+script object "x" {
+  on tick(ctx) {
+    f() = 2
+  }
+}
