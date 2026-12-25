@@ -64,3 +64,9 @@ required-features = ["test-support"]
 name = "ui_tree"
 path = "tests/ui_tree.rs"
 required-features = ["test-support"]
+
+# ISS-225 editor spike (not part of the library or the game).
+[[test]]
+name = "editor_spike"
+path = "tests/editor_spike/main.rs"
+required-features = ["test-support"]

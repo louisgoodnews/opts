@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | in progress: spike started on `agent/t6-spike`; its files are not yet committed. |
+| **Status** | done: 4b658d1c (2026-12-25): verdict keep Option A; 4 capabilities pass, undo fails (not built into the widget); desktop checklist open |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T6 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
 
