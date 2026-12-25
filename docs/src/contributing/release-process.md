@@ -8,9 +8,9 @@ The last refactoring cycle before a public version ([P-1015](../../dev/prompts/p
 
 | # | Condition | How it is checked |
 | :---: | :--- | :--- |
-| 1 | All gates pass on the release commit | `./scripts/local-ci.sh` ends with `Local CI PASSED` (fmt, clippy, test, doc, mdbook, roadmap, structure) |
+| 1 | All gates pass on the release commit | `./scripts/local-ci.sh` ends with `Local CI PASSED` (every module of `scripts/ci/checks/` in the default run) |
 | 2 | The structure ratchet is not worse than after the last cycle | `python3 scripts/structure_audit.py check` exits 0 and `git diff <last-cycle-tag> -- docs/dev/structure-known.txt` shows no file added and no size raised |
-| 3 | No file over 500 lines of code without a recorded reason | every line of `docs/dev/structure-known.txt` has a `# reason` that is not only the default "planned: ..." text |
+| 3 | No file over 150 lines of code without a recorded reason | every line of `docs/dev/structure-known.txt` has a `# reason` that is not only the default "planned: ..." text |
 | 4 | The OMSI boundary did not widen | `python3 scripts/omsi_uses.py --check` exits 0 and `docs/dev/omsi-uses-known.txt` is not higher than at the last release ([ADR-0014](../adr/0014-data-model-separation.md)) |
 | 5 | The public API lost nothing without a note | `cargo public-api diff <last-release>..HEAD` for each library crate (or the manual diff of the `pub use` paths) shows no removed item that is not in the changelog with a migration note |
 | 6 | The crate documents match the tree | `python3 scripts/crate_graph.py --check` exits 0 and every crate in `Cargo.toml` has `docs/crates/<crate>.md` |

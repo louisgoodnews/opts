@@ -21,7 +21,7 @@ One detection, one response:
 - **Response:** the segments are re-seeded behind the leader's current pose (joint angle 0), interpolation
   poses are reset, and the segments' wheel variables keep their last values for that step (no spin from the jump).
 
-## Tests (`crates/opts-bevy/tests/articulation.rs`)
+## Tests (`crates/opts-bevy/tests/articulation/`)
 `spawn_displacement_of_the_leader_does_not_jackknife_the_segment` (alpha/beta/gamma < 0.01 after 10 steps) and
 `a_leader_jump_does_not_spin_the_segment_wheels` (rpm never above 1.5x plausible, alpha < 5 after a 3.6 m jump).
 Both failed before the fix (alpha 38.2 and 28.3 degrees).

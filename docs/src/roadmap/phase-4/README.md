@@ -46,7 +46,7 @@ Milestones still in progress, approved, or planned.
 - [M-0141 — Vehicle Controls and Systems: the Driver's Workplace Works](M-0141.md) — 🟡 In progress (requested 2026-10-20; electrics, engine start, lights, doors, heating, dashboard controls; no earlier milestone owned it)
 - [M-0102 — Sound Events and Force Feedback](M-0102.md) — 🟡 First slice 2026-10-20 (the player vehicle's loops and one-shots from its sound configuration; announcements, mixer inputs, force feedback open)
 - [M-0103 — AI Scripts Near the Player](M-0103.md) — 🟡 Started (near-vehicle scripts wired 2026-11-26 for 14 listed buses within 150 m, as a cap on car following; the kinematic model is a census check; gate tests, scheduled listed vehicles, inert .ovh entries and in-game criteria open)
-- [M-0105 — Course Geometry and Path Recognition](M-0105.md) — 📝 Proposed (2026-10-14) - research only, needs approval
+- [M-0105 — Course Geometry and Path Recognition](M-0105.md) — 🟡 Approved 2026-11-26, partly written
 - [M-0053 — Articulated Vehicle Completion](M-0053.md) — 🟡 In progress (critical review 2026-10-11 F-002, F-003; scope revised 2026-10-14 from the [design](../../architecture/articulation-physics.md))
 
 ## Checklist

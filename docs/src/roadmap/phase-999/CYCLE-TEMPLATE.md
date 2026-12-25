@@ -30,7 +30,7 @@ Output of `python3 scripts/structure_audit.py report` committed as `docs/src/met
 | 5 crate level | ADRs only unless approved | - | - | separate |
 
 ## ✅ Acceptance Criteria
-1. Files over 500 lines of code: <before> -> <after>, each remaining one recorded in `docs/dev/structure-known.txt` with a reason.
+1. Files over 150 lines of code: <before> -> <after>, each remaining one recorded in `docs/dev/structure-known.txt` with a reason.
 2. All tests and goldens pass on every commit; no test edited to pass.
 3. Public-API diff: zero removed items (moved items re-exported).
 4. The ratchet (`structure_audit.py check`) is not worse than after the previous cycle.
@@ -39,7 +39,7 @@ Output of `python3 scripts/structure_audit.py report` committed as `docs/src/met
 ## 📈 After
 | Metric | Before | After |
 | :--- | ---: | ---: |
-| Files over 500 lines | | |
+| Files over 150 lines | | |
 | Files over 800 lines | | |
 | Functions over 80 lines | | |
 | Modules with a single file | | |

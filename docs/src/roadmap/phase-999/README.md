@@ -52,7 +52,7 @@ The ten largest by total lines: `opts-traffic/src/agent.rs` 2,164 · `opts-game/
 ## Ordering notes
 
 * The audit tool comes first because a cycle without numbers cannot show that it improved anything.
-* Batches run one per session, each merged on its own after the gates pass; a refactoring that cannot be made clean is reverted and recorded (a file over 500 lines with one coherent concern beats two files with tangled ones).
+* Batches run one per session, each merged on its own after the gates pass; a refactoring that cannot be made clean is reverted and recorded (a file over 150 lines with one coherent concern beats two files with tangled ones).
 * Crate-level changes (M-0129) are the nuclear option: ADR first, approval, a separate session.
 * Do **not** refactor while implementing a feature: a bug found on the way is noted on the BOARD, not fixed here.
 

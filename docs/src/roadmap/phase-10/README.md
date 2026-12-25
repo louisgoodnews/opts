@@ -14,7 +14,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 - [M-0106 — Train Formation Editor v1](M-0106.md) — ✅ Implemented 2026-10-15 on `feat/train-formation-editor`; merge awaiting approval
 - [M-0138 — BRT C2 Full Fix (mesh completeness and accuracy)](M-0138.md) — 📝 Requested by the project lead 2026-10-20, 🔴 high
 - [M-0090 — Content Fidelity Pass: Pedestrians, Traffic Cars, Parked Cars, Hamburg, Wuppertal](M-0090.md) — 🟡 In progress since 2026-10-18, 🔴 high (R-34 … R-42)
-- [M-0067 — Water Rendering (`.water` Tiles)](M-0067.md) — 📝 Planned, 🔴 high (R-02)
+- [M-0067 — Water Rendering (`.water` Tiles)](M-0067.md) — 🟡 In progress (Q-M07, Q-M08 open), 🔴 high (R-02)
 - [M-0068 — Session Vehicles: Map-Only Start, Switching and Despawn](M-0068.md) — ✅ Implemented 2026-10-13, 🔴 high (R-03, R-04)
 - [M-0069 — Session Save and Restore](M-0069.md) — ✅ Done 2026-10-13, 🔴 high (R-05)
 - [M-0073 — Vehicle Dynamics: Individual Mass, Axles, Suspension and Brakes](M-0073.md) — 🟢 Complete 2026-10-18, 🔴 high (R-11)

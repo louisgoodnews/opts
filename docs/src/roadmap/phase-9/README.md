@@ -37,7 +37,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 ## Milestones
 
 - [M-0061 — UI Foundations](M-0061.md) — 🟡 In progress: **part A done** (theme foundations: dark default, modes, typography, scale, density, accents with contrast guard, one theme everywhere); part B open (states, focus, action layer, UI ids)
-- [M-0062 — App Shell and Flow](M-0062.md) — ⏳ Planned (shell, Home, Plan a drive, loading, pause)
+- [M-0062 — App Shell and Flow](M-0062.md) — 🟡 In progress (acceptance open) (shell, Home, Plan a drive, loading, pause)
 - [M-0063 — Settings System](M-0063.md) — 🟡 Started (registry, generic page, real settings and `settings.*` done; rebinding, audio, view distance, time scale shown as not available yet)
 - [M-0064 — HUD and In-Game UI](M-0064.md) — 🟡 Started (HUD registry, profiles, slots, alerts, developer panel done; Pause → Vehicle open)
 - [M-0070 — Start Time Defaults from the Map](M-0070.md) — 🟢 Complete 2026-10-18 (R-07)

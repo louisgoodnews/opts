@@ -184,7 +184,7 @@ i += 1;
 // ✅ Good: explains a non-obvious decision.
 // OMSI stores pathpoint indices per-segment, so index 0
 // in the trailer is distinct from index 0 in the main
-// segment. See `docs/src/formats/text/paths_cfg.md`.
+// segment. See `docs/src/formats/text/vehicles/paths_cfg.md`.
 let global_idx = (segment_idx, local_idx);
 ```
 
@@ -792,7 +792,7 @@ texture cache (M-0088, field report R-31). The frame budget is 1 ms per UI syste
   never recompute per frame or per page build.
 - **Tests:** give the page a slow fake provider and assert that every frame stays far below
   the provider's delay (`settings_screen::tests`, "the content page builds within a frame…").
-- **Enforced by `crates/opts-game/tests/no_blocking_ui.rs`:** it scans the UI modules for
+- **Enforced by `crates/opts-game/tests/no_blocking_ui/`:** it scans the UI modules for
   `std::fs`, `read_dir`, `.exists()`, `Connection::open`, `kind_counts`, `image::open`,
   `known_omsi_root` and the other blocking calls. A new hit fails the test unless it is
   added to the `ALLOWED` table with the reason it is fine (it runs on a worker, at startup

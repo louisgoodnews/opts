@@ -6,7 +6,7 @@
 
 **Decisions taken:** F1 = reporting (camera modes on 1–5, previous = 0); backdrop click does nothing; clipboard via `arboard`; `ReportContext` filled by `opts-game`; DejaVu Sans as default font and Material Icons for pictograms (`opts_gui::fonts`, `opts_gui::icons`); success toast after saving.
 
-**Deviation:** input gating is applied per system with `.run_if(not_modal_active)` exactly as designed, and guarded by `crates/opts-game/tests/input_gating_audit.rs` (new input-reading files must be reviewed).
+**Deviation:** input gating is applied per system with `.run_if(not_modal_active)` exactly as designed, and guarded by `crates/opts-game/tests/input_gating_audit/` (new input-reading files must be reviewed).
 
 F1 anywhere in the application captures the primary window, opens a modal with the screenshot and a multiline text field, and on **Report** writes `{datetime}.png` and `{datetime}.report` to the reports directory. The simulation is paused while the modal is open.
 
