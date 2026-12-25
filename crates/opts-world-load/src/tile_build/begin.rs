@@ -65,6 +65,7 @@ pub(crate) fn begin(
             origin,
             root,
             children: Vec::new(),
+            charged: 0,
             terrain: None,
             terrain_input: None,
             next_neighbour: 0,

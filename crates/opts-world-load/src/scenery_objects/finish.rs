@@ -74,6 +74,7 @@ impl WorldLoadJob {
             }
             Some(scripts)
         });
+        self.parts_spawned += mesh_parts.iter().map(Vec::len).sum::<usize>();
         let mut input = SceneryObjectInput {
             sco,
             mesh_parts,

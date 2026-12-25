@@ -28,6 +28,7 @@ pub(super) fn new_job(
         tile_mode: opts_tile_loading::TileMode::default(),
         missing_tiles: HashSet::new(),
         building: None,
+        parts_spawned: 0,
         stream_budget: opts_tile_loading::DEFAULT_STREAM_BUDGET,
         stream_mode: Default::default(),
         stream_focus: None,

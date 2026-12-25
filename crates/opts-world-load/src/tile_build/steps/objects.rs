@@ -48,6 +48,7 @@ pub(in super::super) fn objects_step(
             ),
         );
         b.next_object += 1;
+        b.charge_spawned(job, budget);
     }
     true
 }

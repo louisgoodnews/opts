@@ -39,7 +39,7 @@ The earlier "choppy tram" was therefore not the interpolation (exact, see [smoot
 
 ## Next steps
 
-* Spread tile spawning over frames (spawn the tile root first, objects in batches of ≈ 500 entities) and despawn old tiles in batches.
+* Spread tile spawning over frames and despawn old tiles in batches. A per-frame cap of 500 entities is in (ISS-157, [hybrid streaming](hybrid-streaming.md)); it does not split a single object or build step, and its effect is not measured yet.
 * Fewer entities: merge the static meshes of a vehicle part with the same material (the NF6D cars carry ≈ 1,500 mesh children each; every moving root propagates all of them).
 * Visibility ranges for small scenery (signs, lamps, bushes) beyond 150 m; shadow casters only within 80 m.
 * The same layer can time any Bevy build; keep a before/after table here when one of these lands.

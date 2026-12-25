@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::load_job::LoadAssetsParams;
+use opts_stream_budget::TILE_SPAWN_ENTITY_CAP;
 
 mod bevy_impls;
 mod hybrid;
@@ -162,7 +163,8 @@ pub fn stream_world_tiles(
         let (mut budget, max_tiles) = if job.stream_budget.is_zero() {
             (FrameBudget::new(std::time::Duration::MAX), 1)
         } else {
-            (FrameBudget::new(job.stream_budget), usize::MAX)
+            let budget = FrameBudget::new(job.stream_budget);
+            (budget.with_entity_cap(TILE_SPAWN_ENTITY_CAP), usize::MAX)
         };
         advance_tile_loading(
             (&mut job, &mut stats, &mut commands),

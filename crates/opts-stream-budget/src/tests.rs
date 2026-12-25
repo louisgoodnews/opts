@@ -18,6 +18,19 @@ fn budget_allows_many_cheap_items() {
 }
 
 #[test]
+fn budget_stops_at_the_entity_cap_and_still_allows_a_first_item() {
+    let mut b = FrameBudget::new(Duration::from_secs(60)).with_entity_cap(3);
+    assert!(b.allow());
+    b.charge(2);
+    assert!(b.allow());
+    b.charge(1);
+    assert!(!b.allow(), "the cap is reached");
+    let mut full = FrameBudget::new(Duration::from_secs(60)).with_entity_cap(0);
+    assert!(full.allow());
+    assert!(!full.allow());
+}
+
+#[test]
 fn heading_breaks_ties_between_equal_distances() {
     // camera at the centre of tile (0,0), heading east
     let cam = (0.5, 0.5);
