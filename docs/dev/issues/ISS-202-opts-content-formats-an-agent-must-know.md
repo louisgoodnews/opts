@@ -1,0 +1,27 @@
+# ISS-202: Research: OPTS content formats an agent must know
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | open: proposed 2026-12-25 |
+| **Area** | agent tooling, Blender, content authoring (no code yet) |
+| **Kind** | research |
+
+## Summary
+
+Decide what an agent must know about each content type (scenery objects, vehicles, interiors, the `.o3d` and `.sco` formats) to produce valid content, and what the SDK must say about each. Use the docs in `docs/src/formats/` and the reader code only.
+
+## Acceptance criteria
+
+- A report lists per content type the facts an agent needs, with a pointer to the doc or code.
+- Gaps in the docs are named as issues, not guessed.
+- Clean-room constraints are stated for each format.
+
+## Research (2026-12-25)
+
+Report: [R-202](../research/blender-toolkit/202-opts-content-formats.md).
+
+## Clean-room note
+
+Findings about OMSI content come from the docs in `docs/src/formats/`, the reader code, and the project's own corpus notes only. No OMSI binary, string dump or asset is used (ADR-0002).

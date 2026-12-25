@@ -194,6 +194,7 @@ _2026-12-14: nothing is blocked. Earlier "see Blocked" mentions (M-0115, M-0124)
 
 _Work that is planned but not yet ready — dependencies unmet, scope unclear, or lower priority than Ready items._
 
+- [ ] 🟡 **Blender agent toolkit for OPTS content: research and strategy** (M-0201, phase 21; [ISS-200](issues/ISS-200-blender-agent-toolkit-epic.md)) — owner request 2026-12-25: an AI agent creates scenery, vehicles and interiors in Blender with an SDK and the local CI as the check. Six research stories (ISS-201 to ISS-206) and reports in [docs/dev/research/blender-toolkit/](research/blender-toolkit/). No code until the owner accepts the strategy.
 - [~] 🟡 **Modular local CI: `scripts/local-ci.sh` runs the modules in `scripts/ci/checks/`** (no milestone; continues the closed CI work) — owner request 2026-12-23, `agent/local-ci`: runner, modules, logs, `scripts/test_local_ci.py`, rules in CLAUDE.md and CONTRIBUTING.md. Full run on `198ca05e` passed. Extended on `agent/local-ci-any-os`: Python runner for Linux, macOS and Windows, `--os` checks the workspace for other systems. Remaining: a green run of the `local-ci` job on Windows and macOS.
 
 - [ ] 🟡 **Desk research of 2026-12-23: act on 14 notes covering 38 issues** (no milestone) — each issue has a "Research (2026-12-23)" section that links its note `docs/dev/research/iss*-2026-12-23.md`. Research only: no build, test or game run. Remaining: owner decisions on the proposals, and the stale lines each note lists under "Follow-ups for other files"; not Ready.

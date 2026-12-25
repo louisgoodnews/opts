@@ -33,6 +33,7 @@
 | 🧪 **Phase 18** — Feature research backlog (proposed 2026-11-22) | record the owner's decisions on the OMSI 2 and LOTUS feature research; one proposed milestone for each item placed in scope (ABS and ASR, TrackIR, career, driver's desk, component swaps, stop-dependent fares, collision response, scenario editor scoring, roaming emergency vehicles, Help and Settings alignment (QoL)) | 📝 proposed 2026-11-22 (M-0165 to M-0174); M-0170 (stop-dependent fares) in progress since 2026-12-02 (first slice `bf4401a4`); the other nine are not approved to start | [`phase-18/`](phase-18/README.md) |
 | 🧱 **Phase 19** — Template Alignment (standard crates) | the three standard crates of the template as `opts-cli`, `opts-logging` and `opts-debugging`, with the template's acceptance rules (ISS-152) | 📝 proposed 2026-12-09; D1 to D3 decided 2026-12-09 (extend `opts-cli` and `opts-logging`; `opts-debugger` kept, `opts-debugging` created); D4 open | [`phase-19/`](phase-19/README.md) |
 | ⚡ **Phase 20** — Performance and machine utilisation | measurement trustworthiness, traffic tick, tile spawn budget, mirror cost, static merging, coordinator, ground composition, allocation, zero-copy reads, derived data; research and ADR-gated crates (audit `docs/dev/audits/perf-paradigms-2026-12-11.md`) | 🟡 in progress — proposed 2026-12-11; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189); M-0185 done 2026-12-13 (`5cddc00a`), M-0183 and M-0184 in progress, M-0186 to M-0200 proposed | [`phase-20/`](phase-20/README.md) |
+| 🧰 **Phase 21** — Content authoring tooling | an AI agent creates OPTS content in Blender with an SDK and the local CI as its check; research and strategy first (M-0201, ISS-200) | 📝 proposed 2026-12-25; research stories ISS-201 to ISS-206 not started |
 | ♾️ **Phase 999** — Refactoring Taskforce (continuous) | a structural cleanup without behaviour change at the end of every development cycle and before every versioned release | ♾️ continuous; set-up and cycle 1 done 2026-10-19 (63 → 0 files over 500 lines of code, still 0 on 2026-10-25); cycle 2 not started | [`phase-999/`](phase-999/README.md) |
 
 Each phase folder holds a README with that phase's checklist (mirrored from the sections below, which are canonical) and its milestone files.
@@ -615,6 +616,11 @@ Note: **🎓 Tutorials & Examples**
   - ADRs to be written when their milestone starts: 0065 to 0069 (new crates), 0070 (determinism), 0071 (`unsafe`); see the phase page.
 
 ---
+
+## 🧰 Phase 21: Content authoring tooling
+*Goal: let an AI agent create OPTS content (scenery objects, vehicles, interiors) in Blender, with the project documentation as its SDK and the local CI as the check. Status: proposed 2026-12-25; research first.*
+
+- [ ] **🧰 Blender agent toolkit: research and strategy** — [M-0201](phase-21/M-0201.md) — 📝 proposed 2026-12-25 ([ISS-200](../../dev/issues/ISS-200-blender-agent-toolkit-epic.md)); reports in [docs/dev/research/blender-toolkit/](../../dev/research/blender-toolkit)
 
 ## ♾️ Phase 999: Refactoring Taskforce (continuous)
 *Goal: keep the code navigable by running a structural cleanup (no behaviour change) at the end of every development cycle, before each versioned public release; the phase never closes. Baseline 2026-10-19: 846 `.rs` files, 87 over 500 total lines, 19 over 1,000 ([Phase 999 README](phase-999/README.md)).*

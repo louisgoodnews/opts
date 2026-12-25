@@ -1,0 +1,27 @@
+# ISS-204: Research: SDK packaging, agent context and safety
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | open: proposed 2026-12-25 |
+| **Area** | agent tooling, Blender, content authoring (no code yet) |
+| **Kind** | research |
+
+## Summary
+
+Decide how the SDK is packaged for an agent: the documentation bundle, the tool API, prompt and context size, sandboxing of Blender runs, determinism, and the licensing of any shipped asset or library.
+
+## Acceptance criteria
+
+- A report defines the SDK contents and the size budget of its context.
+- A safety model covers file access, network and subprocess use.
+- Licensing of every bundled dependency is checked and named.
+
+## Research (2026-12-25)
+
+Report: [R-204](../research/blender-toolkit/204-sdk-packaging-and-safety.md).
+
+## Clean-room note
+
+Findings about OMSI content come from the docs in `docs/src/formats/`, the reader code, and the project's own corpus notes only. No OMSI binary, string dump or asset is used (ADR-0002).
