@@ -37,3 +37,7 @@ the home of this reader.
 - [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: none (no crate depends on
   `opts-omsi-html`; its row and node now say the reader exists).
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+Review note: [review-116-2026-12-24.md](../research/review-116-2026-12-24.md). Verdict: needs fixes first.

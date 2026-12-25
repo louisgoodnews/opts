@@ -43,3 +43,7 @@ the home of this reader.
 ## Research (2026-12-24)
 
 [Research note](../research/iss118-2026-12-24.md). The reader and its tests exist (`e131497a`; 14 test attributes, not run). The crate-graph diagram and table still call the crate a placeholder or planned, and the file count differs (5 vs 7).
+
+## Review (2026-12-24)
+
+Review note: [review-118-2026-12-24.md](../research/review-118-2026-12-24.md). Verdict: needs fixes first.

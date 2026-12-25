@@ -34,3 +34,7 @@ the home of this reader.
 - [x] The spec page's status line and parser metadata match the code (`opts_omsi_kyb::parse`).
 - [x] `docs/src/architecture/crate-graph.md` shows the crate and its one dependency (`opts-omsi-scan`); no consumers exist yet.
 - [x] `python3 scripts/structure_audit.py check` exits 0.
+
+## Review (2026-12-24)
+
+Review note: [review-117-2026-12-24.md](../research/review-117-2026-12-24.md). Verdict: needs fixes first.
