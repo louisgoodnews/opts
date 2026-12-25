@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | open: owner decided 2026-12-11: accept a delayed mirror picture, with a visual check; no reprojection code yet; recorded in `docs/src/roadmap/phase-20/M-0187.md` |
+| **Status** | in progress: owner decided 2026-12-11: accept a delayed mirror picture, with a visual check; no reprojection code yet; slower refresh in code (`8e925e37`), visual check open ([reconciliation](../research/iss180-189-reconciliation-2026-12-25.md)); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 10; §5 N7 |
 
 ## Summary
