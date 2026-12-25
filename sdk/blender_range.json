@@ -1,0 +1,5 @@
+{
+  "comment": "Supported Blender versions: min inclusive, max_exclusive exclusive. Deliberately wide first guess, to be confirmed against real Blender installs (ISS-207, decision D3).",
+  "min": "3.6.0",
+  "max_exclusive": "6.0.0"
+}
