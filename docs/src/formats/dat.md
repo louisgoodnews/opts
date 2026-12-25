@@ -31,7 +31,7 @@ Four columns on every one of the 5,079 rows (observed: 5,079 rows with exactly f
 
 Class letters observed (row counts): K 1,268 · B 1,056 · A 990 · G 710 · F 669 · M 335 · O 37 · C 9 · S 3 · N 1 · W 1. The earlier draft listed eight classes; `N`, `S` and `W` were missing.
 
-Decimal places: column 1 has two on 4,554 rows and one on 464; column 2 has two on 4,550 and one on 484; column 3 has nine on 4,547 rows. The reader accepts any count of decimals.
+Decimal places: column 1 has two on 4,554 rows and one on 464; column 2 has two on 4,550 and one on 484; column 3 has nine on 4,547 rows. The decimal counts of the remaining rows (61 in column 1, 45 in column 2, 532 in column 3) were not recorded. The reader accepts any count of decimals.
 
 The column 1 and 2 reading is consistent with the coordinates of a few bright stars the author knows from astronomy. That identification is not documentation in the file ❓.
 
@@ -44,7 +44,7 @@ The column 1 and 2 reading is consistent with the coordinates of a few bright st
 | Columns | Exactly four tab-separated fields, else `ColumnCount` with the line number. |
 | Numbers | Optional `-`, digits, at most one `.`. No `+`, exponent, `NaN` or `inf`. |
 | Class | Exactly one uppercase ASCII letter. |
-| Empty file | `Empty`. |
+| Empty file | A zero-byte file is `Empty`. A file holding only a line end is `ColumnCount` (line 1, found 1). |
 
 Error values carry line, column and byte offset only, never file content (ADR-0002).
 
@@ -81,9 +81,9 @@ Sizes total 494.1 KiB for the five files (inventory, report 01). None of the fou
 
 ## 🧪 Test Coverage (Reader)
 
-Synthetic fixtures only: a valid CRLF table; an LF table without a final line break; a truncated last row (`ColumnCount`); every prefix of the fixture (no panic); a UTF-16 byte-order-mark file (`NotText` at offset 0); a binary file (`NotText`); non-numeric and non-plain numbers (`BadNumber`); bad class letters (`BadClass`); and an empty file (`Empty`).
+Synthetic fixtures only: a valid CRLF table; an LF table without a final line break; a truncated last row (`ColumnCount`); every prefix of the fixture (no panic); a UTF-16 byte-order-mark file (`NotText` at offset 0); a binary file (`NotText`); non-numeric and non-plain numbers (`BadNumber`); bad class letters (`BadClass`); a zero-byte file (`Empty`); and a CRLF-only file (`ColumnCount`).
 
-**Truncation limit:** the file has no row count or trailer. A cut at a line boundary parses as a shorter catalogue and is not detected. A cut inside a row is detected only when the row no longer has four fields; a cut inside the last number parses as a shorter number.
+**Truncation limit:** the file has no row count or trailer. A cut at a line boundary parses as a shorter catalogue and is not detected. A cut inside a row is detected when the row is left with fewer than four fields (`ColumnCount`) or, just after the third tab, with an empty class (`BadClass`). A cut inside one of the three numbers therefore never parses.
 
 ## ❓ Open Questions
 

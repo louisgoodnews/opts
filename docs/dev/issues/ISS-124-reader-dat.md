@@ -5,11 +5,11 @@
 | **Issue** | ISS-124 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | done: reader `c6c46db0` (`feat(opts-omsi-dat, ISS-124)`) and spec commit `fd7d27c9` (`docs(formats, ISS-124)`) are in `integration`; the spec stays 🟡 Draft Review 2026-12-24 found spec errors, but its notes and fixes were lost before merge and are not on master; re-review needed. |
+| **Status** | done: reader `c6c46db0` (`feat(opts-omsi-dat, ISS-124)`) and spec commit `fd7d27c9` (`docs(formats, ISS-124)`) are in `integration`; the spec stays 🟡 Draft. in progress: spec fixes applied except the decimal-place remainder, which needs the install. |
 
 ## Problem
 
-The `.dat` files (1 in the installation, per the 2026-11-27 inventory) have a spec page,
+The `.dat` files (5 in the installation on 2026-11-30, of which only `helper/stars.dat` is OMSI's own; the 2026-11-27 inventory listed that one) have a spec page,
 `docs/src/formats/dat.md`, but no code reads them. Status: stub page; no reader.
 
 ## Goal
@@ -41,3 +41,5 @@ Commits: reader `c6c46db0`; spec and tracking `docs(formats, ISS-124): record th
 ## Review (2026-12-24)
 
 [Review note](../research/review-124-2026-12-24.md): needs fixes first.
+
+Review fixes 1, 3 and 4 applied on 2026-12-25. Fix 2 is partial: the spec now says the decimal counts of the remaining rows were not recorded; stating them needs `helper/stars.dat`.
