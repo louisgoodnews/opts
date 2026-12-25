@@ -11,7 +11,7 @@
 
 ## Summary
 
-Pin the Blender CLI (version, SHA-256) and record the verified flags. This is one step of the first vertical slice (one static bench) in the strategy report. It does not start until its dependency is decided or done.
+Detect the installed Blender version, check it against a supported range, and record it (decision D3: OPTS is not bound to one Blender version). This is one step of the first vertical slice (one static bench) in the strategy report. It does not start until its dependency is decided or done.
 
 ## Depends on
 
@@ -19,7 +19,7 @@ Pin the Blender CLI (version, SHA-256) and record the verified flags. This is on
 
 ## Acceptance criteria
 
-- The pinned binarys version matches the manifest on Linux; each flag the scripts use is recorded with its manual page.
+- The version is read from the installed binary and written to the manifest; the supported range is a committed data file; each flag the scripts use is recorded with its manual page (open: flags not yet recorded).
 - The module or tool follows the rules in `CLAUDE.md` (agent worktree, one build at a time, no attribution in commits or PRs).
 
 ## Clean-room note
