@@ -1,0 +1,26 @@
+# ISS-223: Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
+| **Status** | open: owner accepted the strategy 2026-12-25; depends on ISS-222 |
+| **Area** | scripting language, runtime, editor |
+| **Strategy item** | T4 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
+
+## Summary
+
+Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted. Decisions D1 to D8 of the strategy are accepted (2026-12-25).
+
+## Depends on
+
+- ISS-222
+
+## Acceptance criteria
+
+- Acceptance A5 passes.
+- Follows `CLAUDE.md`: agent worktree, every cargo call under `flock /home/user/opts-build.lock`, no attribution in commits.
+
+## Clean-room note
+
+The language is OPTS's own. No OMSI script syntax or text is used (ADR-0002).

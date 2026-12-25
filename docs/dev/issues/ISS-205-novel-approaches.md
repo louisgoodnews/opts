@@ -1,0 +1,27 @@
+# ISS-205: Research: novel approaches
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | open: proposed 2026-12-25 |
+| **Area** | agent tooling, Blender, content authoring (no code yet) |
+| **Kind** | research |
+
+## Summary
+
+Survey new ways to build OPTS content with agents: procedural and parametric kits, measured-dimension templates from the corpus, image or text to 3D with human review, agent-in-the-loop checks, and checks against the game engine.
+
+## Acceptance criteria
+
+- A report proposes at least five approaches, each with its risk and its cheapest test.
+- Each approach states which clean-room constraint it touches.
+- Approaches are ranked by value against effort, with the ranking reasoned.
+
+## Research (2026-12-25)
+
+Report: [R-205](../research/blender-toolkit/205-novel-approaches.md).
+
+## Clean-room note
+
+Findings about OMSI content come from the docs in `docs/src/formats/`, the reader code, and the project's own corpus notes only. No OMSI binary, string dump or asset is used (ADR-0002).

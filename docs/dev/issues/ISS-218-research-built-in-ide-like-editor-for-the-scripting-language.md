@@ -1,0 +1,19 @@
+# ISS-218: Research: built-in IDE-like editor for the scripting language
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
+| **Status** | open: proposed 2026-12-25 |
+| **Area** | scripting language, runtime, editor (no code yet) |
+| **Kind** | research |
+
+## Summary
+
+Decide the editor: how it is built into OPTS (native widgets in opts-gui or an embedded web view), the features an IDE needs for a new language (syntax highlighting, diagnostics, completion, go-to-definition, run and inspect in the game), and the cost of each.
+
+## Acceptance criteria
+
+- A report compares at least three editor approaches with cost and risk.
+- The minimum feature set for the first release is listed, and the rest is deferred with reasons.
+- The editor's use of the game (run a script, see its output) is specified.

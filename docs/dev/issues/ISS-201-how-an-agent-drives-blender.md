@@ -1,0 +1,27 @@
+# ISS-201: Research: how an agent drives Blender
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | open: proposed 2026-12-25 |
+| **Area** | agent tooling, Blender, content authoring (no code yet) |
+| **Kind** | research |
+
+## Summary
+
+Find the ways an agent can drive Blender: the `bpy` Python API run headless, an add-on that opens a socket, MCP servers for Blender, and the Blender CLI. Compare control, safety, reproducibility and what each costs to maintain.
+
+## Acceptance criteria
+
+- A report compares at least four control surfaces with a recommendation.
+- Each surface states its safety model (who can run what).
+- Headless operation on Linux and Windows is checked or marked unverified.
+
+## Research (2026-12-25)
+
+Report: [R-201](../research/blender-toolkit/201-blender-control-surfaces.md).
+
+## Clean-room note
+
+Findings about OMSI content come from the docs in `docs/src/formats/`, the reader code, and the project's own corpus notes only. No OMSI binary, string dump or asset is used (ADR-0002).
