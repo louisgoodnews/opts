@@ -5,7 +5,7 @@
 | **Issue** | ISS-123 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done in `fed7bf18` (stage 2): parses both extensions, 6 of 6 installed files parse; spec page at 🟡 draft (stage 3, commit f47eeda0); all in `integration` Review 2026-12-24 found spec errors, but its notes and fixes were lost before merge and are not on master; re-review needed. |
+| **Status** | reader done in `fed7bf18` (stage 2): parses both extensions, 6 of 6 installed files parse; spec page at 🟡 draft (stage 3, commit f47eeda0); all in `integration`. in progress: spec fixes applied, awaiting human review. |
 
 ## Problem
 
@@ -39,3 +39,5 @@ the home of this reader.
 ## Review (2026-12-24)
 
 [Review note](../research/review-123-2026-12-24.md): needs fixes first.
+
+Spec fix 1 of the review applied on 2026-12-25. Fix 2 (the crate graph calling the crate a placeholder) was already made on `master`.
