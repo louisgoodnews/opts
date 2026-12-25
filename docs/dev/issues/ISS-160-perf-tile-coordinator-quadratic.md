@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0188](../../src/roadmap/phase-20/M-0188.md) (phase 20) |
-| **Status** | open: approved 2026-12-11 by the owner; not started, no implementation commit; `is_known` still scans the queue (`map_stream/coordinator.rs`); desk research 2026-12-23, see Research below |
+| **Status** | open: indexed coordinator lookup on `agent/wave-160` (test `crates/opts-bevy/tests/coordinator_lookup.rs`); in-flight limit from the core count and load timings not done; desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 6; §7.2 item 3 |
 
 ## Summary
