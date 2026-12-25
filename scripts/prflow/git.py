@@ -75,16 +75,22 @@ def remote_head(cwd: pathlib.Path, branch: str, remote: str = "origin") -> str |
     return out.split()[0] if out else None
 
 
-_SLUG = re.compile(r"[:/]([^/:]+)/([^/:]+?)(?:\.git)?/?$")
+_SLUG = re.compile(r"[:/\\]([^/:\\]+)[/\\]([^/:\\]+?)(?:\.git)?[/\\]?$")
+
+
+def slug_from_url(url: str) -> tuple[str, str] | None:
+    """(owner, repo) from a remote URL: https, ssh, or a local path with either separator (a
+    Windows path such as C:\\repos\\owner\\repo.git uses backslashes)."""
+    match = _SLUG.search(url.strip())
+    return (match.group(1), match.group(2)) if match else None
 
 
 def remote_slug(cwd: pathlib.Path, remote: str = "origin") -> tuple[str, str]:
-    """(owner, repo) from the remote URL, for https and ssh URLs."""
     url = run(["remote", "get-url", remote], cwd)
-    match = _SLUG.search(url)
-    if not match:
+    slug = slug_from_url(url)
+    if slug is None:
         raise GitError(f"cannot read owner and repo from remote {remote!r}: {url}")
-    return match.group(1), match.group(2)
+    return slug
 
 
 def commit_messages(cwd: pathlib.Path, base: str, head: str) -> list[str]:

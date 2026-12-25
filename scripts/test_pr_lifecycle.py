@@ -253,6 +253,25 @@ class GitHubAdapterTests(unittest.TestCase):
             GitHub("o", "r", runner=runner).get_pr(1)
 
 
+class RemoteSlugTests(unittest.TestCase):
+    def test_owner_and_repo_from_every_remote_form(self):
+        cases = {
+            "https://github.com/louisgoodnews/opts.git": ("louisgoodnews", "opts"),
+            "git@github.com:louisgoodnews/opts.git": ("louisgoodnews", "opts"),
+            "/srv/git/owner/repo.git": ("owner", "repo"),
+            "C:/repos/owner/repo.git": ("owner", "repo"),
+            # Windows paths use backslashes; this is the form that failed on windows-latest.
+            "C:\\repos\\owner\\repo.git": ("owner", "repo"),
+            "C:\\Users\\runneradmin\\.local\\share\\opts\\origin.git": ("opts", "origin"),
+        }
+        for url, expected in cases.items():
+            with self.subTest(url=url):
+                self.assertEqual(git.slug_from_url(url), expected)
+
+    def test_a_url_without_two_segments_has_no_slug(self):
+        self.assertIsNone(git.slug_from_url("origin"))
+
+
 class LockTests(unittest.TestCase):
     def test_build_lock_is_taken_and_released_and_the_file_is_kept(self):
         from prflow.lock import build_lock
@@ -366,7 +385,7 @@ class LifecycleTests(RepoTestCase):
         with redirect_stderr(err):
             code = cli.main(["--path", str(self.repo), "--branch", "main", "open",
                              "--title", "t", "--body-file", str(self.repo / "a.txt")])
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 1, f"expected a refusal, stderr was: {err.getvalue()!r}")
         self.assertIn("agent/", err.getvalue())
 
 
