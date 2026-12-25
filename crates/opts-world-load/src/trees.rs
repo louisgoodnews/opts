@@ -76,7 +76,7 @@ pub(super) fn spawn_tree(
         .material(materials, tree_billboard_material(handle));
     let transform = Transform::from_translation(omsi_to_bevy_pos(world))
         .with_rotation(omsi_euler_to_bevy_quat(-obj.heading_deg, 0.0, 0.0));
-    // Not baked into a tile's merged mesh (`OPTS_INSTANCING=merge`) since trees move in the wind
+    // Not baked into a tile's merged mesh (static merging) since trees move in the wind
     // (M-0144): each billboard stays its own entity.
     let id = commands
         .spawn((

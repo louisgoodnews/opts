@@ -5,6 +5,7 @@
 | **Status** | 🟡 Research done, prototype on branch `research/mesh-instancing` (not merged) |
 | **Date** | 2026-10-13 |
 | **Milestone** | [M-0082](../roadmap/phase-5/M-0082.md) (field report R-23) |
+| **Since** | Static merging is a user setting, `graphics.static_merging`, off by default (ISS-183) |
 | **Code** | `opts-bevy` `instancing.rs` (`OPTS_INSTANCING`, `AssetPool`, `StaticMerger`), `render_stats.rs` (`render.stats`), `model.rs`; example `instancing_inventory`; `scripts/instancing-bench.sh` |
 | **Related** | [Performance profiling](performance-profiling.md), [Scenery runtime](scenery-runtime.md), [Visual A/B](visual-ab.md), [Bevy 0.20 and DLSS](bevy-0-20-dlss.md) |
 

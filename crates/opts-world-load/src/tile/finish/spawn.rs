@@ -6,7 +6,7 @@ use super::super::*;
 use super::super::meshes::spawn_vehicle_model;
 use opts_model::SceneryRecord;
 
-/// Bakes static scenery into the per-tile merged meshes (`OPTS_INSTANCING=merge`); returns whether
+/// Bakes static scenery into the per-tile merged meshes (when merging is on); returns whether
 /// the object was merged.
 fn merge_static(
     (job, stats): (&mut WorldLoadJob, &mut WorldStats),
@@ -18,7 +18,7 @@ fn merge_static(
     ),
     transform: &Transform,
 ) -> bool {
-    if !(opts_bevy::instancing::merge()
+    if !(job.cache.merger.active()
         && WorldLoadJob::is_flat_static(sco, mesh_parts, template)
         && job.scenery.dev_look.is_idle()
         && mesh_parts.iter().flatten().all(|p| {

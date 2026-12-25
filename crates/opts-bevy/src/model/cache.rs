@@ -56,7 +56,7 @@ pub struct ContentCache {
     pub(crate) bases: HashMap<PathBuf, Option<std::sync::Arc<BaseSurfaceRecord>>>,
     /// Shared handles by content (`OPTS_INSTANCING=dedupe`, see [`crate::instancing`]).
     pub pool: crate::instancing::AssetPool,
-    /// Static parts of the tile being loaded (`OPTS_INSTANCING=merge`).
+    /// Static parts of the tile being loaded (when merging, see [`ContentCache::set_static_merging`]).
     pub merger: crate::instancing::StaticMerger,
     pub(crate) protected: std::collections::HashSet<PathBuf>,
     /// Repaint: texture file name (lower case) → replacement file, applied to the meshes loaded
@@ -73,6 +73,14 @@ pub struct ContentCache {
     pub vehicle_part: bool,
     /// Loading statistics.
     pub stats: ContentStats,
+}
+
+impl ContentCache {
+    /// Turns static merging (and the handle sharing it needs) on or off for what loads next.
+    pub fn set_static_merging(&mut self, on: bool) {
+        self.pool.set_sharing(on);
+        self.merger.set_enabled(on);
+    }
 }
 
 /// Borrowed view tying an installation, caches and Bevy asset stores together.

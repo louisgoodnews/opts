@@ -17,6 +17,7 @@ pub(super) fn graphics() -> Vec<D> {
         distances(),
         shadows(),
         detail(),
+        vec![crate::settings_registry::static_merging::descriptor()],
         world(),
         weather_strength(),
         audio_controls::audio(),

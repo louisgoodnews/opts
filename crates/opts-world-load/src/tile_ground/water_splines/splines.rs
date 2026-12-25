@@ -102,8 +102,8 @@ pub(crate) fn spawn_splines(
                 &tex_dirs,
             );
             stats.scene_vertices += mesh.count_vertices();
-            // `OPTS_INSTANCING=merge`: the ribbon (already in world space) joins the merged mesh.
-            if opts_bevy::instancing::merge()
+            // Merging on: the ribbon (already in world space) joins the merged mesh.
+            if job.cache.merger.active()
                 && opts_bevy::instancing::StaticMerger::mesh_ok(&mesh)
                 && materials
                     .get(&mat)

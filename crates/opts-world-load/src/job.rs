@@ -113,6 +113,7 @@ use setup::{choose_start, measure_grid, new_job};
 // (no unused resolve imports)
 
 mod lookup;
+mod options;
 mod parked;
 
 /// The parking list a `car_park` marker's first string value selects: blank, `0` or no value is
