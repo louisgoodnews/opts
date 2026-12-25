@@ -5,7 +5,7 @@
 | **Issue** | ISS-139 (Epic 3 of [M-0176](../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
 | **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | proposed 2026-12-04 |
+| **Status** | done: train paths receive the glass store (`504cff2f`), run-time exclusion pinned by tests (`deb4c66f`); the train visual check is ISS-142 |
 
 ## Goal
 

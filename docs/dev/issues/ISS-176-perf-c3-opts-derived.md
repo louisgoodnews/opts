@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0198](../../src/roadmap/phase-20/M-0198.md) (phase 20) |
-| **Status** | deferred until the N4 design is signed off (owner, 2026-12-11) |
+| **Status** | deferred: until the N4 design is signed off (owner, 2026-12-11, `docs/src/roadmap/phase-20/M-0193.md`) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C3 |
 
 ## Summary

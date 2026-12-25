@@ -5,7 +5,7 @@
 | **Issue** | ISS-140 (Epic 4 of [M-0176](../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
 | **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | proposed 2026-12-04 |
+| **Status** | in progress: store threaded through scenery and tile models (`1214b8ff`, `f1b9a97a`); the visual checks and the owner's look are open |
 
 ## Goal
 

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | open, 2026-12-04; decision 0072 (option 2) is in code ([research note](../research/iss144-2026-12-24.md)) |
+| **Status** | in progress: decision 0072 (option 2) is in code (`86701345`); night capture and owner's look open ([research note](../research/iss144-2026-12-24.md)) |
 
 ## Problem
 

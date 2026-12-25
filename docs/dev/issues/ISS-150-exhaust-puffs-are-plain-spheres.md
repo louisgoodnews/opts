@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | [M-0117](../../src/roadmap/phase-11/M-0117.md) |
-| **Status** | owner decision 2026-12-21: option A (soft billboard, decision 0064 accepted). Not yet implemented; game capture and frame-time check still to do. |
+| **Status** | in progress: decision 0064 (soft billboard, option A) accepted 2026-12-21 (proposal `dbd36807`); no code yet, game capture and frame-time check to do |
 
 ## Problem
 

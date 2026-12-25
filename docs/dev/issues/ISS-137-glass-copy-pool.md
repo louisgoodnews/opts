@@ -5,7 +5,7 @@
 | **Issue** | ISS-137 (Epic 1 of [M-0176](../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
 | **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | proposed 2026-12-04 |
+| **Status** | in progress: pool in code (`2f8a66cf`), both stories ticked; the [research note](../research/iss137-2026-12-24.md) says it misses when `OPTS_INSTANCING` is off and the loader path has no test |
 
 ## Goal
 

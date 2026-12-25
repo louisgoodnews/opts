@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | measured 2026-12-04: the ZOLL van passes on a same-traffic pair (no brightening, AO active); other vehicles and the skipped panes still open; owner's look open |
+| **Status** | in progress: ZOLL van and Civic pass on same-traffic pairs, measured 2026-12-04 (`1d1c1aa5`); other vehicles, the skipped panes and the owner's look open |
 
 ## Problem
 

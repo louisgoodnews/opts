@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) (phase 20) |
-| **Status** | approved 2026-12-11 by the owner (not started); desk research 2026-12-23, see Research below |
+| **Status** | open: approved 2026-12-11 by the owner; not started, no implementation commit; desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 10; §5 N4 |
 
 ## Summary

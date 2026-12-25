@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0196](../../src/roadmap/phase-20/M-0196.md) (phase 20) |
-| **Status** | approved: create with the traffic tick work (owner, 2026-12-11) |
+| **Status** | open: approved 2026-12-11 with the traffic tick work; `crates/opts-spatial-lanes` does not exist (M-0196 not started) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C1 |
 
 ## Summary

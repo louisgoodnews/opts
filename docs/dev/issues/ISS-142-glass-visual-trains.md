@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | open, 2026-12-04 |
+| **Status** | in progress: supporting glass light-map code committed (`efe570e2`); the train-window capture and the owner's look are not done |
 
 ## Problem
 

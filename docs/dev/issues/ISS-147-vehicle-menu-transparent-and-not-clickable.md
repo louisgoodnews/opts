@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | not assigned (triage) |
-| **Status** | closed 2026-12-10: fixed on `master` in `ff2777dc` (same root cause as ISS-154); the owner's in-game check passed |
+| **Status** | done: fixed in `ff2777dc` (same root cause as ISS-154); the owner's in-game check passed, closed 2026-12-10 |
 
 ## Problem
 

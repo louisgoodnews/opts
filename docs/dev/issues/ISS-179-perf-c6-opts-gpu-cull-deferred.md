@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned: deferred (no milestone in phase 20; revisit after M-0183 and M-0189) |
-| **Status** | deferred (owner, 2026-12-11) |
+| **Status** | deferred: by the owner 2026-12-11, no milestone (`docs/src/roadmap/phase-20/README.md`) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C6; §4 item 15 |
 
 ## Summary

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage); the creep question from M-0073 and M-0123 |
-| **Status** | open, 2026-12-08; fix committed `513485ee` with regression tests; game measurement and owner check open (see Decision) |
+| **Status** | in progress: fix committed `513485ee` with regression tests; script reading, game measurement and owner check open |
 
 ## Problem
 

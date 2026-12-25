@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0186](../../src/roadmap/phase-20/M-0186.md) (phase 20) |
-| **Status** | adopt (owner, changed 2026-12-11) |
+| **Status** | open: adopted by the owner 2026-12-11; no design or code yet (M-0186 not started) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N1; §6 C4 |
 
 ## Summary

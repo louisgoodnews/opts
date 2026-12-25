@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | code fixed on master (`e5641ea5`, `b2890743`). Game check open (triage 2026-12-21): run Wuppertal2 and confirm unscheduled rail AI stays on its group's track. No owner decision needed. |
+| **Status** | in progress: code fixed on master (`e5641ea5`, `b2890743`); the Wuppertal2 game check is open (triage 2026-12-21) |
 
 ## Problem
 

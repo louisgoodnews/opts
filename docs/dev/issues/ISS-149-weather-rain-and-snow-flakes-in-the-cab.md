@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | not assigned (triage) |
-| **Status** | owner decision 2026-12-21: keep the cab clear of precipitation. Not yet implemented; the cab capture in Rainy Afternoon and Winter Snowfall comes first to confirm the cause. |
+| **Status** | in progress: code trace only (`695fed98`); owner decision 2026-12-21: keep the cab clear of precipitation; no fix yet, the cab capture comes first |
 
 ## Problem
 

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | open, 2026-12-08; fixed on `agent/settings-scroll-keys` (`b2425a45`, `no_report_modal` gate): paging keys confirmed in game; the wheel is covered headless only, a real-mouse check is open |
+| **Status** | in progress: fixed in `b1aa8c72` (`b2425a45`, `dd73c7b7`), paging keys confirmed in game; a real-mouse wheel check is open |
 
 ## Problem
 
