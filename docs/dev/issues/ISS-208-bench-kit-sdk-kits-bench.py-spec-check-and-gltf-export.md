@@ -5,7 +5,7 @@
 | **Priority** | P3 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
 | **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
-| **Status** | open: no branch or commit yet; owner decisions D1 to D7 answered 2026-12-25 (strategy section 9); start in order. |
+| **Status** | in progress: step 1 (spec check) on branch `agent/iss208-bench-kit`; glTF export not started; owner decisions D1 to D7 answered 2026-12-25 (strategy section 9); start in order. |
 | **Area** | agent tooling, Blender, content authoring |
 | **Strategy item** | S2 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
 
