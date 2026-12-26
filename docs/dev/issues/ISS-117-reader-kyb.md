@@ -39,4 +39,4 @@ the home of this reader.
 
 Review note: [review-117-2026-12-24.md](../research/review-117-2026-12-24.md). Verdict: needs fixes first.
 
-Spec fixes 1 and 2 of the review applied on 2026-12-25. Whether to change the code comment in `engine_config.rs` is left to the owner.
+Spec fixes 1 and 2 of the review applied on 2026-12-25. The code comment in `engine_config.rs` stays: decided on 2026-12-26 ([decision record](../decisions/2026-12-26-open-decisions.md), section 3).
