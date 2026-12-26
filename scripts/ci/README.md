@@ -67,6 +67,7 @@ A skip does not fail the run. `--strict` makes it fail.
 | `15-format` | fast | `cargo fmt` | yes |
 | `20-docs` | fast | links, roadmap copies and audit, crate graph | yes |
 | `25-structure` | fast | file and function limits, OMSI boundary, size report | yes |
+| `28-assets` | fast | glTF fixtures: counts and bounds; Khronos validator (needs Node.js 18 or newer and the npm package `gltf-validator`) | no |
 | `30-script-tests` | fast | all `scripts/test_*.py` | one of them |
 | `35-shell` | fast | syntax of the shell scripts | no |
 | `40-lockfile` | fast | `Cargo.lock` matches the manifests | no |
