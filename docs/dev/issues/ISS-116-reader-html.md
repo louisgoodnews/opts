@@ -41,5 +41,6 @@ the home of this reader.
 ## Review (2026-12-24)
 
 Review note: [review-116-2026-12-24.md](../research/review-116-2026-12-24.md). Verdict: needs fixes first.
+Hook skip on `bd5ffc6e` (decided 2026-12-26): the reason was not recorded, and the commit stays as it is. The skipped gates were run by hand later, in the full local gate on `ee0f9a45`, and passed (evidence: `2026-12-26-open-decisions.md`, section 2, in PR #51).
 
 Spec fixes 1 to 3 of the review applied on 2026-12-25. Item 4 (no reason logged for `--no-verify` on `bd5ffc6e`) is left to the owner.
