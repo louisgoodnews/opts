@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # desc: Rust formatting (rustfmt), one package at a time
 # group: fast
-# mirrors: ci.yml: check / Check formatting
+# mirrors: ci.yml: check / Check formatting (`cargo fmt --all -- --check`, one call on Linux)
 #
 # `cargo fmt --all` passes every source file to one rustfmt call, which exceeds the Windows
 # command-line limit (os error 206). Each workspace package is checked on its own instead; the
