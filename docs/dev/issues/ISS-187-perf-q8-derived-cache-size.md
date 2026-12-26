@@ -4,12 +4,12 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) (phase 20) |
-| **Status** | in progress (2026-12-26, branch `agent/iss187-cache-size`): owner decided 2026-12-11: keep the 4 GiB limit; recorded in `docs/src/roadmap/phase-20/M-0193.md`; aligning the docs |
+| **Status** | decided 2026-12-11: keep the 4 GiB limit; recorded in `docs/src/roadmap/phase-20/M-0193.md`. Docs aligned 2026-12-26. Open follow-up (not part of the decision): one 4 GiB total across products, or one cap per store (see research note) |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 8; §5 N4 |
 
 ## Summary
 
-Is a derived-data cache up to the existing 4 GiB limit (`docs/dev/BOARD.md:135`) acceptable across all derived products?
+Is a derived-data cache up to the existing 4 GiB limit (`docs/dev/BOARD.md:136`) acceptable across all derived products?
 
 ## Decision (owner, 2026-12-11)
 
