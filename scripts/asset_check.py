@@ -187,7 +187,7 @@ def khronos_errors(path, node):
         return [f"V1: the validator did not finish in {TIMEOUT_SECONDS} s"]
     if done.returncode == SKIP:
         raise Unavailable("the npm package gltf-validator is not installed (set NODE_PATH or "
-                          "run `npm install --no-save gltf-validator` in the repository)")
+                          "run `npm install --no-save gltf-validator@2.0.0-dev.3.10` in the repository)")
     try:
         report = json.loads(done.stdout)
         if done.returncode == 0 and report["count"] == 0:
