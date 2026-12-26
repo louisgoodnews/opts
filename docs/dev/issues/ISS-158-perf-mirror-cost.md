@@ -24,3 +24,7 @@ R4 approved: halve the mirror refresh from ladder level 1 or 2 (option 1, Q1).
 ## Research (2026-12-24)
 
 [Desk research note](../research/iss158-2026-12-24.md): the 2026-12-21 refresh change is not in `ladder.rs` yet. The existing data puts rate 4 at about 4 ms of frame time saved for two mirrors, short of the 5 ms estimate, and it also changes the ambient mirrors.
+
+## Mirrors on other vehicles (2026-12-26)
+
+Answered from the code ([decision record](../decisions/2026-12-26-open-decisions.md), section 4): from level 1 the player's mirrors refresh every 4th frame and the mirrors on other vehicles every 8th (`mirror_every` 4 times `AMBIENT_EVERY_FACTOR` 2, `crates/opts-bevy/src/mirrors/ambient/mod.rs:45`, `:129-132`). The behaviour is kept.

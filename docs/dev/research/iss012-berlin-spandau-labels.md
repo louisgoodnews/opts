@@ -2,6 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
+| **Issue** | supporting data for [ISS-012](../issues/ISS-012-tunnel-zones-empty-splines.md), step 3; not an issue of its own (moved from `docs/dev/issues/` on 2026-12-26) |
 | **Status** | in progress: tunnel labels on the installed Berlin-Spandau tiles; needs the game install (`OMSI_PATH`) to re-run; skipped until the game is available |
 
 Labels for the covered-section rule (`opts_bevy::spatial_zones::ceiling`, thresholds 3.5 m height, 2.0 m width,
@@ -83,4 +84,4 @@ they are not in the labelled set; their length range is 0 to 164 m.
 
 ## Research (2026-12-24)
 
-See the [research note](../research/iss012-2026-12-24.md). The rule and its constants check out in code; no U-Bahn tunnel exists on Spandau, and the 10 m misses cannot be settled without a roofed non-tunnel map.
+See the [research note](iss012-2026-12-24.md). The rule and its constants check out in code; no U-Bahn tunnel exists on Spandau, and the 10 m misses cannot be settled without a roofed non-tunnel map.
