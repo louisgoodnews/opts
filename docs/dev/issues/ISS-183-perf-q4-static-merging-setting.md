@@ -22,6 +22,8 @@ The options list from the audit is kept below for the record.
 
 Note: [iss183-2026-12-24.md](../research/iss183-2026-12-24.md). Not carried out: merging is still the `OPTS_INSTANCING=merge` environment variable (`crates/opts-bevy-instancing/src/lib.rs:27-35`), with no settings key. Open: default value and scope.
 
+Update 2026-12-25: the setting `graphics.static_merging` landed in `87bf1ea6` (PR #40), off by default; this paragraph describes the state before that change.
+
 ## Implementation
 
 The setting is `graphics.static_merging` (graphics page, off by default, applies at the next map load), declared in `crates/opts-game/src/settings_registry/static_merging.rs` and read once per load in `loading_pipeline/init.rs`. On, it does what `OPTS_INSTANCING=merge` does (handle sharing and merging of all static scenery); off, the environment variable decides as before. `render.stats` (`instancing_mode`) still reports the environment variable only. Default off and one switch for all static scenery are the implementer's choice; the owner named neither. Game check open.
