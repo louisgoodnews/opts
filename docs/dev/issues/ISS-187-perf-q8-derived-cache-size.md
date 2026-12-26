@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) (phase 20) |
-| **Status** | open: owner decided 2026-12-11: keep the 4 GiB limit; recorded in `docs/src/roadmap/phase-20/M-0193.md` |
+| **Status** | in progress (2026-12-26, branch `agent/iss187-cache-size`): owner decided 2026-12-11: keep the 4 GiB limit; recorded in `docs/src/roadmap/phase-20/M-0193.md`; aligning the docs |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 8; §5 N4 |
 
 ## Summary
