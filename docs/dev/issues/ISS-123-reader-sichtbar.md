@@ -5,7 +5,7 @@
 | **Issue** | ISS-123 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done in `fed7bf18` (stage 2): parses both extensions, 6 of 6 installed files parse; spec page at 🟡 draft (stage 3, commit f47eeda0); all in `integration`. in progress: spec fixes applied, awaiting human review (`d0a53bfd`). |
+| **Status** | in progress: reader stage 2 in `fed7bf18` (6 of 6 installed files parse) on `integration`; spec page at stage 3 draft (`f47eeda0`); spec fixes in `d0a53bfd` awaiting human review |
 
 ## Problem
 

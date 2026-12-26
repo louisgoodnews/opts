@@ -5,7 +5,7 @@
 | **Issue** | ISS-118 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader committed in `e131497a` (`feat(opts-omsi-off, ISS-118)`), on master; spec page is 🟡 draft with the observed structure. in progress: spec fixes applied, awaiting human review (`ea94eddb`). |
+| **Status** | in progress: reader in `e131497a` on master; spec page is a draft (observed structure); spec fixes in `ea94eddb` awaiting human review |
 
 ## Problem
 

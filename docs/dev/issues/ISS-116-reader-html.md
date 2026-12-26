@@ -5,7 +5,7 @@
 | **Issue** | ISS-116 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | reader done in `bd5ffc6e` (`feat(opts-omsi-html, ISS-116)`, committed with `--no-verify`); spec and metadata in `docs(formats, ISS-116)`; all in `integration`. in progress: spec fixes applied, awaiting human review (`dfdb74e7`). |
+| **Status** | in progress: reader in `bd5ffc6e` (committed with `--no-verify`, owner decision open), on `integration`; spec fixes in `dfdb74e7` awaiting human review |
 
 ## Problem
 
