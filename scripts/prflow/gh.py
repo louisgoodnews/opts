@@ -67,7 +67,8 @@ class GitHub:
         )
 
     def mark_ready(self, number: int) -> dict:
-        return self._call("POST", self._path(f"pulls/{number}/ccr/ready_for_review"))
+        """Takes the pull request out of draft (REST: `draft` false on the pull request)."""
+        return self._call("PATCH", self._path(f"pulls/{number}"), {"draft": False})
 
     def merge(self, number: int, head_sha: str) -> dict:
         """Merge with a commit merge, and only if the pull request still has `head_sha`."""

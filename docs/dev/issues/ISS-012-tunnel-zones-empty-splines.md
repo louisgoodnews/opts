@@ -88,7 +88,7 @@ Start only after [M-0164](../../src/roadmap/phase-17/M-0164.md) (Help table, bra
 - Covered sections: the only roofed profile on the map is `rail_wood_S49_tunnel.sli` (ceiling 6.00 m, half-width 2.60 m) on
   `tile_2405_11277.map`, four placed instances: spline 2700263 (80 m), 2700266 (20 m), 2700265 (10 m), 3224975 (10 m).
   The rule gives a zone for the two 15 m and longer ones (2 zones). The census figure of 120 m is the four instances together.
-  No U-Bahn tunnel is found on the map. Labels: `docs/dev/issues/ISS-012-berlin-spandau-labels.md`.
+  No U-Bahn tunnel is found on the map. Labels: `docs/dev/research/iss012-berlin-spandau-labels.md`.
 - Thresholds: unchanged. Against this tunnel the height (6.00 m vs 3.5 m) and width (5.2 m vs 2.0 m) pass with margin; the
   length does not: the two 10 m pieces of the same profile fall below 15 m. Whether they are roofed in the game is not
   verified, so this is evidence to check, not a reason to change 15 m. The nearest tall non-tunnel profile
@@ -118,7 +118,7 @@ on-screen overlay check, and the `sync_tile_zones` feed test (done 2026-11-23, b
 
 ## Labelled set, second and third maps (2026-11-23, `agent/iss012-thresholds`)
 
-- Labels by profile (roof run, the 2026-11-17 candidate lists), table in `ISS-012-berlin-spandau-labels.md`. Recall of the 15 m rule: 7 of 12 roofed placements, 91 % of their length (acceptance 95 %). All five misses are 10 m placements. Precision 7 of 7, but no roofed non-tunnel placement exists on these maps to test against.
+- Labels by profile (roof run, the 2026-11-17 candidate lists), table in [iss012-berlin-spandau-labels.md](../research/iss012-berlin-spandau-labels.md). Recall of the 15 m rule: 7 of 12 roofed placements, 91 % of their length (acceptance 95 %). All five misses are 10 m placements. Precision 7 of 7, but no roofed non-tunnel placement exists on these maps to test against.
 - Threshold: unchanged. Recommendation for the owner (decision open): a 10 m minimum fits this set, but lowering needs a precision test on bridges, canopies or station roofs from another map.
 - Not done: the in-game check; the heights were not re-read in this run (the scratch probe was queued behind the shared build lock and stopped).
 
