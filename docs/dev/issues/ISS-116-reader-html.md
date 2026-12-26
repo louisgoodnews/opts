@@ -5,7 +5,7 @@
 | **Issue** | ISS-116 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: reader in `bd5ffc6e` (committed with `--no-verify`, owner decision open), on `integration`; spec fixes in `dfdb74e7` awaiting human review |
+| **Status** | in progress: reader in `bd5ffc6e` (committed with `--no-verify`; skipped gates since passed, reason still missing, see Review), on `integration`; spec fixes in `dfdb74e7` awaiting human review |
 
 ## Problem
 
@@ -43,4 +43,6 @@ the home of this reader.
 Review note: [review-116-2026-12-24.md](../research/review-116-2026-12-24.md). Verdict: needs fixes first.
 Hook skip on `bd5ffc6e` (decided 2026-12-26): the reason was not recorded, and the commit stays as it is. The skipped gates were run by hand later, in the full local gate on `ee0f9a45`, and passed (evidence: `2026-12-26-open-decisions.md`, section 2, in PR #51).
 
-Spec fixes 1 to 3 of the review applied on 2026-12-25. Item 4 (no reason logged for `--no-verify` on `bd5ffc6e`) is left to the owner.
+Spec fixes 1 to 3 of the review applied on 2026-12-25. Item 4 (no reason logged for `--no-verify` on `bd5ffc6e`) was left to the owner.
+
+Item 4 decided on 2026-12-26 ([decision record](../decisions/2026-12-26-open-decisions.md), section 2): no history rewrite. The skipped gates are covered by the full local gate on `ee0f9a45` (contains `bd5ffc6e`, crate unchanged since): 20 modules passed, 0 failed, 0 skipped, with this crate's 22 tests. The commit body says only "skipped on purpose"; no recorded reason was found, so it is still needed from the owner.
