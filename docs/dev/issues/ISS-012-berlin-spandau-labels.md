@@ -1,5 +1,9 @@
 # ISS-012 / M-0115: labelled tunnel sections, Berlin-Spandau
 
+| Field | Value |
+| :--- | :--- |
+| **Status** | in progress: tunnel labels on the installed Berlin-Spandau tiles; needs the game install (`OMSI_PATH`) to re-run; skipped until the game is available |
+
 Labels for the covered-section rule (`opts_bevy::spatial_zones::ceiling`, thresholds 3.5 m height, 2.0 m width,
 15 m length). Scope: the tall or roofed spline instances of `maps/Berlin-Spandau/tile_*.map` (329 tiles), read with
 the project's parsers. The label source is the profile measurement of the `.sli` file, not an eye check in the game.
