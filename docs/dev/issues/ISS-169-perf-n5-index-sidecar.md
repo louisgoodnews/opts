@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0188](../../src/roadmap/phase-20/M-0188.md) (phase 20) |
-| **Status** | open: research spike in progress since 2026-12-27 (`agent/research-spikes-2026-12-27`); desk research 2026-12-23, see Research below |
+| **Status** | open: spike answered on desk 2026-12-27: no-go for the offset sidecar as specified; scanner allocation count in [ISS-234](ISS-234-perf-tile-scan-allocation-count.md) (blocked by [ISS-233](ISS-233-owner-decision-unsafe-counting-allocator.md)). See "Spike answer, 2026-12-27" in the desk note |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N5; §6 C2 |
 
 ## Summary

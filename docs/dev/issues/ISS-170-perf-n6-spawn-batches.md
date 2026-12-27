@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
-| **Status** | open: research spike in progress since 2026-12-27 (`agent/research-spikes-2026-12-27`); desk research 2026-12-23, see Research below |
+| **Status** | open: spike answered on desk 2026-12-27: no batch format until the apply cost is measured in [ISS-235](ISS-235-perf-spawn-batch-measurement.md). See "Spike answer, 2026-12-27" in the desk note |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N6 |
 
 ## Summary

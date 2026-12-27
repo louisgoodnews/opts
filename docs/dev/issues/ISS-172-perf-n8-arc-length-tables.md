@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0195](../../src/roadmap/phase-20/M-0195.md) (phase 20) |
-| **Status** | open: research spike in progress since 2026-12-27 (`agent/research-spikes-2026-12-27`); desk research 2026-12-23, see Research below |
+| **Status** | open: spike answered on desk 2026-12-27: no-go for the cumulative table; small go to cache lane samples, measured in [ISS-231](ISS-231-perf-lane-sample-cache-and-obstacle-pass.md). See "Spike answers, 2026-12-27" in the desk note |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N8 |
 
 ## Summary
