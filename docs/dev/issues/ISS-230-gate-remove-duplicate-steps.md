@@ -1,0 +1,21 @@
+# ISS-230: Gate: remove the duplicate clippy run and the per-package format loop
+
+| **Priority** | P2 |
+| **Milestone** | none |
+| **Status** | open: approved by the owner 2026-12-27; no branch yet. |
+| **Area** | CI tooling (`scripts/ci/checks/65-other-os.py`, `15-format.py`) |
+| **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), options A, B, C |
+
+## Summary
+
+Three cuts that do not lose coverage:
+
+- A. `65-other-os` runs `cargo clippy` for this system again, although `50-clippy` already runs the same command. Up to 203 s under load.
+- B. `55-check` repeats `cargo check` after `50-clippy`, which covers it for the standard features. It stays as the CI mirror (the workflow-mapping test needs it), but it must be cheap.
+- C. `15-format` starts `cargo fmt -p` once per workspace package. Switch to one `rustfmt --check` over file groups (cargo fmt on all packages fails on Windows with os error 206).
+
+## Acceptance criteria
+
+- Timing before and after on the same machine state, both in the hand-back.
+- Coverage unchanged: every workflow command still has a module (`scripts/test_local_ci.py`).
+- No `SKIP` added.
