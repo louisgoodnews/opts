@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | in progress 2026-12-27: branch `agent/iss222` from `origin/master`; owner accepted the strategy 2026-12-25; depends on ISS-221 (done). |
+| **Status** | done 2026-12-27 for the object slice: VM in `opts-script-lang` (`3537f12e`, decision 0076 fix `e75d2932`, branch `agent/iss222`); A2 and A3 pass; vehicle and person host surface open (ISS-246). Hand-back: [iss222-handback.md](../research/iss222-handback.md). |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T3 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
 
