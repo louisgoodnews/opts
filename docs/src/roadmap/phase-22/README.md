@@ -2,7 +2,7 @@
 
 *Goal: a scripting language of OPTS's own, easy to learn and use, for scripts on vehicles, people and objects and for extending the core application; with an IDE-like editor built into OPTS for that language.*
 
-**Status:** 📝 Proposed 2026-12-25 (owner request). Research done and the strategy accepted 2026-12-25; ISS-220 (`f14ab98b`) and ISS-225 (`4b658d1c`) are done.
+**Status:** 📝 Proposed 2026-12-25 (owner request). Research done and the strategy accepted 2026-12-25; ISS-220 (`f14ab98b`), ISS-221 (`11d04e13`) and ISS-225 (`4b658d1c`) are done.
 
 ## Sequencing (proposed)
 

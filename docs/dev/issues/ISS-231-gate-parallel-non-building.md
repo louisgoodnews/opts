@@ -1,0 +1,17 @@
+# ISS-231: Gate: run the non-building modules beside the build chain
+
+| **Priority** | P2 |
+| **Milestone** | none |
+| **Status** | open: approved by the owner 2026-12-27; starts after ISS-229. |
+| **Area** | CI tooling (`scripts/local_ci.py`) |
+| **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option L |
+
+## Summary
+
+`local_ci.py` runs every module in sequence. The modules that do not compile (10, 15, 20, 25, 30, 35, 40, 45, 80, 82, 84, 86, 88) can run in a second strand while the build chain (50 to 70, 90) holds the lock. Expected saving: about 200 to 300 s per gate, not yet measured.
+
+## Acceptance criteria
+
+- The build chain keeps the lock for its whole run; the second strand never builds.
+- Each module keeps its own log; the summary is written after both strands finish.
+- Measured before and after, same commit, in the hand-back. If the saving is below 60 s, the change is not merged.

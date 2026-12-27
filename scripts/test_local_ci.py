@@ -33,7 +33,9 @@ NOT_MIRRORED = ("apt-get", "rustup", "set -o", "cargo test --workspace --no-fail
                 "cargo check -p")
 
 
-class Runner(unittest.TestCase):
+class Fixture(unittest.TestCase):
+    """Fake check modules in a temporary folder; `run_ci` runs the real runner on them."""
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
         self.addCleanup(tmp.cleanup)
@@ -44,11 +46,31 @@ class Runner(unittest.TestCase):
         (self.checks / f"{name}.py").write_text(
             MODULE.format(group=group, lib=str(ROOT / "scripts" / "ci"), body=body), encoding="utf-8")
 
+    def env(self):
+        lock = Path(self.logs.parent) / "build.lock"  # never the repository's own build lock
+        return {**os.environ, "CI_CHECKS_DIR": str(self.checks), "CI_LOG_ROOT": str(self.logs),
+                "OPTS_BUILD_LOCK": str(lock)}
+
     def run_ci(self, *args):
-        env = {**os.environ, "CI_CHECKS_DIR": str(self.checks), "CI_LOG_ROOT": str(self.logs)}
         done = subprocess.run([sys.executable, str(ROOT / "scripts" / "local_ci.py"), *args],
-                              capture_output=True, encoding="utf-8", env=env, check=False)
+                              capture_output=True, encoding="utf-8", env=self.env(), check=False)
         return done.returncode, done.stdout + done.stderr
+
+    def latest_run(self):
+        return Path((self.logs / "latest").read_text(encoding="utf-8").strip())
+
+
+class Runner(Fixture):
+    def test_a_closed_console_does_not_stop_the_run_and_the_summary_is_written(self):
+        self.add("10-a", 'import time\nfor i in range(60):\n    print("line", i, flush=True)\n    time.sleep(0.02)')
+        process = subprocess.Popen([sys.executable, str(ROOT / "scripts" / "local_ci.py")], stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, env=self.env())
+        process.stdout.readline()  # the run has started and printed to the console
+        process.stdout.close()     # the console is closed: every later write to it fails
+        process.wait(timeout=120)
+        run = self.latest_run()
+        self.assertIn("Local CI PASSED", (run / "summary.txt").read_text(encoding="utf-8"))
+        self.assertIn("line 59", (run / "10-a.log").read_text(encoding="utf-8"))
 
     def test_all_pass(self):
         self.add("10-a", 'ci.step("one", OK)')
@@ -115,6 +137,48 @@ class Runner(unittest.TestCase):
         self.assertIn("print(6 * 7)", log)
         self.assertRegex(log, r"(?m)^42$")
         self.assertIn("Local CI PASSED", (run / "summary.txt").read_text(encoding="utf-8"))
+
+
+HOLDER = """
+import pathlib, sys, time
+sys.path.insert(0, {lib!r})
+from prflow.lock import build_lock
+with build_lock(pathlib.Path(sys.argv[1])):
+    print("held", flush=True)
+    time.sleep(2)
+    pathlib.Path(sys.argv[2]).write_text("released", encoding="utf-8")
+"""
+
+
+class BuildLock(Fixture):
+    """The runner takes the build lock for the modules that build, whoever started it (ISS-229)."""
+
+    def start_holder(self):
+        marker = Path(self.logs.parent) / "released"
+        code = HOLDER.format(lib=str(ROOT / "scripts"))
+        holder = subprocess.Popen([sys.executable, "-c", code, str(Path(self.logs.parent) / "build.lock"),
+                                   str(marker)], stdout=subprocess.PIPE, text=True, encoding="utf-8")
+        self.assertEqual(holder.stdout.readline().strip(), "held")
+        self.addCleanup(holder.stdout.close)
+        self.addCleanup(holder.wait)
+        return holder, marker
+
+    def test_a_build_module_waits_for_the_lock_held_by_another_process(self):
+        holder, marker = self.start_holder()
+        self.add("20-build", f'print("released-first", os.path.exists({str(marker)!r}))', "build")
+        code, out = self.run_ci()
+        holder.wait(timeout=60)
+        self.assertEqual(code, 0, out)
+        self.assertIn("released-first True", out)
+
+    def test_a_run_started_by_a_lock_holder_does_not_wait_for_it(self):
+        holder, _ = self.start_holder()
+        self.add("20-build", 'print("ran-build")', "build")
+        done = subprocess.run([sys.executable, str(ROOT / "scripts" / "local_ci.py")], capture_output=True,
+                              encoding="utf-8", env={**self.env(), "OPTS_BUILD_LOCK_HELD": "1"},
+                              timeout=60, check=False)
+        self.assertIn("ran-build", done.stdout, done.stdout + done.stderr)
+        holder.wait(timeout=60)
 
 
 class CrossTools(unittest.TestCase):

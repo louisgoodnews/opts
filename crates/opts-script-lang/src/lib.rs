@@ -24,9 +24,11 @@
 //! ```
 //!
 //! Rules of the text: one statement per line, no semicolons, `//` comments, a call's `(` on the
-//! same line as the function and a binary `-` on the line of its left operand. Types are checked later, not here.
+//! same line as the function and a binary `-` on the line of its left operand. Types are checked
+//! by [`check`], after parsing.
 
 mod ast;
+mod check;
 mod diagnostic;
 mod expr;
 mod lexer;
@@ -35,6 +37,7 @@ mod span;
 mod token;
 
 pub use ast::{Handler, HandlerKind, Ident, Let, Script, ScriptKind, Stmt, StmtKind};
+pub use check::{check, Checked};
 pub use diagnostic::{Diagnostic, ErrorCode, Severity};
 pub use expr::{BinaryOp, Expr, ExprKind, UnaryOp, Unit};
 pub use lexer::lex;

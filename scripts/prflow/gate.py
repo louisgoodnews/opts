@@ -6,6 +6,7 @@ failed. Skipped modules are listed, because a skipped module checked nothing.
 """
 from __future__ import annotations
 
+import os
 import pathlib
 import re
 import subprocess
@@ -100,11 +101,13 @@ def run_gate(
     started = store.now()
     log = log_dir / f"{sha[:12]}-{mode}-{started.replace(':', '')}.log"
     with build_lock(lock_file), log.open("w", encoding="utf-8") as out:
+        # The runner would wait for this lock itself (ISS-229): this run already holds it.
         proc = subprocess.run(
             gate_command(mode),
             cwd=str(worktree),
             stdout=out,
             stderr=subprocess.STDOUT,
+            env={**os.environ, "OPTS_BUILD_LOCK_HELD": "1"},
         )
     summary = parse_log(log.read_text(encoding="utf-8", errors="replace"))
     result = {

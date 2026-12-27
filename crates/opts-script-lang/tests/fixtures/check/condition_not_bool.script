@@ -1,0 +1,7 @@
+script object "lamp" {
+  on tick(ctx) {
+    if 3 {
+      print("x")
+    }
+  }
+}

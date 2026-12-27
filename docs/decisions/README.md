@@ -90,5 +90,6 @@ file stays, with its status updated and a link to the new one).
 | [0064](0064-iss150-exhaust-smoke-look.md) | 2026-12-10 | Exhaust smoke look for ISS-150: soft generated billboard, shape kept by the cap and emission rate; options and owner decisions in the record | proposed |
 | [0070](0070-determinism-rules.md) | 2026-12-13 | Determinism rules for order and float paths (M-0184): the rules page as binding for N2 and C5; owner answers recorded | accepted |
 | [0071](0071-replay-format.md) | 2026-12-13 | Replay format for saved sessions and traffic runs (ISS-191): input log with keyframes recommended; first scope traffic only | proposed |
+| [0074](0074-worktree-merge-flow.md) | 2026-12-27 | Agents merge their worktree branches locally after the full gate; no pull requests (supersedes 0009) | accepted |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.
