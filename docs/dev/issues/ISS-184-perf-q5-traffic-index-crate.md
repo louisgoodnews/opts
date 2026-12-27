@@ -5,6 +5,7 @@
 | **Priority** | P1 |
 | **Milestone** | [M-0196](../../src/roadmap/phase-20/M-0196.md) (phase 20) |
 | **Status** | open: owner decided 2026-12-11: ADR 0065 approved, new crate; crate not yet created; recorded in `docs/src/roadmap/phase-20/M-0196.md` |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 5; §6 C1 |
 
 ## Summary

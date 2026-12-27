@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none |
-| **Status** | open: created 2026-12-27. |
+| **Status** | open: research note docs/dev/research/open-points-2026-12-27.md, owner decision open. |
 | **Area** | process and tooling |
 | **Source** | agent hand-back of ISS-221 |
 

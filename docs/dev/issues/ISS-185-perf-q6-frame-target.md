@@ -5,6 +5,7 @@
 | **Priority** | P0 |
 | **Milestone** | [M-0183](../../src/roadmap/phase-20/M-0183.md) (phase 20) |
 | **Status** | open: owner decided 2026-12-11: 60 fps on high settings, 30 fps on low; not yet in code; recorded in `docs/src/roadmap/phase-20/M-0183.md` |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 6; §7.4 |
 
 ## Summary

@@ -6,6 +6,7 @@
 | **Severity** | major (planning) |
 | **Milestone** | [M-0167](../../src/roadmap/phase-18/M-0167.md) Career and Progression (proposed 2026-11-22; owner confirmation of its scope still to come) |
 | **Status** | open: in scope by owner decision 2026-11-22, milestone M-0167 proposed (not approved to start); desk research 2026-12-23, see Research below. |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 
