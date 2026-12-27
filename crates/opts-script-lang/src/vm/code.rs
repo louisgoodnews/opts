@@ -86,8 +86,8 @@ pub enum Op {
     Unary(UnaryOp),
     /// Pops two values and pushes the result of a binary operator.
     Binary(BinaryOp),
-    /// Widens an `int` on top of the stack to `float`.
-    ToFloat,
+    /// Faults if the value on top is an `int`; a `float` declaration takes only a `float`.
+    ExpectFloat,
     /// Jumps if the popped boolean is false.
     JumpIfFalse(usize),
     /// Jumps if the boolean on top is false, keeping it; otherwise pops it.

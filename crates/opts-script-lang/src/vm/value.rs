@@ -1,5 +1,6 @@
 //! Values the VM computes with, and the text `print` shows for them.
 
+use super::fault::FaultKind;
 use crate::Unit;
 
 /// One value on the VM stack or in a variable.
@@ -34,15 +35,19 @@ impl Value {
     }
 }
 
-/// Writes `value` into a variable. An `int` stored into a `float` variable is widened, the one
-/// implicit conversion the checker allows. A variable holds a float exactly when it was declared
-/// `float` (or inferred as one), so its old value tells the kind.
-pub fn store(slot: &mut Value, value: Value) {
-    let slot_is_float = matches!(slot, Value::Float(_));
-    *slot = match value {
-        Value::Int(number) if slot_is_float => Value::Float(number as f64),
-        other => other,
-    };
+/// Writes `value` into a variable. A variable holds a float exactly when it was declared `float`,
+/// so an `int` written over a float is a fault (decision 0076: no implicit conversion); the old
+/// value stays. The checker should have rejected such a script before it ran.
+///
+/// # Errors
+///
+/// Returns [`FaultKind::MixedNumbers`] for an `int` written into a `float` variable.
+pub fn store(slot: &mut Value, value: Value) -> Result<(), FaultKind> {
+    if matches!((&*slot, &value), (Value::Float(_), Value::Int(_))) {
+        return Err(FaultKind::MixedNumbers);
+    }
+    *slot = value;
+    Ok(())
 }
 
 /// The symbol that writes a unit in messages, such as `kmh`.

@@ -12,6 +12,8 @@ pub enum FaultKind {
     DivideByZero,
     /// An integer result outside the `int` range.
     Overflow,
+    /// An `int` and a `float` meet in one operation, or an `int` is stored as a `float`.
+    MixedNumbers,
     /// The call used its whole instruction budget; the number is the budget.
     Budget(u64),
     /// The VM met a state the checker should have ruled out. Names what failed.
@@ -57,6 +59,9 @@ impl RunFault {
         let cause = match &self.kind {
             FaultKind::DivideByZero => "division by zero".to_string(),
             FaultKind::Overflow => "integer overflow".to_string(),
+            FaultKind::MixedNumbers => {
+                "int and float do not mix; write 2.0 for a float (decision 0076)".to_string()
+            }
             FaultKind::Budget(count) => format!("instruction budget of {count} exceeded"),
             FaultKind::Internal(what) => format!("internal VM error ({what})"),
         };

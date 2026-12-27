@@ -38,9 +38,12 @@ impl Machine<'_, '_> {
                 let left = self.pop()?;
                 self.stack.push(ops::binary(*op, &left, &right)?);
             }
-            Op::ToFloat => {
+            Op::ExpectFloat => {
                 let value = self.pop()?;
-                self.stack.push(ops::to_float(value));
+                if matches!(value, Value::Int(_)) {
+                    return Err(FaultKind::MixedNumbers);
+                }
+                self.stack.push(value);
             }
             other => self.jump(other, pc)?,
         }

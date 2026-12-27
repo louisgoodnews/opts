@@ -41,7 +41,7 @@ impl Compiler {
         self.expr(&binding.value);
         let span = binding.value.span;
         if binding.ty.as_ref().is_some_and(|ty| ty.text == "float") {
-            self.emit(Op::ToFloat, span);
+            self.emit(Op::ExpectFloat, span);
         }
         let slot = if self.scopes.len() == 1 {
             self.state_count += 1;

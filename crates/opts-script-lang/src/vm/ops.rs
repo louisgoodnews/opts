@@ -1,7 +1,7 @@
 //! Operators on values: arithmetic with the checks of the checker's rules, and comparisons.
 //!
 //! Integer results are checked for overflow. Dividing by zero is a fault for `int` and `float`
-//! alike. A pair the checker rejects cannot reach this module; if one does, the result is an
+//! alike. An `int` and a `float` never meet here: decision 0076 makes that a fault. A pair the checker rejects cannot reach this module; if one does, the result is an
 //! `Internal` fault rather than a guess.
 
 use std::cmp::Ordering;
@@ -32,9 +32,15 @@ pub fn unary(op: UnaryOp, operand: Value) -> Result<Value, FaultKind> {
 ///
 /// # Errors
 ///
-/// Returns a fault for division by zero, integer overflow, or an operand pair the checker
-/// rejects.
+/// Returns a fault for division by zero, integer overflow, an `int` met by a `float`, or an
+/// operand pair the checker rejects.
 pub fn binary(op: BinaryOp, left: &Value, right: &Value) -> Result<Value, FaultKind> {
+    if matches!(
+        (left, right),
+        (Value::Int(_), Value::Float(_)) | (Value::Float(_), Value::Int(_))
+    ) {
+        return Err(FaultKind::MixedNumbers);
+    }
     match op {
         BinaryOp::Equal => Ok(Value::Bool(equal(left, right))),
         BinaryOp::NotEqual => Ok(Value::Bool(!equal(left, right))),
@@ -147,14 +153,5 @@ fn number(value: &Value) -> Result<f64, FaultKind> {
         Value::Int(number) => Ok(*number as f64),
         Value::Float(number) => Ok(*number),
         _ => Err(FaultKind::Internal("number operand")),
-    }
-}
-
-/// Widens an `int` to `float`; other values are returned unchanged.
-#[must_use]
-pub fn to_float(value: Value) -> Value {
-    match value {
-        Value::Int(number) => Value::Float(number as f64),
-        other => other,
     }
 }

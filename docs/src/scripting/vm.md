@@ -24,9 +24,11 @@ and [ISS-222](../../dev/issues/ISS-222-bytecode-compiler-and-vm-derived-from-opt
   the handler, the file, the line and the column, and the other handlers keep running.
 - **Disabling.** A handler that faults three times in a row is disabled (`Runtime::disabled`). A
   call that finishes resets the count. Exhausting the budget counts as a fault.
-- **Widening.** An `int` stored into a `float` variable becomes a `float`, and mixed `int` and
-  `float` arithmetic gives `float`, as the checker says. `and` and `or` evaluate the right side only
-  when the left does not decide the result.
+- **No mixing.** `int` and `float` do not mix (decision 0076). An operation with one of each, or a
+  `float` declaration or variable given an `int`, is the fault `int and float do not mix`; the
+  state keeps its last good value. The checker should reject such a script first; the VM does not
+  convert values. `and` and `or` evaluate the right side only when the left does not decide the
+  result.
 
 ## Host surface
 

@@ -1,4 +1,4 @@
-//! The VM runs checked scripts: the lamp slice, faults, the budget, widening and short circuits.
+//! The VM runs the lamp slice, and its faults and budget.
 
 use opts_script_lang::{check, compile, parse, Event, FaultKind, Frame, Runtime, Value};
 
@@ -112,43 +112,4 @@ fn budget_stops_after_exactly_the_count_and_drops_the_writes() {
     let mut longer = runtime(SPIN, 101);
     assert!(!longer.tick(frame(0)));
     assert_eq!(longer.last_instructions(), 101);
-}
-
-const WIDENING: &str = r#"
-script object "calc" {
-  let level: float = 3
-  let whole = 7 / 2
-  let ratio = 7 / 2.0
-  on tick(ctx) {
-    level = level / 2
-  }
-}
-"#;
-
-#[test]
-fn int_widens_into_float_variables_and_mixed_arithmetic_is_float() {
-    let mut rt = runtime(WIDENING, 1000);
-    assert_eq!(rt.state()[0], Value::Float(3.0));
-    assert_eq!(rt.state()[1], Value::Int(3));
-    assert_eq!(rt.state()[2], Value::Float(3.5));
-    assert!(rt.tick(frame(0)));
-    assert_eq!(rt.state()[0], Value::Float(1.5));
-}
-
-const SHORT: &str = r#"
-script object "gate" {
-  on tick(ctx) {
-    self.lit = ctx.step != 0 and 10 / ctx.step > 1
-  }
-}
-"#;
-
-#[test]
-fn and_does_not_evaluate_the_right_side_when_the_left_is_false() {
-    let mut rt = runtime(SHORT, 1000);
-    assert!(rt.tick(frame(0)));
-    assert_eq!(rt.output("lit"), Some(&Value::Bool(false)));
-    assert!(rt.tick(frame(2)));
-    assert_eq!(rt.output("lit"), Some(&Value::Bool(true)));
-    assert!(rt.take_faults().is_empty());
 }

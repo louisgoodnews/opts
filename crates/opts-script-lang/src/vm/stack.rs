@@ -22,7 +22,7 @@ impl Machine<'_, '_> {
 
     pub(super) fn pop_slot(&mut self, into: SlotRef, slot: usize) -> Result<(), FaultKind> {
         let value = self.pop()?;
-        store(self.slot_mut(into, slot)?, value);
+        store(self.slot_mut(into, slot)?, value)?;
         Ok(())
     }
 
