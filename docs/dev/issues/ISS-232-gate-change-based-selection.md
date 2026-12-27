@@ -2,7 +2,7 @@
 
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | open: approved by the owner 2026-12-27 (option E accepted); starts after ISS-229 and ISS-230. |
+| **Status** | in progress 2026-12-27 on `agent/gate-select` (worktree): option E accepted by the owner; ISS-229 and ISS-230 done. |
 | **Area** | CI tooling (`scripts/local_ci.py`, `scripts/ci/`) |
 | **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option E |
 
