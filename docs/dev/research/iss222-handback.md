@@ -15,6 +15,7 @@
 | `3537f12e` | feat: bytecode compiler, VM with count budget, per-handler faults, tests, docs page |
 | `832124b7` | merge of `origin/master` (`1422c373`), which carries decision 0076 |
 | `e75d2932` | fix: VM keeps int and float apart, no widening opcode (decision 0076) |
+| `dec4b221` | merge of `origin/master` `58ce7b7c` (decision records 0078 to 0088, ROADMAP copies) |
 | (this hand-back) | ticket and board: ISS-222 done; this file |
 
 ## What is done
@@ -49,11 +50,12 @@
 - `python -I locked_cargo.py test -p opts-script-lang --no-fail-fast`: exit 0, all test binaries
   (unit, bad, buffer, check, good, vm_run, vm_values, doc tests) pass.
 - `python -I locked_cargo.py clippy -p opts-script-lang --all-targets -- -D warnings`: exit 0.
-- `python scripts/test_local_ci.py`: 18 tests OK on `5f10ce64`; rerun on the merge commit (see the
-  final message of this hand-back).
-- `python scripts/local_ci.py --only 10-hygiene,20-docs,25-structure,30-script-tests` on `5f10ce64`
-  (before the merge): 10, 25 and 30 pass; 20 failed only on a link to this file, which did not exist
-  yet. Rerun on the final commit: see the final message.
+- `python scripts/test_local_ci.py`: 18 tests OK on the head before the last merge.
+- `python scripts/local_ci.py --only 10-hygiene,20-docs,25-structure,30-script-tests`: pass, 0
+  skipped, on `dec4b221` (the merge of `origin/master` `58ce7b7c`). An earlier run on `5f10ce64`
+  failed only on a link to this file, which did not exist yet.
+- Crate tests and clippy were run on `e75d2932` and are unchanged since: the later commits touch
+  only docs and the board.
 
 ## Not run
 
