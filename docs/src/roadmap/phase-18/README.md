@@ -10,7 +10,7 @@
 - [M-0166 TrackIR head tracking](M-0166.md) — 📝 proposed (RG-04, ISS-045)
 - [M-0167 Career and progression](M-0167.md) — 📝 proposed; owner confirmation of scope to come (RG-06, ISS-047)
 - [M-0168 Driver's desk hardware interface](M-0168.md) — 📝 proposed (RG-08, ISS-049)
-- [M-0169 Vehicle component swaps](M-0169.md) — 📝 proposed, kept separate from M-0135 (RG-11, ISS-052)
+- [M-0169 Vehicle component swaps](M-0169.md) — 📝 approved 2026-11-25 by the owner, not started, kept separate from M-0135 (RG-11, ISS-052)
 - [M-0170 Stop-dependent fares](M-0170.md) — 🔨 in progress, stops only; zone fares not built (RG-12, ISS-053, decision 0035)
 - [M-0171 Collision response: passengers, police and ambulance](M-0171.md) — 📝 proposed (RG-03, ISS-044)
 - [M-0172 Scenario editor: scenarios, challenges and scoring](M-0172.md) — 📝 proposed (RG-07, ISS-048)
@@ -33,7 +33,7 @@ Collision response (RG-03) and challenges and scoring (RG-07) were given their o
 - [ ] **🎯 TrackIR head tracking (RG-04)** — [M-0166](M-0166.md) (ISS-045), proposed
 - [ ] **🏆 Career and progression (RG-06)** — [M-0167](M-0167.md) (ISS-047), proposed; owner confirmation of scope to come
 - [ ] **🕹️ Driver's desk hardware interface (RG-08)** — [M-0168](M-0168.md) (ISS-049), proposed; gamepad and wheel stay in [M-0035](../phase-7/M-0035.md)
-- [ ] **🔁 Vehicle component swaps (RG-11)** — [M-0169](M-0169.md) (ISS-052), proposed; separate from M-0135
+- [ ] **🔁 Vehicle component swaps (RG-11)** — [M-0169](M-0169.md) (ISS-052), approved 2026-11-25, not started; separate from M-0135
 - [~] **🎫 Stop-dependent fares (RG-12)** — [M-0170](M-0170.md) (ISS-053), in progress: stops only, zone fares not built (decision 0035)
 - [ ] **💥 Collision response: passengers, police and ambulance (RG-03)** — [M-0171](M-0171.md) (ISS-044), proposed
 - [ ] **🧭 Scenario editor: scenarios, challenges and scoring (RG-07)** — [M-0172](M-0172.md) (ISS-048), proposed
