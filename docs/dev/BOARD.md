@@ -559,6 +559,16 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [x] 🟡 **ISS-187: derived cache limit (keep 4 GiB)** — done, merged in PR #54 as `315f62bd`; the gated commit `078867d1` is included. Follow-up open: one 4 GiB total or one cap per store.
 - [~] 🟡 **ISS-208: Blender bench kit, step 1 (spec check)** — step 1 merged in PR #50 as `903f5f4c`; gate on `e4d62f77` green. glTF export (step 2) not started.
 
+**2026-12-27 — open questions and open points (tickets ISS-244 to ISS-250)**
+
+- [ ] 🔴 **ISS-244: Gate summary says 0 skipped while tests were skipped** — [issue file](issues/ISS-244-runner-skipped-count.md)
+- [ ] 🔴 **ISS-245: The git pre-commit hook is not installed in this clone** — [issue file](issues/ISS-245-git-hook-not-installed.md)
+- [ ] 🔴 **ISS-246: Owner decisions open after the 2026-12-27 research** — [issue file](issues/ISS-246-owner-decisions-batch.md)
+- [ ] 🟠 **ISS-247: Build-lock wrappers live in the scratch folder** — [issue file](issues/ISS-247-lock-wrappers-into-repo.md)
+- [ ] 🟠 **ISS-248: Main checkout falls behind after worktree pushes** — [issue file](issues/ISS-248-main-checkout-drift.md)
+- [ ] 🟢 **ISS-249: ISS-221 ticket still says not merged** — [issue file](issues/ISS-249-iss221-status-stale.md)
+- [ ] 🟠 **ISS-250: Board and issue statuses drift again after the 2026-12-27 merges** — [issue file](issues/ISS-250-board-status-sweep-2026-12-27.md)
+
 **2026-12-14 — ISS-193 closed as obsolete (`agent/iss193`)**
 
 - [x] 🟢 **ISS-193: remove the orphan `transmap_log.rs`** (no milestone; found in the M-0006 deferred cleanup) — owner decision 2026-12-14 (option A): the file was never compiled (WIP commit `18b7d933`), so its wrong mode-3 label never reached a log; removed in `d25eb25d`. The live spawn log already prints the real `AlphaMode`. [Issue file](issues/ISS-193-transmap-mode3-log-label.md).
