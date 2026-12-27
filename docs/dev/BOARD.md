@@ -537,6 +537,7 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [ ] 🟠 **ISS-232: gate runs only what the change touches, with targeted tests** — [issue file](issues/ISS-232-gate-change-based-selection.md)
 - [ ] 🟠 **ISS-233: CLAUDE.md section 4 rewritten for change-based gating (decision 0075)** — [issue file](issues/ISS-233-process-gate-rules-rewrite.md)
 - [ ] 🟡 **ISS-234: merge gate reuses hook evidence when the tree is unchanged** — [issue file](issues/ISS-234-hook-evidence-reuse.md)
+- [ ] 🟠 **ISS-235: commit tier without tests, run before each commit (option D, accepted 2026-12-27)** — [issue file](issues/ISS-235-gate-commit-tier.md)
 
 **2026-12-14 — ISS-193 closed as obsolete (`agent/iss193`)**
 

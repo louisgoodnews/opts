@@ -2,7 +2,7 @@
 
 | **Priority** | P2 |
 | **Milestone** | none |
-| **Status** | open: starts after ISS-232 and ISS-233. |
+| **Status** | open: approved by the owner 2026-12-27 (option H accepted); starts after ISS-232 and ISS-233. |
 | **Area** | CI tooling (`scripts/pre-commit`, `scripts/local_ci.py`) |
 | **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option H |
 
