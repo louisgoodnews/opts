@@ -5,7 +5,7 @@
 | **Priority** | P3 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
 | **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
-| **Status** | open: no branch or commit yet; owner decisions D1 to D7 answered 2026-12-25 (strategy section 9); start in order. |
+| **Status** | blocked (2026-12-27, branch `agent/blender-chain`): the fixtures must come from the kit's glTF export, which is ISS-208 step 2 and is not on master; no Blender binary is on PATH. Chain stopped here; see [hand-back](../research/blender-chain-handback.md). |
 | **Area** | agent tooling, Blender, content authoring |
 | **Strategy item** | S4 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
 

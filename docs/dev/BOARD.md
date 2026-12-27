@@ -453,10 +453,10 @@ _Proposed from the [performance paradigm audit](audits/perf-paradigms-2026-12-11
 - [ ] 🟡 **Script VM dispatch bench for the tape decision (no milestone)** — spike 2026-12-27; needs an idle machine; not Ready · [ISS-237](issues/ISS-237-perf-script-vm-dispatch-bench.md)
 - [ ] 🟡 **Lane sample cache and obstacle-pass bench (M-0195)** — spike 2026-12-27; not Ready · [ISS-238](issues/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md)
 - [ ] 🟡 **CSR collision grid bench (M-0196)** — spike 2026-12-27; not Ready · [ISS-239](issues/ISS-239-perf-collision-grid-csr-bench.md)
-- [ ] 🔴 **Owner decision: counting allocator for benches and tests (unsafe policy)** — spike 2026-12-27; blocks ISS-241 and ISS-162 counts · [ISS-240](issues/ISS-240-owner-decision-unsafe-counting-allocator.md)
+- [ ] 🔴 **Owner decision: counting allocator for benches and tests (unsafe policy)** — spike 2026-12-27; blocks ISS-241 and ISS-162 counts · [ISS-240](issues/ISS-240-owner-decision-unsafe-counting-allocator.md) · decided 2026-12-27 by the agent: `stats_alloc` as dev-dependency, no OPTS `unsafe` ([0075](../decisions/0075-counting-allocator-via-stats-alloc.md)); adding the crate is open
 - [ ] 🟡 **Tile scanner allocation count (no milestone)** — spike 2026-12-27; blocked by ISS-240; not Ready · [ISS-241](issues/ISS-241-perf-tile-scan-allocation-count.md)
 - [ ] 🟡 **Spawn apply-cost measurement (M-0189)** — spike 2026-12-27; needs the owner machine for the Spandau run; not Ready · [ISS-242](issues/ISS-242-perf-spawn-batch-measurement.md)
-- [ ] 🟡 **Owner decision: Chrono-overlay tiles reuse the prefetched base parse (no milestone)** — spike 2026-12-27 · [ISS-243](issues/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md)
+- [ ] 🟡 **Owner decision: Chrono-overlay tiles reuse the prefetched base parse (no milestone)** — spike 2026-12-27 · [ISS-243](issues/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md) · decided 2026-12-27 by the agent: option (b), base tile kept, window 2; overlay count unknown; implementation open
 - [ ] 🟡 **New crate C1: opts-spatial-lanes (ADR-gated) (M-0196)** — phase 20, proposed 2026-12-11; nothing started · [ISS-174](issues/ISS-174-perf-c1-opts-spatial-lanes.md)
 - [ ] 🟢 **New crate C2: opts-omsi-view (ADR-gated) (M-0197)** — phase 20, proposed 2026-12-11; nothing started · [ISS-175](issues/ISS-175-perf-c2-opts-omsi-view.md)
 - [ ] 🟡 **New crate C3: opts-derived (ADR-gated) (M-0198)** — phase 20, proposed 2026-12-11; nothing started · [ISS-176](issues/ISS-176-perf-c3-opts-derived.md)
@@ -555,15 +555,18 @@ _Small items discovered during implementation that don't warrant a milestone._
 
 **2026-12-27 — ISS-182, ISS-187, ISS-208 (merged through the PR flow; gates re-run one at a time)**
 
-- [x] 🟠 **ISS-182: unsafe policy docs (owner exception for two crates)** — done, merged in PR #55 as `47721893`; the gated commit `4d6b5650` is on master. ADR number open for the owner.
+- [x] 🟠 **ISS-182: unsafe policy docs (owner exception for two crates)** — done, merged in PR #55 as `47721893`; the gated commit `4d6b5650` is on master. ADR reference corrected 2026-12-27 by the agent: the record is [0075](../decisions/0075-counting-allocator-via-stats-alloc.md).
 - [x] 🟡 **ISS-187: derived cache limit (keep 4 GiB)** — done, merged in PR #54 as `315f62bd`; the gated commit `078867d1` is included. Follow-up open: one 4 GiB total or one cap per store.
 - [~] 🟡 **ISS-208: Blender bench kit, step 1 (spec check)** — step 1 merged in PR #50 as `903f5f4c`; gate on `e4d62f77` green. glTF export (step 2) not started.
+- [ ] 🟡 **ISS-210: committed fixtures `assets/test/bench/` (blocked)** — the fixtures need the kit's glTF export (ISS-208 step 2, not on master) and a Blender binary; chain ISS-210 to ISS-214 stopped there. [hand-back](research/blender-chain-handback.md)
 
 **2026-12-27 — open questions and open points (tickets ISS-244 to ISS-250)**
 
 - [ ] 🔴 **ISS-244: Gate summary says 0 skipped while tests were skipped** — [issue file](issues/ISS-244-runner-skipped-count.md)
-- [ ] 🔴 **ISS-245: The git pre-commit hook is not installed in this clone** — [issue file](issues/ISS-245-git-hook-not-installed.md)
-- [ ] 🔴 **ISS-246: Owner decisions open after the 2026-12-27 research** — [issue file](issues/ISS-246-owner-decisions-batch.md)
+- [ ] 🔴 **ISS-245: The git pre-commit hook is not installed in this clone** — [issue file](issues/ISS-245-git-hook-not-installed.md) · decided 2026-12-27 by the owner (relayed by the coordinator): not installed; rule removed from CLAUDE.md section 4 and CONTRIBUTING.md ([0077](../decisions/0077-pre-commit-hook-not-installed.md)). Reason: the hook is not active here and the local gate is the merge check
+- [ ] 🔴 **ISS-246: Owner decisions open after the 2026-12-27 research** — [issue file](issues/ISS-246-owner-decisions-batch.md) · decided 2026-12-27 by the agent: items 1 to 4 (widening strict, [0076](../decisions/0076-integer-float-strict.md); host surface order; allocator [0075](../decisions/0075-counting-allocator-via-stats-alloc.md); Chrono overlays base reuse, window 2)
+- [~] 🟠 **ISS-221: checker int and float strict; host surface order** — [issue file](issues/ISS-221-checker-static-types-with-inference-object-kind-ownership-declared-out.md) · decided 2026-12-27 by the agent: strict ([0076](../decisions/0076-integer-float-strict.md)); checker follow-up open; placeholders stay until ISS-223
+- [ ] 🟠 **ISS-223: host surface note** — [issue file](issues/ISS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) · note added 2026-12-27 by the agent: fields per kind now; throttle unit, position and walk_toward types, nearest return type supplied by this ticket
 - [ ] 🟠 **ISS-247: Build-lock wrappers live in the scratch folder** — [issue file](issues/ISS-247-lock-wrappers-into-repo.md)
 - [ ] 🟠 **ISS-248: Main checkout falls behind after worktree pushes** — [issue file](issues/ISS-248-main-checkout-drift.md)
 - [ ] 🟢 **ISS-249: ISS-221 ticket still says not merged** — [issue file](issues/ISS-249-iss221-status-stale.md)
