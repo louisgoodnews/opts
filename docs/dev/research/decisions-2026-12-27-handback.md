@@ -15,16 +15,23 @@
 | ISS-246 item 2 / ISS-221, ISS-223 | Host surface for vehicle and person | Fields per kind now, no new field; typed handles after ISS-223; catalogue generated from the manifest | none (ticket decision) | `throttle` unit and range, `position` type, `walk_toward` parameter type, `nearest` return type are not in the repo: supplied by ISS-223. Typed handle by ISS-223. Call convention by ISS-222. |
 | ISS-246 item 3 / ISS-240, ISS-182 | Counting allocator | (a) `stats_alloc` as a dev-dependency; no OPTS `unsafe` | [0075](../../decisions/0075-counting-allocator-via-stats-alloc.md) (also records the ISS-182 owner exception, which had no record) | Adding the crate: licence and supply-chain check not done here. ISS-182's "ADR 0071" reference is corrected to 0075 and §2.10. |
 | ISS-246 item 4 / ISS-243 | Chrono overlay tiles reuse the base parse | (b) reuse the base `MapTile`; prefetch window stays 2 | none (ticket decision; no rule changes) | Count of overlay tiles unknown: the agent cannot read the installation, and the repo has no count. Implementation (`opts-world-load`, importer) is open. |
-| ISS-245 | Git pre-commit hook | Not installed | none | Install is shared config for all worktrees and runs a full clippy and rustdoc build on every commit; no test commit possible here (no cargo). Next step in the ticket: install in a session that holds the build lock, one test commit. |
+| ISS-245 | Git pre-commit hook | Not installed; hook rule removed (owner decision, relayed by the coordinator) | [0077](../../decisions/0077-pre-commit-hook-not-installed.md) | Nothing open. The hook scripts stay in the repository as files. |
 
-CLAUDE.md: one note added under section 4 (the hook is not installed in this clone). No rule changed.
+Rule changes (owner-approved, speeds up the project; relayed by the coordinator):
+- CLAUDE.md section 4: the bullet "Never bypass the pre-commit hook" is removed (its gate-skip sentence is kept); the hook mention in the test-gate bullet is removed.
+- CONTRIBUTING.md: the opt-in "Git pre-commit hook" passage is removed.
+- Not touched: CLAUDE.md section 2 line 45 ("Merges that fast-forward skip the commit hook") and any other rule.
+
+Flags for the owner:
+- ISS-233 on the board cites "decision 0075" for its CLAUDE.md rewrite. 0075 is now the allocator record, so ISS-233 needs its own number (not edited here: not my ticket).
+- ISS-245 acceptance criterion "hook README" names a file that does not exist.
 
 ## Not decided (owner's)
 
 - Changes to CLAUDE.md rules: none made.
 - Permanent deletion of data: none involved.
 - Changes to the game's vision: none involved.
-- ISS-245: if the owner judges the hook too heavy, CLAUDE.md section 4 would change. That is the owner's call.
+- ISS-245: decided by the owner (hook not installed, rule removed); nothing open.
 
 ## Tickets and board
 
@@ -36,7 +43,7 @@ CLAUDE.md: one note added under section 4 (the hook is not installed in this clo
 
 ## Commits
 
-- Decision records, tickets, board, CLAUDE.md note: `01341e89`.
+- Decision records, tickets, board: `01341e89`. Hand-back: `e1ac0674`. Merge of `origin/master` with conflict resolution (ISS-245, ISS-246 status lines kept from this branch): see the merge commit on `master`. Hook decision 0077, rule removal: same merge.
 - This hand-back: see the merge message on `master`.
 
 ## Checks
