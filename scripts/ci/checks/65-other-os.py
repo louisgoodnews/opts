@@ -29,9 +29,9 @@ elif missing:
 for target in targets:
     if target in missing:
         continue
-    if target == ci.host_target():  # without --target, so the result of the clippy module is reused
-        ci.step(f"clippy for {target} (this system)",
-                "cargo clippy --workspace --all-targets --all-features -- -D warnings")
+    if target == ci.host_target():
+        # This system is checked by 50-clippy with the same command: running it again only cost time (ISS-230).
+        ci.log(f"{target} is this system: checked by 50-clippy, not again here")
         continue
     # C code is not compiled, so no foreign SDK is needed: see crosstools.py.
     ci.step(f"clippy for {target}",
