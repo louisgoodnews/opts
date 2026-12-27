@@ -29,14 +29,16 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   agent merges it itself. No pull request, no GitHub checks: the local gate decides.
   1. Commit on the agent branch. Commit only the files your session changed.
   2. Merge `origin/master` into the agent branch and resolve conflicts. Commit.
-  3. Run the full local gate on that exact commit:
-     `python scripts/local_ci.py --all --os all --strict`, under the build lock (section 4).
-     It must exit 0. Read the summary yourself and name every `SKIP` line in the hand-back.
+  3. Run the checks for what changed, on that exact commit. No full gate (owner decision
+     2026-12-27). Docs-only changes: `python scripts/local_ci.py --only 10-hygiene,20-docs,25-structure,30-script-tests`.
+     Code changes: `cargo test -p <changed crate>` through the build lock, never the whole
+     workspace. The change-based selection (ISS-232) replaces this list when it lands. Read
+     the summary yourself and name every module you did not run in the hand-back.
   4. Merge the gated commit into `master` (fast-forward or merge commit) and push `master`
      to origin: `git push origin master`.
   5. Remove your worktree (section 1), then touch the crate sources of the remaining
      worktrees (section 4).
-- Never merge a commit that was not gated. If `master` moved after the gate, merge the new
+- Never merge a commit that was not checked. If `master` moved after the gate, merge the new
   `master` into the agent branch and gate again.
 - Owner approval is not needed for these steps. Section 11 says what to do instead of asking.
 - `integration` is not a merge target; it stays where it is (an ancestor of `master`).
