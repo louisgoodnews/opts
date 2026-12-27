@@ -5,6 +5,7 @@
 | **Priority** | P1 |
 | **Milestone** | [M-0200](../../src/roadmap/phase-20/M-0200.md) (phase 20) |
 | **Status** | open: owner 2026-12-11: measure first; not started; desk research 2026-12-23, see Research below |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C5 |
 
 ## Summary

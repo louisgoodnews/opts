@@ -5,6 +5,7 @@
 | **Priority** | P0 |
 | **Milestone** | [M-0188](../../src/roadmap/phase-20/M-0188.md) (phase 20) |
 | **Status** | open: owner decided 2026-12-11: measure the two other maps cold first; measurement not yet done (M-0188); recorded in `docs/src/roadmap/phase-20/M-0188.md` |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 7; §1.1 item 6 |
 
 ## Summary

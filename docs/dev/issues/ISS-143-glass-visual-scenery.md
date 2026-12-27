@@ -5,6 +5,7 @@
 | **Priority** | P2 |
 | **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
 | **Status** | open: no facade capture yet; only a desk note ([research](../research/iss143-2026-12-24.md)) |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 

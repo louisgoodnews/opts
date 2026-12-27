@@ -7,6 +7,7 @@
 | **Milestone** | [M-0181](../../src/roadmap/phase-14/M-0181.md), Phase 14 (assigned 2026-12-08 by the project lead's request) |
 | **Depends on** | [M-0051 Editor Mode](../../src/roadmap/phase-6/M-0051.md) (Specified, not started): the editor must exist before a builder tool can live in it. Related: [M-0137](../../src/roadmap/phase-14/M-0137.md) (in-game visual mesh editor, proposed) |
 | **Status** | open: proposed 2026-12-08, blocked until the editor exists (M-0051); planning and desk research 2026-12-23 only, see Research below |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Request
 
