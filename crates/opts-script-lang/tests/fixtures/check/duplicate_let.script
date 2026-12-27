@@ -1,0 +1,6 @@
+script object "lamp" {
+  on tick(ctx) {
+    let a = 1
+    let a = 2
+  }
+}
