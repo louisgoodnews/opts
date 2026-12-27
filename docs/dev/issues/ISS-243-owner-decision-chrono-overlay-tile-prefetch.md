@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none |
-| **Status** | open: owner decision |
+| **Status** | decided 2026-12-27 by the agent: option (b). An overlay tile keeps the prefetched base `MapTile` and the overlays are applied on the frame thread, so the base file is not read again. The prefetch window stays 2, so at most two extra tiles are held. Number of tiles with active overlays on the installation: unknown (not counted by the agent). Open: the change in `opts-world-load` and the importer. |
 | **Area** | governance, streaming and tile reads |
 
 ## Question
@@ -21,3 +21,9 @@ Also open: how common Chrono overlays are in the owner's installation. The agent
 ## Clean-room note
 
 No OMSI file is read by the agent for this question (ADR-0002).
+
+## Decision (2026-12-27, by the agent)
+
+Option (b): reuse the base parse for overlay tiles, keep `PREFETCH_WINDOW = 2`. Reason: the memory cost is bounded by the window (two extra `MapTile` values), and option (c) would move the only parse of an overlay tile onto the frame thread. Count unknown: the agent cannot read the installation, and the research note gives no count. If the owner's catalogue scan later shows a large count, the window is the value to revisit, and option (a) is the fallback.
+
+Consequences: the change in `job/lookup/tiles.rs` and `tile/streaming.rs`, and the overlay application in `opts-importer` (it works on `MapTile`, which the base parse already gives), is open work. The ISS-163 and ISS-169 read-cost numbers must note that overlay tiles no longer read twice once this lands.

@@ -60,6 +60,8 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
 
 ## 4. Builds, gates and the commit hook
 
+> Note (2026-12-27, ISS-245): the pre-commit hook is not installed in this clone. Install it with `scripts/install-hooks.sh` as described in the ticket. The rules in this section are unchanged.
+
 - **Builds run one at a time.** Every `cargo` call goes through the lock wrapper
   `cargo-seq.sh` (not tracked in git; locate it with `command -v cargo-seq.sh`).
   Anything else that builds goes through `seq-run.sh`, for example
