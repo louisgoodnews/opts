@@ -5,7 +5,7 @@
 | **Priority** | P3 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
 | **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
-| **Status** | in progress: step 1 (spec check) merged in PR #50 (`903f5f4c`), gate on `e4d62f77` green; glTF export (step 2) not started; owner decisions D1 to D7 answered 2026-12-25 (strategy section 9); start in order. |
+| **Status** | in progress: step 1 (spec check) merged in PR #50 (`903f5f4c`), gate on `e4d62f77` green; step 2 (glTF export, AT1) started 2026-12-27 on `agent/iss208-step2`, Blender run open (see [hand-back](../research/iss208-step2-handback.md)); owner decisions D1 to D7 answered 2026-12-25 (strategy section 9); start in order. |
 | **Area** | agent tooling, Blender, content authoring |
 | **Strategy item** | S2 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
 
@@ -16,6 +16,13 @@ Bench kit `sdk/kits/bench.py`: spec check and glTF export. This is one step of t
 ## Depends on
 
 - ISS-207 and D6 (bounding-box convention)
+
+## Step 2 status (2026-12-27)
+
+- Done in code, not run in Blender: `sdk/kits/bench_bpy.py` (bpy build and export), `bench_geom.py` (parts, names, expected values), `bench_glb.py` (GLB reader), `bench_verify.py` (V2 counts, V3 pivot and footprint, SHA-256). Commit `a17c7415`. Unit tests: `scripts/test_bench_export.py`, `scripts/test_bench_glb.py`.
+- AT1 (equal SHA-256 on two runs): **open**. It needs a Blender run that is not on this machine; the script prints the SHA-256 on success.
+- AT8 (fixtures only from the kit script): **open**, nothing committed here; it applies to the fixtures of ISS-210.
+- Exporter option names in `bench_bpy.py` are unverified against a real Blender 4.x install.
 
 ## Acceptance criteria
 

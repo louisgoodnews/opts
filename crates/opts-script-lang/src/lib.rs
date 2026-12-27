@@ -36,6 +36,7 @@ mod lexer;
 mod parser;
 mod span;
 mod token;
+mod vm;
 
 pub use ast::{Handler, HandlerKind, Ident, Let, Script, ScriptKind, Stmt, StmtKind};
 pub use buffer::{Buffer, Motion};
@@ -46,3 +47,4 @@ pub use lexer::lex;
 pub use parser::parse;
 pub use span::Span;
 pub use token::{Keyword, Token, TokenKind};
+pub use vm::{compile, Event, FaultKind, Frame, Program, RunFault, Runtime, Value};
