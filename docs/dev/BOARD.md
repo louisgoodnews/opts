@@ -558,6 +558,7 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [x] 🟠 **ISS-182: unsafe policy docs (owner exception for two crates)** — done, merged in PR #55 as `47721893`; the gated commit `4d6b5650` is on master. ADR number open for the owner.
 - [x] 🟡 **ISS-187: derived cache limit (keep 4 GiB)** — done, merged in PR #54 as `315f62bd`; the gated commit `078867d1` is included. Follow-up open: one 4 GiB total or one cap per store.
 - [~] 🟡 **ISS-208: Blender bench kit, step 1 (spec check)** — step 1 merged in PR #50 as `903f5f4c`; gate on `e4d62f77` green. glTF export (step 2) not started.
+- [ ] 🟡 **ISS-210: committed fixtures `assets/test/bench/` (blocked)** — the fixtures need the kit's glTF export (ISS-208 step 2, not on master) and a Blender binary; chain ISS-210 to ISS-214 stopped there. [hand-back](research/blender-chain-handback.md)
 
 **2026-12-27 — open questions and open points (tickets ISS-244 to ISS-250)**
 
