@@ -11,7 +11,14 @@ checks only (no GitHub CI, no pull requests).
   ISS-235, ISS-234 and ISS-231 in one commit: the modules were written together and share `local_ci.py`.
   It is not split per ticket; each ticket's behaviour is tested separately in `scripts/test_local_ci.py`.
 - `6cf253f9` merge of `origin/master` (BOARD.md conflict: master's ISS-233 line with decision 0078 kept).
-- Final docs commit: board lines, issue status rows and this file (see the merge log for its hash).
+- `63e3d935` docs: board lines, issue status rows and this file.
+- `45f57614` merge of `origin/master` (second time: master moved during the work).
+- `44ee7947` docs(process): CLAUDE.md section 4 and decision 0089 (ISS-233).
+- `78cf6070` docs(board): the commit of ISS-233 cited (roadmap audit needs a resolvable hash).
+
+Pushed to `origin/master` as `78cf6070` (a fast-forward from this branch, run from the worktree). The main
+checkout at `C:/Users/LouisGoodnews/Documents/opts` is still on its old master: it needs
+`git merge --ff-only origin/master` there (not done by this agent: worktree isolation).
 
 ## What was built
 
