@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) (phase 20) |
-| **Status** | decided 2026-12-11: keep the 4 GiB limit; recorded in `docs/src/roadmap/phase-20/M-0193.md`. Docs aligned 2026-12-26. Open follow-up (not part of the decision): one 4 GiB total across products, or one cap per store (see research note) |
+| **Status** | done: merged in `3d52f7f6` (PR #54): the 4 GiB limit stays (owner, 2026-12-11; M-0193); follow-up open: one total across products, or one cap per store (see research note). |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 8; §5 N4 |
 
 ## Summary

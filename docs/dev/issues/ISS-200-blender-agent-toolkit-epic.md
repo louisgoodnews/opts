@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | in progress: strategy accepted (D1 to D7 answered 2026-12-25); of the implementation issues ISS-207 to ISS-214, ISS-207 has commits on `agent/bl-s1` (not merged). |
+| **Status** | in progress: strategy accepted (D1 to D7 answered 2026-12-25); ISS-207 (`66f8554c`) and ISS-209 (`950a43d7`) are done, ISS-208 has started, ISS-210 to ISS-214 are open. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | epic |
 

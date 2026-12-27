@@ -2,7 +2,7 @@
 
 *Goal: let an AI agent create OPTS content (scenery objects, vehicles, interiors) in Blender, with the project's documentation and an SDK as its context, and have every result checked by the local CI before it reaches the game.*
 
-**Status:** 📝 Proposed 2026-12-25 (owner request: a toolkit for agents that call Blender). Research only; no code, no format change, nothing started beyond the research stories.
+**Status:** 📝 Proposed 2026-12-25 (owner request: a toolkit for agents that call Blender). Research and strategy are done; ISS-207 (`66f8554c`) and ISS-209 (`950a43d7`) are done, ISS-208 has started.
 
 ## Sequencing (proposed)
 

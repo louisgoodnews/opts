@@ -5,7 +5,7 @@
 | **Issue** | ISS-052. Research item RG-11 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0169](../../src/roadmap/phase-18/M-0169.md) Vehicle Component Swaps (proposed 2026-11-22), kept separate from [M-0135](../../src/roadmap/phase-14/M-0135.md), which is not extended |
-| **Status** | open: kept separate by owner decision 2026-11-22, milestone M-0169 proposed (not approved to start). |
+| **Status** | done: scope decision only, recorded on M-0135 in `689d801f`: component swaps are M-0169, not M-0135; the swaps are not built and M-0169 is not approved to start. |
 
 ## Problem
 

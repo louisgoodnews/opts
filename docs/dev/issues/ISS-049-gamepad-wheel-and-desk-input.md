@@ -5,7 +5,7 @@
 | **Issue** | ISS-049. Research item RG-08 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0035](../../src/roadmap/phase-7/M-0035.md) for gamepad and wheel (owner decision 2026-11-22; [M-0142](../../src/roadmap/phase-7/M-0142.md) status line now agrees); [M-0168](../../src/roadmap/phase-18/M-0168.md) Driver's Desk Hardware Interface (proposed 2026-11-22) for the desk |
-| **Status** | open: gamepad and wheel in M-0035, desk interface in M-0168 (owner decision 2026-11-22; not approved to start), none started; desk research 2026-12-23, see Research below. |
+| **Status** | done: scoping only, closed by `34b1de56`: gamepad and wheel belong to M-0035 (M-0142 status and scope agree), the desk interface is proposed as M-0168; the features themselves are not built. |
 
 ## Problem
 

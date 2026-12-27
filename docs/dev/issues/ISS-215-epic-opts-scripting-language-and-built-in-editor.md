@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | in progress: strategy accepted by the owner 2026-12-25; of the implementation issues ISS-220 to ISS-227, ISS-220 and ISS-225 have started, not merged. |
+| **Status** | in progress: strategy accepted by the owner 2026-12-25; ISS-220 (`f14ab98b`) and ISS-225 (`4b658d1c`) are done, ISS-221 to ISS-224, ISS-226 and ISS-227 are open. |
 | **Area** | scripting language, runtime, editor (no code yet) |
 | **Kind** | epic |
 
