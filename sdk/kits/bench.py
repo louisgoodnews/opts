@@ -24,7 +24,7 @@ LIMITS = {
     "slats": (1, 50),
 }
 REQUIRED_KEYS = frozenset({"type", "length_m", "depth_m", "seat_height_m", "slats", "material"})
-MATERIAL_PATTERN = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
+MATERIAL_PATTERN = re.compile(r"[a-z][a-z0-9_]{0,63}")
 
 
 def _is_number(value):
@@ -32,12 +32,20 @@ def _is_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def _shown(value):
+    """The value as printed in a problem; a huge integer is named, not spelled out."""
+    if isinstance(value, int) and value.bit_length() > 64:
+        return "(a very large integer)"
+    return str(value)
+
+
 def _check_length(name, value, low, high):
     """Return the problems with one metre value."""
-    if not _is_number(value) or not math.isfinite(value):
+    # Only floats go to isfinite: it raises OverflowError for an int beyond the float range.
+    if not _is_number(value) or (isinstance(value, float) and not math.isfinite(value)):
         return [f"{name} must be a finite number"]
     if not low <= value <= high:
-        return [f"{name} = {value} is outside {low}..{high}"]
+        return [f"{name} = {_shown(value)} is outside {low}..{high}"]
     return []
 
 
@@ -47,7 +55,7 @@ def _check_slats(value):
     if isinstance(value, bool) or not isinstance(value, int):
         return ["slats must be an integer"]
     if not low <= value <= high:
-        return [f"slats = {value} is outside {low}..{high}"]
+        return [f"slats = {_shown(value)} is outside {low}..{high}"]
     return []
 
 
@@ -70,7 +78,7 @@ def check_spec(spec):
     if "slats" in spec:
         problems += _check_slats(spec["slats"])
     material = spec.get("material")
-    if "material" in spec and not (isinstance(material, str) and MATERIAL_PATTERN.match(material)):
+    if "material" in spec and not (isinstance(material, str) and MATERIAL_PATTERN.fullmatch(material)):
         problems.append("material must be a lower-case identifier (a-z, 0-9, _)")
     return problems
 
