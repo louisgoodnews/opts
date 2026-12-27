@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | open: no branch or commit yet; owner accepted the strategy 2026-12-25; depends on ISS-221. |
+| **Status** | in progress 2026-12-27: branch `agent/iss222` from `origin/master`; owner accepted the strategy 2026-12-25; depends on ISS-221 (done). |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T3 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
 

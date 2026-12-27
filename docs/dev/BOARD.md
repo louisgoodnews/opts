@@ -569,6 +569,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [ ] 🟢 **ISS-249: ISS-221 ticket still says not merged** — [issue file](issues/ISS-249-iss221-status-stale.md)
 - [ ] 🟠 **ISS-250: Board and issue statuses drift again after the 2026-12-27 merges** — [issue file](issues/ISS-250-board-status-sweep-2026-12-27.md)
 
+**2026-12-27 — ISS-222: bytecode compiler and VM (T3, M-0202)**
+
+- [~] 🟠 **ISS-222: bytecode compiler and VM with count budget and per-handler fault isolation** — [issue file](issues/ISS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md). Started 2026-12-27 on `agent/iss222`; hand-back: [iss222-handback.md](research/iss222-handback.md).
+
 **2026-12-14 — ISS-193 closed as obsolete (`agent/iss193`)**
 
 - [x] 🟢 **ISS-193: remove the orphan `transmap_log.rs`** (no milestone; found in the M-0006 deferred cleanup) — owner decision 2026-12-14 (option A): the file was never compiled (WIP commit `18b7d933`), so its wrong mode-3 label never reached a log; removed in `d25eb25d`. The live spawn log already prints the real `AlphaMode`. [Issue file](issues/ISS-193-transmap-mode3-log-label.md).
