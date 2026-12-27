@@ -44,8 +44,11 @@ Flags for the owner:
 ## Commits
 
 - Decision records, tickets, board: `01341e89`. Hand-back: `e1ac0674`. Merge of `origin/master` with conflict resolution (ISS-245, ISS-246 status lines kept from this branch): see the merge commit on `master`. Hook decision 0077, rule removal: same merge.
-- This hand-back: see the merge message on `master`.
+- Merge of `origin/master` with the hook decision: `6085ec78` (gated).
+- This hand-back's check section: final commit named in the hand-back message.
 
 ## Checks
 
-Recorded in the merge step below (filled in from the run).
+`python scripts/local_ci.py --only 10-hygiene,20-docs,25-structure,30-script-tests` on the merge commit `6085ec78`: `Local CI PASSED in 341 s: 0 failed, 0 skipped`, exit 0. Modules not run: none of the four were skipped; the full gate (decision 0074 does not require it for docs-only changes) was not run.
+
+Main checkout: see the merge step (ff-only into `C:/Users/LouisGoodnews/Documents/opts`, then push). The final head of this branch is named in the hand-back message.
