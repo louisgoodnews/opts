@@ -23,20 +23,29 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   (`git worktree remove ../opts-wt-<topic>`), then touch the crate sources of the
   remaining worktrees (see section 4).
 
-## 2. Merge and push
+## 2. Merge and push (worktree flow, decision 0074)
 
-- Agents do not push, and do not merge into `master` unless the user asks for that
-  step in so many words.
-- Every pull request step goes through `scripts/pr-lifecycle.py` (open, advance, merge,
-  reject; see `scripts/prflow/README.md`). AI agents use it instead of GitHub CI. The
-  local gate on the exact commit decides, and GitHub's checks are not consulted. Do not
-  open, merge or close a pull request by hand with `gh api`.
-- The flow is: the agent branch is merged straight into `master`. `integration` is no
-  longer the merge target; it stays where it is (an ancestor of `master`). Merges that
-  fast-forward skip the commit hook, so run the gate first (section 4).
-  *Why:* merging through `integration` duplicated the merges and caused repeated
-  conflicts in the board and roadmap files.
-  *Source:* [decision 0009](docs/decisions/0009-merge-flow-master.md) and CONTRIBUTING.md (hand back the branch).
+- Work happens in your worktree on `agent/<topic>` (section 1). When the work is done, the
+  agent merges it itself. No pull request, no GitHub checks: the local gate decides.
+  1. Commit on the agent branch. Commit only the files your session changed.
+  2. Merge `origin/master` into the agent branch and resolve conflicts. Commit.
+  3. Run the full local gate on that exact commit:
+     `python scripts/local_ci.py --all --os all --strict`, under the build lock (section 4).
+     It must exit 0. Read the summary yourself and name every `SKIP` line in the hand-back.
+  4. Merge the gated commit into `master` (fast-forward or merge commit) and push `master`
+     to origin: `git push origin master`.
+  5. Remove your worktree (section 1), then touch the crate sources of the remaining
+     worktrees (section 4).
+- Never merge a commit that was not gated. If `master` moved after the gate, merge the new
+  `master` into the agent branch and gate again.
+- Owner approval is not needed for these steps. Section 11 says what to do instead of asking.
+- `integration` is not a merge target; it stays where it is (an ancestor of `master`).
+  Merges that fast-forward skip the commit hook, so run the gate first (section 4).
+  *Why:* merging through `integration` duplicated the merges and caused repeated conflicts in
+  the board and roadmap files. Pull requests added a draft and ready step that GitHub did not
+  always apply, and it blocked merges that the local gate had already passed.
+  *Source:* [decision 0074](docs/decisions/0074-worktree-merge-flow.md) (replaces 0009 and the
+  pull request flow in `scripts/prflow/README.md`).
 
 ## 3. Scratch files, not `/tmp`
 
@@ -146,3 +155,15 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
 - Every public item has rustdoc, and each new module has `//!` documentation (BOARD DoD 4, 5).
 - The Definition of Ready and Definition of Done are in
   [docs/dev/BOARD.md](docs/dev/BOARD.md). They are the completion bar for every work item.
+
+## 11. Unclear work and questions
+
+- A requirement is unclear, or a decision is missing: start a research agent. It writes its
+  report into `docs/dev/research/` in the repository (never only in a scratch folder), commits
+  it on its branch and merges it under section 2.
+- A question for the owner, a problem outside the current task, or a new idea: open a new
+  ticket in `docs/dev/issues/` (next free ISS number, status `open`, a line on the board). Do
+  not stop to wait for an answer.
+- Reports go into `docs/`. Scratch files (logs, intermediate output) stay in the scratch folder.
+- The owner is asked only for permanent deletion of data, changes to the vision, and changes to
+  these rules.
