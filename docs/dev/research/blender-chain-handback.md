@@ -31,7 +31,7 @@ Run by hand on the branch (no pre-commit hook in this clone, ISS-245):
 - `python scripts/test_local_ci.py`
 - `python scripts/local_ci.py --only 10-hygiene,20-docs,25-structure,30-script-tests`
 
-Results: `test_local_ci.py` OK (18 tests); `local_ci.py` passed on all four modules, 0 failed, 0 skipped at module level (run in 475 s, logs in `target/local-ci/20261227T073801Z-22980/`). Inside the script tests some unittest cases report skipped (`test_linux_only` and `test_blender_detect` among them, 2 to 6 per module); these are unittest-level skips, not module skips. Not run: `28-assets`, `29-blender-export` and the `extra` group (not in the requested list, and only docs changed).
+Results on the merge commit `9d7b76d6` (after master moved): `test_local_ci.py` OK; `local_ci.py` passed on all four modules, 0 failed, 0 skipped at module level (409 s, logs in `target/local-ci/20261227T074845Z-24372/`). An earlier run on `9bb10e33` also passed (18 tests OK; logs `target/local-ci/20261227T073801Z-22980/`). Inside the script tests some unittest cases report skipped (`test_linux_only` and `test_blender_detect` among them, 2 to 6 per module); these are unittest-level skips, not module skips. Not run: `28-assets`, `29-blender-export` and the `extra` group (not in the requested list, and only docs changed).
 
 ## What is open
 
