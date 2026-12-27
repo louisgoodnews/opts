@@ -1,0 +1,5 @@
+script vehicle "bus" {
+  on tick(ctx) {
+    let limit: kmh = 5 m
+  }
+}

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0194](../../src/roadmap/phase-20/M-0194.md) (phase 20) |
-| **Status** | open: research spike approved 2026-12-11, not started; desk research 2026-12-23, see Research below |
+| **Status** | open: spike answered on desk 2026-12-27: no-go for the tape as specified; measurement in [ISS-237](ISS-237-perf-script-vm-dispatch-bench.md), new traffic follow-up [ISS-236](ISS-236-perf-ai-traffic-writes-per-frame.md). See "Spike answers, 2026-12-27" in the desk note |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N3; §7.2 item 5 |
 
 ## Summary

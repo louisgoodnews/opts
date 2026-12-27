@@ -1,0 +1,19 @@
+# ISS-233: CLAUDE.md section 4: rewrite the gate rules for change-based gating
+
+| **Priority** | P1 |
+| **Milestone** | none |
+| **Status** | open: starts after ISS-229, ISS-230 and ISS-232 are merged; decision record 0075 to be written then. |
+| **Area** | process (`CLAUDE.md` section 4, `CONTRIBUTING.md`, `scripts/prflow/README.md`) |
+| **Source** | owner, 2026-12-27: remove the safety rules that force a full gate on every change |
+
+## Summary
+
+`CLAUDE.md` section 4 requires the full workspace test gate on every merge, forbids any other gate as merge decider and names all skip rules. The owner asked to remove these rules where a targeted check is enough. This ticket rewrites section 4 to match the tooling of ISS-229 to ISS-232, and writes decision 0075 with the reasons.
+
+Kept in the rewrite: the pre-commit hook is never bypassed without a logged reason; security scanners always run; every skipped module is named in the hand-back; no attribution in commits.
+
+## Acceptance criteria
+
+- Section 4, `CONTRIBUTING.md` and `scripts/prflow/README.md` describe the same gate.
+- `docs/decisions/0075-change-based-gate.md` records the decision and supersedes the full-gate wording in section 4.
+- `scripts/test_local_ci.py` still passes.

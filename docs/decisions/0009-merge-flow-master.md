@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Status** | decided |
+| **Status** | superseded by [0074](0074-worktree-merge-flow.md) (2026-12-27); the merge target is still `master` |
 | **Date** | 2026-12-01 |
 | **Decided by** | owner |
 | **Scope** | merge flow; `CLAUDE.md` section 2 and the board's fast-forward note still describe integration first |

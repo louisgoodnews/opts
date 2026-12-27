@@ -1,0 +1,5 @@
+script object "lamp" {
+  on tick(ctx) {
+    self.board_next(2 m, 2 s, 2.5 EUR)
+  }
+}
