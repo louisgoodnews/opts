@@ -48,4 +48,4 @@ Results on the merge commit `9d7b76d6` (after master moved): `test_local_ci.py` 
 
 ## Merge
 
-No code merged beyond the docs-only status change and this hand-back. The branch went to master by fast-forward in the main checkout, as decision 0074 requires.
+No code merged beyond the docs-only status change and this hand-back. The branch reached master by fast-forward (`HEAD:master`, from the worktree, because the main checkout was not reachable from the agent's sandbox). Master moved four times during the run; each time the branch was merged with master and the checks re-run. The last full run was on `c8961a21`, which is the pushed master head.
