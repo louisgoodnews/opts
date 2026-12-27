@@ -441,8 +441,11 @@ _Proposed from the [performance paradigm audit](audits/perf-paradigms-2026-12-11
 - [~] 🟡 **Allocation and scratch buffers (M-0191)** — phase 20; allocation counts per step recorded, per-bake count and fix not started · [ISS-162](issues/ISS-162-perf-allocation-per-step.md)
 - [ ] 🟢 **Zero-copy read path for OMSI tiles and meshes (M-0192)** — phase 20, proposed 2026-12-11; nothing started · [ISS-163](issues/ISS-163-perf-zero-copy-omsi-read.md)
 - [ ] 🟡 **Content-addressed derived-data store (M-0193)** — phase 20, proposed 2026-12-11; nothing started · [ISS-164](issues/ISS-164-perf-content-addressed-derived-data.md)
-- [ ] 🟢 **Script-tape compilation (research) (M-0194)** — phase 20, proposed 2026-12-11; nothing started · [ISS-167](issues/ISS-167-perf-n3-script-tape.md)
-- [ ] 🟡 **Arc-length lookup tables for lanes (research) (M-0195)** — phase 20, proposed 2026-12-11; nothing started · [ISS-172](issues/ISS-172-perf-n8-arc-length-tables.md)
+- [~] 🟢 **Script-tape compilation (research) (M-0194)** — phase 20, proposed 2026-12-11; nothing started · [ISS-167](issues/ISS-167-perf-n3-script-tape.md) Research spike in progress 2026-12-27 (`agent/research-spikes-2026-12-27`).
+- [~] 🟡 **Arc-length lookup tables for lanes (research) (M-0195)** — phase 20, proposed 2026-12-11; nothing started · [ISS-172](issues/ISS-172-perf-n8-arc-length-tables.md) Research spike in progress 2026-12-27 (`agent/research-spikes-2026-12-27`).
+- [~] 🟡 **Index sidecar for zero-parse record views of OMSI text files (research) (M-0188)** — phase 20, proposed 2026-12-11; research spike in progress 2026-12-27 (`agent/research-spikes-2026-12-27`) · [ISS-169](issues/ISS-169-perf-n5-index-sidecar.md)
+- [~] 🟡 **Spawn batches for tile objects (research) (M-0189)** — phase 20, proposed 2026-12-11; research spike in progress 2026-12-27 (`agent/research-spikes-2026-12-27`) · [ISS-170](issues/ISS-170-perf-n6-spawn-batches.md)
+- [~] 🟡 **Static CSR collision grid and per-class traffic grids (research) (M-0196)** — phase 20, proposed 2026-12-11; research spike in progress 2026-12-27 (`agent/research-spikes-2026-12-27`) · [ISS-173](issues/ISS-173-perf-n9-class-collision-grids.md)
 - [ ] 🟡 **New crate C1: opts-spatial-lanes (ADR-gated) (M-0196)** — phase 20, proposed 2026-12-11; nothing started · [ISS-174](issues/ISS-174-perf-c1-opts-spatial-lanes.md)
 - [ ] 🟢 **New crate C2: opts-omsi-view (ADR-gated) (M-0197)** — phase 20, proposed 2026-12-11; nothing started · [ISS-175](issues/ISS-175-perf-c2-opts-omsi-view.md)
 - [ ] 🟡 **New crate C3: opts-derived (ADR-gated) (M-0198)** — phase 20, proposed 2026-12-11; nothing started · [ISS-176](issues/ISS-176-perf-c3-opts-derived.md)

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
-| **Status** | open: research spike approved 2026-12-11, not started; desk research 2026-12-23, see Research below |
+| **Status** | open: research spike in progress since 2026-12-27 (`agent/research-spikes-2026-12-27`); desk research 2026-12-23, see Research below |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N6 |
 
 ## Summary
