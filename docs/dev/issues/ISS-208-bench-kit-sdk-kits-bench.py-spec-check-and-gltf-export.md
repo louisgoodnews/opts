@@ -17,6 +17,13 @@ Bench kit `sdk/kits/bench.py`: spec check and glTF export. This is one step of t
 
 - ISS-207 and D6 (bounding-box convention)
 
+## Step 2 status (2026-12-27)
+
+- Done in code, not run in Blender: `sdk/kits/bench_bpy.py` (bpy build and export), `bench_geom.py` (parts, names, expected values), `bench_glb.py` (GLB reader), `bench_verify.py` (V2 counts, V3 pivot and footprint, SHA-256). Commit `a17c7415`. Unit tests: `scripts/test_bench_export.py`, `scripts/test_bench_glb.py`.
+- AT1 (equal SHA-256 on two runs): **open**. It needs a Blender run that is not on this machine; the script prints the SHA-256 on success.
+- AT8 (fixtures only from the kit script): **open**, nothing committed here; it applies to the fixtures of ISS-210.
+- Exporter option names in `bench_bpy.py` are unverified against a real Blender 4.x install.
+
 ## Acceptance criteria
 
 - Two runs give equal SHA-256 for the output (AT1) and exit code 0.
