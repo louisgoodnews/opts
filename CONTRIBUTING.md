@@ -107,7 +107,6 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
   ./scripts/local-ci.sh --os all # also checks the code for Linux, macOS and Windows
   ```
   The modules, options and logs are described in [scripts/ci/README.md](scripts/ci/README.md).
-- **Git pre-commit hook (opt-in):** `scripts/install-hooks.sh` sets `core.hooksPath` to `scripts`. The hook checks the **staged** tree (exported to `target/precommit-tree` when you have unstaged changes, so they cannot hide a broken commit; no `git stash`): conflict markers, formatting, Clippy and Rustdoc with `-D warnings`, the roadmap copies, links, roadmap audit, crate graph, structure limits and OMSI boundary. `OPTS_PRECOMMIT_TESTS=1` adds the test suite (CI always runs it). `git commit --no-verify` skips it; CI does not skip.
 - **Disk:** `target/` grows to over 100 GB with several worktrees. Share one with `CARGO_TARGET_DIR`, and trim it with `cargo clean -p <crate>` or `cargo sweep --time 14` (`cargo install cargo-sweep`).
 
 ### 🤖 AI Agent Sessions: One Work Station Each

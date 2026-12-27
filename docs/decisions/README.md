@@ -91,5 +91,8 @@ file stays, with its status updated and a link to the new one).
 | [0070](0070-determinism-rules.md) | 2026-12-13 | Determinism rules for order and float paths (M-0184): the rules page as binding for N2 and C5; owner answers recorded | accepted |
 | [0071](0071-replay-format.md) | 2026-12-13 | Replay format for saved sessions and traffic runs (ISS-191): input log with keyframes recommended; first scope traffic only | proposed |
 | [0074](0074-worktree-merge-flow.md) | 2026-12-27 | Agents merge their worktree branches locally after the full gate; no pull requests (supersedes 0009) | accepted |
+| [0075](0075-counting-allocator-via-stats-alloc.md) | 2026-12-27 | Allocation counts use `stats_alloc` as a dev-dependency, no OPTS `unsafe`; also records the ISS-182 owner exception (ISS-240) | accepted |
+| [0076](0076-integer-float-strict.md) | 2026-12-27 | `int` and `float` do not mix; script authors write `2.0` (ISS-221, ISS-246) | accepted |
+| [0077](0077-pre-commit-hook-not-installed.md) | 2026-12-27 | The git pre-commit hook is not installed; its rule is removed from CLAUDE.md and CONTRIBUTING.md (ISS-245) | accepted |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.
