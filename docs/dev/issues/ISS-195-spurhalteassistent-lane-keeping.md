@@ -5,6 +5,7 @@
 | **Priority** | P3 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
 | **Status** | open: intake, desk research only, no code. Not Ready: no milestone (Ready rule 1), and acceptance cannot be written until the lane source is decided (rule 2). |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-bevy` vehicle input and steering; road data in the map loader |
 
 ## Summary
