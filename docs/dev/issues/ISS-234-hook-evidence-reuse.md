@@ -1,0 +1,17 @@
+# ISS-234: Gate: reuse hook evidence for clippy, rustdoc and format when the tree is unchanged
+
+| **Priority** | P2 |
+| **Milestone** | none |
+| **Status** | open: approved by the owner 2026-12-27 (option H accepted); starts after ISS-232 and ISS-233. |
+| **Area** | CI tooling (`scripts/pre-commit`, `scripts/local_ci.py`) |
+| **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option H |
+
+## Summary
+
+The pre-commit hook already runs clippy, rustdoc and format on the index tree and writes evidence with the tree and HEAD hash. The merge gate could take that evidence for modules 15, 50 and 70 when the tree hash is the same. Saving: 50 to 815 s, 70 to 532 s, 15 to 167 s per merge.
+
+## Acceptance criteria
+
+- The merge gate accepts hook evidence only when the tree hash of the gated commit equals the evidence's tree hash; otherwise it runs the module.
+- The hand-back names every module whose result came from evidence, with the evidence file.
+- Test: a changed file invalidates the evidence (`scripts/test_local_ci.py`).
