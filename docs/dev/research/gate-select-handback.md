@@ -100,3 +100,14 @@ Per module, merge serial / merge parallel: 15-format 30/20, 20-docs 18/13, 25-st
 - `scripts/local_ci.py`, `scripts/ci/cilib.py` (`scope()`), `scripts/ci/checks/50|55|60|65|70` (cargo scope)
 - `scripts/prflow/gate.py`, `lifecycle.py`, `policy.py`, `cli.py`, README (modes `commit` and `merge`)
 - `scripts/test_local_ci.py`, `scripts/test_pr_lifecycle.py`, `scripts/ci/README.md`
+
+## ISS-233: CLAUDE.md changes (owner blanket acceptance 2026-12-27)
+
+Named as the owner asked. Decision record 0089 (`docs/decisions/0089-gate-change-based-selection.md`).
+- CLAUDE.md section 2, step 3: the merge check is `--changed --strict`; the fixed list of commands is removed.
+- CLAUDE.md section 2, the sentence on fast-forward merges and the commit hook: replaced by "the hook is not installed (decision 0077)".
+- CLAUDE.md section 4 rewritten: title "Builds and gates" (no hook); the full test gate is replaced by
+  the change-based gate, the commit tier, the merge check, hook evidence reuse (ISS-234) and the parallel
+  strands (ISS-231); "CI always runs the tests" removed (no GitHub CI for agents); other rules kept.
+- CONTRIBUTING.md pre-merge line: `local_ci.py --changed --strict` on the exact commit.
+- docs/decisions/README.md: row for 0089.

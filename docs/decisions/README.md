@@ -105,5 +105,6 @@ file stays, with its status updated and a link to the new one).
 | [0086](0086-iss194-tempomat-from-20-kmh-on-key-k.md) | 2026-12-27 | ISS-194: the tempomat holds speed from 20 km/h, is cancelled by brake, throttle, second press or neutral, and uses key K | accepted |
 | [0087](0087-iss195-lane-hint-centre-line-player-only.md) | 2026-12-27 | ISS-195: the lane-keeping assistant is a hint only, measured to the centre line of the path, for the player's bus only, from 20 km/h, on key I | accepted |
 | [0088](0088-iss196-greeting-distance-is-spatial.md) | 2026-12-27 | ISS-196: the greeting's "distance" is spatial, with a 1 m reference and a 41 m maximum; the voice licence and the game run stay open | accepted |
+| [0089](0089-gate-change-based-selection.md) | 2026-12-27 | The merge check runs what the change touches; no full gate; commit tier and hook evidence (supersedes the full gate of 0074) | accepted |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.

@@ -2,7 +2,7 @@
 
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | open: starts after ISS-229, ISS-230 and ISS-232 are merged; decision record 0075 to be written then. |
+| **Status** | done 2026-12-27 on `agent/gate-select`: section 4 rewritten, decision 0089 written, section 2 hook sentence fixed. |
 | **Area** | process (`CLAUDE.md` section 4, `CONTRIBUTING.md`, `scripts/prflow/README.md`) |
 | **Source** | owner, 2026-12-27: remove the safety rules that force a full gate on every change |
 
