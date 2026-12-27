@@ -1,0 +1,5 @@
+script object "lamp" {
+  on tick(ctx) {
+    let width: widget = 1
+  }
+}
