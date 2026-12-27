@@ -48,7 +48,9 @@ class Fixture(unittest.TestCase):
 
     def env(self):
         lock = Path(self.logs.parent) / "build.lock"  # never the repository's own build lock
-        return {**os.environ, "CI_CHECKS_DIR": str(self.checks), "CI_LOG_ROOT": str(self.logs),
+        # The gate sets OPTS_BUILD_LOCK_HELD for its own children; a test must not inherit it.
+        env = {k: v for k, v in os.environ.items() if k != "OPTS_BUILD_LOCK_HELD"}
+        return {**env, "CI_CHECKS_DIR": str(self.checks), "CI_LOG_ROOT": str(self.logs),
                 "OPTS_BUILD_LOCK": str(lock)}
 
     def run_ci(self, *args):
