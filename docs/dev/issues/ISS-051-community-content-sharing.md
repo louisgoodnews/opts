@@ -6,6 +6,7 @@
 | **Severity** | minor |
 | **Milestone** | [Phase 6](../../src/roadmap/phase-6/README.md) Modding Ecosystem; depends on [M-0051](../../src/roadmap/phase-6/M-0051.md) Editor Mode (E1 to E6 open, not started). Scheduled after the editor, per the owner 2026-11-26. |
 | **Status** | open: proposed 2026-11-22, planned under Phase 6; no code; desk research 2026-12-23, see Research below. |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 

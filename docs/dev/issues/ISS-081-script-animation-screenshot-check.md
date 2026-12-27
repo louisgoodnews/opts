@@ -6,6 +6,7 @@
 | **Severity** | minor |
 | **Milestone** | [M-0045](../../src/roadmap/phase-4/M-0045.md) Script-Driven Vehicle Animation, Lights and Doors |
 | **Status** | open: the SD200 screenshot comparison has not been run; only a desk note exists ([research note](../research/iss081-2026-12-24.md)) |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 

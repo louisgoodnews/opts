@@ -6,6 +6,7 @@
 | **Severity** | minor |
 | **Milestone** | [M-0169](../../src/roadmap/phase-18/M-0169.md) Vehicle Component Swaps (proposed 2026-11-22), kept separate from [M-0135](../../src/roadmap/phase-14/M-0135.md), which is not extended |
 | **Status** | open: kept separate by owner decision 2026-11-22, milestone M-0169 proposed (not approved to start). |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 
