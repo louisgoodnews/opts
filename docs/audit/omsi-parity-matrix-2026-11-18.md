@@ -176,7 +176,7 @@ Four audit findings still bear on parity and are confirmed in this pass: the def
 | Engine, scenery and AI sound | corpus `Sounds` (events) | PARTLY | M-0102, M-0139, M-0140 first slices (2026-10-20) |
 | Interior rattles and road shake | OPTS addition; OMSI rattle behaviour not checked | DONE-U | M-0146 Implemented 2026-10-26 |
 | Joystick and wheel | manual §2.2 | PARTLY | Gamepad and wheel rebinding open (M-0142, phase 7) |
-| TrackIR head tracking | manual §4.1 | MISSING (OOS?) | No TrackIR code or doc hit in crates or docs |
+| TrackIR head tracking | manual §4.1 | MISSING (in scope, owner 2026-11-22; decision 0079: opentrack UDP receiver in M-0166, no native SDK in the first version) | No TrackIR code or doc hit in crates or docs; the no-op device in `head_track/` is the place for it |
 | Driver, passenger, external and map views | manual §2.7 (F2–F4) | DONE-U | camera-system.md; M-0109 door camera Done 2026-10-29 |
 
 ### N. Settings, help and UI

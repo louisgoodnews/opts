@@ -570,7 +570,7 @@ Note: **🎓 Tutorials & Examples**
 - [ ] **🎯 TrackIR head tracking (RG-04)** — [M-0166](docs/src/roadmap/phase-18/M-0166.md) (ISS-045), proposed
 - [ ] **🏆 Career and progression (RG-06)** — [M-0167](docs/src/roadmap/phase-18/M-0167.md) (ISS-047), proposed; owner confirmation of scope to come
 - [ ] **🕹️ Driver's desk hardware interface (RG-08)** — [M-0168](docs/src/roadmap/phase-18/M-0168.md) (ISS-049), proposed; gamepad and wheel stay in [M-0035](docs/src/roadmap/phase-7/M-0035.md)
-- [ ] **🔁 Vehicle component swaps (RG-11)** — [M-0169](docs/src/roadmap/phase-18/M-0169.md) (ISS-052), proposed; separate from M-0135
+- [ ] **🔁 Vehicle component swaps (RG-11)** — [M-0169](docs/src/roadmap/phase-18/M-0169.md) (ISS-052), approved 2026-11-25, not started; separate from M-0135
 - [~] **🎫 Stop-dependent fares (RG-12)** — [M-0170](docs/src/roadmap/phase-18/M-0170.md) (ISS-053), in progress: stops only, zone fares not built (decision 0035)
 - [ ] **💥 Collision response: passengers, police and ambulance (RG-03)** — [M-0171](docs/src/roadmap/phase-18/M-0171.md) (ISS-044), proposed
 - [ ] **🧭 Scenario editor: scenarios, challenges and scoring (RG-07)** — [M-0172](docs/src/roadmap/phase-18/M-0172.md) (ISS-048), proposed

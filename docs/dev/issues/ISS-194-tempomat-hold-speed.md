@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | open: intake, desk research only, no code. Not Ready: no milestone (Ready rule 1), and the owner has not confirmed the draft acceptance (rule 2). |
+| **Status** | decided 2026-12-27 by the agent (decision 0086): hold from 20 km/h, cancelled by brake, throttle, second `K` or neutral; key `K` (`t` stays with `ticket`). Open: HUD, saving, OMSI `keyboard.cfg` check. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-bevy` vehicle input and simulation; key bindings in `control/keys` |
 
