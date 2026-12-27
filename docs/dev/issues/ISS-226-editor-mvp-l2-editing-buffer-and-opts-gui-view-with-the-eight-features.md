@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | open: no branch or commit yet; owner accepted the strategy 2026-12-25; depends on ISS-220, ISS-224, ISS-225. |
+| **Status** | in progress 2026-12-27 on `agent/iss226-editor-mvp`: L2 buffer slice first; ISS-224 (T5, Run/Stop) is open, so features 6 and the Bevy view are open. Depends on ISS-220 (done `f14ab98b`), ISS-224 (open), ISS-225 (done `4b658d1c`). |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T7 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
 
