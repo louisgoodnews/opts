@@ -36,7 +36,7 @@ Four audit findings still bear on parity and are confirmed in this pass: the def
 | Map, scenery and texture formats (`.sco`, `.sli`, `.tga`, `.dds`, `.o3d`, `.x`) | corpus:Sceneryobjects, corpus:maps | DONE-T | M-0013, M-0015, M-0018, M-0019 |
 | Script textures (`[scripttexture]`, `ST*`) | Destination displays, canvases | PARTLY | M-0094 done; M-0100 partly built (fonts and some `ST*` calls open) |
 | Text textures (`[texttexture]`) | Static signs and displays | DONE-T | M-0039 (static strings; named sources open) |
-| Setvars per bus | manual §2 options; corpus `setvar` | DONE-T | M-0081, M-0110 |
+| Setvars per bus | manual §2 options; corpus `setvar` | DONE-T | M-0078, M-0110 |
 
 ### B. Drivetrain and brakes
 
@@ -145,7 +145,7 @@ Four audit findings still bear on parity and are confirmed in this pass: the def
 | Multiple buses; switch, add, delete | manual §3.3.1–3.3.3 | DONE-U | M-0068 Implemented and verified live (2026-10-13), session vehicles |
 | Place a bus at a map point or preset | manual §3.3.4 | N/E | Not located |
 | Save and load a situation | manual §3.1 | DONE-T | M-0069 Done 2026-10-13 (session save and restore) |
-| Bus configuration presets | corpus `option_presets/` | DONE-T | M-0080 Complete 2026-10-30 |
+| Bus configuration presets | corpus `option_presets/` | DONE-T | M-0077 Complete 2026-10-30 |
 | Livery and repaint selection | manual §1.2 (customisation); corpus repaints | PARTLY | M-0032 selection and load-time application shipped; editing not in scope |
 
 ### K. Map, world, traffic and pedestrians
@@ -185,7 +185,7 @@ Four audit findings still bear on parity and are confirmed in this pass: the def
 |---|---|---|---|
 | Keyboard reference | manual §1.8 | PARTLY | Help table incomplete (see GAP-18) |
 | Settings registry | manual §2.1 options | PARTLY | M-0063 started; 22 settings and protocol done |
-| Accessibility and localisation | (OPTS addition) | PARTLY | M-0065 automatic part done; M-0086 language packs implemented |
+| Accessibility and localisation | (OPTS addition) | PARTLY | M-0065 automatic part done; M-0083 language packs implemented |
 | UI scale and font settings | (OPTS addition) | DONE-U | M-0109 Done 2026-10-29 |
 | Start time from the map | manual §2.8 (set time) | DONE-T | M-0070 Complete 2026-10-18 |
 
@@ -195,7 +195,7 @@ Four audit findings still bear on parity and are confirmed in this pass: the def
 |---|---|---|---|
 | Route editor | manual (route editor named in §1.1) | PLANNED | M-0051 editor mode specified; M-0055, M-0056, M-0092 specified |
 | Vehicle mesh and profile editor | (OPTS plan) | PLANNED | M-0135 to M-0137 proposed |
-| Viewpoint editor | (OPTS feature) | DONE-U | M-0087 Done 2026-10-29 (OPTS ahead of OMSI here) |
+| Viewpoint editor | (OPTS feature) | DONE-U | M-0084 Done 2026-10-29 (OPTS ahead of OMSI here) |
 | Train formation editor | (OPTS feature) | DONE-T | M-0106 Done 2026-10-15 |
 
 ## Ranked gaps (top 20)
