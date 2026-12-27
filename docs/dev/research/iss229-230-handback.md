@@ -10,6 +10,12 @@ Date: 2026-12-27. Branch: `agent/gate-tooling`, from `origin/master` (`950a43d7`
 - `c2ac1886` chore(ci): one rustfmt check for the workspace, and no second clippy run for this system (ISS-230).
 - Final commit: ticket status rows and board lines `[x]` for both, plus this file.
 
+- Merges of `origin/master`: `201260ec` moved master during the work, then `9a924ff7` (merges
+  `68be34ff` and `26b2ead0` on this branch, final head is the last commit of this branch). One
+  add/add conflict in the ISS-229 and ISS-230 ticket files (master had the same tickets with status
+  "open"): this branch's files kept; BOARD.md conflict resolved, master's gate block kept with the two
+  closed lines of ISS-229 and ISS-230.
+
 ## What changed
 
 - ISS-229: `scripts/local_ci.py` takes prflow's build lock (`OPTS_BUILD_LOCK`, else the git common
@@ -33,6 +39,7 @@ After the change: `python scripts/test_local_ci.py` → 18 tests OK.
 ## Gate runs and results
 
 - Full gate: NOT run (owner: no full gates any more).
+- After the merges: `local_ci.py --only 10-hygiene,20-docs,25-structure` exit 0; `test_local_ci.py` 18 OK.
 - `python scripts/local_ci.py --only 10-hygiene,15-format,20-docs,25-structure,30-script-tests` →
   PASSED in 129 s, 0 failed, 0 skipped (log: `target/local-ci/20261227T064802Z-18040/`, run on `950a43d7`
   plus the working tree of ISS-229/230; the module list is the same as on the two commits).
