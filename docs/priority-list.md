@@ -1,7 +1,7 @@
 # Priority list
 
-Status: 2026-12-01, after the merges on `integration` up to the board closeout `c5dfa5f2` (integration and
-master are both at `c5dfa5f2`). Since 2026-11-24 this covers ISS-127 stages 0 to 3, M-0153 stop request,
+Status: 2026-12-26, refreshed from the board of 2026-12-24. Merges go straight to `master` (CLAUDE.md §2);
+`integration` is no longer the merge target. Earlier status: 2026-12-01, at the board closeout `c5dfa5f2`. Since 2026-11-24 this covers ISS-127 stages 0 to 3, M-0153 stop request,
 M-0157 breakdowns (electrics slice), ISS-007, ISS-008 and ISS-009 (part), ISS-100 and ISS-101 (part), ISS-128
 stages 1 and 2, and the UI test fix. The board ([BOARD.md](dev/BOARD.md)) keeps the detail;
 this page is the order in which the open work should be taken.
@@ -53,7 +53,7 @@ Review queue (not ordered here): the reader specs ISS-110 to ISS-124 and the oth
 ## 3. Recently merged (for reference)
 
 - `agent/iss127-stage3` (`c6e6abe4`, merge `a09b6364`, 2026-12-01): eight crates off direct Bevy; stages 0 to 3
-  of ISS-127 are now on integration (stage 0 and 1 `3a0de5ab`, stage 2 `41b5cab6`).
+  of ISS-127 are now on master (stage 0 and 1 `3a0de5ab`, stage 2 `41b5cab6`).
 - `agent/m0153-stop-request` (`7b945eb4`, 2026-12-01): the stop request is latched from riders with one stop to
   go; M-0153 stays In Progress for the open parts (item 5 above).
 - `agent/m0157-breakdowns` (`a74458ad`, 2026-12-01): electrics breakdown model, flag bridge and repair behind a
@@ -89,5 +89,5 @@ Review queue (not ordered here): the reader specs ISS-110 to ISS-124 and the oth
   an old protocol version), touch its sources and rebuild before concluding anything.
 - Timing-sensitive tests (the settings frame-time check) can fail under load. Rerun before treating a
   failure as real.
-- Worktrees: decide `agent/residual` (`4a353125`, not on master), commit or discard the dirty bellow and
-  doors trees, then `git worktree prune` (ISS-024, still open on the board).
+- Worktrees: closed (ISS-024, 2026-12-21; decision [0039](decisions/0039-worktree-decisions-iss-024.md)).
+  The owner still decides the staged `agent/roadmap-038` tree named in 0039, if it exists.

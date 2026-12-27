@@ -432,6 +432,18 @@ If `unsafe` is truly necessary, it must include:
 
 `unsafe` is not banned. It is gated.
 
+**Owner exception (decided 2026-12-11, wording confirmed 2026-12-12, ISS-182).**
+`unsafe` is allowed in one reviewed crate per milestone, and each such crate is
+reviewed before merge:
+
+- M-0197: `opts-omsi-view` (C2, memory mapping). Not started.
+- M-0200: `opts-simd-math` (C5, SIMD intrinsics). Not started; created only if the bench shows the gain.
+
+Outside these two crates the workspace lint `unsafe_code = "deny"` (`Cargo.toml`) still
+applies. The lint is changed only in the change that creates the exempt crate, and the
+`// SAFETY:` rules above still apply there. Test and bench code is not covered by this
+exception; it keeps the test-scoped `#[allow(unsafe_code)]` precedent (`fuzz_parsers.rs`).
+
 ### 2.11 Crate Boundaries
 
 The workspace enforces a strict 4-layer unidirectional dependency direction per [ADR-0005](../adr/0005-crate-architecture.md):
