@@ -3,8 +3,8 @@
 //! Up and down keep the column in characters. A line shorter than the column puts the caret at
 //! its end. Movement works on bytes that stay on character boundaries.
 
-use super::Buffer;
 use super::chars::{next_boundary, prev_boundary};
+use super::Buffer;
 
 /// A caret movement the view can request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
