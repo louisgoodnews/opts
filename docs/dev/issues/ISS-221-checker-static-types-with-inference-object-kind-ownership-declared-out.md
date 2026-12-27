@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | in progress: branch `agent/iss221-checker` (started 2026-12-27); owner accepted the strategy 2026-12-25; ISS-220 is done (`f14ab98b`). |
+| **Status** | done: 11d04e13 (checker, branch `agent/iss221-checker`); not merged, hand-back in [iss221-checker-handback.md](../research/iss221-checker-handback.md). |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T2 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
 
