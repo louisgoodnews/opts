@@ -1,0 +1,19 @@
+# ISS-247: Build-lock wrappers live in the scratch folder
+
+| Field | Value |
+| :--- | :--- |
+| **Priority** | P2 |
+| **Milestone** | none |
+| **Status** | open: created 2026-12-27. |
+| **Area** | process and tooling |
+| **Source** | session of 2026-12-27 |
+
+## Summary
+
+The wrappers `locked_cargo.py` and `locked_gate.py` sit outside the repository and used to hard-code a worktree path. They were fixed by hand in the scratch folder. Every agent depends on them, so they belong in `scripts/prflow/` with the lock code they call.
+
+## Acceptance criteria
+
+- The wrappers live in `scripts/prflow/` and run from the caller's worktree (cwd, not a fixed path).
+- A test shows two worktrees do not build at once.
+- CLAUDE.md section 4 names the repo path, not the scratch path.
