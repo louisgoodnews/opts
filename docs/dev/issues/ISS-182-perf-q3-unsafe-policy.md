@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0200](../../src/roadmap/phase-20/M-0200.md) (phase 20) |
-| **Status** | decided 2026-12-11 (owner): `unsafe` allowed in one reviewed crate per milestone (M-0197 `opts-omsi-view`, M-0200 `opts-simd-math`). Docs aligned 2026-12-26: standards §2.10, M-0200. Open: ADR number for the exception; `Cargo.toml` lint unchanged until a crate is created. |
+| **Status** | done 2026-12-27: docs merged in PR #55 (`47721893`), gate on `4d6b5650` green; ADR number open for the owner. Decided 2026-12-11 (owner): `unsafe` allowed in one reviewed crate per milestone (M-0197 `opts-omsi-view`, M-0200 `opts-simd-math`). Docs aligned 2026-12-26: standards §2.10, M-0200. Open: ADR number for the exception; `Cargo.toml` lint unchanged until a crate is created. |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 3; §8 |
 
 ## Summary
