@@ -91,5 +91,16 @@ file stays, with its status updated and a link to the new one).
 | [0070](0070-determinism-rules.md) | 2026-12-13 | Determinism rules for order and float paths (M-0184): the rules page as binding for N2 and C5; owner answers recorded | accepted |
 | [0071](0071-replay-format.md) | 2026-12-13 | Replay format for saved sessions and traffic runs (ISS-191): input log with keyframes recommended; first scope traffic only | proposed |
 | [0074](0074-worktree-merge-flow.md) | 2026-12-27 | Agents merge their worktree branches locally after the full gate; no pull requests (supersedes 0009) | accepted |
+| [0075](0075-iss044-collision-first-step-scope.md) | 2026-12-27 | ISS-044: the collision first step is contact events and the chain test; pedestrians and crash poles are out | accepted |
+| [0076](0076-iss045-trackir-via-opentrack-udp.md) | 2026-12-27 | ISS-045: head tracking is in scope, through an opentrack UDP receiver; no native TrackIR SDK in the first version | accepted |
+| [0077](0077-iss047-career-first-slice-money-after-m0156.md) | 2026-12-27 | ISS-047: career is in scope; the first slice is the money part and waits for M-0156 | accepted |
+| [0078](0078-iss049-gamepad-wheel-in-m0035-desk-after-iss045.md) | 2026-12-27 | ISS-049: gamepad and wheel belong to M-0035; the driver's desk follows ISS-045 and uses the action registry | accepted |
+| [0079](0079-iss051-manual-sharing-with-static-index.md) | 2026-12-27 | ISS-051: the first version of community sharing is manual files plus a static index; nothing is hosted | accepted |
+| [0080](0080-iss052-component-swaps-stay-in-m0169.md) | 2026-12-27 | ISS-052: component swaps stay in their own milestone M-0169, which builds on M-0135 without changing it | accepted |
+| [0081](0081-iss054-roaming-services-from-group-lists-no-global-cfg-switch.md) | 2026-12-27 | ISS-054: roaming services follow the map's group lists and density, with no switch in global.cfg; the siren priority stays in M-0049 | accepted |
+| [0082](0082-iss143-one-facade-near-the-route.md) | 2026-12-27 | ISS-143: the glass facade check uses one facade near the bus route, with and without AO | accepted |
+| [0083](0083-iss194-tempomat-from-20-kmh-on-key-k.md) | 2026-12-27 | ISS-194: the tempomat holds speed from 20 km/h, is cancelled by brake, throttle, second press or neutral, and uses key K | accepted |
+| [0084](0084-iss195-lane-hint-centre-line-player-only.md) | 2026-12-27 | ISS-195: the lane-keeping assistant is a hint only, measured to the centre line of the path, for the player's bus only, from 20 km/h, on key I | accepted |
+| [0085](0085-iss196-greeting-distance-is-spatial.md) | 2026-12-27 | ISS-196: the greeting's "distance" is spatial, with a 1 m reference and a 41 m maximum; the voice licence and the game run stay open | accepted |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.

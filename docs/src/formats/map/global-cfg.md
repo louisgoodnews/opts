@@ -231,3 +231,9 @@ tile_0_0.map
 ## Addendum (2026-10-12): entry-point elevation and paved areas
 
 An entry point's elevation (record field 5, e.g. `9.7` for `849 - Hohenkirchen, Bahnhof`) is the height of the road or platform *surface*, which can lie metres above the terrain mesh (`1.4` there): the bus station stands on spline-built paving. Paved areas are splines **without** `[path]` lanes (`10m_Pflaster1_op`, `10m_Asphalt7_op`, `6m_Asphalt3_op`, `Concrete01_6m_op`, …): OPTS treats any spline whose profile lays at least 3.5 m of flat surface (`SplineProfile::flat_width`) as ground the player's vehicle can stand on, in addition to road and rail lanes; otherwise the ground follower snapped the vehicle down to the terrain.
+
+## Addendum (2026-12-27): roaming and service vehicles
+
+`global.cfg` has no key for roaming or service vehicles (police, ambulance, fire brigade). The parser accepts 20 keywords, and none of them selects such a setting. The traffic keys it has are the density curves named above.
+
+The vehicles come from the map's AI lists: `ailists.cfg` defines each group, `unsched_vehgroups.txt` names the unscheduled groups, and `unsched_trafficdens.txt` gives their density. The group names of the service vehicles are `Polizei`, `RTW`, `Feuerwehr` and, in the lists, `Ambulance` and `Emergency`; the code answers incidents for the first three. Decision [0081](../../../decisions/0081-iss054-roaming-services-from-group-lists-no-global-cfg-switch.md) (ISS-054).

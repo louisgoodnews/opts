@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | open: intake, desk research only, no code. Not Ready: no milestone (Ready rule 1), and acceptance cannot be written until the lane source is decided (rule 2). |
+| **Status** | decided 2026-12-27 by the agent (decision 0084): hint only, no steering, centre line of the `[path]` spline, player bus only, from 20 km/h, key `I`. Open: lane width check before the threshold and the acceptance criteria. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-bevy` vehicle input and steering; road data in the map loader |
 
