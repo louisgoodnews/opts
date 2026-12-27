@@ -22,7 +22,7 @@
 | 🚀 **Phase 7** — Release & Cross-Platform Distribution | CI matrix, packaging, v0.1.0-alpha release | 🟡 started — first slices of key rebinding (M-0142) and mouse driving (M-0143) 2026-10-20; release engineering, user manual, gamepad/wheel rebinding open | [`phase-7/`](phase-7/README.md) |
 | 🖼️ **Phase 8** — Visual Quality & Realism | texture filtering, mipmaps, foliage coverage, reality-calibrated colour, Vivid default look | 🟡 first stage reviewed 2026-10-25 (sampler and mip chains accepted, looks too weak); DXT chains with a derived cache done 2026-10-25 | [`phase-8/`](phase-8/README.md) |
 | 🧭 **Phase 9** — User Interface & Experience | evidence-based UI: looks, feel, flow, expandability; app shell, settings system, HUD, accessibility | 🟡 design approved 2026-10-12; shell, wizard, settings, HUD, automatic accessibility part and M-0070/71/75/76/83/86/88/130/145 done; open: usability test, gamepad/wheel rebinding, HUD sign-off, language-pack trial | [`phase-9/`](phase-9/README.md) |
-| 🧩 **Phase 10** — Sessions, World Completeness & Vehicle Dynamics | water, session vehicles and save/restore, mesh fidelity, per-vehicle mass/suspension/brakes on a world physics | 🟡 in progress — M-0068, M-0069, M-0073, M-0077, M-0078, M-0106 done; M-0066 complete (project-lead sign-off tracked in ISS-197); M-0067, M-0090 have open items; M-0079 and M-0138 deferred, M-0104 obsolete | [`phase-10/`](phase-10/README.md) |
+| 🧩 **Phase 10** — Sessions, World Completeness & Vehicle Dynamics | water, session vehicles and save/restore, mesh fidelity, per-vehicle mass/suspension/brakes on a world physics | 🟡 in progress — M-0068, M-0069, M-0073, M-0080, M-0081, M-0106 done; M-0066 complete (project-lead sign-off tracked in ISS-197); M-0067, M-0090 have open items; M-0082 and M-0138 deferred, M-0104 obsolete | [`phase-10/`](phase-10/README.md) |
 | 🔭 **Phase 11** — Advanced Systems, Realism & Continuous Improvement | in-game map, QoL and accessibility settings, AI traffic depth, scheduled transport, weather effects, event-system research | 🟡 approved 2026-10-20, in progress — M-0108, M-0109, M-0110, M-0112, M-0113, M-0116, M-0119 done; M-0111, M-0114, M-0115, M-0117, M-0118 in progress | [`phase-11/`](phase-11/README.md) |
 | 🎨 **Phase 12** — Visual Fidelity & Advanced Physics | dirt and light maps, wetness and snow, graphics overhaul, fuel and battery, passenger load | 🟡 approved 2026-10-20 — M-0124 reopened 2026-11-18 (dynamic-mass item open); M-0120–M-0123 and M-0175 in progress; M-0176 proposed | [`phase-12/`](phase-12/README.md) |
 | 🏗️ **Phase 13** — Crate Architecture: Legacy vs. Native Separation | `opts-omsi` (legacy parsers, leaf adapter), `opts-model` (native TOML), shared base crate; no engine crate depends on `opts-omsi` | 🟡 partly delivered, consumer migration open — detail in [#6](https://github.com/louisgoodnews/opts/issues/6) | [`phase-13/`](phase-13/README.md) |
@@ -216,9 +216,9 @@ Note: **🎓 Tutorials & Examples**
   - [x] Script textures (`[scripttexture]`, `ST*` callbacks) for dash TFTs, tachographs, printers — [M-0094](phase-4/M-0094.md) (complete 2026-10-14).
   - [~] Articulated vehicle completion: one articulation model with one serialised state in `opts-sim`, consist mass in the longitudinal dynamics, β/γ in the fixed step ([design](../architecture/articulation-physics.md); scope proposed 2026-10-14), `[couple_front]`, trailers for AI and parked vehicles — [M-0053](phase-4/M-0053.md) (F-002, F-003). (Parts 1–4 done; `[couple_front]`/parked trailers have no data path, 2026-10-31; trailer-front joint stages 1–3 on `master` 2026-11-17, trailer-end seam not yet verified at all angles; yaw, render pivot and sim elevation fixed on `master` by `17473f64`, `914edeec` and `3f614abe` (2026-11-18), pitch and roll seam open). 2026-11-23: seam sweep passes on master (`6ab7ff80`).
   - [~] Move traffic, pedestrian, articulation and repaint loading out of `opts-game` with the world loader (partly: the code now sits in `crates/opts-world-load` (traffic, pedestrians, vehicle segments) and the `opts-repaints` crate, not in `opts-bevy`; appended to [M-0046](phase-4/M-0046.md); F-009).
-- [x] **🗺️ Tile Loading Controls** — [M-0080](phase-4/M-0080.md) — ✅ done 2026-10-29 (`314362d3`)
+- [x] **🗺️ Tile Loading Controls** — [M-0083](phase-4/M-0083.md) — ✅ done 2026-10-29 (`314362d3`)
   - [x] *Load all tiles on start* (force-loaded and kept resident), exposed in the wizard summary; *Tile radius* around the centre tile with a hardware-derived default (R-20, R-21). — done 2026-10-29 (settings, live streaming and `scene.tiles` 2026-10-18; wizard switch with estimate, memory guard and "Automatic (currently N)" 2026-10-29).
-- [x] **🎥 Viewpoint Editor** — [M-0084](phase-4/M-0084.md) — ✅ done 2026-10-29 (`9d377b13`)
+- [x] **🎥 Viewpoint Editor** — [M-0087](phase-4/M-0087.md) — ✅ done 2026-10-29 (`9d377b13`)
   - [x] Shift + Tab (Tab until 2026-10-22) opens an editor in the driver's view (height, X/Y/Z, FOV), saved per vehicle or per model; `graphics.default_fov`; Shift + Space resets each view (R-26, R-33). Export and import of viewpoints through `camera.viewpoint.export` / `.import` (2026-10-29).
 - [x] **🌀 Tile Streaming Performance** — [M-0089](phase-4/M-0089.md) (`48720cb7`)
   - [x] Measure where the frame time goes at tile borders, rank and implement the improvements (R-32, R-36). (complete 2026-10-18: no frame above 50 ms, worst 36.9 ms on Berlin-Spandau)
@@ -266,12 +266,12 @@ Note: **🎓 Tutorials & Examples**
   - [x] Reproduce the reported gap; confirm/revert and restart-required handling, batch set, export/import, registry-wide coverage test (R-10).
 - [ ] **🧭 Roadmap Adherence and Expansion** — [M-0074](phase-5/M-0074.md)
   - [~] Drift audit, intake rule and automated consistency checks; gap analysis proposing the next milestones (R-06). (audit and checks done 2026-10-18; regular review moved to M-0119; intake rule open)
-- [~] **🖥️ `opts-hardware`** — [M-0081](phase-5/M-0081.md)
+- [~] **🖥️ `opts-hardware`** — [M-0084](phase-5/M-0084.md)
   - [x] Privacy-respecting hardware capability probe crate (no identifiers, no network, auditable field list) and recommendation functions for tile radius, filtering, look, UI scale (R-22). Linux verified; macOS and Windows compile-checked in CI, untested on real hardware.
   - [ ] Report dialog preview with checkbox; GPU benchmark.
-- [x] **🧬 Mesh Instancing Research** — [M-0082](phase-5/M-0082.md) (`0eb7fb87`)
+- [x] **🧬 Mesh Instancing Research** — [M-0085](phase-5/M-0085.md) (`0eb7fb87`)
   - [x] Research branch `research/mesh-instancing`: inventory, Bevy mechanisms, prototype, measurements, recommendation (R-23). (merged 2026-10-17; follow-up milestone of report §9 not yet added)
-- [x] **🪞 Reflections Research** — [M-0085](phase-5/M-0085.md) (`6cdbd055`)
+- [x] **🪞 Reflections Research** — [M-0088](phase-5/M-0088.md) (`6cdbd055`)
   - [x] Research branch `research/reflections`: mirrors, glass, later wet surfaces; prototype, measurements, recommendation (R-27). (merged 2026-10-17; mirrors, glass and wet ground implemented)
 
 ---
@@ -361,11 +361,11 @@ Note: **🎓 Tutorials & Examples**
   - [x] *When* step preselects the time of day from the map's `laststn.osn`, else the device's local time; the date keeps the map default date (decision 2026-10-18); the source is shown (R-07).
 - [x] **🗺️ HUD Layout Rework** — [M-0071](phase-9/M-0071.md) (`f3f60749`)
   - [x] Bottom-left cluster (hints, speed, gear, parking brake, alerts) and a bottom-right mini map (F7) within the HUD registry and UI standards (R-08).
-- [x] **📍 HUD Place Label** — [M-0075](phase-9/M-0075.md) (`f36b04c2`)
+- [x] **📍 HUD Place Label** — [M-0078](phase-9/M-0078.md) (`f36b04c2`)
   - [x] Replace the hard-coded place string by the entry point name of the active vehicle's spawn; hidden once it has moved away or is despawned (R-12).
-- [x] **⏳ Loading Screen Vehicle** — [M-0076](phase-9/M-0076.md) (`f36b04c2`)
+- [x] **⏳ Loading Screen Vehicle** — [M-0079](phase-9/M-0079.md) (`f36b04c2`)
   - [x] Show the selected vehicle (or none) from the first frame; remove the MAN SD77 default (R-13).
-- [x] **🌍 Language Packs** — [M-0083](phase-9/M-0083.md) — ✅ closed 2026-12-21 on owner acceptance (`b15db6f8`)
+- [x] **🌍 Language Packs** — [M-0086](phase-9/M-0086.md) — ✅ closed 2026-12-21 on owner acceptance (`b15db6f8`)
   - [x] Contributors and AI agents add languages as validated files in the user folder (`<data>/lang/<code>/`); `opts-tools l10n export|check|new|import|stats`; discovery at start and on reload; language list with completeness; `l10n.*` control methods (R-25, 2026-10-13, `feat/language-packs`, [architecture](../architecture/localisation-packs.md)).
   - [ ] Trial in the running app with a real second language; right-to-left layout and fonts beyond Latin, Greek and Cyrillic.
 - [x] **🔎 Searchable Dropdowns & Honest Catalogue Counts** — [M-0086](phase-9/M-0086.md) (`04fc6a79`)
@@ -382,11 +382,11 @@ Note: **🎓 Tutorials & Examples**
 ---
 
 ## 🧩 Phase 10: Sessions, World Completeness & Vehicle Dynamics
-*Goal: Turn the driving demo into a session-based simulator: water and correct content in the world, sessions with several user vehicles that can be saved and restored, and vehicles whose own mass, axles, suspension and brakes are respected by a shared world physics. Status: planned 2026-10-13 from the project lead's [field report](../quality/field-report-2026-10-13.md); in progress (status sync 2026-10-25: M-0068/69/73/78/106 done, M-0066 complete 2026-12-21, M-0079/M-0138 deferred, M-0104 obsolete). Documents: [phase page](phase-10/README.md).*
+*Goal: Turn the driving demo into a session-based simulator: water and correct content in the world, sessions with several user vehicles that can be saved and restored, and vehicles whose own mass, axles, suspension and brakes are respected by a shared world physics. Status: planned 2026-10-13 from the project lead's [field report](../quality/field-report-2026-10-13.md); in progress (status sync 2026-10-25: M-0068/69/73/78/106 done, M-0066 complete 2026-12-21, M-0082/M-0138 deferred, M-0104 obsolete). Documents: [phase page](phase-10/README.md).*
 
 - [x] **🚗 Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns** — [M-0066](phase-10/M-0066.md) — ✅ complete 2026-12-21 by owner request: all tasks done and merged 2026-10-19 (`06078494`, `ccc15ae1`); project-lead sign-off in [ISS-197](../../dev/issues/ISS-197-m0066-lead-signoff-and-size-limit-test.md) (not yet accepted)
   - [ ] Parked cars: no scrambled, missing or transparent meshes (R-01); BRT Citaro UV/mesh issues (R-09); flipped or misaligned building meshes (R-17); scrambled lantern posts (R-18); fixes with regression tests, remaining content defects registered.
-- [ ] **🔬 UV Decoder Fleet Validation** — [M-0079](phase-10/M-0079.md) — ⏸ deferred by the project lead 2026-10-13
+- [ ] **🔬 UV Decoder Fleet Validation** — [M-0082](phase-10/M-0082.md) — ⏸ deferred by the project lead 2026-10-13
   - [ ] Decode every keyed `.o3d` of an installation, coverage report with the per-mesh table and the known-broken list, `opts-cli validate-uvs`, visual spot-checks, CI item. The heuristic decoder (P-1013 phases A–C) was retired 2026-10-16 (exact decoding, o3d.md Addendum 15), so this validation has no subject; candidate for retirement.
 - [ ] **🧪 UV Decoder Texture Evidence** — [M-0104](phase-10/M-0104.md) — ⛔ obsolete since 2026-10-16 (exact decoding, o3d.md Addendum 14)
   - [ ] Feasibility first: does the plain texture atlas rank the true scrambler offset on the twin truth set; integrate into the smooth stage only on a go ([design](../architecture/uv-decoder-texture-evidence.md)).
@@ -398,9 +398,9 @@ Note: **🎓 Tutorials & Examples**
   - [x] Start with the map only; session vehicle registry; switch the active vehicle; despawn any session vehicle (R-03, R-04).
 - [x] **💾 Session Save and Restore** — [M-0069](phase-10/M-0069.md) (`5fb809fd`)
   - [x] Versioned, section-based save format with a registry so weather, timetables and more can be added; Load game becomes real (R-05).
-- [x] **🧰 Bus Configurations** — [M-0077](phase-10/M-0077.md) — 🟢 complete 2026-10-30 (`9189f044`)
+- [x] **🧰 Bus Configurations** — [M-0080](phase-10/M-0080.md) — 🟢 complete 2026-10-30 (`9189f044`)
   - [x] Named, quick-loadable configurations of bus, repaint and setvars (R-15).
-- [x] **🎛️ Setvars** — [M-0078](phase-10/M-0078.md) (`34715ef9`)
+- [x] **🎛️ Setvars** — [M-0081](phase-10/M-0081.md) (`34715ef9`)
   - [x] Per-bus setvar lists derived from `.cti`, varnamelists and the Add-on PDFs (facts only, ADR-0002), editor and apply (R-16).
 - [x] **⚙️ Vehicle Dynamics** — [M-0073](phase-10/M-0073.md) (`5bc4a7cb`)
   - [x] World physics plus per-vehicle dynamics specs from vehicle data: mass, axle loads, per-wheel suspension, brake system; validated by measurable differences between vehicles (R-11).
@@ -430,7 +430,7 @@ Note: **🎓 Tutorials & Examples**
 - [~] **🚇 Tunnel Detection and Spatial Zones** — [M-0115](phase-11/M-0115.md) — 🚧 in progress 2026-11-16, partial (zone model, tracker, per-tile registry wired to tile load and unload, sampler, `zones.query`, the debug overlay and the tile-loader feed of splines (ISS-012, 2026-11-22) done; census, real-data check, detector prototypes and measurement open). 2026-11-23: the `sync_tile_zones` call-site test and the 15 m decision merged (`694239fd`). 2026-11-24: labelled set merged (`91e67c6a`); the 15 m rule fails the 95 % recall criterion; the threshold awaits an owner decision. 2026-11-24: threshold decided, keep 15 m; the 95 % recall criterion stays open.
   - [~] Tunnel detection and a `SpatialZone` abstraction as the precursor for reverb and light-room ambience.
 - [x] **🎛️ Setvar Runtime Editor and CTI Value Types** — [M-0110](phase-11/M-0110.md) — ✅ done 2026-10-30 (`24d49bbb`)
-  - [x] Alt-menu setvar editor (2026-10-20); ints, choices and numbers beyond binary exist since M-0078 and are carried by configurations; the per-option "needs respawn" marker and group headings are done 2026-10-30 (only documented restarts are marked; Q-SV02 stays open for the rest).
+  - [x] Alt-menu setvar editor (2026-10-20); ints, choices and numbers beyond binary exist since M-0081 and are carried by configurations; the per-option "needs respawn" marker and group headings are done 2026-10-30 (only documented restarts are marked; Q-SV02 stays open for the rest).
 - [~] **🚦 AI Traffic Depth** — [M-0111](phase-11/M-0111.md) — 🟡 in progress since 2026-10-24 (audit, density-group routing, yellow by rowdiness, counters, parked obstacles)
   - [~] Audit, then obstacle braking, conservative lane change and traffic lights with `[rowdy_factor]` on top of M-0095/M-0049.
 - [~] **🧭 Hybrid Tile and Object Streaming** — [M-0114](phase-11/M-0114.md) — 🟡 in progress 2026-11-16 (policy implemented; baselines, comparison runs and overlay pending)

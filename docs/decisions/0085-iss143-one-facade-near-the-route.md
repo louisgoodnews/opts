@@ -1,4 +1,4 @@
-# 0082: ISS-143: the glass facade check uses one facade near the bus route, with and without AO
+# 0085: ISS-143: the glass facade check uses one facade near the bus route, with and without AO
 
 - **Status:** accepted
 - **Date:** 2026-12-27

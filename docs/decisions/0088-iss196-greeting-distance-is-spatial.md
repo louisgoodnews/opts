@@ -1,4 +1,4 @@
-# 0085: ISS-196: the greeting's "distance" is spatial, with a 1 m reference and a 41 m maximum; the voice licence and the game run stay open
+# 0088: ISS-196: the greeting's "distance" is spatial, with a 1 m reference and a 41 m maximum; the voice licence and the game run stay open
 
 - **Status:** accepted
 - **Date:** 2026-12-27

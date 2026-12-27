@@ -1,4 +1,4 @@
-# 0081: ISS-054: roaming emergency and service vehicles follow the map's group lists and density, with no switch in global.cfg; the siren priority stays in M-0049
+# 0084: ISS-054: roaming emergency and service vehicles follow the map's group lists and density, with no switch in global.cfg; the siren priority stays in M-0049
 
 - **Status:** accepted
 - **Date:** 2026-12-27

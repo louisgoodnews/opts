@@ -1,4 +1,4 @@
-# 0079: ISS-051: the first version of community sharing is manual files plus a static index; nothing is hosted
+# 0082: ISS-051: the first version of community sharing is manual files plus a static index; nothing is hosted
 
 - **Status:** accepted
 - **Date:** 2026-12-27

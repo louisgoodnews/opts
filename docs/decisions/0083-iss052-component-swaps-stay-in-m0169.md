@@ -1,4 +1,4 @@
-# 0080: ISS-052: component swaps stay in their own milestone M-0169, which builds on M-0135 without changing it
+# 0083: ISS-052: component swaps stay in their own milestone M-0169, which builds on M-0135 without changing it
 
 - **Status:** accepted
 - **Date:** 2026-12-27

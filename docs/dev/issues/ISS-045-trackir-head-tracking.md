@@ -5,7 +5,7 @@
 | **Issue** | ISS-045. Research item RG-04 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0166](../../src/roadmap/phase-18/M-0166.md) TrackIR Head Tracking (proposed 2026-11-22) |
-| **Status** | decided 2026-12-27 by the agent (decision 0076): in scope through an opentrack UDP receiver in M-0166; no native TrackIR SDK in the first version. Open: opentrack packet layout and licence check before the build. |
+| **Status** | decided 2026-12-27 by the agent (decision 0079): in scope through an opentrack UDP receiver in M-0166; no native TrackIR SDK in the first version. Open: opentrack packet layout and licence check before the build. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem

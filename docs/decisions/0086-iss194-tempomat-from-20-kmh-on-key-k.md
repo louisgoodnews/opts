@@ -1,4 +1,4 @@
-# 0083: ISS-194: the tempomat holds speed from 20 km/h, is cancelled by brake, throttle, second press or neutral, and uses key K
+# 0086: ISS-194: the tempomat holds speed from 20 km/h, is cancelled by brake, throttle, second press or neutral, and uses key K
 
 - **Status:** accepted
 - **Date:** 2026-12-27

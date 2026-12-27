@@ -5,7 +5,7 @@
 | **Issue** | ISS-054. Owner request 2026-11-22 (new feature; not a research item) |
 | **Severity** | minor (provisional; the groups already spawn, so the gap is the setting and the siren rule) |
 | **Milestone** | [M-0173](../../src/roadmap/phase-18/M-0173.md) Roaming Emergency and Service Vehicles (global.cfg) (proposed 2026-11-22); collision response with police and ambulance in [M-0171](../../src/roadmap/phase-18/M-0171.md) |
-| **Status** | decided 2026-12-27 by the agent (decision 0081): roaming services use the map's group lists and density, no switch in global.cfg (format page addendum); siren priority stays in M-0049 Phase E. Open: one-map game check; service kind of the group `Emergency` (owner). |
+| **Status** | decided 2026-12-27 by the agent (decision 0084): roaming services use the map's group lists and density, no switch in global.cfg (format page addendum); siren priority stays in M-0049 Phase E. Open: one-map game check; service kind of the group `Emergency` (owner). |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem

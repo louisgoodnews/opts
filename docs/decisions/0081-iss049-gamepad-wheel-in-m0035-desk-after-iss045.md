@@ -1,4 +1,4 @@
-# 0078: ISS-049: gamepad and wheel belong to M-0035; the driver's desk follows the ISS-045 decision and uses the action registry
+# 0081: ISS-049: gamepad and wheel belong to M-0035; the driver's desk follows the ISS-045 decision and uses the action registry
 
 - **Status:** accepted
 - **Date:** 2026-12-27
@@ -16,7 +16,7 @@ M-0142's status line said gamepad and wheel rebinding was open in that milestone
 ## Decision
 - Gamepad and wheel rebinding belong to M-0035. The status line of M-0142 already says so (checked 2026-12-27: "the gamepad and wheel are M-0035's"), so no edit to M-0142 was needed.
 - The analogue axes (throttle, brake, steering) belong to M-0035, as M-0142's scope already says.
-- The driver's desk (M-0168) is in scope, as the owner decided. It starts after the TrackIR decision (ISS-045, decision 0076), because the two are device interfaces and share one design. Its inputs go through the action registry of M-0142, not the control protocol.
+- The driver's desk (M-0168) is in scope, as the owner decided. It starts after the TrackIR decision (ISS-045, decision 0079), because the two are device interfaces and share one design. Its inputs go through the action registry of M-0142, not the control protocol.
 
 ## Consequences
 - M-0142's status line and its Out of scope section agree (both give gamepad and wheel to M-0035).

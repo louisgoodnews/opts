@@ -1,4 +1,4 @@
-# 0084: ISS-195: the lane-keeping assistant is a hint only, measured to the centre line of the path, for the player's bus only, from 20 km/h, on key I
+# 0087: ISS-195: the lane-keeping assistant is a hint only, measured to the centre line of the path, for the player's bus only, from 20 km/h, on key I
 
 - **Status:** accepted
 - **Date:** 2026-12-27
