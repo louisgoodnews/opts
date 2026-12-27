@@ -2,6 +2,7 @@
 # desc: Clippy of the hardware probe for the other platforms
 # group: extra
 # mirrors: ci.yml: hardware-targets
+# builds: yes
 import sys
 from pathlib import Path
 

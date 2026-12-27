@@ -21,8 +21,10 @@ scripts/local-ci.sh --list             # all modules, their group and the CI ste
 scripts/local-ci.sh --help             # all options
 ```
 
-On a machine with the build lock, start it as `seq-run.sh bash scripts/local-ci.sh`. The modules
-call plain `cargo`, so the lock is taken once, for the whole run.
+The runner takes the build lock (`scripts/prflow/lock.py`, `OPTS_BUILD_LOCK` or the git common
+directory's `prflow/build.lock`) for each module that builds: groups `build` and `os`, and modules
+with `# builds: yes`. Two runs therefore cannot build at once, whoever starts them. A caller that
+already holds the lock sets `OPTS_BUILD_LOCK_HELD=1`; the runner then does not wait for it.
 
 ## Checking for other operating systems
 
@@ -64,7 +66,7 @@ A skip does not fail the run. `--strict` makes it fail.
 | Module | Group | Checks | GitHub CI |
 | :--- | :--- | :--- | :--- |
 | `10-hygiene` | fast | conflict markers, whitespace errors of the branch | no |
-| `15-format` | fast | `cargo fmt` | yes |
+| `15-format` | fast | `rustfmt --check` over the workspace source files, in groups | yes |
 | `20-docs` | fast | links, roadmap copies and audit, crate graph | yes |
 | `25-structure` | fast | file and function limits, OMSI boundary, size report | yes |
 | `28-assets` | fast | glTF fixtures: counts and bounds; Khronos validator (needs Node.js 18 or newer and the npm package `gltf-validator`) | no |
