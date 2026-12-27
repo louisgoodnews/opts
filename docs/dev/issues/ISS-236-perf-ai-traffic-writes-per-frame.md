@@ -1,4 +1,4 @@
-# ISS-229: AI traffic script path calls `writes()` per name per vehicle per frame
+# ISS-236: AI traffic script path calls `writes()` per name per vehicle per frame
 
 | Field | Value |
 | :--- | :--- |

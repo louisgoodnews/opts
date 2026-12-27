@@ -1,4 +1,4 @@
-# ISS-232: CSR collision grid bench against the HashMap grid
+# ISS-239: CSR collision grid bench against the HashMap grid
 
 | Field | Value |
 | :--- | :--- |

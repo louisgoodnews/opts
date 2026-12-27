@@ -1,10 +1,10 @@
-# ISS-234: allocation count and timing of the OMSI tile scanner
+# ISS-241: allocation count and timing of the OMSI tile scanner
 
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none (measurement for [ISS-169](ISS-169-perf-n5-index-sidecar.md), research spike 2026-12-27) |
-| **Status** | open: blocked by [ISS-233](ISS-233-owner-decision-unsafe-counting-allocator.md) (the allocator choice). Needs one loaded tile and an idle machine |
+| **Status** | open: blocked by [ISS-240](ISS-240-owner-decision-unsafe-counting-allocator.md) (the allocator choice). Needs one loaded tile and an idle machine |
 | **Area** | performance, OMSI map tile parsing |
 
 ## Summary
@@ -13,7 +13,7 @@ The ISS-169 research spike answered that an offset sidecar cannot skip records: 
 
 ## Acceptance criteria
 
-- Count allocations of `scan_tile_blocks` on one loaded tile, with the allocator chosen in ISS-233.
+- Count allocations of `scan_tile_blocks` on one loaded tile, with the allocator chosen in ISS-240.
 - Time the scanner with and without borrowing `&str` in the branch that allocates (the C4 item of the desk note).
 - Record both numbers in the ISS-169 note. A sidecar is worth building only if the parse of a loaded tile is dominated by work on records the build discards. Desk note section 7 says that does not happen for loaded tiles, so the expected result is no-go.
 

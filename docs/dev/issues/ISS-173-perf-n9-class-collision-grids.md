@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0196](../../src/roadmap/phase-20/M-0196.md) (phase 20) |
-| **Status** | open: spike answered on desk 2026-12-27: traffic half no-go (no consumer); static CSR waits for the 1.5× bench in [ISS-232](ISS-232-perf-collision-grid-csr-bench.md). See "Spike answers, 2026-12-27" in the desk note |
+| **Status** | open: spike answered on desk 2026-12-27: traffic half no-go (no consumer); static CSR waits for the 1.5× bench in [ISS-239](ISS-239-perf-collision-grid-csr-bench.md). See "Spike answers, 2026-12-27" in the desk note |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N9 |
 
 ## Summary

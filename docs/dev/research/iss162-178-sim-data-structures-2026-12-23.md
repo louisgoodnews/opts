@@ -345,21 +345,21 @@ Desk-only answers. Nothing was built or timed in this spike (no cargo, no bench)
 ### ISS-167: script tape
 
 - **Answer:** no-go for the tape as specified. The VM resolves variables, constants, curves and system values at compile time (3.1), so a tape would remove no name lookups. The remaining run-time work is `Call`, `External`, `Event`, string ops (3.2) and the host-side `writes()` scan (3.3).
-- **New finding (not in the audit):** `writes()` runs per AI vehicle, per name, per frame, and each call is O(program size). It is the one name-based cost on a per-frame path. Follow-up: [ISS-229](../issues/ISS-229-perf-ai-traffic-writes-per-frame.md).
-- **Still open (measurement):** dispatch share of run time. The tape is re-opened only if dispatch dominates. Carried by [ISS-230](../issues/ISS-230-perf-script-vm-dispatch-bench.md).
-- **Decision status:** recommendation accepted as the desk answer; the tape stays closed unless ISS-230 shows dispatch dominates.
+- **New finding (not in the audit):** `writes()` runs per AI vehicle, per name, per frame, and each call is O(program size). It is the one name-based cost on a per-frame path. Follow-up: [ISS-236](../issues/ISS-236-perf-ai-traffic-writes-per-frame.md).
+- **Still open (measurement):** dispatch share of run time. The tape is re-opened only if dispatch dominates. Carried by [ISS-237](../issues/ISS-237-perf-script-vm-dispatch-bench.md).
+- **Decision status:** recommendation accepted as the desk answer; the tape stays closed unless ISS-237 shows dispatch dominates.
 
 ### ISS-172: arc-length tables
 
 - **Answer:** no-go for the cumulative arc-length and 1 m sample tables as specified. `point_at(s)` is closed form (4.1), so the table would replace 2 or 3 trig calls. The 1e-9 m criterion cannot hold for a 1 m table on curved lanes (4.4): chord error is about h²/(8R), which is 2.5 cm at R = 5 m.
-- **Go (small):** cache the per-lane `arc_samples` list, which is rebuilt every step when an obstacle exists (4.3, item 1). Carried by [ISS-231](../issues/ISS-231-perf-lane-sample-cache-and-obstacle-pass.md), together with the obstacle-pass split.
+- **Go (small):** cache the per-lane `arc_samples` list, which is rebuilt every step when an obstacle exists (4.3, item 1). Carried by [ISS-238](../issues/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md), together with the obstacle-pass split.
 - **Still open:** the obstacle-pass split and memory per lane on the three maps. The maps are not in this session; the owner runs the loader.
-- **Decision status:** no-go on the table; the cache is a go only after the ISS-231 measurement.
+- **Decision status:** no-go on the table; the cache is a go only after the ISS-238 measurement.
 
 ### ISS-173: collision grids
 
 - **Answer, traffic half:** no consumer. No traffic box grid exists (5.1), so the per-class traffic grid has nothing to replace. Closed as no-go for that half.
 - **Answer, static half:** the current layout (`HashMap<(i32, i32), Vec<(K, Obb)>>`) is used only by static, tile-keyed boxes and the ground plates (5.1). A CSR grid is a go only if it is at least 1.5× faster per query at 10k boxes, with identical results (5.4). Not measured.
 - **Fact found while reading:** `remove` is O(all entries) on every tile unload (`grid.rs:50-55`). A tile-local CSR drops its arrays on unload, which would remove that cost too. Counted in the same bench.
-- **Still open (measurement):** query speed-up and rebuild cost. Carried by [ISS-232](../issues/ISS-232-perf-collision-grid-csr-bench.md).
-- **Decision status:** traffic half closed as no-go; static CSR waits for the ISS-232 bench.
+- **Still open (measurement):** query speed-up and rebuild cost. Carried by [ISS-239](../issues/ISS-239-perf-collision-grid-csr-bench.md).
+- **Decision status:** traffic half closed as no-go; static CSR waits for the ISS-239 bench.

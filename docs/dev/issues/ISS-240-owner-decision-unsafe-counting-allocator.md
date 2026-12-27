@@ -1,10 +1,10 @@
-# ISS-233: owner decision: how allocation counts are taken in benches and tests
+# ISS-240: owner decision: how allocation counts are taken in benches and tests
 
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | open: owner decision. Blocks [ISS-234](ISS-234-perf-tile-scan-allocation-count.md) and the allocation counts in [ISS-162](ISS-162-perf-allocation-per-step.md) |
+| **Status** | open: owner decision. Blocks [ISS-241](ISS-241-perf-tile-scan-allocation-count.md) and the allocation counts in [ISS-162](ISS-162-perf-allocation-per-step.md) |
 | **Area** | governance, unsafe policy |
 
 ## Question

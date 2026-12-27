@@ -1,4 +1,4 @@
-# ISS-235: measure the apply cost of tile spawns before any spawn batch
+# ISS-242: measure the apply cost of tile spawns before any spawn batch
 
 | Field | Value |
 | :--- | :--- |
