@@ -28,6 +28,7 @@
 //! by [`check`], after parsing.
 
 mod ast;
+mod buffer;
 mod check;
 mod diagnostic;
 mod expr;
@@ -37,6 +38,7 @@ mod span;
 mod token;
 
 pub use ast::{Handler, HandlerKind, Ident, Let, Script, ScriptKind, Stmt, StmtKind};
+pub use buffer::{Buffer, Motion};
 pub use check::{check, Checked};
 pub use diagnostic::{Diagnostic, ErrorCode, Severity};
 pub use expr::{BinaryOp, Expr, ExprKind, UnaryOp, Unit};

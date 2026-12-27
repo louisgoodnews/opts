@@ -5,7 +5,8 @@
 | **Issue** | ISS-044. Research item RG-03 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0171](../../src/roadmap/phase-18/M-0171.md) Collision Response: Passengers, Police and Ambulance (proposed 2026-11-22) |
-| **Status** | open: milestone M-0171 proposed (owner decision 2026-11-22, separate from the current collision work; not approved to start); desk research 2026-12-23, see Research below. |
+| **Status** | decided 2026-12-27 by the agent (decision 0078): first step is contact events with `coll_energy` and the chain-push test in M-0171; pedestrians, `[crashmode_pole]`, sound, protected meshes and head yaw are out for now. Open: the chain test is not written or run yet (needs a build). |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 

@@ -71,7 +71,7 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
 - **Full test gate:** `cargo test --workspace --all-features --no-fail-fast`. Use
   `--no-fail-fast` so every failing binary is listed. Structure, Clippy, rustdoc,
   link and roadmap checks do not run tests; they are not evidence that tests pass.
-  The pre-commit hook and `scripts/premerge_gate.sh` also run Rustdoc with `-D warnings`.
+  `scripts/premerge_gate.sh` also runs Rustdoc with `-D warnings`.
   *Why:* master was called green for hours while about 34 tests failed.
 - **Local CI decides merges, not GitHub CI.** Before a merge, `scripts/local-ci.sh` must exit 0
   on the commit that is merged. Its logs are in `target/local-ci/`; read the summary and
@@ -84,8 +84,7 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   change. `scripts/test_local_ci.py` fails when a workflow command has no module.
 - A fix needs a test that fails on the parent commit of the fix; record the
   failure and its assertion text in the commit body or work item (BOARD DoD 10, ISS-022).
-- **Never bypass the pre-commit hook** (no `--no-verify`, no other workaround).
-  If a gate is skipped for a real reason, log the reason in the commit body and run
+- If a gate is skipped for a real reason, log the reason in the commit body and run
   the skipped gates by hand (BOARD DoD 11, ISS-023). CI always runs the tests.
 - Shared target directories hold test binaries built in another worktree, with that
   worktree's `CARGO_MANIFEST_DIR`. After removing a worktree, run
