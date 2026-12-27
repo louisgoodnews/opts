@@ -2,7 +2,7 @@
 
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | in progress 2026-12-27 on `agent/gate-tooling` (from `origin/master`). |
+| **Status** | done 2026-12-27, commit `bdac26b1` (`agent/gate-tooling`). |
 | **Area** | CI tooling (`scripts/local_ci.py`, `scripts/ci/`) |
 | **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), options K and the OSError fix |
 

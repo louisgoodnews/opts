@@ -531,8 +531,8 @@ _Small items discovered during implementation that don't warrant a milestone._
 
 **2026-12-27 — gate work (tickets ISS-229 to ISS-235, `agent/gate-tooling`)**
 
-- [~] 🟠 **ISS-229: gate runner takes the build lock and survives console write errors** — [issue file](issues/ISS-229-gate-runner-lock-and-oserror.md). Started 2026-12-27 on `agent/gate-tooling` (from `origin/master`).
-- [~] 🟡 **ISS-230: gate removes the duplicate clippy run and the per-package format loop** — [issue file](issues/ISS-230-gate-remove-duplicate-steps.md). Started 2026-12-27 on `agent/gate-tooling`.
+- [x] 🟠 **ISS-229: gate runner takes the build lock and survives console write errors** — [issue file](issues/ISS-229-gate-runner-lock-and-oserror.md). Done 2026-12-27, commit `bdac26b1` (`agent/gate-tooling`): the runner takes the build lock for build and os modules; closed console no longer stops the run; summary in `finally`; prflow's gate passes `OPTS_BUILD_LOCK_HELD=1`. Failure on parent recorded in the commit body. Tests: `scripts/test_local_ci.py` 18 OK.
+- [x] 🟡 **ISS-230: gate removes the duplicate clippy run and the per-package format loop** — [issue file](issues/ISS-230-gate-remove-duplicate-steps.md). Done 2026-12-27, commit `c2ac1886`: 15-format is one `rustfmt --check` per edition in groups (151 s → 16 s, measured); 65-other-os no longer repeats clippy for this system. 55-check unchanged. 65 not timed (compiles).
 
 **2026-12-14 — ISS-193 closed as obsolete (`agent/iss193`)**
 
