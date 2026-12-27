@@ -2,7 +2,7 @@
 
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | in progress 2026-12-27 on `agent/gate-select` (worktree): option E accepted by the owner; ISS-229 and ISS-230 done. |
+| **Status** | in progress 2026-12-27: code in `ce3bcc24`; open: full-run timing comparison (owner: no full gates) |
 | **Area** | CI tooling (`scripts/local_ci.py`, `scripts/ci/`) |
 | **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option E |
 
