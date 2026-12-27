@@ -40,9 +40,9 @@ diff touches. The rules are in [selection.py](selection.py) and tested with fixt
 - **Docs, scripts, assets, workflows** select their own checks: `20-docs`, `75-mdbook` (under `docs/`),
   `30-script-tests`, `35-shell`, `28-assets`, `82-workflows`, and `25-structure` for the `*-known.txt` files.
 - **A manifest, lockfile, `build.rs` or `.cargo/` change**, a path outside every crate, or a shared crate
-  (30 or more dependents) widens the cargo modules to the whole workspace. A manifest or lockfile change
-  also adds `65-other-os` (CLAUDE.md section 4), and so does a changed Rust file with `cfg(windows)`,
-  `cfg(unix)` or `cfg(target_os`.
+  (40 or more dependents, decision 0090) widens the cargo modules to the whole workspace. A manifest or lockfile change
+  also adds `65-other-os` (CLAUDE.md section 4), and so does a changed Rust file with a `cfg` that names
+  `windows`, `unix`, `target_os` or `target_family`, also inside `any`, `all` or `not` (decision 0092).
 - **Tier `merge`** (default) runs every selected module. **Tier `commit`** runs the modules 10 to 50
   without 55, and 70, plus `80`, `88` and `60-test` with `CI_TEST_NO_RUN=1`: the test binaries of the
   selected packages are compiled but not run. A commit tier result never decides a merge.

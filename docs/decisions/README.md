@@ -106,5 +106,8 @@ file stays, with its status updated and a link to the new one).
 | [0087](0087-iss195-lane-hint-centre-line-player-only.md) | 2026-12-27 | ISS-195: the lane-keeping assistant is a hint only, measured to the centre line of the path, for the player's bus only, from 20 km/h, on key I | accepted |
 | [0088](0088-iss196-greeting-distance-is-spatial.md) | 2026-12-27 | ISS-196: the greeting's "distance" is spatial, with a 1 m reference and a 41 m maximum; the voice licence and the game run stay open | accepted |
 | [0089](0089-gate-change-based-selection.md) | 2026-12-27 | The merge check runs what the change touches; no full gate; commit tier and hook evidence (supersedes the full gate of 0074) | accepted |
+| [0090](0090-gate-shared-crate-threshold-40.md) | 2026-12-27 | A crate with 40 or more dependents is shared (was 30): a change to it runs the whole workspace; measured at 10 to 60 | accepted |
+| [0091](0091-gate-commit-tier-compiles-tests-merge-runs-them.md) | 2026-12-27 | The commit tier compiles test binaries and runs none; the merge check runs every test of the changed crates | accepted |
+| [0092](0092-gate-os-all-for-cfg-and-manifest.md) | 2026-12-27 | A cfg naming an operating system (also in any, all, not) or a manifest change runs `--os all` in the merge check | accepted |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.

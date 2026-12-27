@@ -70,18 +70,20 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
 - **Change-based gate (ISS-232).** `python scripts/local_ci.py --changed --strict` runs what the diff
   against `origin/master` touches: the modules of the changed paths, and `cargo ... -p <crate>` for each
   changed crate and its dependents. A manifest, lockfile, `build.rs`, `.cargo/` change, a path outside
-  every crate, or a shared crate (30 or more dependents) runs the whole workspace. `10-hygiene`,
+  every crate, or a shared crate (40 or more dependents, decision 0090) runs the whole workspace. `10-hygiene`,
   `45-deny`, `80-advisories` and `88-secrets` run on every gate. The rules and their fixtures:
   [scripts/ci/README.md](scripts/ci/README.md) and `scripts/test_local_ci.py`.
   *Why:* the full workspace gate took 1 000 to 3 000 s; owner decision 2026-12-27 is no full gate.
 - **Commit tier (ISS-235).** `python scripts/local_ci.py --changed --tier commit` runs for each commit
   that is going to be merged: modules 10 to 50 and 70, without running tests. `60-test` only compiles
-  the test binaries of the selected packages. It never decides a merge.
+  the test binaries of the selected packages (decision 0091). It never decides a merge: the merge check
+  runs every test of the selected packages.
 - **Merge check.** Before a merge, `python scripts/local_ci.py --changed --strict` must exit 0 on the
   commit that is merged. Its logs are in `target/local-ci/`; read the summary and name every `SKIP`
   line in the hand-back, because a skipped module checked nothing. `--fast` compiles nothing: use it
-  while working, never as the gate. A change to `cfg(windows)`, `cfg(target_os = ...)` or `cfg(unix)`
-  code, or to a manifest or lockfile, also runs the other systems (`--os all`; the runner adds it).
+  while working, never as the gate. A change to a `cfg` line that names an operating system (also inside
+  `any`, `all` or `not`), or to a manifest or lockfile, also runs the other systems (`--os all`; the
+  runner adds it; decision 0092).
   *Source:* owner instructions 2026-12-23 and 2026-12-27; modules in [scripts/ci/README.md](scripts/ci/README.md).
 - **Hook evidence (ISS-234).** The merge check reuses the result of `15-format`, `50-clippy` and
   `70-rustdoc` from a pre-commit hook run (`target/precommit-evidence/evidence.log`), but only when the

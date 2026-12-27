@@ -59,5 +59,10 @@ def select(modules: list, options, root: Path) -> tuple[list, dict[str, str], li
     packages = "*" if plan.packages is None else ",".join(plan.packages)
     lines = [f"base:     {ref} ({len(files)} changed path(s)), tier {options.tier}",
              f"packages: {packages or 'none'}"] + [f"reason:   {reason}" for reason in plan.reasons]
-    env = {"CI_PACKAGES": packages or "*", "CI_TEST_NO_RUN": "1" if commit else "0"}
-    return chosen, env, lines, plan.os_all
+    return chosen, environment(packages, commit), lines, plan.os_all
+
+
+def environment(packages: str, commit: bool) -> dict[str, str]:
+    """The environment of the cargo modules: the packages, and no test run in the commit tier (ISS-235).
+    The merge tier runs every test of the selected packages (decision 0091)."""
+    return {"CI_PACKAGES": packages or "*", "CI_TEST_NO_RUN": "1" if commit else "0"}

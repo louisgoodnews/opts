@@ -321,6 +321,18 @@ class Selection(unittest.TestCase):
         self.assertIn("65-other-os", found.modules)
         self.assertFalse(self.plan("crates/a/src/lib.rs").os_all)
 
+    def test_a_cfg_naming_an_operating_system_is_found_inside_any_all_and_not(self):
+        for line in ('#[cfg(windows)]', '#[cfg(any(unix, test))]', '#[cfg(all(target_os = "macos", x))]',
+                     '#[cfg(not(target_family = "wasm"))]', 'if cfg!(target_os = "linux") {'):
+            self.assertIsNotNone(selection.CFG_OS.search(line), line)
+        for line in ('#[cfg(test)]', '#[cfg(feature = "audio")]', 'let x = windows_count;'):
+            self.assertIsNone(selection.CFG_OS.search(line), line)
+
+    def test_the_merge_tier_runs_the_tests_and_the_commit_tier_does_not(self):
+        self.assertEqual(changed.environment("opts-a,opts-b", False)["CI_TEST_NO_RUN"], "0")
+        self.assertEqual(changed.environment("opts-a,opts-b", True)["CI_TEST_NO_RUN"], "1")
+        self.assertEqual(changed.environment("", False)["CI_PACKAGES"], "*")
+
     def test_the_commit_tier_is_modules_10_to_50_and_70_plus_the_always_checks(self):
         tier = {name: changed.is_commit_module(name) for name in
                 ("10-hygiene", "50-clippy", "55-check", "60-test", "65-other-os", "70-rustdoc", "75-mdbook",

@@ -16,14 +16,16 @@ from pathlib import Path
 # Security controls that run on every gate, whatever the change (ISS-232).
 ALWAYS = ("10-hygiene", "45-deny", "80-advisories", "88-secrets")
 # A crate with this many transitive dependents is shared: a change to it widens the run to the workspace.
-SHARED_DEPENDENTS = 30
+# 40, decision 0090 (measured on the workspace graph: 30 widened 55 of 133 crates, 40 widens 19).
+SHARED_DEPENDENTS = 40
 # Manifests, lockfile and build scripts: a change to them widens the run to the whole workspace.
 WIDE_NAMES = {"Cargo.toml", "Cargo.lock", "build.rs", "rust-toolchain.toml"}
 # Paths that belong to no crate (the root package is `src/`, its own entry in the graph).
 NO_CRATE_DIRS = ("docs/", "scripts/", "assets/", ".github/", "fuzz/")
 # The cargo modules: they compile the packages of the plan (`-p`), or the workspace when widened.
 CARGO_MODULES = ("15-format", "25-structure", "50-clippy", "55-check", "60-test", "70-rustdoc", "86-unused-deps")
-CFG_OS = re.compile(r"cfg\((windows|unix|target_os)")
+# A `cfg` predicate that names an operating system, also inside any/all/not (decision 0092).
+CFG_OS = re.compile(r"\bcfg(?:_attr)?!?\([^\n]*\b(?:windows|unix|target_os|target_family)\b")
 WIDE = "*"
 DEPENDENCY_TABLES = ("dependencies", "dev-dependencies", "build-dependencies")
 
