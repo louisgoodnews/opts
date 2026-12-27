@@ -35,7 +35,7 @@ for target in targets:
         continue
     # C code is not compiled, so no foreign SDK is needed: see crosstools.py.
     ci.step(f"clippy for {target}",
-            f"cargo clippy --workspace --all-targets --all-features --target {target} -- -D warnings",
+            f"cargo clippy {' '.join(ci.scope())} --all-targets --all-features --target {target} -- -D warnings",
             env=crosstools.environment(target))
 
 ci.done()

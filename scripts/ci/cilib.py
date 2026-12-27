@@ -50,6 +50,15 @@ def output(command) -> str:
     return done.stdout.strip() if done.returncode == 0 else ""
 
 
+def scope() -> list[str]:
+    """Cargo package arguments of this run: `--workspace`, or `-p NAME` for each package that
+    `local_ci.py --changed` selected (CI_PACKAGES). Unset or `*` means the whole workspace (ISS-232)."""
+    packages = [p for p in os.environ.get("CI_PACKAGES", "*").split(",") if p]
+    if not packages or packages == ["*"]:
+        return ["--workspace"]
+    return [arg for name in packages for arg in ("-p", name)]
+
+
 def step(name: str, action, env=None, quiet=False) -> bool:
     """Runs one check and logs the command, the exit code and the duration.
 

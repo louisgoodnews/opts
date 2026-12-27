@@ -31,9 +31,9 @@ def build_parser() -> argparse.ArgumentParser:
     opened.add_argument("--title", required=True)
     opened.add_argument("--body-file", type=pathlib.Path, required=True)
 
-    commands.add_parser("advance", help="run the fast gate; on a pass, take the pull request out of draft")
+    commands.add_parser("advance", help="run the commit gate; on a pass, take the pull request out of draft")
 
-    merged = commands.add_parser("merge", help="run the full gate on the head and merge it")
+    merged = commands.add_parser("merge", help="run the merge gate on the head and merge it")
     merged.add_argument("--confirm", help="the first 12 characters of the head commit that will be merged")
     merged.add_argument("--allow-skip", action="append", default=[], metavar="MODULE",
                         help="a skipped module that is accepted (name each one)")

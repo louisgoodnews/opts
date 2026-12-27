@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -16,7 +17,10 @@ _SCRATCH = Path.home() / ".local/share/opts/benchmark/test-scratch"
 _SCRATCH.mkdir(parents=True, exist_ok=True)
 CHECKS = ROOT / "scripts" / "ci" / "checks"
 sys.path.insert(0, str(ROOT / "scripts" / "ci"))
+import changed  # noqa: E402
 import crosstools  # noqa: E402
+import evidence  # noqa: E402
+import selection  # noqa: E402
 
 MODULE = """# desc: fake
 # group: {group}
@@ -111,8 +115,8 @@ class Runner(Fixture):
         for args, want in (((), "ab"), (("--fast",), "a"), (("--all",), "abc"),
                            (("--only", "c"), "c"), (("--skip", "20-b"), "a")):
             _, out = self.run_ci(*args)
-            ran = "".join(re.findall(r"^ran-\d+-(\w)", out, re.MULTILINE))
-            self.assertEqual(ran, want, args)
+            ran = "".join(re.findall(r"ran-\d+-(\w)", out))  # parallel output is prefixed: "10-a | ran-10-a"
+            self.assertEqual(sorted(ran), sorted(want), args)  # strands: the order is not fixed
 
     def test_os_adds_its_group_and_names_the_targets(self):
         self.add("10-a", 'print("ran-a")')
@@ -257,6 +261,150 @@ class RealModules(unittest.TestCase):
                     continue
                 self.assertIn(command, modules, f"{workflow.name}: no module runs this command")
         self.assertGreater(found, 10)
+
+
+class Selection(unittest.TestCase):
+    """The rule of `--changed` (ISS-232) on an in-memory workspace: a crate, its dependents, widening."""
+
+    def setUp(self):
+        self.graph = selection.Graph(
+            dirs={"crates/a": "opts-a", "crates/b": "opts-b", "crates/c": "opts-c", "src": "opts"},
+            deps={"opts-a": set(), "opts-b": {"opts-a"}, "opts-c": {"opts-b"}, "opts": {"opts-c"}})
+
+    def plan(self, *files, cfg=()):
+        return selection.plan(list(files), self.graph, set(cfg))
+
+    def test_a_crate_selects_itself_and_its_dependents(self):
+        self.assertEqual(self.plan("crates/a/src/lib.rs").packages, ["opts", "opts-a", "opts-b", "opts-c"])
+
+    def test_a_leaf_crate_selects_only_its_dependents(self):
+        self.assertEqual(self.plan("crates/c/src/x.rs").packages, ["opts", "opts-c"])
+
+    def test_the_root_package_is_src(self):
+        self.assertEqual(self.plan("src/main.rs").packages, ["opts"])
+
+    def test_a_manifest_or_lockfile_or_build_script_widens_to_the_workspace(self):
+        for path in ("crates/b/Cargo.toml", "Cargo.toml", "Cargo.lock", "crates/a/build.rs", ".cargo/config.toml"):
+            self.assertIsNone(self.plan(path).packages, path)
+
+    def test_a_shared_crate_widens_to_the_workspace(self):
+        limit = selection.SHARED_DEPENDENTS
+        try:
+            selection.SHARED_DEPENDENTS = 3  # opts-a has three dependents in this graph
+            self.assertIsNone(self.plan("crates/a/src/lib.rs").packages)
+            self.assertEqual(self.plan("crates/c/src/x.rs").packages, ["opts", "opts-c"])
+        finally:
+            selection.SHARED_DEPENDENTS = limit
+
+    def test_an_unknown_path_widens_to_the_workspace(self):
+        self.assertIsNone(self.plan("mystery/thing.rs").packages)
+
+    def test_docs_select_the_doc_checks_and_no_cargo_module(self):
+        found = self.plan("docs/dev/BOARD.md")
+        self.assertIn("20-docs", found.modules)
+        self.assertEqual(found.packages, [])
+        self.assertFalse(set(selection.CARGO_MODULES) & found.modules)
+
+    def test_scripts_select_the_script_tests(self):
+        self.assertIn("30-script-tests", self.plan("scripts/local_ci.py").modules)
+        self.assertIn("35-shell", self.plan("scripts/local-ci.sh").modules)
+
+    def test_security_checks_run_for_every_change(self):
+        for files in ((), ("docs/x.md",), ("crates/a/src/lib.rs",)):
+            self.assertLessEqual({"45-deny", "80-advisories", "88-secrets"}, self.plan(*files).modules)
+
+    def test_a_cfg_for_another_system_or_a_manifest_adds_the_other_systems(self):
+        found = self.plan("crates/a/src/lib.rs", cfg=("crates/a/src/lib.rs",))
+        self.assertTrue(found.os_all)
+        self.assertIn("65-other-os", found.modules)
+        self.assertFalse(self.plan("crates/a/src/lib.rs").os_all)
+
+    def test_the_commit_tier_is_modules_10_to_50_and_70_plus_the_always_checks(self):
+        tier = {name: changed.is_commit_module(name) for name in
+                ("10-hygiene", "50-clippy", "55-check", "60-test", "65-other-os", "70-rustdoc", "75-mdbook",
+                 "80-advisories", "88-secrets", "90-hardware-targets")}
+        self.assertEqual({k for k, v in tier.items() if v},
+                         {"10-hygiene", "50-clippy", "60-test", "70-rustdoc", "80-advisories", "88-secrets"})
+
+    def test_the_real_workspace_graph_is_read(self):
+        graph = selection.load_graph(ROOT)
+        self.assertIn("opts-benchmark", graph.dirs.values())
+        self.assertGreater(len(selection.dependents(graph, "opts-types")), 0)
+        self.assertIsNone(selection.plan(["Cargo.lock"], graph, set()).packages)
+
+
+class Evidence(unittest.TestCase):
+    """Hook evidence is reused only for the same tree (ISS-234)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.log = evidence.evidence_file(self.root)
+        self.log.parent.mkdir(parents=True)
+
+    def write(self, *lines):
+        self.log.write_text("".join(lines), encoding="utf-8")
+
+    def test_a_pass_for_the_same_tree_is_reused_and_nothing_else(self):
+        tree_a, tree_b = "a" * 40, "b" * 40
+        self.write(f"2026-12-27T10:00:00Z tree={tree_a} head=1 tests=0 result=pass\n",
+                   f"2026-12-27T11:00:00Z tree={tree_b} head=2 tests=0 result=fail\n")
+        self.assertIn(f"tree={tree_a}", evidence.covering_line(self.root, tree_a))
+        self.assertEqual(evidence.covering_line(self.root, tree_b), "")
+        self.assertEqual(evidence.covering_line(self.root, "c" * 40), "")
+        self.assertEqual(evidence.covering_line(self.root, ""), "")
+
+    def test_no_evidence_file_means_no_reuse(self):
+        self.log.unlink(missing_ok=True)
+        self.assertEqual(evidence.covering_line(self.root, "a" * 40), "")
+
+    def test_a_changed_file_gives_a_new_tree_and_the_old_evidence_no_longer_counts(self):
+        repo = self.root / "repo"
+        repo.mkdir()
+        git = lambda *args: subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True,  # noqa: E731
+                                           text=True).stdout.strip()
+        git("init", "-q")
+        git("config", "user.email", "ci@example.invalid")
+        git("config", "user.name", "ci")
+        (repo / "f.rs").write_text("fn a() {}\n", encoding="utf-8")
+        git("add", "f.rs")
+        git("commit", "-q", "-m", "one")
+        old_tree = git("rev-parse", "HEAD^{tree}")
+        self.log = evidence.evidence_file(repo)
+        self.log.parent.mkdir(parents=True)
+        self.write(f"2026-12-27T10:00:00Z tree={old_tree} head=x tests=0 result=pass\n")
+        self.assertNotEqual(evidence.covering_line(repo, old_tree), "")
+        (repo / "f.rs").write_text("fn b() {}\n", encoding="utf-8")
+        git("commit", "-q", "-am", "two")
+        self.assertEqual(evidence.covering_line(repo, git("rev-parse", "HEAD^{tree}")), "")
+
+    def test_only_format_clippy_and_rustdoc_are_reusable(self):
+        self.assertEqual(set(evidence.REUSABLE), {"15-format", "50-clippy", "70-rustdoc"})
+
+
+class Strands(Fixture):
+    """Non-building modules run beside the build chain (ISS-231): the build module sees the quick one run."""
+
+    def test_a_quick_module_runs_while_a_build_module_waits_for_it(self):
+        marker = Path(self.logs.parent) / "quick-ran"
+        self.add("20-build", f'import time\nstart = time.time()\nwhile not os.path.exists({str(marker)!r}) '
+                 f'and time.time() - start < 10:\n    time.sleep(0.05)\n'
+                 f'print("overlap", os.path.exists({str(marker)!r}))', "build")
+        self.add("30-quick", f'pathlib_marker = open({str(marker)!r}, "w")\npathlib_marker.close()\nprint("quick done")')
+        began = time.monotonic()
+        code, out = self.run_ci()
+        self.assertEqual(code, 0, out)
+        self.assertIn("overlap True", out)
+        self.assertLess(time.monotonic() - began, 60)
+
+    def test_serial_runs_the_same_modules_in_order(self):
+        marker = Path(self.logs.parent) / "quick-ran-serial"
+        self.add("20-build", f'print("overlap", os.path.exists({str(marker)!r}))', "build")
+        self.add("30-quick", f'open({str(marker)!r}, "w").close()\nprint("quick done")')
+        code, out = self.run_ci("--serial")
+        self.assertEqual(code, 0, out)
+        self.assertIn("overlap False", out)  # the build module ran first, as listed
 
 
 if __name__ == "__main__":

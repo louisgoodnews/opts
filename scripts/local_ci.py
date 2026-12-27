@@ -6,14 +6,14 @@ Runs on Linux, macOS and Windows with Python 3.11 or newer. `scripts/local-ci.sh
 scripts/ci/README.md.
 
 Without options the `fast` and `build` groups run, on and for the system of this machine.
+`--changed` runs only what the diff against origin/master touches (ISS-232); `--tier commit` is the
+commit tier without tests (ISS-235). Non-building modules run beside the build chain (ISS-231).
 Exit code: 0 passed, 1 a module failed (or was skipped with --strict), 2 wrong usage.
 Logs: target/local-ci/<time>/<module>.log and summary.txt; target/local-ci/latest names the run.
 """
 import argparse
-import contextlib
 import os
 import platform
-import re
 import subprocess
 import sys
 import time
@@ -26,35 +26,15 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts" / "ci"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import cilib  # noqa: E402
+import changed  # noqa: E402
 import crosstools  # noqa: E402
-from prflow.lock import build_lock  # noqa: E402
+import evidence  # noqa: E402
+import runner  # noqa: E402
+from runner import Module, echo, shown  # noqa: E402
 
 # The two variables are for test_local_ci.py.
 CHECKS_DIR = Path(os.environ.get("CI_CHECKS_DIR", ROOT / "scripts" / "ci" / "checks"))
 LOG_ROOT = Path(os.environ.get("CI_LOG_ROOT", ROOT / "target" / "local-ci"))
-
-
-class Module:
-    """One file of the checks folder, with the fields of its header."""
-
-    def __init__(self, path: Path):
-        self.path, self.name, self.short = path, path.stem, path.stem.split("-", 1)[-1]
-        fields = dict(re.findall(r"^# (desc|group|mirrors|builds): (.+)$", path.read_text(encoding="utf-8"), re.M))
-        self.desc, self.group, self.mirrors = (fields.get(k, "") for k in ("desc", "group", "mirrors"))
-        # Modules that compile take the build lock; `# builds: yes` marks one outside the build groups.
-        self.builds = self.group in ("build", "os") or fields.get("builds") == "yes"
-
-    def named_in(self, names: list[str]) -> bool:
-        return self.name in names or self.short in names
-
-
-def shown(path: Path) -> str:
-    """The path as printed: relative to the repository where it lies inside."""
-    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
-
-
-def names(text: str) -> list[str]:
-    return [part.strip() for part in text.split(",") if part.strip()]
 
 
 def arguments(argv: list[str]) -> tuple[argparse.ArgumentParser, argparse.Namespace]:
@@ -64,13 +44,25 @@ def arguments(argv: list[str]) -> tuple[argparse.ArgumentParser, argparse.Namesp
     pick.add_argument("--fast", action="store_true", help="only the `fast` group (nothing is compiled)")
     pick.add_argument("--all", action="store_true", help="also the `os` and `extra` groups")
     pick.add_argument("--only", type=names, metavar="A,B", help="only these modules, from any group")
+    pick.add_argument("--changed", action="store_true", help="only what the diff against the base touches (ISS-232)")
+    parser.add_argument("--base", metavar="REF", help="the base for --changed (default origin/master, else master)")
+    parser.add_argument("--tier", choices=("merge", "commit"), default="merge",
+                        help="with --changed: merge (default) or commit, the commit tier without tests (ISS-235)")
     parser.add_argument("--os", type=names, metavar="A,B", help="also check the workspace for these systems: "
                         f"{', '.join(crosstools.OS_TARGETS)}, all, or any Rust target name")
     parser.add_argument("--skip", type=names, default=[], metavar="A,B", help="leave these modules out")
     parser.add_argument("--fail-fast", action="store_true", help="stop after the first failing module")
     parser.add_argument("--strict", action="store_true", help="a skipped module fails the run")
+    parser.add_argument("--serial", action="store_true", help="one module after another (for measuring, ISS-231)")
     parser.add_argument("--list", action="store_true", help="print the modules and exit")
-    return parser, parser.parse_args(argv)
+    options = parser.parse_args(argv)
+    if (options.base or options.tier != "merge") and not options.changed:
+        parser.error("--base and --tier need --changed")
+    return parser, options
+
+
+def names(text: str) -> list[str]:
+    return [part.strip() for part in text.split(",") if part.strip()]
 
 
 def os_targets(systems: list[str]) -> list[str]:
@@ -104,41 +96,21 @@ def select(modules: list[Module], options: argparse.Namespace) -> list[Module]:
     return chosen
 
 
-_console_open = True
-
-
-def echo(line: str) -> None:
-    """Prints a line to the console. A closed or failing console only stops the echo: the logs keep
-    every line and the run goes on (ISS-229)."""
-    global _console_open
-    if not _console_open:
-        return
-    try:
-        print(line, flush=True)
-    except (OSError, ValueError):
-        _console_open = False
-
-
-def build_lock_file() -> Path:
-    """The lock that runs builds one at a time: OPTS_BUILD_LOCK, else prflow's file in the git common dir."""
-    if os.environ.get("OPTS_BUILD_LOCK"):
-        return Path(os.environ["OPTS_BUILD_LOCK"])
-    common = cilib.output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"])
-    return Path(common or ROOT / ".git") / "prflow" / "build.lock"
-
-
-def run_module(module: Module, log_path: Path, env: dict[str, str], lock_file: Path) -> int:
-    """Runs one module under the build lock when it builds; its output goes to the console and to its log.
-    A caller that already holds the lock (prflow's gate) sets OPTS_BUILD_LOCK_HELD and is not waited for."""
-    holds = module.builds and not os.environ.get("OPTS_BUILD_LOCK_HELD")
-    with build_lock(lock_file) if holds else contextlib.nullcontext():
-        with log_path.open("wb") as log, subprocess.Popen(
-                [sys.executable, str(module.path)], cwd=ROOT, env=env, stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT) as process:
-            for line in process.stdout:
-                log.write(line)
-                echo(line.decode("utf-8", "replace").rstrip("\r\n"))
-    return process.returncode
+def summarize(report, chosen: list[Module], done: dict, options, commit: str, begin: float) -> int:
+    """Writes the summary. An interrupted run (modules without a result) is a failure, never a pass."""
+    results = [done[m.name][0] for m in chosen if m.name in done]
+    rows = [done[m.name][1] for m in chosen if m.name in done]
+    not_run = [m for m in chosen if m.name not in done]
+    failed, skipped = results.count("FAIL"), results.count("SKIP")
+    bad = failed > 0 or bool(not_run) or (options.strict and skipped > 0)
+    report("", "=== Summary ===", *rows)
+    if not_run:
+        report(f"not run: {' '.join(m.name for m in not_run)}")
+    if skipped:
+        report(f"{skipped} module(s) skipped: not checked. The log names the missing tool.")
+    report(f"Local CI {'FAILED' if bad else 'PASSED'} in {time.monotonic() - begin:.0f} s: "
+           f"{failed} failed, {skipped} skipped, commit {commit[:8]}")
+    return 1 if bad else 0
 
 
 class Report:
@@ -154,37 +126,8 @@ class Report:
                 echo(line)
 
 
-def run_modules(chosen: list[Module], options: argparse.Namespace, env: dict[str, str], folder: Path,
-                results: list[str], rows: list[str]) -> None:
-    """Runs the modules in order; results and rows are filled in as each one ends."""
-    lock_file = build_lock_file()
-    for index, module in enumerate(chosen, 1):
-        echo(f"\n=== [{index}/{len(chosen)}] {module.name}: {module.desc} ===")
-        start, log_path = time.monotonic(), folder / f"{module.name}.log"
-        code = run_module(module, log_path, env, lock_file)
-        results.append({0: "pass", cilib.SKIP: "SKIP"}.get(code, "FAIL"))
-        rows.append(f"{results[-1]:<6} {module.name:<20} {time.monotonic() - start:5.0f} s  {shown(log_path)}")
-        if results[-1] == "FAIL" and options.fail_fast:
-            break
-
-
-def summarize(report: Report, chosen: list[Module], results: list[str], rows: list[str],
-              options: argparse.Namespace, commit: str, begin: float) -> int:
-    """Writes the summary. An interrupted run (fewer results than modules) is a failure, never a pass."""
-    failed, skipped = results.count("FAIL"), results.count("SKIP")
-    not_run = chosen[len(results):]
-    bad = failed > 0 or bool(not_run) or (options.strict and skipped > 0)
-    report("", "=== Summary ===", *rows)
-    if not_run:
-        report(f"not run: {' '.join(m.name for m in not_run)}")
-    if skipped:
-        report(f"{skipped} module(s) skipped: not checked. The log names the missing tool.")
-    report(f"Local CI {'FAILED' if bad else 'PASSED'} in {time.monotonic() - begin:.0f} s: "
-           f"{failed} failed, {skipped} skipped, commit {commit[:8]}")
-    return 1 if bad else 0
-
-
-def run_all(chosen: list[Module], options: argparse.Namespace, targets: list[str]) -> int:
+def run_all(chosen: list[Module], options: argparse.Namespace, targets: list[str], extra_env: dict[str, str],
+            lines: list[str]) -> int:
     folder = LOG_ROOT / f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}-{os.getpid()}"
     folder.mkdir(parents=True)
     (LOG_ROOT / "latest").write_text(f"{folder}\n", encoding="utf-8")
@@ -197,18 +140,25 @@ def run_all(chosen: list[Module], options: argparse.Namespace, targets: list[str
            f"started:  {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}",
            f"system:   {platform.system()} {platform.machine()}, Python {platform.python_version()}",
            f"rust:     {cilib.output(['rustc', '--version']) or 'not installed'}",
-           f"modules:  {' '.join(m.name for m in chosen)}", f"logs:     {shown(folder)}")
+           *lines, f"modules:  {' '.join(m.name for m in chosen)}", f"logs:     {shown(folder)}")
     # UTF-8 everywhere: Windows would read and print the project's files in its own code page.
-    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"}
+    env = {**os.environ, **extra_env, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"}
     env.pop("CI_OS_TARGETS", None)
     if targets:
         env["CI_OS_TARGETS"] = ",".join(targets)
-    results, rows, begin = [], [], time.monotonic()
+    # ISS-234: the merge tier of a clean commit may reuse the hook's evidence for the same tree.
+    reuse = None
+    if options.changed and options.tier == "merge" and changes == 0:
+        tree = evidence.tree_of()
+        reuse = lambda module: evidence.covering_line(ROOT, tree) if module.name in evidence.REUSABLE else ""  # noqa: E731
+    ctx = runner.Context(env, folder, serial=options.serial, fail_fast=options.fail_fast,
+                         held=bool(os.environ.get("OPTS_BUILD_LOCK_HELD")), reuse=reuse)
+    begin = time.monotonic()
     try:
-        run_modules(chosen, options, env, folder, results, rows)
+        runner.run_modules(chosen, ctx)
     finally:
         # The summary is written even when the run is interrupted (ISS-229): finally, not after the loop.
-        code = summarize(report, chosen, results, rows, options, commit, begin)
+        code = summarize(report, chosen, ctx.done, options, commit, begin)
     return code
 
 
@@ -221,12 +171,16 @@ def main(argv: list[str]) -> int:
         for m in modules:
             print(f"{m.name:<20} {m.group:<6} {m.desc:<62} {m.mirrors}")
         return 0
+    extra_env, lines, os_all = {}, [], False
     try:
-        targets = os_targets(options.os or [])
-        chosen = select(modules, options)
+        if options.changed:
+            chosen, extra_env, lines, os_all = changed.select(modules, options, ROOT)
+        else:
+            chosen = select(modules, options)
+        targets = os_targets(options.os or (["all"] if os_all else []))
     except ValueError as error:
         parser.error(str(error))
-    return run_all(chosen, options, targets)
+    return run_all(chosen, options, targets, extra_env, lines)
 
 
 if __name__ == "__main__":

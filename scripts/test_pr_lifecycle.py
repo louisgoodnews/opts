@@ -107,11 +107,11 @@ class StoreTests(unittest.TestCase):
 
     def test_latest_gate_matches_mode_and_exact_sha(self):
         record = store.new_record("agent/t", "master", SHA)
-        record["gates"] = [{"mode": "full", "sha": SHA, "passed": False},
-                           {"mode": "full", "sha": SHA, "passed": True},
-                           {"mode": "fast", "sha": SHA, "passed": True}]
-        self.assertTrue(store.latest_gate(record, "full", SHA)["passed"])
-        self.assertIsNone(store.latest_gate(record, "full", "f" * 40))
+        record["gates"] = [{"mode": "merge", "sha": SHA, "passed": False},
+                           {"mode": "merge", "sha": SHA, "passed": True},
+                           {"mode": "commit", "sha": SHA, "passed": True}]
+        self.assertTrue(store.latest_gate(record, "merge", SHA)["passed"])
+        self.assertIsNone(store.latest_gate(record, "merge", "f" * 40))
 
 
 class GateRuleTests(unittest.TestCase):
@@ -141,12 +141,13 @@ class GateRuleTests(unittest.TestCase):
         self.assertFalse(gate.judge(0, failed, SHA))
         self.assertEqual(failed.failed_modules, ["60-test"])
 
-    def test_full_gate_runs_every_os_and_is_strict_fast_compiles_nothing(self):
-        full = gate.gate_command("full")
-        self.assertEqual(full[0], sys.executable, "the same Python on every OS")
-        self.assertEqual(full[1], "scripts/local_ci.py")
-        self.assertEqual(full[2:], ["--all", "--os", "all", "--strict"])
-        self.assertEqual(gate.gate_command("fast")[2:], ["--fast"])
+    def test_merge_gate_is_change_based_and_strict_and_the_commit_tier_is_not_fast(self):
+        merge = gate.gate_command("merge")
+        self.assertEqual(merge[0], sys.executable, "the same Python on every OS")
+        self.assertEqual(merge[1], "scripts/local_ci.py")
+        self.assertEqual(merge[2:], ["--changed", "--strict"])
+        self.assertEqual(gate.gate_command("commit")[2:], ["--changed", "--tier", "commit"])
+        self.assertNotIn("--fast", gate.gate_command("commit"))
 
     def test_unknown_mode_is_refused(self):
         with self.assertRaises(gate.GateError):
@@ -183,10 +184,10 @@ class PolicyTests(unittest.TestCase):
     def test_merge_needs_a_passing_full_gate_on_this_head_with_skips_named(self):
         record = store.new_record("agent/t", "master", SHA)
         self.assertTrue(policy.merge_problems(record, SHA, []), "no gate yet")
-        record["gates"].append({"mode": "full", "sha": SHA, "passed": False,
+        record["gates"].append({"mode": "merge", "sha": SHA, "passed": False,
                                 "summary": "x", "skipped_modules": []})
         self.assertTrue(policy.merge_problems(record, SHA, []), "a failed gate blocks")
-        record["gates"].append({"mode": "full", "sha": SHA, "passed": True,
+        record["gates"].append({"mode": "merge", "sha": SHA, "passed": True,
                                 "summary": "x", "skipped_modules": ["45-deny"]})
         self.assertTrue(policy.merge_problems(record, SHA, []), "an unnamed skip blocks")
         self.assertEqual(policy.merge_problems(record, SHA, ["45-deny"]), [])
@@ -355,9 +356,9 @@ class LifecycleTests(RepoTestCase):
         lifecycle.open_pr(self.ctx, "t", "b")
         with self.assertRaises(lifecycle.Refused):
             lifecycle.reject(self.ctx, "  ")
-        record = lifecycle.reject(self.ctx, "Breaks the parser; see the full gate log.")
+        record = lifecycle.reject(self.ctx, "Breaks the parser; see the merge gate log.")
         self.assertEqual(record["state"], "rejected")
-        self.assertEqual(record["rejected_reason"], "Breaks the parser; see the full gate log.")
+        self.assertEqual(record["rejected_reason"], "Breaks the parser; see the merge gate log.")
         kinds = [w[0] for w in self.gh.writes]
         self.assertEqual(kinds[-2:], ["comment", "close"])
 
@@ -368,10 +369,10 @@ class LifecycleTests(RepoTestCase):
         head = git.head_sha(self.repo)
         (self.repo / "a.txt").write_text("dirty\n", encoding="utf-8")
         with self.assertRaises(gate.GateError):
-            gate.run_gate(self.repo, head, "fast", self.common / "l", self.common / "g")
+            gate.run_gate(self.repo, head, "commit", self.common / "l", self.common / "g")
         git_in(self.repo, "checkout", "-q", "--", "a.txt")
         with self.assertRaises(gate.GateError):
-            gate.run_gate(self.repo, "f" * 40, "fast", self.common / "l", self.common / "g")
+            gate.run_gate(self.repo, "f" * 40, "commit", self.common / "l", self.common / "g")
 
     def test_cli_list_and_status_exit_zero_on_an_empty_repository(self):
         out, err = io.StringIO(), io.StringIO()
