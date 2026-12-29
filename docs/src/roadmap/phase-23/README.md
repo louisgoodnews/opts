@@ -2,7 +2,7 @@
 
 *Goal: make OPTS natively compatible with the Vehicle Behaviour Language (VBL, `.vbl`) as a high-level declarative front-end compiling to `opts-script-lang`, with full unit parity, diagnostic mapping for `opts-script-canvas`, portal low-pass acoustics, and vehicle-local spatial rooms.*
 
-**Status:** 🟡 Implemented in working tree 2026-12-29 (pending commit; based on VBL documentation in `~/Dokumente/VehicleBuilding/docs/vbl/` and `docs/research/vbl-opts-compatibility.md`; summary in [`docs/dev/research/vbl-compatibility-2026-12-29.md`](../../../dev/research/vbl-compatibility-2026-12-29.md)).
+**Status:** 🟢 Complete 2026-12-29 (`24ddf7c1c`; based on VBL documentation in `~/Dokumente/VehicleBuilding/docs/vbl/` and `docs/research/vbl-opts-compatibility.md`; summary in [`docs/dev/research/vbl-compatibility-2026-12-29.md`](../../../dev/research/vbl-compatibility-2026-12-29.md)).
 
 ## Clean-Room Note (`ADR-0002`)
 
