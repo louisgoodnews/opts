@@ -240,7 +240,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 #### M-0152–M-0159 — Phase 16: Feature parity with OMSI: bus operation (proposed 2026-11-18, [phase page](../src/roadmap/phase-16/README.md))
 - [~] 🟠 **M-0152 Free-drive boarding rule** — rule decided 2026-11-22; done 2026-11-22 on `agent/free-drive` (rule, commit 7e465ce7) and `agent/free-drive-rig` (boarding-path tests); in-game check (acceptance 3) open; kept in progress until it is done. Research 2026-11-22 (report section 5.2): the 2026-11-18 parity matrix row GAP-01 is stale (it says free drive boards nobody); the matrix is not edited; GAP-01 is partly closed, not closed.
-- [ ] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14).
+- [~] 🟡 **M-0154 Alighting on the real stop sequence** (GAP-14) — verified on `master` 2026-12-29 (`crates/opts-game/src/passengers/alight.rs::arrival_run`, wired at `system/stop.rs:68`; free drives and last stop fall back to ride length). Open: dated in-game check on one timetabled line.
 
 #### M-0160–M-0164 — Phase 17: Feature parity: world, traffic and vehicle systems (proposed 2026-11-18, [phase page](../src/roadmap/phase-17/README.md))
 - [~] 🟠 **M-0160 Battery-off path test and cockpit script check** (GAP-05, ISS-014) — rig test done 2026-11-22 at `9e29cfb9` (on master, `agent/battery-off-2`); cockpit check open for the owner (the four files are unbalanced).
