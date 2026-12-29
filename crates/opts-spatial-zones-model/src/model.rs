@@ -7,11 +7,19 @@ use glam::Vec2;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ZoneId(pub u32);
 
-/// The kinds of zone. Only [`ZoneKind::Tunnel`] exists so far (M-0115 scope).
+/// The kinds of spatial zone: world cover ([`ZoneKind::Tunnel`], M-0115) and vehicle-local
+/// interior acoustic rooms ([`ZoneKind::Cab`], [`ZoneKind::Saloon`], [`ZoneKind::Bellows`],
+/// M-0206).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ZoneKind {
     /// A stretch of road under cover, such as a tunnel.
     Tunnel,
+    /// Driver's cab interior room.
+    Cab,
+    /// Main passenger saloon interior room.
+    Saloon,
+    /// Articulated bus bellows vestibule interior room.
+    Bellows,
 }
 
 /// A zone as plain data: an axis-aligned box in the ground plane. The plane is the one the sampler

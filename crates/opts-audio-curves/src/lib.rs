@@ -1,5 +1,11 @@
 //! Gain curves of the sound engine: pure functions, tested without a sound card.
 
+pub mod portal;
+pub use portal::{
+    PortalReading, PORTAL_MAX_CUTOFF_HZ, PORTAL_MAX_GAIN_DB, PORTAL_MIN_CUTOFF_HZ,
+    PORTAL_MIN_GAIN_DB,
+};
+
 /// How a spatial source fades with distance.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Distance {

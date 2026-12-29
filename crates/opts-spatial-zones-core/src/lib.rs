@@ -11,5 +11,8 @@
 
 pub use opts_spatial_zones_model::{ceiling, model, overlay, query, registry};
 
+pub mod interior;
 pub mod sampler;
 pub mod tracker;
+
+pub use interior::{InteriorRoom, InteriorRoomTracker};

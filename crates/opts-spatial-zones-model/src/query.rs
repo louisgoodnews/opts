@@ -23,6 +23,9 @@ pub struct SubjectSample {
 pub fn kind_label(kind: ZoneKind) -> &'static str {
     match kind {
         ZoneKind::Tunnel => "tunnel",
+        ZoneKind::Cab => "cab",
+        ZoneKind::Saloon => "saloon",
+        ZoneKind::Bellows => "bellows",
     }
 }
 

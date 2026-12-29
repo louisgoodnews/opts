@@ -90,5 +90,15 @@ pub fn unit_word(unit: Unit) -> &'static str {
         Unit::Metre => "m",
         Unit::Second => "s",
         Unit::Euro => "EUR",
+        Unit::Bar => "bar",
+        Unit::Kpa => "kPa",
+        Unit::Kw => "kW",
+        Unit::Kn => "kN",
+        Unit::Tonne => "t",
+        Unit::Deg => "deg",
+        Unit::Rad => "rad",
+        Unit::Kelvin => "K",
+        Unit::Hz => "Hz",
+        Unit::Db => "dB",
     }
 }
