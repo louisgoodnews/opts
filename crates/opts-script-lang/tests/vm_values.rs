@@ -46,7 +46,12 @@ script object "calc" {
 
 #[test]
 fn an_int_written_over_a_float_is_a_fault_and_keeps_the_state() {
-    let mut rt = runtime(INT_INTO_FLOAT, 1000);
+    let script = parse("test.script", INT_INTO_FLOAT).unwrap_or_else(|found| panic!("{found:?}"));
+    // Strict checker rejects it at check time (decision 0076, ISS-221).
+    assert!(check("test.script", &script).is_err());
+    // Compiling directly still exercises the VM runtime guard.
+    let program = compile("test.script", &script).unwrap_or_else(|found| panic!("{found:?}"));
+    let mut rt = Runtime::new(program, 7, 1000).unwrap_or_else(|found| panic!("{found:?}"));
     assert!(!rt.tick(frame(0)));
     assert_eq!(rt.state()[0], Value::Float(3.0));
     let faults = rt.take_faults();

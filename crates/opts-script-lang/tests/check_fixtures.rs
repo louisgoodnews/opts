@@ -82,6 +82,23 @@ fn vehicle_script_declared_as_object_is_rejected_by_ownership() {
 }
 
 #[test]
+fn int_literal_is_rejected_where_float_is_required() {
+    let src = "\
+script vehicle \"strict_float\" {
+  let x: float = 2
+}
+";
+    let script = parse("strict_float.script", src).expect("parse");
+    let found = check("strict_float.script", &script).expect_err("must reject int in float slot");
+    assert_eq!(found[0].code, ErrorCode::TypeMismatch);
+    assert!(
+        found[0].message.contains("2.0"),
+        "expected float-literal hint, got: {}",
+        found[0].message
+    );
+}
+
+#[test]
 fn every_bad_check_fixture_gets_its_code_at_its_position() {
     let mut wrong = Vec::new();
     for &(name, code, line, column) in BAD {

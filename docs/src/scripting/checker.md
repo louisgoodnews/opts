@@ -46,9 +46,9 @@ those is never checked.
   Write a quantity as a number and a unit, `50 kmh`.
 - A `let` without a type takes the type of its value (inference). A `let` with a type must
   have a value of that type.
-- An `int` may be used where a `float` is expected, and mixed in arithmetic; the result is a
-  `float` unless both sides are `int`. No other conversion is implicit: a unitless number is not
-  a speed, and `0` is not `0 kmh`. Write `self.speed == 0 kmh`.
+- `int` and `float` do not mix (decision [0076](../../decisions/0076-integer-float-strict.md)): write
+  `2.0` where a `float` is expected. No conversion is implicit: a unitless number is not a speed,
+  and `0` is not `0 kmh`. Write `self.speed == 0 kmh`.
 - Quantities add and subtract only with the same unit, scale by a number, and compare with the
   same unit. A quantity divided by a quantity of the same unit is a `float`.
 - `%` works on `int` only. `and`, `or` and `not` work on `bool` only.

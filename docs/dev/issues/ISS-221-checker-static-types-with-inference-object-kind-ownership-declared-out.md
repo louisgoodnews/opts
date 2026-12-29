@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | done: 11d04e13 (checker), in `master` (through 201260ec). Decided 2026-12-27 by the agent: `int` and `float` do not mix ([0076](../../decisions/0076-integer-float-strict.md)); the checker follow-up is open. Host surface order: below. Hand-back: [iss221-checker-handback.md](../research/iss221-checker-handback.md) (says "not merged"; out of date, see ISS-249). |
+| **Status** | done: 11d04e13 (checker), in `master` (through 201260ec); strict `int`/`float` follow-up ([0076](../../decisions/0076-integer-float-strict.md)) implemented 2026-12-29 in `opts-script-lang` (`ty.rs`, `ops.rs`, `mod.rs`, fixtures, tests, and `docs/src/scripting/checker.md`). Host surface order: below. |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T2 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
 

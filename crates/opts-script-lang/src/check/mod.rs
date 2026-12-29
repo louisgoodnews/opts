@@ -123,8 +123,13 @@ impl Checker {
     /// Reports `C001` unless a value of type `found` fits `expected`.
     fn expect(&mut self, expected: Ty, found: Ty, span: Span, what: &str) {
         if !expected.accepts(found) {
+            let hint = if expected == Ty::Float && found == Ty::Int {
+                " (write a float literal, e.g. 2.0)"
+            } else {
+                ""
+            };
             let message = format!(
-                "{what} needs {}, found {}",
+                "{what} needs {}, found {}{hint}",
                 expected.describe(),
                 found.describe()
             );
