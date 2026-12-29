@@ -5,13 +5,14 @@
 | **Issue** | ISS-127 (follow-up of ISS-126; owner decisions of 2026-11-27 and the facade decisions recorded below). ISS-126 is not changed by this issue |
 | **Severity** | major (architecture: 25 crates declare `bevy` directly against rule 4 of the crate graph) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: stages 0 to 3 on `master` (`3a0de5ab`, `41b5cab6`, `c6e6abe4`, merge `a09b6364`); 2026-12-29 re-check found 2 new direct `bevy` declarations (`opts-ambient-occlusion`, `opts-anti-alias`, both already depending on `opts-bevy`); stage 4 (rule 4 text), runtime checks and owner sign-off open |
+| **Status** | in progress: stages 0 to 3 on `master` (`3a0de5ab`, `41b5cab6`, `c6e6abe4`, merge `a09b6364`); 2026-12-29 regressions in `opts-ambient-occlusion` and `opts-anti-alias` fixed (back to 5 direct `bevy` crates); stage 4 (rule 4 text), runtime checks and owner sign-off open |
 
-## State at `master` (re-checked 2026-12-29)
+## State at `master` (fixed 2026-12-29)
 
 Method: `grep -rnE '^bevy(\.| )' crates/*/Cargo.toml`.
 
-- **7 crates now declare `bevy`:** the 5 expected ones (`opts-bevy`, `opts-game`, `opts-game-state`, `opts-gui`, and `opts-bevy-core`) **plus 2 new additions** against decision 1 (`opts-ambient-occlusion/Cargo.toml:15` and `opts-anti-alias/Cargo.toml:15`, both M-0122 crates that already depend on `opts-bevy` and import `bevy::prelude::*`, `bevy::pbr::ScreenSpaceAmbientOcclusion`, and `bevy::anti_alias::smaa::Smaa`). Follow-up: route those imports through `opts_bevy::bevy` and remove their direct `bevy` dependency.
+- **5 crates declare `bevy`:** `opts-bevy`, `opts-bevy-core`, `opts-game`, `opts-game-state`, and `opts-gui`.
+- The 2 regressions spotted earlier on 2026-12-29 (`opts-ambient-occlusion/Cargo.toml:15` and `opts-anti-alias/Cargo.toml:15`) have been migrated onto `opts_bevy::bevy` with manual `Component` + `Resource` impls via `opts_bevy::resource_marker::register_resource_marker`, and their direct `bevy` dependencies were removed.
 
 ## State at integration `a09b6364` (checked 2026-12-01)
 

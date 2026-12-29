@@ -5336,7 +5336,6 @@ dependencies = [
 name = "opts-ambient-occlusion"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-anti-alias",
  "opts-bevy",
 ]
@@ -5345,7 +5344,6 @@ dependencies = [
 name = "opts-anti-alias"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-bevy",
 ]
 

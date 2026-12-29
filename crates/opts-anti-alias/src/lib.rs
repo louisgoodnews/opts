@@ -8,12 +8,12 @@
 //!
 //! The frame-time cost of each mode is not measured here (M-0122 card, Notes).
 
-use bevy::anti_alias::smaa::Smaa;
-use bevy::prelude::*;
+use opts_bevy::bevy::anti_alias::smaa::Smaa;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::MainCamera;
 
 /// The anti-aliasing mode the setting holds.
-#[derive(Resource, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum AaMode {
     /// No anti-aliasing (`Msaa::Off`, no SMAA).
     Off,
@@ -23,6 +23,25 @@ pub enum AaMode {
     /// Subpixel morphological anti-aliasing (`Msaa::Off` and the [`Smaa`] component).
     Smaa,
 }
+
+impl opts_bevy::bevy::ecs::component::Component for AaMode {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy::bevy::ecs::component::ComponentCloneBehavior::Default
+    }
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for AaMode {}
 
 impl AaMode {
     /// Every mode, in the order of the settings list.
