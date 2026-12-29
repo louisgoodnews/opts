@@ -31,4 +31,10 @@ fn scans_mini_pack_fixture_and_resolves_vbl() {
     assert_eq!(rec.class.as_deref(), Some("road"));
     assert_eq!(rec.manufacturer, "OPTS Clean-Room Test");
     assert_eq!(rec.model, "Mini Bus");
+
+    let compiled = vehicle
+        .compile_behaviour()
+        .expect("fixture .vbl should compile cleanly");
+    assert_eq!(compiled.doc.name, "MiniBus");
+    assert!(compiled.opts_script.contains("18500.00"));
 }

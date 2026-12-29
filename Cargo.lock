@@ -5513,6 +5513,7 @@ dependencies = [
  "opts-importer",
  "opts-model",
  "opts-types",
+ "opts-vbl",
  "rayon",
  "rusqlite",
  "thiserror 1.0.69",

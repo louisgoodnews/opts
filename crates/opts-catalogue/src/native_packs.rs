@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 
 use opts_model::pack::{PackError, PackManifest, VehicleKind, VehicleManifest, PACK_FILE};
 use opts_model::pack_validate::PartManifest;
+use opts_vbl::{compile_vbl, CompiledVbl, VblError};
 use thiserror::Error;
 
 use crate::native_packs_io::{collect_vehicle_manifests, read_dir_sorted, read_text};
@@ -35,6 +36,14 @@ pub enum NativePackError {
     /// Required `.vbl` behaviour script is missing on disk.
     #[error("missing required VBL script '{0}'")]
     MissingBehaviour(PathBuf),
+    /// Failed to compile the vehicle's `.vbl` script.
+    #[error("failed to compile VBL script '{path}': {source}")]
+    Vbl {
+        /// Path to the `.vbl` script.
+        path: PathBuf,
+        /// Underlying compiler error.
+        source: VblError,
+    },
 }
 
 /// Validated vehicle entry discovered inside a native content pack.
@@ -69,6 +78,16 @@ impl NativeVehicleEntry {
             mass_tonnes: None,
             class: Some(class.to_owned()),
         }
+    }
+
+    /// Read and compile this vehicle's required `.vbl` script to bytecode and native acoustics.
+    pub fn compile_behaviour(&self) -> Result<CompiledVbl, NativePackError> {
+        let src = read_text(&self.behaviour_path)?;
+        let label = self.behaviour_path.to_string_lossy();
+        compile_vbl(&label, &src).map_err(|source| NativePackError::Vbl {
+            path: self.behaviour_path.clone(),
+            source,
+        })
     }
 }
 
