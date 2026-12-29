@@ -11,6 +11,7 @@
 #![warn(missing_docs)]
 
 pub mod exhaust;
+pub mod hvac;
 pub mod lane_assist;
 pub use opts_sim_passengers::passengers;
 pub use opts_sim_pedestrian::pedestrian;
@@ -21,6 +22,7 @@ pub mod tempomat;
 pub mod vehicle;
 
 // Convenient top-level re-exports
+pub use hvac::CabinClimate;
 pub use lane_assist::{LaneAssist, LaneHint};
 pub use tempomat::Tempomat;
 pub use vehicle::axle::{AxleConfig, AxleState, WheelState};
