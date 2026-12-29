@@ -8,12 +8,13 @@ pub mod ast;
 pub mod lower;
 pub mod parser;
 
+use opts_audio_curves::{PortalCurve, RoomAcoustics};
 use opts_script_lang::vbl::VblDiagnostic;
 use opts_script_lang::{compile, parse, Program};
 use thiserror::Error;
 
 pub use ast::{ParamDecl, PortalDecl, RoomDecl, VblSpan, VehicleDoc};
-pub use lower::lower_to_opts_script;
+pub use lower::{lower_acoustics, lower_to_opts_script};
 pub use parser::parse_vbl;
 
 /// Compiled result of a `.vbl` source file.
@@ -24,6 +25,10 @@ pub struct CompiledVbl {
     pub opts_script: String,
     /// Compiled `opts-script-lang` bytecode program ready for `Runtime`.
     pub program: Program,
+    /// Lowered native room acoustic profiles (`D-P23-4`).
+    pub rooms: Vec<RoomAcoustics>,
+    /// Lowered native portal attenuation/low-pass curves (`D-P23-4`).
+    pub portals: Vec<PortalCurve>,
 }
 
 /// Errors produced while compiling `.vbl` to `opts-script-lang` bytecode.
@@ -45,9 +50,12 @@ pub fn compile_vbl(path: &str, src: &str) -> Result<CompiledVbl, VblError> {
     let _checked =
         opts_script_lang::check(path, &script).map_err(|diags| VblError::Check(diags.len()))?;
     let program = compile(path, &script).map_err(|diags| VblError::Check(diags.len()))?;
+    let (rooms, portals) = lower_acoustics(&doc);
     Ok(CompiledVbl {
         doc,
         opts_script,
         program,
+        rooms,
+        portals,
     })
 }

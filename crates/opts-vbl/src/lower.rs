@@ -1,6 +1,35 @@
-//! Lowering from VBL [`VehicleDoc`] to `opts-script-lang` source (`D-P23-2`).
+//! Lowering from VBL [`VehicleDoc`] to `opts-script-lang` source and native acoustics
+//! (`D-P23-2`, `D-P23-4`).
+
+use opts_audio_curves::{PortalCurve, RoomAcoustics, PORTAL_MAX_CUTOFF_HZ, PORTAL_MAX_GAIN_DB};
 
 use crate::ast::VehicleDoc;
+
+/// Lower VBL `acoustics` declarations into native [`RoomAcoustics`] and [`PortalCurve`] values.
+#[must_use]
+pub fn lower_acoustics(doc: &VehicleDoc) -> (Vec<RoomAcoustics>, Vec<PortalCurve>) {
+    let rooms = doc
+        .rooms
+        .iter()
+        .map(|r| {
+            if r.name == "exterior" && r.lowpass_hz.is_none() && r.gain_db.is_none() {
+                RoomAcoustics::exterior()
+            } else {
+                RoomAcoustics::new(
+                    &r.name,
+                    r.lowpass_hz.unwrap_or(PORTAL_MAX_CUTOFF_HZ),
+                    r.gain_db.unwrap_or(PORTAL_MAX_GAIN_DB),
+                )
+            }
+        })
+        .collect();
+    let portals = doc
+        .portals
+        .iter()
+        .map(|p| PortalCurve::standard(&p.channel))
+        .collect();
+    (rooms, portals)
+}
 
 /// Convert a parameter value with its declared unit into SI base units (kg, W, Pa, m/s).
 fn to_si(value: f64, unit: Option<&str>) -> f64 {

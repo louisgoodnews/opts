@@ -415,6 +415,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
     opts_traffic_schedule --> opts_core
     opts_traffic_weather --> opts_car_following
     opts_tree_foliage --> opts_model
+    opts_vbl --> opts_audio_curves
     opts_vbl --> opts_script_lang
     opts_vehicle_script_texture --> opts_bevy
     opts_vehicle_script_texture --> opts_core
@@ -513,7 +514,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-position-tag`** | L1 | Player position text for log messages (tile, local and world coordinates; split out of `opts-bevy`, M-0122) | *None* | `opts-bevy` | Pure Rust |
 | **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-edit`, `opts-game`, `opts-ground-height`, `opts-importer`, `opts-mesh-dir`, `opts-repaints`, `opts-road-surf`, `opts-sim`, `opts-sim-pedestrian`, `opts-terrain-core`, `opts-tree-foliage`, `opts-world-load` | Pure Rust |
 | **`opts-script-lang`** | L2 | Language service of the OPTS scripting language (M-0202, ISS-220): lexer with spans, parser for the first slice, diagnostics with file, line, column and code | *None* | `opts-vbl` | Pure Rust (external: `thiserror`) |
-| **`opts-vbl`** | L2 | Pure-Rust Vehicle Behaviour Language (VBL) front-end (M-0207, `D-P23-2`): parses `.vbl`, lowers SI/transit units, and compiles directly to `opts-script-lang` bytecode | `opts-script-lang` | *None yet* | Pure Rust (external: `thiserror`) |
+| **`opts-vbl`** | L2 | Pure-Rust Vehicle Behaviour Language (VBL) front-end (M-0207, `D-P23-2`): parses `.vbl`, lowers SI/transit units, and compiles directly to `opts-script-lang` bytecode | `opts-audio-curves`, `opts-script-lang` | *None yet* | Pure Rust (external: `thiserror`) |
 | **`opts-edit`** | L2 | The editor's document layer: native tile documents, moves with undo, the native load and the atomic save (file access only in `io`); no Bevy (M-0051, sprint 2) | `opts-model`, `thiserror` | *None* | Pure Rust |
 | **`opts-challenge-model`** | L1 | The challenge model of M-0172: rules, challenge, run events and the result, split out of `opts-challenge` (ISS-089) | *None* | `opts-challenge`, `opts-challenge-scorer` | Pure Rust |
 | **`opts-importer`** | L1 | Turns legacy OMSI content into the native model; the only crate that knows both | `opts-model`, `opts-omsi`, `opts-omsi-reader` | `opts-attachments`, `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-repaints`, `opts-sim`, `opts-world-load` | Pure Rust |
@@ -549,7 +550,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>â€¢ Footpath walker rules<br/>â
 | **`opts-traffic`** | L2 | AI road traffic: agents, lane changes, course and right of way; the lane graph is in `opts-traffic-lanes` (ISS-085) | `opts-car-following`, `opts-signals`, `opts-traffic-lanes`, `opts-traffic-weather`, `opts-types`, `opts-vehicle-traits` | `opts-benchmark`, `opts-bevy`, `opts-game`, `opts-world-load` | Pure Rust |
 | **`opts-car-following`** | L2 | The Intelligent Driver Model car-following law, vehicle classes and driver parameters, split from `opts-traffic` ([plan](../../dev/crate-split-traffic.md)) | *None* | `opts-traffic`, `opts-traffic-lanes`, `opts-traffic-weather`, `opts-vehicle-traits` | Pure Rust |
 | **`opts-audio`** | L2 | Sound engine: decoded clips, emitters, the voice budget and the distance fade, split out of `opts-bevy` (crate split); the gain curves are re-exported from `opts-audio-curves` (ISS-088) | `opts-audio-curves`, `opts-bevy-core`, `opts-main-camera` | `opts-bevy` | Bevy |
-| **`opts-audio-curves`** | L2 | Gain curves of the sound engine: the distance fade, decibel and percent gains and the semitone speed factor, split out of `opts-audio` (ISS-088) | *None* | `opts-audio` | Pure Rust |
+| **`opts-audio-curves`** | L2 | Gain curves of the sound engine: the distance fade, decibel and percent gains and the semitone speed factor, split out of `opts-audio` (ISS-088) | *None* | `opts-audio`, `opts-vbl` | Pure Rust |
 | **`opts-light-quality`** | L2 | Lighting quality: the effective light state, the fallback ladder and the automatic frame-time governor, split out of `opts-bevy` (crate split) | `opts-bevy-core`, `opts-light-quality-core` | `opts-bevy` | Bevy |
 | **`opts-light-quality-core`** | L2 | The Bevy-free part of the lighting quality: the shafts, light mode and bloom levels with their names and parsers, split out of `opts-light-quality` (ISS-090) | *None* | `opts-bevy`, `opts-light-quality` | Pure Rust |
 | **`opts-main-camera`** | L2 | The `MainCamera` marker, the one camera that shows the player's view, split out of `opts-bevy` so that `opts-audio` can query it (crate split) | `opts-bevy-core` | `opts-audio`, `opts-bevy` | Bevy |

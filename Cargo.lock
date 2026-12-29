@@ -6459,6 +6459,7 @@ dependencies = [
 name = "opts-vbl"
 version = "0.1.0"
 dependencies = [
+ "opts-audio-curves",
  "opts-script-lang",
  "thiserror 1.0.69",
 ]

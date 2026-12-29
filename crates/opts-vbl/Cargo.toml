@@ -12,5 +12,6 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
+opts-audio-curves = { path = "../opts-audio-curves" }
 opts-script-lang = { path = "../opts-script-lang" }
 thiserror = { workspace = true }

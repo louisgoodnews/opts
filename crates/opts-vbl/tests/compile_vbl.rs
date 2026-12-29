@@ -1,5 +1,6 @@
 //! End-to-end compilation tests for pure-Rust `opts-vbl` (`D-P23-2`).
 
+use opts_audio_curves::{evaluate_source, Distance};
 use opts_script_lang::{Frame, Runtime};
 use opts_vbl::{compile_vbl, VblError};
 
@@ -29,6 +30,24 @@ fn compiles_vbl_to_bytecode_and_ticks_deterministically() {
     assert_eq!(compiled.doc.rooms[0].gain_db, Some(-10.0));
     assert_eq!(compiled.doc.portals.len(), 1);
     assert_eq!(compiled.doc.portals[0].channel, "door_1.open");
+    assert_eq!(compiled.rooms.len(), 1);
+    assert_eq!(compiled.portals.len(), 1);
+    let dist = Distance::new(5.0, 100.0);
+    let sealed = evaluate_source(dist, 5.0, &compiled.rooms[0], None);
+    let half = evaluate_source(
+        dist,
+        5.0,
+        &compiled.rooms[0],
+        Some((&compiled.portals[0], 0.5)),
+    );
+    let open = evaluate_source(
+        dist,
+        5.0,
+        &compiled.rooms[0],
+        Some((&compiled.portals[0], 1.0)),
+    );
+    assert!(sealed.cutoff_hz < half.cutoff_hz && half.cutoff_hz < open.cutoff_hz);
+    assert!(sealed.gain < half.gain && half.gain < open.gain);
     assert!(compiled.opts_script.contains("18500.00"));
     assert!(compiled.opts_script.contains("260000.00"));
 
