@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | partly done 2026-12-27: L2 editing buffer in `opts-script-lang` (`54ba48d4`, branch `agent/iss226-editor-mvp`); the `opts-gui` view and features 1, 3 to 8 are open. ISS-224 (T5, Run/Stop) is open. Hand-back: [iss226-editor-mvp-handback.md](../research/iss226-editor-mvp-handback.md). |
+| **Status** | partly done 2026-12-27: L2 editing buffer in `opts-script-lang` (`54ba48d4`, on `master`); the `opts-gui` view and features 1, 3 to 8 are open. ISS-224 (T5, Run/Stop) is open. Hand-back: [iss226-editor-mvp-handback.md](../research/iss226-editor-mvp-handback.md). |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T7 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
 
