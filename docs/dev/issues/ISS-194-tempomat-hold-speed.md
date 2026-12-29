@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | done (implemented in working tree 2026-12-29, pending commit): `opts_sim::tempomat::Tempomat`, `K` action binding in `opts-bevy::action_keys::catalog`, `VehicleController` / `vehicle_input_system` wiring, Help table + EN/DE strings, and headless tests complete per decision 0086; open follow-ups: HUD indication, saving, and OMSI `keyboard.cfg` check. |
+| **Status** | done (`a63a5730c`, 2026-12-29): `opts_sim::tempomat::Tempomat`, `K` action binding in `opts-bevy::action_keys::catalog`, `VehicleController` / `vehicle_input_system` wiring, Help table + EN/DE strings, and headless tests complete per decision 0086; open follow-ups: HUD indication, saving, and OMSI `keyboard.cfg` check. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-bevy` vehicle input and simulation; key bindings in `control/keys` |
 

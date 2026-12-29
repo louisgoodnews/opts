@@ -11,6 +11,10 @@ vehicle MiniBus {
         power: 260 kW
         regen: 140 kW
     }
+    acoustics {
+        room saloon lowpass 900 Hz gain -10 dB
+        portal door_1.open between exterior saloon
+    }
 }
 "#;
 
@@ -19,6 +23,12 @@ fn compiles_vbl_to_bytecode_and_ticks_deterministically() {
     let compiled = compile_vbl("mini_bus/behaviour.vbl", SAMPLE_VBL)
         .expect("sample .vbl should compile cleanly");
     assert_eq!(compiled.doc.name, "MiniBus");
+    assert_eq!(compiled.doc.rooms.len(), 1);
+    assert_eq!(compiled.doc.rooms[0].name, "saloon");
+    assert_eq!(compiled.doc.rooms[0].lowpass_hz, Some(900.0));
+    assert_eq!(compiled.doc.rooms[0].gain_db, Some(-10.0));
+    assert_eq!(compiled.doc.portals.len(), 1);
+    assert_eq!(compiled.doc.portals[0].channel, "door_1.open");
     assert!(compiled.opts_script.contains("18500.00"));
     assert!(compiled.opts_script.contains("260000.00"));
 

@@ -6,7 +6,7 @@
 | **Severity** | feature (epic; no defect) |
 | **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md), Phase 19 (proposed 2026-12-09 by the project lead's request) |
 | **Template** | `local/agentic-starter-for-rust-main` (untracked in this repository; the template's own rules are in its `docs/prompts/standard-crates.md`, `docs/rules/principles.md` and `docs/rules/rust.md`) |
-| **Status** | in progress (stories C, D, and L implemented in working tree 2026-12-29, pending commit; `opts-cli`, `opts-logging`, `opts-debugging`, `opts-bevy`, and `opts-game` all check/test clean) |
+| **Status** | done (`a63a5730c`, 2026-12-29: stories C, D, and L implemented across `opts-cli`, `opts-logging`, `opts-debugging`, `opts-bevy`, and `opts-game`; all check/test clean) |
 
 ## 1. Request
 

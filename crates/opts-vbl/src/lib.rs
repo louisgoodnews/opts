@@ -3,6 +3,7 @@
 //! Parses `.vbl` vehicle scripts directly, lowers them into `opts-script-lang` source, runs
 //! static checks, and compiles to bytecode [`Program`] without any Python dependency.
 
+pub mod acoustics;
 pub mod ast;
 pub mod lower;
 pub mod parser;
@@ -11,7 +12,7 @@ use opts_script_lang::vbl::VblDiagnostic;
 use opts_script_lang::{compile, parse, Program};
 use thiserror::Error;
 
-pub use ast::{ParamDecl, VblSpan, VehicleDoc};
+pub use ast::{ParamDecl, PortalDecl, RoomDecl, VblSpan, VehicleDoc};
 pub use lower::lower_to_opts_script;
 pub use parser::parse_vbl;
 

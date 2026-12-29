@@ -25,4 +25,10 @@ fn scans_mini_pack_fixture_and_resolves_vbl() {
     assert_eq!(vehicle.manifest.kind, VehicleKind::Bus);
     assert!(vehicle.behaviour_path.is_file());
     assert_eq!(vehicle.parts.len(), 1);
+    let rec = vehicle.to_vehicle_record(&pack.pack.maker, 42);
+    assert_eq!(rec.entity_id, 42);
+    assert_eq!(rec.id, "mini_bus");
+    assert_eq!(rec.class.as_deref(), Some("road"));
+    assert_eq!(rec.manufacturer, "OPTS Clean-Room Test");
+    assert_eq!(rec.model, "Mini Bus");
 }

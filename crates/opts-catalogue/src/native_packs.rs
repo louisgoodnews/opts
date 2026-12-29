@@ -4,12 +4,14 @@
 //! validates `pack.toml`, `vehicle.toml`, and `parts/*.toml`, and enforces that every vehicle's
 //! `.vbl` behaviour script exists on disk.
 
-use std::fs;
 use std::path::{Path, PathBuf};
 
-use opts_model::pack::{PackError, PackManifest, VehicleManifest, PACK_FILE, VEHICLE_FILE};
+use opts_model::pack::{PackError, PackManifest, VehicleKind, VehicleManifest, PACK_FILE};
 use opts_model::pack_validate::PartManifest;
 use thiserror::Error;
+
+use crate::native_packs_io::{collect_vehicle_manifests, read_dir_sorted, read_text};
+use crate::records::VehicleRecord;
 
 /// Error produced while discovering or validating a native content pack.
 #[derive(Debug, Error)]
@@ -48,6 +50,28 @@ pub struct NativeVehicleEntry {
     pub parts: Vec<PartManifest>,
 }
 
+impl NativeVehicleEntry {
+    /// Convert this native pack vehicle into a menu [`VehicleRecord`].
+    #[must_use]
+    pub fn to_vehicle_record(&self, pack_maker: &str, entity_id: i64) -> VehicleRecord {
+        let class = match self.manifest.kind {
+            VehicleKind::Bus | VehicleKind::Trolleybus => "road",
+            VehicleKind::Tram | VehicleKind::Rail => "rail",
+        };
+        VehicleRecord {
+            entity_id,
+            id: self.manifest.id.clone(),
+            marker_file: self.manifest_path.to_string_lossy().into_owned(),
+            manufacturer: pack_maker.to_owned(),
+            model: self.manifest.badge.clone(),
+            livery: self.manifest.default_repaint.clone(),
+            description: format!("Native VBL vehicle ({})", self.manifest.behaviour.source),
+            mass_tonnes: None,
+            class: Some(class.to_owned()),
+        }
+    }
+}
+
 /// Validated native content pack discovered under a packs root.
 #[derive(Debug, Clone, PartialEq)]
 pub struct NativePackEntry {
@@ -61,20 +85,15 @@ pub struct NativePackEntry {
 
 /// Discover and validate all native packs inside `packs_root`.
 ///
-/// Returns an empty vector when `packs_root` does not exist yet (for example an empty fresh
-/// checkout without local packs).
+/// Returns an empty vector when `packs_root` does not exist yet.
 pub fn scan_native_packs(packs_root: &Path) -> Result<Vec<NativePackEntry>, NativePackError> {
     if !packs_root.exists() {
         return Ok(Vec::new());
     }
-    let mut dirs = read_dir_sorted(packs_root)?;
     let mut packs = Vec::new();
-    for dir in dirs.drain(..) {
-        if !dir.is_dir() {
-            continue;
-        }
+    for dir in read_dir_sorted(packs_root)? {
         let pack_file = dir.join(PACK_FILE);
-        if !pack_file.is_file() {
+        if !dir.is_dir() || !pack_file.is_file() {
             continue;
         }
         let text = read_text(&pack_file)?;
@@ -137,41 +156,6 @@ fn load_vehicle(pack_root: &Path, vf: &Path) -> Result<NativeVehicleEntry, Nativ
 fn load_part(path: &Path) -> Result<PartManifest, NativePackError> {
     let text = read_text(path)?;
     PartManifest::from_toml(&text).map_err(|source| NativePackError::Manifest {
-        path: path.to_path_buf(),
-        source,
-    })
-}
-
-fn collect_vehicle_manifests(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), NativePackError> {
-    for entry in read_dir_sorted(dir)? {
-        if entry.is_dir() {
-            collect_vehicle_manifests(&entry, out)?;
-        } else if entry.file_name().and_then(|n| n.to_str()) == Some(VEHICLE_FILE) {
-            out.push(entry);
-        }
-    }
-    Ok(())
-}
-
-fn read_dir_sorted(dir: &Path) -> Result<Vec<PathBuf>, NativePackError> {
-    let mut paths = Vec::new();
-    let rd = fs::read_dir(dir).map_err(|source| NativePackError::Io {
-        path: dir.to_path_buf(),
-        source,
-    })?;
-    for entry in rd {
-        let entry = entry.map_err(|source| NativePackError::Io {
-            path: dir.to_path_buf(),
-            source,
-        })?;
-        paths.push(entry.path());
-    }
-    paths.sort();
-    Ok(paths)
-}
-
-fn read_text(path: &Path) -> Result<String, NativePackError> {
-    fs::read_to_string(path).map_err(|source| NativePackError::Io {
         path: path.to_path_buf(),
         source,
     })

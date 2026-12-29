@@ -16,6 +16,7 @@
 
 pub mod extract;
 pub mod native_packs;
+mod native_packs_io;
 pub mod scan;
 pub mod schema;
 
