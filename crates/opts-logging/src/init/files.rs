@@ -19,12 +19,7 @@ pub(super) fn build_file_layers(
     let _ = apply_retention(dir, &config.files.retention);
     install_panic_hook(dir);
 
-    let agg_appender = match config.files.rotation {
-        RotationPolicy::Daily => tracing_appender::rolling::daily(dir, "opts.log"),
-        RotationPolicy::Hourly => tracing_appender::rolling::hourly(dir, "opts.log"),
-        RotationPolicy::Never => tracing_appender::rolling::never(dir, "opts.log"),
-    };
-    let (agg_writer, agg_guard) = tracing_appender::non_blocking(agg_appender);
+    let (agg_writer, agg_guard) = make_non_blocking_writer(dir, "opts.log", config.files.rotation);
     worker_guards.push(agg_guard);
 
     let agg_filter = spec.targets();
@@ -59,12 +54,7 @@ pub(super) fn build_subsystem_files(
     worker_guards: &mut Vec<tracing_appender::non_blocking::WorkerGuard>,
 ) {
     for route in SUBSYSTEM_ROUTES {
-        let appender = match config.files.rotation {
-            RotationPolicy::Daily => tracing_appender::rolling::daily(dir, route.file_name),
-            RotationPolicy::Hourly => tracing_appender::rolling::hourly(dir, route.file_name),
-            RotationPolicy::Never => tracing_appender::rolling::never(dir, route.file_name),
-        };
-        let (writer, guard) = tracing_appender::non_blocking(appender);
+        let (writer, guard) = make_non_blocking_writer(dir, route.file_name, config.files.rotation);
         worker_guards.push(guard);
         let sub_filter = build_subsystem_filter(route, spec);
         match config.format {
@@ -82,6 +72,35 @@ pub(super) fn build_subsystem_files(
                     .with_filter(sub_filter);
                 layers.push(Box::new(layer));
             }
+        }
+    }
+}
+
+fn make_non_blocking_writer(
+    dir: &std::path::Path,
+    file_name: &str,
+    rotation: RotationPolicy,
+) -> (
+    tracing_appender::non_blocking::NonBlocking,
+    tracing_appender::non_blocking::WorkerGuard,
+) {
+    match rotation {
+        RotationPolicy::Daily => {
+            tracing_appender::non_blocking(tracing_appender::rolling::daily(dir, file_name))
+        }
+        RotationPolicy::Hourly => {
+            tracing_appender::non_blocking(tracing_appender::rolling::hourly(dir, file_name))
+        }
+        RotationPolicy::Size { max_bytes } => {
+            match crate::size_writer::SizeRollingWriter::new(dir, file_name, max_bytes) {
+                Ok(writer) => tracing_appender::non_blocking(writer),
+                Err(_) => {
+                    tracing_appender::non_blocking(tracing_appender::rolling::never(dir, file_name))
+                }
+            }
+        }
+        RotationPolicy::Never => {
+            tracing_appender::non_blocking(tracing_appender::rolling::never(dir, file_name))
         }
     }
 }

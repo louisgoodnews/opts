@@ -1,6 +1,7 @@
 //! Handlers of the control protocol, one module per capability group.
 
 pub mod batch;
+pub mod debug;
 pub mod input;
 pub mod meta;
 pub mod output;
@@ -22,6 +23,7 @@ pub fn register_all(registry: &mut ControlRegistry) {
     output::register(registry);
     reload::register(registry);
     batch::register(registry);
+    debug::register(registry);
     zones::register(registry);
     crate::capture::register(registry);
 }

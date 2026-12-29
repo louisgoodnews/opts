@@ -43,6 +43,20 @@ pub(super) const DRIVING_GROUP: Group = (
             SIM,
         ),
         rebindable(
+            &["tempomat"],
+            "K",
+            &[KeyCode::KeyK],
+            keys::HELP_KEY_TEMPOMAT,
+            SIM,
+        ),
+        rebindable(
+            &["lane_assist"],
+            "I",
+            &[KeyCode::KeyI],
+            keys::HELP_KEY_LANE_ASSIST,
+            SIM,
+        ),
+        rebindable(
             &["gear_drive", "gear_neutral", "gear_reverse"],
             "D / N / R",
             &[KeyCode::KeyD, KeyCode::KeyN, KeyCode::KeyR],

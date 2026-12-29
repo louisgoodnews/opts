@@ -5,7 +5,7 @@
 | **Issue** | ISS-115 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: reader on `master` (`8559dad1`, 40 of 42 files parse, 2 listed in the spec); review says ready for the human review; spec page 🟡 draft |
+| **Status** | in review: reader on `master` (`8559dad1`, 40/42 installed files parse); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
 
 ## Problem
 

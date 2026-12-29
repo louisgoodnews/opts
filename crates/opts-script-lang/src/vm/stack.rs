@@ -59,5 +59,4 @@ impl Machine<'_, '_> {
             _ => Err(FaultKind::Internal("boolean test")),
         }
     }
-
 }

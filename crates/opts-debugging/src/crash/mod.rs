@@ -1,32 +1,44 @@
 //! Crash reports: a panic hook that writes a plain-text report file before the previous hook runs.
 //!
 //! [`install_panic_hook`] sets the hook once at start-up. On a panic the hook writes one file
-//! `opts-crash-<unix seconds>-<pid>.txt` into the given directory and then calls the hook that
-//! was installed before, so the normal panic output still appears. The report format and the
-//! redaction rule are described in the crate README. Writing never panics: a failure prints
-//! one line to stderr.
+//! `opts-crash-<unix seconds>-<pid>.txt` into the given directory, optionally notifies a caller
+//! sink (for example `opts-logging`), and then calls the previous hook. Writing never panics.
 
 pub mod recent;
 pub mod report;
+mod writer;
 
-use std::fs::{self, OpenOptions};
-use std::io::{self, Write};
+use std::fmt;
+use std::io;
 use std::panic::PanicHookInfo;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, TryLockError};
-use std::time::{SystemTime, UNIX_EPOCH};
 
 pub use recent::RecentLines;
-pub use report::{build_report, redact_args, PanicSite, ReportInput};
+pub use report::{build_report, redact_args, redact_config, PanicSite, ReportInput};
+use writer::{note, unix_seconds, write_new_file};
 
-/// How many file names are tried before giving up when a name is already taken.
-const MAX_NAME_ATTEMPTS: u32 = 100;
+/// Optional callback invoked with a formatted crash summary after a report is written.
+pub type ReportSink = Arc<dyn Fn(&str) + Send + Sync>;
 
 /// What a crash report says about the program, besides the panic itself.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct CrashContext {
     version: String,
     recent: Option<Arc<Mutex<RecentLines>>>,
+    config: Vec<String>,
+    on_report: Option<ReportSink>,
+}
+
+impl fmt::Debug for CrashContext {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("CrashContext")
+            .field("version", &self.version)
+            .field("recent", &self.recent)
+            .field("config", &self.config)
+            .field("on_report", &self.on_report.is_some())
+            .finish()
+    }
 }
 
 impl CrashContext {
@@ -36,16 +48,29 @@ impl CrashContext {
         Self {
             version: version.into(),
             recent: None,
+            config: Vec::new(),
+            on_report: None,
         }
     }
 
+    /// Adds configuration key-value pairs; sensitive keys are redacted before storage.
+    #[must_use]
+    pub fn with_config(mut self, entries: &[(String, String)]) -> Self {
+        self.config = redact_config(entries);
+        self
+    }
+
     /// Adds the shared buffer whose lines are copied into each report.
-    ///
-    /// The caller keeps its own handle and pushes log lines into it; the hook reads it at
-    /// panic time.
     #[must_use]
     pub fn with_recent_lines(mut self, lines: Arc<Mutex<RecentLines>>) -> Self {
         self.recent = Some(lines);
+        self
+    }
+
+    /// Registers a sink callback invoked with a summary line after a crash report is written.
+    #[must_use]
+    pub fn with_report_sink(mut self, sink: ReportSink) -> Self {
+        self.on_report = Some(sink);
         self
     }
 
@@ -54,39 +79,41 @@ impl CrashContext {
     pub fn version(&self) -> &str {
         &self.version
     }
+
+    /// Calls the registered report sink, if any, with `message`.
+    pub fn notify_report(&self, message: &str) {
+        if let Some(sink) = &self.on_report {
+            sink(message);
+        }
+    }
 }
 
 /// Installs a panic hook that writes a crash report into `dir`, then calls the previous hook.
-///
-/// Call it once, early in `main`. It replaces the hook that was set before; that hook is kept
-/// and still runs after the report is written.
 pub fn install_panic_hook(dir: &Path, context: CrashContext) {
     let dir = dir.to_path_buf();
     let previous = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
         let message = panic_message(info);
-        let (file, line, column) = match info.location() {
-            Some(loc) => (loc.file(), loc.line(), loc.column()),
-            None => ("<unknown>", 0, 0),
-        };
+        let (file, line, column) = info.location().map_or(("<unknown>", 0, 0), |loc| {
+            (loc.file(), loc.line(), loc.column())
+        });
         let site = PanicSite {
             message: &message,
             file,
             line,
             column,
         };
-        match write_panic_report(&dir, &context, &site) {
-            Ok(path) => note(&format!("crash report written to {}", path.display())),
-            Err(err) => note(&format!("could not write crash report: {err}")),
-        }
+        let summary = match write_panic_report(&dir, &context, &site) {
+            Ok(path) => format!("crash report written to {}", path.display()),
+            Err(err) => format!("could not write crash report: {err}"),
+        };
+        context.notify_report(&summary);
+        note(&summary);
         previous(info);
     }));
 }
 
 /// Writes the crash report for one panic into `dir` and returns the file it wrote.
-///
-/// The backtrace is captured here with [`std::backtrace::Backtrace::force_capture`]. The file
-/// name is `opts-crash-<unix seconds>-<pid>.txt`; a number is added when that name is taken.
 ///
 /// # Errors
 ///
@@ -112,64 +139,24 @@ pub fn write_panic_report(
         args: &args,
         backtrace: &backtrace,
         recent: &recent,
+        config: &context.config,
     };
     write_new_file(dir, unix_time, pid, &build_report(&input))
 }
 
-/// Extracts the message from a panic payload; other payload types get a placeholder.
 fn panic_message(info: &PanicHookInfo<'_>) -> String {
     let payload = info.payload();
-    if let Some(text) = payload.downcast_ref::<&str>() {
-        (*text).to_string()
-    } else if let Some(text) = payload.downcast_ref::<String>() {
-        text.clone()
-    } else {
-        "<non-text panic payload>".to_string()
-    }
+    payload
+        .downcast_ref::<&str>()
+        .map(|text| (*text).to_string())
+        .or_else(|| payload.downcast_ref::<String>().cloned())
+        .unwrap_or_else(|| "<non-text panic payload>".to_string())
 }
 
-/// Copies the lines out of the shared buffer without waiting on a lock the panicking thread holds.
 fn recent_snapshot(lines: &Mutex<RecentLines>) -> Vec<String> {
     match lines.try_lock() {
         Ok(guard) => guard.snapshot(),
         Err(TryLockError::Poisoned(poisoned)) => poisoned.into_inner().snapshot(),
         Err(TryLockError::WouldBlock) => Vec::new(),
     }
-}
-
-/// Creates the first free report file name in `dir` and writes `text` into it.
-fn write_new_file(dir: &Path, unix_time: u64, pid: u32, text: &str) -> io::Result<PathBuf> {
-    fs::create_dir_all(dir)?;
-    for attempt in 0..MAX_NAME_ATTEMPTS {
-        let name = if attempt == 0 {
-            format!("opts-crash-{unix_time}-{pid}.txt")
-        } else {
-            format!("opts-crash-{unix_time}-{pid}-{attempt}.txt")
-        };
-        let path = dir.join(name);
-        match OpenOptions::new().write(true).create_new(true).open(&path) {
-            Ok(mut file) => {
-                file.write_all(text.as_bytes())?;
-                return Ok(path);
-            }
-            Err(err) if err.kind() == io::ErrorKind::AlreadyExists => {}
-            Err(err) => return Err(err),
-        }
-    }
-    Err(io::Error::new(
-        io::ErrorKind::AlreadyExists,
-        "no free crash report file name",
-    ))
-}
-
-/// Returns the current time in whole seconds since the UNIX epoch, or 0 if the clock is before it.
-fn unix_seconds() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |elapsed| elapsed.as_secs())
-}
-
-/// Prints one line to stderr; a failed write is ignored so the hook never panics.
-fn note(message: &str) {
-    let _ = writeln!(io::stderr(), "opts-debugging: {message}");
 }

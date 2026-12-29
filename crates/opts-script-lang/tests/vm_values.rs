@@ -56,8 +56,11 @@ fn an_int_written_over_a_float_is_a_fault_and_keeps_the_state() {
 
 #[test]
 fn int_and_float_in_one_expression_fault_at_start() {
-    let script = parse("mix.script", "script object \"mix\" {\n  let ratio = 7 / 2.0\n}\n")
-        .unwrap_or_else(|found| panic!("{found:?}"));
+    let script = parse(
+        "mix.script",
+        "script object \"mix\" {\n  let ratio = 7 / 2.0\n}\n",
+    )
+    .unwrap_or_else(|found| panic!("{found:?}"));
     let program = compile("mix.script", &script).unwrap_or_else(|found| panic!("{found:?}"));
     let fault = Runtime::new(program, 7, 1000).expect_err("mixed numbers fault");
     assert_eq!(fault.kind, FaultKind::MixedNumbers);

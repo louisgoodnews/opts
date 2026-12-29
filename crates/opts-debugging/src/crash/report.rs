@@ -49,6 +49,8 @@ pub struct ReportInput<'a> {
     pub backtrace: &'a str,
     /// The recent log lines, oldest first.
     pub recent: &'a [String],
+    /// Redacted configuration lines (`key = value`), when provided by the caller.
+    pub config: &'a [String],
 }
 
 /// Builds the plain-text crash report.
@@ -76,10 +78,30 @@ pub fn build_report(input: &ReportInput<'_>) -> String {
     push_section(&mut out, "backtrace", input.backtrace);
     push_section(
         &mut out,
+        "configuration (redacted)",
+        &input.config.join("\n"),
+    );
+    push_section(
+        &mut out,
         "recent log lines (oldest first)",
         &input.recent.join("\n"),
     );
     out
+}
+
+/// Formats key-value configuration pairs with sensitive keys replaced by [`REDACTED`].
+#[must_use]
+pub fn redact_config(entries: &[(String, String)]) -> Vec<String> {
+    entries
+        .iter()
+        .map(|(k, v)| {
+            if is_sensitive(k) {
+                format!("{k} = {REDACTED}")
+            } else {
+                format!("{k} = {v}")
+            }
+        })
+        .collect()
 }
 
 /// Returns the command line with secrets removed.

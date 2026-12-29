@@ -16,7 +16,10 @@ use super::{
 
 mod chain;
 mod contact;
+mod event;
 mod support;
+
+pub use event::{coll_energy, CollisionEvent};
 
 use chain::push_part;
 use contact::{ground_step, worst_contact, Worst};

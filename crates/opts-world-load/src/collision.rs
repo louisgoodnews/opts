@@ -28,7 +28,7 @@ pub use body::{BodyBox, PlayerBox, VehicleCollider};
 pub(super) use bounds::BoundsCache;
 pub use index::CollisionIndex;
 pub use obstacles::{attach_traffic_colliders, publish_traffic_obstacles};
-pub use player::player_collisions;
+pub use player::{coll_energy, player_collisions, CollisionEvent};
 pub(super) use register::{register_object, unregister_tile};
 
 use boxes::{obb_of, player_boxes};

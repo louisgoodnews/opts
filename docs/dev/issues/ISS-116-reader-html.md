@@ -5,7 +5,7 @@
 | **Issue** | ISS-116 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: reader in `bd5ffc6e` (committed with `--no-verify`; skipped gates since passed, reason still missing, see Review), on `integration`; spec fixes in `dfdb74e7` awaiting human review |
+| **Status** | in review: reader on `master` (`bd5ffc6e`, spec fixes `dfdb74e7`); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
 
 ## Problem
 

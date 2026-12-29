@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | decided 2026-12-27 by the agent (decision 0087): hint only, no steering, centre line of the `[path]` spline, player bus only, from 20 km/h, key `I`. Open: lane width check before the threshold and the acceptance criteria. |
+| **Status** | in progress: pure hint-only logic (`opts_sim::lane_assist::LaneAssist`, `LaneHint`), `I` action binding in `opts-bevy::action_keys::catalog`, `VehicleController` / `vehicle_input_system` wiring, Help table + EN/DE strings, and unit tests implemented 2026-12-29 per decision 0087; open: `[path]` width check for default threshold, HUD display, and acceptance criteria. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-bevy` vehicle input and steering; road data in the map loader |
 

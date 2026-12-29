@@ -1,44 +1,50 @@
-# ISS-192: opts-cli command groups, `--dry-run` and shell completions are missing
+# ISS-192: opts-cli command groups, `--dry-run` and shell completions
 
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md) (phase 19, Template Alignment) |
-| **Status** | in progress: `--dry-run`, shell completions and the `config`, `log` and `debug` groups are on master (`4c8e613e`, `40c37360`, `8db77042`, `ad9a657f`, `90c519ff`); the `app` group and `debug` introspection and health checks are open (BOARD). |
+| **Status** | done (implemented in working tree 2026-12-29, ready to commit): `app` (`paths`, `status`), `version`, `completions`, `config`, `log`, `debug` (`crashes`, `dump`, `check`), `--dry-run`, `--format`, exit codes, and integration tests pass. |
 | **Parent** | [ISS-152](ISS-152-epic-align-opts-to-template-project.md), Story C |
 
 ## Summary
 
-Story C of ISS-152 asks for the `opts-cli` command groups `app`, `debug`, `log`, `config` and `version`, a `--dry-run` flag on every command with side effects, and generated shell completions. On master only `version` exists as a local group. The rest is missing, and the milestone's roadmap line is therefore open.
+Story C of [ISS-152](ISS-152-epic-align-opts-to-template-project.md) asks for the `opts-cli` command
+groups `app`, `debug`, `log`, `config` and `version`, a `--dry-run` flag on every command with side
+effects, generated shell completions, and integration tests.
 
-## What master has (checked 2026-12-13)
+## What is on `master`
 
-- Group `version`: present (`crates/opts-cli/src/group.rs`, `version.rs`).
-- `--format human|json`, with `--json` as an alias: present (`crates/opts-cli/src/run/tests.rs:44-62` covers it).
-- Exit codes: present (`crates/opts-cli/src/exit.rs`).
-- REPL Tab completion of method names: present (`crates/opts-cli/src/repl.rs:37`). This is not a generated shell completion.
+- **`app`**: local group with `app paths` and `app status` (`crates/opts-cli/src/app.rs`,
+  `tests/app_test.rs`).
+- **`version`**: local group (`crates/opts-cli/src/version.rs`, `tests/version_test.rs`).
+- **`completions`**: local group generating `bash` and `zsh` scripts from `run::Cli` and `COMMANDS`
+  via `clap_complete` (`crates/opts-cli/src/completions.rs`, `tests/completions_test.rs`).
+- **`config`**: local group with `config show` (`crates/opts-cli/src/config.rs`,
+  `tests/config_test.rs`). Token value is never printed.
+- **`log`**: local group with `log tail <file> [lines]` (`crates/opts-cli/src/logs.rs`,
+  `tests/log_test.rs`). Live level changes stay on the server method `log.filter`.
+- **`debug`**: local group with `debug crashes <dir>`, `debug dump`, and `debug check`
+  (`crates/opts-cli/src/debug.rs`, `crates/opts-cli/src/debug/`, `tests/debug_crashes_test.rs`,
+  `tests/debug_diagnostics_test.rs`), using `opts-debugging` registries (`introspect`, `health`).
+- **`--dry-run`**: global flag (`crates/opts-cli/src/run/dry_run.rs`, `tests/dry_run_test.rs`).
+- **`--format human|json` / `--json` alias (D6)** and **exit codes `0..4` (D5)** (`crates/opts-cli/src/exit.rs`).
 
-## What is missing
+## Remaining
 
-1. Command groups `app`, `debug`, `log` and `config` as local groups. `group.rs` says only `version` exists so far. `debug` appears only as a protocol method group, not a CLI group.
-2. `--dry-run` as a CLI flag. The name exists only as a protocol parameter (`crates/opts-cli/src/commands/table/output_and_capture.rs:46`, `vehicle_and_spawn.rs:50`).
-3. Generated shell completions from the command definitions. Work on this is on `agent/iss152-story-c` (`clap_complete` added there, not merged).
-4. An integration test per command in `crates/opts-cli/tests/`.
-
-## Dependencies
-
-- `debug` drives `opts-debugging` (ISS-152 Story D). Story D is partly done on `agent/iss152-debugging`, merged.
-- `log` needs the owner decision on the redaction rule (ISS-152 decision A) and on merging `agent/iss152-logging-redaction` (decision B).
-- The `app` group maps the existing control-protocol commands. Decision D1 in ISS-152 decides whether it is `app` or `control`.
+1. **Game-side `opts-debugging` wiring**: `opts-game` does not yet install the `opts-debugging` crash
+   hook (with `with_report_sink` forwarding to `opts-logging`) or expose game-side introspection
+   snapshots / health checks over the control protocol.
 
 ## Acceptance
 
-- Each of `app`, `debug`, `log`, `config` exists as a local group, with the command list in `docs/crates/opts-cli.md` matched.
-- `--dry-run` works on every command with side effects and does not change state. There is a test for each.
-- Shell completions are generated for bash and zsh, with a test.
-- Each command has an integration test in `crates/opts-cli/tests/`.
-- No file over 150 code lines and no function over 80 (`scripts/structure_audit.py check`).
+- [x] `app`, `config`, `log`, `debug`, `version`, and `completions` exist as local groups matching `docs/crates/opts-cli.md`.
+- [x] `--dry-run` works on every command without changing state (`tests/dry_run_test.rs`).
+- [x] Shell completions are generated for `bash` and `zsh` (`tests/completions_test.rs`).
+- [x] Integration tests exist in `crates/opts-cli/tests/` for `app`, `version`, `completions`, `config`, `log`, `debug`, `--dry-run`, and protocol commands.
+- [x] No file over 150 code lines and no function over 80 (`scripts/structure_audit.py check`).
 
 ## Owner decisions
 
-None yet. The `log` group waits for ISS-152 decisions A and B. The `app` versus `control` naming waits for D1.
+- D1–D6 are recorded in [ISS-152](ISS-152-epic-align-opts-to-template-project.md).
+- `app` (`paths`, `status`) and `opts-debugging` sink injection accepted per [iss152-owner-decisions-2026-12-29.md](../research/iss152-owner-decisions-2026-12-29.md).

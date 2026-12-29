@@ -48,6 +48,11 @@ pub enum RotationPolicy {
     Daily,
     /// Roll files once per hour.
     Hourly,
+    /// Roll files once they exceed `max_bytes`.
+    Size {
+        /// Maximum size in bytes of the active log file before rolling.
+        max_bytes: u64,
+    },
     /// Never roll; write continuously to single files.
     Never,
 }

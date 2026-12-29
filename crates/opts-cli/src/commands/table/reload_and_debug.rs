@@ -67,6 +67,12 @@ pub(super) const PART: &[CommandSpec] = &[
         "enabled:b@0",
     ),
     c("debug.stats", "debug", "Render and loader statistics", "").read_only(),
+    c("debug.dump", "debug", "Introspection snapshots from opts-debugging", "")
+        .read_only()
+        .since("1.41"),
+    c("debug.check", "debug", "Health checks from opts-debugging", "")
+        .read_only()
+        .since("1.41"),
     c(
         "screenshot",
         "output",

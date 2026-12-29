@@ -136,16 +136,20 @@ impl Runtime {
 
     /// Runs the block for `event` on a copy of the state and commits it, or reports its fault.
     fn run_hook(&mut self, event: Event, frame: Frame) -> bool {
-        let Some(index) = self.program.hooks.iter().position(|hook| hook.event == event) else {
+        let Some(index) = self
+            .program
+            .hooks
+            .iter()
+            .position(|hook| hook.event == event)
+        else {
             return false;
         };
         if self.health[index].disabled {
             return false;
         }
         let mut state = self.state.clone();
-        let host = self.host(frame);
-        let result = execute(&self.program.hooks[index].chunk, &mut state, host, self.budget);
-        match result {
+        let chunk = &self.program.hooks[index].chunk;
+        match execute(chunk, &mut state, self.host(frame), self.budget) {
             Ok(outcome) => {
                 self.last_instructions = outcome.executed;
                 self.state = state;

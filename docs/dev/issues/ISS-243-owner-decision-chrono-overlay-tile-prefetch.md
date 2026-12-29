@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none |
-| **Status** | decided 2026-12-27 by the agent: option (b). An overlay tile keeps the prefetched base `MapTile` and the overlays are applied on the frame thread, so the base file is not read again. The prefetch window stays 2, so at most two extra tiles are held. Number of tiles with active overlays on the installation: unknown (not counted by the agent). Open: the change in `opts-world-load` and the importer. |
+| **Status** | done (implemented in working tree 2026-12-29, pending commit): option (b) via opaque `opts_importer::map_tile_overlay::PrefetchedMapTile` (keeps `opts-bevy` decoupled from `opts-omsi`); `take_prefetched_tile` applies Chrono overlays in memory without re-reading the base file. `PREFETCH_WINDOW` remains 2. |
 | **Area** | governance, streaming and tile reads |
 
 ## Question

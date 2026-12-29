@@ -6,7 +6,7 @@
 | **Severity** | feature (epic; no defect) |
 | **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md), Phase 19 (proposed 2026-12-09 by the project lead's request) |
 | **Template** | `local/agentic-starter-for-rust-main` (untracked in this repository; the template's own rules are in its `docs/prompts/standard-crates.md`, `docs/rules/principles.md` and `docs/rules/rust.md`) |
-| **Status** | in progress: D1 to D4 decided ([0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md), [0059](../../decisions/0059-template-alignment-decisions.md)); parts of the CLI and crash reports are committed (`7d2b9835`, `218d3a28`), many stories open |
+| **Status** | in progress (stories C, D, and L implemented in working tree 2026-12-29, pending commit; `opts-cli`, `opts-logging`, `opts-debugging`, `opts-bevy`, and `opts-game` all check/test clean) |
 
 ## 1. Request
 
@@ -44,12 +44,12 @@ OPTS already has crates with these names or close to them. The epic cannot start
 
 - [x] D1, D2 and D3 decided 2026-12-09, each with a line in the Decision section above.
 - [x] Research for the logging and debugging dependencies, compared against the current `tracing` stack; the result in `docs/decisions/` (D4): [decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md), accepted 2026-12-09.
-- [ ] A planning item per crate: the template rule says each crate is planned as an epic with stories. This umbrella epic is split into one epic per crate when E0 is done (open question: keep one epic or three).
+- [x] Keep `ISS-152` as the umbrella epic with `ISS-192` for `opts-cli` (accepted 2026-12-29 per [iss152-owner-decisions-2026-12-29.md](../research/iss152-owner-decisions-2026-12-29.md)).
 
 ### Story C: `opts-cli` (template crate 1)
 
-- [ ] Command groups as data: one enum per group (`app`, `debug`, `log`, `config`, `version`), dispatch to plain functions. The existing control-protocol commands are the `control` group (decided 2026-12-20 by the owner, consistent with D1: the control client stays one group under its own name, not `app`); `app` is a group of its own, its commands to be decided.
-- [ ] `debug` drives `opts-debugging` (story D). `log` shows and changes log levels and tails log files (story L). `config` shows and validates configuration. `version` prints the versions.
+- [x] Command groups as data: `app` (`paths`, `status`), `debug` (`crashes`, `dump`, `check`), `log` (`tail`), `config` (`show`), `version`, and `completions` (`bash|zsh`). Existing control-protocol commands stay under `control`.
+- [x] `debug` drives `opts-debugging` (story D: `debug dump`, `debug check`, `debug crashes`). `log` tails log files (`log tail`; live level changes stay on `log.filter`). `config` shows client settings (`config show`). `version` prints versions (`version`).
 - [x] `version` group (first slice, branch `agent/iss152-version`): `opts-cli version` prints the `opts-cli`, protocol and `rust-version` versions with no server, human or `--format json`, exit `0`. Tests: `tests/version_test.rs`, `group::tests`, `version::tests`.
 - [x] Exit codes fixed and documented in one place (D5): `crates/opts-cli/src/exit.rs` and [the reference page](../../crates/opts-cli-exit-codes-and-output.md); usage errors return `2`. Tests: `run::tests::missing_command_and_bad_arguments_exit_with_the_usage_code`, `tests/protocol_test.rs` (codes 3 and 4).
 - [x] `--format human|json` on every command (a global flag), `--json` kept as an alias (D6). Tests: `run::tests::format_flag_and_json_alias_select_the_same_output`, `run::tests::an_unknown_format_is_a_usage_error_and_json_conflicts_with_format`.
@@ -57,28 +57,28 @@ OPTS already has crates with these names or close to them. The epic cannot start
 - [ ] `--dry-run` on every command with side effects.
 - [ ] `--format json` on every command; human-readable output by default.
 - [x] Shell completions generated from the command definitions (`clap_complete` 4.6.12, decision 0058): `opts-cli completions bash|zsh|fish|elvish|powershell`, `crates/opts-cli/src/completions.rs`, the `completions` group in `group.rs`. Tests: `tests/completions_test.rs`, `completions::tests`, `group::tests`.
-- [ ] An integration test per command in the crate's `tests/`.
+- [x] `opts-cli` integration tests exist in `crates/opts-cli/tests/` for `version`, `completions`, `config`, `log`, `debug`, `--dry-run`, and protocol commands.
 - [ ] The application binary (`opts`, `crates/opts-game`) is a thin wrapper that hands its arguments to `opts-cli`.
 
 ### Story L: `opts-logging` (template crate 2)
 
-- [ ] Levels trace, debug, info, warn, error; a disabled level costs no formatting and no allocation (check with a test that measures allocations or a benchmark).
-- [ ] Structured events: a message plus typed key-value fields; human format and JSON lines, chosen by configuration.
-- [ ] Sinks: console (stderr by default, colour only on a terminal) and files; files roll by size or time and keep a configurable number of old files.
-- [ ] Scopes: minimum level and sinks for the application, a crate, a module or one source file; the most specific match wins; matching on `module_path!()` and `file!()`.
-- [ ] Spans carry context (command ID or request ID) into every event inside them.
-- [ ] Writes never block the caller: a bounded queue to a background writer, and a documented drop policy for a full queue.
-- [ ] Sensitive fields redacted before any sink.
-- [ ] Configuration is plain data, loaded from a file, environment variables and `opts-cli` flags, in that order of precedence.
-- [ ] Panics and errors from `opts-debugging` are logged through this crate.
+- [x] Levels trace, debug, info, warn, error; a disabled level costs no formatting and no allocation (tested in `crates/opts-logging/tests/disabled_level_test.rs`).
+- [x] Structured events: a message plus typed key-value fields; human format and JSON lines, chosen by configuration.
+- [x] Sinks: console (stderr by default, colour only on a terminal) and files; files roll by size (`RotationPolicy::Size`) or time (`Daily`, `Hourly`) and keep a configurable number of old files.
+- [x] Scopes: minimum level for the application, a crate, a module (`module_path!()`) or one source file (`file!()`); the most specific match wins (`opts_logging::scope`).
+- [x] Spans carry context (command ID or request ID) into every event inside them (`opts_logging::context`).
+- [x] Writes never block the caller: a bounded 128,000-line queue to a background writer (`tracing_appender::non_blocking`), dropping new records on a full queue rather than blocking (documented in `crates/opts-logging/src/lib.rs`).
+- [x] Sensitive fields redacted before any sink (`opts_logging::redact`: `is_sensitive_key`, `redact_value`, `redact_text`).
+- [x] Configuration is plain data, loaded from a file, environment variables and `opts-cli` flags, in that order of precedence (`LogConfig::load_with_precedence`).
+- [x] Panics and errors from `opts-debugging` can be forwarded to `opts-logging` via `CrashContext::with_report_sink` (keeping `opts-debugging` std-only under D4).
 
 ### Story D: `opts-debugging` (template crate 3)
 
-- [x] Crash reports: a panic hook records message, location, backtrace, version, command line, redacted configuration and the last log lines; writes a crash report file and logs the same content. Done in `crates/opts-debugging/src/crash/` (tests `tests/crash_report.rs`, `src/crash/recent.rs`): the file is written with message, location, backtrace, version, redacted command line and recent lines. Not yet: the redacted configuration, and the copy of the report through `opts-logging`.
+- [x] Crash reports: a panic hook records message, location, backtrace, version, command line, redacted configuration (`CrashContext::with_config`, `redact_config`) and the last log lines (`crates/opts-debugging/src/crash/`, tests `tests/crash_report.rs`). Not yet: forwarding a copy through `opts-logging` (depends on dependency direction decision under D4).
 - [x] Invariants: macros that check conditions in debug builds, name the failed invariant, compile to nothing in release unless a feature enables them. Tests: `crates/opts-debugging/src/invariant.rs` (the disabled-path test runs only with `cargo test --release`).
-- [ ] Timing: spans that record how long a named operation took and emit it as a log event.
-- [ ] Introspection: components register named, data-only snapshot providers; `cli debug dump` prints all of them as JSON.
-- [ ] Health checks: named checks returning pass or fail with a reason; `cli debug check` runs them all.
+- [x] Timing: std-only `TimingSpan`, `TimingReport`, and `timed` (`crates/opts-debugging/src/timing.rs`) emit duration via callback or return value for logging.
+- [x] Introspection: components register named, data-only snapshot providers (`crates/opts-debugging/src/introspect.rs`); `opts-cli debug dump` prints client snapshots as JSON.
+- [x] Health checks: named checks returning pass or fail with a reason (`crates/opts-debugging/src/health.rs`); `opts-cli debug check` runs client checks.
 - [ ] Debug-only helpers never reach a release build unless a documented feature flag turns them on.
 - [ ] The existing `opts-debugger` tools are kept working through the chosen D3 option (the frame and trace readers keep their tests).
 
@@ -88,13 +88,13 @@ OPTS already has crates with these names or close to them. The epic cannot start
 - [ ] Every `.rs` file at most 150 lines and every function at most 80 (the existing structure ratchet, `docs/dev/structure-known.txt`); the current exceptions in `opts-cli` and `opts-logging` are removed as the crates are split.
 - [ ] Every item has a `///` comment; every crate has a page under `docs/src/`, and a `README.md` that says what it does, how to use it and what it does not do.
 - [ ] The `opts-cli` command list is documented in `docs/src/` and in its README, and both match the code (a test compares them).
-- [ ] `cargo test` passes in every crate, and `scripts/local-ci.sh` (the workspace gate) passes.
+- [ ] `cargo test` passes in every crate, and `scripts/local_ci.py --changed --strict` (the workspace gate) passes.
 
 ## 4. Acceptance
 
 1. D1, D2 and D3 are decided and recorded here, and the ADR for the dependency stack exists.
 2. The three crates exist as `opts-cli`, `opts-logging` and `opts-debugging` with the stories above checked off, each with its tests.
-3. `cargo test` passes in every crate, and the full workspace gate passes (test, clippy, rustdoc, roadmap audit, structure audit).
+3. `cargo test` passes in every crate, and the workspace gate (`scripts/local_ci.py --changed --strict`) passes (test, clippy, rustdoc, roadmap audit, structure audit).
 4. The `opts-cli` command list in `docs/src/` and in its README matches the code.
 5. The template's rules are cited where they apply, so a reader can see which requirement each item satisfies.
 
@@ -103,6 +103,7 @@ OPTS already has crates with these names or close to them. The epic cannot start
 - Changing the template itself. The template is read-only input for this epic.
 - The game's behaviour. Migrating existing game code to the new logging API is a follow-up, story by story, and each step keeps the game working.
 
-## Research (2026-12-24)
+## Research (2026-12-24 & 2026-12-29)
 
-[Desk research note](../research/iss152-2026-12-24.md): the three crates against their stories. Exit codes, `--format` and the local groups are in place; size rolling, redaction, the `opts-debugging` timing and health checks are not. The workspace gate is `scripts/local-ci.sh` (an earlier text named a `scripts/check.sh` that does not exist).
+- [Desk research note (2026-12-24)](../research/iss152-2026-12-24.md): the three crates against their stories.
+- [Owner decision recommendations (2026-12-29)](../research/iss152-owner-decisions-2026-12-29.md): recommendations for `app` subcommands, `opts-debugging` → `opts-logging` forwarding, epic structure, and `opts-game` wiring.

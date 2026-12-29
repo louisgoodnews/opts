@@ -28,13 +28,57 @@ pub fn run() {
             None => eprintln!("--trace-scene: `{text}` is not off, summary or full"),
         }
     }
-    let _guard = opts_logging::init(config).ok();
+    let _guard = opts_logging::init(config.clone()).ok();
+    install_crash_hook(&config, &args);
 
     tracing::info!("OPTS application starting up");
     build_app(args).run();
     tracing::info!("OPTS application exited cleanly");
     drop(_guard);
     end_process();
+}
+
+/// Builds the crash-report context and installs `opts-debugging`'s panic hook on top of
+/// `opts-logging`'s `panics.log` hook so both reports are written on a panic.
+fn install_crash_hook(config: &opts_logging::LogConfig, args: &CliArgs) {
+    let crash_dir = crash_directory(&config.files.directory);
+    let context = build_crash_context(config, args);
+    opts_debugging::crash::install_panic_hook(&crash_dir, context);
+}
+
+/// Derives the crash-report directory alongside the log directory (`<data_dir>/crashes`).
+fn crash_directory(log_dir: &std::path::Path) -> std::path::PathBuf {
+    log_dir
+        .parent()
+        .map_or_else(|| log_dir.join("crashes"), |parent| parent.join("crashes"))
+}
+
+/// Creates the redacted `CrashContext` with a sink forwarding a summary to `tracing::error!`.
+fn build_crash_context(
+    config: &opts_logging::LogConfig,
+    args: &CliArgs,
+) -> opts_debugging::crash::CrashContext {
+    let entries = vec![
+        ("log_level".to_owned(), config.level.clone()),
+        (
+            "log_dir".to_owned(),
+            config.files.directory.display().to_string(),
+        ),
+        (
+            "trace_scene".to_owned(),
+            args.trace_scene.clone().unwrap_or_else(|| "off".to_owned()),
+        ),
+        (
+            "cli_port".to_owned(),
+            args.cli_port
+                .map_or_else(|| "off".to_owned(), |p| p.to_string()),
+        ),
+    ];
+    opts_debugging::crash::CrashContext::new(env!("CARGO_PKG_VERSION"))
+        .with_config(&entries)
+        .with_report_sink(std::sync::Arc::new(|summary| {
+            tracing::error!(target: "opts_debugging::crash", "{summary}");
+        }))
 }
 
 /// Reports a logging setting that does not parse and ends the process before the game starts.

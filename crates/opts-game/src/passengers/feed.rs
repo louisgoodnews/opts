@@ -112,9 +112,9 @@ pub(super) fn apply_sim_events(
 ) {
     for e in rig.sim.take_events() {
         match e {
-            Event::Boarded { voice, .. } => {
+            Event::Boarded { entry, voice, .. } => {
                 if let Some(g) = greeter.as_deref_mut() {
-                    g.greet(commands, voice.as_deref());
+                    g.greet(commands, voice.as_deref(), rig.door_world(entry, frames));
                 }
             }
             Event::Settled { id, place, seated } => {

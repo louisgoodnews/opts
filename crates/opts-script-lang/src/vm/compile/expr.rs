@@ -56,11 +56,7 @@ impl Compiler {
     /// decide the result, so a fault in the right side is not reached in that case.
     fn short_circuit(&mut self, left: &Expr, right: &Expr, and: bool, span: Span) {
         self.expr(left);
-        let op = if and {
-            Op::ShortAnd(0)
-        } else {
-            Op::ShortOr(0)
-        };
+        let op = if and { Op::ShortAnd(0) } else { Op::ShortOr(0) };
         let at = self.emit(op, span);
         self.expr(right);
         let end = self.here();
