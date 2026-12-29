@@ -1,0 +1,7 @@
+vehicle MiniBus {
+    params {
+        mass: 18500 kg
+        power: 260 kW
+        regen: 140 kW
+    }
+}

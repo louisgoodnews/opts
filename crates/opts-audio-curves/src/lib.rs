@@ -1,6 +1,8 @@
 //! Gain curves of the sound engine: pure functions, tested without a sound card.
 
+pub mod acoustic;
 pub mod portal;
+pub use acoustic::{evaluate_source, AcousticFrame, PortalCurve, RoomAcoustics};
 pub use portal::{
     PortalReading, PORTAL_MAX_CUTOFF_HZ, PORTAL_MAX_GAIN_DB, PORTAL_MIN_CUTOFF_HZ,
     PORTAL_MIN_GAIN_DB,

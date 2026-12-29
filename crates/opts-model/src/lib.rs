@@ -31,6 +31,8 @@ pub mod mesh_x;
 pub mod model_cfg;
 pub mod native_tile;
 pub mod native_tile_toml;
+pub mod pack;
+pub mod pack_validate;
 pub mod project_manifest;
 pub mod route_hof;
 pub mod route_timetable;
@@ -72,6 +74,11 @@ pub use mesh_x::{XFrameRecord, XMaterialRecord, XMeshRecord, XSubMeshRecord, XVe
 pub use model_cfg::ModelConfigRecord;
 pub use native_tile::{NativeObject, NativeTile, NATIVE_TILE_SCHEMA};
 pub use native_tile_toml::NativeTileError;
+pub use pack::{
+    PackAxes, PackError, PackManifest, PackRoots, PartAttachment, VehicleBehaviour, VehicleKind,
+    VehicleManifest, PACK_FILE, PACK_SCHEMA, VEHICLE_FILE,
+};
+pub use pack_validate::{PartManifest, PartPort, PartSlot};
 pub use project_manifest::{ManifestError, ProjectManifest, PROJECT_FILE, PROJECT_SCHEMA};
 pub use route_hof::{HofBusStop, HofFile, HofRoute, HofTerminus};
 pub use route_timetable::{ActiveSchedule, ScheduledStop, TtBusStop};

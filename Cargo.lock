@@ -6458,6 +6458,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "opts-vbl"
+version = "0.1.0"
+dependencies = [
+ "opts-script-lang",
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "opts-vdf"
 version = "0.1.0"
 

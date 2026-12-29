@@ -1,0 +1,9 @@
+uuid = "8e1e9397-2ed2-521a-8f9c-4a5bbe5b3f1a"
+mesh = "assets/meshes/buses/mini_bus/body.glb"
+origin = [0.0, 0.0, 0.0]
+motion_channels = ["open", "wipe", "steer"]
+
+[[ports]]
+name = "door_1.open"
+kind = "acoustic_portal"
+rooms = ["exterior", "saloon"]
