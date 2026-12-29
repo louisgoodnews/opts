@@ -15,6 +15,7 @@
 #![warn(missing_docs)]
 
 pub mod extract;
+pub mod native_packs;
 pub mod scan;
 pub mod schema;
 
