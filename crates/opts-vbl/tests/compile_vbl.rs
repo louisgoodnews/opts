@@ -71,3 +71,25 @@ fn rejects_missing_vehicle_header_with_span() {
         other => panic!("expected parse error, got {other:?}"),
     }
 }
+
+#[test]
+fn rejects_portal_referencing_undeclared_room() {
+    let src = r#"
+vehicle BadPortal {
+    acoustics {
+        room cab lowpass 650 Hz gain -14 dB
+        portal door_1.open between exterior saloon
+    }
+}
+"#;
+    let err = compile_vbl("bad_portal.vbl", src).err().unwrap();
+    match err {
+        VblError::Parse(diags) => {
+            assert_eq!(diags.len(), 1);
+            assert_eq!(diags[0].path, "bad_portal.vbl");
+            assert_eq!(diags[0].line, 5);
+            assert!(diags[0].message.contains("saloon"));
+        }
+        other => panic!("expected diagnostic error, got {other:?}"),
+    }
+}

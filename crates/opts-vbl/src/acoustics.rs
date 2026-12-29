@@ -1,6 +1,37 @@
 //! Parsing helpers for VBL `acoustics { room ...; portal ... }` declarations.
 
-use crate::ast::{ParamDecl, PortalDecl, RoomDecl, VblSpan};
+use opts_script_lang::vbl::VblDiagnostic;
+
+use crate::ast::{ParamDecl, PortalDecl, RoomDecl, VblSpan, VehicleDoc};
+
+/// Validate that every portal references `"exterior"` or a declared room in `doc`.
+pub fn validate_acoustics(path: &str, doc: &VehicleDoc) -> Result<(), Vec<VblDiagnostic>> {
+    let mut diags = Vec::new();
+    for portal in &doc.portals {
+        for room in [&portal.from_room, &portal.to_room] {
+            if room == "exterior" {
+                continue;
+            }
+            if !doc.rooms.iter().any(|r| &r.name == room) {
+                diags.push(VblDiagnostic::from_vbl(
+                    "UnknownName",
+                    format!(
+                        "portal '{}' references undeclared room '{room}'",
+                        portal.channel
+                    ),
+                    path,
+                    portal.span.line,
+                    portal.span.column,
+                ));
+            }
+        }
+    }
+    if diags.is_empty() {
+        Ok(())
+    } else {
+        Err(diags)
+    }
+}
 
 /// Parse a `<name>: <number> [unit]` parameter line inside `params { ... }`.
 pub fn parse_param(line: &str, line_no: usize) -> Result<ParamDecl, String> {

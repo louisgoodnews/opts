@@ -13,6 +13,7 @@ use opts_script_lang::vbl::VblDiagnostic;
 use opts_script_lang::{compile, parse, Program};
 use thiserror::Error;
 
+pub use acoustics::validate_acoustics;
 pub use ast::{ParamDecl, PortalDecl, RoomDecl, VblSpan, VehicleDoc};
 pub use lower::{lower_acoustics, lower_to_opts_script};
 pub use parser::parse_vbl;
@@ -45,6 +46,7 @@ pub enum VblError {
 /// Parse, lower, type-check, and compile a `.vbl` file directly to bytecode.
 pub fn compile_vbl(path: &str, src: &str) -> Result<CompiledVbl, VblError> {
     let doc = parse_vbl(path, src).map_err(VblError::Parse)?;
+    validate_acoustics(path, &doc).map_err(VblError::Parse)?;
     let opts_script = lower_to_opts_script(&doc);
     let script = parse(path, &opts_script).map_err(|diags| VblError::Check(diags.len()))?;
     let _checked =
