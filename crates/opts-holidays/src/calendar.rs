@@ -69,6 +69,20 @@ impl Holidays {
             _ => DayKind::Weekday,
         }
     }
+
+    /// Relative pedestrian density multiplier for `date` (`M-0050`).
+    ///
+    /// Uses `1.0` on normal weekdays, `0.85` on school-holiday weekdays, `0.8` on Saturdays,
+    /// and `0.6` on Sundays and public holidays.
+    #[must_use]
+    pub fn pedestrian_density_factor(&self, date: u32) -> f32 {
+        match self.day_kind(date) {
+            DayKind::Sunday => 0.6,
+            DayKind::Saturday => 0.8,
+            DayKind::Weekday if self.is_school(date) => 0.85,
+            DayKind::Weekday => 1.0,
+        }
+    }
 }
 
 /// The ISO weekday of `date` (`yyyymmdd`): `1` Monday … `7` Sunday. Proleptic Gregorian, from
@@ -90,4 +104,29 @@ pub fn weekday(date: u32) -> u32 {
     let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
     let days = era * 146_097 + doe - 719_468;
     (days + 3).rem_euclid(7) as u32 + 1
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pedestrian_density_factor_respects_day_kind_and_holidays() {
+        let holidays = Holidays {
+            public: vec![PublicHoliday {
+                date: 20261225,
+                name: "Christmas".to_owned(),
+            }],
+            school: vec![SchoolHoliday {
+                start: 20260720,
+                end: 20260828,
+                name: "Sommer".to_owned(),
+            }],
+        };
+        assert_eq!(holidays.pedestrian_density_factor(20261222), 1.0); // Tuesday
+        assert_eq!(holidays.pedestrian_density_factor(20260721), 0.85); // School-holiday Tuesday
+        assert_eq!(holidays.pedestrian_density_factor(20261226), 0.8); // Saturday
+        assert_eq!(holidays.pedestrian_density_factor(20261227), 0.6); // Sunday
+        assert_eq!(holidays.pedestrian_density_factor(20261225), 0.6); // Public holiday Friday
+    }
 }
