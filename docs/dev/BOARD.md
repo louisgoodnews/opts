@@ -394,7 +394,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 #### M-0004 — Transit Data Specifications
 
-- `[ ]` 🟢 **GTFS compatibility notes** — Long-term integration target (docs)
+- [x] 🟢 **GTFS compatibility notes** (M-0004, docs) — done 2026-11-14 (`a01ee2a7`): [gtfs.md](../src/formats/map/gtfs.md) (Draft; field names not yet checked against current GTFS reference).
 
 #### Documentation Infrastructure
 
