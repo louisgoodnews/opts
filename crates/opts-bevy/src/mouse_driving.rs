@@ -31,6 +31,8 @@ pub struct MouseDriving {
     pub freed: bool,
     /// The pedals and the steering are being written by the mouse right now.
     pub steering: bool,
+    /// Response curve exponent applied by [`axes_of_curved`] (`1.0` = linear, clamped to `0.5..=4.0`).
+    pub response_curve: f32,
     /// Right press: where and when it began.
     right_down: Option<(Option<Vec2>, f32)>,
     /// Wheel press: where and when it began (a drag with the wheel pans the external camera).
@@ -44,6 +46,7 @@ impl Default for MouseDriving {
             on: false,
             freed: false,
             steering: false,
+            response_curve: 1.0,
             right_down: None,
             middle_down: None,
         }
@@ -155,7 +158,7 @@ pub fn mouse_driving_axes(
     let Some((cursor, size)) = cursor.filter(|_| drives) else {
         return;
     };
-    let (throttle, brake, steer) = axes_of(cursor, size);
+    let (throttle, brake, steer) = axes_of_curved(cursor, size, state.response_curve);
     for mut controller in &mut query {
         let inputs = controller.inputs_mut();
         inputs.set_throttle(throttle);
