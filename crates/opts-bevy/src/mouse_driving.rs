@@ -64,15 +64,24 @@ impl MouseDriving {
 /// 1 with a dead zone around the middle; steering is -1 (left) to 1 (right).
 #[must_use]
 pub fn axes_of(cursor: Vec2, size: Vec2) -> (f32, f32, f32) {
+    axes_of_curved(cursor, size, 1.0)
+}
+
+/// Same as [`axes_of`] with a response curve exponent clamped to `0.5..=4.0` (`1.0` = linear,
+/// `> 1.0` = finer control near the centre).
+#[must_use]
+pub fn axes_of_curved(cursor: Vec2, size: Vec2, exponent: f32) -> (f32, f32, f32) {
     if size.x <= 0.0 || size.y <= 0.0 {
         return (0.0, 0.0, 0.0);
     }
+    let exp = exponent.clamp(0.5, 4.0);
     let shape = |offset: f32| {
         let m = offset.abs();
         if m <= DEAD_ZONE {
             0.0
         } else {
-            offset.signum() * ((m - DEAD_ZONE) / (1.0 - DEAD_ZONE)).min(1.0)
+            let lin = ((m - DEAD_ZONE) / (1.0 - DEAD_ZONE)).min(1.0);
+            offset.signum() * lin.powf(exp)
         }
     };
     let y = shape((0.5 - cursor.y / size.y) * 2.0);

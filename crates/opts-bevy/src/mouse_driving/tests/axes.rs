@@ -38,3 +38,28 @@ fn a_cursor_outside_the_window_is_clamped() {
     let (t, _, s) = axes_of(Vec2::new(-400.0, -300.0), SIZE);
     assert_eq!((t, s), (1.0, -1.0));
 }
+
+#[test]
+fn response_curve_softens_midrange_and_preserves_endpoints() {
+    let pos = Vec2::new(750.0, 150.0);
+    let (lt, lb, ls) = axes_of(pos, SIZE);
+    assert_eq!(axes_of_curved(pos, SIZE, 1.0), (lt, lb, ls));
+    let (ct, cb, cs) = axes_of_curved(pos, SIZE, 2.0);
+    assert!(
+        ct > 0.0 && ct < lt,
+        "expected softer throttle: {ct} vs {lt}"
+    );
+    assert_eq!(cb, 0.0);
+    assert!(
+        cs > 0.0 && cs < ls,
+        "expected softer steering: {cs} vs {ls}"
+    );
+    assert_eq!(
+        axes_of_curved(Vec2::new(500.0, 300.0), SIZE, 2.0),
+        (0.0, 0.0, 0.0)
+    );
+    assert_eq!(
+        axes_of_curved(Vec2::new(1000.0, 0.0), SIZE, 2.0),
+        (1.0, 0.0, 1.0)
+    );
+}
