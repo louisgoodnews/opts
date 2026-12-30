@@ -398,7 +398,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 #### Documentation Infrastructure
 
-- `[ ]` 🟢 **Add Mermaid diagram support** — Enable `mdbook-mermaid` for architecture diagrams (chore)
+- [x] 🟢 **Add Mermaid diagram support** (docs, chore) — live via `docs/theme/mermaid-init.js` and `docs/book.toml:35` (`9d41deece`, pinned Mermaid `11.4.1` in-browser); switching to the `mdbook-mermaid` preprocessor remains an optional CI upgrade once installed.
 
 #### M-0108–M-0119 — Phase 11: Advanced Systems, Realism & Continuous Improvement (proposed 2026-10-18, approved 2026-10-20)
 - [x] 🟡 **Check P-1010 for ID clashes with `BRANCH-STATUS.md`, then write the roadmap review prompt** (M-0119) — [Dev Agent Roadmap Review Process](../src/roadmap/phase-11/M-0119.md) — prompt written (`2c7a03ab`, 2026-10-18), first dry run (`35c4d275`, 2026-10-20).
