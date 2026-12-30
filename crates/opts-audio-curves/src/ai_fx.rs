@@ -41,13 +41,14 @@ pub fn retarder_pitch(speed_mps: f32) -> f32 {
 
 /// Whether an OMSI `[viewpoint]` sound filter is audible from the current camera (`M-0139`).
 ///
-/// `None` and `Some(0)` play everywhere, `Some(1)` only inside the cab/interior, and `Some(2)`
-/// only outside. Unknown values fail open (`true`).
+/// Matches the corpus-verified rule in `opts-game::sound_logic::viewpoint`: interior sounds are
+/// `2` and `6`, exterior sounds are `1` and `5`, and every other value (including `None` and `0`)
+/// plays everywhere.
 #[must_use]
 pub fn viewpoint_allows(viewpoint: Option<i32>, in_interior: bool) -> bool {
     match viewpoint {
-        Some(1) => in_interior,
-        Some(2) => !in_interior,
+        Some(2 | 6) => in_interior,
+        Some(1 | 5) => !in_interior,
         _ => true,
     }
 }
@@ -83,8 +84,11 @@ mod tests {
     fn viewpoint_filter_scopes_interior_and_exterior_sounds() {
         assert!(viewpoint_allows(None, true) && viewpoint_allows(None, false));
         assert!(viewpoint_allows(Some(0), true) && viewpoint_allows(Some(0), false));
-        assert!(viewpoint_allows(Some(1), true) && !viewpoint_allows(Some(1), false));
-        assert!(!viewpoint_allows(Some(2), true) && viewpoint_allows(Some(2), false));
-        assert!(viewpoint_allows(Some(99), true));
+        // 2 and 6 are interior sounds; 1 and 5 are exterior sounds (corpus-verified).
+        assert!(viewpoint_allows(Some(2), true) && !viewpoint_allows(Some(2), false));
+        assert!(viewpoint_allows(Some(6), true) && !viewpoint_allows(Some(6), false));
+        assert!(!viewpoint_allows(Some(1), true) && viewpoint_allows(Some(1), false));
+        assert!(!viewpoint_allows(Some(5), true) && viewpoint_allows(Some(5), false));
+        assert!(viewpoint_allows(Some(99), true) && viewpoint_allows(Some(99), false));
     }
 }
