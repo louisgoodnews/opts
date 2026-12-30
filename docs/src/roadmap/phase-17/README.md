@@ -12,7 +12,7 @@ Ranked by the parity gap rank. Rows marked "existing" are owned by a milestone t
 | ---: | :--- | :--- | :--- | :--- |
 | 1 | GAP-02 | [M-0053](../phase-4/M-0053.md) Articulated vehicle completion (existing) | 🟡 in progress | Trailer-front seam unverified across angles; ISS-011, ISS-037. |
 | 2 | GAP-04 | [M-0115](../phase-11/M-0115.md) Tunnel detection and spatial zones (existing) | 🚧 in progress | Tile loader must feed splines (ISS-012). |
-| 3 | GAP-05 | [M-0160](M-0160.md) Battery-off path test | 🟡 in progress | Cheap; ISS-014. |
+| 3 | GAP-05 | [M-0160](M-0160.md) Battery-off path test | 🟢 complete | Closed 2026-12-30 (`9e29cfb9`, `4821afee`, decision 0073); ISS-014. |
 | 4 | GAP-09 | [M-0161](M-0161.md) Rail control scheme | 🟡 in progress | First slice of [M-0141](../phase-4/M-0141.md) was road only. |
 | 5 | GAP-10 | [M-0162](M-0162.md) Overhead line and pantograph | 📝 proposed, research first | Large. |
 | 6 | GAP-11, GAP-13 | [M-0111](../phase-11/M-0111.md) AI traffic depth (existing) | 🚧 in progress | Bus-priority signals and AI reaction to the player. |
@@ -33,7 +33,7 @@ GAP-20 (editors) is planned under [M-0051](../phase-6/M-0051.md) and is not sche
   - [ ] Multi-angle, multi-trailer live seam test with a pivot-at-H assertion; pitch and roll (ISS-075; no issue file exists for the old ISS-011 and ISS-037 references).
 - [~] **🚇 Tunnel zones fed by the tile loader (GAP-04)** — [M-0115](../phase-11/M-0115.md), feed done 2026-11-22 and call-site test 2026-11-23 (ISS-012); thresholds, labelled maps and the overlay check stay open on M-0115
   - [ ] Feed the parsed splines; label one real tunnel (ISS-012).
-- [ ] **🔌 Battery-off path test (GAP-05)** — [M-0160](M-0160.md) (ISS-014)
+- [x] **🔌 Battery-off path test (GAP-05)** — [M-0160](M-0160.md) (ISS-014; closed 2026-12-30: `9e29cfb9`, `4821afee`, decision 0073)
   - [ ] Script-rig test of the battery switch; the four HH109 `cockpit.osc` files checked and recorded.
 - [ ] **🚋 Rail control scheme (GAP-09)** — [M-0161](M-0161.md)
   - [ ] Lever and direction for the trams, mapped to their script variables, documented and in Help.

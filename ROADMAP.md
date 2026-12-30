@@ -545,7 +545,7 @@ Note: **🎓 Tutorials & Examples**
   - [ ] Multi-angle, multi-trailer live seam test with a pivot-at-H assertion; pitch and roll (ISS-075; no issue file exists for the old ISS-011 and ISS-037 references).
 - [~] **🚇 Tunnel zones fed by the tile loader (GAP-04)** — [M-0115](docs/src/roadmap/phase-11/M-0115.md), feed done 2026-11-22 and call-site test 2026-11-23 (ISS-012); thresholds, labelled maps and the overlay check stay open on M-0115
   - [ ] Feed the parsed splines; label one real tunnel (ISS-012).
-- [ ] **🔌 Battery-off path test (GAP-05)** — [M-0160](docs/src/roadmap/phase-17/M-0160.md) (ISS-014)
+- [x] **🔌 Battery-off path test (GAP-05)** — [M-0160](docs/src/roadmap/phase-17/M-0160.md) (ISS-014; closed 2026-12-30: `9e29cfb9`, `4821afee`, decision 0073)
   - [ ] Script-rig test of the battery switch; the four HH109 `cockpit.osc` files checked and recorded.
 - [ ] **🚋 Rail control scheme (GAP-09)** — [M-0161](docs/src/roadmap/phase-17/M-0161.md)
   - [ ] Lever and direction for the trams, mapped to their script variables, documented and in Help.
