@@ -39,6 +39,19 @@ pub fn retarder_pitch(speed_mps: f32) -> f32 {
     0.7 + 1.1 * t
 }
 
+/// Whether an OMSI `[viewpoint]` sound filter is audible from the current camera (`M-0139`).
+///
+/// `None` and `Some(0)` play everywhere, `Some(1)` only inside the cab/interior, and `Some(2)`
+/// only outside. Unknown values fail open (`true`).
+#[must_use]
+pub fn viewpoint_allows(viewpoint: Option<i32>, in_interior: bool) -> bool {
+    match viewpoint {
+        Some(1) => in_interior,
+        Some(2) => !in_interior,
+        _ => true,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -64,5 +77,14 @@ mod tests {
         assert!(mid > 0.0 && high > mid);
         assert!((retarder_pitch(4.0) - 0.7).abs() < 1e-5);
         assert!((retarder_pitch(25.0) - 1.8).abs() < 1e-5);
+    }
+
+    #[test]
+    fn viewpoint_filter_scopes_interior_and_exterior_sounds() {
+        assert!(viewpoint_allows(None, true) && viewpoint_allows(None, false));
+        assert!(viewpoint_allows(Some(0), true) && viewpoint_allows(Some(0), false));
+        assert!(viewpoint_allows(Some(1), true) && !viewpoint_allows(Some(1), false));
+        assert!(!viewpoint_allows(Some(2), true) && viewpoint_allows(Some(2), false));
+        assert!(viewpoint_allows(Some(99), true));
     }
 }
