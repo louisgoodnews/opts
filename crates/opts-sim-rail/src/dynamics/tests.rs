@@ -25,5 +25,23 @@ pub(super) fn pull_n(d: &RailDynamics, a: f32, v: f32) -> f32 {
     a * d.mass_kg + d.davis_a + d.davis_b * v + d.davis_c * v * v
 }
 
+#[test]
+fn line_power_from_pantograph_gates_traction() {
+    use crate::pantograph::Pantograph;
+    let base = RailDynamics::tram(30_000.0);
+    let mut panto = Pantograph::new(1.0);
+    let input = go();
+
+    // Lowered pantograph -> 0 W -> no traction force (only running resistance).
+    let off = base.with_line_power(panto.available_power_w(true, 750.0, base.power_w));
+    assert!(pull_n(&off, off.acceleration(0.0, 0.0, &input), 0.0).abs() < 1e-3);
+
+    // Raised on an energized wire -> full traction force.
+    panto.raise();
+    panto.step(1.0);
+    let on = base.with_line_power(panto.available_power_w(true, 750.0, base.power_w));
+    assert!(pull_n(&on, on.acceleration(0.0, 0.0, &input), 0.0) > 10_000.0);
+}
+
 mod drive;
 mod mass;
