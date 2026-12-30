@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md) (phase 19, Template Alignment) |
-| **Status** | done (implemented in working tree 2026-12-29, ready to commit): `app` (`paths`, `status`), `version`, `completions`, `config`, `log`, `debug` (`crashes`, `dump`, `check`), `--dry-run`, `--format`, exit codes, and integration tests pass. |
+| **Status** | done (`a63a5730c`, on `master`): `app` (`paths`, `status`), `version`, `completions`, `config`, `log`, `debug` (`crashes`, `dump`, `check`), `--dry-run`, `--format`, exit codes, game-side `debug.dump`/`debug.check` + `with_report_sink` wiring, and integration tests pass. |
 | **Parent** | [ISS-152](ISS-152-epic-align-opts-to-template-project.md), Story C |
 
 ## Summary
@@ -32,9 +32,7 @@ effects, generated shell completions, and integration tests.
 
 ## Remaining
 
-1. **Game-side `opts-debugging` wiring**: `opts-game` does not yet install the `opts-debugging` crash
-   hook (with `with_report_sink` forwarding to `opts-logging`) or expose game-side introspection
-   snapshots / health checks over the control protocol.
+None. Game-side `opts-debugging` wiring (`debug.dump` / `debug.check` handlers in `crates/opts-bevy/src/control/handlers/debug.rs` and `.with_report_sink(...)` in `crates/opts-game/src/entry.rs:79`) shipped on `master` in `a63a5730c`.
 
 ## Acceptance
 
