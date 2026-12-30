@@ -10,8 +10,10 @@ pub struct CabinClimate {
     pub ambient_c: f32,
     /// Target temperature when the auxiliary heater/HVAC is active (°C).
     pub setpoint_c: f32,
-    /// Whether the auxiliary heater/HVAC is currently switched on.
+    /// Whether the auxiliary heater is currently switched on.
     pub heater_on: bool,
+    /// Whether air conditioning (cooling) is currently switched on.
+    pub ac_on: bool,
     /// Number of passengers warming the cabin.
     pub passengers: u32,
     /// Current cabin air temperature (°C).
@@ -32,6 +34,7 @@ impl CabinClimate {
             ambient_c,
             setpoint_c: 21.0,
             heater_on: false,
+            ac_on: false,
             passengers: 0,
             cabin_temp_c: ambient_c,
         }
@@ -51,8 +54,12 @@ impl CabinClimate {
         // Each passenger adds modest body-heat equilibrium offset (capped at +6 °C).
         let passenger_offset = (self.passengers as f32 * 0.12).min(6.0);
         let passive_target = self.ambient_c + passenger_offset;
-        let (target, rate_per_s) = if self.heater_on {
+        let (target, rate_per_s) = if self.heater_on && self.ac_on {
+            (self.setpoint_c, 0.03)
+        } else if self.heater_on {
             (self.setpoint_c.max(passive_target), 0.03)
+        } else if self.ac_on {
+            (self.setpoint_c.min(passive_target), 0.03)
         } else {
             (passive_target, 0.01)
         };
@@ -93,6 +100,23 @@ mod tests {
         }
         assert!(climate.cabin_temp_c() > start);
         assert!(climate.cabin_temp_c() <= 8.0 + 1e-3);
+    }
+
+    #[test]
+    fn ac_cools_cabin_temp_toward_setpoint() {
+        let mut climate = CabinClimate::new(32.0);
+        climate.setpoint_c = 20.0;
+        climate.ac_on = true;
+        let start = climate.cabin_temp_c();
+        for _ in 0..60 {
+            climate.step(1.0);
+        }
+        assert!(
+            climate.cabin_temp_c() < start - 6.0,
+            "expected AC to cool cabin temp, got {}",
+            climate.cabin_temp_c()
+        );
+        assert!(climate.cabin_temp_c() >= climate.setpoint_c - 1e-3);
     }
 
     #[test]
