@@ -53,6 +53,13 @@ impl LaneAssist {
         self.enabled
     }
 
+    /// Computes the drift threshold (m) from a `[path]` lane width (`sli.md` field 4) and the
+    /// vehicle width as half the lateral clearance, clamped to `>= 0.0`.
+    #[must_use]
+    pub fn threshold_from_lane_width(lane_width_m: f32, vehicle_width_m: f32) -> f32 {
+        ((lane_width_m - vehicle_width_m) * 0.5).max(0.0)
+    }
+
     /// Evaluates the lane hint for the given signed lateral offset (m, `+` = left, `-` = right),
     /// current speed (m/s), and drift threshold (m). Never modifies steering.
     #[must_use]
@@ -107,5 +114,12 @@ mod tests {
         assert_eq!(assist.evaluate(-0.3, speed, 0.3), LaneHint::Centered);
         assert_eq!(assist.evaluate(0.45, speed, 0.3), LaneHint::DriftLeft(0.45));
         assert_eq!(assist.evaluate(-0.5, speed, 0.3), LaneHint::DriftRight(0.5));
+    }
+
+    #[test]
+    fn threshold_from_lane_width_computes_half_clearance() {
+        let t = LaneAssist::threshold_from_lane_width(3.25, 2.55);
+        assert!((t - 0.35).abs() < 1e-5, "got {t}");
+        assert_eq!(LaneAssist::threshold_from_lane_width(2.4, 2.55), 0.0);
     }
 }

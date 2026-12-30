@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | in progress: pure hint-only logic (`opts_sim::lane_assist::LaneAssist`, `LaneHint`), `I` action binding in `opts-bevy::action_keys::catalog`, `VehicleController` / `vehicle_input_system` wiring, Help table + EN/DE strings, and unit tests implemented 2026-12-29 per decision 0087; open: `[path]` width check for default threshold, HUD display, and acceptance criteria. |
+| **Status** | in progress: pure hint-only logic (`opts_sim::lane_assist::LaneAssist`, `LaneHint`), `threshold_from_lane_width` (from `[path]` field 4 width in `sli.md:195`), `I` action binding in `opts-bevy::action_keys::catalog`, `VehicleController` / `vehicle_input_system` wiring, Help table + EN/DE strings, and unit tests implemented 2026-12-29 per decision 0087; open: HUD display and acceptance criteria. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-bevy` vehicle input and steering; road data in the map loader |
 
