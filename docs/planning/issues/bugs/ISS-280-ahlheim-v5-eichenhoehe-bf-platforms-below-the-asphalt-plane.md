@@ -31,3 +31,7 @@ The platforms at the taxi and track side of the stop are not below the asphalt p
 
 - [ ] The defect is reproduced at the position the project lead gives.
 - [ ] At that position the platforms are not below the asphalt plane.
+
+## Research
+
+Code trace of the height chain, rated causes, synthetic test and game checks: [iss276-280-282-ground-heights-2026-12-31](../../../dev/research/iss276-280-282-ground-heights-2026-12-31.md).
