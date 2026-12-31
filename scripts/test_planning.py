@@ -136,6 +136,17 @@ class ValidateTests(Fixture):
         self.assertIn("this is a stub", self.problems())
 
 
+class TemplateTests(unittest.TestCase):
+    def test_every_type_has_a_template_with_valid_values(self):
+        for kind in planning.FOLDERS:
+            data = planning.parse_frontmatter((ROOT / f"docs/planning/templates/{kind}.md").read_text(encoding="utf-8"))
+            self.assertEqual(set(planning.REQUIRED) - set(data), set(), kind)
+            self.assertEqual((data["type"], data["resolution"]), (kind, None))
+            self.assertIn(data["status"], planning.STATUSES)
+            self.assertIn(data["priority"], planning.PRIORITIES)
+            self.assertIn(data["severity"], planning.SEVERITIES + [None])
+
+
 class ViewTests(Fixture):
     def fill(self):
         self.add(id="ISS-001", priority="low", blocked_by="[ISS-002, ISS-004]")
