@@ -103,6 +103,17 @@ Reading rules. Open means `[ ]`, `[~]` or `[!]`; `[!]` does not occur in BOARD.m
 
 Summary (counted by `gen.py`): M 33, I 48, D 4, X 2, ? 5; total 92 = 92 open cards without an ISS number.
 
+### Result of the class I cards (ISS-251, M-0182, 2026-12-31)
+
+The 48 class I cards were checked one by one against the issue files and `git log --grep`. Results:
+
+- **New issue files: ISS-273 to ISS-311 and ISS-313 (40 files for 38 cards).** Card 280 became three bugs (ISS-282 to ISS-284, one file each, as the report proposes). ISS-273 to ISS-275 are the three owner bugs named in the ticket; ISS-275 is in-progress, ISS-273 and ISS-274 are backlog. ISS-313 (card "Blocking paths for specific vehicle types", line 265 before 266) was missed in the first four batches and got the next free number, so it is out of board order. ISS-312 is a bug without a card: "W cannot be bound in the tram layout" (from the coordinator).
+- **Existing ticket, link only:** "Dashboard displays and ticket printers" to ISS-074; "AI road traffic: debug overlay" to ISS-072; "Cold-cache first-run measurement" to ISS-186; "[couple_front], chains > 4" to ISS-075; "Implement TileGridManager" to ISS-070; "Implement GroundElevationQuery" to ISS-071; "Verify spline-attachment repeater span" to ISS-071 (partial: ISS-071 item 4 names F-004 but no separate OMSI reference task; owner to confirm); "Reproduce and fix floating crossing/object on Rheinhausen" to ISS-071.
+- **Existing ticket, not linked:** "Script-driven animation: SD200 screenshot check" is ISS-081 (backlog). The card is `[~]`, so the board link was removed: the status check would call it a contradiction. The marker is the owner's call.
+- **Superseded, no file:** "Extract the world loader ... into opts-bevy" (line 349). ISS-069 is done: decision 0062 moved the loader home to `opts-world-load`, so the card's target conflicts with it. Owner to close or re-target the card.
+- **Cards that seem done or stale:** none confirmed by this pass. Card 257 says `traffic.dump` and `traffic.set_density` are built, while ISS-072 lists control methods as open; the link follows the open parts (`[splinehelper]`, calibration).
+- **Decisions taken:** `[~]` cards got in-progress status, `[ ]` cards backlog, so the markers agree with the statuses. Priorities follow the report, so ISS-282 to ISS-284 are medium although the card carries the high icon. ISS-273 to ISS-275 take milestones M-0141 and M-0145 from the ticket; the report gave none.
+
 ## 2. Issue files that the board does not name (61)
 
 Board line needed: yes when the status is `backlog`, `in-progress` or `blocked` (open work); no when `done` or `dropped`.
