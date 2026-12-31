@@ -7,8 +7,8 @@
 | **Parser Crate** | `opts-bevy` (outside the OMSI crates) |
 | **Parser Module** | `src/texture/cfg_flags.rs` (`TextureFlags`; reads three keywords) |
 | **Encoding** | UTF-8 / ASCII (12,000 of 12,000) |
-| **Status** | 🟢 Specified |
-| **Last Updated** | 2026-10-07 |
+| **Status** | 🟡 Draft (set 2026-12-31, down from 🟢 Specified): the reader reads three of the four keywords this page specifies; `[terrainmapping]` has no reader. Back to 🟢 needs a reader for it (or a narrower page) and the maintainer review (M-0004, acceptance 4). |
+| **Last Updated** | 2026-12-31 |
 
 ---
 
@@ -75,6 +75,8 @@ A texture without a property file defaults to ❓ (probably asphalt / dry).
 ### OPTS handling (M-0121, partial)
 
 `opts_bevy::texture::TextureFlags::parse` reads the keyword lines (`[moisture]`, `[puddles]`, `[surface]` with the value on the next non-empty line), ignores indented lines (the pasted tutorial), and is case-insensitive. `texture_wetness` gives a texture the global wetness only with `[moisture]`. Parsing is covered by synthetic fixtures only; no OMSI file is committed. Not yet wired into model materials (see [weather.md](../../architecture/weather.md) §6).
+
+**Keyword coverage (checked 2026-12-31).** The match in `TextureFlags::parse` has arms for `[moisture]` (`crates/opts-bevy/src/texture/cfg_flags.rs:29`), `[puddles]` (`:30`) and `[surface]` (`:31`) only. `[terrainmapping]` (312 files, Field Reference above) has no arm, so the reader does not read it and nothing in `crates/` names it. This is why the page is 🟡 Draft and not 🟢 Specified.
 
 ---
 
