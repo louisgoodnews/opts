@@ -51,3 +51,34 @@ Desk research note: [iss162-178-sim-data-structures-2026-12-23](../../../dev/res
 ## Measurement (2026-12-25)
 
 [iss162-allocations-2026-12-25](../../../dev/research/iss162-allocations-2026-12-25.md): 1,181.5, 5,646.1 and 11,225.3 allocations and reallocations per step at 1k, 5k and 10k agents. Per bake: not measured.
+
+## Measurement (2026-12-31)
+
+Per bake, `StaticMerger::flush` and the `bake` calls that fill it, counted with `stats_alloc` in
+`crates/opts-bevy-instancing/tests/bake_allocations.rs` (decision [0075](../../../decisions/0075-counting-allocator-via-stats-alloc.md)).
+The file is its own test binary, so the counting allocator affects that test only. Synthetic parts:
+4-vertex quads, 8 materials, placed over a 512 m square (8 × 8 merge cells of 64 m). Setup and the
+commands queue are outside the counted regions; one warm-up bake runs first. Debug profile, no
+`unsafe` in OPTS.
+
+| Parts | Merged entities | `flush`: allocations / reallocations / bytes | `bake` loop: allocations / reallocations / bytes |
+| :--- | :--- | :--- | :--- |
+| 100 | 66 | 138 / 22 / 134,624 | 270 / 136 / 56,020 |
+| 1,000 | 72 | 150 / 22 / 142,208 | 294 / 1,056 / 198,748 |
+| 10,000 | 72 | 150 / 22 / 142,208 | 294 / 2,208 / 2,569,948 |
+
+Reading:
+
+- `flush` cost follows the number of merged meshes, not the number of parts: about two blocks per
+  merged entity plus the drained group list. The vertex and index buffers are moved into each `Mesh`,
+  so `flush` does not copy them.
+- The reallocations grow with the parts, and they come from the `bake` loop (`Vec` growth in
+  `extend`), not from `flush`.
+
+Buffer reuse in `flush` (step 4 of the ticket plan): **not done.** The allocations `flush` makes are
+Bevy `Mesh`, `Assets` and `Commands` bookkeeping per group, and the drained group list. The vertex
+buffers are owned by the mesh asset afterwards, so reusing them would need a copy or a change of
+ownership. That is not a small change. The count is recorded only.
+
+Still open: the p50/p99 check of the traffic bench, and the allocator decision (no global allocator
+in the product; the counting allocator is a dev-dependency of one test binary).

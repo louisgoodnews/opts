@@ -47,3 +47,29 @@ No OMSI binary or asset is involved.
 Option (a). Reason: no `unsafe` is written in any OPTS crate, so the workspace lint and the ISS-182 exception are not touched, and the test-scoped `allow` precedent stays as it is. Option (b) would add a new exception to §2.10 for a need that (a) meets.
 
 Consequences: `Cargo.toml` dev-dependency and `Cargo.lock` change in one gated commit (licence and supply-chain check first). Third-party `unsafe` in the crate is outside the OPTS lint. Full record: [0075](../../../decisions/0075-counting-allocator-via-stats-alloc.md).
+
+## Supply-chain check (2026-12-31)
+
+Checked before the dependency was added (`stats_alloc` 0.1.10, the version in `Cargo.lock`).
+
+- **Licence:** MIT (crates.io metadata and the manifest). `deny.toml` allows MIT. The `.crate` file
+  ships no licence file, only the manifest, README, CHANGELOG and `src/lib.rs`.
+- **Dependencies:** none (crates.io dependency list is empty). No build script, no procedural macro.
+  Features `default` and `nightly`; the test uses the default.
+- **Integrity:** SHA-256 of the downloaded `.crate` is `5c0e0442…25eec`, the checksum in `Cargo.lock`.
+- **Repository and release:** `github.com/neoeinstein/stats_alloc`, one publisher. Latest and only
+  recent release 0.1.10 on 2022-03-30; no release since (about 4.7 years at the check).
+  About 23.5 million downloads.
+- **Source (read once, `src/lib.rs`, 283 lines):** one counter struct over an inner `GlobalAlloc`
+  (`System` here). Its `unsafe` is two `GlobalAlloc` impls (for `StatsAlloc<T>` and for
+  `&StatsAlloc<T>`, the second forwarding to the first). Each method bumps `SeqCst` atomic counters,
+  then calls the inner `alloc`, `alloc_zeroed`, `realloc` or `dealloc` with the same arguments. It
+  does not keep pointers or write memory itself. `realloc` only does size arithmetic on the counters.
+- **Scope:** a dev-dependency of `opts-bevy-instancing`, used by one integration test binary
+  (`tests/bake_allocations.rs`). It is not in any shipped build. OPTS writes no `unsafe`.
+- **Checks run:** `cargo deny check licenses bans sources` exit 0 (`bans ok, licenses ok, sources ok`).
+  `cargo deny check advisories` was not run in this pass. `python3 scripts/crate_graph.py --check`:
+  134 crates, 0 differences.
+
+Verdict: nothing found that speaks against the crate. The points to know are that its last release is
+from 2022 and that its `unsafe` is third-party, outside the OPTS lint, as decision 0075 already says.
