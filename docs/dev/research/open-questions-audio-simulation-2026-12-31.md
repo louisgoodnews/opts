@@ -201,7 +201,7 @@ Owner requirement (2026-12-31). For each topic: what is new, how it works, what 
 
 ### 4.5 Audio: golden level tests on the level model (no sound card)
 
-- **What is new:** the level model (`sound_logic`, `Distance`) is deterministic, so a table of expected levels per distance and per curve value could run in CI as a golden test, and any change to the fall-off stand-in would show as a diff. Nothing in this search suggests a specific prior art; the technique is ordinary unit testing. **No prior work found** for a golden table of an OMSI-derived audio stand-in. Risk: the golden values then look like facts. Label them "stand-in" in the test name.
+- **What is new:** the level model (`sound_logic`, `Distance`) is deterministic, so a table of expected levels per distance and per curve value could run in CI as a golden test, and any change to the fall-off stand-in would show as a diff. The technique is ordinary unit testing and not new; prior work on a golden table for this stand-in was **not searched**. Risk: the golden values then look like facts. Label them "stand-in" in the test name.
 
 ## 5. Verification notes
 
