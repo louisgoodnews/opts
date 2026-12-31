@@ -15,6 +15,7 @@ VBL is an original declarative syntax inspired by Modelica, Faust, and BeamNG. I
 3. **[M-0205](M-0205.md)** — `opts-audio-curves` portal low-pass cutoff and room-isolation curve type (`PortalReading`).
 4. **[M-0206](M-0206.md)** — `opts-spatial-zones` vehicle-local `ZoneKind` (`cab`, `saloon`, `bellows`) and exterior tunnel/bridge event bridge.
 5. **[M-0207](M-0207.md)** — Native content pack & VBL scripting strategy (owner decisions `D-P23-1`–`D-P23-4`).
+6. **[M-0208](M-0208.md)** — VBL as a complete language: design and proof ([ADR-0061](../../adr/0061-vbl-as-a-language.md), proposed 2026-12-31).
 
 ## Milestones
 
@@ -25,3 +26,4 @@ VBL is an original declarative syntax inspired by Modelica, Faust, and BeamNG. I
 | [M-0205](M-0205.md) | Portal low-pass acoustics & room isolation (`opts-audio-curves`) | 🟡 Medium | [M-0027](../phase-4/M-0027.md) |
 | [M-0206](M-0206.md) | Vehicle-local spatial zones (`opts-spatial-zones`) | 🟡 Medium | [M-0115](../phase-11/M-0115.md) |
 | [M-0207](M-0207.md) | Native content pack & VBL scripting strategy | 🟡 Medium | [M-0202](../phase-22/M-0202.md), [M-0203](M-0203.md)–[M-0206](M-0206.md) |
+| [M-0208](M-0208.md) | VBL as a complete language (design) | 🟡 Medium | [M-0202](../phase-22/M-0202.md), [M-0207](M-0207.md) |
