@@ -2,9 +2,9 @@
 
 # Issues
 
-249 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+261 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (59)
+## Backlog (68)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -25,6 +25,10 @@
 - [ISS-184](issues/tasks/ISS-184-perf-q5-traffic-index-crate.md) Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module · task · high · M-0196
 - [ISS-240](issues/tasks/ISS-240-owner-decision-unsafe-counting-allocator.md) owner decision: how allocation counts are taken in benches and tests · task · high
 - [ISS-242](issues/tasks/ISS-242-perf-spawn-batch-measurement.md) measure the apply cost of tile spawns before any spawn batch · task · high · M-0189
+- [ISS-276](issues/bugs/ISS-276-ahlheim-v5-eichenhoehe-bf-curbs-below-the-ground-one-slab-over-the-roa.md) Ahlheim V5 Eichenhöhe Bf: curbs below the ground; one slab over the road · bug · high · M-0090
+- [ISS-279](issues/bugs/ISS-279-bus-stop-sign-fonts-are-too-small-any-stop-of-ahlheim-v5.md) Bus-stop sign fonts are too small (any stop of Ahlheim V5) · bug · high · M-0100
+- [ISS-280](issues/bugs/ISS-280-ahlheim-v5-eichenhoehe-bf-platforms-below-the-asphalt-plane.md) Ahlheim V5 Eichenhöhe Bf: platforms below the asphalt plane · bug · high · M-0090
+- [ISS-281](issues/tasks/ISS-281-migrate-the-engine-crates-to-opts-model-module-by-module.md) Migrate the engine crates to opts-model, module by module · task · high
 - [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) Visual check: scenery facade with glass windows at street level, with and without AO · task · medium · M-0176
 - [ISS-145](issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) Epic: editor builder tool for procedural generation, and an asset library · epic · medium · M-0181
 - [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md) OMSI tiles and meshes are read whole and bone payloads are copied · task · medium · M-0192
@@ -44,6 +48,11 @@
 - [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md) Anima parser: declarations and types · task · medium · M-0209 · blocked by ISS-260
 - [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md) Anima parser: statements and expressions · task · medium · M-0209 · blocked by ISS-261
 - [ISS-263](issues/tasks/ISS-263-anima-type-checker.md) Anima type checker without ownership · task · medium · M-0209 · blocked by ISS-262
+- [ISS-273](issues/bugs/ISS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) Doors 3 and 4 do not open with Shift+/ or Shift+* · bug · medium · M-0141
+- [ISS-274](issues/bugs/ISS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) Wipers cannot be switched on except with the W key · bug · medium · M-0141
+- [ISS-282](issues/bugs/ISS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt · bug · medium
+- [ISS-283](issues/bugs/ISS-283-bremen-borchsholt-street-texture.md) Bremen Borchsholt: street texture · bug · medium
+- [ISS-284](issues/bugs/ISS-284-berlin-westerwaldstrasse-floating-cars.md) Berlin Westerwaldstraße: floating cars · bug · medium
 - [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
 - [ISS-050](issues/gaps/ISS-050-virtual-reality.md) Virtual reality has no decision · gap · low · deferred
@@ -70,7 +79,7 @@
 
 _None._
 
-## In Progress (107)
+## In Progress (110)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -125,6 +134,9 @@ _None._
 - [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md) Anima specification, part 3: world · task · medium · M-0208 · docs
 - [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md) Anima specification, part 4: time and rules · task · medium · M-0208 · docs
 - [ISS-260](issues/tasks/ISS-260-anima-lexer.md) Anima lexer · task · medium · M-0209
+- [ISS-275](issues/bugs/ISS-275-vehicle-list-long-names-are-cut-off.md) Vehicle list: long names are cut off · bug · medium · M-0145
+- [ISS-277](issues/tasks/ISS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) Audio spec: [volcurve] script variables and OMSI's [3d] fall-off · task · medium · M-0027
+- [ISS-278](issues/tasks/ISS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) Local CI: green run of the local-ci job on Windows and macOS · task · medium
 - [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) M-0124 marked complete with an open item · task · low · M-0124
 - [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · low · M-0123
 - [ISS-044](issues/tasks/ISS-044-collision-response-beyond-first-version.md) Collision response beyond the first version · task · low · M-0171
