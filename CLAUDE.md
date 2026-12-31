@@ -40,8 +40,15 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
 - The owner fast-forwards the main checkout with `git -C <path> merge --ff-only origin/master`; agents do
   not touch it. `python3 scripts/checkout_status.py --main` reports whether it is behind and names that
   command; it never runs it.
-- Never merge a commit that was not checked. If `master` moved after the gate, merge the new
-  `master` into the agent branch and gate again.
+- **A change that touches no code is pushed without the merge check** (owner decision 2026-12-31).
+  Only Markdown files count, and only those that no build or test reads: a generated page that a
+  test compares (`docs/src/reference/settings.md`) or a file behind `include_str!` counts as code.
+  `python3 scripts/local_ci.py --fast --strict` (about a minute, compiles nothing) still passes on
+  the pushed commit. A documentation commit that cites a code commit waits until that commit is on
+  `master`.
+- Never merge a commit with code that was not checked. If `master` moved after the gate, merge the
+  new `master` into the agent branch and gate again. When `master` moved only by changes as in the
+  point above, the fast check on the merged commit is enough.
 - Owner approval is not needed for these steps. Section 11 says what to do instead of asking.
 - `integration` is not a merge target; it stays where it is (an ancestor of `master`).
   The commit hook is not installed in this clone (decision 0077): run the merge check by hand (section 4).
