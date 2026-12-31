@@ -36,7 +36,10 @@ fn assert_all_names_agree(e: &ScriptEngine) {
         assert_eq!(e.writes(name), want, "writes({name:?})");
         stored += usize::from(want);
     }
-    assert!(stored > 0 && stored < names.len(), "mix of stored and not stored names");
+    assert!(
+        stored > 0 && stored < names.len(),
+        "mix of stored and not stored names"
+    );
 }
 
 #[test]
