@@ -153,6 +153,7 @@ OMSI repaints switch equipment with `[setvar]` lines, for example whether a bus 
 ```text
 struct Musterbus_18 {
     option roof_climate: bool = false
+    roof_unit: Optional<RoofClimateUnit> = none   // the slot; omit needs an Optional slot (part 2, A230)
 }
 
 module RoofClimate of Musterbus_18 {
@@ -179,7 +180,7 @@ module RoofClimate of Musterbus_18 {
 | Instance | `new` | nothing about it can be changed from outside, **even if its `impl` is `mut`** |
 | | `new mut` | it can be changed through the operations and setters of its `impl mut` |
 
-**The instance has the last word.** An AI bus is created with `new` and stays as it was defined. The player's bus or a bus in the editor is created with `new mut`. `new mut` without an `impl mut` is a compile error. `immut` may be written for emphasis and means the same as leaving it out.
+**The instance has the last word.** An AI bus is created with `new` and stays as it was defined. The player's bus or a bus in the editor is created with `new mut`. `new mut` without an `impl mut` is a compile error. There is no word `immut`: leaving out `mut` is the only form ([part 1, section 1.10](../anima/01-types-and-objects.md)).
 
 One distinction is needed, because an immutable AI bus must still drive and open its doors:
 
@@ -251,7 +252,7 @@ speech WaitingPassenger(bus: Ref<Bus>) {
 }
 
 // Terrain: build phase, repeatable from its seed.
-build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 1 : 1.5) }
+build fn embankment(line: Path, height: m) { terrain.raise(line, height: height, slope: 1 / 1.5) }
 ```
 
 - **State machines** with exhaustive `switch` cover everything with clear states: ticket printers, signal programs, a person who waits, boards and sits.
@@ -274,6 +275,7 @@ struct Musterbus_18 {
 }
 
 instance "1520" = new Musterbus_18 {
+    roof_climate: true                                    // the unit is installed by the module (section 4)
     roof_unit at roof_front { forward: 0.40 m, up: 0.02 m, turn: 180 deg }
 }
 ```
@@ -342,7 +344,7 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 // The other side of the handshake.
 impl mut PriorityRequests for TrafficLight {
     on ask green(for vehicle: Ref<Vehicle>) {
-        if self.program.can_extend() { accept } else { refuse BusyJunction }
+        if self.program.can_extend() { accept 12 s } else { refuse BusyJunction }
     }
 }
 ```
@@ -441,7 +443,7 @@ All names are fictional. Both proofs are headless tests.
 | B2 | The traffic light follows a program written in Anima and answers the handshake of a bus: accepted, refused and no answer each lead to their own branch. |
 | B3 | The person speaks about the rain only when it rains, and no more often than declared; the same seed gives the same sentences. |
 | B4 | Terrain raised in the `build` phase is identical in two runs from the same seed. |
-| B5 | A script without `uses weather.write` that calls a weather operation does not compile. |
+| B5 | A pack whose `pack.toml` does not list `weather.write` and whose script calls a weather operation does not compile (A321). |
 
 **Translator, later.** C1: a project-written `.osc` door fixture, translated to Anima, gives the same outputs as in the `.osc` VM over the recorded inputs.
 

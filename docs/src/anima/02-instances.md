@@ -20,6 +20,7 @@ What appears in OPTS is always one thing, put together in this order. A later la
 - Two changes of the **same layer** to the same path are an error that names both places (`A201`). The order of files or packs never decides.
 - Options are settled first, in the order struct, variant, fleet, instance, repaint, player. Then the modules run. The module of a type therefore sees what the instance has chosen, although it stands above it in the table.
 - `anima explain "1520" door_2.open_time` prints every layer that touched a value, with file and line.
+- A save made with an older struct continues as [part 3, section 3.8](03-world.md) says: what still fits is kept, the rest starts from its start value. **Decided 2026-12-31** (section 2.12, O4).
 
 ## 2.2 Variants
 
@@ -51,7 +52,7 @@ The full name of an instance is its module and its text: `dvg.fleet_1500."1520"`
 **Paths.** The left side of every line is a path from the thing to a part, a field or a function: `door_2.left_leaf.move_to`. Parts of a list are counted from 1: `seats[12].fabric`.
 
 - A path that does not exist is an error with the nearest known name (`A205`).
-- **State** cannot be set (`A206`). The start value belongs to the struct.
+- **State** cannot be set by a path, not even on a `new mut` instance (`A206`). The start value belongs to the struct. The definitions and options of a `new` instance cannot be set after loading (`A206`); a `new mut` instance may change them at the next tick (section 2.5).
 - A path may lead into a part that this instance has installed itself.
 - The new part must have the trait of the slot (`A207`). If an earlier layer has adjusted the old part, installing another one is an error (`A214`), so that nothing is dropped silently. `replace driver_door: new OutwardSlidingDoor {}` says that this is intended; `anima explain` shows what was dropped.
 
@@ -81,7 +82,7 @@ impl mut Door for "1520".door_3 {
 }
 ```
 
-- Here an `impl` does not have to be complete. Everything that is not written stays connected to the type.
+- Here an `impl` does not have to be complete. Everything that is not written stays connected to the type. The rule of part 1 that an `impl` for a trait supplies every `out` and function (`A180`) applies to the `impl` of a type; an `impl` for an instance path is completed by the type's `impl`.
 - `default.` calls the next more general layer, including its wraps. Outside such an `impl` it does not exist (`A209`).
 - It may not add errors, and it may not add state or fields (`A210`). Whoever needs these writes a struct and installs it.
 - `self` is the part. It sees the fields of the part that is really installed there.
@@ -154,8 +155,8 @@ module RoofClimate of Musterbus_18 {
 | `hide path` | the part is there and works, but is not drawn |
 | `path: value` | sets a value, as in an instance |
 
-- `of` names a type, a fleet or an instance. The module of a type also works for cars without a name, such as those of the AI traffic. If a fleet or an instance has a module of the same name, that one **replaces** the more general one.
-- Inside are only these commands, `if`, `switch` and `for`. A module reads options and definitions, never state (`A231`), because it runs before the thing exists.
+- `of` names a type, a fleet or an instance. The module of a type also works for cars without a name, such as those of the AI traffic: OMSI lists these cars in `ailists.cfg`, and a `.zug` file can be one of them ([zug](../formats/text/zug.md)). If a fleet or an instance has a module of the same name, that one **replaces** the more general one.
+- Inside are only these commands, `if`, `switch` and `for`, with commands in their blocks. Any other statement is an error (`A004`). A module reads options and definitions, never state (`A231`), because it runs before the thing exists.
 - A module must treat every case of an option (`A152` of part 1).
 - A module must not read a path that a module changes (`A234`); otherwise the order of the modules would matter.
 - Two modules of one layer must not change the same path in the same case (`A201`). The compiler checks every combination of the options that both use; above 1,024 combinations the check happens while loading.
@@ -183,7 +184,7 @@ instance "1520" = new Musterbus_18 {
 - Without `at`, a part sits at the origin of its parent.
 - A part moves with its parent and brings its mass. The centre of gravity is calculated again.
 - Checks that give warnings: floating (`A241`), inside another part (`A242`), outside the permitted outline (`A243`).
-- **Size cannot be changed** by a script. A scaled door would have the wrong mass and the wrong sound; it is another part.
+- **Size cannot be changed** by a script: size is not a path, so `door.size: 1.1` is an error for a missing path (`A205`). A scaled door would have the wrong mass and the wrong sound; it is another part.
 
 ## 2.8 The default instance
 
@@ -202,7 +203,7 @@ default instance "demo" = new Musterbus_18 { paint: "white" }
 - A variant without a default instance uses its own usual values, not the default instance of its type.
 - The same holds for everything that can be placed: vehicles, people, animals, objects and sound emitters.
 
-**Several cars from one description.** A map may place "a Musterbus_18" twenty times. Each one becomes a thing with its own state and its own seed. A named instance exists **once in the world**: asking for `"1520"` a second time gives a message, and the type is loaded instead.
+**Several cars from one description.** A map may place "a Musterbus_18" twenty times; OMSI maps name their AI vehicles in `ailists.cfg` ([zug](../formats/text/zug.md)). Each one becomes a thing with its own state and its own seed. A named instance exists **once in the world**: asking for `"1520"` a second time gives a message, and the type is loaded instead. This also holds for a timetable that needs the same named car twice at the same time: the timetable is wrong then, and the message says so. **Decided 2026-12-31** (section 2.12, O2). The timetable side is OMSI's own: a vehicle follows one run of a timetable ([timetable](../formats/text/timetable.md)).
 
 ## 2.9 Repaints
 
@@ -216,10 +217,12 @@ repaint "City Lights 1520" of "1520" {
 - `of` names an instance, a fleet or a type.
 - A repaint sets textures and options, and nothing else (`A260`). A painter can therefore not break a vehicle.
 - If the instance is missing in a later version of the vehicle, the repaint is shown under the type, with a message.
+- A repaint carries no sounds and no destination font. A font is an option of the type (section 2.5), and sounds belong to the thing. **Decided 2026-12-31** (section 2.12, O1).
+- The OMSI side is the repaint system: presets name repaints, and `[setvar]` variables switch equipment ([repaints](../formats/text/repaints.md)).
 
 ## 2.10 Condition and seed
 
-Every struct that can be placed has the option `condition: Condition = Good`, with the cases `New`, `Good`, `Worn` and `Neglected`. `condition: Worn` asks the library for typical quirks, such as slower doors. They are ordinary wraps, and `anima explain` shows them.
+Every struct that can be placed has the option `condition: Condition = Good`, with the cases `New`, `Good`, `Worn` and `Neglected`. `condition: Worn` asks the library for typical quirks, such as slower doors. They are ordinary wraps, and `anima explain` shows them. The need is a design goal of [ADR-0061](../adr/0061-anima-language.md) (section 6, "generated quirks"), not a behaviour taken from OMSI.
 
 - The seed comes from the full name of the instance alone, not from the drive. The same car has the same quirks in every run and on every computer.
 - Cars without a name get their seed from the map or timetable entry that creates them.
@@ -243,7 +246,12 @@ cars        = text (".." text)? ("," text (".." text)?)*
 option      = "option" name ":" type "=" expression
 module      = "module" TypeName "of" (thing | path) "{" (command end)* "}"
 command     = "install" way "=" new place? | "omit" way | "hide" way | change
-            | if | switch | for                     // with commands inside
+            | cif | cswitch | cfor
+cblock      = "{" (command end)* "}"                 // the blocks of a command hold commands only
+cif         = "if" expression cblock ("else" (cif | cblock))?
+cswitch     = "switch" expression "{" items(pattern "=>" (command | cblock)) "}"
+cfor        = "for" name "in" expression cblock
+literal    += number "%"                             // 30 %: a float of 0.3, as in part 1, section 1.2
 repaint     = "repaint" text "of" (thing | path) "{" items(way ":" expression) "}"
 
 change      = "replace"? way ":" (expression | wrap ("," wrap)*) | way place
@@ -261,7 +269,7 @@ impl       += "impl" "mut"? path "for" thing ("." way)? "{" ... "}"
 
 | # | Question | Tendency |
 | :--- | :--- | :--- |
-| O1 | May a repaint also carry sounds or a destination display font? | textures and options only; a font is an option |
-| O2 | Is once in the world right for a named car, also in a timetable that needs it twice at the same time? | yes; the timetable is wrong then, and the message says so |
-| O3 | Which further wraps are needed? | wait for the first real vehicle |
-| O4 | How does a car with a new version of its struct continue from an old save? | part 3 |
+| O1 | May a repaint also carry sounds or a destination display font? | Decided 2026-12-31: textures and options only; a font is an option (section 2.9) |
+| O2 | Is once in the world right for a named car, also in a timetable that needs it twice at the same time? | Decided 2026-12-31: yes; the timetable is wrong then, and the message says so (section 2.8) |
+| O3 | Which further wraps are needed? | **Open** until the first real vehicle needs a wrap that section 2.3 does not have. Not decided in advance |
+| O4 | How does a car with a new version of its struct continue from an old save? | Decided 2026-12-31: as part 3, section 3.8 says: what still fits is kept, the rest starts from its start value, with a message (section 2.1) |

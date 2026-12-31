@@ -29,3 +29,7 @@ Not stated on the card. The reference decides whether the height is right.
 
 - [ ] A reference for the height of the hatch island is found and recorded.
 - [ ] The owner decides whether the island stays as designed or is changed, and the decision is recorded.
+
+## Research
+
+Code trace of the height chain, rated causes, synthetic test and game checks: [iss276-280-282-ground-heights-2026-12-31](../../../dev/research/iss276-280-282-ground-heights-2026-12-31.md).

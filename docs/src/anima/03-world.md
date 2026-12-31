@@ -32,7 +32,7 @@ ADR-0061 names three phases. In the rules, `tick` and `event` are the same: both
 | `build` | in the editor or while loading; the result is stored | `build` blocks, `build fn`, modules |
 | `tick` | in every simulation step, 64 per second by default | everything else |
 
-Code never runs while a picture is drawn, and it does not know how fast pictures are drawn.
+Code never runs while a picture is drawn, and it does not know how fast pictures are drawn. The 64 steps per second are the default of OPTS, which keeps its simulation step fixed ([performance profiling](../architecture/performance-profiling.md)).
 
 **Inside a tick** the order is fixed:
 
@@ -73,6 +73,7 @@ on every 0.5 s { self.display.refresh() }
 - `self` can be handed over only as `Ref(self)` (`A312`). Otherwise a part could change its owner while the owner is working.
 - `out` values that need each other in a circle are an error (`A313`).
 - `new Ticket {}` creates an owned thing at once. Only `world.place(...)` puts it into the world, at step 1 of the next tick.
+- **Coupled vehicles** become parts of one train, and then see each other at once, without the one-tick delay of foreign things. **Decided 2026-12-31** (section 3.14, O4). OMSI's trains are lists of cars ([zug](../formats/text/zug.md)).
 
 So a thing can be sure that nobody else changes it in the middle of its own work, and the order of things in a tick cannot change what they see of each other. Two buses that look at each other see the same moment.
 
@@ -91,6 +92,7 @@ public fn start_storm(strength: 0..1) uses weather.write { ... }
 - A question runs with the permissions of the one who is asked. Whoever offers a question that changes the weather writes `uses weather.write` behind it, and so everybody can see it.
 - The game shows the permissions of a pack in plain words before it is used for the first time, and again when an update needs more.
 - A pack may contain modules, instances and an `impl` for things of another pack. The game shows this too: "changes: Musterbus 18".
+- **Telling or agreeing.** The player is told the permissions of a pack, as above. For `world.spawn` and `traffic.control` in packs that belong to one vehicle, the player must also agree; everywhere else the player is only told. **Decided 2026-12-31** (section 3.14, O3). Whether a pack "belongs to one vehicle" is not yet defined in the pack file.
 
 | Permission | Allows |
 | :--- | :--- |
@@ -146,6 +148,7 @@ build fn embankment(line: Path, height: m) uses terrain.write {
 - The result depends only on the parameters, the files of the pack, the seed and the terrain below. The same input gives the same terrain.
 - Blocks run one after another: first those of the map, then those of other packs, each in the order of their full names. A later one builds on the result of the earlier ones.
 - It is calculated again only when one of these has changed.
+- A change made by hand to terrain is a layer of its own on top of the results of the `build` blocks. It stays when a `build` block is calculated again. **Decided 2026-12-31** (section 3.14, O2).
 
 ## 3.7 Limits
 
@@ -290,8 +293,12 @@ element    += host | testblock | "build" name block
 signature  += uses?                                    // behind "fails"; also question, rules, speech
 uses        = "uses" name "." name ("," name "." name)*
 fn         += "build" "fn" name "(" parameters? ")" uses? block
-field      += field "formerly" name                    // also behind a part, an option, a Case or a TypeName
+field      += field "formerly" name                    // a part, an option or a field
+case        = name ("(" parameters ")")? ("formerly" name)?   // the Case of part 1, section 1.7, with a renamed case
+renamed     = TypeName ("formerly" TypeName)?          // in place of TypeName in struct, enum and error
 on         += "on" "every" ("tick" | expression) block
+pack_toml   = "[anima]" key-values                     // TOML, not Anima: edition, opts, types (optional), uses (a list of permissions);
+            // "[anima.needs]" lists other packs with their oldest version. Keys as in section 3.1.
 
 host        = "host" "module" path since
             | "host" signature since? deprecated?
@@ -307,8 +314,8 @@ statement  += "expect" expression ("fails" path)?
 
 | # | Question | Tendency |
 | :--- | :--- | :--- |
-| O1 | The numbers of all limits | measure in proof 1 |
-| O2 | What happens to terrain that somebody changed by hand after a `build fn`? | the change by hand is its own layer on top and stays |
-| O3 | Must the player agree to permissions, or only be told? | told, except for `world.spawn` and `traffic.control` in packs that belong to one vehicle |
-| O4 | Is one tick of delay for foreign things noticeable, for example when coupling vehicles? | coupled vehicles become parts of one train and then see each other at once |
-| O5 | Larger changes between versions than `formerly` can express | a `migrate` block, when the first pack needs it |
+| O1 | The numbers of all limits | **Open** until proof 1 has measured them ([ADR-0061](../adr/0061-anima-language.md), Acceptance; `anima profile`, section 3.7) |
+| O2 | What happens to terrain that somebody changed by hand after a `build fn`? | Decided 2026-12-31: the change by hand is its own layer on top and stays (section 3.6) |
+| O3 | Must the player agree to permissions, or only be told? | Decided 2026-12-31: told; for `world.spawn` and `traffic.control` in packs that belong to one vehicle, the player also agrees (section 3.4) |
+| O4 | Is one tick of delay for foreign things noticeable, for example when coupling vehicles? | Decided 2026-12-31: coupled vehicles become parts of one train and then see each other at once (section 3.3) |
+| O5 | Larger changes between versions than `formerly` can express | **Open** until the first pack needs it: then a `migrate` block (not yet in the grammar). No pack needs it yet |

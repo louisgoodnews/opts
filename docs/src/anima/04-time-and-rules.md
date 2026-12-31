@@ -23,6 +23,23 @@ sequence boot() {
 - A sequence that calls another one waits until it is finished.
 - `wait` counts **simulation time**: it stops in a pause and runs faster in time lapse.
 - `wait until self.door_2.is_closed()` waits for a condition. With a limit it can fail and is treated like a call: `try wait until self.door_2.is_closed() within 6 s`, or `ask` with `error(Timeout)`.
+- A table of times is an ordinary `for` over a list of records. **Decided 2026-12-31** (section 4.11, O2):
+
+```text
+struct Slide {
+    image: Screen
+    time:  s
+}
+
+sequence slideshow() {
+    let slides: List<Slide> = [new Slide { image: Logo, time: 2 s }, new Slide { image: FareTable, time: 5 s }]
+    for slide in slides {
+        self.display.show(slide.image)
+        wait slide.time
+    }
+}
+```
+
 - `all { }` runs its lines at the same time and ends with the last one. `first { }` ends with the first one and cancels the others. Each line of the block is one branch. The first error cancels the other branches and is passed on. A thing may be given away in one branch only (`A404`).
 - A **turn** is what runs from one wait to the next, with everything it calls. Its effects become valid together at its end. Nobody sees a half-finished turn.
 - `wait`, `all`, `first` and the direct call of a sequence are allowed only in a sequence (`A401`). Everywhere else, a sequence is started as an `Async`.
@@ -58,7 +75,7 @@ impl mut TicketMachine {
 | Method | Effect |
 | :--- | :--- |
 | `new Async(self.boot)` | prepares it. The function is handed over without brackets, so it does not run yet. Arguments follow with their names: `new Async(self.show, image: Logo)` |
-| `.execute()` | starts it in the next tick and returns at once |
+| `.execute()` | starts it in the next tick and returns at once, and gives the `Async` itself |
 | `.request()` | waits until it is finished and gives its result. Allowed only in a sequence (`A401`) |
 | `.is_done()`, `.is_running()` | ask without waiting, allowed everywhere |
 | `.cancel()` | stops it at the `wait` where it stands; `request` then gives the error `Cancelled` |
@@ -86,7 +103,7 @@ sequence start_shift() {
 
 - `request` can always report `Cancelled`, besides the errors of the sequence.
 - `within` behind a directly called sequence cancels it after this time. Behind `request` it only ends the waiting; the `Async` goes on.
-- Creating and starting are always two steps. Nothing starts by itself.
+- Creating and starting are always two steps. Nothing starts by itself. Written in one line, the two steps are a chain: `let startup = new Async(self.boot).execute()` creates the `Async`, starts it and gives it. No extra word exists for this. **Decided 2026-12-31** (section 4.11, O1).
 - `execute` a second time is an error where the compiler can see it (`A402`), and the runtime fault `AlreadyStarted` elsewhere. `request` before `execute` would wait forever and is treated in the same way (`NotStarted`).
 - `request` may be called again and gives the same result. A **thing** as the result, such as a ticket, can be fetched only once; afterwards the error is `AlreadyTaken`.
 - An `Async` is a thing and has an owner (part 1, section 1.11). When the owner disappears or drops it, it is cancelled. Nothing goes on running that nobody knows about.
@@ -134,7 +151,7 @@ ask self.door_2.open() {
 
 **Errors and faults are different.** An *error* belongs to the world and is declared: a blocked door, an empty printer. A *fault* is a mistake in the script: a division by zero, a number that is too large, a used-up budget. A fault cannot be caught. The **whole turn** is discarded: changed states, events, questions, handed-over things and started `Async`s are as if it had never run. The sequence is cancelled, its `at end` runs as a turn of its own, and the log and the editor show the place.
 
-A thing goes on in the next tick. After three faults in a row, the reaction or function that causes them is switched off until the thing is loaded again; the VM works in this way already. A state machine can name a safe state for this case (section 4.6). The rest of the world is not affected.
+A thing goes on in the next tick. After three faults in a row, the reaction or function that causes them is switched off until the thing is loaded again. The VM of OPTS works in this way already (`opts-script-lang`, `vm/fault.rs`, the constant `DISABLE_AFTER`). The number three is not yet measured (section 4.11, O3). A state machine can name a safe state for this case (section 4.6). The rest of the world is not affected.
 
 ## 4.4 Handshakes
 
@@ -186,13 +203,14 @@ impl mut TrafficLight {
 | `hold` | it stays open; `self.green.waiting()` lists the open ones, each with `.accept()` and `.refuse()` |
 
 - An `impl` for a trait must answer each of its questions (`A180`).
-- `accept`, `refuse` and `hold` have this meaning only inside `on ask`.
+- `accept` gives a value of the result type of the question; a question without a result takes `accept` alone. Any other form is an error (`A422`).
+- `accept`, `refuse` and `hold` have this meaning only inside `on ask`. Outside it, `request.accept(...)` and `request.refuse(...)` are method calls on an open question, as in the reaction of the `green` phase above; they take effect only while it is open.
 - Each path through `on ask` must end with one of the three (`A420`). Silence is therefore always a decision, never an oversight.
 - `within` is required for a question (`A421`). The errors `Timeout` and `Gone` (the other one has disappeared) are always possible and must be covered.
 - The question arrives in the next tick, the answer in the tick after that. Several questions to one thing arrive in a fixed order: by the identity number of the one who asks, then in the order in which they were asked.
 - An answer after the end of the waiting time has no effect. `request.is_open()` tells whether somebody is still waiting.
 - A question may be asked directly through a `Ref`, because `Gone` covers the empty one.
-- A question is allowed only in a sequence, or with `new Async(signal.green, for: Ref(self))`.
+- A question is allowed only in a sequence, or with `new Async(signal.green, for: Ref(self))` (`A401`).
 - **Handing over with a question:** `ask passenger.take(item: give ticket) within 10 s`. While the question is open, the thing travels with it and nobody can use it.
 
 ```text
@@ -357,6 +375,7 @@ struct Musterbus_18 {
 
 - A port needs no value in `new`.
 - Only ports of the same medium fit (`A470`). A port may have several connections.
+- **Next media.** Coolant is the next medium after air, current and heat; it is not in the table yet. Data between control units is no medium: it travels as events and questions (sections 4.4 and 4.5). **Decided 2026-12-31** (section 4.11, O4).
 - The arrow shows the intended direction. It does not stop anything from flowing back; a `CheckValve` or a `Diode` does.
 - A port without a connection is closed. That gives a hint, because it is often forgotten.
 - Scripts read `tank_1.inlet.pressure` and `.flow`, and never write them (`A190`). Influence comes from parts: open a valve, switch a compressor on.
@@ -409,8 +428,8 @@ type       += "Port" "<" ("Air" | "Current" | "Heat") ">"
 
 | # | Question | Tendency |
 | :--- | :--- | :--- |
-| O1 | A short form for creating and starting an `Async` in one line? | `new Async(self.boot).execute()` as an expression that gives the `Async`; no extra word |
-| O2 | Is a slideshow with times better as a table than as ten lines? | both: `for` over a list of image and time is ordinary Anima |
-| O3 | Is three faults in a row the right number? | measure in proof 1 |
-| O4 | Which media do connections need besides air, current and heat? Coolant, fuel, data between control units | coolant next; data between control units are events and questions |
-| O5 | Conversations between two people | a sequence with questions is enough; try it in proof 2 |
+| O1 | A short form for creating and starting an `Async` in one line? | Decided 2026-12-31: `new Async(self.boot).execute()` is an expression that gives the `Async`; no extra word (section 4.2) |
+| O2 | Is a slideshow with times better as a table than as ten lines? | Decided 2026-12-31: both; a `for` over a list of records of image and time is ordinary Anima (section 4.1) |
+| O3 | Is three faults in a row the right number? | **Open** until proof 1 has measured the faults of real scripts ([ADR-0061](../adr/0061-anima-language.md), Acceptance). Three stays in the text |
+| O4 | Which media do connections need besides air, current and heat? Coolant, fuel, data between control units | Decided 2026-12-31: coolant is the next medium, not yet in the table; data between control units are events and questions (section 4.9). **Open:** fuel, which the tendency does not name |
+| O5 | Conversations between two people | **Open** until proof 2 has tried it ([ADR-0061](../adr/0061-anima-language.md), Acceptance). The tendency is a sequence with questions |

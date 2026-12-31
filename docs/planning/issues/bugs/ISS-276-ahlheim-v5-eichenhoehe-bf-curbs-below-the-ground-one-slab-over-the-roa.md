@@ -30,3 +30,7 @@ The curbs stand on the ground, and no slab covers the road below the viaduct.
 - [ ] The curbs of the Eichenhöhe Bf stop are not below the ground in the game.
 - [ ] The road below the viaduct is not covered by the dark slab.
 - [ ] The result is checked against the project lead's screenshots, and the check is recorded in the issue.
+
+## Research
+
+Code trace of the height chain, rated causes, synthetic test and game checks: [iss276-280-282-ground-heights-2026-12-31](../../../dev/research/iss276-280-282-ground-heights-2026-12-31.md).

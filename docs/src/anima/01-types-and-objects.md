@@ -49,11 +49,12 @@ They cannot name anything (`A102`), with one exception: they may be the outer na
 - A `float` can be stored in a `Float`. The other way needs a decision for the empty case (`A115`): `reading else 0.0`.
 - `Number` keeps its kind while running: `n.is_int()`, `n.is_float()`, `n.to_float() else 0.0`. It cannot be used in calculations directly (`A116`). It costs a check at each use, so `float` is better for whatever is calculated in every tick.
 
-- Whole numbers that leave their range, and a division by zero, are runtime faults. They stop the call and are reported; they never wrap around silently.
+- Whole numbers that leave the 64-bit range of `int`, and a division by zero, are runtime faults. They stop the call and are reported; they never wrap around silently. A declared range is not this case: it is held (see **Ranges**).
 - A `float` is never infinite or "not a number". A calculation that would give one is a runtime fault as well.
 - **Decimal numbers give the same result on every machine:** IEEE 754 binary64, rounded to the nearest even value, never fused or reordered by the compiler. `std` has its own `sin`, `sqrt` and so on, and does not use those of the system.
-- **Money** allows `+`, `-`, comparison, and `*` with an `int`, all within one currency (`A113`). Everything else must say how it rounds: `round_money(price, times: 0.8, to: 0.05 EUR)`. An amount finer than the smallest coin is an error (`A114`).
-- In text, `\n`, `\"`, `\\` and `\{` are the escapes. `{speed:1}` writes one decimal place; without it, the shortest form that reads back as the same number is used.
+- **Money** allows `+`, `-`, comparison, and `*` with an `int`, all within one currency. Every other money operation, such as `*` with a `float`, and every mixing of currencies is an error (`A113`). Everything else must say how it rounds: `round_money(price, times: 0.8, to: 0.05 EUR)`. An amount finer than the smallest coin is an error (`A114`).
+- In text, `\n`, `\"`, `\\` and `\{` are the escapes. `{speed:1}` writes one decimal place; without it, the shortest form that reads back as the same number is used. A limit of characters is not part of `text`: a display sets its own limit. **Decided 2026-12-31** (section 1.15, O2).
+- **Generic types.** Edition 2027 has no generic structs or traits written by authors. The generic types are those of the language: `List<T>`, `Optional<T>`, `Ref<T>`, `Async<T>`, and `Port<medium>` for connections ([part 4, section 4.9](04-time-and-rules.md)). **Decided 2026-12-31** (section 1.15, O5).
 
 **Comparing.** Comparisons are methods, and their answer is a `bool`. They cannot fail, because the compiler has checked the types before.
 
@@ -66,7 +67,7 @@ They cannot name anything (`A102`), with one exception: they may be the outer na
 | `a.between(b, and: c)` | within both ends, ends included; `a in b..c` is the short form |
 | `a.is_none()`, `a.has_value()` | the placeholder is empty; is filled |
 
-- `equals_any`, `greater_all` and their relatives take any number of values without names. They are the only exception to the rule on names in section 1.5.
+- `equals_any`, `greater_all` and their relatives take any number of values without names. Together with the maths of `std` (section 1.5), they are the only exceptions to the rule on names.
 - There is no `==` and no `!=` (`A117`). Write `equals` and `not a.equals(b)`.
 - `equals` does not exist for `float`, measured values, and anything that contains them (`A110`), because rounding makes the answer worthless. Use `near`.
 - A placeholder must be filled before it can be compared by size (`A115`): `(reading else 0.0) > 5`.
@@ -96,13 +97,21 @@ open_time: s = 2.1          // error A121: a unit is missing
 | Acceleration | `m/s2` |
 | Angle | `deg` `rad` |
 | Rotation | `rpm` `rad/s` |
-| Force, torque | `N` `kN`, `Nm` |
+| Force | `N` `kN` |
+| Torque | `Nm` |
 | Pressure | `Pa` `kPa` `bar` |
-| Power, energy | `W` `kW` `MW`, `J` `kJ` `kWh` |
-| Electricity | `V` `A` `Ah` |
+| Power | `W` `kW` `MW` |
+| Energy | `J` `kJ` `kWh` |
+| Voltage | `V` |
+| Current | `A` |
+| Charge | `As` `Ah` |
 | Temperature | `degC` `K` |
-| Volume, flow | `l` `m3`, `l/min` |
-| Frequency, sound | `Hz` `kHz`, `dB` |
+| Volume | `l` `m3` |
+| Flow | `l/min` `m3/s` |
+| Frequency | `Hz` `kHz` |
+| Sound level | `dB` |
+
+Each row is one quantity. Units of different rows never convert into each other, which keeps `Nm` apart from `N` and `J`, and `dB` apart from `Hz`.
 
 - A unit follows its number after one space: `32 kW`. A compound unit is written without spaces: `10 m/s`. In `10 m / s`, `s` is a variable.
 - Unit words are special only behind a number and in the place of a type. A variable may be called `m`.
@@ -138,7 +147,7 @@ fn nearest(doors: List<Door>, place: Point) -> Optional<Ref<Door>> { ... }
 ```
 
 - The return type stands behind `->`. Without it, the function returns nothing.
-- Every call names its arguments: `nearest(doors, place: stop)`. Only the first may go without a name; leaving out another one is an error (`A140`). A wrong order can therefore not go unnoticed.
+- Every call names its arguments: `nearest(doors, place: stop)`. Only the first may go without a name; leaving out another one is an error (`A140`). A wrong order can therefore not go unnoticed. **Decided 2026-12-31** (section 1.15, O3): the maths of `std`, such as `clamp(x, 0, 1)`, is the exception. `std` marks these functions in its own declarations, and their arguments may all go without names. Author code gets no such mark, so `A140` applies to every other function.
 - A parameter can have an outer name for the caller and an inner one for the body: `fn green(for vehicle: Vehicle)` is called `green(for: bus)`.
 - **`mut fn`** marks a function that changes the state of its thing. Every `sequence` counts as `mut`. A plain `fn` must not call one, neither on `self` nor on a parameter; it must not use a setter, start an `Async` or `emit` (`A144`). Whoever reads `fn` knows that nothing happens. The same holds for `out` and for the conditions of rules.
 - **`fails`** lists the errors a function can report: `fn read() -> bar fails SensorBroken`. It must be written in traits and for `public` functions (`A145`). Elsewhere the compiler works it out.
@@ -200,7 +209,7 @@ while tank.pressure < 8 bar { compressor.step() }
 - `else` directly before `=>` always begins a case, never the other half of an `if`.
 - `switch` must cover every case (`A152`). `else` covers the rest. For an `enum` of the own pack, `else` gives a hint, because it hides cases that are added later.
 - `for i in 1..3` counts 1, 2, 3. A range with two `int` ends consists of `int` here. A range that runs backwards has no elements.
-- Positions in a list begin at 1. `speeds[i]` gives an `Optional`. For a list of things, `self.doors[i]` lends the door: it can be used in `if self.doors[2] is some(door) { ... }`, but not kept, because the list goes on owning it.
+- Positions in a list begin at 1. `speeds[i]` gives an `Optional`: a position outside `1` to the length of the list gives `none`. For a list of things, `self.doors[i]` lends the door: it can be used in `if self.doors[2] is some(door) { ... }`, but not kept, because the list goes on owning it.
 - `for` runs over the list as it was at the start. Changes inside the loop do not disturb it.
 - `break` and `continue` do not exist. A search ends with `return` from a function.
 
@@ -334,6 +343,8 @@ The uses of `mut` side by side:
 | `new mut`, `mut T` of a thing | changing the **definition** | the instance must have been created that way |
 | `mut T` of a value | giving a **variable** another value | nothing |
 
+There is no `immut`: leaving out `mut` is the only form, and it means that nothing can be changed from outside.
+
 ## 1.11 Ownership
 
 There are **values** and **things**.
@@ -456,9 +467,9 @@ A compiler passes when it reports exactly the named errors in exactly these line
 
 | # | Question | Tendency |
 | :--- | :--- | :--- |
-| O1 | A calculated value outside its range: hold it at the end, or a fault? | hold and report; a fault would stop a whole bus because of rounding |
-| O2 | `text` for displays: is a limit of characters part of the type? | no, part of the display |
-| O3 | Naming every argument but the first: too strict for `clamp(x, 0, 1)`? | `std` maths may be marked as an exception |
-| O4 | The unit list: what do weather and heating still need? | decide with the first real uses, not in advance |
-| O5 | Generic structs written by authors, such as `Buffer<T>` | not in the first edition; `List`, `Optional`, `Ref` and `Async` only |
-| O6 | Lists begin at 1. This suits "door 1" and OMSI authors less than programmers expect | keep 1 and test it with authors |
+| O1 | A calculated value outside its range: hold it at the end, or a fault? | Decided 2026-12-31: held at the nearest end and reported once per run; only a 64-bit overflow is a fault (section 1.2) |
+| O2 | `text` for displays: is a limit of characters part of the type? | Decided 2026-12-31: no, part of the display (section 1.2) |
+| O3 | Naming every argument but the first: too strict for `clamp(x, 0, 1)`? | Decided 2026-12-31: the maths of `std` may be marked as an exception; all other functions keep `A140` (section 1.5) |
+| O4 | The unit list: what do weather and heating still need? | **Open** until the first real uses of weather and heating; they come with the domain steps of [ADR-0061](../adr/0061-anima-language.md) (order of work, step 5). Not decided in advance |
+| O5 | Generic structs written by authors, such as `Buffer<T>` | Decided 2026-12-31: not in edition 2027; the generic types are those of the language, `Port<medium>` included (section 1.2) |
+| O6 | Lists begin at 1. This suits "door 1" and OMSI authors less than programmers expect | **Open** until a test with authors. 1 stays in the text (section 1.6). No milestone names this test yet |
