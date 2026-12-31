@@ -22,6 +22,8 @@ SHARED_DEPENDENTS = 40
 WIDE_NAMES = {"Cargo.toml", "Cargo.lock", "build.rs", "rust-toolchain.toml"}
 # Paths that belong to no crate (the root package is `src/`, its own entry in the graph).
 NO_CRATE_DIRS = ("docs/", "scripts/", "assets/", ".github/", "fuzz/")
+# The planning files and the script that generates their views: `planning.py check` runs in 20-docs.
+PLANNING_DIRS = ("docs/planning/", "scripts/planning/")
 # The cargo modules: they compile the packages of the plan (`-p`), or the workspace when widened.
 CARGO_MODULES = ("15-format", "25-structure", "50-clippy", "55-check", "60-test", "70-rustdoc", "86-unused-deps")
 # A `cfg` predicate that names an operating system, also inside any/all/not (decision 0092).
@@ -107,7 +109,7 @@ def plan(files: list[str], graph: Graph, cfg_files: set[str]) -> Plan:
     crates = {o for o in owners.values() if o not in ("", WIDE)}
     manifest = any(f.rsplit("/", 1)[-1] in ("Cargo.toml", "Cargo.lock") for f in files)
     for f in files:
-        if f.endswith(".md") or f.startswith("docs/"):
+        if f.endswith(".md") or f.startswith(("docs/", *PLANNING_DIRS)):
             out.modules.add("20-docs")
         if f.startswith("docs/"):
             out.modules.add("75-mdbook")

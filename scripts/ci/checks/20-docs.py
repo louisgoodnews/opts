@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# desc: Links, roadmap copies, roadmap audit and crate graph
+# desc: Links, roadmap copies, roadmap audit, planning files and crate graph
 # group: fast
 # mirrors: ci.yml: docs-links
 import sys
@@ -14,6 +14,7 @@ if ci.output(["git", "rev-parse", "--is-shallow-repository"]) == "true":
 ci.step("relative links", "python3 scripts/check_links.py")
 ci.step("roadmap copies", "python3 scripts/gen_roadmap_copy.py --check")
 ci.step("roadmap audit", "python3 scripts/roadmap_audit.py --check")
+ci.step("planning files", "python3 scripts/planning/planning.py check")
 ci.step("crate graph", "python3 scripts/crate_graph.py --check")
 
 ci.done()

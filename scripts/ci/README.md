@@ -39,6 +39,7 @@ diff touches. The rules are in [selection.py](selection.py) and tested with fixt
   `cargo ... -p <crate>` for them (`CI_PACKAGES`); `15-format` and `25-structure` run as before.
 - **Docs, scripts, assets, workflows** select their own checks: `20-docs`, `75-mdbook` (under `docs/`),
   `30-script-tests`, `35-shell`, `28-assets`, `82-workflows`, and `25-structure` for the `*-known.txt` files.
+  A change under `scripts/planning/` also selects `20-docs`, which runs `planning.py check`.
 - **A manifest, lockfile, `build.rs` or `.cargo/` change**, a path outside every crate, or a shared crate
   (40 or more dependents, decision 0090) widens the cargo modules to the whole workspace. A manifest or lockfile change
   also adds `65-other-os` (CLAUDE.md section 4), and so does a changed Rust file with a `cfg` that names
@@ -95,7 +96,7 @@ A skip does not fail the run. `--strict` makes it fail.
 | :--- | :--- | :--- | :--- |
 | `10-hygiene` | fast | conflict markers, whitespace errors of the branch | no |
 | `15-format` | fast | `rustfmt --check` over the workspace source files, in groups | yes |
-| `20-docs` | fast | links, roadmap copies and audit, crate graph | yes |
+| `20-docs` | fast | links, roadmap copies and audit, planning files and their views, crate graph | all but the planning files |
 | `25-structure` | fast | file and function limits, OMSI boundary, size report | yes |
 | `28-assets` | fast | glTF fixtures: counts and bounds; Khronos validator (needs Node.js 18 or newer and the npm package `gltf-validator`) | no |
 | `30-script-tests` | fast | all `scripts/test_*.py` | one of them |

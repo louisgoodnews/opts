@@ -9,7 +9,8 @@
 #   path (dependencies stay cached).
 #
 # Checks: conflict markers, formatting, Clippy with `-D warnings`, Rustdoc with `-D warnings`, the roadmap
-# copies, the relative links, the roadmap audit and the crate graph (the `docs-links` job of CI). Tests are slower: set
+# copies, the relative links, the roadmap audit and the crate graph (the `docs-links` job of CI), and the
+# planning files (`scripts/planning/planning.py check`, not in GitHub CI). Tests are slower: set
 # `OPTS_PRECOMMIT_TESTS=1` to run `cargo test --workspace --all-features` too (CI always does).
 #
 # Evidence (M-0177): after the last step passes, the hook appends `<utc> tree=<index tree> head=<HEAD>
@@ -83,11 +84,13 @@ echo "3. Rustdoc (-D warnings)..."
 RUSTDOCFLAGS="-D warnings" "$CARGO_SEQ" doc --workspace --no-deps \
     || fail "rustdoc found warnings or errors (broken or private doc links)."
 
-echo "4. Roadmap copies, links, audit, crate graph, structure and OMSI boundary..."
+echo "4. Roadmap copies, links, audit, planning files, crate graph, structure and OMSI boundary..."
 python3 scripts/gen_roadmap_copy.py --check \
     || fail "the roadmap copies are stale: run 'python3 scripts/gen_roadmap_copy.py' and stage the result."
 python3 scripts/check_links.py || fail "a relative markdown link is broken."
 python3 scripts/roadmap_audit.py --check || fail "the roadmap, board and phase pages disagree."
+python3 scripts/planning/planning.py check \
+    || fail "the issue files or their generated views are not valid (docs/planning/README.md)."
 python3 scripts/crate_graph.py --check || fail "the crate graph page does not match the workspace."
 python3 scripts/test_structure_audit.py >/dev/null \
     || fail "scripts/test_structure_audit.py failed."

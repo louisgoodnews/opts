@@ -307,6 +307,13 @@ class Selection(unittest.TestCase):
         self.assertEqual(found.packages, [])
         self.assertFalse(set(selection.CARGO_MODULES) & found.modules)
 
+    def test_planning_files_and_their_script_select_the_planning_check(self):
+        for path in ("docs/planning/issues/tasks/ISS-001-x.md", "docs/planning/ISSUES.md", "scripts/planning/planning.py"):
+            self.assertIn("20-docs", self.plan(path).modules, path)
+        self.assertIn("30-script-tests", self.plan("scripts/planning/planning.py").modules)
+        self.assertNotIn("20-docs", self.plan("scripts/local_ci.py").modules)
+        self.assertIn("planning.py check", (CHECKS / "20-docs.py").read_text(encoding="utf-8"))
+
     def test_scripts_select_the_script_tests(self):
         self.assertIn("30-script-tests", self.plan("scripts/local_ci.py").modules)
         self.assertIn("35-shell", self.plan("scripts/local-ci.sh").modules)
