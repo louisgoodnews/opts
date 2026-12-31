@@ -99,7 +99,7 @@
 
 _None._
 
-## In Progress (119)
+## In Progress (118)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -168,7 +168,6 @@ _None._
 - [ISS-298](issues/tasks/ISS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) Script-effect checks S0 to S5; audio recorded only · task · medium · M-0054
 - [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) M-0124 marked complete with an open item · task · low · M-0124
 - [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · low · M-0123
-- [ISS-044](issues/tasks/ISS-044-collision-response-beyond-first-version.md) Collision response beyond the first version · task · low · M-0171
 - [ISS-048](issues/gaps/ISS-048-challenges-and-scoring.md) Challenges and scoring have no plan · gap · low · M-0172
 - [ISS-049](issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) Gamepad, wheel and driver's desk input · task · low · M-0035
 - [ISS-053](issues/tasks/ISS-053-stop-dependent-fares.md) Fare computation and stop-dependent prices · task · low · M-0170
@@ -225,7 +224,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (82)
+## Closed (83)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -292,6 +291,7 @@ _None._
 - [ISS-033](issues/tasks/ISS-033-test-support-in-production.md) Test support in the production library and dead-code allows · task · low · M-0040 · completed
 - [ISS-034](issues/gaps/ISS-034-total-line-budget.md) Structure ratchet has no total-line budget · gap · low · M-0147 · obsolete
 - [ISS-035](issues/gaps/ISS-035-duplication-and-unused-pub.md) Duplicated code and unused pub items not measured · gap · low · M-0040 · completed
+- [ISS-044](issues/tasks/ISS-044-collision-response-beyond-first-version.md) Collision response beyond the first version · task · low · M-0171 · completed
 - [ISS-045](issues/gaps/ISS-045-trackir-head-tracking.md) TrackIR head tracking has no owner decision · gap · low · M-0166 · completed
 - [ISS-052](issues/tasks/ISS-052-vehicle-component-swaps.md) Vehicle component swaps (displays, on-board computer, ticket printer) · task · low · M-0169 · completed
 - [ISS-069](issues/tasks/ISS-069-world-loader-home-in-opts-bevy.md) The world loader is not in opts-bevy as M-0046 planned · task · low · M-0046 · completed
