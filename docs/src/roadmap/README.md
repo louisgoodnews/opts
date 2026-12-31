@@ -638,6 +638,7 @@ Note: **🎓 Tutorials & Examples**
 - [x] **🗺️ Vehicle-local spatial zones (`opts-spatial-zones`)** — [M-0206](phase-23/M-0206.md) — 🟢 complete 2026-12-29 (`24ddf7c1c`)
 - [ ] **📦 Native content pack & VBL scripting strategy** — [M-0207](phase-23/M-0207.md) — 🟡 decisions `D-P23-1`–`D-P23-4` answered 2026-12-29 (TOML canonical, `.vbl` day one via pure-Rust `opts-vbl`, `assets/packs/` gitignored, native DSP eval; [strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md))
 - [~] **🧬 Anima, the OPTS content language (design)** — [M-0208](phase-23/M-0208.md) — 🚧 in progress, ADR accepted 2026-12-31, specification parts 1 to 4 drafted ([ADR-0061](../adr/0061-anima-language.md))
+- [~] **🧬 Anima front end: parser and type checker** — [M-0209](phase-23/M-0209.md) — 🚧 in progress since 2026-12-31, lexer first
 
 ## ♾️ Phase 999: Refactoring Taskforce (continuous)
 *Goal: keep the code navigable by running a structural cleanup (no behaviour change) at the end of every development cycle, before each versioned public release; the phase never closes. Baseline 2026-10-19: 846 `.rs` files, 87 over 500 total lines, 19 over 1,000 ([Phase 999 README](phase-999/README.md)).*

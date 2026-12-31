@@ -20,4 +20,4 @@ Anima is the language for all OPTS content. The reasons and the big picture are 
 
 ## Error codes
 
-Anima codes start with `A`, so they cannot be mistaken for the codes of `opts-script-lang` (`L`, `P` and others). The first digit is the part of this specification. A code is never reused for another meaning.
+Anima codes start with `A`, so they cannot be mistaken for the codes of `opts-script-lang` (`L`, `P` and others). The first digit is the part of this specification; `0` stands for text that cannot be read at all (part 1, section 1.13). A code is never reused for another meaning.

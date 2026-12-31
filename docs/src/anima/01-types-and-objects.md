@@ -424,7 +424,22 @@ constant    = "-"? literal | path
 
 `ask`, `wait`, `all` and `first` follow in part 4; instances and places in part 2.
 
-## 1.13 Conformance tests
+## 1.13 Reading errors
+
+| Code | Meaning |
+| :--- | :--- |
+| `A001` | a character that Anima does not know, or an unknown escape in a text |
+| `A002` | a text that is not closed on its line, or a `{` in it without `}` |
+| `A003` | a number that is not written correctly or does not fit its type |
+| `A004` | something specific was expected, such as `}` or a name |
+| `A005` | a value was expected |
+| `A006` | a new line was expected: two statements on one line |
+| `A007` | nested deeper than 64 levels |
+| `A008` | a word behind a number that is no unit |
+
+After an error, reading goes on at the next line or element, so that one mistake does not hide the others and does not cause a row of further messages.
+
+## 1.14 Conformance tests
 
 One test is one `.anima` file. The expected errors stand as comments in the line they belong to, and the first line names the rule:
 
@@ -437,7 +452,7 @@ struct Timer {
 
 A compiler passes when it reports exactly the named errors in exactly these lines, and none elsewhere. Tests that must run use `test` blocks (part 3). Both compilers use the same files ([ISS-253](../../planning/issues/tasks/ISS-253-research-one-definition-of-the-language.md)).
 
-## 1.14 Open
+## 1.15 Open
 
 | # | Question | Tendency |
 | :--- | :--- | :--- |

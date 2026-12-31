@@ -1,0 +1,30 @@
+---
+id: ISS-262
+type: task
+title: "Anima parser: statements and expressions"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0209
+epic: ISS-252
+blocked_by: [ISS-261]
+relates_to: [ISS-255]
+commits: []
+labels: []
+created: 2026-12-31
+updated: 2026-12-31
+---
+
+# ISS-262: Anima parser: statements and expressions
+
+## Description
+
+Statements, expressions and patterns of [specification part 1](../../../src/anima/01-types-and-objects.md), sections 1.5, 1.6 and 1.12, with the order of operators.
+
+## Done when
+
+- [ ] Every complete example of part 1 parses.
+- [ ] `A005`, `A007`, `A143` and `A146` have conformance files.
+- [ ] Prefixes and random deletions of the examples never cause a panic or an endless loop.
+- [ ] `opts-anima` passes Clippy, the structure limits and the documentation check; `scripts/local_ci.py --changed --strict` exits 0.

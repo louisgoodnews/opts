@@ -584,6 +584,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [~] 🟡 **ISS-256: Anima specification, part 2: instances (M-0208)** — first draft 2026-12-31, reviewed by a second reader the same day (findings worked in); its open points need decisions · [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md)
 - [~] 🟡 **ISS-257: Anima specification, part 3: world (M-0208)** — first draft 2026-12-31, needs a second reader and decisions on its open points · [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md)
 - [~] 🟡 **ISS-258: Anima specification, part 4: time and rules (M-0208)** — first draft 2026-12-31, reviewed by a second reader the same day (findings worked in); its open points need decisions · [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md)
+- [~] 🟡 **ISS-260: Anima lexer (M-0209)** — in work since 2026-12-31 on `agent/anima-parser` · [ISS-260](issues/tasks/ISS-260-anima-lexer.md), [M-0209](../src/roadmap/phase-23/M-0209.md)
+- [ ] 🟡 **ISS-261: Anima parser: declarations and types (M-0209)** — waits for ISS-260 · [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md), [M-0209](../src/roadmap/phase-23/M-0209.md)
+- [ ] 🟡 **ISS-262: Anima parser: statements and expressions (M-0209)** — waits for ISS-261 · [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md), [M-0209](../src/roadmap/phase-23/M-0209.md)
+- [ ] 🟡 **ISS-263: Anima type checker without ownership (M-0209)** — waits for ISS-262 · [ISS-263](issues/tasks/ISS-263-anima-type-checker.md), [M-0209](../src/roadmap/phase-23/M-0209.md)
 - [x] 🟡 **ISS-254: local_ci prints lines of two parallel modules into one line (M-0052)** — fixed 2026-12-31 in `803a6204` with a test that fails without the fix · [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md)
 - [x] 🟠 **ISS-259: The Windows check fails because NativePackError is too large (M-0207)** — fixed 2026-12-31 in `384821bd` with a test that fails without the fix · [ISS-259](issues/bugs/ISS-259-native-pack-error-too-large-on-windows.md)
 
