@@ -2,9 +2,9 @@
 
 # Issues
 
-236 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+240 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (52)
+## Backlog (55)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -46,6 +46,9 @@
 - [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · medium
 - [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · medium · M-0182
 - [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) Research: one definition of the content language for both compilers · task · medium · M-0208 · research
+- [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md) Anima parser: declarations and types · task · medium · M-0209 · blocked by ISS-260
+- [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md) Anima parser: statements and expressions · task · medium · M-0209 · blocked by ISS-261
+- [ISS-263](issues/tasks/ISS-263-anima-type-checker.md) Anima type checker without ownership · task · medium · M-0209 · blocked by ISS-262
 - [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
 - [ISS-050](issues/gaps/ISS-050-virtual-reality.md) Virtual reality has no decision · gap · low · deferred
@@ -63,7 +66,7 @@
 
 _None._
 
-## In Progress (103)
+## In Progress (104)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -116,6 +119,7 @@ _None._
 - [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md) Anima specification, part 2: instances · task · medium · M-0208 · docs
 - [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md) Anima specification, part 3: world · task · medium · M-0208 · docs
 - [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md) Anima specification, part 4: time and rules · task · medium · M-0208 · docs
+- [ISS-260](issues/tasks/ISS-260-anima-lexer.md) Anima lexer · task · medium · M-0209
 - [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) M-0124 marked complete with an open item · task · low · M-0124
 - [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · low · M-0123
 - [ISS-048](issues/gaps/ISS-048-challenges-and-scoring.md) Challenges and scoring have no plan · gap · low · M-0172

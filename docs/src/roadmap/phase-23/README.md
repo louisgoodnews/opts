@@ -16,6 +16,7 @@ VBL is an original declarative syntax inspired by Modelica, Faust, and BeamNG. I
 4. **[M-0206](M-0206.md)** — `opts-spatial-zones` vehicle-local `ZoneKind` (`cab`, `saloon`, `bellows`) and exterior tunnel/bridge event bridge.
 5. **[M-0207](M-0207.md)** — Native content pack & VBL scripting strategy (owner decisions `D-P23-1`–`D-P23-4`).
 6. **[M-0208](M-0208.md)** — Anima, the OPTS content language: design and proof ([ADR-0061](../../adr/0061-anima-language.md), accepted 2026-12-31).
+7. **[M-0209](M-0209.md)** — Anima front end: parser and type checker for part 1 of the specification.
 
 ## Milestones
 
@@ -27,3 +28,4 @@ VBL is an original declarative syntax inspired by Modelica, Faust, and BeamNG. I
 | [M-0206](M-0206.md) | Vehicle-local spatial zones (`opts-spatial-zones`) | 🟡 Medium | [M-0115](../phase-11/M-0115.md) |
 | [M-0207](M-0207.md) | Native content pack & VBL scripting strategy | 🟡 Medium | [M-0202](../phase-22/M-0202.md), [M-0203](M-0203.md)–[M-0206](M-0206.md) |
 | [M-0208](M-0208.md) | Anima, the OPTS content language (design) | 🟡 Medium | [M-0202](../phase-22/M-0202.md), [M-0207](M-0207.md) |
+| [M-0209](M-0209.md) | Anima front end: parser and type checker | 🟡 Medium | [M-0208](M-0208.md) |

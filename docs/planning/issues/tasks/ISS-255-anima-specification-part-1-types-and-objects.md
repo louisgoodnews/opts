@@ -28,4 +28,4 @@ types, `struct`, `trait`, `impl`, functions and ownership. The first draft exist
 - [ ] Every rule that a compiler checks has an error code, and the grammar covers every form in the text.
 - [ ] Every example of [ADR-0061](../../../src/adr/0061-anima-language.md) on this subject is correct Anima under the rules, or the ADR is changed.
 - [ ] Every need that comes from OMSI behaviour names its source in the docs (ADR-0002).
-- [ ] A separate reader has looked for contradictions, and the points in section 1.14 are decided.
+- [ ] A separate reader has looked for contradictions, and the points in section 1.15 are decided.
