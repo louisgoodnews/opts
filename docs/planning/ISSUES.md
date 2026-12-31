@@ -2,7 +2,7 @@
 
 # Issues
 
-230 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+231 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
 ## Backlog (55)
 
@@ -66,7 +66,7 @@
 
 _None._
 
-## In Progress (99)
+## In Progress (100)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -105,6 +105,7 @@ _None._
 - [ISS-191](issues/tasks/ISS-191-perf-replay-format.md) Replay format for saved sessions and traffic runs · task · high · M-0184
 - [ISS-232](issues/tasks/ISS-232-gate-change-based-selection.md) Gate: run only what the change touches, with targeted tests · task · high
 - [ISS-235](issues/tasks/ISS-235-gate-commit-tier.md) Gate: commit tier without tests, run before each commit · task · high
+- [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · medium · M-0052
 - [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story · medium
 - [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · medium · M-0176
 - [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug · medium

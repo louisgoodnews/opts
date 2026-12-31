@@ -23,6 +23,7 @@ from prflow.lock import build_lock
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 _console_open = True
+_console_guard = threading.Lock()
 
 
 class Module:
@@ -69,13 +70,15 @@ class Context:
 
 
 def echo(line: str, prefix: str = "") -> None:
-    """Prints a line to the console. A closed or failing console only stops the echo: the logs keep
+    """Prints a line to the console, whole: `print` writes the text and the line end separately, and the other
+    strand could write in between (ISS-254). A closed or failing console only stops the echo: the logs keep
     every line and the run goes on (ISS-229)."""
     global _console_open
     if not _console_open:
         return
     try:
-        print(f"{prefix}{line}", flush=True)
+        with _console_guard:
+            print(f"{prefix}{line}", flush=True)
     except (OSError, ValueError):
         _console_open = False
 

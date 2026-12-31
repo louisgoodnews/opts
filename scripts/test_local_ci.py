@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -20,6 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "ci"))
 import changed  # noqa: E402
 import crosstools  # noqa: E402
 import evidence  # noqa: E402
+import runner  # noqa: E402
 import selection  # noqa: E402
 
 MODULE = """# desc: fake
@@ -426,6 +428,37 @@ class Strands(Fixture):
         code, out = self.run_ci("--serial")
         self.assertEqual(code, 0, out)
         self.assertIn("overlap False", out)  # the build module ran first, as listed
+
+
+class Console(unittest.TestCase):
+    """`runner.echo` is called by both strands at once (ISS-254)."""
+
+    class SlowStream:
+        """Gives the other thread its turn between two writes."""
+
+        def __init__(self):
+            self.text = ""
+
+        def write(self, part):
+            self.text += part
+            time.sleep(0.002)
+
+        def flush(self):
+            pass
+
+    def test_lines_of_two_strands_do_not_run_into_each_other(self):
+        stream, before = self.SlowStream(), sys.stdout
+        strands = [threading.Thread(target=lambda n=name: [runner.echo("x", f"{n} | ") for _ in range(20)])
+                   for name in ("10-a", "65-o")]
+        sys.stdout = stream
+        try:
+            for strand in strands:
+                strand.start()
+            for strand in strands:
+                strand.join()
+        finally:
+            sys.stdout = before
+        self.assertEqual(sorted(stream.text.splitlines()), ["10-a | x"] * 20 + ["65-o | x"] * 20)
 
 
 if __name__ == "__main__":
