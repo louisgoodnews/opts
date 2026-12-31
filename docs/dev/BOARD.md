@@ -326,7 +326,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 #### M-0024 — OMSI Map Tile Grid & Chunk Streaming (`opts-game`, `opts-bevy`)
 - [~] 🔴 **Implement TileGridManager and coordinate tracking** (M-0024, code) — paging by radius exists in `opts-game` (`stream_world_tiles`); the `opts-bevy` module does not.
 - [x] 🔴 **Implement tile async streaming and entity grouping** (M-0024, code) — delivered: tile parses run on `AsyncComputeTaskPool` through `TileParseCoordinator` (prefetch in `35d79b84`); each tile is one `TileRoot` entity with its children under it, and unloading despawns that root (`crates/opts-world-load/src/reload.rs`). Tests: `tests/tile_loading_tests/budget.rs` (a tile unloaded while it builds leaves nothing behind) and `opts-spatial-zones/tests/registry.rs` (load/unload keeps the entity count stable). The milestone's planned names (`TileChunk`, `map_stream.rs`, `TileGridManager`) were not used; memory release on eviction (asset cleanup) is not checked and needs its own item.
-- [~] 🟡 **Implement chunk eviction and resource despawning** (M-0024, code) — eviction with hysteresis exists in `opts-game`.
+- [~] 🟡 **Implement chunk eviction and resource despawning** (M-0024, code) — eviction with hysteresis exists in `opts-game`; tests verified passing on `master` 2026-12-31 (`opts-tile-loading` 14/14, `opts-spatial-zones --test registry` 6/6).
 
 #### M-0025 — Terrain Heightmap & Water Mesh Generation (`opts-core`, `opts-bevy`)
 - [x] 🟡 **Implement terrain elevation mesh tessellation** (M-0025, code) — `build_terrain_mesh` in `opts-bevy/src/terrain.rs` (verified by M-0037).
