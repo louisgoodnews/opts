@@ -98,6 +98,8 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.mouse_driving` | Drive with the mouse | on / off | `true` | at once | available | The mouse wheel press switches mouse driving: the cursor's height is throttle (upper half) and brake (lower half), its width is the steering. A right click frees the mouse until the next right click. Applies at once. |
 | `controls.drive.parking_brake` | Parking brake | input binding | `Period` | at once | available | Applies or releases the parking brake. |
 | `controls.drive.refuel` | Refuel | input binding | `F12` | at once | available | Fills the fuel tank or battery of the vehicle. |
+| `controls.drive.tempomat` | Cruise control | input binding | `K` | at once | available | Bus: holds the current speed from 20 km/h (K by default). |
+| `controls.drive.lane_assist` | Lane assist | input binding | `I` | at once | available | Bus: toggles the hint-only lane-keeping assistant (I by default). |
 | `controls.drive.rail_forward` | Rail: forward | input binding | `W` | at once | available | Rail vehicles: drive forward (the cab's direction switch; a tram's reverse-drive switch off). |
 | `controls.drive.rail_reverse` | Rail: reverse | input binding | `S` | at once | available | Rail vehicles: drive backwards (a standing tram only). |
 | `controls.drive.rail_lever_up` | Rail: power lever up | input binding | `Q` | at once | available | Rail vehicles: moves the power lever towards traction while held; it stays where it is left. |
@@ -115,14 +117,14 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.map.minimap_zoom_out` | Mini map: zoom out | input binding | `Minus` | at once | available | One zoom step further away (the numpad - always zooms out). |
 | `controls.map.full_map` | Full-size map | input binding | `F6` | at once | available | Opens and closes the full-size map. |
 | `controls.camera.door_camera` | Door camera: next door | input binding | `F4` | at once | available | Cycles the door camera through the doors. |
-| `controls.ui.help` | Help | input binding | `F1` | at once | available | Opens the help. |
 | `controls.pad.throttle` | Throttle on a gamepad or wheel | text | `RightZ` | at once | available | The axis of the throttle pedal, for example RightZ. A minus in front inverts it; an empty value unbinds it. Applies at once. |
-| `controls.ui.theme` | Switch light and dark theme | input binding | `F2` | at once | available | Switches between the dark and the light theme. |
 | `controls.pad.brake` | Brake on a gamepad or wheel | text | `LeftZ` | at once | available | The axis of the service brake pedal, for example LeftZ. A minus in front inverts it; an empty value unbinds it. Applies at once. |
-| `controls.ui.quick_save` | Quick save | input binding | `F5` | at once | available | Saves the quick slot. |
+| `controls.ui.help` | Help | input binding | `F1` | at once | available | Opens the help. |
 | `controls.pad.steering` | Steering on a gamepad or wheel | text | `LeftStickX` | at once | available | The axis of the steering wheel, for example LeftStickX. A minus in front inverts it; an empty value unbinds it. Applies at once. |
-| `controls.ui.quick_load` | Quick load | input binding | `F9` | at once | available | Loads the quick slot. |
+| `controls.ui.theme` | Switch light and dark theme | input binding | `F2` | at once | available | Switches between the dark and the light theme. |
 | `controls.pad.parking_brake` | Parking brake on a gamepad | text | `West` | at once | available | The button that switches the parking brake, for example West. An empty value unbinds it. Applies at once. |
+| `controls.ui.quick_save` | Quick save | input binding | `F5` | at once | available | Saves the quick slot. |
+| `controls.ui.quick_load` | Quick load | input binding | `F9` | at once | available | Loads the quick slot. |
 | `controls.ui.switch_vehicle` | Next vehicle | input binding | `F8` | at once | available | Switches to the next vehicle of the session. |
 | `controls.ui.switch_vehicle_prev` | Previous vehicle | input binding | `Shift+F8` | at once | available | Switches to the previous vehicle of the session. |
 | `controls.ui.developer_panel` | Developer panel | input binding | `F10` | at once | available | Shows or hides the developer panel. |
