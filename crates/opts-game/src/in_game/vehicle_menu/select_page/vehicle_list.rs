@@ -8,7 +8,7 @@ pub(super) fn vehicle_column(
     menu: &VehicleMenu,
     cat: &GameCatalogue,
 ) {
-    let c1 = column(row, 30.0);
+    let c1 = fitting_column(row, 240.0, 30.0);
     row.commands().entity(c1).with_children(|c| {
         let shown: Vec<usize> = cat
             .vehicles
@@ -59,7 +59,7 @@ pub(super) fn vehicle_column(
             for i in shown {
                 let v = &cat.vehicles[i];
                 let selected = menu.vehicle == Some(i);
-                button(list, &v.full_name, selected, Action::PickVehicle(i));
+                name_button(list, &v.full_name, selected, Action::PickVehicle(i));
             }
         });
     });

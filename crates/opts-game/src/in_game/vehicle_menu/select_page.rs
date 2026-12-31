@@ -5,7 +5,9 @@ use opts_gui::prelude::*;
 
 use crate::new_game_screen::types::{GameCatalogue, VehicleItem};
 
-use super::build::{button, column, label, scroll_list};
+use super::build::{
+    button, column, fitting_column, growing_column, label, name_button, scroll_list,
+};
 use super::entries::matches_search;
 use super::{Action, MenuRoot, VehicleMenu};
 
@@ -13,6 +15,9 @@ mod entry_column;
 mod vehicle_list;
 use entry_column::entry_column;
 use vehicle_list::{detail_column, vehicle_column};
+
+#[cfg(test)]
+mod tests;
 
 /// The *Vehicle* and *Formation* tabs next to the title.
 fn tab_row(p: &mut ChildSpawnerCommands) {
@@ -79,7 +84,7 @@ pub(super) fn build_select(
         .with_children(|row| {
             vehicle_column(row, menu, cat);
             // Column 2: description, repaints, configuration.
-            let c2 = column(row, 40.0);
+            let c2 = growing_column(row, 40.0);
             row.commands().entity(c2).with_children(|c| {
                 if let Some(v) = veh {
                     detail_column(c, menu, v);

@@ -24,14 +24,32 @@ pub(super) fn button(
     selected: bool,
     action: Action,
 ) -> Entity {
-    let builder = if selected {
+    let e = button_builder(text, selected).spawn_child(p);
+    p.commands().entity(e).insert(action);
+    e
+}
+
+/// A row of a name list: like [`button`], but a name wider than the row breaks inside the word
+/// (the list is as wide as its longest name only up to its maximum), so it is never cut off.
+pub(super) fn name_button(
+    p: &mut ChildSpawnerCommands,
+    text: &str,
+    selected: bool,
+    action: Action,
+) -> Entity {
+    let e = button_builder(text, selected)
+        .wrap_anywhere()
+        .spawn_child(p);
+    p.commands().entity(e).insert(action);
+    e
+}
+
+fn button_builder(text: &str, selected: bool) -> ButtonBuilder {
+    if selected {
         ButtonBuilder::filled(text)
     } else {
         ButtonBuilder::tonal(text)
-    };
-    let e = builder.spawn_child(p);
-    p.commands().entity(e).insert(action);
-    e
+    }
 }
 
 pub(super) fn scroll_list(
@@ -46,6 +64,8 @@ pub(super) fn scroll_list(
             flex_direction: FlexDirection::Column,
             row_gap: Val::Px(4.0),
             width: Val::Percent(100.0),
+            // Rows take the list's width, so a long name wraps inside the list.
+            align_items: AlignItems::Stretch,
             height,
             flex_grow: 1.0,
             min_height: Val::Px(0.0),
@@ -57,18 +77,6 @@ pub(super) fn scroll_list(
         ListScroll(which),
     ))
     .with_children(fill);
-}
-
-pub(super) fn column(p: &mut ChildSpawnerCommands, width_percent: f32) -> Entity {
-    p.spawn(Node {
-        flex_direction: FlexDirection::Column,
-        row_gap: Val::Px(8.0),
-        width: Val::Percent(width_percent),
-        height: Val::Percent(100.0),
-        min_height: Val::Px(0.0),
-        ..default()
-    })
-    .id()
 }
 
 pub(super) fn build_main(
@@ -134,6 +142,9 @@ pub(super) fn build_main(
     });
 }
 pub(super) use super::select_page::build_select;
+
+mod columns;
+pub(super) use columns::{column, fitting_column, growing_column};
 
 mod config;
 pub(super) use config::{build_config, respawn_marker};

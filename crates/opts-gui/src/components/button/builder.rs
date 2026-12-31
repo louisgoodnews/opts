@@ -30,9 +30,19 @@ pub struct ButtonBuilder {
     pub on_click: Option<ButtonClickHandler>,
     /// Message key of the label: the text follows the active locale.
     pub label_key: Option<&'static str>,
+    /// Breaks the label between any two characters when a word is wider than the button.
+    pub wrap_anywhere: bool,
 }
 
 impl ButtonBuilder {
+    /// Lets the label break inside a word that is wider than the button, so a very long name
+    /// wraps instead of running out of its row.
+    #[must_use]
+    pub fn wrap_anywhere(mut self) -> Self {
+        self.wrap_anywhere = true;
+        self
+    }
+
     /// Creates a new filled button builder.
     pub fn filled(label: impl Into<String>) -> Self {
         Self {
@@ -42,6 +52,7 @@ impl ButtonBuilder {
             is_disabled: false,
             on_click: None,
             label_key: None,
+            wrap_anywhere: false,
         }
     }
 
@@ -54,6 +65,7 @@ impl ButtonBuilder {
             is_disabled: false,
             on_click: None,
             label_key: None,
+            wrap_anywhere: false,
         }
     }
 
@@ -66,6 +78,7 @@ impl ButtonBuilder {
             is_disabled: false,
             on_click: None,
             label_key: None,
+            wrap_anywhere: false,
         }
     }
 
@@ -78,6 +91,7 @@ impl ButtonBuilder {
             is_disabled: false,
             on_click: None,
             label_key: None,
+            wrap_anywhere: false,
         }
     }
 
@@ -90,6 +104,7 @@ impl ButtonBuilder {
             is_disabled: false,
             on_click: None,
             label_key: None,
+            wrap_anywhere: false,
         }
     }
 
@@ -102,6 +117,7 @@ impl ButtonBuilder {
             is_disabled: false,
             on_click: None,
             label_key: None,
+            wrap_anywhere: false,
         }
     }
 

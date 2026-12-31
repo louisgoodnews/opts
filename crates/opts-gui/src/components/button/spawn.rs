@@ -55,6 +55,7 @@ impl ButtonBuilder {
         if !self.label.is_empty() {
             let label_text = self.label;
             let key = self.label_key;
+            let wrap_anywhere = self.wrap_anywhere;
             commands.entity(button_entity).with_children(|parent| {
                 let mut label = parent.spawn((
                     (
@@ -68,6 +69,12 @@ impl ButtonBuilder {
                     TypeStyleToken(TypeScale::BodyMedium),
                     ForegroundRole(fg_role),
                 ));
+                if wrap_anywhere {
+                    label.insert(TextLayout::new(
+                        Justify::default(),
+                        LineBreak::WordOrCharacter,
+                    ));
+                }
                 if let Some(key) = key {
                     label.insert(L10nKey(key));
                 }
@@ -87,6 +94,7 @@ impl ButtonBuilder {
         let is_disabled = self.is_disabled;
         let on_click = self.on_click;
         let label_key = self.label_key;
+        let wrap_anywhere = self.wrap_anywhere;
 
         let mut entity_commands = parent.spawn((
             (Button, style),
@@ -136,6 +144,12 @@ impl ButtonBuilder {
                     TypeStyleToken(TypeScale::BodyMedium),
                     ForegroundRole(fg_role),
                 ));
+                if wrap_anywhere {
+                    label.insert(TextLayout::new(
+                        Justify::default(),
+                        LineBreak::WordOrCharacter,
+                    ));
+                }
                 if let Some(key) = label_key {
                     label.insert(L10nKey(key));
                 }
