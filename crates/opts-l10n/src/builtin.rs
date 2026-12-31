@@ -135,6 +135,9 @@ pub fn meta_of(code: &str) -> Option<PackMeta> {
 pub const CODES: &[&str] = &["en", "de"];
 
 #[cfg(test)]
+mod keys_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
