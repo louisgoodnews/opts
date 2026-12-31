@@ -46,7 +46,7 @@ pub(crate) fn spawn_trailer_chain(
     stores: crate::stores::SegmentStores<'_>,
     root: Entity,
     (bus_dir, tractor): (&Path, &BusManifest),
-) -> (CabCameras, CabCameras) {
+) -> (CabCameras, CabCameras, f32) {
     let (meshes, materials, images, mut glass_materials) = stores;
     let formation: Vec<FormationCar> = std::mem::take(&mut job.formation_cars);
     let rail = super::super::is_rail(tractor);
@@ -76,7 +76,7 @@ pub(crate) fn spawn_trailer_chain(
         }
     }
     finish::finish_chain(commands, root, tractor, rail, &mut st);
-    (st.cams, st.driver_cams)
+    (st.cams, st.driver_cams, st.length_m)
 }
 
 /// Mass the simulation assumes for a head unit that states none (kg).

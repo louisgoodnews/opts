@@ -9,11 +9,12 @@ use crate::in_game::types::{InGameCamera, InGameEntity};
 
 /// Spawns the 3D tracking camera with a [`VehicleCameraRig`] sized from the loaded vehicle.
 pub fn spawn_camera_rig(commands: &mut Commands, setup: &CameraSetup) {
-    // The external view starts far enough back to see the whole vehicle (about its length plus
-    // a margin), and the reset key returns to that distance.
+    // The external view starts far enough back to see the whole consist (its length plus a
+    // margin, see `opts_world_load` `consist_chase`), and the reset key returns to that distance.
+    // The upper end is the player's own zoom limit, so the start distance is always reachable.
     let zoom = setup.chase_distance.clamp(
         opts_bevy::camera::mode::vehicle_views::EXTERNAL_DEFAULT_ZOOM_M,
-        40.0,
+        opts_bevy::camera::mode::vehicle_views::EXTERNAL_ZOOM_RANGE.1,
     );
     commands.queue(move |world: &mut World| {
         if let Some(mut state) = world.get_resource_mut::<opts_bevy::CameraState>() {

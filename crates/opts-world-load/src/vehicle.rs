@@ -109,7 +109,7 @@ pub fn load_player_vehicle(
         return Err("no vehicle meshes could be loaded".into());
     }
 
-    let cockpit_offset = assemble_vehicle(
+    let (cockpit_offset, trailers_length_m) = assemble_vehicle(
         (job, commands),
         (meshes, materials, images, bindposes, glass),
         root,
@@ -122,7 +122,7 @@ pub fn load_player_vehicle(
         &manifest,
         (min, max),
         (bevy_pos, root_tf.rotation),
-        cockpit_offset,
+        (cockpit_offset, trailers_length_m),
     );
     let vehicle_name = vehicle_display_name(&manifest, &bus_path);
     record_vehicle(
@@ -149,6 +149,11 @@ pub(super) use humans::{load_driver_human, load_human_parts};
 
 mod scripts;
 use scripts::{attach_scripts, load_key_bindings, script_seed};
+
+mod consist_chase;
+
+#[cfg(test)]
+mod consist_chase_tests;
 
 #[cfg(test)]
 mod bone_tests;

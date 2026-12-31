@@ -23,6 +23,7 @@ pub(super) fn new_state(root: Entity, tractor: &BusManifest) -> ChainState {
         axle_base: tractor.axles.len(),
         powered_kg: head_kg,
         total_kg: head_kg,
+        length_m: 0.0,
     }
 }
 

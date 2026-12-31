@@ -11,7 +11,7 @@ Code: `crates/opts-bevy/src/camera/`. Session wiring: `crates/opts-game/src/in_g
 | 0 | previous | the last active mode | — | ✅ |
 | 1 | Ego | player human, head anchor | one; mouse look relative to the head (yaw ±120°, pitch ±80°) | ✅ available when a human is loaded; WARN on first press otherwise |
 | 2 | Cockpit | user vehicle | `[add_camera_driver]` list, default `[set_camera_std]`; wheel cycles, wraps; right-drag looks | ✅ |
-| 3 | External | user vehicle | left-drag orbit, middle-drag pan (`zoom × 0.005` m/px, moves the orbit centre), wheel zoom 0.5–50 m; centre = `[set_camera_outside_center]` | ✅ (vehicle target only; human target with 1) |
+| 3 | External | user vehicle | left-drag orbit, middle-drag pan (`zoom × 0.005` m/px, moves the orbit centre), wheel zoom 0.5–50 m; start distance 1.3 × the length of the whole consist (ISS-306); centre = `[set_camera_outside_center]` | ✅ (vehicle target only; human target with 1) |
 | 4 | Passenger | user vehicle | `[add_camera_pax]`; wheel cycles, wraps; right-drag looks | ✅ for single vehicles; articulated segment flattening waits for trailer spawning |
 | 5 | Free roam | none | one | ✅ |
 
@@ -35,11 +35,15 @@ Code: `crates/opts-bevy/src/camera/`. Session wiring: `crates/opts-game/src/in_g
 
 ## Reset (Shift+Space)
 
-Fires on the key edge in every mode, never changes the mode or `previous_mode`, and always logs at `DEBUG`. Per-mode defaults: 5 as above; 3 yaw 0, pitch −15°, zoom 14 m, pan 0; 2/4 sub-camera index 0 (or `[set_camera_std]`).
+Fires on the key edge in every mode, never changes the mode or `previous_mode`, and always logs at `DEBUG`. Per-mode defaults: 5 as above; 3 yaw 0, pitch −15°, zoom back to the start distance (1.3 × the length of the whole consist, 14 m without a vehicle), pan 0; 2/4 sub-camera index 0 (or `[set_camera_std]`).
 
 ## Design decisions (confirm before 1–4)
 
 1. **3 wheel:** zoom when one target exists, cycle when vehicle and human both exist (context-sensitive, as recommended).
+
+### External start distance (ISS-306)
+
+The external view starts at `1.3 × (head length + the length of every unit behind it)`, from the `[boundingbox]` of each unit (y is longitudinal). A solo bus gets the distance it has always had. The start is limited to the player's own zoom range (up to 50 m), so the start is always reachable with the wheel. The collision and occlusion rule of the external camera (the orbit stays outside every segment within 25 m) is unchanged.
 2. **3 pan:** translate the *orbit centre* (`pan_offset`), so later orbits revolve around the panned point. Pan rate = `zoom × 0.005` m/px. Middle mouse is not bound anywhere else.
 3. **2/4 wrap** at the ends; 3's target list does not.
 4. **5 reset position:** the pose at the most recent entry into 5.

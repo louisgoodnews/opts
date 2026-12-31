@@ -8,6 +8,7 @@ use opts_bevy::{PlayerVehicle, VehicleController};
 use opts_core::formats::vehicles::BusManifest;
 use opts_model::ModelConfigRecord;
 
+use super::consist_chase::consist_chase_distance;
 use super::{commands_mass, first_ai_list_vehicle, CameraSetup, InGameEntity, WorldLoadJob};
 
 /// Reads the vehicle's `.bus` and its model config: the file the session names (or the first
@@ -124,12 +125,12 @@ pub(super) fn set_camera(
     manifest: &BusManifest,
     (min, max): (Vec3, Vec3),
     (bevy_pos, rotation): (Vec3, Quat),
-    cockpit_offset: Vec3,
+    (cockpit_offset, trailers_length_m): (Vec3, f32),
 ) -> CameraSetup {
     tracing::debug!(min = ?min, max = ?max, "vehicle bounding box (Bevy space)");
     let length = (max.z - min.z).abs().max(1.0);
     let height = (max.y - min.y).abs().max(1.0);
-    let chase_distance = length * 1.3;
+    let chase_distance = consist_chase_distance(length, trailers_length_m);
     let chase_height = height * 1.6;
     job.camera_std_index = manifest.std_camera_index.unwrap_or(0);
     let camera = CameraSetup {

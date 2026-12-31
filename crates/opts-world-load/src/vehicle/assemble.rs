@@ -27,7 +27,8 @@ pub(super) fn set_vehicle_dirs(
         .collect();
 }
 
-/// Components, scripts, trailers and driver of the vehicle; returns the driver's eye point.
+/// Components, scripts, trailers and driver of the vehicle; returns the driver's eye point and the
+/// length (m) of the units behind the head.
 pub(super) fn assemble_vehicle(
     (job, commands): (&mut WorldLoadJob, &mut Commands),
     (meshes, materials, images, bindposes, glass): crate::stores::VehicleStores<'_>,
@@ -38,7 +39,7 @@ pub(super) fn assemble_vehicle(
         bool,
         (Vec3, f32),
     ),
-) -> Vec3 {
+) -> (Vec3, f32) {
     insert_vehicle_components(
         commands,
         root,
@@ -49,7 +50,7 @@ pub(super) fn assemble_vehicle(
     );
     let seed = script_seed(job.install.root(), bus_path, session_id);
     attach_vehicle_parts(job, commands, root, (manifest, bus_dir), (seed, activate));
-    attach_trailers(
+    let trailers_length_m = attach_trailers(
         job,
         commands,
         (&mut *meshes, &mut *materials, &mut *images, glass),
@@ -63,5 +64,5 @@ pub(super) fn assemble_vehicle(
         root,
         (bus_dir, manifest, cockpit_offset),
     );
-    cockpit_offset
+    (cockpit_offset, trailers_length_m)
 }
