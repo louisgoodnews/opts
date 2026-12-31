@@ -583,7 +583,7 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [~] 🟡 **ISS-255: Anima specification, part 1: types and objects (M-0208)** — reviewed by a second reader 2026-12-31 (25 findings, worked in); its open points need decisions · [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md)
 - [~] 🟡 **ISS-256: Anima specification, part 2: instances (M-0208)** — first draft 2026-12-31, needs a second reader and decisions on its open points · [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md)
 - [ ] 🟡 **ISS-257: Anima specification, part 3: world (M-0208)** — waits for ISS-255 · [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md)
-- [~] 🟡 **ISS-258: Anima specification, part 4: time and rules (M-0208)** — waiting and `Async` drafted 2026-12-31; results, handshakes, rules and speech open · [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md)
+- [~] 🟡 **ISS-258: Anima specification, part 4: time and rules (M-0208)** — first draft 2026-12-31, needs a second reader and decisions on its open points · [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md)
 - [x] 🟡 **ISS-254: local_ci prints lines of two parallel modules into one line (M-0052)** — fixed 2026-12-31 in `803a6204` with a test that fails without the fix · [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md)
 - [x] 🟠 **ISS-259: The Windows check fails because NativePackError is too large (M-0207)** — fixed 2026-12-31 in `384821bd` with a test that fails without the fix · [ISS-259](issues/bugs/ISS-259-native-pack-error-too-large-on-windows.md)
 

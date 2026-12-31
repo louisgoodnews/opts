@@ -239,14 +239,14 @@ sequence depart(bus: Bus) {
 }
 
 // Rules: data with a priority, not code spread over many places.
-rules RightOfWay for Junction {
-    rule signal    priority 30 when junction.has_signal { follow(junction.signal) }
-    rule sign      priority 20 when approach.has_sign   { follow(approach.sign) }
-    rule from_right priority 10 when always             { yield_to(approach.right) }
+rules RightOfWay(junction: Junction, approach: Approach) -> Decision {
+    rule signal    priority 30 when junction.has_signal() { Follow(junction.signal) }
+    rule sign      priority 20 when approach.has_sign()   { Follow(approach.sign) }
+    rule from_right priority 10 when always               { YieldTo(approach.right) }
 }
 
 // Speech: situation, frequency, variety. Texts are keys, so they can be translated.
-speech WaitingPassenger {
+speech WaitingPassenger(person: Person, bus: Bus) {
     when bus.delay > 5 min, at most once per 4 min, chance 30 % { say one_of(late_1, late_2) }
     when weather.rain > 0.5, at most once per 10 min            { say one_of(rain_1) }
 }
@@ -256,7 +256,7 @@ build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 
 ```
 
 - **State machines** with exhaustive `switch` cover everything with clear states: ticket printers, signal programs, a person who waits, boards and sits.
-- **Connections** link parts that exchange air, current or heat (`connect compressor.out -> tank_1.in`). A library solver with fixed steps computes them. Anima has no general equation solver.
+- **Connections** link parts that exchange air, current or heat (`connect compressor.outlet -> tank_1.inlet`). A library solver with fixed steps computes them. Anima has no general equation solver.
 - **Shared things have one owner.** There is one weather and one terrain. A script asks the owner through its operations; competing requests are settled by a declared priority.
 - **Permissions.** A function that touches the world says so: `fn storm() uses weather.write`. A pack lists what it uses, and a door script cannot change the weather unnoticed.
 
@@ -336,14 +336,14 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 | Pipe | `passengers.pipe(waiting).pipe(nearest, place: door_2)` | read from left to right instead of inside out |
 | Sequence | `wait 1 s`, `all { }`, `first { }` | steps that last several ticks; only allowed in a `sequence` |
 | Beside | `new Async(self.boot)`, `.execute()`, `.request()` | a sequence that runs while the caller goes on; its result is fetched later |
-| Handshake | `ask signal.green(for: self) within 20 s { ... }` | one side asks, the other **accepts** or **refuses**, and silence becomes the error `Timeout` |
+| Handshake | `ask signal.green(for: Ref(self)) within 20 s { ... }` | one side asks, the other **accepts** or **refuses**, and silence becomes the error `Timeout` |
 | Handover | `give ticket to passenger` | exactly one owner; the giver can no longer use the ticket |
 
 ```text
 // The other side of the handshake.
-impl mut Requests for TrafficLight {
-    on ask green(for vehicle: Vehicle) {
-        if program.can_extend() { accept } else { refuse BusyJunction }
+impl mut PriorityRequests for TrafficLight {
+    on ask green(for vehicle: Ref<Vehicle>) {
+        if self.program.can_extend() { accept } else { refuse BusyJunction }
     }
 }
 ```
