@@ -22,7 +22,7 @@ Tags: **[V]** verified by me in this worktree (file and line given). **[W]** web
 | Q5. Render-and-compare without a GPU | Blender Cycles on CPU is the reliable headless renderer. EEVEE needs GPU or a slow software OpenGL path. Bevy headless on software Vulkan is reported to work, not verified here. nvdiffrast is non-commercial. | Prototype the compare in Blender Cycles CPU and plain Python. |
 | Q6. glTF and Blender constraints | The game has **no glTF loader**. The Khronos validator and the Blender glTF exporter are Apache-2.0. Blender and `bpy` are GPL: call a user-installed binary, never bundle. The native mesh format is undecided. | Decide the mesh format before the first export is written. |
 | Q7. Legal risks of photos and liveries | **Open, and the largest risk.** Whether a model measured from a CC BY-SA photo is an adaptation is not settled. German case law on bus advertising is a warning. Hunyuan's territory exclusion is a licence blocker. | Owner decides the policy in section 7. The prototype uses no photos. |
-| Novel ideas (section 8) | Loop itself is **not** new (BlenderAlchemy, CADCodeVerify, Langer 2021). Candidates N1 to N4 found no prior work in one search each. | Owner picks one for the first experiment. |
+| Novel ideas (section 8) | Loop itself is **not** new (BlenderAlchemy, CADCodeVerify, Langer 2021). N1 to N5 are **untested candidates**: no search was run for them. | Search before claiming novelty; owner picks one for the first experiment. |
 | **Recommended first prototype** | A solo bus outside shell built from **published numbers with their source** (no photos). A parametric Blender Python kit, exported as `.glb`, gated by the Khronos validator. A render-and-compare loop corrects a deliberately wrong start against **OPTS-made orthographic drawings** of the same numbers. | Section 6 has the acceptance test. |
 
 ---
@@ -164,40 +164,40 @@ No photos, no generative models, no learned estimators.
 
 ## 8. Novel solutions
 
-Per idea: what is new, how it works, the search that checked for prior work, the nearest work found, the risk, and the smallest experiment. "No prior work found" means one search found none; a search cannot prove an idea has never been tried.
+Per idea: what is new, how it works, the nearest work known from the searches of section 4, the risk and the smallest experiment. **None of N1 to N5 was searched for on its own**, so none of them is shown to be new.
 
 **N1. Rule catalogue as a verifier question set.** The loop asks the VLM and the render yes/no questions generated from the project's own validation rules, for example "is the door at least 1.8 m?" and "does the axle lie inside the wheelbase?", and the answers steer the correction.
 - New: the questions come from a domain rule catalogue, not from free-form generation.
 - Nearest: CADCodeVerify (ICLR 2025, above) generates its own questions from the prompt.
-- Search: "verification questions rule catalogue vehicle CAD agent" and variants. No prior work found for vehicles.
+- Search: **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - Risk: rule gaps look like passes (R-205 A8 already says so).
 - Experiment: take ten rules from the validator, plant one violation in a bench, and check the question fires and the loop corrects it.
 
 **N2. Joint-named mismatch reports.** When two parts do not fit, the report names the joints on both sides (ISS-266 done-when), and the loop uses that name as a correction target.
 - New: correction targets are named joints of parts, not mesh regions.
 - Nearest: keypoint matching with labelled points (Langer 2021; PACE# 66 labels per 79 models).
-- Search: "part joint mismatch report agent vehicle assembly" and similar. No prior work found for this combination in content tools.
+- Search: **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - Risk: every part needs labels; PACE# shows the labour cost.
 - Experiment: two parts with an intentional 50 mm offset; check the report names both joints and the correction closes the gap.
 
 **N3. Interval fitting for conflicting sources.** The reference sheet keeps contradictory dimensions as a band (for example 11.9 to 12.1 m), and the loop fits inside the band and reports where it had to choose.
 - New: the loop solves for a feasible set, not one value, and the report states the chosen point.
-- Nearest: none found; sources and estimates are already in ISS-265 as text.
-- Search: "conflicting dimension sources band fitting 3D model agent" and variants. No prior work found.
+- Nearest: not searched; ISS-265 records sources and estimates as text.
+- Search: **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - Risk: more numbers to review; a band that is too wide hides errors.
 - Experiment: one bus with two conflicting lengths; the output must sit in the band and name both sources.
 
 **N4. Self-consistent reference.** The loop compares the picture with OPTS's own drawing made from the spec. A failure then means the spec and the picture disagree, not that the mesh is wrong, so the check can run without ever touching a licensed image.
 - New: the reference is generated from the published numbers, so the loop tests the numbers against the picture.
 - Nearest: BlenderAlchemy and SceneCraft use generated targets for the image too, not for checking numbers.
-- Search: "reference drawing generated from specification compare render agent" and variants. No prior work found.
+- Search: **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - Risk: it only tests consistency, so a wrong number that matches a wrong drawing passes.
 - Experiment: plant one wrong number in the spec and check that the mismatch report names that number.
 
 **N5. Human edits as a stored ledger.** Each hand-set number is stored with who set it and why, and every agent rerun reads the ledger first (AT-3 above).
 - New: a provenance ledger for content numbers, rather than a plain diff.
 - Nearest: the repository's own version control and the reference-sheet provenance rule (ISS-265).
-- Search: "human override ledger agent 3D asset regeneration provenance" and variants. No prior work found.
+- Search: **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - Risk: stale overrides after a spec change.
 - Experiment: override one number, change the spec, rerun; the override must survive and be flagged as stale if the spec moved past it.
 
