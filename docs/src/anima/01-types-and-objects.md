@@ -200,7 +200,7 @@ while tank.pressure < 8 bar { compressor.step() }
 - `else` directly before `=>` always begins a case, never the other half of an `if`.
 - `switch` must cover every case (`A152`). `else` covers the rest. For an `enum` of the own pack, `else` gives a hint, because it hides cases that are added later.
 - `for i in 1..3` counts 1, 2, 3. A range with two `int` ends consists of `int` here. A range that runs backwards has no elements.
-- Positions in a list begin at 1. `speeds[i]` gives an `Optional`. For a list of things, `doors[i]` gives an `Optional<Ref<Door>>`, because the list keeps owning the door.
+- Positions in a list begin at 1. `speeds[i]` gives an `Optional`. For a list of things, `self.doors[i]` lends the door: it can be used in `if self.doors[2] is some(door) { ... }`, but not kept, because the list goes on owning it.
 - `for` runs over the list as it was at the start. Changes inside the loop do not disturb it.
 - `break` and `continue` do not exist. A search ends with `return` from a function.
 
@@ -355,11 +355,11 @@ trait Receiver {
 }
 
 let ticket = printer.print(fare: 2.90 EUR)    // the function that creates it hands it to us
-passenger.receive(give ticket)
+self.tray.receive(give ticket)
 log(ticket.number)                            // error A191: the ticket was given away
 ```
 
-- `give ticket to passenger` means the same as `passenger.receive(give ticket)`. It needs a function `receive` with a matching parameter (`A195`).
+- `give ticket to tray` means the same as `tray.receive(give ticket)`. It needs a function `receive` with a matching parameter (`A195`), and `tray` must be an own part. A **foreign** thing, such as a passenger, is asked instead, because it may refuse: `ask passenger.take(item: give ticket)` (part 4, section 4.4).
 - `return` passes a new thing to the caller. Something lent can be returned only as a reference.
 - A part can be given away only if its field is `Optional`; the field is `none` afterwards (`A196`).
 - **References** remember a thing without owning it: `target: Ref<Stop> = Ref(stop)`. The thing may disappear, so using a reference gives an `Optional`: `if self.target is some(stop) { ... }`. A reference is a value.

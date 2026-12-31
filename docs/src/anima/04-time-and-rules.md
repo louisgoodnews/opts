@@ -314,7 +314,7 @@ speech WaitingPassenger(bus: Ref<Bus>) {
     when bus.delay > 5 min, at most once per 4 min, chance 30 % {
         say one_of(late_1, late_2(minutes: bus.delay))
     }
-    when weather.rain > 0.5, at most once per 10 min {
+    when weather.rain(at: self.place) > 0.5, at most once per 10 min {
         say one_of(rain_1, rain_2)
     }
 }

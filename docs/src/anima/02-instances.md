@@ -221,8 +221,8 @@ repaint "City Lights 1520" of "1520" {
 
 Every struct that can be placed has the option `condition: Condition = Good`, with the cases `New`, `Good`, `Worn` and `Neglected`. `condition: Worn` asks the library for typical quirks, such as slower doors. They are ordinary wraps, and `anima explain` shows them.
 
-- The seed comes from the full name of the instance. The same car has the same quirks in every run and on every computer.
-- Cars without a name get their seed from their place in the map or timetable.
+- The seed comes from the full name of the instance alone, not from the drive. The same car has the same quirks in every run and on every computer.
+- Cars without a name get their seed from the map or timetable entry that creates them.
 - Quirks never overwrite what the instance says itself.
 
 ## 2.11 Grammar of this part

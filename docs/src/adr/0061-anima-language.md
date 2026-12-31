@@ -247,7 +247,7 @@ rules RightOfWay(junction: Junction, approach: Approach) -> Decision {
 // Speech: situation, frequency, variety. Texts are keys, so they can be translated.
 speech WaitingPassenger(bus: Ref<Bus>) {
     when bus.delay > 5 min, at most once per 4 min, chance 30 % { say one_of(late_1, late_2) }
-    when weather.rain > 0.5, at most once per 10 min            { say one_of(rain_1) }
+    when weather.rain(at: self.place) > 0.5, at most once per 10 min { say one_of(rain_1) }
 }
 
 // Terrain: build phase, repeatable from its seed.
@@ -336,7 +336,7 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 | Sequence | `wait 1 s`, `all { }`, `first { }` | steps that last several ticks; only allowed in a `sequence` |
 | Beside | `new Async(self.boot)`, `.execute()`, `.request()` | a sequence that runs while the caller goes on; its result is fetched later |
 | Handshake | `ask signal.green(for: Ref(self)) within 20 s { ... }` | one side asks, the other **accepts** or **refuses**, and silence becomes the error `Timeout` |
-| Handover | `give ticket to passenger` | exactly one owner; the giver can no longer use the ticket |
+| Handover | `ask passenger.take(item: give ticket) within 10 s { ... }` | exactly one owner at every moment; after `accept` the giver can no longer use the ticket |
 
 ```text
 // The other side of the handshake.
@@ -382,7 +382,7 @@ New native content does not use `legacy`; the compiler warns when it does.
 - **The checker also stands alone.** `anima check` and the editor use the same checker as the game, so there is one answer to "is this correct".
 - **No machine code for now.** Bytecode is portable, can be limited by a budget and gives the same result everywhere. Native code is considered only if a measurement shows that the VM is too slow.
 - The path is source, syntax tree, checked typed intermediate form, VM bytecode. The detour through generated script text ends.
-- The VM stays: pure Rust, count-based budget, single-threaded and deterministic (D1, D3, D7). The budget applies to `tick` and `event`; `build` has its own, larger one.
+- The VM stays: pure Rust, count-based budget, single-threaded and deterministic (D1, D3, D7). One point of D7 changes: after a changed script, state that still fits is kept ([part 3](../anima/03-world.md), section 3.8). The budget applies to `tick` and `event`; `build` has its own, larger one.
 - Instances of one type share one program. An instance stores its state and its deviations.
 - Speed is a requirement with a number, set from measurements in proof 1: time to check and compile a whole vehicle, and instructions per tick for a bus with all systems.
 - Unknown names, unused parameters and unit errors are reported with their source position.
@@ -476,7 +476,7 @@ All names are fictional. Both proofs are headless tests.
 ## 🔁 What changes in earlier decisions
 
 - **D4** (fixed set of handlers per kind; writes only to declared outputs): kinds and handlers are replaced by traits and phases. Writing only to declared outputs stays and becomes stricter.
-- **D7** (state resets when a declaration changes): stays for the first slice. State per part path would later allow keeping unaffected parts.
+- **D7** (state resets when a declaration changes): stays for `opts-script-lang`. Anima keeps the state that still fits (specification part 3, section 3.8).
 - **Stage D of the native pack strategy** (OMSI vehicles stay on `opts-omsi`): stays the default; the translator is added as an option.
 - **Phase 23 note** ("never copies `.osc` syntax, scripts, or text"): stays true for Anima itself and for the repository.
 
