@@ -111,7 +111,6 @@ instance "1520" = new Musterbus_18 {
 
 impl mut Door for "1520".door_3 {                       // behaviour of this car only
     sequence open() {
-        self.warning_tone.play()
         wait 1 s
         try default.open()
     }
@@ -127,7 +126,7 @@ impl mut Door for "1520".door_3 {                       // behaviour of this car
 
 - Every part has a stable path (`door_2.left_leaf`). An instance can address any part, including one whose author did not foresee it.
 - A path that no longer exists is a compile error. A deviation is never dropped silently.
-- **One order decides:** struct, `impl`, variant, fleet, module, instance; the later one wins. Two changes of the same rank to the same path, for example from two packs, are an error that names both. The tools can show the chain for every value.
+- **One order decides:** struct, `impl`, variant, fleet, instance; the later one wins. A module counts for the level that it names behind `of`. Two changes of the same rank to the same path, for example from two packs, are an error that names both. The tools can show the chain for every value.
 
 ### 3. From the general to the specific: loading and the default instance
 
@@ -231,22 +230,22 @@ Four forms carry most of this and belong to the language, because plain `if` cha
 
 ```text
 // Sequence: runs over several ticks and can be saved in the middle.
-sequence depart(bus: Bus) {
-    ask bus.close_doors() within 6 s {
-        ok       => bus.release_brake()
-        error(e) => bus.report(e)
+sequence depart() {
+    ask self.close_doors() within 6 s {
+        ok       => self.release_brake()
+        error(e) => self.report(e)
     }
 }
 
 // Rules: data with a priority, not code spread over many places.
 rules RightOfWay(junction: Junction, approach: Approach) -> Decision {
-    rule signal    priority 30 when junction.has_signal() { Follow(junction.signal) }
-    rule sign      priority 20 when approach.has_sign()   { Follow(approach.sign) }
-    rule from_right priority 10 when always               { YieldTo(approach.right) }
+    rule signal    priority 30 when junction.has_signal() { Follow(Ref(junction.signal)) }
+    rule sign      priority 20 when approach.has_sign()   { Follow(Ref(approach.sign)) }
+    rule from_right priority 10 when always               { YieldTo(Ref(approach.right)) }
 }
 
 // Speech: situation, frequency, variety. Texts are keys, so they can be translated.
-speech WaitingPassenger(person: Person, bus: Bus) {
+speech WaitingPassenger(bus: Ref<Bus>) {
     when bus.delay > 5 min, at most once per 4 min, chance 30 % { say one_of(late_1, late_2) }
     when weather.rain > 0.5, at most once per 10 min            { say one_of(rain_1) }
 }
@@ -333,7 +332,7 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 
 | Form | Example | Meaning |
 | :--- | :--- | :--- |
-| Pipe | `passengers.pipe(waiting).pipe(nearest, place: door_2)` | read from left to right instead of inside out |
+| Pipe | `bus.doors.pipe(working).pipe(nearest, place: stop)` | read from left to right instead of inside out |
 | Sequence | `wait 1 s`, `all { }`, `first { }` | steps that last several ticks; only allowed in a `sequence` |
 | Beside | `new Async(self.boot)`, `.execute()`, `.request()` | a sequence that runs while the caller goes on; its result is fetched later |
 | Handshake | `ask signal.green(for: Ref(self)) within 20 s { ... }` | one side asks, the other **accepts** or **refuses**, and silence becomes the error `Timeout` |

@@ -13,12 +13,12 @@ What appears in OPTS is always one thing, put together in this order. A later la
 | 1 | `struct` | what such a thing is |
 | 2 | `impl` | how such a thing behaves |
 | 3 | `variant` | which version of the type it is |
-| 4 | `fleet` | what a group of equal things has in common |
-| 5 | `module` | how the equipment follows the options |
-| 6 | `instance` | what is special about this one |
+| 4 | `module` of the type | how the equipment follows the options |
+| 5 | `module` of the fleet, then the `fleet` itself | what a group of equal things has in common |
+| 6 | `module` of the instance, then the `instance` itself | what is special about this one |
 
 - Two changes of the **same layer** to the same path are an error that names both places (`A201`). The order of files or packs never decides.
-- Options are settled first, in the order struct, variant, fleet, instance, repaint, player. Then the modules run. A module therefore sees the final options, although it stands above the instance in the table.
+- Options are settled first, in the order struct, variant, fleet, instance, repaint, player. Then the modules run. The module of a type therefore sees what the instance has chosen, although it stands above it in the table.
 - `anima explain "1520" door_2.open_time` prints every layer that touched a value, with file and line.
 
 ## 2.2 Variants
@@ -53,7 +53,7 @@ The full name of an instance is its module and its text: `dvg.fleet_1500."1520"`
 - A path that does not exist is an error with the nearest known name (`A205`).
 - **State** cannot be set (`A206`). The start value belongs to the struct.
 - A path may lead into a part that this instance has installed itself.
-- The new part must have the trait of the slot (`A207`). Paths into the replaced part, for example from a fleet, are then errors as well (`A205`): nothing is dropped silently.
+- The new part must have the trait of the slot (`A207`). If an earlier layer has adjusted the old part, installing another one is an error (`A214`), so that nothing is dropped silently. `replace driver_door: new OutwardSlidingDoor {}` says that this is intended; `anima explain` shows what was dropped.
 
 **Wraps** add something to a function or an `out` and keep the default:
 
@@ -67,6 +67,7 @@ The full name of an instance is its module and its text: `dvg.fleet_1500."1520"`
 
 - Several wraps stand behind each other and work from left to right: `delayed by 0.3 s, limited to 0..0.9`.
 - A wrap that does not fit the function is an error (`A208`).
+- The part itself sees the wrapped value too, when it reads `self.position`; only the `out` expression works with the original.
 - Wraps of different layers add up. The outer layer works on the result of the inner one.
 
 **Own behaviour** is an `impl` for a path of the instance:
@@ -74,8 +75,7 @@ The full name of an instance is its module and its text: `dvg.fleet_1500."1520"`
 ```text
 impl mut Door for "1520".door_3 {
     sequence open() {
-        self.warning_tone.play()
-        wait 1 s
+        wait 1 s                      // this door hesitates
         try default.open()
     }
 }
@@ -96,7 +96,7 @@ impl mut Door for "1520".door_3 {
 fleet dvg_1500 of Musterbus_18 {
     cars "1500".."1579"
     driver_door: new OutwardSlidingDoor {}
-    condition: worn
+    condition: Worn
 }
 ```
 
@@ -131,7 +131,7 @@ struct Musterbus_18 {
 - An option stands in the struct, so that every car of the type and every repaint can use it. An instance or a fleet may declare further ones for itself.
 - An option has a type and a usual value (`A220`). Its `///` text is the label in the game menu.
 - Options are set like fields: `roof_climate: true`. An unknown one is an error (`A221`).
-- Options cannot be changed while driving, except on a `new mut` instance. There the modules run again, and the result appears at the next tick.
+- Options cannot be changed while driving, except on a `new mut` instance. There the modules run again, and the result appears at the next tick. Only parts whose result is different are exchanged. The new part starts fresh, the sequences of the old one are cancelled, and a `Ref` to it is empty.
 - An option that no module and no function reads is reported as a hint.
 
 ## 2.6 Modules
@@ -157,7 +157,8 @@ module RoofClimate of Musterbus_18 {
 - `of` names a type, a fleet or an instance. The module of a type also works for cars without a name, such as those of the AI traffic. If a fleet or an instance has a module of the same name, that one **replaces** the more general one.
 - Inside are only these commands, `if`, `switch` and `for`. A module reads options and definitions, never state (`A231`), because it runs before the thing exists.
 - A module must treat every case of an option (`A152` of part 1).
-- Two modules must not change the same path in the same case (`A201`). The compiler checks every combination of the options that both use; above 1,024 combinations the check happens while loading.
+- A module must not read a path that a module changes (`A234`); otherwise the order of the modules would matter.
+- Two modules of one layer must not change the same path in the same case (`A201`). The compiler checks every combination of the options that both use; above 1,024 combinations the check happens while loading.
 - What a module installs, the instance can still adjust: the instance is the later layer. If the options leave the part out, its adjustments rest and are not an error.
 - Two modules of the same thing must not have the same name (`A232`). `module RoofClimate of "1520" { ... }` is allowed beside the one above, because it belongs to another layer.
 
@@ -218,7 +219,7 @@ repaint "City Lights 1520" of "1520" {
 
 ## 2.10 Condition and seed
 
-`condition: worn` asks the library for typical quirks, such as slower doors. They are ordinary wraps, and `anima explain` shows them.
+Every struct that can be placed has the option `condition: Condition = Good`, with the cases `New`, `Good`, `Worn` and `Neglected`. `condition: Worn` asks the library for typical quirks, such as slower doors. They are ordinary wraps, and `anima explain` shows them.
 
 - The seed comes from the full name of the instance. The same car has the same quirks in every run and on every computer.
 - Cars without a name get their seed from their place in the map or timetable.
@@ -245,7 +246,7 @@ command     = "install" way "=" new place? | "omit" way | "hide" way | change
             | if | switch | for                     // with commands inside
 repaint     = "repaint" text "of" (thing | path) "{" items(way ":" expression) "}"
 
-change      = way ":" (expression | wrap ("," wrap)*) | way place
+change      = "replace"? way ":" (expression | wrap ("," wrap)*) | way place
 way         = name ("." name | "[" expression "]")*
 place       = "at" way record?
 thing       = (path ".")? text

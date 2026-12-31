@@ -52,7 +52,7 @@ They cannot name anything (`A102`), with one exception: they may be the outer na
 - Whole numbers that leave their range, and a division by zero, are runtime faults. They stop the call and are reported; they never wrap around silently.
 - A `float` is never infinite or "not a number". A calculation that would give one is a runtime fault as well.
 - **Decimal numbers give the same result on every machine:** IEEE 754 binary64, rounded to the nearest even value, never fused or reordered by the compiler. `std` has its own `sin`, `sqrt` and so on, and does not use those of the system.
-- **Money** allows `+`, `-`, comparison, and `*` with an `int`, all within one currency (`A113`). Everything else must say how it rounds: `round_money(price * 0.8, to: 0.05 EUR)`. An amount finer than the smallest coin is an error (`A114`).
+- **Money** allows `+`, `-`, comparison, and `*` with an `int`, all within one currency (`A113`). Everything else must say how it rounds: `round_money(price, times: 0.8, to: 0.05 EUR)`. An amount finer than the smallest coin is an error (`A114`).
 - In text, `\n`, `\"`, `\\` and `\{` are the escapes. `{speed:1}` writes one decimal place; without it, the shortest form that reads back as the same number is used.
 
 **Comparing.** Comparisons are methods, and their answer is a `bool`. They cannot fail, because the compiler has checked the types before.
@@ -63,16 +63,19 @@ They cannot name anything (`A102`), with one exception: they may be the outer na
 | `a.near(b, margin: 0.01 m)` | the distance is at most the margin |
 | `a.greater(b)`, `a.less(b)`, `a.at_least(b)`, `a.at_most(b)` | as the name says; `>`, `<`, `>=` and `<=` are the short forms |
 | `a.greater_all(b, c)`, `a.greater_any(b, c)` | greater than all of them; than at least one. The same for `less`, `at_least` and `at_most` |
-| `a.between(b, c)` | within both ends, ends included; `a in b..c` is the short form |
+| `a.between(b, and: c)` | within both ends, ends included; `a in b..c` is the short form |
 | `a.is_none()`, `a.has_value()` | the placeholder is empty; is filled |
 
+- `equals_any`, `greater_all` and their relatives take any number of values without names. They are the only exception to the rule on names in section 1.5.
 - There is no `==` and no `!=` (`A117`). Write `equals` and `not a.equals(b)`.
 - `equals` does not exist for `float`, measured values, and anything that contains them (`A110`), because rounding makes the answer worthless. Use `near`.
 - A placeholder must be filled before it can be compared by size (`A115`): `(reading else 0.0) > 5`.
 
 **Ranges.** A type can be limited: `position: 0..1`, `speed_limit: 5 km/h..100 km/h`. Both ends belong to the range. A range without a unit is a `float`; `int(0..9)` limits whole numbers. A constant outside is an error (`A111`). A calculated value outside is held at the nearest end, and the editor reports it once per run. An expression always has the type without the range; the range is applied when a value is stored or passed.
 
-**No implicit conversion.** `int` and `float` do not mix (`A112`): `float(count) * 0.5`. The one exception is a whole number written directly in the source, which may stand for a `float`: `2 * width`.
+**No implicit conversion.** `int` and `float` do not mix (`A112`): `float(count) * 0.5`. A whole number written directly in the source may stand for a `float`: `2 * width`.
+
+These steps happen by themselves, because nothing can go wrong in them: units of one quantity, `float` to `Float`, `int` or `float` to `Number`, `T` to `Optional<T>`, a struct to a trait that it has, and `mut T` to `T`.
 
 ## 1.3 Units
 
@@ -103,7 +106,7 @@ open_time: s = 2.1          // error A121: a unit is missing
 
 - A unit follows its number after one space: `32 kW`. A compound unit is written without spaces: `10 m/s`. In `10 m / s`, `s` is a variable.
 - Unit words are special only behind a number and in the place of a type. A variable may be called `m`.
-- A sign directly before a number belongs to it: `-5 degC` is five degrees below zero.
+- Where a value is expected, a sign directly before a number belongs to it (`count-1` is still a subtraction): `-5 degC` is five degrees below zero.
 - `*` and `/` combine quantities: `120 m / 10 s` is a speed. A result without a name in the table, such as `kg*m`, may be used inside a function, but not as the type of a field (`A122`).
 - `+`, `-` and comparisons need the same quantity (`A120`).
 - **Temperature:** `degC` is a point on the scale, `K` a difference. They never convert into each other (`A123`). `20 degC + 5 K` is `25 degC`, `25 degC - 20 degC` is `5 K`, and `20 degC + 5 degC` is an error. `average(temperatures)` exists for points.
@@ -137,17 +140,17 @@ fn nearest(doors: List<Door>, place: Point) -> Optional<Ref<Door>> { ... }
 - The return type stands behind `->`. Without it, the function returns nothing.
 - Every call names its arguments: `nearest(doors, place: stop)`. Only the first may go without a name; leaving out another one is an error (`A140`). A wrong order can therefore not go unnoticed.
 - A parameter can have an outer name for the caller and an inner one for the body: `fn green(for vehicle: Vehicle)` is called `green(for: bus)`.
-- **`mut fn`** marks a function that changes the state of its thing. Every `sequence` counts as `mut`. A plain `fn` must not call one on `self` or on its parts (`A144`), so whoever reads `fn` knows that nothing happens.
+- **`mut fn`** marks a function that changes the state of its thing. Every `sequence` counts as `mut`. A plain `fn` must not call one, neither on `self` nor on a parameter; it must not use a setter, start an `Async` or `emit` (`A144`). Whoever reads `fn` knows that nothing happens. The same holds for `out` and for the conditions of rules.
 - **`fails`** lists the errors a function can report: `fn read() -> bar fails SensorBroken`. It must be written in traits and for `public` functions (`A145`). Elsewhere the compiler works it out.
 - A parameter may have a constant as its default: `chime: bool = true`.
 - Two functions of one name in the same place are an error (`A141`). There is no overloading.
 - In the `tick` phase, functions must not call themselves, directly or through others (`A142`). Where the compiler cannot see it, because a trait stands in between, the instruction budget ends the call.
-- **A function without brackets is a value.** `waiting` names the function, `waiting(x)` calls it.
+- **A function without brackets is handed over, not called.** This is possible only as an argument of `pipe`, `pipe_each`, `new Async` and `world.provoke` (`A147`); functions cannot be stored in this edition.
 - **`pipe`** hands a value to a function as its first argument. It exists on everything, and the result can be piped again:
 
 ```text
-let next = passengers.pipe(waiting).pipe(nearest, place: door_2)
-let names = passengers.pipe_each(name_of)
+let next = bus.doors.pipe(working).pipe(nearest, place: stop)     // both take the whole list
+let names = passengers.pipe_each(name_of)                         // takes one passenger
 ```
 
 `x.pipe(f, place: b)` means `f(x, place: b)`. `pipe` hands over the whole value, also when it is a list; `pipe_each` calls the function for each element and gives a list. If a step can fail, the chain ends there, and the error is dealt with once, at its end.
@@ -194,9 +197,10 @@ while tank.pressure < 8 bar { compressor.step() }
 - A block that is used as a value has the value of its last line.
 - In the head of `if`, `switch`, `for` and `while`, a `new ... { }` needs parentheses, because `{` begins the block there.
 - As a value, `if` needs an `else`, and both sides the same type (`A151`).
+- `else` directly before `=>` always begins a case, never the other half of an `if`.
 - `switch` must cover every case (`A152`). `else` covers the rest. For an `enum` of the own pack, `else` gives a hint, because it hides cases that are added later.
 - `for i in 1..3` counts 1, 2, 3. A range with two `int` ends consists of `int` here. A range that runs backwards has no elements.
-- Positions in a list begin at 1. `doors[i]` gives an `Optional`.
+- Positions in a list begin at 1. `speeds[i]` gives an `Optional`. For a list of things, `doors[i]` gives an `Optional<Ref<Door>>`, because the list keeps owning the door.
 - `for` runs over the list as it was at the start. Changes inside the loop do not disturb it.
 - `break` and `continue` do not exist. A search ends with `return` from a function.
 
@@ -302,12 +306,14 @@ impl SwingDoor {                                  // without a trait
 - `mut SwingDoor` is the type of such a thing. A function that sets something must ask for it (`A185`):
 
 ```text
-fn make_faster(door: mut SwingDoor) {
+mut fn make_faster(door: mut SwingDoor) {
     try door.open_time = 1.8 s        // "try", because this setter can fail
 }
 ```
 
-A `mut T` can be used where a `T` is wanted, but not the other way round (`A188`). What is set takes effect at the next tick.
+A `mut T` can be used where a `T` is wanted, but not the other way round (`A188`). What is set is checked at once and takes effect at the next tick. If something is set twice in one tick, the later one counts.
+
+`mut` may stand in front of the type of a variable, of a parameter, and inside `Optional`, `List`, `Ref` and `Async`; not in front of the type of a field (`A135`). On `Optional` and `List` it concerns the variable, inside the brackets the thing: `let door: mut Optional<Door>` may get another door, `Optional<mut Door>` holds one whose definition can be set.
 
 A setter can be written to check a value. Inside it, the assignment to its own field writes directly. It is the only place where the thing's own code writes a definition (`A189`):
 
@@ -335,12 +341,13 @@ There are **values** and **things**.
 - **Values** are copied: the primitive types, `Number`, `Money`, and every `enum`, `List`, `Optional` and `struct` that consists only of values and has neither state nor an `impl mut`. A `Point` is a value.
 - Everything else is a **thing**: a door, a ticket, a bus. It exists once.
 
-Four rules for things. The compiler checks them without extra notation, apart from the word `give`.
+Five rules for things. The compiler checks them without extra notation, apart from the word `give`.
 
 1. **Every thing has one owner:** the thing it is a part of, the function that created it, or the world.
 2. **Only a thing itself changes its state.** Code writes `self.name`, exactly one step (`A190`). `self.left_leaf.phase = Open` is an error; call `self.left_leaf.move_to(1)`.
 3. **`give` moves a thing to a new owner.** The old name is dead afterwards (`A191`), also when it was given away in only one branch. Inside a loop, a thing from outside the loop cannot be given (`A193`). `let b = a` is not possible for a thing (`A194`); write `let b = give a`.
 4. **A parameter only lends.** The function may use the thing, but not keep it, give it away or return it (`A192`), unless the parameter is declared with `give`.
+5. **Nothing lent survives a wait.** A sequence and an `Async` therefore take only values, a `Ref`, or things by `give` (`A197`). A name from `is some(stop)` ends at the next `wait` (`A198`); ask again behind it.
 
 ```text
 trait Receiver {
@@ -384,7 +391,7 @@ outer       = name | reserved word
 type        = "mut"? plain
 plain       = "bool" | "int" ("(" range ")")? | "float" | "text" | unit | range
             | "Bool" | "Int" | "Float" | "Text" | "Number" | "Money" "(" currency ")"
-            | ("List" | "Optional" | "Ref") "<" type ">" | "Async" ("<" type ">")? | path
+            | ("List" | "Optional" | "Ref") "<" type ">" | "Async" ("<" type fails? ">")? | path
 range       = constant ".." constant
 path        = (name ".")* (TypeName | name)
 
@@ -393,15 +400,16 @@ statement   = let | assign | return | give | fail | for | while | expression
 let         = "let" name (":" type)? ("=" expression)?
 assign      = "try"? (name | expression "." name) "=" expression
 return      = "return" expression?
-give        = "give" name "to" expression
+give        = "give" (name | "self" "." name) "to" expression
 fail        = "fail" path record?
 for         = "for" name "in" expression block
 while       = "while" expression block
 
-expression  = the operators of section 1.5, over operand
-operand     = literal | name | "self" | "(" expression ")" | "[" items(expression) "]"
-            | if | switch | new | "give" name | "try" operand
-            | operand "." name | operand "(" arguments? ")" | operand "[" expression "]"
+expression  = the operators of section 1.5, over tried
+tried       = "try"? operand                   // "try" covers the whole chain a.b().c()
+operand     = literal | name | TypeName | "self" | "(" expression ")" | "[" items(expression) "]"
+            | if | switch | new | "give" (name | "self" "." name)
+            | operand "." (name | TypeName) | operand "(" arguments? ")" | operand "[" expression "]"
 arguments   = argument ("," argument)*
 argument    = (outer ":")? expression
 if          = "if" expression block ("else" (if | block))?
