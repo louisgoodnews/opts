@@ -80,6 +80,29 @@ fn a_bus_and_a_tram_have_their_own_layouts() {
     }
 }
 
+/// The owner's choice of 2026-12-31 (ISS-273, ISS-274): Shift for the doors 3 and 4, Ctrl+W for
+/// the wipers of both kinds of vehicle. W alone stays the throttle.
+#[test]
+fn rear_doors_use_shift_and_the_wipers_have_a_key() {
+    let (reg, _, s) = parts();
+    for (id, default) in [
+        ("door_3", "Shift+NumpadDivide"),
+        ("door_4", "Shift+NumpadMultiply"),
+        ("wiper", "Ctrl+W"),
+    ] {
+        let a = ACTIONS.iter().find(|a| a.id == id).unwrap();
+        assert_eq!(a.default, default, "default of {id}");
+        let chord = opts_bevy::KeyChord::parse(default).unwrap().unwrap();
+        assert!(!chord.is_reserved(), "{id}");
+        for rail in [false, true] {
+            if a.scope.applies(rail) {
+                let setting = a.setting_for(rail);
+                assert_eq!(super::conflict(&reg, &s, setting, chord), None, "{setting}");
+            }
+        }
+    }
+}
+
 #[test]
 fn rebinding_is_validated_and_conflicts_are_refused() {
     let (reg, caps, mut s) = parts();
@@ -93,12 +116,12 @@ fn rebinding_is_validated_and_conflicts_are_refused() {
         .set(&mut s, &caps, "controls.vehicle.hazard", "M")
         .unwrap_err();
     assert!(e.to_string().contains("engine_start"), "{e}");
-    // A key OPTS uses (throttle), but a Ctrl combination of it is fine.
+    // A key OPTS uses (throttle, brake), but a Ctrl combination of it is fine.
     assert!(reg
         .set(&mut s, &caps, "controls.vehicle.hazard", "W")
         .is_err());
     assert!(reg
-        .set(&mut s, &caps, "controls.vehicle.hazard", "Ctrl+W")
+        .set(&mut s, &caps, "controls.vehicle.hazard", "Ctrl+S")
         .is_ok());
     // Garbage, and unbinding.
     assert!(reg

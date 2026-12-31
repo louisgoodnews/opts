@@ -78,11 +78,11 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.vehicle.indicator_off` | Indicators off | input binding | `NumpadDecimal` | at once | available | Switches the indicators off. |
 | `controls.vehicle.hazard` | Hazard lights | input binding | `B` | at once | available | Turns the hazard lights on or off. |
 | `controls.vehicle.horn` | Horn | input binding | `H` | at once | available | Sounds the horn while held. |
-| `controls.vehicle.wiper` | Wipers | input binding | `none` | at once | available | Steps the wiper mode up. Not bound by default: W is the throttle. |
+| `controls.vehicle.wiper` | Wipers | input binding | `Ctrl+W` | at once | available | Steps the wiper mode up. Not bound by default: W is the throttle. |
 | `controls.vehicle.door_1` | Door 1 | input binding | `NumpadDivide` | at once | available | Opens or closes the front door. |
 | `controls.vehicle.door_2` | Door 2 | input binding | `NumpadMultiply` | at once | available | Opens or closes the second door. |
-| `controls.vehicle.door_3` | Door 3 | input binding | `Ctrl+NumpadDivide` | at once | available | Opens or closes the third door (buses). |
-| `controls.vehicle.door_4` | Door 4 | input binding | `Ctrl+NumpadMultiply` | at once | available | Opens or closes the fourth door (buses). |
+| `controls.vehicle.door_3` | Door 3 | input binding | `Shift+NumpadDivide` | at once | available | Opens or closes the third door (buses). |
+| `controls.vehicle.door_4` | Door 4 | input binding | `Shift+NumpadMultiply` | at once | available | Opens or closes the fourth door (buses). |
 | `controls.vehicle.door_clearance` | Door clearance | input binding | `NumpadSubtract` | at once | available | Releases or locks the doors for the passengers (buses and trams). |
 | `controls.vehicle.door_central` | Open or close all doors | input binding | `NumpadAdd` | at once | available | Opens or closes all doors at once (buses). |
 | `controls.vehicle.door_side` | Door side (tram) | input binding | `NumpadMultiply` | at once | available | Switches the doors that open between the right and the left side (trams). |
@@ -162,7 +162,7 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.rail.indicator_off` | Indicators off (trams, trains) | input binding | `NumpadDecimal` | at once | available | Switches the indicators off. (Tram, Bahn) |
 | `controls.rail.hazard` | Hazard lights (trams, trains) | input binding | `B` | at once | available | Turns the hazard lights on or off. (Tram, Bahn) |
 | `controls.rail.horn` | Horn (trams, trains) | input binding | `H` | at once | available | Sounds the horn while held. (Tram, Bahn) |
-| `controls.rail.wiper` | Wipers (trams, trains) | input binding | `none` | at once | available | Steps the wiper mode up. Not bound by default: W is the throttle. (Tram, Bahn) |
+| `controls.rail.wiper` | Wipers (trams, trains) | input binding | `Ctrl+W` | at once | available | Steps the wiper mode up. Not bound by default: W is the throttle. (Tram, Bahn) |
 | `controls.rail.door_clearance` | Door clearance (trams, trains) | input binding | `NumpadSubtract` | at once | available | Releases or locks the doors for the passengers (buses and trams). (Tram, Bahn) |
 | `controls.rail.cabin_light` | Cabin light (trams, trains) | input binding | `Ctrl+L` | at once | available | Turns the cab light on or off (buses and trams). A bus's three-position switch is stepped to on, or back to off. (Tram, Bahn) |
 | `controls.rail.interior_driver` | Driver's light (trams, trains) | input binding | `6` | at once | available | Turns the driver's cab light on or off. (Tram, Bahn) |

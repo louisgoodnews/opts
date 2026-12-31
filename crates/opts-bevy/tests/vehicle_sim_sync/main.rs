@@ -23,5 +23,6 @@ fn create_test_app() -> App {
 
 mod camera_rig;
 mod fixed_step;
+mod throttle_chord;
 mod transform_sync;
 mod wheels;

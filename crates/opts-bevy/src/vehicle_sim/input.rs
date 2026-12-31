@@ -23,6 +23,7 @@ pub fn vehicle_input_system(
     mut remote: ResMut<crate::vehicle_remote::RemoteControls>,
     mut query: Query<PlayerInput, With<PlayerVehicle>>,
     mut toasts: Option<ResMut<Messages<ToastRequest>>>,
+    mut throttle_in_chord: Local<bool>,
 ) {
     let dt = time.delta_secs();
     if dt <= 0.0 {
@@ -66,7 +67,8 @@ pub fn vehicle_input_system(
 
         let reg = crate::action_keys::resolve(&action_keys);
         // 1 to 3. Pedals and steering wheel, from the driving actions.
-        apply_pedals_and_steering(inputs, config, &keyboard, reg, dt);
+        let throttle_pressed = throttle_held(&mut throttle_in_chord, &keyboard, reg);
+        apply_pedals_and_steering(inputs, config, &keyboard, reg, throttle_pressed, dt);
 
         // 4. Parking brake toggle (the `parking_brake` action, `.` by default)
         if reg.just_pressed(&keyboard, "parking_brake") {
@@ -78,8 +80,6 @@ pub fn vehicle_input_system(
         apply_gear_keys(inputs, &keyboard, reg);
 
         // 5b. Tempomat / cruise control (ISS-194, decision 0086): `K` toggles speed hold.
-        let throttle_pressed = reg.pressed_any_modifier(&keyboard, "throttle")
-            || reg.pressed_any_modifier(&keyboard, "throttle_alt");
         let brake_pressed = reg.pressed_any_modifier(&keyboard, "brake")
             || reg.pressed_any_modifier(&keyboard, "brake_alt");
         let speed_mps = controller.sim.chassis.forward_speed_m_s();
@@ -104,17 +104,31 @@ pub fn vehicle_input_system(
     }
 }
 
-/// The pedals and the steering wheel of a bus. The throttle, the service brake and the steering
-/// take their keys from the registry, each with its second key (the arrows by default).
+/// Whether a throttle key is held as the pedal. A press that began while Ctrl was held belongs to
+/// a key combination (Ctrl+W steps the wipers, ISS-274) and stays one until the key is pressed
+/// again; Ctrl pressed later, for another combination, does not release the pedal. `in_chord`
+/// remembers how the last press began.
+fn throttle_held(in_chord: &mut bool, keys: &ButtonInput<KeyCode>, reg: &ActionKeys) -> bool {
+    const IDS: [&str; 2] = ["throttle", "throttle_alt"];
+    if IDS.iter().any(|id| reg.just_pressed_any_modifier(keys, id)) {
+        let ctrl = keys.any_pressed([KeyCode::ControlLeft, KeyCode::ControlRight]);
+        // A throttle that the player bound to a Ctrl combination is still the throttle.
+        *in_chord = ctrl && !IDS.iter().any(|id| reg.just_pressed(keys, id));
+    }
+    !*in_chord && IDS.iter().any(|id| reg.pressed_any_modifier(keys, id))
+}
+
+/// The pedals and the steering wheel of a bus. The service brake and the steering take their keys
+/// from the registry, the brake with its second key (the arrows by default); the throttle comes
+/// from [`throttle_held`].
 fn apply_pedals_and_steering(
     inputs: &mut VehicleInputs,
     config: &VehicleInputConfig,
     keyboard: &ButtonInput<KeyCode>,
     reg: &ActionKeys,
+    throttle_pressed: bool,
     dt: f32,
 ) {
-    let throttle_pressed = reg.pressed_any_modifier(keyboard, "throttle")
-        || reg.pressed_any_modifier(keyboard, "throttle_alt");
     let current_throttle = inputs.throttle();
     if throttle_pressed {
         inputs.set_throttle((current_throttle + config.throttle_rate * dt).min(1.0));
