@@ -268,3 +268,44 @@ Not yet, and not in full. (1) Generation would lose the 92 open cards that have 
 - `docs/dev/research/` has no README or index that lists reports, so no index was edited.
 - The `?` classes in section 1 and the "?" verdicts in section 3 need an owner or orchestrator decision.
 
+## 7. Corrected on 2026-12-31
+
+Branch `agent/swarm-iss251b` (M-0182). Each row of section 3 was checked against the issue file and the current `docs/planning/BOARD.md`; the audit's line numbers had moved, and some rows were already true when checked. Commit hashes were checked with `git merge-base --is-ancestor <hash> origin/master` (local ref `a108bf3b`). Board line numbers below are those after this change.
+
+| Item | Change | Evidence |
+| :--- | :--- | :--- |
+| ISS-016 | Line 122 (M-0121, `[~]` kept) names ISS-016 as done and points to its own `[x]` line 682. | File `done`; `6395d448` on master; test `a_texture_loaded_before_the_cover_changes_...` in `crates/opts-bevy/src/model/season_refresh/tests.rs:33`. On-screen check stays on M-0121. |
+| ISS-014 | None. Line 124 (M-0123) already says the battery-off path is closed in M-0160 (ISS-014). | File `done`; `9e29cfb9` on master. Lines 170 and 251 are two `[x]` cards for ISS-014 (duplicate, not merged; see below). |
+| ISS-052 | None to the marker. Line 173 (M-0135, `[ ]` kept) and line 480 `[x]`. | File `done`; `689d801f`, `880b70de` on master. |
+| ISS-018 ("check first") | None. The board line already says done. | Both named tests exist (`crates/opts-bevy/src/bloom/tests.rs:71` and `:80`); the settings reference test `reference_page_is_up_to_date` exists (`crates/opts-game/src/settings_registry/tests/descriptors.rs:69`, `UPDATE_SETTINGS_DOC`); the file's Outcome records the 7-pass run and the removal check. `8a0148dc` on master. |
+| ISS-049 | File set to `in-progress`, `resolution: null`; Status row names what is open. Board lines 292 `[ ]` and 477 `[~]` kept. | Board line 292 says gamepad and wheel bindings are open; Done when point 1 (M-0142 and M-0035 agree) not confirmed; hardware wheel test and `hidapi` licence review open. |
+| ISS-044 | File set to `in-progress`, `resolution: null`; Status row names what is open. Board line 472 `[~]` kept. | Done when point 2 (a test that fails without the spread) is not run; the test `large_trailer_push_clamps_joint_and_spreads_remainder_to_head` exists (`crates/opts-world-load/src/collision/player/chain.rs:106`), but no failing-without-spread run is recorded. |
+| ISS-183 | None. Left, see section 8. | File says `done (code)` with the game check open; no Done when section. |
+| ISS-188 | `commits: [b6e2a4aa, 64c0bbdd]` added; line 436 (M-0184, `[~]` kept) cites the hashes. | Page `b6e2a4aa` (2026-12-12); ADR 0070 accepted `64c0bbdd`; both on master. The card is a milestone card, so its marker stays. |
+| ISS-167 | Line 447 (M-0194, `[~]` kept): "ISS-167 backlog" added. | File `backlog`, spike no-go in the desk note. Marker left (milestone rule), see section 8. |
+| ISS-172 | Line 448 (M-0195, `[~]` kept): "ISS-172 backlog" added. | File `backlog`. Marker left, see section 8. |
+| ISS-241 | Line 449 (M-0188 mention, `[~]` kept): "ISS-241 backlog, blocked by ISS-240, not Ready" added. | File `backlog`, blocked by ISS-240. Primary card line 457 is `[ ]`. |
+| ISS-242 | Line 450 (M-0189 mention, `[~]` kept): "ISS-242 backlog, not Ready" added. | File `backlog`. Primary card line 458 is `[ ]`. |
+| ISS-239 | Line 451 (M-0196 mention, `[~]` kept): "ISS-239 backlog, not Ready" added. | File `backlog`. Primary card line 455 is `[ ]`. |
+| ISS-137 | Line 216 (M-0176 proposed, `[ ]` kept): "in progress" with pool `2f8a66cf` and the open loader and `OPTS_INSTANCING` gap added. | File `in-progress`, `2f8a66cf` on master. |
+| ISS-042 | Line 470 (RG-01, `[ ]` to `[~]`): in-progress text added (`8c0df16d`; `elec_battery_load` open). | File `in-progress`; `8c0df16d` on master. This card names ISS-042 as its only issue, so the marker follows the issue. |
+| ISS-048 | None. Left, see section 8. | |
+| ISS-197 | Line 546 (M-0066 mesh fidelity card): `[x]` to `[~]` as instructed; text names the open sign-off and audit rerun. | File `in-progress`; size-limit test `7aa1d6f8` on master. The card is closed by owner request 2026-12-21, see section 8. |
+| ISS-196 | Line 106 (M-0159 card): `[x]` to `[~]` as instructed; text already names the open game run and voice licence. | File `in-progress`. Same owner-closure caveat as ISS-197. |
+| ISS-245 | Line 572 `[ ]` to `[x]` with `6085ec78`; `commits: [6085ec78]` in the file. | Decision 0077 added in `6085ec78`, an ancestor of origin/master. |
+| ISS-246 | Line 573 `[ ]` to `[x]` with `01341e89`; `commits: [01341e89]` in the file. | Records 0075 and 0076 in `01341e89`; ISS-182 points at 0075; ISS-243 is `done`; the ISS-221 split is written. Acceptance criteria met on the evidence read. |
+| ISS-034 | Line 683 stays `[x]` (archived), text now says dropped. | File `dropped`; `6780c232` on master. |
+| ISS-025 (mention, line 125) | None. | File `done`; the line names it as the completed records split. |
+| ISS-053 (mention, line 480) | None. | File `in-progress`; the RG-11 card names it only as the printer link. |
+| ISS-133, ISS-134 (mentions, line 215) | None. | Files `backlog`; the M-0175 card is `[~]` for the milestone, and the two epics are not started. Consistent. |
+| D cards, M-0154 (lines 108 and 249) | One line kept (line 108, `[~]`); the verification text of line 249 merged into it; line 249 removed. | Both were `[~]` with the same title and milestone. |
+
+## 8. Left open
+
+- **Marker of milestone cards in `[~]` with "nothing started"** (lines 447 to 451: M-0194, M-0195, M-0188, M-0189, M-0196). The rule keeps milestone markers, but these milestones are `proposed` and nothing is started. Needs a decision on the milestone files (ISS-167, ISS-172, ISS-239, ISS-241, ISS-242 are `backlog`).
+- **ISS-197 and ISS-196 (lines 546 and 106)**: the owner closed these milestone cards on 2026-12-21. The `[x]` to `[~]` change was made as instructed; the owner should confirm it.
+- **ISS-183 (line 442)**: file `done (code)` with the game check open, and no Done when section. Owner decides whether the game check is part of done. Not changed.
+- **ISS-048 (line 476)**: `in-progress`, challenge crates exist with no caller; the Done when decision (vision and editor README) is not recorded. Owner's call. Not changed.
+- **Duplicate cards for ISS-014**: lines 170 and 251 are both `[x]` and both name ISS-014. Not merged (only the M-0154 pair was in scope).
+- **ISS-245 and ISS-246** are `[x]` in the open section (lines 572 and 573); they could move to "Recently Done". Not moved.
+- **Local CI (`local_ci.py --fast --strict`)**: fails on two modules, not caused by this change. `10-hygiene`: the EOF blank line of this report (fixed in this change). `15-format`: `rustfmt --check` fails on Rust files that other agents merged into this branch since `a108bf3b` (for example `crates/opts-sim/src/script/inspect/tests.rs`, changed by `0a1a492e` and `7a6e160b`). Not fixed here: the task is documentation only.
