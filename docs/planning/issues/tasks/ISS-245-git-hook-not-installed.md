@@ -10,10 +10,10 @@ milestone: null
 epic: null
 blocked_by: []
 relates_to: [ISS-229]
-commits: []
+commits: [6085ec78]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # ISS-245: The git pre-commit hook is not installed in this clone

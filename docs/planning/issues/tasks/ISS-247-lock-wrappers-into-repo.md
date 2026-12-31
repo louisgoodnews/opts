@@ -2,18 +2,18 @@
 id: ISS-247
 type: task
 title: "Build-lock wrappers live in the scratch folder"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 severity: null
-milestone: null
+milestone: M-0052
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [97a01bd5]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # ISS-247: Build-lock wrappers live in the scratch folder
@@ -21,8 +21,8 @@ updated: 2026-12-27
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | none |
-| **Status** | open: research note docs/dev/research/open-points-2026-12-27.md, owner decision open. |
+| **Milestone** | [M-0052](../../../src/roadmap/phase-5/M-0052.md) |
+| **Status** | in progress: `scripts/locked.py` runs any command under the shared lock (`97a01bd5`); without the lock, two of its tests fail (overlap and waiting, checked 2026-12-31). Open: CLAUDE.md section 4 names the old wrappers, an owner decision. |
 | **Area** | process and tooling |
 | **Source** | session of 2026-12-27 |
 

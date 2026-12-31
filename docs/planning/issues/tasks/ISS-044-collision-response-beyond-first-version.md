@@ -2,8 +2,8 @@
 id: ISS-044
 type: task
 title: "Collision response beyond the first version"
-status: done
-resolution: completed
+status: in-progress
+resolution: null
 priority: low
 severity: minor
 milestone: M-0171
@@ -23,7 +23,7 @@ updated: 2026-12-31
 | **Issue** | ISS-044. Research item RG-03 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0171](../../../src/roadmap/phase-18/M-0171.md) Collision Response: Passengers, Police and Ambulance (proposed 2026-11-22) |
-| **Status** | done (2026-12-29, `a63a5730`): chain-push tests (`chain.rs`), `CollisionEvent` + `coll_energy` (`event.rs`), and `docs/src/simulation/collisions.md` "Not yet" list updated per decision 0078. |
+| **Status** | in progress: `a63a5730` (2026-12-29) added `CollisionEvent` + `coll_energy` (`event.rs`) and updated the "Not yet" list in `docs/src/simulation/collisions.md` per decision 0078; the chain-push test `large_trailer_push_clamps_joint_and_spreads_remainder_to_head` exists (`chain.rs:106`). **Open:** Done when point 2, proof that this test fails when the spread is removed (no such run is recorded); the owner's question whether the head yaws from a push on a trailer; whether the collision energy event goes into M-0171 or the audio milestone. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem

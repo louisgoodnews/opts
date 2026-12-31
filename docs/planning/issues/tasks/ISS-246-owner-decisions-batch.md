@@ -10,10 +10,10 @@ milestone: null
 epic: null
 blocked_by: []
 relates_to: [ISS-221, ISS-223, ISS-243, ISS-240]
-commits: []
+commits: [01341e89]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # ISS-246: Owner decisions open after the 2026-12-27 research

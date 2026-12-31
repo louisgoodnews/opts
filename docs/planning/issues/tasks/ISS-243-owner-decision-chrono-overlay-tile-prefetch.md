@@ -22,7 +22,7 @@ updated: 2026-12-31
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none |
-| **Status** | done (2026-12-29, `a63a5730`): option (b) via opaque `opts_importer::map_tile_overlay::PrefetchedMapTile` (keeps `opts-bevy` decoupled from `opts-omsi`); `take_prefetched_tile` applies Chrono overlays in memory without re-reading the base file. `PREFETCH_WINDOW` remains 2. |
+| **Status** | done (2026-12-29, `a63a5730`): option (b) via opaque `opts_importer::map_tile_overlay::PrefetchedMapTile` (keeps `opts-bevy` decoupled from `opts-omsi`); `take_prefetched_tile` applies Chrono overlays in memory without re-reading the base file. `PREFETCH_WINDOW` stayed 2 here; since 2026-12-31 the window follows the core count, 2 to 8 (`6efed867`, [ISS-160](ISS-160-perf-tile-coordinator-quadratic.md)), so up to eight parsed tiles are held. |
 | **Area** | governance, streaming and tile reads |
 
 ## Question

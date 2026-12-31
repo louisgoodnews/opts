@@ -2,8 +2,8 @@
 id: ISS-049
 type: task
 title: "Gamepad, wheel and driver's desk input"
-status: done
-resolution: completed
+status: in-progress
+resolution: null
 priority: low
 severity: minor
 milestone: M-0035
@@ -23,7 +23,7 @@ updated: 2026-12-31
 | **Issue** | ISS-049. Research item RG-08 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0035](../../../src/roadmap/phase-7/M-0035.md) for gamepad and wheel (owner decision 2026-11-22; [M-0142](../../../src/roadmap/phase-7/M-0142.md) status line now agrees); [M-0168](../../../src/roadmap/phase-18/M-0168.md) Driver's Desk Hardware Interface (proposed 2026-11-22) for the desk |
-| **Status** | done (2026-12-29, `a63a5730`): M-0142 and M-0035 agree, analogue axes (`throttle`, `brake`, `steering`) added to `M-0035` per decision 0081, and desk interface has proposed milestone `M-0168`. Hardware wheel test and `hidapi` licence review remain follow-ups. |
+| **Status** | in progress: `a63a5730` (2026-12-29) put the analogue axes (`throttle`, `brake`, `steering`) in M-0035 per decision 0081 and proposed M-0168 for the desk interface. **Open:** (1) gamepad and wheel bindings are not built (board line "Gamepad and wheel rebinding", M-0035); (2) Done when point 1, that M-0142's status and out-of-scope section say the same about gamepad and wheel, is not confirmed; (3) the hardware wheel test (wheel axis codes, dead zone); (4) the `hidapi` licence review (C library, `build.rs` GPL header); (5) the owner's decision whether desk input goes through the registry or the control protocol. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem

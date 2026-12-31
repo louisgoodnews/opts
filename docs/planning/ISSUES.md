@@ -4,7 +4,7 @@
 
 249 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (62)
+## Backlog (61)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -40,7 +40,6 @@
 - [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md) cache lane sample lists and measure the obstacle pass · task · medium · M-0195
 - [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) CSR collision grid bench against the HashMap grid · task · medium · M-0196
 - [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) allocation count and timing of the OMSI tile scanner · task · medium · blocked by ISS-240
-- [ISS-247](issues/tasks/ISS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · medium
 - [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · medium
 - [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · medium
 - [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) Research: one definition of the content language for both compilers · task · medium · M-0208 · research
@@ -73,7 +72,7 @@
 
 _None._
 
-## In Progress (105)
+## In Progress (108)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -121,6 +120,7 @@ _None._
 - [ISS-200](issues/epics/ISS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · medium · M-0201
 - [ISS-215](issues/epics/ISS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · medium · M-0202
 - [ISS-226](issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · medium · M-0202
+- [ISS-247](issues/tasks/ISS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · medium · M-0052
 - [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · medium · M-0182
 - [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) Epic: Anima, the OPTS content language · epic · medium · M-0208
 - [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) Anima specification, part 1: types and objects · task · medium · M-0208 · docs
@@ -130,7 +130,9 @@ _None._
 - [ISS-260](issues/tasks/ISS-260-anima-lexer.md) Anima lexer · task · medium · M-0209
 - [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) M-0124 marked complete with an open item · task · low · M-0124
 - [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · low · M-0123
+- [ISS-044](issues/tasks/ISS-044-collision-response-beyond-first-version.md) Collision response beyond the first version · task · low · M-0171
 - [ISS-048](issues/gaps/ISS-048-challenges-and-scoring.md) Challenges and scoring have no plan · gap · low · M-0172
+- [ISS-049](issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) Gamepad, wheel and driver's desk input · task · low · M-0035
 - [ISS-053](issues/tasks/ISS-053-stop-dependent-fares.md) Fare computation and stop-dependent prices · task · low · M-0170
 - [ISS-055](issues/bugs/ISS-055-menu-alignment.md) Key chips of different width push the Help table's descriptions out of line · bug · low · M-0174
 - [ISS-056](issues/bugs/ISS-056-reset-label-contrast.md) The Reset label is nearly invisible on the light theme · bug · low · M-0065
@@ -185,7 +187,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (81)
+## Closed (79)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -249,9 +251,7 @@ _None._
 - [ISS-033](issues/tasks/ISS-033-test-support-in-production.md) Test support in the production library and dead-code allows · task · low · M-0040 · completed
 - [ISS-034](issues/gaps/ISS-034-total-line-budget.md) Structure ratchet has no total-line budget · gap · low · M-0147 · obsolete
 - [ISS-035](issues/gaps/ISS-035-duplication-and-unused-pub.md) Duplicated code and unused pub items not measured · gap · low · M-0040 · completed
-- [ISS-044](issues/tasks/ISS-044-collision-response-beyond-first-version.md) Collision response beyond the first version · task · low · M-0171 · completed
 - [ISS-045](issues/gaps/ISS-045-trackir-head-tracking.md) TrackIR head tracking has no owner decision · gap · low · M-0166 · completed
-- [ISS-049](issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) Gamepad, wheel and driver's desk input · task · low · M-0035 · completed
 - [ISS-052](issues/tasks/ISS-052-vehicle-component-swaps.md) Vehicle component swaps (displays, on-board computer, ticket printer) · task · low · M-0169 · completed
 - [ISS-069](issues/tasks/ISS-069-world-loader-home-in-opts-bevy.md) The world loader is not in opts-bevy as M-0046 planned · task · low · M-0046 · completed
 - [ISS-079](issues/tasks/ISS-079-course-geometry-research-approval.md) Course geometry and path recognition: research waiting for approval · task · low · M-0105 · completed
