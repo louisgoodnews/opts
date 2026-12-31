@@ -63,7 +63,9 @@ scripts/agent-worktree.sh parse-links origin/master   # ../opts-wt-parse-links o
 ```
 
 **Removal.** A worktree is removed once its branch is in `master` and its agent has posted `DONE`, never before. The
-helper checks both, and that the checkout is clean, and posts the `REMOVED` entry:
+helper checks both, and posts the `REMOVED` entry. It keeps a worktree with uncommitted, untracked or ignored files
+(except `target/` and `__pycache__/`), and one whose `DONE` is not newer than its latest `DEPLOY` and `REMOVED` and than
+the worktree itself:
 
 ```sh
 git fetch origin
