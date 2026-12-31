@@ -57,6 +57,11 @@ name = "traffic_step"
 harness = false
 
 [[bench]]
+# ISS-238: the obstacle pass split into sample build, coarse scan and footprint work (200 obstacles).
+name = "obstacle_parts"
+harness = false
+
+[[bench]]
 # M-0183: compose_tile_ground at 256 and 512 pixels with four layers (audit §7.2).
 name = "ground_compose"
 harness = false

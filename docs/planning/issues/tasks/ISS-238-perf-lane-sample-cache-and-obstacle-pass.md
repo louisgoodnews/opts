@@ -46,7 +46,7 @@ Synthetic bench topology only. No OMSI asset is read (ADR-0002).
 
 ## Measurement (2026-12-31)
 
-Bench: `traffic_obstacle_pass` (agents {1k, 5k, 10k} x obstacles {0, 50, 200}, seed 183, 1/64 s step) and `traffic_obstacle_parts` (the 200-obstacle pass split into sample build, coarse lane scan and footprint work), both in `crates/opts-benchmark/benches/traffic_step.rs`, commit `a87fc95a`. Run with `cargo bench -p opts-benchmark --no-default-features --bench traffic_step -- traffic_obstacle --sample-size 20 --measurement-time 2 --warm-up-time 1`.
+Bench: `traffic_obstacle_pass` (agents {1k, 5k, 10k} x obstacles {0, 50, 200}, seed 183, 1/64 s step) and `traffic_obstacle_parts` (the 200-obstacle pass split into sample build, coarse lane scan and footprint work). The first is in `crates/opts-benchmark/benches/traffic_step.rs`, the second in `obstacle_parts.rs` (split out in a later commit for the 150-line rule; the code is the same). Commit `a87fc95a`. Run with `cargo bench -p opts-benchmark --no-default-features --bench traffic_step -- traffic_obstacle --sample-size 20 --measurement-time 2 --warm-up-time 1`.
 
 Deviation from the default settings (100 samples, 5 s): the grid was run with 20 samples and 2 s measurement time. The grid itself is unchanged. At the default settings the criterion progress lines already projected several minutes for the grid, so the sample count and time were reduced, not the grid.
 
