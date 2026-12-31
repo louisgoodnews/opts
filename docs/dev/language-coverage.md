@@ -1,7 +1,7 @@
 # Language coverage register
 
 Every new OPTS feature must be controllable from the scripting language (Definition of Done, item 12 in the
-[board](../planning/BOARD.md); design in [ADR-0061](../src/adr/0061-vbl-as-a-language.md)). The host interface does not
+[board](../planning/BOARD.md); design in [ADR-0061](../src/adr/0061-anima-language.md)). The host interface does not
 exist yet. Until it does, whoever builds a feature adds a row here. The rows become the `opts` library.
 
 One row per feature:

@@ -92,7 +92,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 84 | [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) | Main checkout falls behind after worktree pushes | bug | medium | - | backlog | - | - |
 | 85 | [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) | Board and issue statuses drift again after the 2026-12-27 merges | task | medium | - | backlog | - | - |
 | 86 | [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | backlog | M-0182 | - |
-| 87 | [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) | Epic: VBL as a complete language | epic | medium | - | backlog | M-0208 | - |
+| 87 | [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | backlog | M-0208 | - |
 | 88 | [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | backlog | M-0208 | - |
 | 89 | [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) | M-0124 marked complete with an open item | task | low | minor | in-progress | M-0124 | - |
 | 90 | [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) | Electric bus state of charge is not read | gap | low | minor | in-progress | M-0123 | - |

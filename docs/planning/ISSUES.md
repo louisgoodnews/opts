@@ -46,7 +46,7 @@
 - [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · medium
 - [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · medium
 - [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · medium · M-0182
-- [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) Epic: VBL as a complete language · epic · medium · M-0208
+- [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) Epic: Anima, the OPTS content language · epic · medium · M-0208
 - [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) Research: one definition of the content language for both compilers · task · medium · M-0208 · research
 - [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred

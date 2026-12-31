@@ -22,7 +22,7 @@ updated: 2026-12-31
 
 Two compilers read `.vbl` today: a Python one in the project lead's vehicle building project and the Rust crate
 `opts-vbl`. The project lead decided on 2026-12-31 that a written specification defines the language and that both
-compilers follow it ([ADR-0061](../../../src/adr/0061-vbl-as-a-language.md), "Answered by the project lead").
+compilers follow it ([ADR-0061](../../../src/adr/0061-anima-language.md), "Answered by the project lead").
 
 This task finds out what the specification and its tests must look like. It writes no compiler code.
 

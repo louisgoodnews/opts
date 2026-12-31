@@ -1,18 +1,20 @@
-# ADR-0061: Design VBL as the Language for All OPTS Content
+# ADR-0061: Anima, One Language for All OPTS Content
 
 | Metadata | Value |
 | :--- | :--- |
 | **ADR ID** | 0061 |
-| **Status** | 🟡 Proposed (third draft: the object model of the project lead, all content domains) |
+| **Status** | 🟡 Proposed (fourth draft: the object model of the project lead, all content domains) |
 | **Date** | 2026-12-31 |
 | **Deciders** | Project lead |
 | **Supersedes** | None. If accepted, it widens decisions D4 and D7 of the [scripting strategy](../../dev/research/opts-scripting/219-strategy.md) and the VBL stages of the [native pack strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md) (see "What changes") |
 | **Superseded by** | None |
 | **Builds on** | [ADR-0002](0002-clean-room-policy.md), [ADR-0014](0014-data-model-separation.md), [ADR-0059](0059-native-formats-read-only-omsi.md) |
-| **Research** | [What modern languages offer VBL](../../dev/research/opts-scripting/252-modern-language-survey.md) |
+| **Research** | [What modern languages offer Anima](../../dev/research/opts-scripting/252-modern-language-survey.md) |
 | **Milestone** | [M-0208](../roadmap/phase-23/M-0208.md) |
 
-All VBL code on this page illustrates the design. The syntax is not final, and none of it compiles today.
+Anima is the name of the language; its files end in `.anima`. "VBL" on this page means the vehicle format that exists today and that Anima replaces.
+
+All Anima code on this page illustrates the design. The syntax is not final, and none of it compiles today.
 
 ---
 
@@ -33,16 +35,18 @@ The project lead set these requirements on 2026-12-31:
 2. An **instance** is the specific thing. It may differ in values, in behaviour, and in the type of its parts: the driver's door of one car may be an outward sliding door instead of an inward swinging door, and one leaf of it may open late.
 3. A struct is immutable and has getters only. An `impl` may be mutable. The instance decides last whether it can be changed. Getters and setters are implicit.
 4. Loading goes from the general to the specific: struct, `impl`, instance. Modules of an instance switch equipment, as set-vars do in OMSI content.
-5. VBL covers **all content OPTS supports now and later**: weather, terraforming, whole vehicles and their parts, people, animals, sound emitters, traffic lights, right of way. Every new OPTS feature must extend the language.
+5. Anima covers **all content OPTS supports now and later**: weather, terraforming, whole vehicles and their parts, people, animals, sound emitters, traffic lights, right of way. Every new OPTS feature must extend the language.
 6. It must exceed what OMSI scripts can express, and offer a hands-off way in parallel.
-7. It has a standard library, OPTS functions, and a legacy layer that translates `.osc` into `.vbl`. It may become a project of its own.
-8. Modern languages are to be used as a source of ideas, and AI agents will write scripts or help to write them.
+7. It has a standard library, OPTS functions, and a legacy layer that translates `.osc` into `.anima`. It may become a project of its own.
+8. It is statically typed, light and fast, and simple to write, although what it describes is complex. Every return is a result that the caller can ask for errors.
+9. Scripts can say where a part sits, so that this is not fixed in the 3D model.
+10. Modern languages are to be used as a source of ideas, and AI agents will write scripts or help to write them.
 
 ---
 
 ## 🎯 Decision
 
-**We will design VBL as a complete, statically typed language in which a struct says what a thing is, a trait says what it can do, an `impl` gives its default behaviour, and an instance is one specific thing that may deviate from all of it. Every content domain of OPTS is reached through this one model.**
+**We will design Anima as a complete, statically typed language in which a struct says what a thing is, a trait says what it can do, an `impl` gives its default behaviour, and an instance is one specific thing that may deviate from all of it. Every content domain of OPTS is reached through this one model.**
 
 ### 1. The object model
 
@@ -57,24 +61,34 @@ The project lead set these requirements on 2026-12-31:
 ```text
 trait Door {
     out position: 0..1
-    fn open()
-    fn close()
+    sequence open()          // takes several ticks
+    sequence close()
 }
 
 struct SwingDoor {
-    open_time: 2.1 s             // definition
+    open_time: s = 2.1 s         // definition
     state position: 0..1 = 0     // changed only by the impl
     left_leaf:  Leaf
     right_leaf: Leaf
 }
 
 impl mut Door for SwingDoor {
-    fn open()  { all { left_leaf.move_to(1); right_leaf.move_to(1) } }
-    fn close() { all { left_leaf.move_to(0); right_leaf.move_to(0) } }
+    sequence open() {
+        all {
+            left_leaf.move_to(1)
+            right_leaf.move_to(1)
+        }
+    }
+    sequence close() {
+        all {
+            left_leaf.move_to(0)
+            right_leaf.move_to(0)
+        }
+    }
 }
 
 struct Musterbus_18 {
-    mass: 17000 kg
+    mass: kg = 17000 kg
     driver_door: Door = new SwingDoor {}     // a slot: anything with the trait fits
     door_2:      Door = new SwingDoor {}
     door_3:      Door = new SwingDoor {}
@@ -95,7 +109,11 @@ instance "1520" = new Musterbus_18 {
 }
 
 impl Door for "1520".door_3 {                           // behaviour of this car only
-    fn open() { warning_tone.play(); wait 1 s; default.open() }
+    sequence open() {
+        warning_tone.play()
+        wait 1 s
+        default.open()
+    }
 }
 ```
 
@@ -139,7 +157,7 @@ instance "1520" = new Musterbus_18 {
 
 module RoofClimate of "1520" {
     switch roof_climate {
-        true  => install roof.unit = new RoofClimateUnit { cooling: 32 kW }
+        true  => install roof.unit = new RoofClimateUnit { cooling: 32 kW } at roof.front
         false => omit roof.unit
     }
 }
@@ -183,11 +201,11 @@ One distinction is needed, because an immutable AI bus must still drive and open
 | **Adjusted** | values, other parts, quirks | the rest |
 | **Full control** | own structs, traits and implementations | the execution |
 
-The level is chosen **per part**. Hands-off is not a second system: it expands to ordinary VBL that the author can display and continue from. Generated quirks ("condition: worn") come from a seed derived from the identity of the instance, so a car has the same quirks in every run.
+The level is chosen **per part**. Hands-off is not a second system: it expands to ordinary Anima that the author can display and continue from. Generated quirks ("condition: worn") come from a seed derived from the identity of the instance, so a car has the same quirks in every run.
 
 ### 7. One model, all domains
 
-Not everything in the world runs at the same time or has the same owner. VBL has three **phases**:
+Not everything in the world runs at the same time or has the same owner. Anima has three **phases**:
 
 | Phase | When | Used for |
 | :--- | :--- | :--- |
@@ -195,9 +213,9 @@ Not everything in the world runs at the same time or has the same owner. VBL has
 | `tick` | fixed simulation steps, under a budget | doors, pneumatics, walking, signal programs |
 | `event` | when something happens | speech, ticket printing, faults |
 
-Domains and what VBL describes in them. The last column names existing crates that are candidates for the connection; the interfaces themselves do not exist yet.
+Domains and what Anima describes in them. The last column names existing crates that are candidates for the connection; the interfaces themselves do not exist yet.
 
-| Domain | VBL describes | Mostly in | Near to |
+| Domain | Anima describes | Mostly in | Near to |
 | :--- | :--- | :--- | :--- |
 | Weather | courses, fronts, transitions, reactions | `tick`, `event` | `opts-omsi-weather`, `opts-traffic-weather` |
 | Terrain | shaping, embankments, cuttings, planting rules | `build` | `opts-terrain-core` |
@@ -213,9 +231,10 @@ Four forms carry most of this and belong to the language, because plain `if` cha
 ```text
 // Sequence: runs over several ticks and can be saved in the middle.
 sequence depart(bus: Bus) {
-    bus.close_doors()
-    first { bus.doors_closed; after 6 s { bus.report(DoorFault) } }
-    bus.release_brake()
+    ask bus.close_doors() within 6 s {
+        ok       => bus.release_brake()
+        error(e) => bus.report(e)
+    }
 }
 
 // Rules: data with a priority, not code spread over many places.
@@ -235,25 +254,107 @@ speech WaitingPassenger {
 build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 1 : 1.5) }
 ```
 
-- **State machines** with exhaustive `match` cover everything with clear states: ticket printers, signal programs, a person who waits, boards and sits.
-- **Connections** link parts that exchange air, current or heat (`connect compressor.out -> tank_1.in`). A library solver with fixed steps computes them. VBL has no general equation solver.
+- **State machines** with exhaustive `switch` cover everything with clear states: ticket printers, signal programs, a person who waits, boards and sits.
+- **Connections** link parts that exchange air, current or heat (`connect compressor.out -> tank_1.in`). A library solver with fixed steps computes them. Anima has no general equation solver.
 - **Shared things have one owner.** There is one weather and one terrain. A script asks the owner through its operations; competing requests are settled by a declared priority.
 - **Permissions.** A function that touches the world says so: `fn storm() uses weather.write`. A pack lists what it uses, and a door script cannot change the weather unnoticed.
 
-**What stays in the engine.** Rendering, collision, the tyre and body solver, audio mixing and path finding remain Rust. VBL sets their parameters and connects to them at declared points; it does not replace them. This limit exists for speed and is moved per extension point, when a need is shown.
+**What stays in the engine.** Rendering, collision, the tyre and body solver, audio mixing and path finding remain Rust. Anima sets their parameters and connects to them at declared points; it does not replace them. This limit exists for speed and is moved per extension point, when a need is shown.
 
 **Every new feature extends the language.** A new OPTS feature is finished only when the language can control it. The project lead decided this on 2026-12-31; it is item 12 of the Definition of Done in the [board](../../planning/BOARD.md). Until the host interface exists, the interface of a feature is written into the [language coverage register](../../dev/language-coverage.md), so that nothing has to be collected later.
 
-### 8. Further language features
+### 8. Where a part sits
 
-- Static types with inference (D2), units on every physical value, value ranges (`0..1`).
-- `enum` with data and exhaustive `match`; a missing value is an explicit optional, there is no `null`.
-- Generic parts (`array<Door, 3>`), functions, modules, curves and tables.
-- Randomness only from named, seeded sources; no access to the wall clock, files or network.
-- **Editions:** a pack names the language edition it was written for. A new edition may change syntax without breaking old packs.
-- Built-in tests: `test "door 2 opens late" { ... }` runs headless.
+The script decides where a part sits. The 3D model supplies the shape and, if its author likes, **named points**; it does not have to fix positions.
 
-### 9. Written by people and by AI agents
+```text
+struct Musterbus_18 {
+    roof_front: Point = body.point("roof_front")                       // a named point of the model
+    roof_rear:  Point = body.at { forward: -4.20 m, up: 3.05 m }       // or a place given in the script
+}
+
+instance "1520" = new Musterbus_18 {
+    roof.unit at roof_front { forward: 0.40 m, up: 0.02 m, turn: 180 deg }
+}
+```
+
+- Directions have names (`forward`, `right`, `up`, `turn`) and units. Nobody has to know which axis points up in which program.
+- The rule of section 2 applies: the struct gives the usual place, an instance may move the part. The place in the script wins over the point in the model.
+- A place belongs to the parent. A unit on the rear section of an articulated bus moves with that section.
+- The part brings its weight, so moving it also moves the centre of gravity.
+- The editor writes back: dragging the unit in the 3D view changes the numbers in the instance.
+- A check warns when a part floats, sits inside another one, or leaves the permitted outline.
+- **The limit:** a script moves whole parts. An opening in the roof skin or a bent pipe is geometry and needs another mesh, which a `variant` can select.
+- `PartSlot` in `opts-model` is the starting point. Today it names an anchor node inside the `.glb` file and has no offset, so the model decides alone.
+
+### 9. Small on the surface
+
+What Anima describes is complex, so writing it must not be. The rule: **one way for each thing, words before symbols, and no feature that only saves characters.**
+
+**Types.** Anima is statically typed and checked completely before anything runs.
+
+| Where | Type | Why |
+| :--- | :--- | :--- |
+| Fields, options, state, parameters, return values, traits | **must be written** | others read and use them; an error is reported where it was made |
+| Local variables | may be left out: `let pause = 0.3 s` is a time | the value next to it already says it; the editor shows the type |
+| Local variables without a clear value, such as an empty list | must be written | there is nothing to infer from |
+
+Inference costs nothing while the simulation runs, because it is finished before the script starts. It is also kept cheap for the compiler: it never looks beyond one function, there are no implicit conversions, and overloads do not exist. That is where Swift's checker becomes slow, and Anima leaves it out. A pack may demand written types everywhere (`types: explicit`).
+
+**Results.** Every call gives a result, without anybody writing `Result` in a signature.
+
+```text
+ask door_2.open() {                      // deal with both cases
+    ok       => log("door 2 is open")
+    error(e) => driver.show(e)
+}
+
+let pressure = tank_1.read() else 0 bar  // use a replacement value
+try door_2.open()                        // pass the error on to my caller
+fail DoorBlocked { by: passenger }       // report an error of my own
+```
+
+- The compiler knows which functions can fail. A possible error that is neither asked for, replaced nor passed on is a **compile error**, so none is lost silently.
+- A function that cannot fail is used directly. It has no extra cost, and `ask` on it is reported as unnecessary.
+- `error` can be split by kind: `error(DoorBlocked) => ...`.
+- There are no exceptions and no `null`. A value that may be missing has the type `optional` and is asked in the same way.
+
+**Control flow.** Four forms, all with braces:
+
+| Form | Notes |
+| :--- | :--- |
+| `if` / `else` | also gives a value; this replaces the `? :` of other languages |
+| `switch` | must cover all cases, does not fall through, can look inside a value |
+| `for door in doors`, `for i in 1..3` | the only counting loop; there is no `for (;;)` |
+| `while` | under the instruction budget |
+
+**Working together over time.** This is where Anima goes beyond usual script languages:
+
+| Form | Example | Meaning |
+| :--- | :--- | :--- |
+| Pipe | `passengers \|> waiting() \|> nearest(door_2)` | read from left to right instead of inside out |
+| Sequence | `wait 1 s`, `all { }`, `first { }` | steps that last several ticks; only allowed in a `sequence` |
+| Handshake | `ask signal.green(for: self) within 20 s { ... }` | one side asks, the other **accepts** or **refuses**, and silence becomes the error `Timeout` |
+| Handover | `give ticket to passenger` | exactly one owner; the giver can no longer use the ticket |
+
+```text
+// The other side of the handshake.
+impl mut Requests for TrafficLight {
+    on ask green(for: Vehicle) {
+        if program.can_extend() { accept } else { refuse BusyJunction }
+    }
+}
+```
+
+Driver and door release, bus and traffic light, two coupling vehicles, passenger and ticket printer: all are handshakes. With one form for them, "the other side never answered" cannot be forgotten.
+
+**Ownership check, light.** Every state has one owner that writes it; everybody else reads or asks (section 5). `give` moves an owner. The compiler checks both. Anima has no lifetimes and no borrow notation as Rust has: the VM manages memory, so authors need not.
+
+**Left out on purpose:** inheritance, operator overloading, macros, exceptions, implicit conversions, default arguments that depend on other arguments, several spellings for one thing.
+
+**Also part of the language:** units on every physical value and value ranges (`0..1`); `enum` with data; generic lists (`list<Door>`); modules, curves and tables; randomness only from named, seeded sources; no access to the wall clock, files or network. A pack names the language **edition** it was written for, so a later edition can change syntax without breaking it. `test "door 2 opens late" { ... }` runs headless.
+
+### 10. Written by people and by AI agents
 
 Much of this content will be written by AI agents or with their help. What helps them also helps people:
 
@@ -263,7 +364,7 @@ Much of this content will be written by AI agents or with their help. What helps
 - **Fast proof.** `test` blocks run headless and give the same result every time.
 - **Bounded damage.** Permissions (`uses`) and the budget apply to agent-written scripts like to all others.
 
-### 10. Libraries
+### 11. Libraries
 
 | Layer | Content | May depend on |
 | :--- | :--- | :--- |
@@ -274,14 +375,18 @@ Much of this content will be written by AI agents or with their help. What helps
 
 New native content does not use `legacy`; the compiler warns when it does.
 
-### 11. Compiler and runtime
+### 12. Compiler and runtime
 
+- **OPTS compiles Anima itself.** Authors ship `.anima` source and need no tool. OPTS checks and compiles it when a pack is loaded and keeps the bytecode; it compiles again only when the source, the compiler or the host interface changes. Saving a file in the editor reloads it.
+- **The checker also stands alone.** `anima check` and the editor use the same checker as the game, so there is one answer to "is this correct".
+- **No machine code for now.** Bytecode is portable, can be limited by a budget and gives the same result everywhere. Native code is considered only if a measurement shows that the VM is too slow.
 - The path is source, syntax tree, checked typed intermediate form, VM bytecode. The detour through generated script text ends.
 - The VM stays: pure Rust, count-based budget, single-threaded and deterministic (D1, D3, D7). The budget applies to `tick` and `event`; `build` has its own, larger one.
 - Instances of one type share one program. An instance stores its state and its deviations.
+- Speed is a requirement with a number, set from measurements in proof 1: time to check and compile a whole vehicle, and instructions per tick for a bus with all systems.
 - Unknown names, unused parameters and unit errors are reported with their source position.
 
-### 12. Legacy layer: `.osc` to `.vbl`
+### 13. Legacy layer: `.osc` to `.anima`
 
 - OPTS already compiles `.osc` for its script VM, from its own specification ([script VM](../architecture/script-vm.md), [`.osc`](../formats/text/vehicles/osc.md)). The translator starts from that compiled form, not from a second `.osc` parser.
 - **Stage 1, faithful:** the output behaves the same and uses `legacy` helpers. It may read poorly.
@@ -296,9 +401,9 @@ New native content does not use `legacy`; the compiler warns when it does.
 - Tests in the repository use `.osc` fixtures written by the project.
 - Before a function to share translated scripts is considered, the legal question goes to a lawyer, as ADR-0002 already requires for distribution.
 
-### 13. A separate project, but not yet
+### 14. A separate project, but not yet
 
-VBL lives in this repository in crates that know nothing of Bevy, `opts-game` or OMSI; the host functions reach it through an interface, and the legacy translator is a crate of its own. It moves to its own repository when all three hold:
+Anima lives in this repository in crates that know nothing of Bevy, `opts-game` or OMSI; the host functions reach it through an interface, and the legacy translator is a crate of its own. It moves to its own repository when all three hold:
 
 1. a second consumer exists, for example the vehicle building tools;
 2. the host interface has been stable for two OPTS releases;
@@ -324,18 +429,20 @@ All names are fictional. Both proofs are headless tests.
 | A8 | 100 cars of the type hold one compiled program; the test counts programs. |
 | A9 | With `roof_climate = false`, the unit is not loaded: the car is lighter by its mass and has no such part. With `true` it is there. A misspelt option does not compile. |
 | A10 | A repaint that names 1520 loads 1520. Asking for the type loads the default instance if there is one, and otherwise struct and `impl` alone. |
+| A11 | `door_2.open()` on a blocked door gives the error `DoorBlocked`. Leaving out both `ask`, `else` and `try` does not compile. |
+| A12 | The climate unit sits where the instance puts it, the centre of gravity moves with it, and the `.glb` file is unchanged. |
 
 **Proof 2, not a vehicle.** A stop with a platform door, a traffic light and a waiting person in changing weather.
 
 | # | Criterion |
 | :--- | :--- |
 | B1 | `SwingDoor` runs unchanged as the platform door. |
-| B2 | The traffic light follows a program written in VBL and serves a bus request. |
+| B2 | The traffic light follows a program written in Anima and answers the handshake of a bus: accepted, refused and no answer each lead to their own branch. |
 | B3 | The person speaks about the rain only when it rains, and no more often than declared; the same seed gives the same sentences. |
 | B4 | Terrain raised in the `build` phase is identical in two runs from the same seed. |
 | B5 | A script without `uses weather.write` that calls a weather operation does not compile. |
 
-**Translator, later.** C1: a project-written `.osc` door fixture, translated to VBL, gives the same outputs as in the `.osc` VM over the recorded inputs.
+**Translator, later.** C1: a project-written `.osc` door fixture, translated to Anima, gives the same outputs as in the `.osc` VM over the recorded inputs.
 
 ---
 
@@ -358,6 +465,10 @@ All names are fictional. Both proofs are headless tests.
 | Everything mutable, or setters for state | Any script could change any door; saves and replays become unreliable |
 | One language per domain | Weather, signals and people influence each other; eight small languages would each need tools and documentation |
 | Extend `opts-script-lang` only | No declarative level, no part model |
+| Types written everywhere | More noise in short functions; available per pack for those who want it |
+| Types left out everywhere | Errors then appear far from their cause, and a reader has to guess what a function takes |
+| Exceptions | Nobody sees in the source that a call can fail |
+| Positions only in the 3D model | Every other place of a part would need another export |
 | Embed Lua or Rhai | Decided against in D1; no units, no part model |
 | A separate repository now | The host interface still changes often; every change would need two coordinated releases |
 
@@ -366,7 +477,7 @@ All names are fictional. Both proofs are headless tests.
 - **D4** (fixed set of handlers per kind; writes only to declared outputs): kinds and handlers are replaced by traits and phases. Writing only to declared outputs stays and becomes stricter.
 - **D7** (state resets when a declaration changes): stays for the first slice. State per part path would later allow keeping unaffected parts.
 - **Stage D of the native pack strategy** (OMSI vehicles stay on `opts-omsi`): stays the default; the translator is added as an option.
-- **Phase 23 note** ("never copies `.osc` syntax, scripts, or text"): stays true for VBL itself and for the repository.
+- **Phase 23 note** ("never copies `.osc` syntax, scripts, or text"): stays true for Anima itself and for the repository.
 
 ## 🌊 Consequences
 
@@ -390,6 +501,8 @@ Each step becomes its own milestone after this ADR is accepted.
 
 ## ☑️ Answered by the project lead (2026-12-31)
 
+- **Name.** Anima. The extension is `.anima` and not `.anim`, which Unity and Maya use for animation files. A search on 2026-12-31 found no language of this name; it was not a trademark search.
+- **Style.** Statically typed, no syntactic sugar, compiled by OPTS itself.
 - **One language for authors.** `opts-script-lang` becomes the internal form. Authors learn and see only the outward language.
 - **Every new feature extends the language.** Item 12 of the Definition of Done.
 - **Mutability.** The struct is immutable, the `impl` may be `mut`, the instance decides last (section 5).
@@ -397,12 +510,12 @@ Each step becomes its own milestone after this ADR is accepted.
 
 ## ❓ Open questions for the project lead
 
-1. **Name.** The language is to stand for what brings things to life, not only for vehicles or timetables. Proposal: **Anima** (Latin for what animates a body), extension `.anima`: the struct is the body, the `impl` its anima. Searches on 2026-12-31 found no language of that name and no use of the extension; `.anim`, used by Unity and Maya, is close. It was not a trademark search. Considered: "Takt" (rejected by the project lead: too narrow), "Live" (hard to search for, known from music software), "Vita" (PlayStation Vita), OSL and `.opts.osl` (both end in `.osl`, the extension of the Open Shading Language that Blender supports). This ADR says VBL until the name is decided.
-2. **Clean-room reading of the translator.** Section 12 is the project's technical reading of ADR-0002, not legal advice.
+1. **Clean-room reading of the translator.** Section 13 is the project's technical reading of ADR-0002, not legal advice.
+2. **Acceptance of this draft.** The language specification starts when the project lead accepts it.
 
 ## 🔗 References
 
-- [What modern languages offer VBL](../../dev/research/opts-scripting/252-modern-language-survey.md)
+- [What modern languages offer Anima](../../dev/research/opts-scripting/252-modern-language-survey.md)
 - [Native packs and VBL strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md), [VBL compatibility summary](../../dev/research/vbl-compatibility-2026-12-29.md)
 - [Scripting strategy with D1 to D8](../../dev/research/opts-scripting/219-strategy.md)
 - [Phase 23](../roadmap/phase-23/README.md)
