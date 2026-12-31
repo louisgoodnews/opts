@@ -59,6 +59,21 @@ its command. The runner is the same Python on every OS; `local-ci.sh` and `local
 A build runs under one lock (`<git common dir>/prflow/build.lock`, or the path in
 `OPTS_BUILD_LOCK`), so two gates never compile at once. The lock works on Linux, macOS and Windows.
 
+## Running any command under the lock
+
+`scripts/locked.py` runs a command under the same lock, from the folder it is started in:
+
+```
+python3 scripts/locked.py cargo test -p opts-l10n
+```
+
+It takes the lock file of `local_ci.py` (`scripts/prflow/lock.py`, `build_lock_file`). When the caller
+already holds the lock (`OPTS_BUILD_LOCK_HELD` set), it runs the command without locking again. The
+command always gets `OPTS_BUILD_LOCK_HELD=1`, so a nested `local_ci.py` does not wait for its parent.
+It prints one line on stderr when it has to wait, returns the command's exit code, passes Ctrl-C on,
+exits with 2 for an empty command and 127 when the program cannot be started. No shell is used, so
+it works the same on Linux, macOS and Windows. `local_ci.py` needs no wrapper: it takes the lock itself.
+
 ## State and GitHub access
 
 - The record of each branch is `<git common dir>/prflow/<branch with / as __>.json`. The common

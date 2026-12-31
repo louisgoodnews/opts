@@ -9,7 +9,6 @@ for measuring the gain. A module whose result is reused (ISS-234) is not run: `C
 from __future__ import annotations
 
 import contextlib
-import os
 import re
 import subprocess
 import sys
@@ -19,7 +18,7 @@ from pathlib import Path
 from typing import Callable
 
 import cilib
-from prflow.lock import build_lock
+from prflow.lock import build_lock, build_lock_file
 from skipcount import inner_skips
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -46,20 +45,12 @@ def shown(path: Path) -> str:
     return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
 
 
-def build_lock_file() -> Path:
-    """The lock that runs builds one at a time: OPTS_BUILD_LOCK, else prflow's file in the git common dir."""
-    if os.environ.get("OPTS_BUILD_LOCK"):
-        return Path(os.environ["OPTS_BUILD_LOCK"])
-    common = cilib.output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"])
-    return Path(common or ROOT / ".git") / "prflow" / "build.lock"
-
-
 class Context:
     """What one run shares between its strands: the environment, the log folder, the lock and the results."""
 
     def __init__(self, env: dict[str, str], folder: Path, *, serial: bool, fail_fast: bool, held: bool,
                  reuse: Callable[[Module], str] | None = None):
-        self.env, self.folder, self.lock_file = env, folder, build_lock_file()
+        self.env, self.folder, self.lock_file = env, folder, build_lock_file(ROOT)
         self.serial, self.fail_fast, self.held, self.reuse = serial, fail_fast, held, reuse
         self.stop, self.guard = threading.Event(), threading.Lock()
         self.done: dict[str, tuple[str, str]] = {}  # module name -> (result, summary row)
