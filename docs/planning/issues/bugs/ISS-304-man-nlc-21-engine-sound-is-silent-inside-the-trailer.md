@@ -29,3 +29,5 @@ The engine sound is heard inside the trailer.
 
 - [ ] The interior sound zones of the trailer are checked, and the cause is recorded.
 - [ ] The engine sound is audible inside the trailer in the game.
+
+Research on the causes (2026-12-31): [iss304-305-sound-causes-2026-12-31.md](../../../dev/research/iss304-305-sound-causes-2026-12-31.md)
