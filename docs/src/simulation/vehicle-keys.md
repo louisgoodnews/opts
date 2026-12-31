@@ -75,8 +75,10 @@ and trains; both start with OMSI's key. The player's vehicle decides which one i
 changes when the player switches vehicle. Actions of one kind only keep their one setting (bus doors, microphone;
 the tram's side selection, power lever, direction, points keys). Keys are checked against clashes **within one
 layout**: Q may be the bus's microphone and the tram's lever, J may be the bus's hazard lights and the tram's
-headlights. A key that drives the vehicle (W is the throttle of a bus) stays refused in a bus layout and is free in
-a tram's, where W is the direction selector. The settings page lists the tram rows next to the bus rows
+headlights. A key that drives the vehicle stays refused in both layouts when both kinds read it: W is the throttle of a
+bus and the direction selector of a tram, S the brake and the tram's reverse switch. A key that only one kind
+reads is free in the other layout: the gears D, N and R are free in a tram's layout (a tram has no gear
+selector), and F3, the tram's other cab, is free in a bus's. The settings page lists the tram rows next to the bus rows
 ("(trams, trains)") and has its own reset row; the help overlay and `vehicle.keys` show the layout of the vehicle in use.
 
 ## Open

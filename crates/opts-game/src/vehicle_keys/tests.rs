@@ -1,6 +1,7 @@
 //! Unit tests for `super` (`vehicle_keys.rs`).
 
 mod drive;
+mod layouts;
 mod registry;
 
 use super::*;
