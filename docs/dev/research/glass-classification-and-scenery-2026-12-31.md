@@ -83,10 +83,10 @@
 | C6 | Glass in transmap pass with a mirror-like name | Forced glass (`names.rs` not consulted, `registry.rs:29`) | `registry.rs:29-30` | Intended. |
 | C7 | Opaque texture with diffuse alpha < 0.99 named `fenster` | Blend, so glass | `material.rs:93` | Intended, but diffuse alpha is a tint, not coverage. Open. |
 | C8 | Same pooled handle for two names (same content and image) | First name wins (`registry.rs:50`) | `registry.rs:50`, `instancing pool keys.rs:43` | Low likelihood; no evidence. |
-| C9 | Glass material after `sentinel` replacement | Sentinel material is what is noted; a missing window becomes opaque sentinel, so no glass | `assemble.rs:44-49`, `:67` | Intended. |
+| C9 | Missing texture (sentinel material) | The sentinel replaces the material before it is noted (`assemble.rs:53-55`, `:67`), so a missing window is noted as the sentinel's kind, not glass | `assemble.rs:53-55`, `:67` | Intended; line numbers not re-checked. |
 | C10 | Names with `glas` inside unrelated words (`glasur`, `Glaskoerper`) | Only matters if blended | `names.rs:10` | Low. |
 
-Also: an opaque window (`[matl_alpha] 0`) that is registered as glass by the transmap path does not exist, because the transmap glass is built only from a split.
+The transmap glass pass is built only when the split applies (`texture_and_material.rs:64-99`, `split` at its line 74 area), so an unsplit window never reaches the forced path.
 
 ## 4. Proposed approach and synthetic tests (ISS-133, ISS-134)
 
@@ -105,7 +105,7 @@ pub fn wants_glass_copy(kind: Option<SurfaceKind>, runtime_edited: bool, has_sto
 4. Water: name `wasser.dds` blended gives `None`; a copy is impossible without a store (`has_store=false`).
 5. Plain opaque `fenster.tga` (not blended) gives `None` (already in `setting.rs:8`).
 6. Registry: `note_surface(h, Some("fenster.tga"), &blended, false)` then `note_surface(h, Some("karosserie.bmp"), &blended, false)`: the first kind is kept (`registry.rs:50`). Assert it, so a future change is deliberate.
-7. `note_surface(h, Some("reflexion0.bmp"), &opaque, true)`: force glass needs blend, so the kind is `Mirror`? No: force glass is false when not blended, `classify` gives `Mirror` (`registry.rs:32`). Assert it.
+7. `note_surface(h, Some("reflexion0.bmp"), &opaque, true)`: force glass needs a blended material, so it falls back to `classify` and gives `Mirror` (`registry.rs:29-32`). Assert it.
 
 **Fail-first proof (CLAUDE.md section 4):** a bug fix needs a test that fails on the parent commit. For Approach A the "bug" is the untested decision; the test fails to compile before the function exists. For C1-C3 no fix is proposed here; they need counts first.
 
