@@ -75,6 +75,11 @@ harness = false
 required-features = ["physics"]
 
 [[bench]]
+# ISS-242: World apply cost of 1,000 tile parents with three parts each, spawn per part against spawn_batch.
+name = "spawn_batch"
+harness = false
+
+[[bench]]
 # ISS-237: dispatch cost of the script VM on a synthetic frame block (desk note §3.4).
 name = "script_vm"
 harness = false
@@ -116,3 +121,5 @@ criterion = { version = "0.8.2", default-features = false, features = ["cargo_be
 tempfile = "3"
 # M-0058 phase A: the BC encoder measured by `examples/dxt_mips.rs`.
 texpresso = "2.0"
+# ISS-242: the World spawn paths measured by `benches/spawn_batch.rs` (same version as bevy in Cargo.lock).
+bevy_ecs = "=0.20.1"
