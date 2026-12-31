@@ -2,7 +2,7 @@
 
 # Control Protocol Reference
 
-Protocol version **1.40.0**. Every command below is declared once in the command table; the same table answers `help <command>` and `commands` at runtime, drives the `opts-cli` argument parser and generates this page. Transport, message format, gating and worked sessions are in [the architecture page](../architecture/control-protocol.md).
+Protocol version **1.41.0**. Every command below is declared once in the command table; the same table answers `help <command>` and `commands` at runtime, drives the `opts-cli` argument parser and generates this page. Transport, message format, gating and worked sessions are in [the architecture page](../architecture/control-protocol.md).
 
 *Debug* commands deliberately skip the input layer and its gates (they act on the world directly); every other command goes through the same messages, keys and systems a person would use, so a dialog that swallows a key press also refuses the command (`1009`).
 
@@ -868,6 +868,8 @@ Without `code` the current language. `issue_lines` are the same findings as `fil
 | `debug.wireframe` | `enabled` (boolean) | 1.0 | Toggle wireframe rendering |
 | `debug.normals` | `enabled` (boolean) | 1.0 | Toggle normal visualisation |
 | `debug.stats` | - | 1.0 | Render and loader statistics |
+| `debug.dump` | - | 1.41 | Introspection snapshots from opts-debugging |
+| `debug.check` | - | 1.41 | Health checks from opts-debugging |
 | `hud.alert` *(debug)* | `severity?` (string = info \| warning \| critical)<br>`clear?` (boolean) | 1.0 | Raise or clear a test alert on the HUD |
 | `hud.toast` *(debug)* | `message` (string)<br>`details?` (string) | 1.0 | Show a test toast |
 

@@ -5,6 +5,7 @@
 //! The game writes [`HeadTrackSettings`] from its settings (`opts-game`, `head_track_settings.rs`).
 
 pub mod device;
+pub mod opentrack;
 pub mod pose;
 pub mod state;
 mod systems;
@@ -12,6 +13,9 @@ mod systems;
 use bevy::prelude::*;
 
 pub use device::{open_default_source, HeadPoseError, HeadPoseSource, NoopHeadPoseSource};
+pub use opentrack::{
+    decode_opentrack_packet, OpentrackUdpSource, DEFAULT_OPENTRACK_PORT, OPENTRACK_PACKET_LEN,
+};
 pub use pose::{HeadPose, HEAD_PITCH_LIMIT_DEG, HEAD_YAW_LIMIT_DEG};
 pub use state::{HeadTrackSettings, HeadTrackState, DEFAULT_GAIN, MAX_GAIN};
 

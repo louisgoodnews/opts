@@ -2,7 +2,7 @@
 
 | **Priority** | P2 |
 | **Milestone** | none |
-| **Status** | done: 2026-12-27, commit `c2ac1886` (`agent/gate-tooling`). |
+| **Status** | done 2026-12-27, commit `c2ac1886` (`agent/gate-tooling`). |
 | **Area** | CI tooling (`scripts/ci/checks/65-other-os.py`, `15-format.py`) |
 | **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), options A, B, C |
 

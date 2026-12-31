@@ -123,6 +123,22 @@ impl RailDynamics {
         }
     }
 
+    /// Caps traction power to `available_power_w` from an overhead line / pantograph (`M-0162`).
+    ///
+    /// When `available_power_w <= 0.0`, both `power_w` and `max_traction_n` are zeroed (avoiding
+    /// `0 / 0` in [`Self::acceleration`]) so traction produces zero force.
+    #[must_use]
+    pub fn with_line_power(mut self, available_power_w: f32) -> Self {
+        let avail = available_power_w.max(0.0);
+        if avail == 0.0 {
+            self.power_w = 0.0;
+            self.max_traction_n = 0.0;
+        } else {
+            self.power_w = self.power_w.min(avail);
+        }
+        self
+    }
+
     /// Net acceleration (m/s²) at `speed` (≥ 0, along the direction of travel) on `grade`
     /// (rise per metre, positive uphill in the direction of travel).
     #[must_use]
@@ -130,7 +146,7 @@ impl RailDynamics {
         let v = speed.max(0.0);
         let traction_limit = self.adhesion * self.powered_mass_kg * G;
         let brake_limit = self.adhesion * self.braked_mass_kg * G;
-        let traction = if v >= self.max_speed {
+        let traction = if v >= self.max_speed || self.max_traction_n <= 0.0 || self.power_w <= 0.0 {
             0.0
         } else if let Some(f) = input.script {
             f.traction_n.max(0.0).min(traction_limit)

@@ -6,6 +6,7 @@
 | **Severity** | minor (provisional; rises to major if the scripts supply the aids and OPTS does not run them) |
 | **Milestone** | [M-0165](../../src/roadmap/phase-18/M-0165.md) ABS and ASR Driver Aids (proposed 2026-11-22) |
 | **Status** | open: in scope by owner decision 2026-11-22, milestone M-0165 proposed (not approved to start); desk research 2026-12-23, see Research below. |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 

@@ -2,7 +2,7 @@
 
 *Goal: Completely document the OMSI 2 file formats and asset pipeline before writing a single Rust parser.*
 
-**Status:** 🟡 Nearly complete (status sync 2026-10-25): 11 of 12 milestones done; 20 specs 🟢 Specified, 23 🟡 Draft; GTFS notes (M-0004) and maintainer review open
+**Status:** 🟡 Nearly complete: 11 of 12 milestones done; 20 specs 🟢 Specified, 23 🟡 Draft; GTFS notes written (`a01ee2a7`, M-0004); maintainer review open
 
 The checklist for this phase lives in the [roadmap](../README.md); this page lists its milestones.
 
@@ -11,7 +11,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 - [M-0001 — Vehicle Text Format Specifications](M-0001.md) — 🟢 Complete (maintainer review done 2026-10-07)
 - [M-0002 — Binary Mesh Format Specifications](M-0002.md) — 🟢 Complete
 - [M-0003 — World Format Specifications](M-0003.md) — 🟢 Complete (the first-object tutorial moved to the Phase 3 track)
-- [M-0004 — Transit Data Specifications](M-0004.md) — 🟡 In Progress (GTFS notes open)
+- [M-0004 — Transit Data Specifications](M-0004.md) — 🟡 In Progress (all deliverables written incl. GTFS notes `a01ee2a7`; maintainer review open)
 - [M-0005 — Script Format Specifications](M-0005.md) — 🟢 Complete (maintainer review done 2026-10-07)
 - [M-0006 — Community Wiki Cross-Check & Spec Overhaul](M-0006.md) — 🟢 Complete
 - [M-0007 — Documentation Drift Repair](M-0007.md) — 🟢 Complete
@@ -69,4 +69,4 @@ Note: **📐 Coordinate Systems & Math**
   - [ ] Confirm the drafts' provenance sections against [ADR-0002](../../adr/0002-clean-room-policy.md) (clean-room policy).
 - [ ] **📚 Only shallowly covered:** `.osn` field meanings (only the `[time]` block is specified and read, M-0070), the purpose of `.rra`/`.surf`/`.prt` caches, and vehicle `.dsc` fragments. Tool files (`.pdn`, `.sfk`, `.blend`, …) and `.dll` plug-ins are intentionally not specified.
 - [x] **📚 Format specification milestones** — [M-0001](M-0001.md), [M-0002](M-0002.md), [M-0003](M-0003.md) and [M-0005](M-0005.md) are complete (file: `9d8771ad`)
-- [ ] **🚏 Transit data specifications** — [M-0004](M-0004.md) (in progress; only the low-priority GTFS notes are open; timetable fields now measured in `formats/text/timetable.md`, M-0099)
+- [ ] **🚏 Transit data specifications** — [M-0004](M-0004.md) (in progress; all deliverables written incl. GTFS notes `a01ee2a7`; maintainer review of Draft pages open)

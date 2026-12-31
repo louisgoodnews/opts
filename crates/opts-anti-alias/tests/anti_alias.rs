@@ -1,9 +1,9 @@
 //! The anti-aliasing setting: the texts round-trip, the default is MSAA 4x on the main camera, and
 //! a change of the mode changes the camera's [`Msaa`] and [`Smaa`] components.
 
-use bevy::anti_alias::smaa::Smaa;
-use bevy::prelude::*;
 use opts_anti_alias::{AaMode, AntiAliasPlugin};
+use opts_bevy::bevy::anti_alias::smaa::Smaa;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::MainCamera;
 
 fn app() -> App {

@@ -13,6 +13,26 @@ pub enum Unit {
     Second,
     /// Euros.
     Euro,
+    /// Bar (pressure).
+    Bar,
+    /// Kilopascals (pressure).
+    Kpa,
+    /// Kilowatts (power).
+    Kw,
+    /// Kilonewtons (force).
+    Kn,
+    /// Metric tonnes (mass).
+    Tonne,
+    /// Degrees (angle).
+    Deg,
+    /// Radians (angle).
+    Rad,
+    /// Kelvin (temperature).
+    Kelvin,
+    /// Hertz (frequency).
+    Hz,
+    /// Decibels (sound level / gain).
+    Db,
 }
 
 impl Unit {
@@ -24,6 +44,16 @@ impl Unit {
             "m" => Some(Self::Metre),
             "s" => Some(Self::Second),
             "EUR" => Some(Self::Euro),
+            "bar" => Some(Self::Bar),
+            "kPa" => Some(Self::Kpa),
+            "kW" => Some(Self::Kw),
+            "kN" => Some(Self::Kn),
+            "t" => Some(Self::Tonne),
+            "deg" => Some(Self::Deg),
+            "rad" => Some(Self::Rad),
+            "K" => Some(Self::Kelvin),
+            "Hz" => Some(Self::Hz),
+            "dB" => Some(Self::Db),
             _ => None,
         }
     }

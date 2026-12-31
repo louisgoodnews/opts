@@ -29,11 +29,9 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   agent merges it itself. No pull request, no GitHub checks: the local gate decides.
   1. Commit on the agent branch. Commit only the files your session changed.
   2. Merge `origin/master` into the agent branch and resolve conflicts. Commit.
-  3. Run the checks for what changed, on that exact commit. No full gate (owner decision
-     2026-12-27). Docs-only changes: `python scripts/local_ci.py --only 10-hygiene,20-docs,25-structure,30-script-tests`.
-     Code changes: `cargo test -p <changed crate>` through the build lock, never the whole
-     workspace. The change-based selection (ISS-232) replaces this list when it lands. Read
-     the summary yourself and name every module you did not run in the hand-back.
+  3. Run the merge check of section 4 on that exact commit: `python scripts/local_ci.py --changed --strict`
+     (no full gate, owner decision 2026-12-27). Read the summary yourself and name every module you
+     did not run in the hand-back.
   4. Merge the gated commit into `master` (fast-forward or merge commit) and push `master`
      to origin: `git push origin master`.
   5. Remove your worktree (section 1), then touch the crate sources of the remaining
@@ -42,7 +40,7 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   `master` into the agent branch and gate again.
 - Owner approval is not needed for these steps. Section 11 says what to do instead of asking.
 - `integration` is not a merge target; it stays where it is (an ancestor of `master`).
-  Merges that fast-forward skip the commit hook, so run the gate first (section 4).
+  The commit hook is not installed in this clone (decision 0077): run the merge check by hand (section 4).
   *Why:* merging through `integration` duplicated the merges and caused repeated conflicts in
   the board and roadmap files. Pull requests added a draft and ready step that GitHub did not
   always apply, and it blocked merges that the local gate had already passed.
@@ -58,35 +56,47 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   `tempfile::tempdir_in(...)`, never the system temp folder.
   *Source:* `crates/opts-benchmark/tests/*`, [crate-split-theme.md](docs/dev/crate-split-theme.md).
 
-## 4. Builds, gates and the commit hook
+## 4. Builds and gates
 
-- **Builds run one at a time.** Every `cargo` call goes through the lock wrapper
-  `cargo-seq.sh` (not tracked in git; locate it with `command -v cargo-seq.sh`).
-  Anything else that builds goes through `seq-run.sh`, for example
-  `seq-run.sh bash scripts/local-ci.sh`. Never run two Rust builds in parallel.
+- **Builds run one at a time.** Every `cargo` call holds the build lock. `scripts/local_ci.py` takes
+  it itself for the modules that build (ISS-229); a caller that already holds it sets
+  `OPTS_BUILD_LOCK_HELD=1`. Outside the runner use the lock wrapper `cargo-seq.sh` (not tracked in git;
+  locate it with `command -v cargo-seq.sh`), or `seq-run.sh` for other build tools. Never run two
+  Rust builds in parallel.
   *Why:* on 2026-10-26 five parallel builds powered the machine off.
 - When another session (the rustrim project) is active, also follow its locks:
   `cargo-lowmem.sh`, `heavy.lock` for builds and `game.lock` for game runs; message
   that session before and after a build or a game run.
-- **Full test gate:** `cargo test --workspace --all-features --no-fail-fast`. Use
-  `--no-fail-fast` so every failing binary is listed. Structure, Clippy, rustdoc,
-  link and roadmap checks do not run tests; they are not evidence that tests pass.
-  The pre-commit hook and `scripts/premerge_gate.sh` also run Rustdoc with `-D warnings`.
-  *Why:* master was called green for hours while about 34 tests failed.
-- **Local CI decides merges, not GitHub CI.** Before a merge, `scripts/local-ci.sh` must exit 0
-  on the commit that is merged. Its logs are in `target/local-ci/`; read the summary and
-  name every `SKIP` line in the hand-back, because a skipped module checked nothing.
-  `--fast` compiles nothing: use it while working, never as the merge gate.
-  A change to `cfg(windows)`, `cfg(target_os = ...)` or `cfg(unix)` code, or to dependencies,
-  also needs `--os all`: it checks the workspace for Linux, macOS and Windows (nothing is run there).
-  *Source:* owner instruction 2026-12-23; modules in [scripts/ci/README.md](scripts/ci/README.md).
+- **Change-based gate (ISS-232).** `python scripts/local_ci.py --changed --strict` runs what the diff
+  against `origin/master` touches: the modules of the changed paths, and `cargo ... -p <crate>` for each
+  changed crate and its dependents. A manifest, lockfile, `build.rs`, `.cargo/` change, a path outside
+  every crate, or a shared crate (40 or more dependents, decision 0090) runs the whole workspace. `10-hygiene`,
+  `45-deny`, `80-advisories` and `88-secrets` run on every gate. The rules and their fixtures:
+  [scripts/ci/README.md](scripts/ci/README.md) and `scripts/test_local_ci.py`.
+  *Why:* the full workspace gate took 1 000 to 3 000 s; owner decision 2026-12-27 is no full gate.
+- **Commit tier (ISS-235).** `python scripts/local_ci.py --changed --tier commit` runs for each commit
+  that is going to be merged: modules 10 to 50 and 70, without running tests. `60-test` only compiles
+  the test binaries of the selected packages (decision 0091). It never decides a merge: the merge check
+  runs every test of the selected packages.
+- **Merge check.** Before a merge, `python scripts/local_ci.py --changed --strict` must exit 0 on the
+  commit that is merged. Its logs are in `target/local-ci/`; read the summary and name every `SKIP`
+  line in the hand-back, because a skipped module checked nothing. `--fast` compiles nothing: use it
+  while working, never as the gate. A change to a `cfg` line that names an operating system (also inside
+  `any`, `all` or `not`), or to a manifest or lockfile, also runs the other systems (`--os all`; the
+  runner adds it; decision 0092).
+  *Source:* owner instructions 2026-12-23 and 2026-12-27; modules in [scripts/ci/README.md](scripts/ci/README.md).
+- **Hook evidence (ISS-234).** The merge check reuses the result of `15-format`, `50-clippy` and
+  `70-rustdoc` from a pre-commit hook run (`target/precommit-evidence/evidence.log`), but only when the
+  tree hash of the merged commit equals the tree of that run. Any other tree runs the module. The hook
+  is not installed in this clone (decision 0077), so no evidence exists yet.
+- **Parallel strands (ISS-231).** Modules that do not build run beside the build chain, which holds
+  the build lock for its whole run. Each module keeps its own log. `--serial` runs them one after another.
 - A check added to `.github/workflows/` also gets a module in `scripts/ci/checks/`, in the same
   change. `scripts/test_local_ci.py` fails when a workflow command has no module.
 - A fix needs a test that fails on the parent commit of the fix; record the
   failure and its assertion text in the commit body or work item (BOARD DoD 10, ISS-022).
-- **Never bypass the pre-commit hook** (no `--no-verify`, no other workaround).
-  If a gate is skipped for a real reason, log the reason in the commit body and run
-  the skipped gates by hand (BOARD DoD 11, ISS-023). CI always runs the tests.
+- If a gate is skipped for a real reason, log the reason in the commit body and run
+  the skipped gates by hand (BOARD DoD 11, ISS-023).
 - Shared target directories hold test binaries built in another worktree, with that
   worktree's `CARGO_MANIFEST_DIR`. After removing a worktree, run
   `find crates -name '*.rs' -exec touch {} +` in the remaining ones before the test run,

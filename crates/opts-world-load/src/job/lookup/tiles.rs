@@ -70,19 +70,18 @@ impl WorldLoadJob {
         self.install.find_in(&self.config.map_dir, name)
     }
 
-    /// The tile of `key` as a prefetch job parsed it (M-0024, ISS-070), as a record. `None` when no
-    /// finished parse is there, the parse failed (the caller then reads the file itself, which logs
-    /// the error), or the tile has active Chrono overlays: the prefetch parses the base file only,
-    /// so an overlay tile is read again with its overlays (see [`Self::read_tile`]).
+    /// The tile of `key` as a prefetch job parsed it (M-0024, ISS-070, ISS-243 option b).
+    /// Returns `None` when no finished parse is there or the parse failed (the caller then reads
+    /// the file itself, which logs the error). Active Chrono overlays are applied in memory to the
+    /// prefetched base tile without re-reading the base file from disk.
     pub(crate) fn take_prefetched_tile(&mut self, key: (i32, i32)) -> Option<MapTileRecord> {
-        let tile = match self.parsed.take(key)? {
-            Ok(tile) => tile,
-            Err(_) => return None,
-        };
-        if !self.chrono_overlays(key).is_empty() {
-            return None;
+        let tile = self.parsed.take(key)?.ok()?;
+        if self.chrono_overlays(key).is_empty() {
+            Some(tile.into_record())
+        } else {
+            let overlays = self.chrono_overlay_files(key);
+            Some(tile.into_record_with_overlays(&overlays))
         }
-        Some(tile)
     }
 
     /// Parses a tile and applies the Chrono overlays active on the map date (S7c1: the importer

@@ -10,13 +10,13 @@
 //!
 //! The frame-time cost and the contact darkening are not measured here (M-0122 card, Notes).
 
-use bevy::pbr::ScreenSpaceAmbientOcclusion;
-use bevy::prelude::*;
 use opts_anti_alias::AaMode;
+use opts_bevy::bevy::pbr::ScreenSpaceAmbientOcclusion;
+use opts_bevy::bevy::prelude::*;
 use opts_bevy::MainCamera;
 
 /// The ambient occlusion mode the setting holds.
-#[derive(Resource, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum AoMode {
     /// No ambient occlusion (the default; today's picture).
     #[default]
@@ -24,6 +24,25 @@ pub enum AoMode {
     /// Screen-space ambient occlusion, when the anti-aliasing allows it.
     On,
 }
+
+impl opts_bevy::bevy::ecs::component::Component for AoMode {
+    const STORAGE_TYPE: opts_bevy::bevy::ecs::component::StorageType =
+        opts_bevy::bevy::ecs::component::StorageType::SparseSet;
+    type Mutability = opts_bevy::bevy::ecs::component::Mutable;
+
+    fn register_required_components(
+        _component_id: opts_bevy::bevy::ecs::component::ComponentId,
+        required_components: &mut opts_bevy::bevy::ecs::component::RequiredComponentsRegistrator,
+    ) {
+        opts_bevy::resource_marker::register_resource_marker::<Self>(required_components);
+    }
+
+    fn clone_behavior() -> opts_bevy::bevy::ecs::component::ComponentCloneBehavior {
+        opts_bevy::bevy::ecs::component::ComponentCloneBehavior::Default
+    }
+}
+
+impl opts_bevy::bevy::ecs::resource::Resource for AoMode {}
 
 impl AoMode {
     /// Every mode, in the order of the settings list.

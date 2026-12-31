@@ -102,3 +102,31 @@ fn closing_the_input_gate_releases_what_the_mouse_held() {
     assert_eq!(pedals(&app, v), (0.0, 0.0, 0.0));
     assert!(!app.world().resource::<MouseDriving>().steering);
 }
+
+#[test]
+fn mouse_driving_axes_applies_the_configured_response_curve() {
+    let (mut app, v) = drive_app();
+    let (w, h) = {
+        let mut q = app.world_mut().query::<&Window>();
+        let win = q.single(app.world()).unwrap();
+        (win.width(), win.height())
+    };
+    app.world_mut().resource_mut::<MouseDriving>().on = true;
+    put_cursor(&mut app, Some(Vec2::new(w * 0.75, h * 0.25)));
+    app.update();
+    let (lin_t, _, lin_s) = pedals(&app, v);
+    app.world_mut()
+        .resource_mut::<MouseDriving>()
+        .response_curve = 2.0;
+    app.update();
+    let (cur_t, cur_b, cur_s) = pedals(&app, v);
+    assert!(
+        cur_t > 0.0 && cur_t < lin_t,
+        "expected curved throttle {cur_t} < linear {lin_t}"
+    );
+    assert_eq!(cur_b, 0.0);
+    assert!(
+        cur_s > 0.0 && cur_s < lin_s,
+        "expected curved steering {cur_s} < linear {lin_s}"
+    );
+}

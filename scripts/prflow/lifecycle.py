@@ -104,7 +104,7 @@ def run_gate_recorded(ctx: Context, record: dict, head: str, mode: str) -> dict:
 
 
 def advance(ctx: Context) -> dict:
-    """Run the fast gate on the head and, if it passes, take the pull request out of draft."""
+    """Run the commit gate on the head and, if it passes, take the pull request out of draft."""
     record = _record(ctx, git.head_sha(ctx.cwd))
     if record.get("number") is None:
         raise Refused([f"no pull request for {ctx.branch!r}: run open first"])
@@ -115,10 +115,10 @@ def advance(ctx: Context) -> dict:
         + policy.tree_problems(git.is_clean(ctx.worktree()))
         + _base_problems(ctx, head)
     )
-    result = run_gate_recorded(ctx, record, head, "fast")
+    result = run_gate_recorded(ctx, record, head, "commit")
     if not result["passed"]:
         ctx.save(record)
-        raise Refused([f"the fast gate failed on {head[:12]}: {result['summary']}"])
+        raise Refused([f"the commit gate failed on {head[:12]}: {result['summary']}"])
     if pr.get("draft"):
         ctx.github.mark_ready(record["number"])
     record["state"] = "ready"
@@ -128,7 +128,7 @@ def advance(ctx: Context) -> dict:
 
 
 def merge(ctx: Context, confirm: str | None, allow_skips: list[str]) -> dict:
-    """Merge a ready pull request, but only the exact commit named by `confirm`, after a full gate
+    """Merge a ready pull request, but only the exact commit named by `confirm`, after a merge gate
     that passed on that commit."""
     head = git.head_sha(ctx.cwd)
     record = _record(ctx, head)
@@ -143,12 +143,12 @@ def merge(ctx: Context, confirm: str | None, allow_skips: list[str]) -> dict:
         + policy.tree_problems(git.is_clean(ctx.worktree()))
         + _base_problems(ctx, head)
     )
-    previous = store.latest_gate(record, "full", head)
+    previous = store.latest_gate(record, "merge", head)
     if previous is None or not previous["passed"]:
-        result = run_gate_recorded(ctx, record, head, "full")
+        result = run_gate_recorded(ctx, record, head, "merge")
         ctx.save(record)
         if not result["passed"]:
-            raise Refused([f"the full gate failed on {head[:12]}: {result['summary']}"])
+            raise Refused([f"the merge gate failed on {head[:12]}: {result['summary']}"])
     _require(policy.merge_problems(record, head, allow_skips))
 
     # The gate ran for a while: check the head and the pull request again before merging.

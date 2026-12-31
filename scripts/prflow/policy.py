@@ -89,13 +89,13 @@ def pr_problems(pr: dict, head_sha: str, *, must_be_ready: bool) -> list[str]:
 
 
 def merge_problems(record: dict, head_sha: str, allow_skips: list[str]) -> list[str]:
-    """What must hold before a merge: a full gate that passed on this head, with every skipped
+    """What must hold before a merge: a merge gate that passed on this head, with every skipped
     module named by the caller."""
-    gate = store.latest_gate(record, "full", head_sha)
+    gate = store.latest_gate(record, "merge", head_sha)
     if gate is None:
-        return ["no full gate has run on this head; the merge runs it first"]
+        return ["no merge gate has run on this head; the merge runs it first"]
     if not gate["passed"]:
-        return [f"the last full gate on this head failed ({gate['summary']})"]
+        return [f"the last merge gate on this head failed ({gate['summary']})"]
     unnamed = [name for name in gate["skipped_modules"] if name not in allow_skips]
     if unnamed:
         return [f"skipped modules must be named with --allow-skip: {', '.join(unnamed)}"]

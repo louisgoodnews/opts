@@ -11,6 +11,19 @@ fn passenger_curve_scales_walkers_and_wraps() {
     assert_eq!(passenger_factor(&[], 3.0), 1.0);
 }
 
+#[test]
+fn holiday_calendar_scales_pedestrian_density_in_spawner() {
+    let curve = [(0.0, 1.0), (24.0, 1.0)];
+    let holidays = Holidays::parse(
+        "[holiday]\n20261225\nChristmas\n\n[holidays]\n20260720\n20260724\nSummer\n",
+    );
+    // Weekday: 1.0; school holiday weekday: 0.85; Saturday: 0.8; public holiday / Sunday: 0.6.
+    assert!((pedestrian_density_for_date(&curve, &holidays, 20261222, 12.0) - 1.0).abs() < 1e-6);
+    assert!((pedestrian_density_for_date(&curve, &holidays, 20260721, 12.0) - 0.85).abs() < 1e-6);
+    assert!((pedestrian_density_for_date(&curve, &holidays, 20261226, 12.0) - 0.8).abs() < 1e-6);
+    assert!((pedestrian_density_for_date(&curve, &holidays, 20261225, 12.0) - 0.6).abs() < 1e-6);
+}
+
 /// A sidewalk running north to a crossing that runs east, governed by light `key`; the tile
 /// is loaded into the network and the crossing into the gates, as the tile loader does.
 #[test]

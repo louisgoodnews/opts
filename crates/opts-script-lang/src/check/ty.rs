@@ -50,12 +50,12 @@ impl Ty {
         }
     }
 
-    /// Whether a value of type `found` may be used where `self` is expected. The only
-    /// conversion is `int` to `float`; there is no other implicit conversion.
+    /// Whether a value of type `found` may be used where `self` is expected. There is no
+    /// implicit conversion: `int` and `float` do not mix (decision 0076).
     #[must_use]
     pub fn accepts(self, found: Self) -> bool {
         match (self, found) {
-            (Self::Unknown, _) | (_, Self::Unknown) | (Self::Float, Self::Int) => true,
+            (Self::Unknown, _) | (_, Self::Unknown) => true,
             (expected, actual) => expected == actual,
         }
     }
@@ -90,5 +90,15 @@ pub fn unit_word(unit: Unit) -> &'static str {
         Unit::Metre => "m",
         Unit::Second => "s",
         Unit::Euro => "EUR",
+        Unit::Bar => "bar",
+        Unit::Kpa => "kPa",
+        Unit::Kw => "kW",
+        Unit::Kn => "kN",
+        Unit::Tonne => "t",
+        Unit::Deg => "deg",
+        Unit::Rad => "rad",
+        Unit::Kelvin => "K",
+        Unit::Hz => "Hz",
+        Unit::Db => "dB",
     }
 }

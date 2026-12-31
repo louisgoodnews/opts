@@ -1,0 +1,12 @@
+uuid = "ddab8bff-0ec1-52ce-a524-f823ae632a76"
+id = "mini_bus"
+kind = "bus"
+badge = "Mini Bus"
+plate = "OP-TS 100"
+default_repaint = "default"
+expected_uuids = ["8e1e9397-2ed2-521a-8f9c-4a5bbe5b3f1a"]
+root_part = "parts/body.toml"
+
+[behaviour]
+source = "vehicles/buses/mini_bus/behaviour.vbl"
+acoustics = "vehicles/buses/mini_bus/acoustics.toml"

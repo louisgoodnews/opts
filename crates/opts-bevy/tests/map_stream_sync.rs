@@ -102,7 +102,9 @@ fn cancel_drops_a_queued_or_running_tile() {
 
 #[test]
 fn empty_bytes_parse_to_an_empty_tile() {
-    let tile = parse_tile_bytes(b"").expect("empty input is an empty tile");
+    let tile = parse_tile_bytes(b"")
+        .expect("empty input is an empty tile")
+        .into_record();
     assert_eq!(tile.version, None);
     assert!(!tile.has_terrain);
     assert!(!tile.has_water);

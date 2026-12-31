@@ -5336,7 +5336,6 @@ dependencies = [
 name = "opts-ambient-occlusion"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-anti-alias",
  "opts-bevy",
 ]
@@ -5345,7 +5344,6 @@ dependencies = [
 name = "opts-anti-alias"
 version = "0.1.0"
 dependencies = [
- "bevy",
  "opts-bevy",
 ]
 
@@ -5430,6 +5428,7 @@ dependencies = [
  "opts-cli",
  "opts-core",
  "opts-debounce",
+ "opts-debugging",
  "opts-importer",
  "opts-light-quality",
  "opts-light-quality-core",
@@ -5514,6 +5513,7 @@ dependencies = [
  "opts-importer",
  "opts-model",
  "opts-types",
+ "opts-vbl",
  "rayon",
  "rusqlite",
  "thiserror 1.0.69",
@@ -5564,6 +5564,7 @@ dependencies = [
  "clap",
  "clap_complete",
  "directories",
+ "opts-debugging",
  "rustyline",
  "serde",
  "serde_json",
@@ -5655,6 +5656,7 @@ dependencies = [
  "opts-cli",
  "opts-collision",
  "opts-core",
+ "opts-debugging",
  "opts-exhaust",
  "opts-game-state",
  "opts-gui",
@@ -6452,6 +6454,15 @@ version = "0.1.0"
 dependencies = [
  "glam",
  "tracing",
+]
+
+[[package]]
+name = "opts-vbl"
+version = "0.1.0"
+dependencies = [
+ "opts-audio-curves",
+ "opts-script-lang",
+ "thiserror 1.0.69",
 ]
 
 [[package]]

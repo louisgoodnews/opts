@@ -59,6 +59,20 @@ class CheckSpecTests(unittest.TestCase):
                 problems = bench.check_spec(dict(VALID, material=bad))
                 self.assertEqual(problems, ["material must be a lower-case identifier (a-z, 0-9, _)"])
 
+    def test_material_with_control_character_is_rejected(self):
+        for bad in ("wood\n", "wood\r\n", "\nwood", "wo\nod", "wood\t", "wood\0"):
+            with self.subTest(material=bad):
+                problems = bench.check_spec(dict(VALID, material=bad))
+                self.assertEqual(problems, ["material must be a lower-case identifier (a-z, 0-9, _)"])
+
+    def test_huge_integers_are_spec_errors(self):
+        for huge in (10 ** 400, -(10 ** 400), 10 ** 5000):
+            for name, bounds in (("length_m", "0.5..10.0"), ("slats", "1..50")):
+                with self.subTest(key=name, bits=huge.bit_length()):
+                    problems = bench.check_spec(dict(VALID, **{name: huge}))
+                    self.assertEqual(
+                        problems, [f"{name} = (a very large integer) is outside {bounds}"])
+
     def test_all_problems_are_collected(self):
         spec = dict(VALID, length_m=0.1, slats=99, material="X")
         self.assertEqual(len(bench.check_spec(spec)), 3)
@@ -77,6 +91,11 @@ class MainTests(unittest.TestCase):
     def test_invalid_file_exits_one(self):
         with tempfile.TemporaryDirectory(dir=_SCRATCH) as folder:
             self.assertEqual(bench.main(["--spec", self._write(folder, dict(VALID, slats=0))]), 1)
+
+    def test_huge_integer_file_exits_one(self):
+        with tempfile.TemporaryDirectory(dir=_SCRATCH) as folder:
+            path = self._write(folder, dict(VALID, depth_m=10 ** 400))
+            self.assertEqual(bench.main(["--spec", path]), 1)
 
     def test_unreadable_file_exits_two(self):
         with tempfile.TemporaryDirectory(dir=_SCRATCH) as folder:

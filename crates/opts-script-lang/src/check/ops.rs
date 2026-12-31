@@ -1,8 +1,8 @@
 //! Operators: the result type of each unary and binary operator.
 //!
-//! Rules: `int` and `float` mix, and the result is `float` unless both are `int`. A quantity
-//! adds and subtracts only with the same unit, and scales by a number. Dividing a quantity by
-//! a quantity of the same unit gives a `float`. Comparisons need the same unit or a number.
+//! Rules: `int` and `float` do not mix (decision 0076); both operands of a numeric operator
+//! or comparison must have the same type. A quantity adds and subtracts only with the same unit,
+//! and scales by a number. Dividing a quantity by a quantity of the same unit gives a `float`.
 
 use super::ty::Ty;
 use super::Checker;
@@ -69,7 +69,7 @@ fn binary_type(op: BinaryOp, a: Ty, b: Ty) -> Option<Ty> {
         BinaryOp::And | BinaryOp::Or => (a == Ty::Bool && b == Ty::Bool).then_some(Ty::Bool),
         BinaryOp::Equal | BinaryOp::NotEqual => (a.accepts(b) || b.accepts(a)).then_some(Ty::Bool),
         BinaryOp::Less | BinaryOp::LessEqual | BinaryOp::Greater | BinaryOp::GreaterEqual => {
-            (numbers(a, b) || same_quantity(a, b)).then_some(Ty::Bool)
+            (same_number(a, b) || same_quantity(a, b)).then_some(Ty::Bool)
         }
         BinaryOp::Add | BinaryOp::Subtract => same_quantity(a, b)
             .then_some(a)
@@ -88,19 +88,19 @@ fn binary_type(op: BinaryOp, a: Ty, b: Ty) -> Option<Ty> {
     }
 }
 
-fn numbers(a: Ty, b: Ty) -> bool {
-    a.is_numeric() && b.is_numeric()
+fn same_number(a: Ty, b: Ty) -> bool {
+    matches!((a, b), (Ty::Int, Ty::Int) | (Ty::Float, Ty::Float))
 }
 
 fn same_quantity(a: Ty, b: Ty) -> bool {
     matches!((a, b), (Ty::Quantity(x), Ty::Quantity(y)) if x == y)
 }
 
-/// `int` with `int` gives `int`; any other pair of numbers gives `float`.
+/// `int` with `int` gives `int`; `float` with `float` gives `float`; no mixing (decision 0076).
 fn number_result(a: Ty, b: Ty) -> Option<Ty> {
     match (a, b) {
         (Ty::Int, Ty::Int) => Some(Ty::Int),
-        _ if numbers(a, b) => Some(Ty::Float),
+        (Ty::Float, Ty::Float) => Some(Ty::Float),
         _ => None,
     }
 }

@@ -77,9 +77,30 @@ pub fn vehicle_input_system(
         // 5. Gear selector (the gear actions; digits belong to the camera modes)
         apply_gear_keys(inputs, &keyboard, reg);
 
+        // 5b. Tempomat / cruise control (ISS-194, decision 0086): `K` toggles speed hold.
+        let throttle_pressed = reg.pressed_any_modifier(&keyboard, "throttle")
+            || reg.pressed_any_modifier(&keyboard, "throttle_alt");
+        let brake_pressed = reg.pressed_any_modifier(&keyboard, "brake")
+            || reg.pressed_any_modifier(&keyboard, "brake_alt");
+        let speed_mps = controller.sim.chassis.forward_speed_m_s();
+        let gear = controller.sim.inputs.gear();
+        if reg.just_pressed_any_modifier(&keyboard, "tempomat") {
+            controller.tempomat.toggle(speed_mps, gear);
+        }
+        if reg.just_pressed_any_modifier(&keyboard, "lane_assist") {
+            controller.lane_assist.toggle();
+        }
+        if let Some(hold_throttle) =
+            controller
+                .tempomat
+                .update(speed_mps, gear, throttle_pressed, brake_pressed, dt)
+        {
+            controller.inputs_mut().set_throttle(hold_throttle);
+        }
+
         // 6. Remote controls (control protocol `drive.*`): held pedals override the keyboard on
         // their axis, gear and parking brake requests are applied once. Same system, same gates.
-        remote.apply(inputs, dt);
+        remote.apply(controller.inputs_mut(), dt);
     }
 }
 

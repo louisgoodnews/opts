@@ -68,12 +68,13 @@ def judge(exit_code: int, summary: Summary | None, sha: str) -> bool:
 
 
 MODES = {
-    # The fast gate compiles nothing and is for work in progress. The full gate is the merge gate:
-    # every module, and every OS the workspace claims to support (`--os all`), so a pass means the
-    # code was checked on Linux, macOS and Windows.
-    "fast": ["--fast"],
-    # --strict: a module that could not run (a missing tool) fails the gate instead of passing.
-    "full": ["--all", "--os", "all", "--strict"],
+    # The commit tier (ISS-235) is the gate of `advance`: modules 10 to 50 and 70, without tests, plus
+    # the test binaries of the changed packages (60 compiles them, runs nothing). It never decides a merge.
+    "commit": ["--changed", "--tier", "commit"],
+    # The merge check (ISS-232, CLAUDE.md section 2): every module the diff touches, the tests of the
+    # selected packages (the workspace when a manifest, lockfile or shared crate changed), and the other
+    # systems when CLAUDE.md section 4 asks for them. --strict: a module that could not run fails the gate.
+    "merge": ["--changed", "--strict"],
 }
 
 
@@ -89,7 +90,7 @@ def run_gate(
     lock_file: pathlib.Path,
     log_dir: pathlib.Path,
 ) -> dict:
-    """Run the gate for `mode` ("full" or "fast") on `sha`, one build at a time (`lock_file`)."""
+    """Run the gate for `mode` ("merge" or "commit") on `sha`, one build at a time (`lock_file`)."""
     if mode not in MODES:
         raise GateError(f"unknown gate mode {mode!r}")
     if git.head_sha(worktree) != sha:

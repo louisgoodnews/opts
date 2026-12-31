@@ -5,7 +5,7 @@
 | **Issue** | ISS-117 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: reader in `f33bc2d1` on `integration`; spec fixes in `d3a78fd7` awaiting human review |
+| **Status** | in review: reader on `master` (`f33bc2d1`, spec fixes `d3a78fd7`); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
 
 ## Problem
 

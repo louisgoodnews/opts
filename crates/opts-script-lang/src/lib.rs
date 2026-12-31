@@ -28,6 +28,7 @@
 //! by [`check`], after parsing.
 
 mod ast;
+mod buffer;
 mod check;
 mod diagnostic;
 mod expr;
@@ -35,8 +36,11 @@ mod lexer;
 mod parser;
 mod span;
 mod token;
+pub mod vbl;
+mod vm;
 
 pub use ast::{Handler, HandlerKind, Ident, Let, Script, ScriptKind, Stmt, StmtKind};
+pub use buffer::{Buffer, Motion};
 pub use check::{check, Checked};
 pub use diagnostic::{Diagnostic, ErrorCode, Severity};
 pub use expr::{BinaryOp, Expr, ExprKind, UnaryOp, Unit};
@@ -44,3 +48,5 @@ pub use lexer::lex;
 pub use parser::parse;
 pub use span::Span;
 pub use token::{Keyword, Token, TokenKind};
+pub use vbl::{map_vbl_error_code, VblDiagnostic};
+pub use vm::{compile, Event, FaultKind, Frame, Program, RunFault, Runtime, Value};

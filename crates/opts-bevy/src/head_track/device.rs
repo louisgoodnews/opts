@@ -34,11 +34,18 @@ impl HeadPoseSource for NoopHeadPoseSource {
     }
 }
 
-/// The source this build opens.
-// TODO(owner): the TrackIR backend is not written. It would bind the NaturalPoint NP client
-// library, which is a Windows DLL that a Linux build cannot load; that needs a decision on how
-// to load it without a new native dependency (ISS-045, M-0166).
+/// The source this build opens when head tracking is enabled (ISS-045, M-0166, decision 0079):
+/// binds the opentrack UDP receiver on `127.0.0.1:4242` and falls back to [`NoopHeadPoseSource`]
+/// if the port cannot be bound.
 #[must_use]
 pub fn open_default_source() -> Box<dyn HeadPoseSource> {
-    Box::new(NoopHeadPoseSource)
+    let addr =
+        std::net::SocketAddr::from(([127, 0, 0, 1], super::opentrack::DEFAULT_OPENTRACK_PORT));
+    match super::opentrack::OpentrackUdpSource::bind(addr) {
+        Ok(source) => Box::new(source),
+        Err(err) => {
+            tracing::warn!(%addr, error = %err, "opentrack UDP bind failed; using no-op head-tracking source");
+            Box::new(NoopHeadPoseSource)
+        }
+    }
 }

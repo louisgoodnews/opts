@@ -2,7 +2,7 @@
 
 | **Priority** | P2 |
 | **Milestone** | none |
-| **Status** | open: approved by the owner 2026-12-27; starts after ISS-229. |
+| **Status** | done 2026-12-27 on `agent/gate-select`, commit `ce3bcc24` (merged to master in the same flow); measured in the hand-back |
 | **Area** | CI tooling (`scripts/local_ci.py`) |
 | **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option L |
 

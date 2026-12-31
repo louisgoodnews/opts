@@ -60,8 +60,10 @@ straight connector until the bus is near. Without a followed timetable nothing i
 
 ## Scheduled vehicles on the maps
 
-Both maps draw each scheduled vehicle as a small filled green arrow (the route's colour), apart
-from the hollow arrows of the session vehicles (`ScheduledVehicles`, `hud/route_path.rs`).
+Both maps draw each scheduled AI vehicle as a filled dot with a heading arrow (`ScheduledVehicles`,
+`hud/route_path.rs`; [ISS-128](../../dev/issues/ISS-128-feature-ai-buses-on-the-map.md)), apart
+from the hollow arrows of the session vehicles. On the full-size map (F6), hovering a scheduled
+bus displays its timetable course, current line, and destination.
 
 ## Which runs run today
 

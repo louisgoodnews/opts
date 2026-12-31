@@ -32,6 +32,7 @@ opts-collision = { workspace = true }
 opts-traffic = { workspace = true }
 opts-catalogue = { workspace = true }
 opts-logging = { workspace = true }
+opts-debugging = { workspace = true }
 opts-steam = { workspace = true }
 opts-map-advice = { workspace = true }
 opts-theme-files = { workspace = true }

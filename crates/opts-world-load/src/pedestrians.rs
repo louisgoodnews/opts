@@ -164,6 +164,7 @@ pub use load::load_variants;
 
 mod systems;
 pub use systems::passenger_factor;
+pub use systems::pedestrian_density_for_date;
 pub use systems::{configure_pedestrians, move_pedestrians, spawn_pedestrians};
 
 mod actor;

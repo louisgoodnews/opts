@@ -32,6 +32,18 @@ pub fn pedestrian_factor(curve: &[(f32, f32)], day_bit: u8, hour: f32) -> f32 {
     profile.at(hour).max(0.0)
 }
 
+/// Combined pedestrian density factor from the map's `[trafficdensity_passenger]` curve and the
+/// holiday calendar (`M-0050`).
+pub fn pedestrian_density_for_date(
+    curve: &[(f32, f32)],
+    holidays: &Holidays,
+    date_number: u32,
+    hour: f32,
+) -> f32 {
+    let kind = holidays.day_kind(date_number);
+    pedestrian_factor(curve, day_bit(kind), hour) * holidays.pedestrian_density_factor(date_number)
+}
+
 /// The [`day`] bit of a day kind.
 fn day_bit(kind: DayKind) -> u8 {
     match kind {
@@ -108,10 +120,10 @@ pub fn spawn_pedestrians(
         (Some(job), Some(env)) => {
             let date = env.date();
             let number = date.year.max(0) as u32 * 10_000 + date.month * 100 + date.day;
-            let kind = pool.holidays.day_kind(number);
-            pedestrian_factor(
+            pedestrian_density_for_date(
                 &job.manifest.traffic_density_passenger,
-                day_bit(kind),
+                &pool.holidays,
+                number,
                 env.hour(),
             )
         }

@@ -112,6 +112,11 @@ set_level("opts_bevy", Level::WARN)?;
 
 ## 🧪 Verification & Guarantees
 
-- **Non-blocking Writes:** Disk and stdout operations execute on background worker threads via lock-free ring buffers (`tracing-appender`). Frame times in simulation and rendering are unaffected.
+- **Non-blocking Writes & Drop Policy:** Disk and stdout operations execute on background worker threads via `tracing_appender::non_blocking`, which buffers up to **128,000 lines** in a bounded lossy queue. When full, new records are dropped on the caller thread so frame times in simulation and rendering are unaffected.
+- **Size & Time Rolling:** `RotationPolicy` supports `Daily`, `Hourly`, `Size { max_bytes }` (`SizeRollingWriter`), and `Never`.
+- **Redaction:** `opts_logging::redact` (`is_sensitive_key`, `redact_value`, `redact_text`) masks sensitive keys (`token`, `key`, `secret`, `password`, etc.) with `[redacted]`.
+- **Scopes & Context Spans:** `opts_logging::scope` resolves minimum levels across `Application`, `Crate`, `Module` (`module_path!()`), and `File` (`file!()`), where the most specific match wins. `opts_logging::context` provides `context_span` and `with_context_id` to attach `context_id` to nested events.
+- **Disabled Levels:** Disabled levels skip field evaluation and formatting (verified by `tests/disabled_level_test.rs`).
+- **Configuration Precedence:** `LogConfig::load_with_precedence` applies `file -> env -> flags` in that order.
 - **Flushing on Exit:** Dropping `LogGuard` flushes all worker queues before process termination.
 - **Panic Hook:** Captures fatal crashes directly into `panics.log` with thread name and backtrace.

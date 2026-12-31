@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import cilib as ci  # noqa: E402
 
 ci.need("cargo", "https://rustup.rs")
-ci.step("cargo clippy", "cargo clippy --workspace --all-targets --all-features -- -D warnings")
+# Whole workspace (CI_PACKAGES unset): `cargo clippy --workspace --all-targets --all-features -- -D warnings`.
+ci.step("cargo clippy", ["cargo", "clippy", *ci.scope(), "--all-targets", "--all-features", "--", "-D warnings"])
 
 ci.done()

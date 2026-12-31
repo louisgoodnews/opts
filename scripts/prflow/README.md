@@ -1,7 +1,7 @@
 # Local pull request lifecycle
 
 `scripts/pr-lifecycle.py` moves a branch through its pull request: **open** (draft), **advance**
-(fast gate, then ready for review), **merge** (full gate on the exact commit, then merge) and
+(commit gate, then ready for review), **merge** (merge gate on the exact commit, then merge) and
 **reject** (a recorded reason, then close). Every step is gated by the local CI, `scripts/local_ci.py`,
 run on the commit concerned. GitHub's own checks are not consulted: a local pass is the evidence.
 
@@ -14,9 +14,9 @@ hand, and do not wait for GitHub CI.
 python3 scripts/pr-lifecycle.py [--branch B] [--path P] [--dry-run] [--json] <command>
 
   open --title T --body-file F      draft pull request; the branch must be pushed and up to date
-  advance                           fast gate on the head; on a pass, ready for review
+  advance                           commit gate on the head; on a pass, ready for review
   merge --confirm <12 chars of head> [--allow-skip MODULE ...]
-                                    full gate on the head, then merge that commit only
+                                    merge gate on the head, then merge that commit only
   reject --reason R                 comment with R, close the pull request, record R
   status                            the record and the live pull request state
   list                              every branch that has a record
@@ -34,9 +34,9 @@ make, but writes nothing.
   attribution (Co-Authored-By, "Generated with", a model name) in any commit or the body.
 - **open:** the branch is on origin at the local head; origin/master is an ancestor of the head;
   no open pull request exists yet.
-- **advance:** the pull request exists, is open and has the local head; the fast gate passes on the
+- **advance:** the pull request exists, is open and has the local head; the commit gate passes on the
   exact commit. A failed gate is recorded and refuses the step.
-- **merge:** the pull request is ready (not a draft), has the local head, and the full gate passed
+- **merge:** the pull request is ready (not a draft), has the local head, and the merge gate passed
   on that commit. The gate runs now if no pass exists for the head. Every skipped module must be
   named with `--allow-skip`. The head and the pull request are checked again after the gate, before
   the merge.
@@ -45,11 +45,12 @@ make, but writes nothing.
 
 ## The gates
 
-- `advance` runs `local_ci.py --fast`. It compiles nothing; it is for work in progress.
-- `merge` runs `local_ci.py --all --os all --strict` on the exact commit. `--all` covers every
-  module, `--os all` checks the workspace for Linux, macOS and Windows, and `--strict` fails the run
-  if a module could not run (a missing tool is not a pass). Install the Rust targets and tools the
-  log names before merging.
+- `advance` runs `local_ci.py --changed --tier commit`: modules 10 to 50 and 70 for the diff, without
+  running tests (`60-test` only compiles the test binaries of the changed packages). It never decides a merge.
+- `merge` runs `local_ci.py --changed --strict` on the exact commit: the modules the diff touches, the tests
+  of the changed packages and their dependents (the whole workspace for a manifest or a shared crate),
+  and the other systems when CLAUDE.md section 4 asks for them. `--strict` fails a run with a missing tool.
+  The rules are in `scripts/ci/README.md`, "Change-based selection".
 
 A gate result counts only when the runner exits 0, its summary says PASSED for the same commit,
 and no module failed. The full log is kept in `<git common dir>/prflow/gates/`, and the record names

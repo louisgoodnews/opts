@@ -5,7 +5,7 @@
 | **Issue** | ISS-122 (owner decision, 2026-11-27; gives the spec-only type of ISS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: reader in `1c143998` (`opts-omsi-kennz`, both installed files parse); spec page is a draft, OMSI behaviour untested; spec fixes in `f375b4a8` awaiting human review |
+| **Status** | in review: reader on `master` (`1c143998`, spec fixes `f375b4a8`, 2/2 installed files parse); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
 
 ## Problem
 

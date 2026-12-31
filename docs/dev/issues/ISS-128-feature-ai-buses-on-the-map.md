@@ -5,7 +5,7 @@
 | **Issue** | ISS-128 (owner story, 2026-11-30) |
 | **Severity** | feature (player-visible; no change to the simulation) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: stages 1 to 4 done (`caf982db`, `ca4f8e64`, `846cea3f`, `8f7c9ebf`); stages 5 and 6 open |
+| **Status** | in progress: stages 1 to 4 (`caf982db`, `ca4f8e64`, `846cea3f`, `8f7c9ebf`) on `master`, stage 6 (docs) done 2026-12-29; stage 5 (release-build measurement & full workspace test) and in-game visual check open |
 
 ## Story (owner, verbatim)
 

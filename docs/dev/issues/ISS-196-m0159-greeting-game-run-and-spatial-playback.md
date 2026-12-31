@@ -4,7 +4,8 @@
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none; moved from [M-0159](../../src/roadmap/phase-16/M-0159.md), which closed 2026-12-21 by owner request |
-| **Status** | open: desk research only, no code. Not Ready: three open questions below need an owner decision (rule 2). |
+| **Status** | in progress: spatial playback at `door_world` with `Distance::new(1.0, 41.0)` implemented 2026-12-29 per decision 0088; open: dated game run and voice-file licence (owner). |
+| **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-game` passenger greetings (`passengers/greeting.rs`, `passengers/feed.rs`); audio playback |
 | **Decisions** | [0020](../../decisions/0020-m0159-voices-runtime-reference.md), [0029](../../decisions/0029-m0159-voice-rule.md) |
 

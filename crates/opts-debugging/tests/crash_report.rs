@@ -39,6 +39,7 @@ fn the_report_holds_every_field_for_a_given_panic() {
         args: &argv,
         backtrace: "0: frame_one\n1: frame_two",
         recent: &recent,
+        config: &[],
     };
     let text = build_report(&input);
     assert!(text.starts_with("opts-debugging crash report\n"));

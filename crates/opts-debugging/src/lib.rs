@@ -1,11 +1,11 @@
 //! OPTS runtime debugging toolkit (ISS-152 story D).
 //!
-//! Story D has two parts: the invariant macros in [`mod@invariant`] and the crash reports in
-//! [`mod@crash`], which a panic hook writes to a file.
+//! Story D covers the invariant macros in [`mod@invariant`], crash reports in [`mod@crash`],
+//! lightweight timing spans in [`mod@timing`], data-only introspection snapshots in
+//! [`mod@introspect`], and named health checks in [`mod@health`].
 //!
 //! The crate is std-only and depends on no other OPTS crate, so any layer may use it.
-//! It sits in layer L0 next to `opts-logging`. Its first tool is the set of invariant
-//! macros in [`mod@invariant`]: [`invariant!`], [`invariant_eq!`] and [`invariant_ne!`].
+//! It sits in layer L0 next to `opts-logging`.
 //!
 //! The file readers and trace tools stay in `opts-debugger`; this crate is the runtime side.
 
@@ -13,7 +13,10 @@
 #![warn(missing_docs)]
 
 pub mod crash;
+pub mod health;
+pub mod introspect;
 pub mod invariant;
+pub mod timing;
 
 /// `true` when the crate was built with the `invariants` Cargo feature.
 ///

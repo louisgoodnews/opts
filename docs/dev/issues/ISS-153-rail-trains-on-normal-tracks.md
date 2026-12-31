@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | in progress: code fixed on master (`e5641ea5`, `b2890743`); the Wuppertal2 game check is open (triage 2026-12-21) |
+| **Status** | in progress: code fixed on master (`e5641ea5`, `b2890743`), `opts-world-load::rail::ai` verified passing 2026-12-30 (`3/3`); the Wuppertal2 game check is open (triage 2026-12-21) |
 
 ## Problem
 

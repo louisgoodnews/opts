@@ -5,7 +5,7 @@
 | **Priority** | P3 |
 | **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
 | **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
-| **Status** | done: module `28-assets` merged in `950a43d7` (PR #56); the committed bench fixtures are ISS-210. |
+| **Status** | in progress: module `28-assets`, counts and bounds (V2, V3), negatives and skip rules are on branch `agent/iss209-assets-validator` (`347017da`); open: needs the npm package `gltf-validator` (network download, not pinned yet) for AT2 and the validator half of AT4, and the fixtures of ISS-210. The Node.js floor 18 is a first guess. |
 | **Area** | agent tooling, Blender, content authoring |
 | **Strategy item** | S3 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
 

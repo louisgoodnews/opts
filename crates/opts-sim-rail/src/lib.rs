@@ -14,7 +14,9 @@
 #![warn(missing_docs)]
 
 pub mod dynamics;
+pub mod pantograph;
 pub mod train;
 
 pub use dynamics::{ConsistLoad, RailDynamics, RailInput, ScriptForces};
+pub use pantograph::{Pantograph, PantographState};
 pub use train::{Branch, Moved, SwitchAhead, Train};

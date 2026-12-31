@@ -23,6 +23,7 @@ opts-traffic = { workspace = true }
 opts-traffic-schedule = { workspace = true }
 opts-cli = { workspace = true }
 opts-logging = { workspace = true }
+opts-debugging = { workspace = true }
 opts-debounce = { workspace = true }
 opts-position-tag = { workspace = true }
 opts-audio = { workspace = true }

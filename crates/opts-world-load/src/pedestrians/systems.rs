@@ -7,6 +7,7 @@ mod spawn;
 mod walker;
 
 pub use spawn::passenger_factor;
+pub use spawn::pedestrian_density_for_date;
 pub use spawn::spawn_pedestrians;
 pub use walker::move_pedestrians;
 

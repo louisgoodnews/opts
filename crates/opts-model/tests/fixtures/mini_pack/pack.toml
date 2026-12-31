@@ -1,0 +1,14 @@
+id = "mini_pack"
+maker = "OPTS Clean-Room Test"
+format_version = 1
+
+[axes]
+up = "+Y"
+gltf_forward = "+Z"
+bevy_forward = "-Z"
+
+[roots]
+vehicles = "vehicles"
+assets = "assets"
+scripts = "scripts"
+repaints = "repaints"

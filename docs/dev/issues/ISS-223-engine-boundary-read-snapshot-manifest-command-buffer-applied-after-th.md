@@ -24,3 +24,11 @@ Engine boundary: read snapshot, manifest, command buffer applied after the set, 
 ## Clean-room note
 
 The language is OPTS's own. No OMSI script syntax or text is used (ADR-0002).
+
+## Host surface note (decided 2026-12-27, by the agent)
+
+Recorded in [ISS-221](ISS-221-checker-static-types-with-inference-object-kind-ownership-declared-out.md), section "Decisions", item 2. For this ticket:
+- The manifest is the single source. `crates/opts-script-lang/src/check/catalogue.rs` is generated from it.
+- Must supply: `throttle` unit and range; the type of `position` and of `walk_toward`'s first parameter; the return type of `nearest`; the meaning of a typed handle (216 #2) once it is chosen.
+- Writes: only manifest outputs (D4). `throttle` is listed as one.
+- Until this ticket: the placeholders in `catalogue.rs` stay as they are.

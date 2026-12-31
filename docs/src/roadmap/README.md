@@ -13,7 +13,7 @@
 | Phase | Goal | Status | Folder |
 | :--- | :--- | :--- | :--- |
 | 🏗️ **Phase 0** — Foundation & Documentation Infrastructure | skeleton, workspace, governance, docs pipeline | 🟢 complete — repository on GitHub, Pages live (https://louisgoodnews.github.io/opts/, `deploy-docs` green since 2026-10-13) | [`phase-0/`](phase-0/README.md) |
-| 📝 **Phase 1** — OMSI Format Specification | document every OMSI 2 format before writing parsers | 🟡 nearly complete — 11 of 12 milestones done (M-0004: GTFS notes open); 20 format pages 🟢 Specified, 23 🟡 Draft; maintainer review and ADR-0002 provenance check open | [`phase-1/`](phase-1/README.md) |
+| 📝 **Phase 1** — OMSI Format Specification | document every OMSI 2 format before writing parsers | 🟡 nearly complete — 11 of 12 milestones done (M-0004: all deliverables written incl. GTFS notes `a01ee2a7`; maintainer review open); 20 format pages 🟢 Specified, 23 🟡 Draft; ADR-0002 provenance check open | [`phase-1/`](phase-1/README.md) |
 | ⚙️ **Phase 2** — `opts-core` Implementation | parsers and data model | 🟢 complete (code lives in `opts-omsi` since Phase 13; `opts-core` is a re-export facade) | [`phase-2/`](phase-2/README.md) |
 | 🎨 **Phase 3** — `opts-bevy` Integration | loaders, coordinates, rendering, GUI foundation | 🟢 complete | [`phase-3/`](phase-3/README.md) |
 | 🚌 **Phase 4** — `opts-sim` & `opts-game` | simulation and the game binary | 🟡 in progress — 16 of 33 milestones done: [done](phase-4/README.md#done) and [open](phase-4/README.md#open) lists | [`phase-4/`](phase-4/README.md) |
@@ -33,8 +33,9 @@
 | 🧪 **Phase 18** — Feature research backlog (proposed 2026-11-22) | record the owner's decisions on the OMSI 2 and LOTUS feature research; one proposed milestone for each item placed in scope (ABS and ASR, TrackIR, career, driver's desk, component swaps, stop-dependent fares, collision response, scenario editor scoring, roaming emergency vehicles, Help and Settings alignment (QoL)) | 📝 proposed 2026-11-22 (M-0165 to M-0174); M-0170 (stop-dependent fares) in progress since 2026-12-02 (first slice `bf4401a4`); the other nine are not approved to start | [`phase-18/`](phase-18/README.md) |
 | 🧱 **Phase 19** — Template Alignment (standard crates) | the three standard crates of the template as `opts-cli`, `opts-logging` and `opts-debugging`, with the template's acceptance rules (ISS-152) | 📝 proposed 2026-12-09; D1 to D3 decided 2026-12-09 (extend `opts-cli` and `opts-logging`; `opts-debugger` kept, `opts-debugging` created); D4 open | [`phase-19/`](phase-19/README.md) |
 | ⚡ **Phase 20** — Performance and machine utilisation | measurement trustworthiness, traffic tick, tile spawn budget, mirror cost, static merging, coordinator, ground composition, allocation, zero-copy reads, derived data; research and ADR-gated crates (audit `docs/dev/audits/perf-paradigms-2026-12-11.md`) | 🟡 in progress — proposed 2026-12-11; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189); M-0185 done 2026-12-13 (`5cddc00a`), M-0183, M-0184, M-0186 and M-0188 in progress, the other milestones of M-0187 to M-0200 proposed | [`phase-20/`](phase-20/README.md) |
-| 🧰 **Phase 21** — Content authoring tooling | an AI agent creates OPTS content in Blender with an SDK and the local CI as its check; research and strategy first (M-0201, ISS-200) | 📝 proposed 2026-12-25; research and strategy written, owner decisions D1 to D7 answered; ISS-207 and ISS-209 done, ISS-208 started, ISS-210 to ISS-214 not started | [`phase-21/`](phase-21/README.md) |
-| 🧩 **Phase 22** — OPTS scripting language and built-in editor | an OPTS scripting language for vehicle, person and object scripts and the core application, with an IDE-like editor; research and strategy first (M-0202, ISS-215) | 📝 proposed 2026-12-25; research and strategy written, owner accepted decisions D1 to D8; ISS-220 (language crate), ISS-221 (checker) and ISS-225 (editor spike) done; ISS-222 to ISS-224, ISS-226 and ISS-227 not started | [`phase-22/`](phase-22/README.md) |
+| 🧰 **Phase 21** — Content authoring tooling | an AI agent creates OPTS content in Blender with an SDK and the local CI as its check; research and strategy first (M-0201, ISS-200) | 📝 proposed 2026-12-25; research and strategy written, owner decisions D1 to D7 answered; implementation issues ISS-207 to ISS-214 not started | [`phase-21/`](phase-21/README.md) |
+| 🧩 **Phase 22** — OPTS scripting language and built-in editor | an OPTS scripting language for vehicle, person and object scripts and the core application, with an IDE-like editor; research and strategy first (M-0202, ISS-215) | 📝 proposed 2026-12-25; research and strategy written, owner accepted decisions D1 to D8; ISS-220 (language crate) done on its branch; ISS-221 to ISS-227 not started | [`phase-22/`](phase-22/README.md) |
+| 🔌 **Phase 23** — VBL Compatibility | native compatibility with the Vehicle Behaviour Language (VBL, `.vbl`) as a high-level front-end compiling to `opts-script-lang`: SI/transit units, diagnostics, portal acoustics, vehicle-local spatial zones, and native pack strategy (M-0203–M-0207) | 🟡 M-0203–M-0206 complete 2026-12-29 (`24ddf7c1c`); M-0207 decisions answered 2026-12-29 | [`phase-23/`](phase-23/README.md) |
 | ♾️ **Phase 999** — Refactoring Taskforce (continuous) | a structural cleanup without behaviour change at the end of every development cycle and before every versioned release | ♾️ continuous; set-up and cycle 1 done 2026-10-19 (63 → 0 files over 500 lines of code, still 0 on 2026-10-25); cycle 2 not started | [`phase-999/`](phase-999/README.md) |
 
 Each phase folder holds a README with that phase's checklist (mirrored from the sections below, which are canonical) and its milestone files.
@@ -110,7 +111,7 @@ Note: **📐 Coordinate Systems & Math**
   - [ ] Confirm the drafts' provenance sections against [ADR-0002](../adr/0002-clean-room-policy.md) (clean-room policy).
 - [ ] **📚 Only shallowly covered:** `.osn` field meanings (only the `[time]` block is specified and read, M-0070), the purpose of `.rra`/`.surf`/`.prt` caches, and vehicle `.dsc` fragments. Tool files (`.pdn`, `.sfk`, `.blend`, …) and `.dll` plug-ins are intentionally not specified.
 - [x] **📚 Format specification milestones** — [M-0001](phase-1/M-0001.md), [M-0002](phase-1/M-0002.md), [M-0003](phase-1/M-0003.md) and [M-0005](phase-1/M-0005.md) are complete (file: `9d8771ad`)
-- [ ] **🚏 Transit data specifications** — [M-0004](phase-1/M-0004.md) (in progress; only the low-priority GTFS notes are open; timetable fields now measured in `formats/text/timetable.md`, M-0099)
+- [ ] **🚏 Transit data specifications** — [M-0004](phase-1/M-0004.md) (in progress; all deliverables written incl. GTFS notes `a01ee2a7`; maintainer review of Draft pages open)
 
 ---
 
@@ -544,7 +545,7 @@ Note: **🎓 Tutorials & Examples**
   - [ ] Multi-angle, multi-trailer live seam test with a pivot-at-H assertion; pitch and roll (ISS-075; no issue file exists for the old ISS-011 and ISS-037 references).
 - [~] **🚇 Tunnel zones fed by the tile loader (GAP-04)** — [M-0115](phase-11/M-0115.md), feed done 2026-11-22 and call-site test 2026-11-23 (ISS-012); thresholds, labelled maps and the overlay check stay open on M-0115
   - [ ] Feed the parsed splines; label one real tunnel (ISS-012).
-- [ ] **🔌 Battery-off path test (GAP-05)** — [M-0160](phase-17/M-0160.md) (ISS-014)
+- [x] **🔌 Battery-off path test (GAP-05)** — [M-0160](phase-17/M-0160.md) (ISS-014; closed 2026-12-30: `9e29cfb9`, `4821afee`, decision 0073)
   - [ ] Script-rig test of the battery switch; the four HH109 `cockpit.osc` files checked and recorded.
 - [ ] **🚋 Rail control scheme (GAP-09)** — [M-0161](phase-17/M-0161.md)
   - [ ] Lever and direction for the trams, mapped to their script variables, documented and in Help.
@@ -570,7 +571,7 @@ Note: **🎓 Tutorials & Examples**
 - [ ] **🎯 TrackIR head tracking (RG-04)** — [M-0166](phase-18/M-0166.md) (ISS-045), proposed
 - [ ] **🏆 Career and progression (RG-06)** — [M-0167](phase-18/M-0167.md) (ISS-047), proposed; owner confirmation of scope to come
 - [ ] **🕹️ Driver's desk hardware interface (RG-08)** — [M-0168](phase-18/M-0168.md) (ISS-049), proposed; gamepad and wheel stay in [M-0035](phase-7/M-0035.md)
-- [ ] **🔁 Vehicle component swaps (RG-11)** — [M-0169](phase-18/M-0169.md) (ISS-052), proposed; separate from M-0135
+- [ ] **🔁 Vehicle component swaps (RG-11)** — [M-0169](phase-18/M-0169.md) (ISS-052), approved 2026-11-25, not started; separate from M-0135
 - [~] **🎫 Stop-dependent fares (RG-12)** — [M-0170](phase-18/M-0170.md) (ISS-053), in progress: stops only, zone fares not built (decision 0035)
 - [ ] **💥 Collision response: passengers, police and ambulance (RG-03)** — [M-0171](phase-18/M-0171.md) (ISS-044), proposed
 - [ ] **🧭 Scenario editor: scenarios, challenges and scoring (RG-07)** — [M-0172](phase-18/M-0172.md) (ISS-048), proposed
@@ -627,6 +628,15 @@ Note: **🎓 Tutorials & Examples**
 *Goal: an OPTS scripting language, easy to learn and use, for scripts on vehicles, people and objects and for extending the core application, with a built-in IDE-like editor. Status: proposed 2026-12-25; research and strategy written, implementation not started.*
 
 - [ ] **🧩 Scripting language: research and strategy** — [M-0202](phase-22/M-0202.md) — 📝 proposed 2026-12-25 ([ISS-215](../../dev/issues/ISS-215-epic-opts-scripting-language-and-built-in-editor.md)); reports in [docs/dev/research/opts-scripting/](../../dev/research/opts-scripting)
+
+## 🔌 Phase 23: VBL Compatibility
+*Goal: make OPTS natively compatible with the Vehicle Behaviour Language (VBL, `.vbl`) as a high-level declarative front-end compiling to `opts-script-lang`, with full unit parity, diagnostic mapping for `opts-script-canvas`, portal low-pass acoustics, and vehicle-local spatial zones. Status: complete 2026-12-29 (`24ddf7c1c`; [research summary](../../dev/research/vbl-compatibility-2026-12-29.md)).*
+
+- [x] **📏 VBL unit parity in `opts-script-lang`** — [M-0203](phase-23/M-0203.md) — 🟢 complete 2026-12-29 (`24ddf7c1c`)
+- [x] **🩺 VBL diagnostics & `opts-script-canvas` interop** — [M-0204](phase-23/M-0204.md) — 🟢 complete 2026-12-29 (`24ddf7c1c`)
+- [x] **🔊 Portal low-pass acoustics & room isolation (`opts-audio-curves`)** — [M-0205](phase-23/M-0205.md) — 🟢 complete 2026-12-29 (`24ddf7c1c`)
+- [x] **🗺️ Vehicle-local spatial zones (`opts-spatial-zones`)** — [M-0206](phase-23/M-0206.md) — 🟢 complete 2026-12-29 (`24ddf7c1c`)
+- [ ] **📦 Native content pack & VBL scripting strategy** — [M-0207](phase-23/M-0207.md) — 🟡 decisions `D-P23-1`–`D-P23-4` answered 2026-12-29 (TOML canonical, `.vbl` day one via pure-Rust `opts-vbl`, `assets/packs/` gitignored, native DSP eval; [strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md))
 
 ## ♾️ Phase 999: Refactoring Taskforce (continuous)
 *Goal: keep the code navigable by running a structural cleanup (no behaviour change) at the end of every development cycle, before each versioned public release; the phase never closes. Baseline 2026-10-19: 846 `.rs` files, 87 over 500 total lines, 19 over 1,000 ([Phase 999 README](phase-999/README.md)).*

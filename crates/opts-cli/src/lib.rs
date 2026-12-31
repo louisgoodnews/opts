@@ -11,6 +11,8 @@
 #[macro_use]
 mod macros;
 
+#[cfg(feature = "client")]
+pub mod app;
 pub mod args;
 pub mod protocol;
 

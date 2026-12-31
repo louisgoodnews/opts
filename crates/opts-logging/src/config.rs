@@ -82,6 +82,23 @@ impl LogConfig {
         Ok(())
     }
 
+    /// Loads configuration using the precedence `file -> env -> flags` (ISS-152 story L).
+    ///
+    /// Starts from `path` (when provided) or [`Self::default`], overlays recognized
+    /// environment variables, then applies `flag_level` (when provided), and validates.
+    pub fn load_with_precedence(path: Option<&Path>, flag_level: Option<&str>) -> LogResult<Self> {
+        let mut config = match path {
+            Some(p) => Self::from_file(p)?,
+            None => Self::default(),
+        };
+        config.apply_env_overrides()?;
+        if let Some(level) = flag_level {
+            config.set_level_from("--log-level", level)?;
+        }
+        config.validate()?;
+        Ok(config)
+    }
+
     /// Loads defaults and overrides from environment variables:
     /// - `OPTS_LOG_LEVEL` or `RUST_LOG` sets the level: a plain level or a directive list such as
     ///   `info,opts_bevy::control=debug`. A value that does not parse is an error.
@@ -90,33 +107,34 @@ impl LogConfig {
     /// - `OPTS_LOG_FORMAT` overrides format ("json" or "text")
     pub fn from_env() -> LogResult<Self> {
         let mut config = Self::default();
+        config.apply_env_overrides()?;
+        Ok(config)
+    }
 
+    /// Overlays recognized environment variables onto `self`.
+    fn apply_env_overrides(&mut self) -> LogResult<()> {
         if let Some((name, lvl)) = level_from_env() {
-            config.set_level_from(name, &lvl)?;
+            self.set_level_from(name, &lvl)?;
         }
-
         if let Ok(console_flag) = std::env::var("OPTS_LOG_CONSOLE") {
             if let Ok(b) = console_flag.trim().parse::<bool>() {
-                config.console.enabled = b;
+                self.console.enabled = b;
             }
         }
-
         if let Ok(dir_str) = std::env::var("OPTS_LOG_DIR") {
             let trimmed = dir_str.trim();
             if !trimmed.is_empty() {
-                config.files.directory = PathBuf::from(trimmed);
+                self.files.directory = PathBuf::from(trimmed);
             }
         }
-
         if let Ok(fmt_str) = std::env::var("OPTS_LOG_FORMAT") {
             match fmt_str.trim().to_lowercase().as_str() {
-                "json" => config.format = LogFormat::Json,
-                "text" => config.format = LogFormat::Text,
+                "json" => self.format = LogFormat::Json,
+                "text" => self.format = LogFormat::Text,
                 _ => {}
             }
         }
-
-        Ok(config)
+        Ok(())
     }
 
     /// Validates the configuration to ensure invariants are upheld.
@@ -143,14 +161,18 @@ impl LogConfig {
             }
 
             // Validate rotation and retention compatibility
-            if let (RotationPolicy::Daily, RetentionPolicy::Days(d)) =
-                (&self.files.rotation, &self.files.retention)
-            {
-                if *d == 0 {
+            match (&self.files.rotation, &self.files.retention) {
+                (RotationPolicy::Daily, RetentionPolicy::Days(0)) => {
                     return Err(LogError::InvalidConfig(
                         "retention days must be greater than 0 for daily rotation".to_string(),
                     ));
                 }
+                (RotationPolicy::Size { max_bytes: 0 }, _) => {
+                    return Err(LogError::InvalidConfig(
+                        "max_bytes must be greater than 0 for size rotation".to_string(),
+                    ));
+                }
+                _ => {}
             }
         }
 

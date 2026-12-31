@@ -129,6 +129,7 @@ members = [
     "crates/opts-vehicle-gears",
     "crates/opts-session-vehicles",
     "crates/opts-script-lang",
+    "crates/opts-vbl",
     "crates/opts-sim",
     "crates/opts-sim-passengers",
     "crates/opts-sim-passenger-model",
@@ -206,6 +207,7 @@ opts-main-camera = { path = "crates/opts-main-camera" }
 opts-core = { path = "crates/opts-core" }
 opts-terrain-core = { path = "crates/opts-terrain-core" }
 opts-debounce = { path = "crates/opts-debounce" }
+opts-debugging = { path = "crates/opts-debugging" }
 opts-game = { path = "crates/opts-game" }
 opts-hardware = { path = "crates/opts-hardware" }
 opts-importer = { path = "crates/opts-importer" }

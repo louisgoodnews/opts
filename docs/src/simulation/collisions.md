@@ -32,7 +32,11 @@ Ordered by value over effort; each step is one commit with a test on the pure `o
 
 ## Not yet
 
-Everything above; pedestrians; `[crashmode_pole]`.
+Decided 2026-12-27 ([decision 0078](../../decisions/0078-iss044-collision-first-step-scope.md), ISS-044):
+
+* **In scope, milestone [M-0171](../roadmap/phase-18/M-0171.md):** item 2 (contact events and `coll_energy`: `CollisionEvent` and `coll_energy` in `opts-world-load/src/collision/player/event.rs`, emission into the live Bevy message stream next) and a test that the push spreads along a trailer chain (item 4; tests in `opts-world-load/src/collision/player/chain.rs`).
+* **Out of scope for the first version:** item 3 (sound; it waits for the audio milestone); pedestrians (no person model in the collision path; the milestone covers passengers only); `[crashmode_pole]` (no decoded collision shape); item 5 (protected collision meshes; count them first); item 6 (trees stay ghosts; OMSI has no trunk collision either); item 7 (per-wheel kerb climbing; not before a measured need).
+* **Head yaw from a push on a trailer:** not in the first version. The head is translated only, as now.
 
 ## Under a bridge (2026-10-22, Ahlheim Hauptbahnhof towards Frankenstraße)
 

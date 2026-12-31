@@ -67,6 +67,10 @@ pub const ACTIONS: &[ActionDef] = &[
     road("drive", "parking_brake", "Period"),
     // Fills the fuel or battery of the vehicle (M-0123); F12 is not used by any other action.
     def("drive", "refuel", "F12"),
+    // Holds the current speed from 20 km/h in Drive (ISS-194, decision 0086); K is free.
+    road("drive", "tempomat", "K"),
+    // Toggles the hint-only lane-keeping assistant (ISS-195, decision 0087); I is free.
+    road("drive", "lane_assist", "I"),
     // The controls of rail vehicles: no pedals and no parking brake. W and S choose the
     // direction of travel, Q and Y (the key at the Z position of a QWERTY keyboard) move the
     // power lever up (towards traction) and down (towards braking), the arrows choose the way at

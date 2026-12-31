@@ -262,7 +262,7 @@ The player's bus (head and every following part) is a vehicle the traffic did no
 
 ## 8. Later extensions and their hooks
 
-* **Scheduled AI** (buses, trams): `.ttl/.ttp/.ttr`, `Busstops.cfg`, `.hof`, depot groups. A scheduled agent has a route (`shortest_route` between stop lanes), dwell times at stops, and the `AI_Scheduled_*` variables / `ai_scheduled_settarget` trigger of the vehicle scripts ([script sets](../formats/text/vehicles/script-sets.md): `terminus.osc`). `Agent` needs a `route: VecDeque<LaneId>` and a stop plan; `pick_next` already centralises branch choice.
+* **Scheduled AI** (buses, trams) — implemented ([M-0112](../roadmap/phase-11/M-0112.md), [scheduled traffic](scheduled-traffic.md)): reads `.ttl/.ttp/.ttr`, `Busstops.cfg`, `.hof`, and depot groups; scheduled agents follow routes with dwell times and `AI_Scheduled_*` script variables.
 * **Lane changes and overtaking**: MOBIL on top of lane adjacency (parallel same-direction lanes within ≈ one lane width), gated by `overtaking_prohib`.
 * **Pedestrians and cyclists**: the graph already keeps `LaneKind::Pedestrian`; cyclists are ordinary road paths with density default `0` in `unsched_vehgroups.txt` (📚).
 * **Rail**: `LaneKind::Rail` with switches (`[switch]`, `[switchdir]`) and signal routes.

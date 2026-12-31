@@ -1,0 +1,17 @@
+[package]
+name = "opts-vbl"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Pure-Rust Vehicle Behaviour Language (VBL) front-end compiling .vbl directly to opts-script-lang bytecode (D-P23-2)."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+opts-audio-curves = { path = "../opts-audio-curves" }
+opts-script-lang = { path = "../opts-script-lang" }
+thiserror = { workspace = true }
