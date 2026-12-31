@@ -67,7 +67,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | [Crate graph](#crate-graph) | Process | Project process | 🟢 |
 | [ADR](#adr) | Process | Abbreviation | 🟢 |
 | [Agent worktree (coding session)](#agent-worktree-coding-session) | Process | Project process | 🟢 |
-| [Board](#board-docsdevboardmd) | Process | Project process | 🟢 |
+| [Board](#board-docsplanningboardmd) | Process | Project process | 🟢 |
 | [Budget (per-crate line budget)](#budget-per-crate-line-budget) | Process | Project process | ⚪ |
 | [Clean-room reverse engineering](#clean-room-reverse-engineering) | Process | Project process | 🟢 |
 | [DDD](#ddd) | Process | Abbreviation | 🟢 |
@@ -389,13 +389,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The layer 2 crate that adapts OMSI assets and coordinates to Bevy: loaders, mesh and material conversion, ECS components. |
 | **Spec** | [crate graph](../../src/architecture/crate-graph.md) (inventory) |
 | **Report** | - |
-| **Code home** | `crates/opts-bevy/src/lib.rs`, `plugin.rs`, `loader.rs`, `mesh.rs`, `coords/` (checked by ls, 2026-12-14) |
+| **Code home** | `crates/opts-bevy/src/lib.rs`, `plugin.rs`, `loader.rs`, `mesh.rs`, `coords/` (checked by ls, 2026-12-31) |
 | **Evidence** | [K] `crates/opts-bevy/Cargo.toml` declares `bevy`; [H] crate graph inventory row for `opts-bevy` |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Engine access gating](#engine-access-gating), [AssetLoader](#assetloader), [Plugin](#plugin) |
 
 - **Doc disagreement.** `crates/opts-bevy/src/lib.rs` says the crate bridges data "parsed by `opts-core`". The crate graph names the OMSI readers as `opts-omsi-*` behind the `opts-omsi` facade. The crate graph is used here.
@@ -409,13 +409,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | A temporary facade that re-exports `opts-omsi` and `opts-l10n` at the old `opts_core::` paths. |
 | **Spec** | [ADR-0014](../../src/adr/0014-data-model-separation.md) (accepted 2026-10-19) |
 | **Report** | [03 §2](../reports/03-terminology-audit.md) (closing note: missing from the glossary) |
-| **Code home** | `crates/opts-core/src/lib.rs` (checked by read, 2026-12-14) |
+| **Code home** | `crates/opts-core/src/lib.rs` (checked by read, 2026-12-31) |
 | **Evidence** | [K] `crates/opts-core/src/lib.rs`: `pub use opts_l10n as l10n;` and `pub use opts_omsi::{formats, setvars};`; [H] ADR-0014 status |
 | **Status** | 🟢 Specified (changed: no longer the parser crate) |
 | **Open** | - |
 | **Aliases** | `opts_core::` (old module path) |
 | **Not to be confused with** | [opts-omsi family](#opts-omsi-family), where the parsers now live |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Facade crate](#facade-crate) |
 
 - **Spec disagreement.** Format pages still name `opts-core` as the parser crate (strategy section 6.1, ISS-103). The code in this entry is what the hub follows (strategy section 3.3).
@@ -428,14 +428,14 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Domain** | Engine and project |
 | **Definition** | A development toolkit crate for inspecting a run; no game crate depends on it. |
 | **Spec** | [ISS-096](../../planning/issues/epics/ISS-096-epic-opts-debugger-toolkit.md) (open) |
-| **Report** | `docs/dev/research/opts-debugger-2026-11-26.md` (exists, checked by ls, 2026-12-14) |
-| **Code home** | `crates/opts-debugger/` (modules `frames`, `escapes`, `timing`, `bundle`, `trace`, `client`; checked by ls, 2026-12-14) |
-| **Evidence** | [K] `crates/opts-debugger/src/lib.rs` (module list); [K] root `Cargo.toml:153` (workspace member); [C] `grep -ln opts-debugger crates/*/Cargo.toml` finds only the crate's own manifest, 2026-12-14 |
+| **Report** | `docs/dev/research/opts-debugger-2026-11-26.md` (exists, checked by ls, 2026-12-31) |
+| **Code home** | `crates/opts-debugger/` (modules `frames`, `escapes`, `timing`, `bundle`, `trace`, `client`; checked by ls, 2026-12-31) |
+| **Evidence** | [K] `crates/opts-debugger/src/lib.rs` (module list); [K] root `Cargo.toml:155` (workspace member); [C] `grep -ln opts-debugger crates/*/Cargo.toml` finds only the crate's own manifest, 2026-12-31 |
 | **Status** | 🟡 Draft |
 | **Open** | ISS-096 stage 2 (owner's decision on scope and placement) |
 | **Aliases** | - |
 | **Not to be confused with** | `opts-cli`, the existing control-protocol client. ISS-096 decision 3 says the debugger has its own client and does not reuse `opts-cli`. |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [ISS-NNN](#iss-nnn) |
 
 - **Doc disagreement.** ISS-096 says "research first; no code" at its stage 1. The crate exists with six modules [K] (`frames` and `escapes` are implemented; the other four are skeletons, as its module doc says), and `crate-graph.md` line 614 calls it a skeleton, with no tool yet. The entry records both and does not settle which stage the crate is in.
@@ -449,13 +449,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The layer 3 game binary and composition root: it wires the engine crates and the OMSI source together. |
 | **Spec** | [crate graph](../../src/architecture/crate-graph.md) (invariant 1 names it the composition root) |
 | **Report** | - |
-| **Code home** | `crates/opts-game/src/main.rs` (calls `opts_game::run()`, checked by read, 2026-12-14) |
+| **Code home** | `crates/opts-game/src/main.rs` (calls `opts_game::run()`, checked by read, 2026-12-31) |
 | **Evidence** | [K] `crates/opts-game/Cargo.toml` `[[bin]] name = "opts-game"`; [K] root `Cargo.toml:20` depends on `opts-game`; [H] crate graph |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | The root package `opts` (the top-level `Cargo.toml`), which depends on `opts-game` and does not add logic [K] |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Layer](#layer), [Engine access gating](#engine-access-gating) |
 
 ### opts-gui
@@ -467,13 +467,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The layer 2 crate of Material Design 3 tokens and reusable Bevy UI widgets. |
 | **Spec** | [crate graph](../../src/architecture/crate-graph.md) (inventory) |
 | **Report** | - |
-| **Code home** | `crates/opts-gui/` (checked by ls, 2026-12-14) |
-| **Evidence** | [H] crate graph inventory row for `opts-gui`; [C] `opts-gui` is among the 7 crates that declare `bevy` (see [Engine access gating](#engine-access-gating)) |
+| **Code home** | `crates/opts-gui/` (checked by ls, 2026-12-31) |
+| **Evidence** | [H] crate graph inventory row for `opts-gui`; [C] `opts-gui` is among the 5 crates that declare `bevy` (see [Engine access gating](#engine-access-gating)) |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Engine access gating](#engine-access-gating) |
 
 ### opts-importer
@@ -485,13 +485,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The crate that converts legacy OMSI content (`opts-omsi`) into the native model (`opts-model`). |
 | **Spec** | [ADR-0014](../../src/adr/0014-data-model-separation.md); [crate graph](../../src/architecture/crate-graph.md) invariant 1 |
 | **Report** | - |
-| **Code home** | `crates/opts-importer/Cargo.toml` (checked by grep, 2026-12-14) |
+| **Code home** | `crates/opts-importer/Cargo.toml` (checked by grep, 2026-12-31) |
 | **Evidence** | [K] `crates/opts-importer/Cargo.toml` depends on `opts-omsi` and `opts-model`; [H] crate graph invariant 1 ("the only crate that depends on both") |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [opts-model](#opts-model), [opts-omsi family](#opts-omsi-family) |
 
 ### opts-l10n
@@ -503,13 +503,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The layer 1 crate for localisation: a Fluent-subset parser, language packs and checks, with no OMSI content. |
 | **Spec** | [crate graph](../../src/architecture/crate-graph.md) (inventory); [ADR-0014](../../src/adr/0014-data-model-separation.md) (moved out of `opts-core`) |
 | **Report** | - |
-| **Code home** | `crates/opts-l10n/` (checked by ls, 2026-12-14) |
-| **Evidence** | [H] crate graph inventory row; [K] `crates/opts-l10n/Cargo.toml` does not declare `bevy` (grep, 2026-12-14) |
+| **Code home** | `crates/opts-l10n/` (checked by ls, 2026-12-31) |
+| **Evidence** | [H] crate graph inventory row; [K] `crates/opts-l10n/Cargo.toml` does not declare `bevy` (grep, 2026-12-31) |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | `opts_l10n::` (path) |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [opts-core](#opts-core) |
 
 ### opts-model
@@ -521,13 +521,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The layer 1 crate of the native content model and its TOML form, with no OMSI knowledge. |
 | **Spec** | [ADR-0014](../../src/adr/0014-data-model-separation.md); [crate graph](../../src/architecture/crate-graph.md) |
 | **Report** | - |
-| **Code home** | `crates/opts-model/` (checked by ls, 2026-12-14) |
+| **Code home** | `crates/opts-model/` (checked by ls, 2026-12-31) |
 | **Evidence** | [H] crate graph diagram, `opts_model` node ("Native content model & TOML form", "No OMSI knowledge") |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | [opts-omsi family](#opts-omsi-family), the legacy readers. The two share only `opts-types` (crate graph, invariant 1). |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [opts-importer](#opts-importer) |
 
 ### opts-omsi family
@@ -536,16 +536,16 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | :--- | :--- |
 | **Kind** | OPTS concept (crate family) |
 | **Domain** | Engine and project |
-| **Definition** | The `opts-omsi-*` crates (26 in the workspace on 2026-12-14) that read OMSI files, behind the `opts-omsi` facade. |
+| **Definition** | The `opts-omsi-*` crates (26 in the workspace on 2026-12-31) that read OMSI files, behind the `opts-omsi` facade. |
 | **Spec** | [ADR-0014](../../src/adr/0014-data-model-separation.md); [crate graph](../../src/architecture/crate-graph.md) |
 | **Report** | - |
-| **Code home** | `crates/opts-omsi-binary` and 25 other `crates/opts-omsi-*` directories (checked by ls, 2026-12-14) |
-| **Evidence** | [C] `ls crates | grep -c '^opts-omsi-'` gives 26, 2026-12-14; [C] none of the 26 declares `bevy` (grep of `crates/opts-omsi*/Cargo.toml`, 2026-12-14); [H] ADR-0014 |
+| **Code home** | `crates/opts-omsi-binary` and 25 other `crates/opts-omsi-*` directories (checked by ls, 2026-12-31) |
+| **Evidence** | [C] `ls crates | grep -c '^opts-omsi-'` gives 26, 2026-12-31; [C] none of the 26 declares `bevy` (grep of `crates/opts-omsi*/Cargo.toml`, 2026-12-31); [H] ADR-0014 |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | Legacy OMSI readers |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Leaf adapter](#leaf-adapter), [opts-core](#opts-core), [Layer](#layer) |
 
 - **Doc disagreement.** `crates/opts-omsi/src/lib.rs` describes parsers and names `opts-vfs` and `opts-assets` for file I/O [H]. Neither crate is in the workspace [C]. The `opts-omsi` source is a re-export: `formats/mod.rs` has 32 lines, almost all `pub use` [H].
@@ -559,13 +559,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The layer 2 crate of vehicle physics and kinematics, with no Bevy dependency. |
 | **Spec** | [ADR-0005](../../src/adr/0005-crate-architecture.md); [crate graph](../../src/architecture/crate-graph.md) |
 | **Report** | - |
-| **Code home** | `crates/opts-sim/Cargo.toml` (no `bevy`, checked by grep, 2026-12-14) |
+| **Code home** | `crates/opts-sim/Cargo.toml` (no `bevy`, checked by grep, 2026-12-31) |
 | **Evidence** | [K] manifest has no `bevy`; [H] crate graph inventory row |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Engine access gating](#engine-access-gating) |
 
 ### opts-traffic family
@@ -577,13 +577,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The five `opts-traffic*` crates: AI road traffic, the lane graph, the lane density model, timetable logic (`-schedule`) and traffic weather. |
 | **Spec** | [crate graph](../../src/architecture/crate-graph.md) (inventory) |
 | **Report** | - |
-| **Code home** | `crates/opts-traffic`, `-density`, `-lanes`, `-schedule`, `-weather` (checked by ls, 2026-12-14) |
-| **Evidence** | [C] `ls crates | grep -c '^opts-traffic'` gives 5, 2026-12-14; [C] none declares `bevy` (grep, 2026-12-14); [H] crate graph inventory |
+| **Code home** | `crates/opts-traffic`, `-density`, `-lanes`, `-schedule`, `-weather` (checked by ls, 2026-12-31) |
+| **Evidence** | [C] `ls crates | grep -c '^opts-traffic'` gives 5, 2026-12-31; [C] none declares `bevy` (grep, 2026-12-31); [H] crate graph inventory |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Layer](#layer) |
 
 - The layers of the five crates differ. Read the layer of each in the crate graph's inventory; this entry does not give one layer for the family.
@@ -597,13 +597,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | Open Public Transport Simulator: the project's name, an open-source simulator in Rust that loads OMSI 2 assets. |
 | **Spec** | [introduction](../../src/introduction.md) |
 | **Report** | - |
-| **Code home** | root `Cargo.toml` `description` field (checked by read, 2026-12-14) |
+| **Code home** | root `Cargo.toml` `description` field (checked by read, 2026-12-31) |
 | **Evidence** | [K] root `Cargo.toml` `description = "Open Public Transport Simulator - Bringing OMSI 2 assets to the Bevy engine."` |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Bevy](#bevy) |
 
 ### Engine access gating
@@ -615,13 +615,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The rule that only listed crates may declare `bevy` as a dependency. |
 | **Spec** | [crate graph](../../src/architecture/crate-graph.md), "Invariant Boundary Rules", item 4 |
 | **Report** | - |
-| **Code home** | `crates/*/Cargo.toml` (checked by grep, 2026-12-14) |
-| **Evidence** | [C] `grep -ln '^bevy\s*=\|^bevy\.workspace' crates/*/Cargo.toml` lists 7 crates, 2026-12-14: `opts-ambient-occlusion`, `opts-anti-alias`, `opts-bevy-core`, `opts-bevy`, `opts-game-state`, `opts-game`, `opts-gui` |
+| **Code home** | `crates/*/Cargo.toml` (checked by grep, 2026-12-31) |
+| **Evidence** | [C] `grep -ln '^bevy\s*=\|^bevy\.workspace' crates/*/Cargo.toml` lists 5 crates, 2026-12-31: `opts-bevy-core`, `opts-bevy`, `opts-game-state`, `opts-game`, `opts-gui` |
 | **Status** | 🟡 Draft |
 | **Open** | - |
 | **Aliases** | Engine gating (invariant 4) |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Layer](#layer), [opts-bevy](#opts-bevy) |
 
 - **Doc disagreement.** Invariant 4 names `opts-bevy`, `opts-gui` and `opts-game`. Its amendments add `opts-game-state` (ISS-064 stage 2) and `opts-bevy-core` (ISS-127). The grep also finds `opts-ambient-occlusion` and `opts-anti-alias`, which no amendment names. The entry does not settle whether the rule or the manifests are wrong.
@@ -635,13 +635,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | A crate whose library mainly re-exports items from other crates, so older paths still resolve. |
 | **Spec** | [ADR-0014](../../src/adr/0014-data-model-separation.md) (for `opts-core`) |
 | **Report** | - |
-| **Code home** | `crates/opts-core/src/lib.rs`; `crates/opts-omsi/src/formats/mod.rs`; `crates/opts-challenge/src/lib.rs`; `crates/opts-game-state/src/lib.rs` (checked by read, 2026-12-14) |
+| **Code home** | `crates/opts-core/src/lib.rs`; `crates/opts-omsi/src/formats/mod.rs`; `crates/opts-challenge/src/lib.rs`; `crates/opts-game-state/src/lib.rs` (checked by read, 2026-12-31) |
 | **Evidence** | [K] the four files above; [H] crate graph marks `opts-omsi`, `opts-omsi-text`, `opts-challenge`, `opts-core` as facades |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | Facade |
 | **Not to be confused with** | [Re-export](#re-export), the Rust mechanism that a facade uses |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [opts-core](#opts-core), [opts-omsi family](#opts-omsi-family) |
 
 ### Layer
@@ -697,13 +697,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The page that lists each crate's layer and dependencies, and a script that checks the page against the workspace. |
 | **Spec** | [crate graph](../../src/architecture/crate-graph.md) |
 | **Report** | - |
-| **Code home** | `scripts/crate_graph.py` (`--check`, run by the hook; checked by ls, 2026-12-14) |
+| **Code home** | `scripts/crate_graph.py` (`--check`, run by the hook; checked by ls, 2026-12-31) |
 | **Evidence** | [K] `scripts/pre-commit` line 91 |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Layer](#layer), [Hook](#hook) |
 
 ### ADR
@@ -715,13 +715,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | Architecture Decision Record: a numbered file that records one decision, its context and its consequences. |
 | **Spec** | [ADR-0005](../../src/adr/0005-crate-architecture.md) (accepted) |
 | **Report** | - |
-| **Code home** | `docs/src/adr/` (checked by ls, 2026-12-14) |
-| **Evidence** | [H] `docs/src/adr/` lists 0001 to 0016, 0059, 0060 and `template.md`; [H] ADR-0003 status "🔄 Superseded by ADR-0005" |
+| **Code home** | `docs/src/adr/` (checked by ls, 2026-12-31) |
+| **Evidence** | [H] `docs/src/adr/` lists 0001 to 0016, 0059, 0060, 0061 and `template.md`; [H] ADR-0003 status "🔄 Superseded by ADR-0005" |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | `ADR-NNNN` |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Layer](#layer) |
 
 ### Agent worktree (coding session)
@@ -731,15 +731,15 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Kind** | Project process |
 | **Domain** | Engine and project |
 | **Definition** | A Git worktree and branch `agent/<topic>` that one coding session works in, created by a script. |
-| **Spec** | [CONTRIBUTING](../../../CONTRIBUTING.md) line 113 |
+| **Spec** | [CONTRIBUTING](../../../CONTRIBUTING.md) line 117 |
 | **Report** | - |
-| **Code home** | `scripts/agent-worktree.sh` (checked by ls, 2026-12-14) |
-| **Evidence** | [H] CONTRIBUTING.md line 113 |
+| **Code home** | `scripts/agent-worktree.sh` (checked by ls, 2026-12-31) |
+| **Evidence** | [H] CONTRIBUTING.md line 117 (`scripts/agent-worktree.sh <topic>` creates `agent/<topic>`) |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | `agent/<topic>` branch; `opts-wt-<topic>` folder |
 | **Not to be confused with** | Agent (simulation), an AI road user, in [maps-and-traffic.md](maps-and-traffic.md). The hub never uses bare "agent" for a coding session. |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Hook](#hook) |
 
 ### Board (docs/planning/BOARD.md)
@@ -751,13 +751,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The work board of items with checkbox markers; a script checks it against the roadmap pages. |
 | **Spec** | - |
 | **Report** | - |
-| **Code home** | `docs/planning/BOARD.md`; `scripts/roadmap_audit.py` (checked by ls, 2026-12-14) |
-| **Evidence** | [C] `grep -c '^- \[x\]' docs/planning/BOARD.md` gives 148, `'^- \[ \]'` gives 86, `'^- \[~\]'` gives 93, 2026-12-14; [K] `scripts/pre-commit` line 90 |
+| **Code home** | `docs/planning/BOARD.md`; `scripts/roadmap_audit.py` (checked by ls, 2026-12-31) |
+| **Evidence** | [C] `grep -c '^- \[x\]' docs/planning/BOARD.md` gives 195, `'^- \[ \]'` gives 74, `'^- \[~\]'` gives 117, 2026-12-31; [K] `scripts/pre-commit` line 88 |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | BOARD |
 | **Not to be confused with** | [Roadmap](#roadmap-roadmapmd) (the phases and milestones) |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Milestone](#milestone-m-nnnn), [Phase](#phase) |
 
 ### Budget (per-crate line budget)
@@ -769,13 +769,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | A per-crate ceiling on code lines, checked by the structure gate. The owner dropped it on 2026-11-27. |
 | **Spec** | [ISS-034](../../planning/issues/gaps/ISS-034-total-line-budget.md) (status row) |
 | **Report** | - |
-| **Code home** | - (the file named in ISS-034 was removed; checked by ls, 2026-12-14) |
-| **Evidence** | [H] ISS-034 status: "superseded 2026-11-27 by the owner: the per-crate total budget is dropped"; [C] `ls docs/dev/crate-budget.txt` finds no file, 2026-12-14 |
+| **Code home** | - (the file named in ISS-034 was removed; checked by ls, 2026-12-31) |
+| **Evidence** | [H] ISS-034 status: "superseded: the owner dropped the per-crate total budget on 2026-11-27 (`6780c232`)"; [C] `ls docs/dev/crate-budget.txt` finds no file, 2026-12-31 |
 | **Status** | ⚪ Not used in code (removed) |
 | **Open** | - |
 | **Aliases** | Total-line budget |
 | **Not to be confused with** | [Structure gate](#structure-gate). The per-file and per-function ratchets stay (ISS-034). Budget figures in BOARD.md entries from 2026-11-22 to 2026-11-25 are history. |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Structure gate](#structure-gate) |
 
 ### Clean-room reverse engineering
@@ -813,7 +813,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Open** | - |
 | **Aliases** | Documentation-Driven Development |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Roadmap](#roadmap-roadmapmd) |
 
 ### Evidence tag
@@ -831,7 +831,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Open** | ISS-098 (partly resolved 2026-11-29: the legend and headers were reconciled; the mutation records are not in the repository, owner decision) |
 | **Aliases** | Tag |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec, glossary editor |
+| **Verified** | 2026-12-31, spec, glossary editor |
 | **Related** | [Mutation Kit](#mutation-kit), [Q-ID](#q-id) |
 
 ### Field report item (R-NN)
@@ -844,12 +844,12 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Spec** | - |
 | **Report** | - |
 | **Code home** | - |
-| **Evidence** | [H] `docs/src/quality/field-report-2026-10-13.md` contains `R-17` (grep, 2026-12-14) |
+| **Evidence** | [H] `docs/src/quality/field-report-2026-10-13.md` contains `R-17` (grep, 2026-12-31) |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | R-item |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec, glossary editor |
+| **Verified** | 2026-12-31, spec, glossary editor |
 | **Related** | [Evidence tag](#evidence-tag) (the `[R]` tag) |
 
 ### Hook
@@ -861,13 +861,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | A Git hook that runs the project's checks before a commit; here `scripts/pre-commit`. |
 | **Spec** | - |
 | **Report** | - |
-| **Code home** | `scripts/pre-commit`; `scripts/install-hooks.sh` (checked by read, 2026-12-14) |
+| **Code home** | `scripts/pre-commit`; `scripts/install-hooks.sh` (checked by read, 2026-12-31) |
 | **Evidence** | [K] `scripts/install-hooks.sh` line 8 sets `core.hooksPath` to `scripts`; [K] `scripts/pre-commit` lines 75 to 94 (fmt, clippy, rustdoc, roadmap copies, links, roadmap audit, crate graph, structure) |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | pre-commit |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, code, glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Structure gate](#structure-gate), [Crate graph](#crate-graph) |
 
 - `git commit --no-verify` skips the hook (a Git option, not a project rule).
@@ -881,14 +881,14 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | An issue file `ISS-NNN-<slug>.md` in `docs/planning/issues/` that records one bug, gap or epic. |
 | **Spec** | [ISS-034](../../planning/issues/gaps/ISS-034-total-line-budget.md) (example) |
 | **Report** | - |
-| **Code home** | `docs/planning/issues/` (checked by ls, 2026-12-14) |
+| **Code home** | `docs/planning/issues/` (checked by ls, 2026-12-31) |
 | **Evidence** | [H] file names and the header table (Issue, Severity, Milestone, Status) of ISS-034, ISS-096, ISS-097, ISS-098, ISS-106 |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | ISS |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec, glossary editor |
-| **Related** | [Milestone](#milestone-m-nnnn), [Board](#board-docsdevboardmd) |
+| **Verified** | 2026-12-31, spec, glossary editor |
+| **Related** | [Milestone](#milestone-m-nnnn), [Board](#board-docsplanningboardmd) |
 
 - Status is plain words in the file, for example "open, reported 2026-11-27" or "superseded 2026-11-27 by the owner". The ADR and roadmap status vocabularies differ ([Status marker](#status-marker)).
 
@@ -901,14 +901,14 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | A unit of work with an ID `M-NNNN`, kept in the folder of its phase. |
 | **Spec** | [roadmap](../../src/roadmap/README.md) |
 | **Report** | - |
-| **Code home** | `docs/src/roadmap/phase-999/M-0129.md` (example of the `phase-N/M-NNNN.md` layout; checked by ls, 2026-12-14) |
-| **Evidence** | [H] roadmap README line 38 (each phase folder holds a README and its milestone files) |
+| **Code home** | `docs/src/roadmap/phase-999/M-0129.md` (example of the `phase-N/M-NNNN.md` layout; checked by ls, 2026-12-31) |
+| **Evidence** | [H] roadmap README phase table, lines 15 to 26 (each phase links its folder `phase-N/`); `docs/src/roadmap/phase-4/` and `phase-999/` each hold a README and milestone files (ls) |
 | **Status** | 🟢 Specified (changed: old link fixed) |
 | **Open** | - |
 | **Aliases** | M-number |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
-| **Related** | [Phase](#phase), [Board](#board-docsdevboardmd) |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
+| **Related** | [Phase](#phase), [Board](#board-docsplanningboardmd) |
 
 - **Change from the old glossary.** The old entry links `docs/roadmap/`, which does not exist (03 §3, row 4). The folder is `docs/src/roadmap/`.
 
@@ -941,13 +941,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | A stage of the roadmap, kept in a folder `phase-N` with its README and milestone files. |
 | **Spec** | [roadmap](../../src/roadmap/README.md) (phase table) |
 | **Report** | - |
-| **Code home** | `docs/src/roadmap/phase-*` (checked by ls, 2026-12-14) |
+| **Code home** | `docs/src/roadmap/phase-*` (checked by ls, 2026-12-31) |
 | **Evidence** | [H] roadmap README phase table; [H] ADR-0015 (milestone M-0129 in `phase-999`, a refactoring cycle) |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | [Layer](#layer) (crate rank, a different meaning) |
-| **Verified** | 2026-12-14, spec, glossary editor |
+| **Verified** | 2026-12-31, spec, glossary editor |
 | **Related** | [Milestone](#milestone-m-nnnn), [Roadmap](#roadmap-roadmapmd) |
 
 ### Q-ID
@@ -965,7 +965,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Open** | - |
 | **Aliases** | Q-number |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec, glossary editor |
+| **Verified** | 2026-12-31, spec, glossary editor |
 | **Related** | [Coordinate frame](#coordinate-frame), [Evidence tag](#evidence-tag) |
 
 - Each spec page keeps the status of its own Q-IDs. The hub keeps its own table (strategy section 8.2). Strategy section 8.2 lists no central register.
@@ -979,13 +979,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The canonical roadmap, `ROADMAP.md` at the repository root; the book's roadmap page is a generated copy. |
 | **Spec** | [book roadmap](../../src/roadmap/README.md) (copy); `ROADMAP.md` (canonical, at [the root](../../../ROADMAP.md)) |
 | **Report** | - |
-| **Code home** | `ROADMAP.md`; `scripts/gen_roadmap_copy.py` (checked by ls, 2026-12-14) |
+| **Code home** | `ROADMAP.md`; `scripts/gen_roadmap_copy.py` (checked by ls, 2026-12-31) |
 | **Evidence** | [H] `docs/src/roadmap/README.md` header line 3 ("the book's copy ... which is canonical") |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
-| **Not to be confused with** | [Board](#board-docsdevboardmd) |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Not to be confused with** | [Board](#board-docsplanningboardmd) |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Phase](#phase), [Milestone](#milestone-m-nnnn) |
 
 ### Status marker
@@ -1003,7 +1003,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Open** | - |
 | **Aliases** | - |
 | **Not to be confused with** | The ISS status words and the ADR status line, which stay in their own files |
-| **Verified** | 2026-12-14, spec, glossary editor |
+| **Verified** | 2026-12-31, spec, glossary editor |
 | **Related** | [ISS-NNN](#iss-nnn), [ADR](#adr) |
 
 ### Structure gate
@@ -1239,13 +1239,13 @@ The spec for these frames is [coordinates.md](../../src/architecture/coordinates
 | **Definition** | A Rust package, a library or a binary, declared by one `Cargo.toml`. |
 | **Spec** | [crate graph](../../src/architecture/crate-graph.md) (inventory) |
 | **Report** | - |
-| **Code home** | `crates/<name>/Cargo.toml` (checked by ls, 2026-12-14) |
+| **Code home** | `crates/<name>/Cargo.toml` (checked by ls, 2026-12-31) |
 | **Evidence** | [H] crate graph inventory; [K] root `Cargo.toml` `[workspace] members` |
 | **Status** | 🟡 Draft |
 | **Open** | - |
 | **Aliases** | Package |
 | **Not to be confused with** | [Facade crate](#facade-crate), a crate with a role, not a separate Rust kind |
-| **Verified** | 2026-12-14, code, glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Workspace](#workspace), [Layer](#layer) |
 
 ### Feature flag
@@ -1257,13 +1257,13 @@ The spec for these frames is [coordinates.md](../../src/architecture/coordinates
 | **Definition** | A named Cargo option in a crate's `[features]` table that switches optional code or dependencies on. |
 | **Spec** | - |
 | **Report** | - |
-| **Code home** | `crates/opts-bevy/Cargo.toml:74` (`stream-trace`); `crates/opts-game/Cargo.toml:93` and `:95` (`test-support`, `profile`) (checked by read, 2026-12-14) |
+| **Code home** | `crates/opts-bevy/Cargo.toml:74` (`stream-trace`); `crates/opts-game/Cargo.toml:88` and `:90` (`test-support`, `profile`) (checked by read, 2026-12-31) |
 | **Evidence** | [K] the manifest lines above |
 | **Status** | 🟡 Draft |
 | **Open** | - |
 | **Aliases** | Cargo feature |
 | **Not to be confused with** | [Workspace](#workspace). The old glossary called a workspace a Cargo feature; that is wrong. |
-| **Verified** | 2026-12-14, code, glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | - |
 
 ### nom
@@ -1295,13 +1295,13 @@ The spec for these frames is [coordinates.md](../../src/architecture/coordinates
 | **Definition** | A `pub use` that makes an item from another module or crate reachable under this crate's path. |
 | **Spec** | [ADR-0014](../../src/adr/0014-data-model-separation.md) |
 | **Report** | - |
-| **Code home** | `crates/opts-core/src/lib.rs` (`pub use opts_omsi::{formats, setvars};`); `crates/opts-omsi/src/formats/mod.rs` (`pub use opts_omsi_map::formats::chrono;`) (checked by read, 2026-12-14) |
+| **Code home** | `crates/opts-core/src/lib.rs` (`pub use opts_omsi::{formats, setvars};`); `crates/opts-omsi/src/formats/mod.rs` (`pub use opts_omsi_map::formats::chrono;`) (checked by read, 2026-12-31) |
 | **Evidence** | [K] the two files above |
 | **Status** | 🟡 Draft |
 | **Open** | - |
 | **Aliases** | Re-export facade |
 | **Not to be confused with** | [Facade crate](#facade-crate), the OPTS role built from re-exports |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Facade crate](#facade-crate) |
 
 ### Workspace
@@ -1313,11 +1313,11 @@ The spec for these frames is [coordinates.md](../../src/architecture/coordinates
 | **Definition** | A Cargo grouping, declared in the root `Cargo.toml` `[workspace]` table, that puts many crates under one lock file and shared settings. |
 | **Spec** | - |
 | **Report** | [03 §2](../reports/03-terminology-audit.md) (Workspace row) |
-| **Code home** | root `Cargo.toml` `[workspace]` (`resolver = "2"`, `members`, `[workspace.dependencies]`, `[workspace.lints.rust]`) (checked by read, 2026-12-14) |
+| **Code home** | root `Cargo.toml` `[workspace]` (`resolver = "2"`, `members`, `[workspace.dependencies]`, `[workspace.lints.rust]`) (checked by read, 2026-12-31) |
 | **Evidence** | [K] root `Cargo.toml` |
 | **Status** | 🟡 Draft (changed) |
 | **Open** | - |
 | **Aliases** | Cargo workspace |
 | **Not to be confused with** | [Feature flag](#feature-flag). The old glossary defined a workspace as a feature. |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Crate](#crate) |
