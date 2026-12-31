@@ -67,34 +67,34 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.rebind` | Change a key or button | action (no stored value) | - | at once | not available yet (M-0035) | Choose your own keys, gamepad buttons and wheel controls. |
 | `controls.head_tracking` | Head tracking (TrackIR) | on / off | `false` | at once | available | Turns the driver's view with the head pose of a TrackIR device, from the centre set by the reset. Off by default. Needs a device; the build without a device backend never moves the view. |
 | `controls.head_tracking_gain` | Head tracking gain | number 0 to 2 | `1.0` | at once | available | How far the view turns per degree of head turn. Applies at once. |
-| `controls.vehicle.battery` | Battery switch | input binding | `E` | at once | available | Batterietrennschalter |
-| `controls.vehicle.engine_start` | Start engine | input binding | `M` | at once | available | Motor starten |
-| `controls.vehicle.lights` | Headlights | input binding | `L` | at once | available | Scheinwerfer |
-| `controls.vehicle.parking_light` | Parking lights | input binding | `Shift+L` | at once | available | Standlicht |
-| `controls.vehicle.high_beam` | High beam | input binding | `F` | at once | available | Fernlicht |
-| `controls.vehicle.fog_rear` | Rear fog light | input binding | `Ctrl+F` | at once | available | Nebelschlussleuchte |
-| `controls.vehicle.indicator_left` | Indicator left | input binding | `Numpad7` | at once | available | Blinker links |
-| `controls.vehicle.indicator_right` | Indicator right | input binding | `Numpad9` | at once | available | Blinker rechts |
-| `controls.vehicle.indicator_off` | Indicators off | input binding | `NumpadDecimal` | at once | available | Blinker aus |
-| `controls.vehicle.hazard` | Hazard lights | input binding | `B` | at once | available | Warnblinker |
-| `controls.vehicle.horn` | Horn | input binding | `H` | at once | available | Hupe |
-| `controls.vehicle.wiper` | Wipers | input binding | `none` | at once | available | Scheibenwischer |
-| `controls.vehicle.door_1` | Door 1 | input binding | `NumpadDivide` | at once | available | Tür 1 |
-| `controls.vehicle.door_2` | Door 2 | input binding | `NumpadMultiply` | at once | available | Tür 2 |
-| `controls.vehicle.door_3` | Door 3 | input binding | `Ctrl+NumpadDivide` | at once | available | Tür 3 |
-| `controls.vehicle.door_4` | Door 4 | input binding | `Ctrl+NumpadMultiply` | at once | available | Tür 4 |
-| `controls.vehicle.door_clearance` | Door clearance | input binding | `NumpadSubtract` | at once | available | Türfreigabe |
-| `controls.vehicle.door_central` | Open or close all doors | input binding | `NumpadAdd` | at once | available | Alle Türen zentral öffnen oder schließen |
-| `controls.vehicle.door_side` | Door side (tram) | input binding | `NumpadMultiply` | at once | available | Türseite wählen (Straßenbahn) |
-| `controls.vehicle.cabin_light` | Cabin light | input binding | `Ctrl+L` | at once | available | Kabinenlicht |
-| `controls.vehicle.interior_driver` | Driver's light | input binding | `6` | at once | available | Fahrerlicht |
-| `controls.vehicle.interior_lower_right` | Interior light, lower right | input binding | `7` | at once | available | Innenlicht unten rechts |
-| `controls.vehicle.interior_upper` | Interior light, upper deck | input binding | `8` | at once | available | Innenlicht Oberdeck |
-| `controls.vehicle.interior_lower` | Interior light, lower deck | input binding | `9` | at once | available | Innenlicht Unterdeck |
-| `controls.vehicle.microphone` | Microphone | input binding | `Q` | at once | available | Mikrofon |
-| `controls.vehicle.ticket` | Hand over ticket | input binding | `T` | at once | available | Fahrschein ausgeben |
-| `controls.vehicle.ticket_change` | Ticket with change | input binding | `Ctrl+T` | at once | available | Fahrschein mit Rückgeld |
-| `controls.vehicle.ticket_take` | Collect money | input binding | `Shift+T` | at once | available | Geld einsammeln |
+| `controls.vehicle.battery` | Battery switch | input binding | `E` | at once | available | Switches the battery on or off. Hold to press the switch; the interior lights need the battery. |
+| `controls.vehicle.engine_start` | Start engine | input binding | `M` | at once | available | Starts the engine (hold until it runs). Needs the battery on. |
+| `controls.vehicle.lights` | Headlights | input binding | `L` | at once | available | Steps the light switch: off, side lights, dipped beam. |
+| `controls.vehicle.parking_light` | Parking lights | input binding | `Shift+L` | at once | available | Turns the parking lights on or off. |
+| `controls.vehicle.high_beam` | High beam | input binding | `F` | at once | available | Turns the high beam on or off. |
+| `controls.vehicle.fog_rear` | Rear fog light | input binding | `Ctrl+F` | at once | available | Turns the rear fog light on or off. |
+| `controls.vehicle.indicator_left` | Indicator left | input binding | `Numpad7` | at once | available | Sets the left indicator. |
+| `controls.vehicle.indicator_right` | Indicator right | input binding | `Numpad9` | at once | available | Sets the right indicator. |
+| `controls.vehicle.indicator_off` | Indicators off | input binding | `NumpadDecimal` | at once | available | Switches the indicators off. |
+| `controls.vehicle.hazard` | Hazard lights | input binding | `B` | at once | available | Turns the hazard lights on or off. |
+| `controls.vehicle.horn` | Horn | input binding | `H` | at once | available | Sounds the horn while held. |
+| `controls.vehicle.wiper` | Wipers | input binding | `none` | at once | available | Steps the wiper mode up. Not bound by default: W is the throttle. |
+| `controls.vehicle.door_1` | Door 1 | input binding | `NumpadDivide` | at once | available | Opens or closes the front door. |
+| `controls.vehicle.door_2` | Door 2 | input binding | `NumpadMultiply` | at once | available | Opens or closes the second door. |
+| `controls.vehicle.door_3` | Door 3 | input binding | `Ctrl+NumpadDivide` | at once | available | Opens or closes the third door (buses). |
+| `controls.vehicle.door_4` | Door 4 | input binding | `Ctrl+NumpadMultiply` | at once | available | Opens or closes the fourth door (buses). |
+| `controls.vehicle.door_clearance` | Door clearance | input binding | `NumpadSubtract` | at once | available | Releases or locks the doors for the passengers (buses and trams). |
+| `controls.vehicle.door_central` | Open or close all doors | input binding | `NumpadAdd` | at once | available | Opens or closes all doors at once (buses). |
+| `controls.vehicle.door_side` | Door side (tram) | input binding | `NumpadMultiply` | at once | available | Switches the doors that open between the right and the left side (trams). |
+| `controls.vehicle.cabin_light` | Cabin light | input binding | `Ctrl+L` | at once | available | Turns the cab light on or off (buses and trams). A bus's three-position switch is stepped to on, or back to off. |
+| `controls.vehicle.interior_driver` | Driver's light | input binding | `6` | at once | available | Turns the driver's cab light on or off. |
+| `controls.vehicle.interior_lower_right` | Interior light, lower right | input binding | `7` | at once | available | Turns this interior light group on or off. |
+| `controls.vehicle.interior_upper` | Interior light, upper deck | input binding | `8` | at once | available | Turns the upper deck lights on or off. |
+| `controls.vehicle.interior_lower` | Interior light, lower deck | input binding | `9` | at once | available | Turns the lower deck lights on or off. |
+| `controls.vehicle.microphone` | Microphone | input binding | `Q` | at once | available | Speaks to the passengers while held. |
+| `controls.vehicle.ticket` | Hand over ticket | input binding | `T` | at once | available | Hands the passenger a ticket. |
+| `controls.vehicle.ticket_change` | Ticket with change | input binding | `Ctrl+T` | at once | available | Hands over a ticket with change. |
+| `controls.vehicle.ticket_take` | Collect money | input binding | `Shift+T` | at once | available | Collects the passenger's money. |
 | `controls.mouse_driving` | Drive with the mouse | on / off | `true` | at once | available | The mouse wheel press switches mouse driving: the cursor's height is throttle (upper half) and brake (lower half), its width is the steering. A right click frees the mouse until the next right click. Applies at once. |
 | `controls.drive.parking_brake` | Parking brake | input binding | `Period` | at once | available | Applies or releases the parking brake. |
 | `controls.drive.refuel` | Refuel | input binding | `F12` | at once | available | Fills the fuel tank or battery of the vehicle. |
@@ -151,27 +151,27 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.camera.viewpoint_save` | Viewpoint editor: save | input binding | `Enter` | at once | available | Saves the viewpoint being edited (Esc cancels). |
 | `controls.camera.viewpoint_scope` | Viewpoint editor: this model only | input binding | `Ctrl+M` | at once | available | Switches the saved viewpoint between this vehicle model and all vehicles. |
 | `controls.camera.viewpoint_reset` | Viewpoint editor: reset | input binding | `Home` | at once | available | Resets the viewpoint being edited to the vehicle's view. |
-| `controls.rail.battery` | Battery switch (trams, trains) | input binding | `E` | at once | available | Batterietrennschalter |
-| `controls.rail.engine_start` | Start engine (trams, trains) | input binding | `M` | at once | available | Motor starten |
-| `controls.rail.lights` | Headlights (trams, trains) | input binding | `L` | at once | available | Scheinwerfer |
-| `controls.rail.parking_light` | Parking lights (trams, trains) | input binding | `Shift+L` | at once | available | Standlicht |
-| `controls.rail.high_beam` | High beam (trams, trains) | input binding | `F` | at once | available | Fernlicht |
-| `controls.rail.fog_rear` | Rear fog light (trams, trains) | input binding | `Ctrl+F` | at once | available | Nebelschlussleuchte |
-| `controls.rail.indicator_left` | Indicator left (trams, trains) | input binding | `Numpad7` | at once | available | Blinker links |
-| `controls.rail.indicator_right` | Indicator right (trams, trains) | input binding | `Numpad9` | at once | available | Blinker rechts |
-| `controls.rail.indicator_off` | Indicators off (trams, trains) | input binding | `NumpadDecimal` | at once | available | Blinker aus |
-| `controls.rail.hazard` | Hazard lights (trams, trains) | input binding | `B` | at once | available | Warnblinker |
-| `controls.rail.horn` | Horn (trams, trains) | input binding | `H` | at once | available | Hupe |
-| `controls.rail.wiper` | Wipers (trams, trains) | input binding | `none` | at once | available | Scheibenwischer |
-| `controls.rail.door_clearance` | Door clearance (trams, trains) | input binding | `NumpadSubtract` | at once | available | Türfreigabe |
-| `controls.rail.cabin_light` | Cabin light (trams, trains) | input binding | `Ctrl+L` | at once | available | Kabinenlicht |
-| `controls.rail.interior_driver` | Driver's light (trams, trains) | input binding | `6` | at once | available | Fahrerlicht |
-| `controls.rail.interior_lower_right` | Interior light, lower right (trams, trains) | input binding | `7` | at once | available | Innenlicht unten rechts |
-| `controls.rail.interior_upper` | Interior light, upper deck (trams, trains) | input binding | `8` | at once | available | Innenlicht Oberdeck |
-| `controls.rail.interior_lower` | Interior light, lower deck (trams, trains) | input binding | `9` | at once | available | Innenlicht Unterdeck |
-| `controls.rail.ticket` | Hand over ticket (trams, trains) | input binding | `T` | at once | available | Fahrschein ausgeben |
-| `controls.rail.ticket_change` | Ticket with change (trams, trains) | input binding | `Ctrl+T` | at once | available | Fahrschein mit Rückgeld |
-| `controls.rail.ticket_take` | Collect money (trams, trains) | input binding | `Shift+T` | at once | available | Geld einsammeln |
+| `controls.rail.battery` | Battery switch (trams, trains) | input binding | `E` | at once | available | Switches the battery on or off. Hold to press the switch; the interior lights need the battery. (Tram, Bahn) |
+| `controls.rail.engine_start` | Start engine (trams, trains) | input binding | `M` | at once | available | Starts the engine (hold until it runs). Needs the battery on. (Tram, Bahn) |
+| `controls.rail.lights` | Headlights (trams, trains) | input binding | `L` | at once | available | Steps the light switch: off, side lights, dipped beam. (Tram, Bahn) |
+| `controls.rail.parking_light` | Parking lights (trams, trains) | input binding | `Shift+L` | at once | available | Turns the parking lights on or off. (Tram, Bahn) |
+| `controls.rail.high_beam` | High beam (trams, trains) | input binding | `F` | at once | available | Turns the high beam on or off. (Tram, Bahn) |
+| `controls.rail.fog_rear` | Rear fog light (trams, trains) | input binding | `Ctrl+F` | at once | available | Turns the rear fog light on or off. (Tram, Bahn) |
+| `controls.rail.indicator_left` | Indicator left (trams, trains) | input binding | `Numpad7` | at once | available | Sets the left indicator. (Tram, Bahn) |
+| `controls.rail.indicator_right` | Indicator right (trams, trains) | input binding | `Numpad9` | at once | available | Sets the right indicator. (Tram, Bahn) |
+| `controls.rail.indicator_off` | Indicators off (trams, trains) | input binding | `NumpadDecimal` | at once | available | Switches the indicators off. (Tram, Bahn) |
+| `controls.rail.hazard` | Hazard lights (trams, trains) | input binding | `B` | at once | available | Turns the hazard lights on or off. (Tram, Bahn) |
+| `controls.rail.horn` | Horn (trams, trains) | input binding | `H` | at once | available | Sounds the horn while held. (Tram, Bahn) |
+| `controls.rail.wiper` | Wipers (trams, trains) | input binding | `none` | at once | available | Steps the wiper mode up. Not bound by default: W is the throttle. (Tram, Bahn) |
+| `controls.rail.door_clearance` | Door clearance (trams, trains) | input binding | `NumpadSubtract` | at once | available | Releases or locks the doors for the passengers (buses and trams). (Tram, Bahn) |
+| `controls.rail.cabin_light` | Cabin light (trams, trains) | input binding | `Ctrl+L` | at once | available | Turns the cab light on or off (buses and trams). A bus's three-position switch is stepped to on, or back to off. (Tram, Bahn) |
+| `controls.rail.interior_driver` | Driver's light (trams, trains) | input binding | `6` | at once | available | Turns the driver's cab light on or off. (Tram, Bahn) |
+| `controls.rail.interior_lower_right` | Interior light, lower right (trams, trains) | input binding | `7` | at once | available | Turns this interior light group on or off. (Tram, Bahn) |
+| `controls.rail.interior_upper` | Interior light, upper deck (trams, trains) | input binding | `8` | at once | available | Turns the upper deck lights on or off. (Tram, Bahn) |
+| `controls.rail.interior_lower` | Interior light, lower deck (trams, trains) | input binding | `9` | at once | available | Turns the lower deck lights on or off. (Tram, Bahn) |
+| `controls.rail.ticket` | Hand over ticket (trams, trains) | input binding | `T` | at once | available | Hands the passenger a ticket. (Tram, Bahn) |
+| `controls.rail.ticket_change` | Ticket with change (trams, trains) | input binding | `Ctrl+T` | at once | available | Hands over a ticket with change. (Tram, Bahn) |
+| `controls.rail.ticket_take` | Collect money (trams, trains) | input binding | `Shift+T` | at once | available | Collects the passenger's money. (Tram, Bahn) |
 | `controls.reset.all` | Reset: all key bindings | action (no stored value) | - | at once | available | Puts all key bindings back to their defaults. |
 | `controls.reset.vehicle` | Reset: vehicle keys | action (no stored value) | - | at once | available | Puts vehicle keys back to their defaults. |
 | `controls.reset.rail` | Reset: tram and train keys | action (no stored value) | - | at once | available | Puts the keys of trams and trains back to their defaults. |
