@@ -5,6 +5,7 @@ before they touch the repository. Each rule gives its reason. The Definition of
 Ready and Definition of Done live in [docs/planning/BOARD.md](docs/planning/BOARD.md);
 [CONTRIBUTING.md](CONTRIBUTING.md) has the full setup. If a rule here and one of
 those documents disagree, the disagreement is a defect: fix both in the same change.
+Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git steps in [WORKFLOW.md](WORKFLOW.md).
 
 ## 1. Work stations
 

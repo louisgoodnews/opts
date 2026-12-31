@@ -95,5 +95,6 @@ Copy [docs/templates/decision.md](../templates/decision.md), take the next free 
 | [0090](0090-gate-shared-crate-threshold-40.md) | 2026-12-27 | A crate with 40 or more dependents is shared (was 30): a change to it runs the whole workspace; measured at 10 to 60 | accepted |
 | [0091](0091-gate-commit-tier-compiles-tests-merge-runs-them.md) | 2026-12-27 | The commit tier compiles test binaries and runs none; the merge check runs every test of the changed crates | accepted |
 | [0092](0092-gate-os-all-for-cfg-and-manifest.md) | 2026-12-27 | A cfg naming an operating system (also in any, all, not) or a manifest change runs `--os all` in the merge check | accepted |
+| [0093](0093-template-structure-adopted.md) | 2026-12-31 | The template's folder structure is adopted with OPTS's own rules: `docs/planning/`, `docs/rules/`, generated issue views; the board stays hand-written (supersedes 0059 D4 in part) | accepted |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.

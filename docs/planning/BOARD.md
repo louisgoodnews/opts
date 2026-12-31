@@ -572,6 +572,7 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [ ] 🟠 **ISS-248: Main checkout falls behind after worktree pushes** — [issue file](issues/bugs/ISS-248-main-checkout-drift.md)
 - [ ] 🟢 **ISS-249: ISS-221 ticket still says not merged** — [issue file](issues/bugs/ISS-249-iss221-status-stale.md)
 - [ ] 🟠 **ISS-250: Board and issue statuses drift again after the 2026-12-27 merges** — [issue file](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md)
+- [ ] 🟠 **ISS-251: Board cards without an issue file, and when BOARD.md becomes generated** — [issue file](issues/tasks/ISS-251-board-cards-without-issue-file.md) · opened 2026-12-31 by [decision 0093](../decisions/0093-template-structure-adopted.md) (M-0182)
 
 **2026-12-27 — ISS-222: bytecode compiler and VM (T3, M-0202)**
 

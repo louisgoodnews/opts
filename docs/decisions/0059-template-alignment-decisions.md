@@ -7,6 +7,7 @@
 | **Decided by** | Project lead |
 | **Epic** | [ISS-152](../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md) (milestone [M-0182](../src/roadmap/phase-19/M-0182.md)) |
 | **Supersedes** | None |
+| **Superseded in part by** | [0093](0093-template-structure-adopted.md) (D4: the planning generator) |
 
 The alignment research compared OPTS with the template project in `local/agentic-starter-for-rust-main` (untracked; see ISS-152). It found five questions where the template and OPTS differ. The project lead approved the recommended answer to each.
 
