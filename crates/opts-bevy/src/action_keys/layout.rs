@@ -38,10 +38,15 @@ pub fn display_on(chord: KeyChord, letters: &HashMap<KeyCode, char>) -> Option<S
     Some(format!("{}{key}", &text[..prefix_len]))
 }
 
+/// Whether either Ctrl key is held.
+#[must_use]
+pub fn ctrl_held(keys: &ButtonInput<KeyCode>) -> bool {
+    keys.any_pressed([KeyCode::ControlLeft, KeyCode::ControlRight])
+}
+
 pub(super) fn modifiers_match(keys: &ButtonInput<KeyCode>, c: KeyChord) -> bool {
     let shift = keys.any_pressed([KeyCode::ShiftLeft, KeyCode::ShiftRight]);
-    let ctrl = keys.any_pressed([KeyCode::ControlLeft, KeyCode::ControlRight]);
-    shift == c.shift && ctrl == c.ctrl
+    shift == c.shift && ctrl_held(keys) == c.ctrl
 }
 
 /// Learns what the keys of the player's keyboard say: the key events carry the logical key next

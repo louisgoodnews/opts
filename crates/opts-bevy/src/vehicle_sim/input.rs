@@ -111,7 +111,7 @@ pub fn vehicle_input_system(
 fn throttle_held(in_chord: &mut bool, keys: &ButtonInput<KeyCode>, reg: &ActionKeys) -> bool {
     const IDS: [&str; 2] = ["throttle", "throttle_alt"];
     if IDS.iter().any(|id| reg.just_pressed_any_modifier(keys, id)) {
-        let ctrl = keys.any_pressed([KeyCode::ControlLeft, KeyCode::ControlRight]);
+        let ctrl = crate::action_keys::ctrl_held(keys);
         // A throttle that the player bound to a Ctrl combination is still the throttle.
         *in_chord = ctrl && !IDS.iter().any(|id| reg.just_pressed(keys, id));
     }
