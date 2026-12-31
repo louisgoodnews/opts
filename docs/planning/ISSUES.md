@@ -2,7 +2,7 @@
 
 # Issues
 
-289 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+290 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
 ## Backlog (88)
 
@@ -99,7 +99,7 @@
 
 _None._
 
-## In Progress (118)
+## In Progress (119)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -141,6 +141,7 @@ _None._
 - [ISS-235](issues/tasks/ISS-235-gate-commit-tier.md) Gate: commit tier without tests, run before each commit · task · high
 - [ISS-293](issues/tasks/ISS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) Coverage-preserving alpha mips and alpha-to-coverage · task · high · M-0059
 - [ISS-299](issues/bugs/ISS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · high · M-0054
+- [ISS-313](issues/tasks/ISS-313-blocking-paths-for-specific-vehicle-types.md) Blocking paths for specific vehicle types · task · high · M-0049
 - [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story · medium
 - [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · medium · M-0176
 - [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug · medium
