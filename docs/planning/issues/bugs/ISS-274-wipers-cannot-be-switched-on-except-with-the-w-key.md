@@ -2,7 +2,7 @@
 id: ISS-274
 type: bug
 title: "Wipers cannot be switched on except with the W key"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 severity: null
@@ -10,7 +10,7 @@ milestone: M-0141
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [6c764613]
 labels: []
 created: 2026-12-31
 updated: 2026-12-31
@@ -32,3 +32,7 @@ The wipers can also be switched on through the drive controls, not only with W.
 - [ ] The key the owner pressed, and what happened when W was pressed, are recorded; the owner decides which key the wipers get.
 - [ ] The wipers switch on through a drive control other than W.
 - [ ] A test fails on the parent commit of the fix, with its assertion text in the commit body (BOARD DoD 10).
+
+## Result
+
+In progress: fixed 2026-12-31 in `6c764613`: the wipers have the default Ctrl+W on buses and trams (owner decision); Ctrl+W no longer presses the throttle. No gamepad path yet (M-0035). Open: the key press in the game.
