@@ -3,7 +3,9 @@
 use super::*;
 
 mod check;
+mod reset;
 use check::{check_borders_contrast, check_texts_contrast};
+use reset::check_disabled_reset_labels;
 
 /// Is `entity` or an ancestor hidden (`Display::None` or `Visibility::Hidden`)?
 pub(super) fn hidden(world: &World, entity: Entity) -> bool {
@@ -99,7 +101,8 @@ fn resolved_background(
     )
 }
 
-/// WCAG contrast of every visible, enabled text against the colour behind it, and of every
+/// WCAG contrast of every visible, enabled text against the colour behind it, of the disabled
+/// labels of Reset buttons (ISS-056: measured in the colour drawn, against the same minimum), and of every
 /// visible control border (`BorderColor` on a focusable element) against its own surroundings.
 ///
 /// `scheme` is the colour scheme under test: its `Surface` is the window behind the whole tree
@@ -114,6 +117,7 @@ pub fn text_contrast(world: &mut World, scheme: &crate::theme::ColorScheme) -> C
     let decorative = scheme.get(crate::theme::ColorRole::OutlineVariant);
     let mut report = ContrastReport::default();
     check_texts_contrast(world, root, text_min, &mut report);
+    check_disabled_reset_labels(world, root, text_min, &mut report);
     check_borders_contrast(world, root, control_min, decorative, &mut report);
     report
 }

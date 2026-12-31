@@ -58,6 +58,7 @@ Keep the disabled look, but do not let the scrim reduce the reset label below th
 
 - The disabled and enabled reset labels meet 4.5:1 on the light and the dark theme (and 7:1 in the high-contrast theme, as the audit requires).
 - The audit measures the disabled reset label on each theme, and the result is in the audit table.
+  Measured 2026-12-31 by `text_contrast` (the disabled Reset labels, colour drawn): no label below the minimum on any theme or accent, so no contrast finding; see the audit table, section 2 (1.4.3) and the note after section 3. The measured colour is the enabled `Primary`, because `ButtonPlugin` (which applies the decision 0018 blend) is not added anywhere; that is open as finding A13 for the owner. The on-screen check remains open.
 
 ## Research (2026-12-24)
 
