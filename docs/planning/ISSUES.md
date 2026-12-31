@@ -2,9 +2,9 @@
 
 # Issues
 
-285 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+289 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (84)
+## Backlog (88)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -65,6 +65,7 @@
 - [ISS-295](issues/tasks/ISS-295-q-art-01-sign-check-screenshot-in-a-right-hand-curve.md) Q-ART-01 sign check: screenshot in a right-hand curve · task · medium · M-0053
 - [ISS-304](issues/bugs/ISS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) MAN NLC 21: engine sound is silent inside the trailer · bug · medium
 - [ISS-305](issues/bugs/ISS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) AI vehicle sounds are all the same and too loud, especially inside the bus · bug · medium
+- [ISS-311](issues/bugs/ISS-311-vehicle-assets-are-not-released-on-despawn.md) Vehicle assets are not released on despawn · bug · medium · M-0108
 - [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
 - [ISS-050](issues/gaps/ISS-050-virtual-reality.md) Virtual reality has no decision · gap · low · deferred
@@ -90,6 +91,9 @@
 - [ISS-306](issues/bugs/ISS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) Default bus camera is too close: the trailer is not fully visible · bug · low
 - [ISS-307](issues/stories/ISS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) Cockpit view cannot be zoomed: the mouse wheel only cycles views · story · low
 - [ISS-308](issues/stories/ISS-308-camera-does-not-follow-the-steering.md) Camera does not follow the steering · story · low
+- [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) 3D vehicle preview in the spawn menu, with repaints and modules live · task · low
+- [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) Ego view linked to the player character is missing · story · low
+- [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) W cannot be bound in the tram layout, although the page says it is free · bug · low · M-0141
 
 ## Ready (0)
 
