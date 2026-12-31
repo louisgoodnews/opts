@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "always_loaded": ["primer.md", "index.json"],
+  "topics": [
+    {"id": "scenery-object", "file": "topics/scenery-object.md", "kind": "scenery", "title": "Scenery object", "summary": "Keyword file, model and texture folders, required friendlyname and groups, fixed line counts"},
+    {"id": "vehicle", "file": "topics/vehicle.md", "kind": "vehicle", "title": "Vehicle", "summary": "Bus file, model config, SI units, vehicle frame, full-extent bounding box, animation order"},
+    {"id": "interior", "file": "topics/interior.md", "kind": "interior", "title": "Interior", "summary": "Cabin meshes, viewpoint bit mask, interior lights, seat positions"},
+    {"id": "mesh-o3d", "file": "topics/mesh-o3d.md", "kind": "mesh", "title": "Mesh (.o3d)", "summary": "Binary mesh chunks, frame and winding, keyed files that must never be written"},
+    {"id": "textures", "file": "topics/textures.md", "kind": "texture", "title": "Textures", "summary": "Lookup order, .dds export, power-of-two sizes, open texture questions"},
+    {"id": "validation-rules", "file": "topics/validation-rules.md", "kind": "validation", "title": "Validation rules", "summary": "Rules V1 to V3, exit codes, skips, negative cases"},
+    {"id": "sdk-kits", "file": "topics/sdk-kits.md", "kind": "tooling", "title": "SDK kits and Blender", "summary": "Finding a user-installed Blender, the bench kit, job folders, tests without Blender"}
+  ]
+}
