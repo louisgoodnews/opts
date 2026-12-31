@@ -74,6 +74,12 @@ name = "physics"
 harness = false
 required-features = ["physics"]
 
+[[bench]]
+# ISS-237: dispatch cost of the script VM on a synthetic frame block (desk note §3.4).
+name = "script_vm"
+harness = false
+required-features = ["physics"]
+
 [features]
 default = ["scenery"]
 # The scenery harness renders objects with the game's loader; it pulls in Bevy's renderer.
