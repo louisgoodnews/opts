@@ -4,7 +4,7 @@
 
 236 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (53)
+## Backlog (52)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -25,7 +25,6 @@
 - [ISS-184](issues/tasks/ISS-184-perf-q5-traffic-index-crate.md) Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module · task · high · M-0196
 - [ISS-240](issues/tasks/ISS-240-owner-decision-unsafe-counting-allocator.md) owner decision: how allocation counts are taken in benches and tests · task · high
 - [ISS-242](issues/tasks/ISS-242-perf-spawn-batch-measurement.md) measure the apply cost of tile spawns before any spawn batch · task · high · M-0189
-- [ISS-244](issues/bugs/ISS-244-runner-skipped-count.md) Gate summary says 0 skipped while tests were skipped · bug · high
 - [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) Visual check: scenery facade with glass windows at street level, with and without AO · task · medium · M-0176
 - [ISS-145](issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) Epic: editor builder tool for procedural generation, and an asset library · epic · medium · M-0181
 - [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md) OMSI tiles and meshes are read whole and bone payloads are copied · task · medium · M-0192
@@ -174,7 +173,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (79)
+## Closed (80)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -202,6 +201,7 @@ _None._
 - [ISS-192](issues/stories/ISS-192-opts-cli-command-groups.md) opts-cli command groups, `--dry-run` and shell completions · story · high · M-0182 · completed
 - [ISS-229](issues/tasks/ISS-229-gate-runner-lock-and-oserror.md) Gate runner: take the build lock itself and survive console write errors · task · high · completed
 - [ISS-233](issues/tasks/ISS-233-process-gate-rules-rewrite.md) CLAUDE.md section 4: rewrite the gate rules for change-based gating · task · high · completed
+- [ISS-244](issues/bugs/ISS-244-runner-skipped-count.md) Gate summary says 0 skipped while tests were skipped · bug · high · M-0052 · completed
 - [ISS-245](issues/tasks/ISS-245-git-hook-not-installed.md) The git pre-commit hook is not installed in this clone · task · high · completed
 - [ISS-246](issues/tasks/ISS-246-owner-decisions-batch.md) Owner decisions open after the 2026-12-27 research · task · high · completed
 - [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · medium · M-0052 · completed

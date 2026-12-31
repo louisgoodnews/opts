@@ -442,7 +442,7 @@ _Proposed from the [performance paradigm audit](../dev/audits/perf-paradigms-202
 - [~] 🟡 **Static merging and instancing (M-0189)** — phase 20; the setting `graphics.static_merging` (off by default) is in (ISS-183), game check open, bench and N6 not started · [ISS-159](issues/tasks/ISS-159-perf-static-merging.md)
 - [ ] 🟡 **Ground composition off the frame thread (M-0190)** — phase 20, proposed 2026-12-11; nothing started · [ISS-161](issues/tasks/ISS-161-perf-ground-compose-frame-thread.md)
 - [~] 🟡 **Allocation and scratch buffers (M-0191)** — phase 20; allocation counts per step recorded, per-bake count and fix not started · [ISS-162](issues/tasks/ISS-162-perf-allocation-per-step.md)
-- [ ] 🟢 **Zero-copy read path for OMSI tiles and meshes (M-0192)** — phase 20, proposed 2026-12-11; nothing started · [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md)
+- [ ] 🟢 **Zero-copy read path for OMSI tiles and meshes (M-0192)** — phase 20, proposed 2026-12-11; the owner chose margin B on 2026-12-25; the measurement needs the installed maps; nothing built · [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md)
 - [ ] 🟡 **Content-addressed derived-data store (M-0193)** — phase 20, proposed 2026-12-11; nothing started · [ISS-164](issues/tasks/ISS-164-perf-content-addressed-derived-data.md)
 - [~] 🟢 **Script-tape compilation (research) (M-0194)** — phase 20, proposed 2026-12-11; nothing started · [ISS-167](issues/tasks/ISS-167-perf-n3-script-tape.md) Spike answered on desk 2026-12-27 (`agent/research-spikes-2026-12-27`): no-go for the tape as specified; measurement open in [ISS-237](issues/tasks/ISS-237-perf-script-vm-dispatch-bench.md).
 - [~] 🟡 **Arc-length lookup tables for lanes (research) (M-0195)** — phase 20, proposed 2026-12-11; nothing started · [ISS-172](issues/tasks/ISS-172-perf-n8-arc-length-tables.md) Spike answered on desk 2026-12-27 (`agent/research-spikes-2026-12-27`): small go to cache lane samples, measured in [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md); no-go for the cumulative table.
@@ -568,7 +568,7 @@ _Small items discovered during implementation that don't warrant a milestone._
 
 **2026-12-27 — open questions and open points (tickets ISS-244 to ISS-250)**
 
-- [ ] 🔴 **ISS-244: Gate summary says 0 skipped while tests were skipped** — [issue file](issues/bugs/ISS-244-runner-skipped-count.md)
+- [x] 🔴 **ISS-244: Gate summary says 0 skipped while tests were skipped** — [issue file](issues/bugs/ISS-244-runner-skipped-count.md) · done 2026-12-31 in `28693237`: skipped tests are named per module
 - [ ] 🔴 **ISS-245: The git pre-commit hook is not installed in this clone** — [issue file](issues/tasks/ISS-245-git-hook-not-installed.md) · decided 2026-12-27 by the owner (relayed by the coordinator): not installed; rule removed from CLAUDE.md section 4 and CONTRIBUTING.md ([0077](../decisions/0077-pre-commit-hook-not-installed.md)). Reason: the hook is not active here and the local gate is the merge check
 - [ ] 🔴 **ISS-246: Owner decisions open after the 2026-12-27 research** — [issue file](issues/tasks/ISS-246-owner-decisions-batch.md) · decided 2026-12-27 by the agent: items 1 to 4 (widening strict, [0076](../decisions/0076-integer-float-strict.md); host surface order; allocator [0075](../decisions/0075-counting-allocator-via-stats-alloc.md); Chrono overlays base reuse, window 2)
 - [x] 🟠 **ISS-221: checker int and float strict; host surface order** — [issue file](issues/tasks/ISS-221-checker-static-types-with-inference-object-kind-ownership-declared-out.md) · decided 2026-12-27 by the agent: strict ([0076](../decisions/0076-integer-float-strict.md)); done: checker `11d04e13`, merged into `master` by `201260ec`, strict int/float follow-up `2bdbcae8` on `master`; placeholders stay until ISS-223
@@ -638,7 +638,7 @@ _Small items discovered during implementation that don't warrant a milestone._
 
 **2026-12-01 — Board closeout 2 (`agent/board-closeout-2`, docs only)**
 
-- [x] 🟡 **M-0153: stop request latched from riders with one stop to go** (GAP-08, part of the milestone) — done 2026-12-01 in `7b945eb4` (on `master`): `PAX_Exit<n>_Req` before the stop is latched into the stop request lamp, cleared when the front door opens, and not raised while the bus stands at a stop. Unit test `exit_flags` in `opts-game` and journey tests in `opts-sim-passengers`. Open in [M-0153](../src/roadmap/phase-16/M-0153.md), which stays In Progress: rear-door and baby-switch interlocks (script-driven, no host test), the in-game lamp check, and the rear button `door_haltewunsch_2` is not routed.
+- [x] 🟡 **M-0153: stop request latched from riders with one stop to go** (GAP-08, part of the milestone) — done 2026-12-01 in `7b945eb4` (on `master`): `PAX_Exit<n>_Req` before the stop is latched into the stop request lamp, cleared when the front door opens, and not raised while the bus stands at a stop. Unit test `exit_flags` in `opts-game` and journey tests in `opts-sim-passengers`. Open in [M-0153](../src/roadmap/phase-16/M-0153.md), which stays In Progress: rear-door and baby-switch interlocks (script-driven, no host test), the in-game lamp check, and the rear button `door_haltewunsch_2` was not routed then (routed later in `892097cc`).
 
 **2026-12-01 — Board completion (`agent/board-completion`, docs only)**
 

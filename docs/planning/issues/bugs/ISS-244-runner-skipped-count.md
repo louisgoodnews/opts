@@ -2,18 +2,18 @@
 id: ISS-244
 type: bug
 title: "Gate summary says 0 skipped while tests were skipped"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: null
-milestone: null
+milestone: M-0052
 epic: null
 blocked_by: []
 relates_to: [ISS-226]
-commits: []
+commits: [28693237]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # ISS-244: Gate summary says 0 skipped while tests were skipped
@@ -21,8 +21,8 @@ updated: 2026-12-27
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | none |
-| **Status** | open: research note docs/dev/research/open-points-2026-12-27.md, owner decision open. |
+| **Milestone** | [M-0052](../../../src/roadmap/phase-5/M-0052.md) |
+| **Status** | done (2026-12-31, `28693237`): the summary names each module that skipped tests, with the files and counts. The two named files skip nothing in this Linux container; the line is proven by a test with a fake module. |
 | **Area** | process and tooling |
 | **Source** | gate runs on 2026-12-27 (ISS-226 hand-back) |
 
