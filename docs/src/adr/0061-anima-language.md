@@ -180,7 +180,7 @@ module RoofClimate of Musterbus_18 {
 | Instance | `new` | nothing about it can be changed from outside, **even if its `impl` is `mut`** |
 | | `new mut` | it can be changed through the operations and setters of its `impl mut` |
 
-**The instance has the last word.** An AI bus is created with `new` and stays as it was defined. The player's bus or a bus in the editor is created with `new mut`. `new mut` without an `impl mut` is a compile error. `immut` may be written for emphasis and means the same as leaving it out.
+**The instance has the last word.** An AI bus is created with `new` and stays as it was defined. The player's bus or a bus in the editor is created with `new mut`. `new mut` without an `impl mut` is a compile error. There is no word `immut`: leaving out `mut` is the only form ([part 1, section 1.10](../anima/01-types-and-objects.md)).
 
 One distinction is needed, because an immutable AI bus must still drive and open its doors:
 

@@ -54,7 +54,7 @@ They cannot name anything (`A102`), with one exception: they may be the outer na
 - **Decimal numbers give the same result on every machine:** IEEE 754 binary64, rounded to the nearest even value, never fused or reordered by the compiler. `std` has its own `sin`, `sqrt` and so on, and does not use those of the system.
 - **Money** allows `+`, `-`, comparison, and `*` with an `int`, all within one currency. Every other money operation, such as `*` with a `float`, and every mixing of currencies is an error (`A113`). Everything else must say how it rounds: `round_money(price, times: 0.8, to: 0.05 EUR)`. An amount finer than the smallest coin is an error (`A114`).
 - In text, `\n`, `\"`, `\\` and `\{` are the escapes. `{speed:1}` writes one decimal place; without it, the shortest form that reads back as the same number is used. A limit of characters is not part of `text`: a display sets its own limit. **Decided 2026-12-31** (section 1.15, O2).
-- **Generic types.** Edition 2027 has no generic structs or traits written by authors. The generic types are those of the language, such as `List<T>`, `Optional<T>`, `Ref<T>` and `Async<T>`.
+- **Generic types.** Edition 2027 has no generic structs or traits written by authors. The generic types are those of the language: `List<T>`, `Optional<T>`, `Ref<T>`, `Async<T>`, and `Port<medium>` for connections ([part 4, section 4.9](04-time-and-rules.md)). **Decided 2026-12-31** (section 1.15, O5).
 
 **Comparing.** Comparisons are methods, and their answer is a `bool`. They cannot fail, because the compiler has checked the types before.
 
@@ -471,5 +471,5 @@ A compiler passes when it reports exactly the named errors in exactly these line
 | O2 | `text` for displays: is a limit of characters part of the type? | Decided 2026-12-31: no, part of the display (section 1.2) |
 | O3 | Naming every argument but the first: too strict for `clamp(x, 0, 1)`? | Decided 2026-12-31: the maths of `std` may be marked as an exception; all other functions keep `A140` (section 1.5) |
 | O4 | The unit list: what do weather and heating still need? | **Open** until the first real uses of weather and heating; they come with the domain steps of [ADR-0061](../adr/0061-anima-language.md) (order of work, step 5). Not decided in advance |
-| O5 | Generic structs written by authors, such as `Buffer<T>` | **Open.** Authors cannot write them (section 1.2). The tendency's list "`List`, `Optional`, `Ref` and `Async` only" conflicts with `Port<medium>` in section 4.9; the owner decides the list |
+| O5 | Generic structs written by authors, such as `Buffer<T>` | Decided 2026-12-31: not in edition 2027; the generic types are those of the language, `Port<medium>` included (section 1.2) |
 | O6 | Lists begin at 1. This suits "door 1" and OMSI authors less than programmers expect | **Open** until a test with authors. 1 stays in the text (section 1.6). No milestone names this test yet |
