@@ -29,3 +29,5 @@ AI vehicles do not all play one sound, and the level inside the bus is right.
 
 - [ ] AI vehicles do not all play one sound.
 - [ ] The level inside the bus is checked in the game, and the result is recorded.
+
+Research on the causes (2026-12-31): [iss304-305-sound-causes-2026-12-31.md](../../../dev/research/iss304-305-sound-causes-2026-12-31.md)
