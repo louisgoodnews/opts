@@ -153,6 +153,7 @@ OMSI repaints switch equipment with `[setvar]` lines, for example whether a bus 
 ```text
 struct Musterbus_18 {
     option roof_climate: bool = false
+    roof_unit: Optional<RoofClimateUnit> = none   // the slot; omit needs an Optional slot (part 2, A230)
 }
 
 module RoofClimate of Musterbus_18 {
@@ -274,6 +275,7 @@ struct Musterbus_18 {
 }
 
 instance "1520" = new Musterbus_18 {
+    roof_climate: true                                    // the unit is installed by the module (section 4)
     roof_unit at roof_front { forward: 0.40 m, up: 0.02 m, turn: 180 deg }
 }
 ```
