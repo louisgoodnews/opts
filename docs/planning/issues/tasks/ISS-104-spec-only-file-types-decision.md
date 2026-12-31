@@ -53,10 +53,10 @@ Each type has a status that matches the code, and a recorded decision on whether
 
 ## Done when
 
-- Each of the six types has a status line that matches the code (a reviewer checks with a grep for a reader).
-- The `.rdy` decision is recorded with the name of the deciding role and the date.
-- No page claims a module that does not exist (cross-check with ISS-103).
-- The ✅ mark for `.rra` is removed or justified in the page.
+- Each of the six types has a status line that matches the code (a reviewer checks with a grep for a reader). Met 2026-12-31: status paragraphs or rows in `misc-types.md` for `.rdy`, `.rra`, `.ocu`, `.amf`, `.oop` and `.olf` name the reader crate, its ISS and commit, and the grep result for consumers (no crate other than the reader imports any of the six). The "no reader" wording of Next 1 is stale: all six readers are merged (ISS-110 to ISS-115).
+- The `.rdy` decision is recorded with the name of the deciding role and the date. Met 2026-12-31: the `.rdy` section of `misc-types.md` records "keep the cache", dated 2026-12-21, deciding role "owner" (the ticket's own word; it names no person).
+- No page claims a module that does not exist (cross-check with ISS-103). Met 2026-12-31: a scan of all 107 Parser Crate/Module rows in `docs/src/formats` flags only the historical `osc.md` note and a wildcard in prose (see [the recheck report](../../../knowledge/reports/2026-12-31-format-mismatch-recheck.md)). The crate graph (`docs/src/architecture/crate-graph.md`) has no "no reader" or placeholder wording left for these types, and `python3 scripts/crate_graph.py --check` gives 0 differences, so it was not edited.
+- The ✅ mark for `.rra` is removed or justified in the page. Met 2026-12-31: `misc-types.md` has no ✅ on any `.rra` row or section, and the `.rra` section now says why no mark is used. Open: `docs/src/formats/inventory.md:86` still shows ✅ for `.rra` (the inventory page, not `misc-types.md`; not edited here).
 
 ## Research (2026-12-24)
 

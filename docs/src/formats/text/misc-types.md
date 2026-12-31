@@ -133,7 +133,7 @@ Weather preset (84 files in the install: 9 in `Weather/`, the rest the scenarios
 
 ### `.oop`
 
-Option preset (75 files, `option_presets/…`). **Status 🟡 draft.** Reader: `opts-omsi-oop`, `opts_omsi_oop::parse(&[u8]) -> Result<OopFile, OopError>` (ISS-114; all 75 installed files parse without error). Structure evidence [C], counted 2026-11-29 by script, no content kept:
+Option preset (75 files, `option_presets/…`). **Status 🟡 draft** (checked 2026-12-31). Reader: `opts-omsi-oop`, `opts_omsi_oop::parse(&[u8]) -> Result<OopFile, OopError>` (ISS-114, commit `d66abe69`; all 75 installed files parse without error). No crate other than the reader imports it (grep, 2026-12-31). `opts-catalogue` classifies `.oop` by extension only (`crates/opts-catalogue/src/extract/refs.rs:15`); that is a catalogue entry, not a reader. Structure evidence [C], counted 2026-11-29 by script, no content kept:
 
 - **Encoding:** 75/75 without BOM; CRLF line ends in 75/75; 74 pure ASCII, 1 with one non-ASCII byte that decodes as CP1252 (not UTF-8). 69 end in CRLF, 6 have no final line break.
 - **Size:** 1,243 / 1,578 / 1,773 bytes (min / median / max); 127–169 lines per file.
@@ -149,7 +149,7 @@ The reader types each value by its shape (`OopValue::Integer`, `Decimal`, `Text`
 
 ### `.olf`
 
-Language string table (42 files in `Languages/…`). Status 🟡 draft: structure from the install by observation; meanings ❓. **Parser:** `opts-omsi-olf`, `opts_omsi_olf::parse(&[u8]) -> Result<OlfFile, OlfError>` (text decoding: `decode_text`). Not keyword based: there are no `[keyword]` lines, so `opts-omsi-scan` does not apply.
+Language string table (42 files in `Languages/…`). **Status 🟡 draft** (checked 2026-12-31): structure from the install by observation; meanings ❓. No crate other than the reader imports it (grep, 2026-12-31); `opts-catalogue` classifies `.olf` by extension only (`crates/opts-catalogue/src/extract/refs.rs:16`). **Parser:** `opts-omsi-olf` (ISS-115, commit `8559dad1`), `opts_omsi_olf::parse(&[u8]) -> Result<OlfFile, OlfError>` (text decoding: `decode_text`). Not keyword based: there are no `[keyword]` lines, so `opts-omsi-scan` does not apply.
 
 | Property | Observed | Evidence |
 | :--- | :--- | :--- |
@@ -169,7 +169,7 @@ Census command: a temporary test that called `opts_omsi_olf::parse` over every `
 
 | Metadata | Value |
 | :--- | :--- |
-| **Status** | 🟡 Draft: structure observed on all 9 files (2026-11-29); the reader parses all 9 |
+| **Status** | 🟡 Draft: structure observed on all 9 files (2026-11-29); the reader parses all 9. Reader `opts-omsi-ocu` (ISS-112, commit `3a0cf23d`); no crate imports it (grep, 2026-12-31) |
 | **Parser** | `opts_omsi_ocu::parse` (crate `opts-omsi-ocu`, ISS-112), keyword-block, built on `opts-omsi-scan` |
 
 "Car use" rules per line (9 files, `maps/<Map>/car_use/`) — which vehicles/tours may run.
@@ -194,7 +194,7 @@ Train consist: pairs of a vehicle file and `0`/`1` (orientation). Specified on i
 
 ### `.amf`
 
-**Status: 🟡 draft (ISS-113).** Reader: `opts_omsi_amf::parse` in `opts-omsi-amf`. Structure evidence [C], from the 43 files of the 2026-11-27 inventory (the 22 of the earlier count is stale ❓). Measured by a parse of every installed file (no output of content): 43 of 43 parse without error.
+**Status: 🟡 draft (ISS-113, commit `a8088ec9`; checked 2026-12-31: no crate other than the reader imports it).** Reader: `opts_omsi_amf::parse` in `opts-omsi-amf`. Structure evidence [C], from the 43 files of the 2026-11-27 inventory (the 22 of the earlier count is stale ❓). Measured by a parse of every installed file (no output of content): 43 of 43 parse without error.
 
 Encoding and layout [C]: all 43 files are CRLF, end with a line break, and have no BOM. 40 are pure ASCII; 3 hold bytes that decode as CP1252. No file is UTF-16. Sizes run from 89 to 5,956 bytes (45,858 in total). Lines are key/value, keyword blocks or plain list lines; no binary content.
 
@@ -210,6 +210,10 @@ The section order seen in the install is `[requires]`, `[feedback]`, `[uninstall
 Parser: `opts-omsi-amf`. The header is read by the crate (the scanner ignores lines before the first keyword); the blocks come from `opts-omsi-scan`. Open ❓: what `ID` and the version numbers mean to the installer; what the `[requires]` IDs name. The scanner drops lines that start with `//` or `#` (`opts-omsi-scan`, `blocks.rs:85-87`), so the reader drops them from `[feedback]` as well; whether the game shows such lines is not measured.
 
 ### `.rdy`
+
+**Status 🟡 draft** (checked 2026-12-31). Reader: `opts-omsi-rdy` (ISS-110, commit `109c448a`). No crate other than the reader imports it, and no code loads the cache: `crates/opts-terrain-core/src/cut.rs:5` mentions it in a doc comment only (grep, 2026-12-31).
+
+**Decision on the cache: keep it.** Recorded by the owner on 2026-12-21 (the decision as ISS-104 (`docs/planning/issues/tasks/ISS-104-spec-only-file-types-decision.md`) gives it; the ticket names the role as "owner" and no person). The decision keeps the cache as a file type; it does not add a load path. Whether OMSI regenerates a missing cache is open (Q-MS07).
 
 **8,186** files named `tile_<x>_<y>.map.terrain_0.rdy` (2026-11-29; 5,581 earlier ❓) or `…_2.rdy` (9), and 3 further `.rdy` names; the 8,198 are all under `maps/`. The container is the **[`.o3d`](../binary/o3d.md)** format. The header is the magic `84 19`, a version byte, a flags byte and a 4-byte stamp, so 8 bytes in all for every version ≥ 4; the mesh chunk follows it. Version bytes in the installation (2026-11-29, 8,198 files): `07` on 7,403 files, `05` on 794 and `06` on 1. The flags byte is `01` (32-bit indices) on the parsed files. Each parsed file has 3,721 vertices (a 61×61 grid), 7,200 triangles (60×60×2) and one empty material. **8,197 of 8,198 parse without error.** The one that does not is version 6: the reader accepts only versions 1, 3, 4, 5 and 7, so it returns `UnsupportedVersion(6)`. Its file name is not recorded on this page yet (to be taken from the installation). They are the **cached terrain mesh** of a tile built from its `.terrain` height grid; OPTS can rebuild this from [`.map.terrain`](../map/tiles.md) instead. [C]
 
@@ -232,7 +236,7 @@ Backups should be ignored by loaders.
 
 | Extension | Files | What it is |
 | :--- | ---: | :--- |
-| `.rra` | 74 [C] | Three families, told apart by the first bytes. **37 Windows bitmaps** (`BM`, 24 bit, 40-byte info header, pixel data at byte 54, file-size field equal to the file length) [C]. **33 keyword-text files** (UTF-8, CRLF) [C]: indented comment lines, then one `[surface]` keyword with one integer value line (21 files value 6, 12 files value 8) [C]; the meaning of the value ❓. **4 OLE2 compound files** (signature `D0 CF 11 E0`, 512-byte sectors) [C]: recognised, not read; no structure established ❓. Parser: `opts-omsi-rra`, `opts_omsi_rra::parse`, returning `RraFile::{Surface, Bitmap}` or `RraError::Unsupported` for the OLE2 files. Count: `find <install> -iname '*.rra' \| wc -l` (74; the earlier 36 matched one of two texture folders that hold 36 files each). `.rra` sits in texture folders next to textures. Purpose of the files ❓ (likely derived surface data). |
+| `.rra` | 74 [C] | Three families, told apart by the first bytes. **37 Windows bitmaps** (`BM`, 24 bit, 40-byte info header, pixel data at byte 54, file-size field equal to the file length) [C]. **33 keyword-text files** (UTF-8, CRLF) [C]: indented comment lines, then one `[surface]` keyword with one integer value line (21 files value 6, 12 files value 8) [C]; the meaning of the value ❓. **4 OLE2 compound files** (signature `D0 CF 11 E0`, 512-byte sectors) [C]: recognised, not read; no structure established ❓. **Status 🟡 draft** (checked 2026-12-31): reader `opts-omsi-rra` (ISS-111, commit `f2b034ce`); no crate other than the reader imports it (grep, 2026-12-31). No ✅ mark is used for `.rra`: the coverage claimed is the three families and the reader's results, and the purpose is open (Q-MS06). Parser: `opts-omsi-rra`, `opts_omsi_rra::parse`, returning `RraFile::{Surface, Bitmap}` or `RraError::Unsupported` for the OLE2 files. Count: `find <install> -iname '*.rra' \| wc -l` (74; the earlier 36 matched one of two texture folders that hold 36 files each). `.rra` sits in texture folders next to textures. Purpose of the files ❓ (likely derived surface data). |
 | `.surf` | 1,631 | **Windows BMP** images beside textures. `.surf` sits next to a texture of the same name (`str_betonplatten.bmp.surf`). Purpose ❓ (likely derived surface/grip data). || `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
 | `.sfk` | 35 | **Sound Forge peak files** (`SFPK` header). Not loaded. |
 | `.rpc` | 143 (2026-11-29; 142 is Vehicles and SDK only) | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
