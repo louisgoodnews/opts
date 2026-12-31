@@ -31,6 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "assets" / "test"
 # Any Node.js at or above this is accepted (decision D4). A first guess: no floor is stated yet.
 MIN_NODE = (18, 0, 0)
+# The Khronos validator is pinned here, not in a lockfile: the runner refuses any other version.
+GLTF_VALIDATOR_VERSION = "2.0.0-dev.3.10"
 TOLERANCE_M = 0.001
 TIMEOUT_SECONDS = 60
 SKIP = 77
@@ -38,10 +40,18 @@ COUNT_KEYS = ("vertices", "triangles", "material_slots")
 EXPECTED_KEYS = (*COUNT_KEYS, "length_m", "depth_m")
 IDENTITY = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
 _GLB_MAGIC, _JSON_CHUNK = 0x46546C67, 0x4E4F534A
-# Reads one file, prints the errors of the validator as JSON; exit 77 when the package is missing.
+# Reads one file (argv 1), checks the pinned version (argv 2), prints the errors of the validator as
+# JSON; exit 77 when the package is missing.
 _RUNNER = """
-let validator;
-try { validator = require('gltf-validator'); } catch (e) { process.exit(77); }
+let validator, version;
+try {
+  validator = require('gltf-validator');
+  version = require('gltf-validator/package.json').version;
+} catch (e) { process.exit(77); }
+if (version !== process.argv[2]) {
+  console.log(JSON.stringify({ count: 1, errors: [`pinned gltf-validator ${process.argv[2]}, found ${version}`] }));
+  process.exit(1);
+}
 const bytes = new Uint8Array(require('fs').readFileSync(process.argv[1]));
 validator.validateBytes(bytes).then((report) => {
   const errors = report.issues.messages.filter((m) => m.severity === 0);
@@ -180,14 +190,16 @@ def node_executable():
 def khronos_errors(path, node):
     """Return the V1 problems the Khronos validator reports for one file."""
     try:
-        done = subprocess.run([node, "-e", _RUNNER, str(path)], capture_output=True, text=True,
+        done = subprocess.run([node, "-e", _RUNNER, str(path), GLTF_VALIDATOR_VERSION],
+                              capture_output=True, text=True,
                               encoding="utf-8", errors="replace", check=False, cwd=ROOT,
                               timeout=TIMEOUT_SECONDS)
     except subprocess.TimeoutExpired:
         return [f"V1: the validator did not finish in {TIMEOUT_SECONDS} s"]
     if done.returncode == SKIP:
-        raise Unavailable("the npm package gltf-validator is not installed (set NODE_PATH or "
-                          "run `npm install --no-save gltf-validator` in the repository)")
+        raise Unavailable(f"the npm package gltf-validator {GLTF_VALIDATOR_VERSION} is not installed "
+                          "(set NODE_PATH or run `npm install --no-save "
+                          f"gltf-validator@{GLTF_VALIDATOR_VERSION}` in the repository)")
     try:
         report = json.loads(done.stdout)
         if done.returncode == 0 and report["count"] == 0:
