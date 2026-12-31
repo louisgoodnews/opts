@@ -4,7 +4,7 @@
 
 249 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (64)
+## Backlog (62)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -36,7 +36,6 @@
 - [ISS-223](issues/tasks/ISS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted · task · medium · M-0202
 - [ISS-224](issues/tasks/ISS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · medium · M-0202 · blocked by ISS-223
 - [ISS-227](issues/tasks/ISS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) Script determinism test and local CI modules 36, 38, 39 · task · medium · M-0202 · blocked by ISS-223, ISS-226
-- [ISS-236](issues/tasks/ISS-236-perf-ai-traffic-writes-per-frame.md) AI traffic script path calls `writes()` per name per vehicle per frame · task · medium
 - [ISS-237](issues/tasks/ISS-237-perf-script-vm-dispatch-bench.md) script VM dispatch bench for the tape decision · task · medium
 - [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md) cache lane sample lists and measure the obstacle pass · task · medium · M-0195
 - [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) CSR collision grid bench against the HashMap grid · task · medium · M-0196
@@ -44,7 +43,6 @@
 - [ISS-247](issues/tasks/ISS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · medium
 - [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · medium
 - [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · medium
-- [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · medium · M-0182
 - [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) Research: one definition of the content language for both compilers · task · medium · M-0208 · research
 - [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md) Anima parser: declarations and types · task · medium · M-0209 · blocked by ISS-260
 - [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md) Anima parser: statements and expressions · task · medium · M-0209 · blocked by ISS-261
@@ -75,7 +73,7 @@
 
 _None._
 
-## In Progress (104)
+## In Progress (105)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -123,6 +121,7 @@ _None._
 - [ISS-200](issues/epics/ISS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · medium · M-0201
 - [ISS-215](issues/epics/ISS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · medium · M-0202
 - [ISS-226](issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · medium · M-0202
+- [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · medium · M-0182
 - [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) Epic: Anima, the OPTS content language · epic · medium · M-0208
 - [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) Anima specification, part 1: types and objects · task · medium · M-0208 · docs
 - [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md) Anima specification, part 2: instances · task · medium · M-0208 · docs
@@ -186,7 +185,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (80)
+## Closed (81)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -242,6 +241,7 @@ _None._
 - [ISS-230](issues/tasks/ISS-230-gate-remove-duplicate-steps.md) Gate: remove the duplicate clippy run and the per-package format loop · task · medium · completed
 - [ISS-231](issues/tasks/ISS-231-gate-parallel-non-building.md) Gate: run the non-building modules beside the build chain · task · medium · completed
 - [ISS-234](issues/tasks/ISS-234-hook-evidence-reuse.md) Gate: reuse hook evidence for clippy, rustdoc and format when the tree is unchanged · task · medium · completed
+- [ISS-236](issues/tasks/ISS-236-perf-ai-traffic-writes-per-frame.md) AI traffic script path calls `writes()` per name per vehicle per frame · task · medium · M-0194 · completed
 - [ISS-243](issues/tasks/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md) owner decision: should Chrono-overlay tiles use the prefetched base parse? · task · medium · completed
 - [ISS-004](issues/bugs/ISS-004-control-token-argv.md) Control token on command line and in shell history · bug · low · M-0043 · completed
 - [ISS-018](issues/bugs/ISS-018-bloom-hdr-docs.md) Bloom needs HDR (undocumented); intensities unmeasured; one test · bug · low · M-0122 · completed

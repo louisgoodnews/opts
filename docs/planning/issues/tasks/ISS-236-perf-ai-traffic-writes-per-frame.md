@@ -2,18 +2,18 @@
 id: ISS-236
 type: task
 title: "AI traffic script path calls `writes()` per name per vehicle per frame"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
-milestone: null
+milestone: M-0194
 epic: null
 blocked_by: []
 relates_to: [ISS-167]
-commits: []
+commits: [0a1a492e]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # ISS-236: AI traffic script path calls `writes()` per name per vehicle per frame
@@ -21,8 +21,8 @@ updated: 2026-12-27
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | none (follow-up of [ISS-167](ISS-167-perf-n3-script-tape.md), research spike 2026-12-27) |
-| **Status** | open: not Ready. Measure first: the call count and the time share are not known |
+| **Milestone** | [M-0194](../../../src/roadmap/phase-20/M-0194.md) (follow-up of [ISS-167](ISS-167-perf-n3-script-tape.md), research spike 2026-12-27) |
+| **Status** | done (2026-12-31, `0a1a492e`): measured on a synthetic program, then replaced by a lookup (see Measurement). The time share on a real map stays unmeasured; it needs the game installation |
 | **Area** | performance, script VM host side |
 
 ## Summary

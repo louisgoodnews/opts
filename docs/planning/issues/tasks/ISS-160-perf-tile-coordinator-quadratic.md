@@ -10,10 +10,10 @@ milestone: M-0188
 epic: null
 blocked_by: []
 relates_to: []
-commits: [c2942f39, 95eaa2bd]
+commits: [c2942f39, 95eaa2bd, 6efed867]
 labels: []
 created: 2026-12-11
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # ISS-160: Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2
@@ -22,7 +22,7 @@ updated: 2026-12-25
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0188](../../../src/roadmap/phase-20/M-0188.md) (phase 20) |
-| **Status** | in progress: indexed coordinator lookup merged in `c2942f39` (PR #37; code `95eaa2bd`); in-flight limit and load timings open |
+| **Status** | in progress: indexed coordinator lookup merged in `c2942f39` (PR #37; code `95eaa2bd`); in-flight limit and prefetch window follow the core count since `6efed867` (half the logical cores, 2 to 8); open: cold and warm times of the three maps, which need the game installation |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 6; §7.2 item 3 |
 
 ## Summary
