@@ -192,10 +192,10 @@ Owner requirement (2026-12-31). For each topic: what is new, how it works, what 
 - **Risk:** OPTS's tyre model is itself unvalidated (the 0.85 limit and `ROAD_FRICTION` are assumptions), so a threshold derived from it inherits that error.
 - **Smallest experiment:** a unit test (no OMSI needed) that sweeps the slip of the tyre model and checks that the derived threshold sits at the friction peak; then the stopping-distance comparison in the rig with the aid off and on.
 
-### 4.4 ISS-043: ASR from the speed difference of the driven axles (no prior work found in the search)
+### 4.4 ISS-043: ASR from the speed difference of the driven axles (not searched)
 
-- **What is new (as far as searched):** cut the drive torque from the speed difference between driven axles instead of wheel slip against road speed, which needs no road-speed estimate. Works also when the road speed is unreliable (a standing start on a low-friction surface).
-- **Search:** "traction control ASR commercial vehicle slip" found only the 1987 SAE ASR paper (second hand, cited in the 2026-12-23 note §3.4). **No prior work found** for this specific signal in the search; the axle-speed-difference signal itself is common in automotive traction control, so novelty is weak here.
+- **What is new (unverified):** cut the drive torque from the speed difference between driven axles instead of wheel slip against road speed, which needs no road-speed estimate. Works also when the road speed is unreliable (a standing start on a low-friction surface).
+- **Search:** **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - **Risk:** low-value if the stock script already drives the drive torque.
 - **Smallest experiment:** after the stock behaviour is known (ISS-043 work item 1); compare with the current slip-based cut in the rig.
 
