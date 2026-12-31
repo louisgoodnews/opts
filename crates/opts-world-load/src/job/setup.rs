@@ -18,7 +18,7 @@ pub(super) fn new_job(
         tile_files,
         queue: VecDeque::new(),
         parsed: opts_bevy::map_stream::TileParseCoordinator::new(
-            crate::load_job::PREFETCH_IN_FLIGHT,
+            crate::prefetch_limit::for_this_host(),
         ),
         tile_water: HashMap::new(),
         terrain_records: HashMap::new(),
