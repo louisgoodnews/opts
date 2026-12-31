@@ -137,7 +137,7 @@ Searches run on 2026-12-31 (links below). Nothing found that matches our exact s
 
 **N3. Turn the override into per-material data, not a copy.** One material with a per-instance uniform instead of a second asset. What is new is that it removes the copy pool (ISS-137) and the sync duplication (`sync.rs:63-70`); the risk is the instancing path. Nearest prior art: standard per-material parameters in Three.js SSAO (no exclusion, only `alphaTest` workarounds: [soft8soft topic](https://www.soft8soft.com/topic/transparent-material-cancels-ao-and-other-transparent-objects/)). Smallest experiment: none on the game; a read of whether `ExtendedMaterial` bindings can differ per entity.
 
-No prior work found for N1 in game engines as a loader-side classifier; the search was not exhaustive.
+Prior work for N1 (a loader-side classifier by alpha coverage) was **not searched**: the two searches concerned ambient occlusion on transparent surfaces (corrected 2026-12-31).
 
 Sources: [McGuire 2012 SAO](https://research.nvidia.com/sites/default/files/pubs/2012-06_Scalable-Ambient-Obscurance/McGuire12SAO.pdf), [Wikipedia SSAO](https://en.wikipedia.org/wiki/Screen_space_ambient_occlusion), [Three.js SSAOPass forum](https://discourse.threejs.org/t/ssaopass-and-transparent-background/56724).
 
