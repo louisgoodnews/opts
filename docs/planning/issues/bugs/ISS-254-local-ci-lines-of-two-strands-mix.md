@@ -2,14 +2,14 @@
 id: ISS-254
 type: bug
 title: "local_ci prints lines of two parallel modules into one line"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: minor
 milestone: M-0052
 blocked_by: []
 relates_to: [ISS-231]
-commits: []
+commits: [803a6204]
 labels: []
 created: 2026-12-31
 updated: 2026-12-31
@@ -27,4 +27,4 @@ The module logs are not affected, only the console output.
 
 ## Done when
 
-- [ ] A line is written whole; a test that forces the thread change fails without the fix.
+- [x] A line is written whole; a test that forces the thread change fails without the fix.

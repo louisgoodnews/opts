@@ -66,7 +66,7 @@
 
 _None._
 
-## In Progress (99)
+## In Progress (98)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -104,7 +104,6 @@ _None._
 - [ISS-191](issues/tasks/ISS-191-perf-replay-format.md) Replay format for saved sessions and traffic runs · task · high · M-0184
 - [ISS-232](issues/tasks/ISS-232-gate-change-based-selection.md) Gate: run only what the change touches, with targeted tests · task · high
 - [ISS-235](issues/tasks/ISS-235-gate-commit-tier.md) Gate: commit tier without tests, run before each commit · task · high
-- [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · medium · M-0052
 - [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story · medium
 - [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · medium · M-0176
 - [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug · medium
@@ -172,7 +171,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (76)
+## Closed (77)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -201,6 +200,7 @@ _None._
 - [ISS-233](issues/tasks/ISS-233-process-gate-rules-rewrite.md) CLAUDE.md section 4: rewrite the gate rules for change-based gating · task · high · completed
 - [ISS-245](issues/tasks/ISS-245-git-hook-not-installed.md) The git pre-commit hook is not installed in this clone · task · high · completed
 - [ISS-246](issues/tasks/ISS-246-owner-decisions-batch.md) Owner decisions open after the 2026-12-27 research · task · high · completed
+- [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · medium · M-0052 · completed
 - [ISS-152](issues/epics/ISS-152-epic-align-opts-to-template-project.md) Epic: align OPTS to the template project (standard crates: cli, logging, debugging) · epic · medium · M-0182 · completed
 - [ISS-154](issues/bugs/ISS-154-vehicle-menu-rebuilt-every-frame.md) The in-simulation vehicle menu is rebuilt every frame: no background, clicks do not register · bug · medium · completed
 - [ISS-193](issues/bugs/ISS-193-transmap-mode3-log-label.md) The transmap debug log labels `[matl_alpha]` mode 3 as "blend" · bug · medium · obsolete
