@@ -344,7 +344,7 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 // The other side of the handshake.
 impl mut PriorityRequests for TrafficLight {
     on ask green(for vehicle: Ref<Vehicle>) {
-        if self.program.can_extend() { accept } else { refuse BusyJunction }
+        if self.program.can_extend() { accept 12 s } else { refuse BusyJunction }
     }
 }
 ```
