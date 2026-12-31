@@ -1,3 +1,21 @@
+---
+id: ISS-061
+type: task
+title: "Split opts-bevy to make room under its line budget"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-065]
+commits: []
+labels: []
+created: 2026-11-25
+updated: 2026-12-25
+---
+
 # ISS-061: Split opts-bevy to make room under its line budget
 
 | Field | Value |

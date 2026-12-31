@@ -1,3 +1,21 @@
+---
+id: ISS-153
+type: bug
+title: "Rail vehicles drive on the normal railroads, not on their own track"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [e5641ea5, b2890743]
+labels: []
+created: 2026-12-09
+updated: 2026-12-30
+---
+
 # ISS-153: Rail vehicles drive on the normal railroads, not on their own track
 
 | Field | Value |

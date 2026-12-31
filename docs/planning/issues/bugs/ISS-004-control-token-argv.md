@@ -1,3 +1,21 @@
+---
+id: ISS-004
+type: bug
+title: "Control token on command line and in shell history"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0043
+epic: null
+blocked_by: []
+relates_to: []
+commits: [5f9aab3f, e1aa232f]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-004: Control token on command line and in shell history
 
 | Field | Value |

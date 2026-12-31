@@ -1,3 +1,21 @@
+---
+id: ISS-068
+type: epic
+title: "Epic: split opts-game's shell and pause functions into smaller crates"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-064]
+commits: [e11e408e, ca46dd7b]
+labels: []
+created: 2026-11-25
+updated: 2026-12-25
+---
+
 # ISS-068: Epic: split opts-game's shell and pause functions into smaller crates
 
 | Field | Value |

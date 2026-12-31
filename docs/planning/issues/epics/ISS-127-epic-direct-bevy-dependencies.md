@@ -1,3 +1,21 @@
+---
+id: ISS-127
+type: epic
+title: "Epic: direct Bevy dependencies outside the exempt crates (rule 4)"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [3a0de5ab, 41b5cab6, c6e6abe4, a09b6364]
+labels: []
+created: 2026-11-30
+updated: 2026-12-29
+---
+
 # ISS-127: Epic: direct Bevy dependencies outside the exempt crates (rule 4)
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-192
+type: story
+title: "opts-cli command groups, `--dry-run` and shell completions"
+status: done
+resolution: completed
+priority: high
+severity: null
+milestone: M-0182
+epic: ISS-152
+blocked_by: []
+relates_to: []
+commits: [a63a5730c]
+labels: []
+created: 2026-12-13
+updated: 2026-12-30
+---
+
 # ISS-192: opts-cli command groups, `--dry-run` and shell completions
 
 | Field | Value |

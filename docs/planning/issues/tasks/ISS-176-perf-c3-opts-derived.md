@@ -1,3 +1,21 @@
+---
+id: ISS-176
+type: task
+title: "C3: new crate `opts-derived` (L1) for the content-addressed store"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0198
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: [deferred]
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-176: C3: new crate `opts-derived` (L1) for the content-addressed store
 
 | Field | Value |

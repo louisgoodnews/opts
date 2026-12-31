@@ -1,3 +1,21 @@
+---
+id: ISS-091
+type: epic
+title: "Epic: split opts-shell-keys into smaller crates"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-062]
+commits: [1d942c47, 6780c232]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-091: Epic: split opts-shell-keys into smaller crates
 
 | Field | Value |

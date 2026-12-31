@@ -1,3 +1,21 @@
+---
+id: ISS-194
+type: task
+title: "Tempomat: hold the current speed on `t`"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [a63a5730c]
+labels: []
+created: 2026-12-21
+updated: 2026-12-29
+---
+
 # ISS-194: Tempomat: hold the current speed on `t`
 
 | Field | Value |

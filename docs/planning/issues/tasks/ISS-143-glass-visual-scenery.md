@@ -1,3 +1,21 @@
+---
+id: ISS-143
+type: task
+title: "Visual check: scenery facade with glass windows at street level, with and without AO"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0176
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-05
+updated: 2026-12-27
+---
+
 # ISS-143: Visual check: scenery facade with glass windows at street level, with and without AO
 
 | Field | Value |

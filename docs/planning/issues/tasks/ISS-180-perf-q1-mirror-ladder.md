@@ -1,3 +1,21 @@
+---
+id: ISS-180
+type: task
+title: "Owner decision Q1: approve a mirror-refresh change on the ladder?"
+status: in-progress
+resolution: null
+priority: critical
+severity: null
+milestone: M-0187
+epic: null
+blocked_by: []
+relates_to: [ISS-158]
+commits: [8e925e37]
+labels: []
+created: 2026-12-11
+updated: 2026-12-26
+---
+
 # ISS-180: Owner decision Q1: approve a mirror-refresh change on the ladder?
 
 | Field | Value |

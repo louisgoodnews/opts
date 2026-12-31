@@ -1,3 +1,21 @@
+---
+id: ISS-185
+type: task
+title: "Owner decision Q6: frame target for 60 fps versus 30 fps on the lower settings"
+status: backlog
+resolution: null
+priority: critical
+severity: null
+milestone: M-0183
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-185: Owner decision Q6: frame target for 60 fps versus 30 fps on the lower settings
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-201
+type: task
+title: "Research: how an agent drives Blender"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0201
+epic: null
+blocked_by: []
+relates_to: [ISS-206]
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-201: Research: how an agent drives Blender
 
 | Field | Value |

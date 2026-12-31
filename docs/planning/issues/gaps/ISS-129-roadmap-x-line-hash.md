@@ -1,3 +1,21 @@
+---
+id: ISS-129
+type: gap
+title: "roadmap checked lines cite no commit hash (H01 extension, deferred)"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [311e3588]
+labels: []
+created: 2026-12-01
+updated: 2026-12-25
+---
+
 # ISS-129: roadmap checked lines cite no commit hash (H01 extension, deferred)
 
 | Field | Value |

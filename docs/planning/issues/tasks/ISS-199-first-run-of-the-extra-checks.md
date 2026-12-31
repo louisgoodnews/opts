@@ -1,3 +1,21 @@
+---
+id: ISS-199
+type: task
+title: "findings of the first run of the advisories, unused-dependency and secrets checks"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f0674d9d, 26264dce]
+labels: []
+created: 2026-12-23
+updated: 2026-12-25
+---
+
 # ISS-199: findings of the first run of the advisories, unused-dependency and secrets checks
 
 | Field | Value |

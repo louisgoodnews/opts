@@ -1,3 +1,21 @@
+---
+id: ISS-073
+type: gap
+title: "Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0102
+epic: null
+blocked_by: []
+relates_to: []
+commits: [7ba888ed, 4f9ed6a7]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-073: Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps
 
 | Field | Value |

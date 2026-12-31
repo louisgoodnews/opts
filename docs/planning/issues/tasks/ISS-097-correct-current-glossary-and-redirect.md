@@ -1,3 +1,21 @@
+---
+id: ISS-097
+type: task
+title: "Correct the current glossary and redirect it to the knowledge hub"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [55707aaa]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-097: Correct the current glossary and redirect it to the knowledge hub
 
 | Field | Value |

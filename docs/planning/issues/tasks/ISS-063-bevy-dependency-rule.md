@@ -1,3 +1,21 @@
+---
+id: ISS-063
+type: task
+title: "The crate-graph rule that only three crates may depend on Bevy"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-25
+updated: 2026-12-25
+---
+
 # ISS-063: The crate-graph rule that only three crates may depend on Bevy
 
 | Field | Value |

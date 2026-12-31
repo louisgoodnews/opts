@@ -1,3 +1,21 @@
+---
+id: ISS-123
+type: task
+title: "Reader for `.sichtbar` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [fed7bf18, f47eeda0, d0a53bfd]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-123: Reader for `.sichtbar` files
 
 | Field | Value |

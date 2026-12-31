@@ -1,3 +1,21 @@
+---
+id: ISS-115
+type: task
+title: "Reader for `.olf` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [8559dad1]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-115: Reader for `.olf` files
 
 | Field | Value |

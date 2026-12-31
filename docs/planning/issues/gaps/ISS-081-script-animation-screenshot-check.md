@@ -1,3 +1,21 @@
+---
+id: ISS-081
+type: gap
+title: "In-game screenshot check of script-driven animation (SD200) is not done"
+status: backlog
+resolution: null
+priority: low
+severity: minor
+milestone: M-0045
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-26
+updated: 2026-12-27
+---
+
 # ISS-081: In-game screenshot check of script-driven animation (SD200) is not done
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-095
+type: task
+title: "The opts-bevy dependency cycle blocks Bevy routing for crate splits"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-090, ISS-092, ISS-093]
+commits: [de19c188]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-095: The opts-bevy dependency cycle blocks Bevy routing for crate splits
 
 | Field | Value |

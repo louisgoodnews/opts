@@ -1,3 +1,21 @@
+---
+id: ISS-209
+type: story
+title: "Module `28-assets` (fast): Khronos validator and stdlib counts and bounds"
+status: in-progress
+resolution: null
+priority: low
+severity: null
+milestone: M-0201
+epic: ISS-200
+blocked_by: []
+relates_to: [ISS-210]
+commits: [347017da]
+labels: []
+created: 2026-12-25
+updated: 2026-12-26
+---
+
 # ISS-209: Module `28-assets` (fast): Khronos validator and stdlib counts and bounds
 
 | Field | Value |

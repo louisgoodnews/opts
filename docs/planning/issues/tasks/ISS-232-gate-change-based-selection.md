@@ -1,3 +1,21 @@
+---
+id: ISS-232
+type: task
+title: "Gate: run only what the change touches, with targeted tests"
+status: in-progress
+resolution: null
+priority: high
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [ce3bcc24]
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-232: Gate: run only what the change touches, with targeted tests
 
 | **Priority** | P1 |

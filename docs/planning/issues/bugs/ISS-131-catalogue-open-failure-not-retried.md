@@ -1,3 +1,21 @@
+---
+id: ISS-131
+type: bug
+title: "A failed catalogue open leaves the session without a catalogue and without discovery"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [071f5428]
+labels: []
+created: 2026-12-02
+updated: 2026-12-25
+---
+
 # ISS-131: A failed catalogue open leaves the session without a catalogue and without discovery
 
 | Field | Value |

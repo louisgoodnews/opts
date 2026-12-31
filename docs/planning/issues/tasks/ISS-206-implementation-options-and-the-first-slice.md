@@ -1,3 +1,21 @@
+---
+id: ISS-206
+type: task
+title: "Strategy: implementation options and the first slice"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0201
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f686b275]
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-206: Strategy: implementation options and the first slice
 
 | Field | Value |

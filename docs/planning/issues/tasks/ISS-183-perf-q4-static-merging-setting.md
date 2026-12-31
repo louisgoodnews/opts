@@ -1,3 +1,21 @@
+---
+id: ISS-183
+type: task
+title: "Owner decision Q4: productise static merging as a setting now?"
+status: done
+resolution: completed
+priority: high
+severity: null
+milestone: M-0189
+epic: null
+blocked_by: []
+relates_to: []
+commits: [87bf1ea6]
+labels: []
+created: 2026-12-11
+updated: 2026-12-26
+---
+
 # ISS-183: Owner decision Q4: productise static merging as a setting now?
 
 | Field | Value |

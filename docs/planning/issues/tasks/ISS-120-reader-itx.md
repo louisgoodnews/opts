@@ -1,3 +1,21 @@
+---
+id: ISS-120
+type: task
+title: "Reader for `.itx` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [475545d2, 7b36690c]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-120: Reader for `.itx` files
 
 | Field | Value |

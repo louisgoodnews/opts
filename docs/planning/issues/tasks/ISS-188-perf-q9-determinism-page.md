@@ -1,3 +1,21 @@
+---
+id: ISS-188
+type: task
+title: "Owner decision Q9: write `determinism-replays.md` before N2 and C5?"
+status: done
+resolution: completed
+priority: critical
+severity: null
+milestone: M-0184
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-188: Owner decision Q9: write `determinism-replays.md` before N2 and C5?
 
 | Field | Value |

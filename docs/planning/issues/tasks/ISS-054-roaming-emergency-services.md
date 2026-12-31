@@ -1,3 +1,21 @@
+---
+id: ISS-054
+type: task
+title: "Roaming emergency and service vehicles depend on the map's global.cfg"
+status: backlog
+resolution: null
+priority: low
+severity: minor
+milestone: M-0173
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-27
+---
+
 # ISS-054: Roaming emergency and service vehicles depend on the map's global.cfg
 
 | Field | Value |

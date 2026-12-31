@@ -1,3 +1,21 @@
+---
+id: ISS-055
+type: bug
+title: "Key chips of different width push the Help table's descriptions out of line"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0174
+epic: null
+blocked_by: []
+relates_to: []
+commits: [21aeec92]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-055: Key chips of different width push the Help table's descriptions out of line
 
 | Field | Value |

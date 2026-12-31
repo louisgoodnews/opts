@@ -1,3 +1,21 @@
+---
+id: ISS-225
+type: task
+title: "Editor spike: 500-line multi-line buffer on Bevy EditableText; written verdict keep Option A or switch to C"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: []
+commits: [4b658d1c]
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-225: Editor spike: 500-line multi-line buffer on Bevy EditableText; written verdict keep Option A or switch to C
 
 | Field | Value |

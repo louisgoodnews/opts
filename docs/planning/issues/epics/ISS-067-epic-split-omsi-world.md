@@ -1,3 +1,21 @@
+---
+id: ISS-067
+type: epic
+title: "Epic: split opts-game's omsi_world into smaller crates"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-064]
+commits: [6c141435]
+labels: []
+created: 2026-11-25
+updated: 2026-12-25
+---
+
 # ISS-067: Epic: split opts-game's omsi_world into smaller crates
 
 | Field | Value |

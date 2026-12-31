@@ -1,3 +1,21 @@
+---
+id: ISS-139
+type: task
+title: "Glass copies on trains"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0176
+epic: null
+blocked_by: []
+relates_to: [ISS-142]
+commits: [504cff2f, deb4c66f]
+labels: []
+created: 2026-12-04
+updated: 2026-12-25
+---
+
 # ISS-139: Glass copies on trains
 
 | Field | Value |

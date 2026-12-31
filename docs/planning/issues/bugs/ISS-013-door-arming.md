@@ -1,3 +1,21 @@
+---
+id: ISS-013
+type: bug
+title: "Door pneumatic arming claim not found in Rust"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: M-0101
+epic: null
+blocked_by: []
+relates_to: []
+commits: [9f38f95c]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-013: Door pneumatic arming claim not found in Rust
 
 | Field | Value |

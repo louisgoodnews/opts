@@ -1,3 +1,21 @@
+---
+id: ISS-109
+type: epic
+title: "Epic: an OMSI reader foundation (file lookup and reading, text and binary branches)"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [c7a669a0]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-109: Epic: an OMSI reader foundation (file lookup and reading, text and binary branches)
 
 | Field | Value |

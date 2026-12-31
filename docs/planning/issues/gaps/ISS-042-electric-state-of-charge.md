@@ -1,3 +1,21 @@
+---
+id: ISS-042
+type: gap
+title: "Electric bus state of charge is not read"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0123
+epic: null
+blocked_by: []
+relates_to: []
+commits: [8c0df16d]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-042: Electric bus state of charge is not read
 
 | Field | Value |

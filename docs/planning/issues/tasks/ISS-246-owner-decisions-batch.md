@@ -1,3 +1,21 @@
+---
+id: ISS-246
+type: task
+title: "Owner decisions open after the 2026-12-27 research"
+status: done
+resolution: completed
+priority: high
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-221, ISS-223, ISS-243, ISS-240]
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-246: Owner decisions open after the 2026-12-27 research
 
 | Field | Value |

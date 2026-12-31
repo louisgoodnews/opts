@@ -1,3 +1,21 @@
+---
+id: ISS-085
+type: epic
+title: "Epic: split opts-traffic into smaller crates"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [40b770c0, 0d8a0843]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-085: Epic: split opts-traffic into smaller crates
 
 | Field | Value |

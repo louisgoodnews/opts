@@ -1,3 +1,21 @@
+---
+id: ISS-087
+type: epic
+title: "Epic: split opts-omsi-text into smaller crates"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-094]
+commits: [3ba20a66, 6780c232]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-087: Epic: split opts-omsi-text into smaller crates
 
 | Field | Value |

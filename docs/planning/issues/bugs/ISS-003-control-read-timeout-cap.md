@@ -1,3 +1,21 @@
+---
+id: ISS-003
+type: bug
+title: "No read timeout or connection cap on the control server"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: M-0043
+epic: null
+blocked_by: []
+relates_to: []
+commits: [5f9aab3f, 08adaef4]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-003: No read timeout or connection cap on the control server
 
 | Field | Value |

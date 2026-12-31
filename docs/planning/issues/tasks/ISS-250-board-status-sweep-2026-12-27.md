@@ -1,3 +1,21 @@
+---
+id: ISS-250
+type: task
+title: "Board and issue statuses drift again after the 2026-12-27 merges"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-250: Board and issue statuses drift again after the 2026-12-27 merges
 
 | Field | Value |

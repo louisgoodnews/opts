@@ -1,3 +1,21 @@
+---
+id: ISS-235
+type: task
+title: "Gate: commit tier without tests, run before each commit"
+status: in-progress
+resolution: null
+priority: high
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [ce3bcc24]
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-235: Gate: commit tier without tests, run before each commit
 
 | Field | Value |

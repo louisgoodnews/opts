@@ -1,3 +1,21 @@
+---
+id: ISS-075
+type: bug
+title: "Trailer-front seam (pitch and roll) and the trailers the data does not yet support"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: M-0053
+epic: null
+blocked_by: []
+relates_to: []
+commits: [c4690d73, 6221c0ca, f4e99701]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-075: Trailer-front seam (pitch and roll) and the trailers the data does not yet support
 
 | Field | Value |

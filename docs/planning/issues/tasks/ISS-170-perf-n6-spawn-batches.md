@@ -1,3 +1,21 @@
+---
+id: ISS-170
+type: task
+title: "N6: pre-serialised spawn batches applied on the frame thread in chunks"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0189
+epic: null
+blocked_by: []
+relates_to: [ISS-242]
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-170: N6: pre-serialised spawn batches applied on the frame thread in chunks
 
 | Field | Value |

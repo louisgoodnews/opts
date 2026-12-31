@@ -1,3 +1,21 @@
+---
+id: ISS-198
+type: gap
+title: "macOS gaps in the local CI and the benchmark scripts"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [0d849987, 4863f23c]
+labels: []
+created: 2026-12-23
+updated: 2026-12-25
+---
+
 # ISS-198: macOS gaps in the local CI and the benchmark scripts
 
 | Field | Value |

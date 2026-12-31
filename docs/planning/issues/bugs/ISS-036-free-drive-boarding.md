@@ -1,3 +1,21 @@
+---
+id: ISS-036
+type: bug
+title: "Free drive boards no passenger"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: M-0152
+epic: null
+blocked_by: []
+relates_to: []
+commits: [7e465ce7, d834b520, 7960b323]
+labels: []
+created: 2026-11-22
+updated: 2026-12-30
+---
+
 # ISS-036: Free drive boards no passenger
 
 | Field | Value |

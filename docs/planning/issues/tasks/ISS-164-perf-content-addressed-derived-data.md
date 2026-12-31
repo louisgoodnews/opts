@@ -1,3 +1,21 @@
+---
+id: ISS-164
+type: task
+title: "Derived products are cached ad hoc; extend the DXT chain cache to all derived products"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0193
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-164: Derived products are cached ad hoc; extend the DXT chain cache to all derived products
 
 | Field | Value |

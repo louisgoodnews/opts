@@ -1,3 +1,21 @@
+---
+id: ISS-103
+type: task
+title: "Correct the parser metadata of the format specs"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [18703f1a]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-103: Correct the parser metadata of the format specs
 
 | Field | Value |

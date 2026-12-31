@@ -1,3 +1,21 @@
+---
+id: ISS-030
+type: bug
+title: "Settings-screen frame-time test is load-sensitive"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0063
+epic: null
+blocked_by: []
+relates_to: []
+commits: [4b729a36]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-030: Settings-screen frame-time test is load-sensitive
 
 | Field | Value |

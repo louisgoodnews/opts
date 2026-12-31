@@ -1,3 +1,21 @@
+---
+id: ISS-149
+type: bug
+title: "Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain"
+status: in-progress
+resolution: null
+priority: low
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [695fed98]
+labels: []
+created: 2026-12-08
+updated: 2026-12-25
+---
+
 # ISS-149: Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain
 
 | Field | Value |

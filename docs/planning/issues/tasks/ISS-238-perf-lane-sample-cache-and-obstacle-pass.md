@@ -1,3 +1,21 @@
+---
+id: ISS-238
+type: task
+title: "cache lane sample lists and measure the obstacle pass"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0195
+epic: null
+blocked_by: []
+relates_to: [ISS-172]
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-238: cache lane sample lists and measure the obstacle pass
 
 | Field | Value |

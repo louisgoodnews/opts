@@ -1,3 +1,21 @@
+---
+id: ISS-048
+type: gap
+title: "Challenges and scoring have no plan"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0172
+epic: null
+blocked_by: []
+relates_to: []
+commits: [e34b4f9a]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-048: Challenges and scoring have no plan
 
 | Field | Value |

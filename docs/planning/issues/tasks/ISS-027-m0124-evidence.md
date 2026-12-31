@@ -1,3 +1,21 @@
+---
+id: ISS-027
+type: task
+title: "M-0124 marked complete with an open item"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0124
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-30
+---
+
 # ISS-027: M-0124 marked complete with an open item
 
 | Field | Value |

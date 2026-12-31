@@ -1,3 +1,21 @@
+---
+id: ISS-034
+type: gap
+title: "Structure ratchet has no total-line budget"
+status: dropped
+resolution: obsolete
+priority: low
+severity: minor
+milestone: M-0147
+epic: null
+blocked_by: []
+relates_to: [ISS-093]
+commits: [6780c232]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-034: Structure ratchet has no total-line budget
 
 | Field | Value |

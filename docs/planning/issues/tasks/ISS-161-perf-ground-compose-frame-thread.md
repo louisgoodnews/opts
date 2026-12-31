@@ -1,3 +1,21 @@
+---
+id: ISS-161
+type: task
+title: "Ground composition allocates and runs per pixel on the frame path"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0190
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-161: Ground composition allocates and runs per pixel on the frame path
 
 | Field | Value |

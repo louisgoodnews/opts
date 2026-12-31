@@ -1,3 +1,21 @@
+---
+id: ISS-080
+type: gap
+title: "SD200 acceleration range is not checked against the reference"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: M-0097
+epic: null
+blocked_by: []
+relates_to: []
+commits: [2ee607af]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-080: SD200 acceleration range is not checked against the reference
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-050
+type: gap
+title: "Virtual reality has no decision"
+status: backlog
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: [deferred]
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-050: Virtual reality has no decision
 
 | Field | Value |

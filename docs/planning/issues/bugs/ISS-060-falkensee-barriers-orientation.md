@@ -1,3 +1,21 @@
+---
+id: ISS-060
+type: bug
+title: "Barriers at Falkensee Bahnhof are turned wrongly"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [89c0025f]
+labels: []
+created: 2026-11-24
+updated: 2026-12-25
+---
+
 # ISS-060: Barriers at Falkensee Bahnhof are turned wrongly
 
 | Field | Value |

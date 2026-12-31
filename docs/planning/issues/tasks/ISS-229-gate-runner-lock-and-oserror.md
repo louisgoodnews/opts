@@ -1,3 +1,21 @@
+---
+id: ISS-229
+type: task
+title: "Gate runner: take the build lock itself and survive console write errors"
+status: done
+resolution: completed
+priority: high
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [bdac26b1]
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-229: Gate runner: take the build lock itself and survive console write errors
 
 | **Priority** | P1 |

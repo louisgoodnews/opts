@@ -1,3 +1,21 @@
+---
+id: ISS-169
+type: task
+title: "N5: index sidecar gives zero-parse record views for OMSI text files"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0188
+epic: null
+blocked_by: [ISS-240]
+relates_to: [ISS-241]
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-169: N5: index sidecar gives zero-parse record views for OMSI text files
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-111
+type: task
+title: "Reader for `.rra` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f2b034ce]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-111: Reader for `.rra` files
 
 | Field | Value |

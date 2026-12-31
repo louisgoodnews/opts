@@ -1,3 +1,21 @@
+---
+id: ISS-083
+type: task
+title: "Audit the codebase against the coding rules"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [cbaa47ba]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-083: Audit the codebase against the coding rules
 
 | Field | Value |

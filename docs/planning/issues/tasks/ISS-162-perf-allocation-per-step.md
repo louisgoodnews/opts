@@ -1,3 +1,21 @@
+---
+id: ISS-162
+type: task
+title: "Allocation per traffic step and per bake: measure before choosing an allocator"
+status: in-progress
+resolution: null
+priority: high
+severity: null
+milestone: M-0191
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-162: Allocation per traffic step and per bake: measure before choosing an allocator
 
 | Field | Value |

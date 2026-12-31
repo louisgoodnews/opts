@@ -1,3 +1,21 @@
+---
+id: ISS-152
+type: epic
+title: "Epic: align OPTS to the template project (standard crates: cli, logging, debugging)"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0182
+epic: null
+blocked_by: []
+relates_to: []
+commits: [a63a5730c]
+labels: []
+created: 2026-12-09
+updated: 2026-12-29
+---
+
 # ISS-152: Epic: align OPTS to the template project (standard crates: cli, logging, debugging)
 
 | Field | Value |

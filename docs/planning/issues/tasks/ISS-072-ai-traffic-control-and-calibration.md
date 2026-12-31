@@ -1,3 +1,21 @@
+---
+id: ISS-072
+type: task
+title: "AI traffic control methods, splines, legacy AI lists and calibration"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0049
+epic: null
+blocked_by: []
+relates_to: []
+commits: [be8ece11]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-072: AI traffic control methods, splines, legacy AI lists and calibration
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-134
+type: task
+title: "Interplay with the ambient occlusion setting"
+status: backlog
+resolution: null
+priority: low
+severity: minor
+milestone: M-0175
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-24
+updated: 2026-12-27
+---
+
 # ISS-134: Interplay with the ambient occlusion setting
 
 | Field | Value |

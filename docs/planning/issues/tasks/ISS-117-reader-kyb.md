@@ -1,3 +1,21 @@
+---
+id: ISS-117
+type: task
+title: "Reader for `.kyb` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f33bc2d1, d3a78fd7]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-117: Reader for `.kyb` files
 
 | Field | Value |

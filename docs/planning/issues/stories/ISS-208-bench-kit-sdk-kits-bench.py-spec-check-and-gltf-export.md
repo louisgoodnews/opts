@@ -1,3 +1,21 @@
+---
+id: ISS-208
+type: story
+title: "Bench kit `sdk/kits/bench.py`: spec check and glTF export"
+status: in-progress
+resolution: null
+priority: low
+severity: null
+milestone: M-0201
+epic: ISS-200
+blocked_by: []
+relates_to: []
+commits: [903f5f4c, e4d62f77]
+labels: []
+created: 2026-12-25
+updated: 2026-12-27
+---
+
 # ISS-208: Bench kit `sdk/kits/bench.py`: spec check and glTF export
 
 | Field | Value |

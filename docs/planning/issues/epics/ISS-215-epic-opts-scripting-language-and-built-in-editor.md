@@ -1,3 +1,21 @@
+---
+id: ISS-215
+type: epic
+title: "Epic: OPTS scripting language and built-in editor"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: [ISS-220, ISS-227, ISS-225]
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-215: Epic: OPTS scripting language and built-in editor
 
 | Field | Value |

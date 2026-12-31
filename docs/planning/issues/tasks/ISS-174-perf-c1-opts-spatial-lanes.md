@@ -1,3 +1,21 @@
+---
+id: ISS-174
+type: task
+title: "C1: new crate `opts-spatial-lanes` (L2) for lane grids, arc-length tables and CSR collision"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0196
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-174: C1: new crate `opts-spatial-lanes` (L2) for lane grids, arc-length tables and CSR collision
 
 | Field | Value |

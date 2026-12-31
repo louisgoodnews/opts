@@ -1,3 +1,21 @@
+---
+id: ISS-044
+type: task
+title: "Collision response beyond the first version"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0171
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-29
+---
+
 # ISS-044: Collision response beyond the first version
 
 | Field | Value |

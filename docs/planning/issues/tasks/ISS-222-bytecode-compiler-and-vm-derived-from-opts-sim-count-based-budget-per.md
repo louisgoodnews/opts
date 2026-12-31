@@ -1,3 +1,21 @@
+---
+id: ISS-222
+type: task
+title: "Bytecode compiler and VM derived from `opts-sim`, count-based budget, per-handler fault isolation"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: [ISS-246]
+commits: [3537f12e, e75d2932]
+labels: []
+created: 2026-12-25
+updated: 2026-12-27
+---
+
 # ISS-222: Bytecode compiler and VM derived from `opts-sim`, count-based budget, per-handler fault isolation
 
 | Field | Value |

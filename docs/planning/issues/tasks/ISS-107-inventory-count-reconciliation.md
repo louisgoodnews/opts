@@ -1,3 +1,21 @@
+---
+id: ISS-107
+type: task
+title: "Reconcile the install counts used by the specs"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [bf4383b3]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-107: Reconcile the install counts used by the specs
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-175
+type: task
+title: "C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0197
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-175: C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar
 
 | Field | Value |

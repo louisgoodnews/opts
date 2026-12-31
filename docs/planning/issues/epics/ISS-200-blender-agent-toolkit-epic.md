@@ -1,3 +1,21 @@
+---
+id: ISS-200
+type: epic
+title: "Epic: Blender agent toolkit for OPTS content"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: M-0201
+epic: null
+blocked_by: []
+relates_to: [ISS-207, ISS-214]
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-200: Epic: Blender agent toolkit for OPTS content
 
 | Field | Value |

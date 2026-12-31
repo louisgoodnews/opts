@@ -1,3 +1,21 @@
+---
+id: ISS-140
+type: task
+title: "Glass copies on scenery and tile vehicle models, and the visual checks"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0176
+epic: null
+blocked_by: []
+relates_to: []
+commits: [1214b8ff, f1b9a97a]
+labels: []
+created: 2026-12-04
+updated: 2026-12-25
+---
+
 # ISS-140: Glass copies on scenery and tile vehicle models, and the visual checks
 
 | Field | Value |

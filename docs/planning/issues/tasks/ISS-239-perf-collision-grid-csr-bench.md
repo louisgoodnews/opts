@@ -1,3 +1,21 @@
+---
+id: ISS-239
+type: task
+title: "CSR collision grid bench against the HashMap grid"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0196
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-239: CSR collision grid bench against the HashMap grid
 
 | Field | Value |

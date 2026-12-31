@@ -1,3 +1,21 @@
+---
+id: ISS-104
+type: task
+title: "Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf)"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-110, ISS-115]
+commits: []
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-104: Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf)
 
 | Field | Value |

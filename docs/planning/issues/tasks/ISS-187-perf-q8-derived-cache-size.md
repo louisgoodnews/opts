@@ -1,3 +1,21 @@
+---
+id: ISS-187
+type: task
+title: "Owner decision Q8: accept the existing 4 GiB limit for all derived data?"
+status: done
+resolution: completed
+priority: high
+severity: null
+milestone: M-0193
+epic: null
+blocked_by: []
+relates_to: []
+commits: [315f62bd, 078867d1]
+labels: []
+created: 2026-12-11
+updated: 2026-12-26
+---
+
 # ISS-187: Owner decision Q8: accept the existing 4 GiB limit for all derived data?
 
 | Field | Value |

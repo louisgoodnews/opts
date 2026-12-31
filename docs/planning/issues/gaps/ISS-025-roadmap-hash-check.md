@@ -1,3 +1,21 @@
+---
+id: ISS-025
+type: gap
+title: "Done board items cite no commit hash"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-129]
+commits: [bb72edfa, 2aa34e86]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-025: Done board items cite no commit hash
 
 | Field | Value |

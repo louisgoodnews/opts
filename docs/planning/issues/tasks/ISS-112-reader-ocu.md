@@ -1,3 +1,21 @@
+---
+id: ISS-112
+type: task
+title: "Reader for `.ocu` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [3a0cf23d, 640a5511]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-112: Reader for `.ocu` files
 
 | Field | Value |

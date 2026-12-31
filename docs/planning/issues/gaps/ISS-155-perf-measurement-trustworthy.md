@@ -1,3 +1,21 @@
+---
+id: ISS-155
+type: gap
+title: "Performance measurements are not yet trustworthy: fixed protocol and idle machine first"
+status: done
+resolution: completed
+priority: critical
+severity: null
+milestone: M-0183
+epic: null
+blocked_by: []
+relates_to: []
+commits: [26229920, b1fefaa0]
+labels: []
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-155: Performance measurements are not yet trustworthy: fixed protocol and idle machine first
 
 | Field | Value |

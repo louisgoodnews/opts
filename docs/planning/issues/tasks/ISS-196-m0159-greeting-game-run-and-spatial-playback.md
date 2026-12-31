@@ -1,3 +1,21 @@
+---
+id: ISS-196
+type: task
+title: "Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2)"
+status: in-progress
+resolution: null
+priority: low
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-21
+updated: 2026-12-29
+---
+
 # ISS-196: Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2)
 
 | Field | Value |

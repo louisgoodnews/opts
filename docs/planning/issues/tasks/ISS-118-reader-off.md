@@ -1,3 +1,21 @@
+---
+id: ISS-118
+type: task
+title: "Reader for `.off` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [e131497a, ea94eddb]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-118: Reader for `.off` files
 
 | Field | Value |

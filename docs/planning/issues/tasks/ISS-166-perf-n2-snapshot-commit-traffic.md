@@ -1,3 +1,21 @@
+---
+id: ISS-166
+type: task
+title: "N2: snapshot-then-commit traffic phases, bit-identical across worker counts"
+status: dropped
+resolution: obsolete
+priority: critical
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-190]
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-166: N2: snapshot-then-commit traffic phases, bit-identical across worker counts
 
 | Field | Value |

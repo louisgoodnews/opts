@@ -1,3 +1,21 @@
+---
+id: ISS-059
+type: bug
+title: "Barrier animations are broken (Berlin Spandau, Btfh Indira-Gandhi-Strasse)"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-060]
+commits: [6b1cb80c]
+labels: []
+created: 2026-11-24
+updated: 2026-12-25
+---
+
 # ISS-059: Barrier animations are broken (Berlin Spandau, Btfh Indira-Gandhi-Strasse)
 
 | Field | Value |

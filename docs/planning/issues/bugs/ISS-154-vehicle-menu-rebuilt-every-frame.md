@@ -1,3 +1,21 @@
+---
+id: ISS-154
+type: bug
+title: "The in-simulation vehicle menu is rebuilt every frame: no background, clicks do not register"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [ff2777dc]
+labels: []
+created: 2026-12-09
+updated: 2026-12-25
+---
+
 # ISS-154: The in-simulation vehicle menu is rebuilt every frame: no background, clicks do not register
 
 | Field | Value |

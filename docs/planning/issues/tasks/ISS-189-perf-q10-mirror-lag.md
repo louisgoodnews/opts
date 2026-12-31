@@ -1,3 +1,21 @@
+---
+id: ISS-189
+type: task
+title: "Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU?"
+status: in-progress
+resolution: null
+priority: high
+severity: null
+milestone: M-0187
+epic: null
+blocked_by: []
+relates_to: []
+commits: [8e925e37]
+labels: []
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-189: Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU?
 
 | Field | Value |

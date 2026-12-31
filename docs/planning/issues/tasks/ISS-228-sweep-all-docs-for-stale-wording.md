@@ -1,3 +1,21 @@
+---
+id: ISS-228
+type: task
+title: "Sweep every doc in the repository for stale wording"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [1c88595a]
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-228: Sweep every doc in the repository for stale wording
 
 | Field | Value |

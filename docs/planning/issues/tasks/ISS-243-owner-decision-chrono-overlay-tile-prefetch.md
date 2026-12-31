@@ -1,3 +1,21 @@
+---
+id: ISS-243
+type: task
+title: "owner decision: should Chrono-overlay tiles use the prefetched base parse?"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-29
+---
+
 # ISS-243: owner decision: should Chrono-overlay tiles use the prefetched base parse?
 
 | Field | Value |

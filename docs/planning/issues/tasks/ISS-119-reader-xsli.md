@@ -1,3 +1,21 @@
+---
+id: ISS-119
+type: task
+title: "Reader for `.xsli` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [2df4f6df, 7b36690c]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-119: Reader for `.xsli` files
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-163
+type: task
+title: "OMSI tiles and meshes are read whole and bone payloads are copied"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0192
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-163: OMSI tiles and meshes are read whole and bone payloads are copied
 
 | Field | Value |

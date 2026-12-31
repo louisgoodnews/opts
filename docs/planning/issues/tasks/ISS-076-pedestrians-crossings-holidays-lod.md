@@ -1,3 +1,21 @@
+---
+id: ISS-076
+type: task
+title: "Pedestrians: crossings and signals, holidays, separation and LOD"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0050
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f3ef8075, 12f24830, c2e49332]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-076: Pedestrians: crossings and signals, holidays, separation and LOD
 
 | Field | Value |

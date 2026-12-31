@@ -1,3 +1,21 @@
+---
+id: ISS-058
+type: bug
+title: "MAN EN92 bus roof is partially transparent"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [82079af5]
+labels: []
+created: 2026-11-24
+updated: 2026-12-25
+---
+
 # ISS-058: MAN EN92 bus roof is partially transparent
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-101
+type: task
+title: "Explain the dangling bump-map and scenery texture references"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [dfc7c169]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-101: Explain the dangling bump-map and scenery texture references
 
 | Field | Value |

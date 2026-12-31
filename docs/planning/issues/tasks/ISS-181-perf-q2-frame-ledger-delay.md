@@ -1,3 +1,21 @@
+---
+id: ISS-181
+type: task
+title: "Owner decision Q2: generalise the streaming budget into a frame ledger, and accept a visible spawn delay?"
+status: backlog
+resolution: null
+priority: critical
+severity: null
+milestone: M-0186
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-181: Owner decision Q2: generalise the streaming budget into a frame ledger, and accept a visible spawn delay?
 
 | Field | Value |

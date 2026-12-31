@@ -1,3 +1,21 @@
+---
+id: ISS-148
+type: bug
+title: "Snow on splines, roads and trees appears and disappears with the camera distance"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f28d5441]
+labels: []
+created: 2026-12-08
+updated: 2026-12-25
+---
+
 # ISS-148: Snow on splines, roads and trees appears and disappears with the camera distance
 
 | Field | Value |

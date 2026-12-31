@@ -1,3 +1,21 @@
+---
+id: ISS-099
+type: task
+title: "Settle the base folder of `[mesh]` in model.cfg"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [c0a3b88e]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-099: Settle the base folder of `[mesh]` in model.cfg
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-157
+type: task
+title: "Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget"
+status: in-progress
+resolution: null
+priority: critical
+severity: null
+milestone: M-0186
+epic: null
+blocked_by: []
+relates_to: []
+commits: [a7bfeb65]
+labels: []
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-157: Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget
 
 | Field | Value |

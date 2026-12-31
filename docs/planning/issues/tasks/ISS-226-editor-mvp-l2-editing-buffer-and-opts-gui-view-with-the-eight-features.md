@@ -1,3 +1,21 @@
+---
+id: ISS-226
+type: task
+title: "Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: [ISS-224]
+commits: [54ba48d4]
+labels: []
+created: 2026-12-25
+updated: 2026-12-29
+---
+
 # ISS-226: Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3
 
 | Field | Value |

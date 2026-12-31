@@ -1,3 +1,21 @@
+---
+id: ISS-105
+type: task
+title: "Re-count the map tiles that exist and fix the spec figure"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [bf4383b3]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-105: Re-count the map tiles that exist and fix the spec figure
 
 | Field | Value |

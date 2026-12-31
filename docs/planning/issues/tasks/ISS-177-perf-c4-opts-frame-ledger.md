@@ -1,3 +1,21 @@
+---
+id: ISS-177
+type: task
+title: "C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget`"
+status: backlog
+resolution: null
+priority: critical
+severity: null
+milestone: M-0199
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: [deferred]
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-177: C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget`
 
 | Field | Value |

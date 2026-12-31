@@ -1,3 +1,21 @@
+---
+id: ISS-221
+type: task
+title: "Checker: static types with inference, object-kind ownership, declared outputs"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: []
+commits: [11d04e13, 201260ec]
+labels: []
+created: 2026-12-25
+updated: 2026-12-29
+---
+
 # ISS-221: Checker: static types with inference, object-kind ownership, declared outputs
 
 | Field | Value |

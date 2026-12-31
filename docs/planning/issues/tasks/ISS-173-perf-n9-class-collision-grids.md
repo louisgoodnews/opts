@@ -1,3 +1,21 @@
+---
+id: ISS-173
+type: task
+title: "N9: static CSR collision grid and per-class traffic grids"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0196
+epic: null
+blocked_by: []
+relates_to: [ISS-239]
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-173: N9: static CSR collision grid and per-class traffic grids
 
 | Field | Value |

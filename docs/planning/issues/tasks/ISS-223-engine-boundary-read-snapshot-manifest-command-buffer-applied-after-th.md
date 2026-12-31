@@ -1,3 +1,21 @@
+---
+id: ISS-223
+type: task
+title: "Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: [ISS-222]
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-27
+---
+
 # ISS-223: Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted
 
 | Field | Value |

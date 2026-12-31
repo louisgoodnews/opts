@@ -1,3 +1,21 @@
+---
+id: ISS-079
+type: task
+title: "Course geometry and path recognition: research waiting for approval"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0105
+epic: null
+blocked_by: []
+relates_to: []
+commits: [a46a5df3]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-079: Course geometry and path recognition: research waiting for approval
 
 | Field | Value |

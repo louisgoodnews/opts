@@ -1,3 +1,21 @@
+---
+id: ISS-168
+type: task
+title: "N4: content-addressed store for every derived product"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0193
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-168: N4: content-addressed store for every derived product
 
 | Field | Value |

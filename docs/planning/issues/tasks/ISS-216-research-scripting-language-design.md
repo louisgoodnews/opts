@@ -1,3 +1,21 @@
+---
+id: ISS-216
+type: task
+title: "Research: scripting language design"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: []
+commits: [629b9417]
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-216: Research: scripting language design
 
 | Field | Value |

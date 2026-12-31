@@ -1,3 +1,21 @@
+---
+id: ISS-227
+type: task
+title: "Script determinism test and local CI modules 36, 38, 39"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: [ISS-223, ISS-226]
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-227: Script determinism test and local CI modules 36, 38, 39
 
 | Field | Value |

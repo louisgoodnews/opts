@@ -1,3 +1,21 @@
+---
+id: ISS-150
+type: bug
+title: "Exhaust puffs are plain grey spheres, not smoke"
+status: in-progress
+resolution: null
+priority: low
+severity: null
+milestone: M-0117
+epic: null
+blocked_by: []
+relates_to: []
+commits: [dbd36807]
+labels: []
+created: 2026-12-08
+updated: 2026-12-25
+---
+
 # ISS-150: Exhaust puffs are plain grey spheres, not smoke
 
 | Field | Value |

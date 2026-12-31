@@ -1,3 +1,21 @@
+---
+id: ISS-207
+type: story
+title: "Detect and record the Blender version; declare the supported range"
+status: done
+resolution: completed
+priority: low
+severity: null
+milestone: M-0201
+epic: ISS-200
+blocked_by: []
+relates_to: []
+commits: [66f8554c]
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-207: Detect and record the Blender version; declare the supported range
 
 | Field | Value |

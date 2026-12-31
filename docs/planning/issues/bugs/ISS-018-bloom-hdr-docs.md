@@ -1,3 +1,21 @@
+---
+id: ISS-018
+type: bug
+title: "Bloom needs HDR (undocumented); intensities unmeasured; one test"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0122
+epic: null
+blocked_by: []
+relates_to: []
+commits: [8a0148dc]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-018: Bloom needs HDR (undocumented); intensities unmeasured; one test
 
 | Field | Value |

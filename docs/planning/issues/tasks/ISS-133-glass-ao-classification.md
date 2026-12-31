@@ -1,3 +1,21 @@
+---
+id: ISS-133
+type: task
+title: "Pure mapping and classification of the AO override"
+status: backlog
+resolution: null
+priority: low
+severity: minor
+milestone: M-0175
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-24
+updated: 2026-12-27
+---
+
 # ISS-133: Pure mapping and classification of the AO override
 
 | Field | Value |

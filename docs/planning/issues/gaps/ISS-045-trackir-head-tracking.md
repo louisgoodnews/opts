@@ -1,3 +1,21 @@
+---
+id: ISS-045
+type: gap
+title: "TrackIR head tracking has no owner decision"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0166
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-29
+---
+
 # ISS-045: TrackIR head tracking has no owner decision
 
 | Field | Value |

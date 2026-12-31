@@ -1,3 +1,21 @@
+---
+id: ISS-088
+type: epic
+title: "Epic: split opts-audio into smaller crates"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-061, ISS-094]
+commits: [e210efb7, 6780c232]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-088: Epic: split opts-audio into smaller crates
 
 | Field | Value |

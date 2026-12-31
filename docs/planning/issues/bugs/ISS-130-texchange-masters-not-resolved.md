@@ -1,3 +1,21 @@
+---
+id: ISS-130
+type: bug
+title: "Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0120
+epic: null
+blocked_by: []
+relates_to: []
+commits: [5599cbf4]
+labels: []
+created: 2026-12-02
+updated: 2026-12-25
+---
+
 # ISS-130: Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour
 
 | Field | Value |

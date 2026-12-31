@@ -1,3 +1,21 @@
+---
+id: ISS-191
+type: task
+title: "Replay format for saved sessions and traffic runs"
+status: in-progress
+resolution: null
+priority: high
+severity: null
+milestone: M-0184
+epic: null
+blocked_by: []
+relates_to: []
+commits: [63b3a65b]
+labels: []
+created: 2026-12-13
+updated: 2026-12-25
+---
+
 # ISS-191: Replay format for saved sessions and traffic runs
 
 | Field | Value |

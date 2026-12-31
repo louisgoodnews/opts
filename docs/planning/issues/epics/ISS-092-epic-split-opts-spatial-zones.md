@@ -1,3 +1,21 @@
+---
+id: ISS-092
+type: epic
+title: "Epic: split opts-spatial-zones into smaller crates"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-061]
+commits: [45a3f729]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-092: Epic: split opts-spatial-zones into smaller crates
 
 | Field | Value |

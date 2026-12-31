@@ -1,3 +1,21 @@
+---
+id: ISS-002
+type: bug
+title: "Control server on loopback needs no token"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: M-0043
+epic: null
+blocked_by: []
+relates_to: []
+commits: [5f9aab3f, 2283b200]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-002: Control server on loopback needs no token
 
 | Field | Value |

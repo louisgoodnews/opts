@@ -1,3 +1,21 @@
+---
+id: ISS-145
+type: epic
+title: "Epic: editor builder tool for procedural generation, and an asset library"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0181
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-08
+updated: 2026-12-27
+---
+
 # ISS-145: Epic: editor builder tool for procedural generation, and an asset library
 
 | Field | Value |

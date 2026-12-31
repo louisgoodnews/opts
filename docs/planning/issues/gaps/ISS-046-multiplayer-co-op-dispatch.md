@@ -1,3 +1,21 @@
+---
+id: ISS-046
+type: gap
+title: "Multiplayer and co-op dispatch have no scope note"
+status: backlog
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: [deferred]
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-046: Multiplayer and co-op dispatch have no scope note
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-217
+type: task
+title: "Research: scripting runtime and engine integration"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: []
+commits: [28c23244]
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-217: Research: scripting runtime and engine integration
 
 | Field | Value |

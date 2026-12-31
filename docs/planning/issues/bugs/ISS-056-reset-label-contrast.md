@@ -1,3 +1,21 @@
+---
+id: ISS-056
+type: bug
+title: "The Reset label is nearly invisible on the light theme"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0065
+epic: null
+blocked_by: []
+relates_to: []
+commits: [d3fd638e]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-056: The Reset label is nearly invisible on the light theme
 
 | Field | Value |

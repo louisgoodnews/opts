@@ -1,3 +1,21 @@
+---
+id: ISS-210
+type: story
+title: "Committed fixtures `assets/test/bench/` and `expected.json`"
+status: blocked
+resolution: null
+priority: low
+severity: null
+milestone: M-0201
+epic: ISS-200
+blocked_by: []
+relates_to: [ISS-208]
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-27
+---
+
 # ISS-210: Committed fixtures `assets/test/bench/` and `expected.json`
 
 | Field | Value |

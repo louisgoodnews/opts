@@ -1,3 +1,21 @@
+---
+id: ISS-159
+type: task
+title: "Static merging (instancing layer c) is researched but not productised"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0189
+epic: null
+blocked_by: []
+relates_to: [ISS-183]
+commits: [87bf1ea6]
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-159: Static merging (instancing layer c) is researched but not productised
 
 | Field | Value |

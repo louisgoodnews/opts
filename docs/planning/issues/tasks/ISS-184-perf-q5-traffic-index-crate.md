@@ -1,3 +1,21 @@
+---
+id: ISS-184
+type: task
+title: "Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0196
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-184: Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module
 
 | Field | Value |

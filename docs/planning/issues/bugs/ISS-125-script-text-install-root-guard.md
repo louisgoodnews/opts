@@ -1,3 +1,21 @@
+---
+id: ISS-125
+type: bug
+title: "Script-text path resolver ignores the install root"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f7646d92, fc02f7c3]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-125: Script-text path resolver ignores the install root
 
 | Field | Value |

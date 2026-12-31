@@ -1,3 +1,21 @@
+---
+id: ISS-005
+type: bug
+title: "Text X parser allocates from file-supplied counts"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: M-0018
+epic: null
+blocked_by: []
+relates_to: []
+commits: [0e7efdb5]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-005: Text X parser allocates from file-supplied counts
 
 | Field | Value |

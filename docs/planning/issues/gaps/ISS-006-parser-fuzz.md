@@ -1,3 +1,21 @@
+---
+id: ISS-006
+type: gap
+title: "No fuzz or property tests for untrusted OMSI parsers"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: M-0018
+epic: null
+blocked_by: []
+relates_to: []
+commits: [0e7efdb5, 7f5810ec, 94392045, 58a7a6f0]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-006: No fuzz or property tests for untrusted OMSI parsers
 
 | Field | Value |

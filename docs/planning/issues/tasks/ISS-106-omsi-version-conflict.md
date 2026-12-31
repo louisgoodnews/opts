@@ -1,3 +1,21 @@
+---
+id: ISS-106
+type: task
+title: "Settle the OMSI version scheme used by the hub"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [c0036e6f]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-106: Settle the OMSI version scheme used by the hub
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-065
+type: epic
+title: "Epic: split opts-bevy into smaller crates"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-061]
+commits: []
+labels: []
+created: 2026-11-25
+updated: 2026-12-25
+---
+
 # ISS-065: Epic: split opts-bevy into smaller crates
 
 | Field | Value |

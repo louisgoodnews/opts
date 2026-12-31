@@ -1,3 +1,21 @@
+---
+id: ISS-110
+type: task
+title: "Reader for `.rdy` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [109c448a, 640a5511]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-110: Reader for `.rdy` files
 
 | Field | Value |

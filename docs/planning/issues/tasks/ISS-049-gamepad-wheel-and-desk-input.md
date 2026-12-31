@@ -1,3 +1,21 @@
+---
+id: ISS-049
+type: task
+title: "Gamepad, wheel and driver's desk input"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0035
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-29
+---
+
 # ISS-049: Gamepad, wheel and driver's desk input
 
 | Field | Value |

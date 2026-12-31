@@ -1,3 +1,21 @@
+---
+id: ISS-233
+type: task
+title: "CLAUDE.md section 4: rewrite the gate rules for change-based gating"
+status: done
+resolution: completed
+priority: high
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-233: CLAUDE.md section 4: rewrite the gate rules for change-based gating
 
 | **Priority** | P1 |

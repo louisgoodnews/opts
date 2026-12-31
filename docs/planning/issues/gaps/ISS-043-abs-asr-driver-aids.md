@@ -1,3 +1,21 @@
+---
+id: ISS-043
+type: gap
+title: "ABS and ASR driver aids are not evidenced"
+status: backlog
+resolution: null
+priority: low
+severity: minor
+milestone: M-0165
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-27
+---
+
 # ISS-043: ABS and ASR driver aids are not evidenced
 
 | Field | Value |

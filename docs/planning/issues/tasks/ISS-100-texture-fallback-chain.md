@@ -1,3 +1,21 @@
+---
+id: ISS-100
+type: task
+title: "Settle the texture fallback chain against the spec and the code"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [dfc7c169]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-100: Settle the texture fallback chain against the spec and the code
 
 | Field | Value |

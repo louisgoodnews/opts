@@ -1,3 +1,21 @@
+---
+id: ISS-035
+type: gap
+title: "Duplicated code and unused pub items not measured"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0040
+epic: null
+blocked_by: []
+relates_to: []
+commits: [1e376e19]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-035: Duplicated code and unused pub items not measured
 
 | Field | Value |

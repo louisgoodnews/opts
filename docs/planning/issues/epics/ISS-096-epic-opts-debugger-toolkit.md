@@ -1,3 +1,21 @@
+---
+id: ISS-096
+type: epic
+title: "Epic: opts-debugger, a development toolkit crate"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [092d018b, 358b4bb0]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-096: Epic: opts-debugger, a development toolkit crate
 
 | Field | Value |

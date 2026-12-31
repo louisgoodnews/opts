@@ -1,3 +1,21 @@
+---
+id: ISS-147
+type: bug
+title: "The in-game vehicle menu has no background, and its buttons do not respond to clicks"
+status: done
+resolution: completed
+priority: high
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-154]
+commits: [ff2777dc]
+labels: []
+created: 2026-12-08
+updated: 2026-12-25
+---
+
 # ISS-147: The in-game vehicle menu has no background, and its buttons do not respond to clicks
 
 | Field | Value |

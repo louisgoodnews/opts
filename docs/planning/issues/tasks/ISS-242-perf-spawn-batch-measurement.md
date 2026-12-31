@@ -1,3 +1,21 @@
+---
+id: ISS-242
+type: task
+title: "measure the apply cost of tile spawns before any spawn batch"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0189
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-242: measure the apply cost of tile spawns before any spawn batch
 
 | Field | Value |

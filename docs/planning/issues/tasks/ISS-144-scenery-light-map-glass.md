@@ -1,3 +1,21 @@
+---
+id: ISS-144
+type: task
+title: "Scenery light maps on glass parts: check the exclusion"
+status: in-progress
+resolution: null
+priority: low
+severity: null
+milestone: M-0176
+epic: null
+blocked_by: []
+relates_to: []
+commits: [86701345]
+labels: []
+created: 2026-12-05
+updated: 2026-12-25
+---
+
 # ISS-144: Scenery light maps on glass parts: check the exclusion
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-237
+type: task
+title: "script VM dispatch bench for the tape decision"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-167]
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-237: script VM dispatch bench for the tape decision
 
 | Field | Value |

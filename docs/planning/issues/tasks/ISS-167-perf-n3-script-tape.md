@@ -1,3 +1,21 @@
+---
+id: ISS-167
+type: task
+title: "N3: compile vehicle scripts to a flat tape per vehicle class (research)"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0194
+epic: null
+blocked_by: []
+relates_to: [ISS-237, ISS-236]
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-167: N3: compile vehicle scripts to a flat tape per vehicle class (research)
 
 | Field | Value |

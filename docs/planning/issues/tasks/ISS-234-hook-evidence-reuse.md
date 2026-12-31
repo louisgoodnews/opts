@@ -1,3 +1,21 @@
+---
+id: ISS-234
+type: task
+title: "Gate: reuse hook evidence for clippy, rustdoc and format when the tree is unchanged"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [ce3bcc24]
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-234: Gate: reuse hook evidence for clippy, rustdoc and format when the tree is unchanged
 
 | **Priority** | P2 |

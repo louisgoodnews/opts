@@ -1,3 +1,21 @@
+---
+id: ISS-132
+type: task
+title: "Glass material extension and routing"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0175
+epic: null
+blocked_by: []
+relates_to: []
+commits: [d6640869]
+labels: []
+created: 2026-12-24
+updated: 2026-12-25
+---
+
 # ISS-132: Glass material extension and routing
 
 | Field | Value |

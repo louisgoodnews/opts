@@ -1,3 +1,21 @@
+---
+id: ISS-082
+type: gap
+title: "There is no Credits screen"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [c782b47b]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-082: There is no Credits screen
 
 | Field | Value |

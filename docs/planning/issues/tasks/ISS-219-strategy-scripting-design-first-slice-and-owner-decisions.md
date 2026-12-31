@@ -1,3 +1,21 @@
+---
+id: ISS-219
+type: task
+title: "Strategy: scripting design, first slice and owner decisions"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: [ISS-220, ISS-227]
+commits: [9bd0389d]
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-219: Strategy: scripting design, first slice and owner decisions
 
 | Field | Value |

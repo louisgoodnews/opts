@@ -1,3 +1,21 @@
+---
+id: ISS-137
+type: task
+title: "Pool the glass copies per base material"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0176
+epic: null
+blocked_by: []
+relates_to: []
+commits: [2f8a66cf]
+labels: []
+created: 2026-12-04
+updated: 2026-12-25
+---
+
 # ISS-137: Pool the glass copies per base material
 
 | Field | Value |

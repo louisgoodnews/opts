@@ -1,3 +1,21 @@
+---
+id: ISS-204
+type: task
+title: "Research: SDK packaging, agent context and safety"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0201
+epic: null
+blocked_by: []
+relates_to: [ISS-206]
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-204: Research: SDK packaging, agent context and safety
 
 | Field | Value |

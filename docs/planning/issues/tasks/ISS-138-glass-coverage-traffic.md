@@ -1,3 +1,21 @@
+---
+id: ISS-138
+type: task
+title: "Glass copies on traffic vehicles"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0176
+epic: null
+blocked_by: []
+relates_to: []
+commits: [0b3392b6]
+labels: []
+created: 2026-12-04
+updated: 2026-12-25
+---
+
 # ISS-138: Glass copies on traffic vehicles
 
 | Field | Value |

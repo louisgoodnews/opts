@@ -1,3 +1,21 @@
+---
+id: ISS-182
+type: task
+title: "Owner decision Q3: is `unsafe` allowed in one reviewed crate for memory mapping and SIMD?"
+status: done
+resolution: completed
+priority: critical
+severity: null
+milestone: M-0200
+epic: null
+blocked_by: []
+relates_to: []
+commits: [47721893, 4d6b5650]
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-182: Owner decision Q3: is `unsafe` allowed in one reviewed crate for memory mapping and SIMD?
 
 | Field | Value |

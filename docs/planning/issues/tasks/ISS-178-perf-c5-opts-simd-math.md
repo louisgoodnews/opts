@@ -1,3 +1,21 @@
+---
+id: ISS-178
+type: task
+title: "C5: new crate `opts-simd-math` (L1) for batched IDM and ground probes"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0200
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-178: C5: new crate `opts-simd-math` (L1) for batched IDM and ground probes
 
 | Field | Value |

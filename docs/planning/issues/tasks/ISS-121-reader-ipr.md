@@ -1,3 +1,21 @@
+---
+id: ISS-121
+type: task
+title: "Reader for `.ipr` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f38bc613]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-121: Reader for `.ipr` files
 
 | Field | Value |

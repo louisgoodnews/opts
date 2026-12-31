@@ -1,3 +1,21 @@
+---
+id: ISS-128
+type: story
+title: "Feature: AI buses on the mini map and the full-size map"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [caf982db, ca4f8e64, 846cea3f, 8f7c9ebf]
+labels: []
+created: 2026-11-30
+updated: 2026-12-30
+---
+
 # ISS-128: Feature: AI buses on the mini map and the full-size map
 
 | Field | Value |

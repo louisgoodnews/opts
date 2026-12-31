@@ -1,3 +1,21 @@
+---
+id: ISS-193
+type: bug
+title: "The transmap debug log labels `[matl_alpha]` mode 3 as \"blend\""
+status: done
+resolution: obsolete
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [d25eb25d]
+labels: []
+created: 2026-12-14
+updated: 2026-12-25
+---
+
 # ISS-193: The transmap debug log labels `[matl_alpha]` mode 3 as "blend"
 
 | Field | Value |

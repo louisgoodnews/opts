@@ -1,3 +1,21 @@
+---
+id: ISS-171
+type: task
+title: "N7: mirror image reprojection (render at low rate, reproject in between)"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: M-0187
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-171: N7: mirror image reprojection (render at low rate, reproject in between)
 
 | Field | Value |

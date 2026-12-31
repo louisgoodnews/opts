@@ -1,3 +1,21 @@
+---
+id: ISS-051
+type: task
+title: "Sharing and distribution of community content"
+status: backlog
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-27
+---
+
 # ISS-051: Sharing and distribution of community content
 
 | Field | Value |

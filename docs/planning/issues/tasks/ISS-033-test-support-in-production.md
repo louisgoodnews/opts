@@ -1,3 +1,21 @@
+---
+id: ISS-033
+type: task
+title: "Test support in the production library and dead-code allows"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0040
+epic: null
+blocked_by: []
+relates_to: []
+commits: [471ae479, 5e324f63]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-033: Test support in the production library and dead-code allows
 
 | Field | Value |

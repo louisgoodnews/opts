@@ -1,3 +1,21 @@
+---
+id: ISS-202
+type: task
+title: "Research: OPTS content formats an agent must know"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0201
+epic: null
+blocked_by: []
+relates_to: [ISS-206]
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-202: Research: OPTS content formats an agent must know
 
 | Field | Value |

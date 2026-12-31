@@ -1,3 +1,21 @@
+---
+id: ISS-186
+type: task
+title: "Owner decision Q7: measure the two other reference maps cold before any load-time decision?"
+status: backlog
+resolution: null
+priority: critical
+severity: null
+milestone: M-0188
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-186: Owner decision Q7: measure the two other reference maps cold before any load-time decision?
 
 | Field | Value |

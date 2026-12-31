@@ -1,3 +1,21 @@
+---
+id: ISS-071
+type: bug
+title: "One height service, normal stitching, water waves and the Rheinhausen floating object"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: M-0025
+epic: null
+blocked_by: []
+relates_to: []
+commits: [0c31321d, 1336008b, d5b24fbf]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-071: One height service, normal stitching, water waves and the Rheinhausen floating object
 
 | Field | Value |

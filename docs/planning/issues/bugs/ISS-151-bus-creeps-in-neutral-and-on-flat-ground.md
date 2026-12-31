@@ -1,3 +1,21 @@
+---
+id: ISS-151
+type: bug
+title: "The MAN SD200 creeps from rest in neutral and in drive with the pedal released"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [513485ee]
+labels: []
+created: 2026-12-08
+updated: 2026-12-25
+---
+
 # ISS-151: The MAN SD200 creeps from rest in neutral and in drive with the pedal released
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-052
+type: task
+title: "Vehicle component swaps (displays, on-board computer, ticket printer)"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0169
+epic: null
+blocked_by: []
+relates_to: [ISS-053]
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-29
+---
+
 # ISS-052: Vehicle component swaps (displays, on-board computer, ticket printer)
 
 | Field | Value |

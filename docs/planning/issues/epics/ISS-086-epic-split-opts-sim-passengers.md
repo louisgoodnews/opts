@@ -1,3 +1,21 @@
+---
+id: ISS-086
+type: epic
+title: "Epic: split opts-sim-passengers into smaller crates"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-066, ISS-094]
+commits: [ade3e2cb, 6780c232]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-086: Epic: split opts-sim-passengers into smaller crates
 
 | Field | Value |

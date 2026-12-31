@@ -1,3 +1,21 @@
+---
+id: ISS-047
+type: gap
+title: "Career and progression are promised but not planned"
+status: backlog
+resolution: null
+priority: high
+severity: major
+milestone: M-0167
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-11-22
+updated: 2026-12-27
+---
+
 # ISS-047: Career and progression are promised but not planned
 
 | Field | Value |

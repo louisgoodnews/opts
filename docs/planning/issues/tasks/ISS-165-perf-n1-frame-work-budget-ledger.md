@@ -1,3 +1,21 @@
+---
+id: ISS-165
+type: task
+title: "N1: frame work-budget ledger across systems"
+status: backlog
+resolution: null
+priority: critical
+severity: null
+milestone: M-0186
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-165: N1: frame work-budget ledger across systems
 
 | Field | Value |

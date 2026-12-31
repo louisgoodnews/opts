@@ -1,3 +1,21 @@
+---
+id: ISS-160
+type: task
+title: "Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2"
+status: in-progress
+resolution: null
+priority: critical
+severity: null
+milestone: M-0188
+epic: null
+blocked_by: []
+relates_to: []
+commits: [c2942f39, 95eaa2bd]
+labels: []
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-160: Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2
 
 | Field | Value |

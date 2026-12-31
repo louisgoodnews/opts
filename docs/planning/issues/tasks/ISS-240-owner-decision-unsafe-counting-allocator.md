@@ -1,3 +1,21 @@
+---
+id: ISS-240
+type: task
+title: "owner decision: how allocation counts are taken in benches and tests"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-241, ISS-162]
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-240: owner decision: how allocation counts are taken in benches and tests
 
 | Field | Value |

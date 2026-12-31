@@ -1,3 +1,21 @@
+---
+id: ISS-211
+type: story
+title: "Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log"
+status: backlog
+resolution: null
+priority: low
+severity: null
+milestone: M-0201
+epic: ISS-200
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-211: Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log
 
 | Field | Value |

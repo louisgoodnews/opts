@@ -1,3 +1,21 @@
+---
+id: ISS-012
+type: bug
+title: "Tunnel and spatial-zone detection never runs in play"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: M-0115
+epic: null
+blocked_by: []
+relates_to: []
+commits: [cd2ccceb, 4bcfe9e4]
+labels: []
+created: 2026-11-22
+updated: 2026-12-26
+---
+
 # ISS-012: Tunnel and spatial-zone detection never runs in play
 
 | Field | Value |

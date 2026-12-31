@@ -1,3 +1,21 @@
+---
+id: ISS-179
+type: task
+title: "C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: [deferred]
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-179: C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred
 
 | Field | Value |

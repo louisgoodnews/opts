@@ -1,3 +1,21 @@
+---
+id: ISS-135
+type: task
+title: "Visual check of glass with ambient occlusion"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0175
+epic: null
+blocked_by: []
+relates_to: []
+commits: [fc48e17f]
+labels: []
+created: 2026-12-04
+updated: 2026-12-25
+---
+
 # ISS-135: Visual check of glass with ambient occlusion
 
 | Field | Value |

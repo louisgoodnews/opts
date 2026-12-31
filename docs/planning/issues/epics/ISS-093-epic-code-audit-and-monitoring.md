@@ -1,3 +1,21 @@
+---
+id: ISS-093
+type: epic
+title: "Epic: code audit, size overruns and budget monitoring"
+status: done
+resolution: wont-do
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-083, ISS-034]
+commits: [7bc7e5c4]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-093: Epic: code audit, size overruns and budget monitoring
 
 | Field | Value |

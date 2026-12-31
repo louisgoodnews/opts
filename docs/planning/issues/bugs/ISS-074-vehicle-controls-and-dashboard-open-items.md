@@ -1,3 +1,21 @@
+---
+id: ISS-074
+type: bug
+title: "Vehicle controls, start procedures and dashboard displays: open items"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: M-0141
+epic: null
+blocked_by: []
+relates_to: []
+commits: [c3d6f406]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-074: Vehicle controls, start procedures and dashboard displays: open items
 
 | Field | Value |

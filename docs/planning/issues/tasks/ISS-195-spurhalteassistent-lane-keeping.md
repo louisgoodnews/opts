@@ -1,3 +1,21 @@
+---
+id: ISS-195
+type: task
+title: "Spurhalteassistent (lane-keeping assist)"
+status: in-progress
+resolution: null
+priority: low
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-21
+updated: 2026-12-30
+---
+
 # ISS-195: Spurhalteassistent (lane-keeping assist)
 
 | Field | Value |

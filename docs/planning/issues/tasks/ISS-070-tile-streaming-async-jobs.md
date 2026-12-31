@@ -1,3 +1,21 @@
+---
+id: ISS-070
+type: task
+title: "Tile streaming has no async chunk jobs and no opts-bevy module"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0024
+epic: null
+blocked_by: []
+relates_to: []
+commits: [6594cbb7]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-070: Tile streaming has no async chunk jobs and no opts-bevy module
 
 | Field | Value |

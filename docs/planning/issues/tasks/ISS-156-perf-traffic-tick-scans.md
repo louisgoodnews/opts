@@ -1,3 +1,21 @@
+---
+id: ISS-156
+type: task
+title: "Traffic tick: linear leader lookup, double `agents_by_lane` rebuild and lane scans for obstacles"
+status: done
+resolution: completed
+priority: critical
+severity: null
+milestone: M-0185
+epic: null
+blocked_by: []
+relates_to: []
+commits: [5cddc00a, 6fd93131, c24257e6, f3fbb22c, 816c4779]
+labels: []
+created: 2026-12-11
+updated: 2026-12-25
+---
+
 # ISS-156: Traffic tick: linear leader lookup, double `agents_by_lane` rebuild and lane scans for obstacles
 
 | Field | Value |

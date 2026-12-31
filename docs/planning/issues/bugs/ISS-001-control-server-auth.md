@@ -1,3 +1,21 @@
+---
+id: ISS-001
+type: bug
+title: "Control server accepts empty or weak tokens; `auth` is not throttled"
+status: done
+resolution: completed
+priority: critical
+severity: critical
+milestone: M-0043
+epic: null
+blocked_by: []
+relates_to: []
+commits: [0c6f1fbb]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-001: Control server accepts empty or weak tokens; `auth` is not throttled
 
 | Field | Value |

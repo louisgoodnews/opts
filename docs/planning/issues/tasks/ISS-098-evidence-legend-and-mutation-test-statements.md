@@ -1,3 +1,21 @@
+---
+id: ISS-098
+type: task
+title: "Reconcile the evidence legend and the \"no mutation tests\" statements"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [e9e30085]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-098: Reconcile the evidence legend and the "no mutation tests" statements
 
 | Field | Value |

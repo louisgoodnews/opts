@@ -1,3 +1,21 @@
+---
+id: ISS-102
+type: task
+title: "Trace the readers of .prt, .hole, .dsc and .mp3"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [e8cd905d]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-102: Trace the readers of .prt, .hole, .dsc and .mp3
 
 | Field | Value |

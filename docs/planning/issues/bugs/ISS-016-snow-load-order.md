@@ -1,3 +1,21 @@
+---
+id: ISS-016
+type: bug
+title: "Snow cover on scenery depends on texture load order"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: M-0121
+epic: null
+blocked_by: []
+relates_to: []
+commits: [6395d448]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-016: Snow cover on scenery depends on texture load order
 
 | Field | Value |

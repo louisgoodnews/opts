@@ -1,3 +1,21 @@
+---
+id: ISS-158
+type: task
+title: "Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau"
+status: in-progress
+resolution: null
+priority: critical
+severity: null
+milestone: M-0187
+epic: null
+blocked_by: []
+relates_to: []
+commits: [962e766f, 8e925e37]
+labels: []
+created: 2026-12-11
+updated: 2026-12-26
+---
+
 # ISS-158: Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau
 
 | Field | Value |

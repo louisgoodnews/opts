@@ -1,3 +1,21 @@
+---
+id: ISS-089
+type: epic
+title: "Epic: split opts-challenge into smaller crates"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0172
+epic: null
+blocked_by: []
+relates_to: [ISS-094]
+commits: [e34b4f9a, 6780c232]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-089: Epic: split opts-challenge into smaller crates
 
 | Field | Value |

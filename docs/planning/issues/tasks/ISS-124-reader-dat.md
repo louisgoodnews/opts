@@ -1,3 +1,21 @@
+---
+id: ISS-124
+type: task
+title: "Reader for `.dat` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [c6c46db0, fd7d27c9, ac59a4b5]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-124: Reader for `.dat` files
 
 | Field | Value |

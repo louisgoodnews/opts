@@ -1,3 +1,21 @@
+---
+id: ISS-146
+type: bug
+title: "The in-game Settings pane does not scroll"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [b1aa8c72, b2425a45, dd73c7b7]
+labels: []
+created: 2026-12-08
+updated: 2026-12-25
+---
+
 # ISS-146: The in-game Settings pane does not scroll
 
 | Field | Value |

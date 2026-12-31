@@ -1,3 +1,21 @@
+---
+id: ISS-114
+type: task
+title: "Reader for `.oop` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [d66abe69, 92bfb7df]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-114: Reader for `.oop` files
 
 | Field | Value |

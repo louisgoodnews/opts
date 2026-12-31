@@ -1,3 +1,21 @@
+---
+id: ISS-142
+type: task
+title: "Visual check: train windows from a platform, with and without AO"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: M-0176
+epic: null
+blocked_by: []
+relates_to: []
+commits: [efe570e2]
+labels: []
+created: 2026-12-05
+updated: 2026-12-25
+---
+
 # ISS-142: Visual check: train windows from a platform, with and without AO
 
 | Field | Value |

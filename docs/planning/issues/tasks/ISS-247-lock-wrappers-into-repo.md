@@ -1,3 +1,21 @@
+---
+id: ISS-247
+type: task
+title: "Build-lock wrappers live in the scratch folder"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-247: Build-lock wrappers live in the scratch folder
 
 | Field | Value |

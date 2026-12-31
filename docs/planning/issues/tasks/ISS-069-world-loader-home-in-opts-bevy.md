@@ -1,3 +1,21 @@
+---
+id: ISS-069
+type: task
+title: "The world loader is not in opts-bevy as M-0046 planned"
+status: done
+resolution: completed
+priority: low
+severity: minor
+milestone: M-0046
+epic: null
+blocked_by: []
+relates_to: []
+commits: [051ee6e0]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-069: The world loader is not in opts-bevy as M-0046 planned
 
 | Field | Value |

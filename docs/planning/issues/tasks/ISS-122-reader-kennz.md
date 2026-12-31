@@ -1,3 +1,21 @@
+---
+id: ISS-122
+type: task
+title: "Reader for `.kennz` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [1c143998, f375b4a8]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-122: Reader for `.kennz` files
 
 | Field | Value |

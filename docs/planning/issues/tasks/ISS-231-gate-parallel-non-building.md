@@ -1,3 +1,21 @@
+---
+id: ISS-231
+type: task
+title: "Gate: run the non-building modules beside the build chain"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [ce3bcc24]
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-231: Gate: run the non-building modules beside the build chain
 
 | **Priority** | P2 |

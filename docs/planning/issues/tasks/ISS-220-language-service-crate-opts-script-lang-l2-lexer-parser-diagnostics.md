@@ -1,3 +1,21 @@
+---
+id: ISS-220
+type: task
+title: "Language-service crate `opts-script-lang` (L2): lexer, parser, diagnostics"
+status: done
+resolution: completed
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: []
+relates_to: []
+commits: [f14ab98b]
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-220: Language-service crate `opts-script-lang` (L2): lexer, parser, diagnostics
 
 | Field | Value |

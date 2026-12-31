@@ -1,3 +1,21 @@
+---
+id: ISS-053
+type: task
+title: "Fare computation and stop-dependent prices"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: M-0170
+epic: null
+blocked_by: []
+relates_to: []
+commits: [bf4401a4]
+labels: []
+created: 2026-11-22
+updated: 2026-12-25
+---
+
 # ISS-053: Fare computation and stop-dependent prices
 
 | Field | Value |

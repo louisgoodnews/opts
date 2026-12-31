@@ -1,3 +1,21 @@
+---
+id: ISS-172
+type: task
+title: "N8: arc-length lookup tables for lane geometry (research)"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0195
+epic: null
+blocked_by: []
+relates_to: [ISS-238]
+commits: []
+labels: []
+created: 2026-12-11
+updated: 2026-12-27
+---
+
 # ISS-172: N8: arc-length lookup tables for lane geometry (research)
 
 | Field | Value |

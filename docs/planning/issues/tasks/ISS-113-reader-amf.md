@@ -1,3 +1,21 @@
+---
+id: ISS-113
+type: task
+title: "Reader for `.amf` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [a8088ec9, 92bfb7df]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-113: Reader for `.amf` files
 
 | Field | Value |

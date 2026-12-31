@@ -1,3 +1,21 @@
+---
+id: ISS-224
+type: task
+title: "Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0202
+epic: null
+blocked_by: [ISS-223]
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-25
+updated: 2026-12-25
+---
+
 # ISS-224: Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary
 
 | Field | Value |

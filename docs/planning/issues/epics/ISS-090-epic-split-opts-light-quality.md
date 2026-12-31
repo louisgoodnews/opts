@@ -1,3 +1,21 @@
+---
+id: ISS-090
+type: epic
+title: "Epic: split opts-light-quality into smaller crates"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-061]
+commits: [3bb848bf]
+labels: []
+created: 2026-11-26
+updated: 2026-12-25
+---
+
 # ISS-090: Epic: split opts-light-quality into smaller crates
 
 | Field | Value |

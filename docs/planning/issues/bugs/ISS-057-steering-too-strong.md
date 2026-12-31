@@ -1,3 +1,21 @@
+---
+id: ISS-057
+type: bug
+title: "Steering sensitivity is too strong"
+status: done
+resolution: completed
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [0891abfe]
+labels: []
+created: 2026-11-24
+updated: 2026-12-25
+---
+
 # ISS-057: Steering sensitivity is too strong
 
 | Field | Value |

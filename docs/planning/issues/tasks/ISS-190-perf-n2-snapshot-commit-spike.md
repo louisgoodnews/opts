@@ -1,3 +1,21 @@
+---
+id: ISS-190
+type: task
+title: "N2 research spike: snapshot-then-commit traffic phases"
+status: in-progress
+resolution: null
+priority: critical
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-166]
+commits: [f64ea7fd]
+labels: []
+created: 2026-12-13
+updated: 2026-12-25
+---
+
 # ISS-190: N2 research spike: snapshot-then-commit traffic phases
 
 | Field | Value |

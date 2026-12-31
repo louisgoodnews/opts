@@ -1,3 +1,21 @@
+---
+id: ISS-249
+type: bug
+title: "ISS-221 ticket still says not merged"
+status: backlog
+resolution: null
+priority: low
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-221]
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-249: ISS-221 ticket still says not merged
 
 | Field | Value |

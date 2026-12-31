@@ -1,3 +1,21 @@
+---
+id: ISS-126
+type: epic
+title: "Epic: decouple the five crates from Bevy through the opts-bevy facade"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-084, ISS-095]
+commits: [3305691d, 97bdc7a2]
+labels: []
+created: 2026-11-29
+updated: 2026-12-25
+---
+
 # ISS-126: Epic: decouple the five crates from Bevy through the opts-bevy facade
 
 | Field | Value |

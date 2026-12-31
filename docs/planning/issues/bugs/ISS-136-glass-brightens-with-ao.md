@@ -1,3 +1,21 @@
+---
+id: ISS-136
+type: bug
+title: "Window glass brightens and speckles with screen-space ambient occlusion on"
+status: in-progress
+resolution: null
+priority: high
+severity: major
+milestone: M-0175
+epic: null
+blocked_by: []
+relates_to: []
+commits: [a9a5f0f9]
+labels: []
+created: 2026-12-03
+updated: 2026-12-25
+---
+
 # ISS-136: Window glass brightens and speckles with screen-space ambient occlusion on
 
 | Field | Value |

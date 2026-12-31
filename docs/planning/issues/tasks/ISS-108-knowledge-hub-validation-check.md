@@ -1,3 +1,21 @@
+---
+id: ISS-108
+type: task
+title: "Build the knowledge hub validation check and make the counts re-runnable"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [8c606a58]
+labels: []
+created: 2026-11-27
+updated: 2026-12-25
+---
+
 # ISS-108: Build the knowledge hub validation check and make the counts re-runnable
 
 | Field | Value |

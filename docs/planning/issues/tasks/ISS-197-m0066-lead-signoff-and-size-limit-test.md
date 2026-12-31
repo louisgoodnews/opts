@@ -1,3 +1,21 @@
+---
+id: ISS-197
+type: task
+title: "Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066)"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [7aa1d6f8]
+labels: []
+created: 2026-12-21
+updated: 2026-12-25
+---
+
 # ISS-197: Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066)
 
 | Field | Value |

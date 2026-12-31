@@ -1,3 +1,21 @@
+---
+id: ISS-241
+type: task
+title: "allocation count and timing of the OMSI tile scanner"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: null
+epic: null
+blocked_by: [ISS-240]
+relates_to: [ISS-169]
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-241: allocation count and timing of the OMSI tile scanner
 
 | Field | Value |

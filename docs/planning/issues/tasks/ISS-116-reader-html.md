@@ -1,3 +1,21 @@
+---
+id: ISS-116
+type: task
+title: "Reader for `.html` files"
+status: in-progress
+resolution: null
+priority: low
+severity: minor
+milestone: null
+epic: null
+blocked_by: []
+relates_to: []
+commits: [bd5ffc6e, dfdb74e7]
+labels: []
+created: 2026-11-27
+updated: 2026-12-29
+---
+
 # ISS-116: Reader for `.html` files
 
 | Field | Value |

@@ -1,3 +1,21 @@
+---
+id: ISS-244
+type: bug
+title: "Gate summary says 0 skipped while tests were skipped"
+status: backlog
+resolution: null
+priority: high
+severity: null
+milestone: null
+epic: null
+blocked_by: []
+relates_to: [ISS-226]
+commits: []
+labels: []
+created: 2026-12-27
+updated: 2026-12-27
+---
+
 # ISS-244: Gate summary says 0 skipped while tests were skipped
 
 | Field | Value |
