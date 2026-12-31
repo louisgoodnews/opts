@@ -58,6 +58,7 @@ members = [
     "crates/opts-core",
     "crates/opts-terrain-core",
     "crates/opts-debounce",
+    "crates/opts-gltf-rules",
     "crates/opts-debugging",
     "crates/opts-edit",
     "crates/opts-exhaust",
@@ -207,6 +208,7 @@ opts-main-camera = { path = "crates/opts-main-camera" }
 opts-core = { path = "crates/opts-core" }
 opts-terrain-core = { path = "crates/opts-terrain-core" }
 opts-debounce = { path = "crates/opts-debounce" }
+opts-gltf-rules = { path = "crates/opts-gltf-rules" }
 opts-debugging = { path = "crates/opts-debugging" }
 opts-game = { path = "crates/opts-game" }
 opts-hardware = { path = "crates/opts-hardware" }

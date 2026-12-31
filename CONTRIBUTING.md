@@ -52,6 +52,7 @@ OPTS is organized as a Cargo workspace. Please ensure your contributions go into
 | `opts-logging` | L0 | Structured logging, non-blocking writers, subsystem routing, panic hook. | Zero internal OPTS dependencies |
 | `opts-types` | L1 | Shared geometry, tile-grid and install-relative path rules used by both the legacy readers and the native model. No file formats. | `glam`, `tracing` |
 | `opts-l10n` | L1 | Localisation without the engine: Fluent-subset parser, language packs, checks. | `serde_json`, `directories` |
+| `opts-gltf-rules` | L1 | OPTS glTF importer rules (ISS-213): pure checks of a Blender-exported `.glb` (bounds, pivot, footprint, counts, budgets). No Bevy, no file access. | `serde_json`, `thiserror` |
 | `opts-omsi` | L1 | **Leaf adapter**: the legacy OMSI readers and the OMSI-shaped data they fill. Zero Bevy, zero file I/O. | `glam`, `opts-wav`, the `opts-omsi-*` reader crates |
 | `opts-model` | L1 | The native content model and its TOML form. Knows nothing of OMSI. | `opts-types`, `serde`, `toml`, `thiserror` |
 | `opts-edit` | L2 | The editor's document layer: native tile documents, moves with undo, the native load and the atomic save (`io` is the only module with file access). No Bevy. | `opts-model`, `thiserror` (dev: `opts-importer`, `sha2`, `tempfile`) |

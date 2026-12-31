@@ -1,0 +1,19 @@
+[package]
+name = "opts-gltf-rules"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "OPTS glTF importer rules: pure checks of a Blender-exported .glb (units, pivot, counts, budgets)."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
