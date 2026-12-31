@@ -50,6 +50,23 @@ fn moved_by_an_action(key: KeyCode, scope: vehicle_keys::Scope) -> bool {
     })
 }
 
+/// Reserved keys that one kind of vehicle does not read, so a layout of the other kind may bind
+/// them: a tram has no gear selector (the gears of a bus, `vehicle_sim` skips them for rail
+/// vehicles), and F3 is the tram's cab switch only. Keys that both kinds read (W, S, the arrows,
+/// Escape) stay refused in both layouts.
+const FREE_IN_TRAM: [KeyCode; 3] = [KeyCode::KeyD, KeyCode::KeyN, KeyCode::KeyR];
+const FREE_IN_BUS: [KeyCode; 1] = [KeyCode::F3];
+
+/// Whether `chord` is a key OPTS reads for `scope` and so cannot be bound there.
+fn reserved_in(chord: KeyChord, scope: vehicle_keys::Scope) -> bool {
+    let free = match scope {
+        vehicle_keys::Scope::Tram => FREE_IN_TRAM.contains(&chord.key),
+        vehicle_keys::Scope::Bus => FREE_IN_BUS.contains(&chord.key),
+        vehicle_keys::Scope::Both => false,
+    };
+    chord.is_reserved() && !free && !moved_by_an_action(chord.key, scope)
+}
+
 /// Why `chord` cannot be the key of `setting`: a key OPTS keeps for itself, or another action's
 /// key (vehicle or built-in).
 #[must_use]
@@ -60,7 +77,7 @@ pub fn conflict(
     chord: KeyChord,
 ) -> Option<String> {
     let scope = scope_of(setting);
-    if chord.is_reserved() && !moved_by_an_action(chord.key, scope) {
+    if reserved_in(chord, scope) {
         return Some(format!(
             "{} is used by driving, the cameras or the overlays and cannot be bound (Ctrl+ combinations can)",
             chord.to_text().unwrap_or_default()
