@@ -623,6 +623,7 @@ Note: **🎓 Tutorials & Examples**
 *Goal: let an AI agent create OPTS content (scenery objects, vehicles, interiors) in Blender, with the project documentation as its SDK and the local CI as the check. Status: proposed 2026-12-25; research and strategy written, implementation not started.*
 
 - [ ] **🧰 Blender agent toolkit: research and strategy** — [M-0201](phase-21/M-0201.md) — 📝 proposed 2026-12-25 ([ISS-200](../../planning/issues/epics/ISS-200-blender-agent-toolkit-epic.md)); reports in [docs/dev/research/blender-toolkit/](../../dev/research/blender-toolkit)
+- [ ] **🚌 Vehicles and complex objects from pictures** — [M-0210](phase-21/M-0210.md) — 📝 proposed 2026-12-31: an agent rebuilds real vehicles from pictures and a modular system of parts; planning only
 
 ## 🧩 Phase 22: OPTS scripting language and built-in editor
 *Goal: an OPTS scripting language, easy to learn and use, for scripts on vehicles, people and objects and for extending the core application, with a built-in IDE-like editor. Status: proposed 2026-12-25; research and strategy written, implementation not started.*

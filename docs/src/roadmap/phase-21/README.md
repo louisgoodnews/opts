@@ -15,3 +15,4 @@
 | Milestone | Title | Priority | Issues | Request group |
 | :--- | :--- | :--- | :--- | :--- |
 | [M-0201](M-0201.md) | Blender agent toolkit: research and strategy | 🟡 Medium | ISS-200 to ISS-206 | (blender) |
+| [M-0210](M-0210.md) | Vehicles and complex objects from pictures: research and strategy | 🟢 Low | ISS-264 to ISS-272 | (blender) |

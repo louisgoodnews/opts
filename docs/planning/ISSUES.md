@@ -2,9 +2,9 @@
 
 # Issues
 
-240 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+249 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (55)
+## Backlog (64)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -61,6 +61,15 @@
 - [ISS-212](issues/stories/ISS-212-sdk-primer-topic-index-and-size-guard.md) SDK primer, topic index and size guard · story · low · M-0201
 - [ISS-213](issues/stories/ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) · story · low · M-0201
 - [ISS-214](issues/stories/ISS-214-module-29-blender-export-extra-re-export-and-compare.md) Module `29-blender-export` (extra): re-export and compare · story · low · M-0201
+- [ISS-264](issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md) Epic: vehicles and complex objects from pictures · epic · low · M-0210
+- [ISS-265](issues/epics/ISS-265-references-and-facts-for-a-rebuild.md) Epic: references and facts for a rebuild · epic · low · M-0210
+- [ISS-266](issues/epics/ISS-266-a-modular-system-of-vehicle-parts.md) Epic: a modular system of vehicle parts · epic · low · M-0210
+- [ISS-267](issues/epics/ISS-267-the-rebuild-loop-from-pictures.md) Epic: the rebuild loop from pictures · epic · low · M-0210
+- [ISS-268](issues/epics/ISS-268-from-a-rebuilt-shape-to-a-vehicle-for-the-game.md) Epic: from a rebuilt shape to a vehicle for the game · epic · low · M-0210
+- [ISS-269](issues/epics/ISS-269-scripting-rebuilt-objects-with-anima.md) Epic: scripting rebuilt objects with Anima · epic · low · M-0210
+- [ISS-270](issues/tasks/ISS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) Research: findings of the earlier project and the state of the art · task · low · M-0210
+- [ISS-271](issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md) Research: rights on pictures, designs and names · task · low · M-0210
+- [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by ISS-270, ISS-271
 
 ## Ready (0)
 
