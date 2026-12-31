@@ -66,13 +66,12 @@
 
 _None._
 
-## In Progress (100)
+## In Progress (99)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
 - [ISS-160](issues/tasks/ISS-160-perf-tile-coordinator-quadratic.md) Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2 · task · critical · M-0188
 - [ISS-180](issues/tasks/ISS-180-perf-q1-mirror-ladder.md) Owner decision Q1: approve a mirror-refresh change on the ladder? · task · critical · M-0187
-- [ISS-190](issues/tasks/ISS-190-perf-n2-snapshot-commit-spike.md) N2 research spike: snapshot-then-commit traffic phases · task · critical
 - [ISS-012](issues/bugs/ISS-012-tunnel-zones-empty-splines.md) Tunnel and spatial-zone detection never runs in play · bug · high · M-0115
 - [ISS-036](issues/bugs/ISS-036-free-drive-boarding.md) Free drive boards no passenger · bug · high · M-0152
 - [ISS-060](issues/bugs/ISS-060-falkensee-barriers-orientation.md) Barriers at Falkensee Bahnhof are turned wrongly · bug · high
@@ -173,7 +172,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (75)
+## Closed (76)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -181,6 +180,7 @@ _None._
 - [ISS-166](issues/tasks/ISS-166-perf-n2-snapshot-commit-traffic.md) N2: snapshot-then-commit traffic phases, bit-identical across worker counts · task · critical · obsolete
 - [ISS-182](issues/tasks/ISS-182-perf-q3-unsafe-policy.md) Owner decision Q3: is `unsafe` allowed in one reviewed crate for memory mapping and SIMD? · task · critical · M-0200 · completed
 - [ISS-188](issues/tasks/ISS-188-perf-q9-determinism-page.md) Owner decision Q9: write `determinism-replays.md` before N2 and C5? · task · critical · M-0184 · completed
+- [ISS-190](issues/tasks/ISS-190-perf-n2-snapshot-commit-spike.md) N2 research spike: snapshot-then-commit traffic phases · task · critical · completed
 - [ISS-002](issues/bugs/ISS-002-control-loopback-token.md) Control server on loopback needs no token · bug · high · M-0043 · completed
 - [ISS-003](issues/bugs/ISS-003-control-read-timeout-cap.md) No read timeout or connection cap on the control server · bug · high · M-0043 · completed
 - [ISS-005](issues/bugs/ISS-005-text-x-counts.md) Text X parser allocates from file-supplied counts · bug · high · M-0018 · completed

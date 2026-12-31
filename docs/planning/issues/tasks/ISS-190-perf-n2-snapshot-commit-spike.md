@@ -2,8 +2,8 @@
 id: ISS-190
 type: task
 title: "N2 research spike: snapshot-then-commit traffic phases"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: critical
 severity: null
 milestone: null
@@ -13,7 +13,7 @@ relates_to: [ISS-166]
 commits: [f64ea7fd]
 labels: []
 created: 2026-12-13
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # ISS-190: N2 research spike: snapshot-then-commit traffic phases
@@ -22,7 +22,7 @@ updated: 2026-12-25
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | none yet: research spike, moved out of [M-0185](../../../src/roadmap/phase-20/M-0185.md) when M-0185 closed (2026-12-13) |
-| **Status** | in progress: spike done, owner decision open; research spike 2026-12-13, `f64ea7fd`: recommendation no-go for N2 as specified (proposed, the owner decides); findings in [iss190-n2-spike-findings.md](../../../dev/audits/iss190-n2-spike-findings.md). Hash criterion not tested (needs N2 code). |
+| **Status** | done: findings note `f64ea7fd` ([iss190-n2-spike-findings.md](../../../dev/audits/iss190-n2-spike-findings.md)) gives the breakdown and recommends no-go for N2 as specified; the owner confirmed the no-go on 2026-12-31. The hash criterion stays untested (it needs N2 code, which is not written). |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §5 N2 |
 | **Supersedes** | [ISS-166](ISS-166-perf-n2-snapshot-commit-traffic.md), kept for history |
 
