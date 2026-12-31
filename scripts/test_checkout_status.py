@@ -106,6 +106,7 @@ class CheckoutStatusTests(unittest.TestCase):
         co = self.status()["opts-wt-dirty"]
         self.assertTrue(co.dirty)
         self.assertEqual((co.behind, co.ahead), (0, 0))
+        self.assertFalse(co.merged)  # removing it would lose the change
 
     def test_branch_contained_in_master_is_a_removal_candidate(self):
         self.add_worktree("done", "agent/done")

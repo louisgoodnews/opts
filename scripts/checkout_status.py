@@ -43,8 +43,8 @@ class Checkout:
 
     @property
     def merged(self) -> bool:
-        """True when HEAD is contained in origin/master and this is not the main checkout (removal candidate)."""
-        return self.state == "ok" and not self.is_main and self.ahead == 0
+        """A removal candidate: a clean worktree whose HEAD is contained in origin/master."""
+        return self.state == "ok" and not self.is_main and not self.dirty and self.ahead == 0
 
 
 def git(cwd: Path, *args: str) -> str:

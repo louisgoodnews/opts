@@ -87,7 +87,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 79 | [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) | CSR collision grid bench against the HashMap grid | task | medium | - | backlog | M-0196 | - |
 | 80 | [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | backlog | - | ISS-240 |
 | 81 | [ISS-247](issues/tasks/ISS-247-lock-wrappers-into-repo.md) | Build-lock wrappers live in the scratch folder | task | medium | - | in-progress | M-0052 | - |
-| 82 | [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) | Main checkout falls behind after worktree pushes | bug | medium | - | backlog | - | - |
+| 82 | [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) | Main checkout falls behind after worktree pushes | bug | medium | - | in-progress | M-0052 | - |
 | 83 | [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) | Board and issue statuses drift again after the 2026-12-27 merges | task | medium | - | backlog | - | - |
 | 84 | [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
 | 85 | [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
