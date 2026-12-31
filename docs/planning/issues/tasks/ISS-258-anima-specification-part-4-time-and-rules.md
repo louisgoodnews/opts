@@ -2,13 +2,13 @@
 id: ISS-258
 type: task
 title: "Anima specification, part 4: time and rules"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 severity: null
 milestone: M-0208
 epic: ISS-252
-blocked_by: [ISS-255]
+blocked_by: []
 relates_to: [ISS-253]
 commits: []
 labels: [docs]
@@ -20,7 +20,7 @@ updated: 2026-12-31
 
 ## Description
 
-Write part 4 of the [language specification](../../../src/anima/README.md): results in full, `sequence`, handshakes,
+Write [part 4](../../../src/anima/04-time-and-rules.md) of the language specification (waiting and `Async` are drafted): results in full, `sequence`, handshakes,
 state machines, `rules`, `speech` and connections (ADR-0061, sections 7 and 9).
 
 ## Done when

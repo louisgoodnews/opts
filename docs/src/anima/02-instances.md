@@ -116,7 +116,7 @@ struct Musterbus_18 {
     /// Destination display.
     option display: DisplayKind = Led
 
-    roof_unit: optional<ClimateUnit> = none
+    roof_unit: Optional<ClimateUnit> = none
 }
 ```
 
@@ -139,7 +139,7 @@ struct Musterbus_18 {
 A `module` turns options into equipment.
 
 ```text
-module RoofClimate of "1520" {
+module RoofClimate of Musterbus_18 {
     switch roof_climate {
         true  => install roof_unit = new RoofClimateUnit { cooling: 32 kW } at roof_front
         false => omit roof_unit
@@ -150,16 +150,16 @@ module RoofClimate of "1520" {
 | Command | Effect |
 | :--- | :--- |
 | `install path = new ... at place` | puts a part into the slot; `at` may be left out if the slot has a place |
-| `omit path` | the part is not loaded: no weight, no power, no sound. The slot must be `optional` (`A230`) |
+| `omit path` | the part is not loaded: no weight, no power, no sound. The slot must be `Optional` (`A230`) |
 | `hide path` | the part is there and works, but is not drawn |
 | `path: value` | sets a value, as in an instance |
 
-- `of` names an instance or a fleet.
+- `of` names a type, a fleet or an instance. The module of a type also works for cars without a name, such as those of the AI traffic. If a fleet or an instance has a module of the same name, that one **replaces** the more general one.
 - Inside are only these commands, `if`, `switch` and `for`. A module reads options and definitions, never state (`A231`), because it runs before the thing exists.
 - A module must treat every case of an option (`A152` of part 1).
 - Two modules must not change the same path in the same case (`A201`). The compiler checks every combination of the options that both use; above 1,024 combinations the check happens while loading.
 - What a module installs, the instance can still adjust: the instance is the later layer. If the options leave the part out, its adjustments rest and are not an error.
-- Two modules of the same thing must not have the same name (`A232`).
+- Two modules of the same thing must not have the same name (`A232`). `module RoofClimate of "1520" { ... }` is allowed beside the one above, because it belongs to another layer.
 
 ## 2.7 Places
 
@@ -260,8 +260,7 @@ impl       += "impl" "mut"? path "for" thing ("." way)? "{" ... "}"
 
 | # | Question | Tendency |
 | :--- | :--- | :--- |
-| O1 | ADR-0061 lets a module belong to an instance or a fleet, not to a type. Should a type be possible too? Without it, the options of a type have no effect on cars that have no name | allow it; the module of the instance then replaces the one of the type with the same name |
-| O2 | May a repaint also carry sounds or a destination display font? | textures and options only; a font is an option |
-| O3 | Is once in the world right for a named car, also in a timetable that needs it twice at the same time? | yes; the timetable is wrong then, and the message says so |
-| O4 | Which further wraps are needed? | wait for the first real vehicle |
-| O5 | How does a car with a new version of its struct continue from an old save? | part 3 |
+| O1 | May a repaint also carry sounds or a destination display font? | textures and options only; a font is an option |
+| O2 | Is once in the world right for a named car, also in a timetable that needs it twice at the same time? | yes; the timetable is wrong then, and the message says so |
+| O3 | Which further wraps are needed? | wait for the first real vehicle |
+| O4 | How does a car with a new version of its struct continue from an old save? | part 3 |

@@ -11,7 +11,7 @@ Part 1 of the [language specification](README.md). Draft, edition `2027`.
 - `use transit.doors.SwingDoor` makes one name available. There is no form that imports everything.
 - Everything in a module is visible to the pack. `public` makes it visible to other packs.
 - Comments start with `//` and end with the line. `///` documents the element below it and is shown by the editor.
-- A statement ends with the line. A line goes on inside open `(` and `[`, and when the next line starts with `|>`. An `else` may follow `}` on the same or the next line. There are no semicolons.
+- A statement ends with the line. A line goes on inside open `(` and `[`, and when the next line starts with a `.`. An `else` may follow `}` on the same or the next line. There are no semicolons.
 
 | Kind of name | Form | Example |
 | :--- | :--- | :--- |
@@ -31,26 +31,48 @@ They cannot name anything (`A102`), with one exception: they may be the outer na
 | :--- | :--- | :--- |
 | `bool` | true or false | `true` |
 | `int` | whole numbers, 64 bit | `42`, `1_000` |
-| `number` | decimal numbers without a unit, 64 bit floating point | `0.75`, `30 %` (is `0.3`) |
+| `float` | decimal numbers without a unit, 64 bit | `0.75`, `30 %` (is `0.3`) |
 | a unit, such as `kg` | a measured value | `17000 kg` |
-| `money(EUR)` | an exact amount, counted in the smallest coin | `2.90 EUR` |
+| `Money(EUR)` | an exact amount, counted in the smallest coin | `2.90 EUR` |
 | `text` | Unicode text; `{}` inserts a value | `"door {name} is open"` |
-| `list<T>` | any number of values of one type | `[1, 2, 3]` |
-| `optional<T>` | a value, or `none` | `none` |
+| `Bool`, `Int`, `Float`, `Text` | like the small ones, or `none` | `none`, `0.75` |
+| `Number` | an `int`, a `float` or `none` | `none`, `3`, `0.75` |
+| `List<T>` | any number of values of one type | `[1, 2, 3]` |
+| `Optional<T>` | a value, or `none` | `none` |
 | an `enum` | one of the named cases | `DoorState.Closed` |
 | a `struct` | a thing or a plain value with fields (section 1.11) | `new Leaf {}` |
 | a `trait` | any thing with this ability | |
 
+**Primitive or wrapped.** The primitive types `bool`, `int`, `float`, `text` and all units always have a value. They are never `none`, so nobody has to check. The types with a capital may be empty and serve as placeholders:
+
+- `Float` is the short name of `Optional<float>`; the same holds for `Bool`, `Int` and `Text`. For units and things the long form is used, `Optional<bar>` and `Optional<Door>`, because `mW` and `MW` already mean two different things and a `Door` must not be empty without notice.
+- A `float` can be stored in a `Float`. The other way needs a decision for the empty case (`A115`): `reading else 0.0`.
+- `Number` keeps its kind while running: `n.is_int()`, `n.is_float()`, `n.to_float() else 0.0`. It cannot be used in calculations directly (`A116`). It costs a check at each use, so `float` is better for whatever is calculated in every tick.
+
 - Whole numbers that leave their range, and a division by zero, are runtime faults. They stop the call and are reported; they never wrap around silently.
-- A `number` is never infinite or "not a number". A calculation that would give one is a runtime fault as well.
+- A `float` is never infinite or "not a number". A calculation that would give one is a runtime fault as well.
 - **Decimal numbers give the same result on every machine:** IEEE 754 binary64, rounded to the nearest even value, never fused or reordered by the compiler. `std` has its own `sin`, `sqrt` and so on, and does not use those of the system.
 - **Money** allows `+`, `-`, comparison, and `*` with an `int`, all within one currency (`A113`). Everything else must say how it rounds: `round_money(price * 0.8, to: 0.05 EUR)`. An amount finer than the smallest coin is an error (`A114`).
 - In text, `\n`, `\"`, `\\` and `\{` are the escapes. `{speed:1}` writes one decimal place; without it, the shortest form that reads back as the same number is used.
-- `==` compares `bool`, `int`, `text`, `money`, `enum`, `optional` and `list`, as long as no `number` or measured value is inside. For `number` and measured values it is an error (`A110`), because rounding makes the answer worthless. Use `<`, `>` or `near(a, other: b, margin: 0.01 m)`.
 
-**Ranges.** A type can be limited: `position: 0..1`, `speed_limit: 5 km/h..100 km/h`. Both ends belong to the range. A range without a unit is a `number`; `int(0..9)` limits whole numbers. A constant outside is an error (`A111`). A calculated value outside is held at the nearest end, and the editor reports it once per run. An expression always has the type without the range; the range is applied when a value is stored or passed.
+**Comparing.** Comparisons are methods, and their answer is a `bool`. They cannot fail, because the compiler has checked the types before.
 
-**No implicit conversion.** `int` and `number` do not mix (`A112`): `number(count) * 0.5`. The one exception is a whole number written directly in the source, which may stand for a `number`: `2 * width`.
+| Method | True when |
+| :--- | :--- |
+| `a.equals(b)`, `a.equals_any(b, c)` | the values are equal; equal to at least one |
+| `a.near(b, margin: 0.01 m)` | the distance is at most the margin |
+| `a.greater(b)`, `a.less(b)`, `a.at_least(b)`, `a.at_most(b)` | as the name says; `>`, `<`, `>=` and `<=` are the short forms |
+| `a.greater_all(b, c)`, `a.greater_any(b, c)` | greater than all of them; than at least one. The same for `less`, `at_least` and `at_most` |
+| `a.between(b, c)` | within both ends, ends included; `a in b..c` is the short form |
+| `a.is_none()`, `a.has_value()` | the placeholder is empty; is filled |
+
+- There is no `==` and no `!=` (`A117`). Write `equals` and `not a.equals(b)`.
+- `equals` does not exist for `float`, measured values, and anything that contains them (`A110`), because rounding makes the answer worthless. Use `near`.
+- A placeholder must be filled before it can be compared by size (`A115`): `(reading else 0.0) > 5`.
+
+**Ranges.** A type can be limited: `position: 0..1`, `speed_limit: 5 km/h..100 km/h`. Both ends belong to the range. A range without a unit is a `float`; `int(0..9)` limits whole numbers. A constant outside is an error (`A111`). A calculated value outside is held at the nearest end, and the editor reports it once per run. An expression always has the type without the range; the range is applied when a value is stored or passed.
+
+**No implicit conversion.** `int` and `float` do not mix (`A112`): `float(count) * 0.5`. The one exception is a whole number written directly in the source, which may stand for a `float`: `2 * width`.
 
 ## 1.3 Units
 
@@ -88,7 +110,7 @@ open_time: s = 2.1          // error A121: a unit is missing
 - **Angle is a quantity of its own.** This keeps `Nm` apart from `J`, and `Hz` apart from `rad/s`: torque times rotation is a power, `1 / 2 s` is a frequency. Where an angle disappears, a function says so: `rolling_speed(rotation, radius: 0.48 m)`, `torque(force, lever: 0.3 m)`.
 - **`dB`** adds to `dB` only. `gain(-6 dB)` gives the factor for the amplitude, about `0.501`.
 - **Stored** is always the first unit of this list: m, s, kg, m/s, m/s2, rad, rad/s, N, Nm, Pa, W, J, V, A, As, degC, K, m3, m3/s, Hz, dB.
-- `number(length, unit: m)` gives the plain number in the named unit.
+- `float(length, unit: m)` gives the plain number in the named unit.
 
 ## 1.4 Written and inferred types
 
@@ -101,14 +123,15 @@ fn braking_distance(speed: m/s, deceleration: m/s2) -> m {
 }
 ```
 
-- The compiler looks at the first value only, never at later uses. When that is not enough, as in `let found = []`, the type must be written (`A131`): `let found: list<Door> = []`.
+- The compiler looks at the first value only, never at later uses. When that is not enough, as in `let found = []`, the type must be written (`A131`): `let found: List<Door> = []`.
 - `types: explicit` in the pack file requires types for local variables too (`A132`).
-- `let` never changes. `let mut` may get another value, but not another type (`A133`).
+- A `let` never changes. A variable that changes says so in its type, and the type must then be written: `let speed: mut float = 0.0`. It may get another value, but not another type (`A133`).
+- **Reserving a variable** works in two ways: with a placeholder, `let reading: mut Float = none`, or without a value, `let pressure: bar`. In the second case the compiler checks that every path sets it exactly once before it is read (`A134`).
 
 ## 1.5 Functions
 
 ```text
-fn nearest(doors: list<Door>, place: Point) -> optional<ref<Door>> { ... }
+fn nearest(doors: List<Door>, place: Point) -> Optional<Ref<Door>> { ... }
 ```
 
 - The return type stands behind `->`. Without it, the function returns nothing.
@@ -119,7 +142,16 @@ fn nearest(doors: list<Door>, place: Point) -> optional<ref<Door>> { ... }
 - A parameter may have a constant as its default: `chime: bool = true`.
 - Two functions of one name in the same place are an error (`A141`). There is no overloading.
 - In the `tick` phase, functions must not call themselves, directly or through others (`A142`). Where the compiler cannot see it, because a trait stands in between, the instruction budget ends the call.
-- `a |> f(place: b)` means `f(a, place: b)`: the left value becomes the first argument.
+- **A function without brackets is a value.** `waiting` names the function, `waiting(x)` calls it.
+- **`pipe`** hands a value to a function as its first argument. It exists on everything, and the result can be piped again:
+
+```text
+let next = passengers.pipe(waiting).pipe(nearest, place: door_2)
+let names = passengers.pipe_each(name_of)
+```
+
+`x.pipe(f, place: b)` means `f(x, place: b)`. `pipe` hands over the whole value, also when it is a list; `pipe_each` calls the function for each element and gives a list. If a step can fail, the chain ends there, and the error is dealt with once, at its end.
+
 - A function that takes several ticks is a `sequence` (part 4).
 
 **Operators**, from strong to weak. Operators of the same line are read from left to right.
@@ -131,12 +163,11 @@ fn nearest(doors: list<Door>, place: Point) -> optional<ref<Door>> { ... }
 | 3 | `*` `/` |
 | 4 | `+` `-` |
 | 5 | `..` |
-| 6 | `<` `<=` `>` `>=` `==` `!=` `is` `in` |
+| 6 | `<` `<=` `>` `>=` `is` `in` |
 | 7 | `not` |
 | 8 | `and` |
 | 9 | `or` |
-| 10 | `\|>` |
-| 11 | `else` |
+| 10 | `else` |
 
 `else` as an operator gives a replacement for an error or for `none`. It ends a `let`, an assignment, a `return` or an argument; anywhere else it needs parentheses (`A146`): `if (tank.read() else 0 bar) < 5 bar { ... }`.
 
@@ -165,7 +196,7 @@ while tank.pressure < 8 bar { compressor.step() }
 - As a value, `if` needs an `else`, and both sides the same type (`A151`).
 - `switch` must cover every case (`A152`). `else` covers the rest. For an `enum` of the own pack, `else` gives a hint, because it hides cases that are added later.
 - `for i in 1..3` counts 1, 2, 3. A range with two `int` ends consists of `int` here. A range that runs backwards has no elements.
-- Positions in a list begin at 1. `list[i]` gives an `optional`.
+- Positions in a list begin at 1. `doors[i]` gives an `Optional`.
 - `for` runs over the list as it was at the start. Changes inside the loop do not disturb it.
 - `break` and `continue` do not exist. A search ends with `return` from a function.
 
@@ -174,13 +205,13 @@ while tank.pressure < 8 bar { compressor.step() }
 ```text
 enum DoorPhase {
     Closed
-    Moving(speed: number)
+    Moving(speed: float)
     Open
     Blocked(by: text)
 }
 ```
 
-The full name of a case is `DoorPhase.Closed`. Where the type is known, `Closed` is enough. Values in a pattern stand in the order of the declaration. Cases may carry values, which `switch` takes out. A branch that does not need them leaves them out, as `Blocked` does in section 1.6. `optional<T>` is such an `enum` with the cases `some(value)` and `none`; these two are written small because they belong to the language.
+The full name of a case is `DoorPhase.Closed`. Where the type is known, `Closed` is enough. Values in a pattern stand in the order of the declaration. Cases may carry values, which `switch` takes out. A branch that does not need them leaves them out, as `Blocked` does in section 1.6. `Optional<T>` is such an `enum` with the cases `some(value)` and `none`; these two are written small because they belong to the language.
 
 An **error** is declared in the same way as a struct: `error DoorBlocked { by: text }`. Only errors can stand behind `fail` and `fails` (`A154`).
 
@@ -208,7 +239,7 @@ struct SwingDoor {
 - A struct has **getters only**. It contains no functions (`A160`).
 - State must have a start value (`A161`).
 - A field without a usual value must be given by `new` (`A162`). A usual value may use constants and the fields above it. An unknown field is an error with the nearest known name as a suggestion (`A163`).
-- A struct must not contain itself, not even through other structs (`A164`). Use an `optional` part.
+- A struct must not contain itself, not even through other structs (`A164`). Use an `Optional` part.
 - There is no inheritance.
 
 ## 1.9 `trait`
@@ -289,18 +320,19 @@ impl mut SwingDoor {
 }
 ```
 
-The two uses of `mut` side by side:
+The uses of `mut` side by side:
 
 | Written | Allows | Needs |
 | :--- | :--- | :--- |
 | `mut fn`, `sequence` in an `impl mut` | changing **state** | nothing: works on every instance, also on an unchangeable AI bus |
-| `new mut`, `mut T` | changing the **definition** | the instance must have been created that way |
+| `new mut`, `mut T` of a thing | changing the **definition** | the instance must have been created that way |
+| `mut T` of a value | giving a **variable** another value | nothing |
 
 ## 1.11 Ownership
 
 There are **values** and **things**.
 
-- **Values** are copied: `bool`, `int`, `number`, measured values, `money`, `text`, and every `enum`, `list`, `optional` and `struct` that consists only of values and has neither state nor an `impl mut`. A `Point` is a value.
+- **Values** are copied: the primitive types, `Number`, `Money`, and every `enum`, `List`, `Optional` and `struct` that consists only of values and has neither state nor an `impl mut`. A `Point` is a value.
 - Everything else is a **thing**: a door, a ticket, a bus. It exists once.
 
 Four rules for things. The compiler checks them without extra notation, apart from the word `give`.
@@ -322,8 +354,8 @@ log(ticket.number)                            // error A191: the ticket was give
 
 - `give ticket to passenger` means the same as `passenger.receive(give ticket)`. It needs a function `receive` with a matching parameter (`A195`).
 - `return` passes a new thing to the caller. Something lent can be returned only as a reference.
-- A part can be given away only if its field is `optional`; the field is `none` afterwards (`A196`).
-- **References** remember a thing without owning it: `target: ref<Stop> = ref(stop)`. The thing may disappear, so using a reference gives an `optional`: `if self.target is some(stop) { ... }`. A reference is a value.
+- A part can be given away only if its field is `Optional`; the field is `none` afterwards (`A196`).
+- **References** remember a thing without owning it: `target: Ref<Stop> = Ref(stop)`. The thing may disappear, so using a reference gives an `Optional`: `if self.target is some(stop) { ... }`. A reference is a value.
 
 ## 1.12 Grammar of this part
 
@@ -349,15 +381,16 @@ parameters  = parameter ("," parameter)*
 parameter   = outer? name ":" "give"? type ("=" constant)?
 outer       = name | reserved word
 
-type        = "bool" | "int" ("(" range ")")? | "number" | "text" | unit | range
-            | "money" "(" currency ")" | ("list" | "optional" | "ref") "<" type ">"
-            | "mut"? path
+type        = "mut"? plain
+plain       = "bool" | "int" ("(" range ")")? | "float" | "text" | unit | range
+            | "Bool" | "Int" | "Float" | "Text" | "Number" | "Money" "(" currency ")"
+            | ("List" | "Optional" | "Ref") "<" type ">" | "Async" ("<" type ">")? | path
 range       = constant ".." constant
 path        = (name ".")* (TypeName | name)
 
 block       = "{" (statement end)* "}"
 statement   = let | assign | return | give | fail | for | while | expression
-let         = "let" "mut"? name (":" type)? "=" expression
+let         = "let" name (":" type)? ("=" expression)?
 assign      = "try"? (name | expression "." name) "=" expression
 return      = "return" expression?
 give        = "give" name "to" expression
@@ -375,7 +408,7 @@ if          = "if" expression block ("else" (if | block))?
 switch      = "switch" expression "{" items(pattern "=>" (expression | statement | block)) "}"
 pattern     = path ("(" name ("," name)* ")")? | constant | range | "else"
 test        = expression "is" pattern          // one of the operators
-new         = "new" "mut"? path record
+new         = "new" "mut"? path record | "new" "Async" "(" arguments ")"
 record      = "{" items(name ":" expression) "}"
 literal     = "true" | "false" | "none" | number | measured value | money | text
 constant    = "-"? literal | path
@@ -404,5 +437,5 @@ A compiler passes when it reports exactly the named errors in exactly these line
 | O2 | `text` for displays: is a limit of characters part of the type? | no, part of the display |
 | O3 | Naming every argument but the first: too strict for `clamp(x, 0, 1)`? | `std` maths may be marked as an exception |
 | O4 | The unit list: what do weather and heating still need? | decide with the first real uses, not in advance |
-| O5 | Generic structs written by authors, such as `Buffer<T>` | not in the first edition; `list`, `optional` and `ref` only |
+| O5 | Generic structs written by authors, such as `Buffer<T>` | not in the first edition; `List`, `Optional`, `Ref` and `Async` only |
 | O6 | Lists begin at 1. This suits "door 1" and OMSI authors less than programmers expect | keep 1 and test it with authors |

@@ -353,6 +353,7 @@
 - [Language specification](anima/README.md)
   - [1. Types and objects](anima/01-types-and-objects.md)
   - [2. Instances](anima/02-instances.md)
+  - [4. Time and rules](anima/04-time-and-rules.md)
 
 ---
 

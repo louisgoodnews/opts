@@ -152,11 +152,11 @@ A repaint may name an instance and set its options; it contains no behaviour. Th
 OMSI repaints switch equipment with `[setvar]` lines, for example whether a bus has an air conditioning unit on its roof ([setvars](../formats/text/vehicles/setvars.md)). Here this becomes a typed **option** and a **module** that reacts to it.
 
 ```text
-instance "1520" = new Musterbus_18 {
+struct Musterbus_18 {
     option roof_climate: bool = false
 }
 
-module RoofClimate of "1520" {
+module RoofClimate of Musterbus_18 {
     switch roof_climate {
         true  => install roof_unit = new RoofClimateUnit { cooling: 32 kW } at roof_front
         false => omit roof_unit
@@ -164,7 +164,7 @@ module RoofClimate of "1520" {
 }
 ```
 
-- `module ... of` names an **instance**, not the vehicle type. A fleet name may stand there too, so that 80 equal cars do not need 80 modules.
+- `module ... of` names a type, a fleet or an instance; the more specific module of the same name wins. The options of a type thus also work for cars without a name.
 - **`omit` and `hide` are different.** `omit`: the part is not loaded; it has no weight, draws no power and makes no sound. `hide`: it is there and works, but is not drawn.
 - Options have a type and a list of permitted values, and `switch` must cover all of them. A misspelt option name is a compile error.
 - Options are read while loading. Changing one later needs a `mut` instance and takes effect at the next tick.
@@ -318,7 +318,7 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 - The compiler knows which functions can fail. A possible error that is neither asked for, replaced nor passed on is a **compile error**, so none is lost silently.
 - A function that cannot fail is used directly. It has no extra cost, and `ask` on it is reported as unnecessary.
 - `error` can be split by kind: `error(DoorBlocked) => ...`.
-- There are no exceptions and no `null`. A value that may be missing has the type `optional` and is asked in the same way.
+- There are no exceptions and no `null`. A value that may be missing has the type `Optional` and is asked in the same way.
 
 **Control flow.** Four forms, all with braces:
 
@@ -333,8 +333,9 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 
 | Form | Example | Meaning |
 | :--- | :--- | :--- |
-| Pipe | `passengers \|> waiting() \|> nearest(place: door_2)` | read from left to right instead of inside out |
+| Pipe | `passengers.pipe(waiting).pipe(nearest, place: door_2)` | read from left to right instead of inside out |
 | Sequence | `wait 1 s`, `all { }`, `first { }` | steps that last several ticks; only allowed in a `sequence` |
+| Beside | `new Async(self.boot)`, `.execute()`, `.request()` | a sequence that runs while the caller goes on; its result is fetched later |
 | Handshake | `ask signal.green(for: self) within 20 s { ... }` | one side asks, the other **accepts** or **refuses**, and silence becomes the error `Timeout` |
 | Handover | `give ticket to passenger` | exactly one owner; the giver can no longer use the ticket |
 
@@ -353,7 +354,7 @@ Driver and door release, bus and traffic light, two coupling vehicles, passenger
 
 **Left out on purpose:** inheritance, operator overloading, macros, exceptions, implicit conversions, default arguments that depend on other arguments, several spellings for one thing.
 
-**Also part of the language:** units on every physical value and value ranges (`0..1`); `enum` with data; generic lists (`list<Door>`); modules, curves and tables; randomness only from named, seeded sources; no access to the wall clock, files or network. A pack names the language **edition** it was written for, so a later edition can change syntax without breaking it. `test "door 2 opens late" { ... }` runs headless.
+**Also part of the language:** units on every physical value and value ranges (`0..1`); `enum` with data; generic lists (`List<Door>`); modules, curves and tables; randomness only from named, seeded sources; no access to the wall clock, files or network. A pack names the language **edition** it was written for, so a later edition can change syntax without breaking it. `test "door 2 opens late" { ... }` runs headless.
 
 ### 10. Written by people and by AI agents
 
@@ -504,6 +505,10 @@ Each step becomes its own milestone.
 
 - **Name.** Anima. The extension is `.anima` and not `.anim`, which Unity and Maya use for animation files. A search on 2026-12-31 found no language of this name; it was not a trademark search.
 - **Ownership check.** The light form of borrow checking in section 9: one owner per state, `give` moves it, no lifetimes.
+- **Types.** Primitives (`int`, `float`, `bool`, `text`) always have a value; `Int`, `Float`, `Number` and `Optional<T>` may be `none`. A changeable variable has `mut` in its type.
+- **Comparisons** are methods with a `bool` as the answer; `<`, `>`, `<=`, `>=` are short forms. **Pipes** are methods too.
+- **Waiting** is no foreign element: a sequence simply waits, and `Async` wraps one that runs beside.
+- **Modules** may belong to a type as well.
 - **Style.** Statically typed, no syntactic sugar, compiled by OPTS itself.
 - **One language for authors.** `opts-script-lang` becomes the internal form. Authors learn and see only the outward language.
 - **Every new feature extends the language.** Item 12 of the Definition of Done.
