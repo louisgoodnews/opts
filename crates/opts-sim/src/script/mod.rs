@@ -71,6 +71,9 @@ pub type ExportedVariables = (Vec<(String, f32)>, Vec<(String, String)>);
 /// One vehicle's scripts, variables and constants.
 pub struct ScriptEngine {
     pub(crate) program: Program,
+    /// Float variable ids some block stores to, indexed by id ([`ScriptEngine::writes`]); built
+    /// once in [`ScriptEngine::new`], the program is not changed after that.
+    pub(crate) written: Vec<bool>,
     pub(crate) vars: VariableStore,
     pub(crate) consts: ConstTable,
     pub(crate) sys: Vec<f32>,

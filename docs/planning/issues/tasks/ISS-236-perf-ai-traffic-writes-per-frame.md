@@ -38,3 +38,36 @@ updated: 2026-12-27
 ## Clean-room note
 
 Documentation and script-side only; no OMSI binary or asset is read (ADR-0002).
+
+## Measurement (2026-12-31)
+
+Result: **measurable, fixed.** `writes` now reads a table built once in `ScriptEngine::new`
+(`written` in `crates/opts-sim/src/script/mod.rs`, built in `setup.rs`). The program is not changed
+after the engine is built, so the table cannot go stale. Each `Store` op is seen once at build
+time; names interned later (`variable_id`, `set`) fall outside the table and read `false`, as the
+scan did.
+
+Numbers (release profile, 5 runs of 300 iterations each, median and min..max):
+
+| Measure | Before (full scan) | After (table) |
+| :--- | :--- | :--- |
+| 40 `writes` calls, one frame's worth | 321.9 µs (318.9..326.0) | 1.69 µs (1.64..1.77) |
+| one `run_frame` of the same program | 153.3 µs (150.6..153.7) | 154.8 µs (153.8..156.8) |
+| share of one `run_frame` | 210 % (208..215) | 1.08 % (1.06..1.13) |
+
+Program: 200 `{frame}` blocks, 25 statements each, 4 ops per statement: 20,000 ops per frame
+(checked with `ops_executed`). Reads from 400 names, stores to 200 names. The 40 names are 20
+written (`v0`..`v19`) and 20 read-only (`v300`..`v319`).
+
+Machine: 4-core container, 15 GB RAM, Linux, `cargo run --release` (opts-sim example; not committed).
+
+Limits of this measurement:
+- A synthetic program, not a traffic scenario. No map was run, so the number of `writes` calls per
+  frame and the AI frame system's share of the frame time are **not measured** on a real map.
+- The `run_frame` timing ran the `{frame}` blocks (`ai == false`). AI vehicles run `{frame_ai}`
+  with `ai == true`; the op mix of real vehicle scripts differs from the synthetic one.
+- Unknown names return at once in both versions and were not part of the 40-call set.
+
+Equivalence: `src/script/inspect/tests.rs` compares `writes` with the former full scan for every
+float and string name of a sample program, for unknown and differently cased names, and again after
+1,000 frames. Float and string ids are numbered separately, so a string store does not mark a float.

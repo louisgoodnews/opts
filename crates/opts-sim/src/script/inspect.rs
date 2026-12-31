@@ -18,17 +18,14 @@ impl ScriptEngine {
     }
 
     /// Whether any block of the scripts stores to float variable `name` (`(S.L.name)`): the
-    /// scripts *produce* the variable (e.g. `M_Wheel`), so the host can rely on it.
+    /// scripts *produce* the variable (e.g. `M_Wheel`), so the host can rely on it. A table
+    /// lookup; the table is built with the engine (see `written` in `mod.rs`).
     #[must_use]
     pub fn writes(&self, name: &str) -> bool {
         let Some(id) = self.program.names.vars.get(name) else {
             return false;
         };
-        self.program.blocks.iter().any(|b| {
-            b.ops
-                .iter()
-                .any(|op| matches!(op, Op::Store(i) if *i == id))
-        })
+        self.written.get(id as usize).copied().unwrap_or(false)
     }
 
     /// The state of the scripts as data: every float and string variable that is not zero or
@@ -153,3 +150,6 @@ impl ScriptEngine {
         u
     }
 }
+
+#[cfg(test)]
+mod tests;
