@@ -33,3 +33,4 @@ types, `struct`, `trait`, `impl`, functions and ownership. The first draft exist
   *Checked 2026-12-31:* part 1 contains no need that comes from OMSI behaviour; grep for "OMSI" finds only the tendency of O6 (authors' expectations), which is no behaviour. ADR-0061 section 9 "Part 1 has none" in the README holds.
 - [ ] A separate reader has looked for contradictions, and the points in section 1.15 are decided.
   *Not done:* the author has checked the contradictions in section 1.3 (unit table), 1.2 (fault bullet, money, generics), 1.5 (names) and 1.6 (index) and fixed them; a second reader has not looked yet. O4, O5 and O6 stay open.
+  *Review 2026-12-31:* the second reader's review is in [anima-spec-review-2026-12-31.md](../../../dev/research/anima-spec-review-2026-12-31.md) (42 findings, two notes). The box stays open: O4 and O6 are open.
