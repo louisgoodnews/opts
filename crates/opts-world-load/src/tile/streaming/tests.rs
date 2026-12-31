@@ -38,6 +38,9 @@ fn the_window_requests_the_first_queued_tiles_up_to_the_in_flight_limit() {
         assert!(job.parsed.is_known((0, i)), "tile {i} is in the window");
     }
     for i in 8..10 {
-        assert!(!job.parsed.is_known((0, i)), "tile {i} is beyond the window");
+        assert!(
+            !job.parsed.is_known((0, i)),
+            "tile {i} is beyond the window"
+        );
     }
 }
