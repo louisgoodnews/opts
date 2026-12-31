@@ -83,9 +83,7 @@ fn part_bundle(parent: Entity, parent_index: usize, slot: usize) -> PartBundle {
 /// Spawns each parent with `World::spawn`, then each of its parts with `World::spawn`.
 fn spawn_per_part(world: &mut World) {
     for i in 0..PARENTS {
-        let parent = world
-            .spawn((TileElement(i as u32), placement(i)))
-            .id();
+        let parent = world.spawn((TileElement(i as u32), placement(i))).id();
         for slot in 0..PARTS_PER_PARENT {
             world.spawn(part_bundle(parent, i, slot));
         }
@@ -109,16 +107,24 @@ fn spawn_batch_bench(c: &mut Criterion) {
     let mut group = c.benchmark_group("tile_spawn_apply");
     group.throughput(Throughput::Elements(PARENTS as u64));
     group.bench_function("spawn_per_part", |b| {
-        b.iter_batched(World::new, |mut world| {
-            spawn_per_part(&mut world);
-            black_box(world)
-        }, BatchSize::LargeInput);
+        b.iter_batched(
+            World::new,
+            |mut world| {
+                spawn_per_part(&mut world);
+                black_box(world)
+            },
+            BatchSize::LargeInput,
+        );
     });
     group.bench_function("spawn_batch", |b| {
-        b.iter_batched(World::new, |mut world| {
-            spawn_batch(&mut world);
-            black_box(world)
-        }, BatchSize::LargeInput);
+        b.iter_batched(
+            World::new,
+            |mut world| {
+                spawn_batch(&mut world);
+                black_box(world)
+            },
+            BatchSize::LargeInput,
+        );
     });
     group.finish();
 }
