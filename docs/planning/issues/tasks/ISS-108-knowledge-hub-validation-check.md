@@ -81,3 +81,32 @@ Done when (status):
 - `docs/knowledge/README.md` names the command: not done.
 
 Progress (2026-12-14, branch `agent/iss108-knowledge-check`): the five checks left open above are built. They are in `scripts/knowledge_check_fields.py` (imported by `scripts/knowledge_check.py`; shared helpers in `scripts/knowledge_common.py`): `field` (the strategy 5.1 list, read from the strategy by a test), `homonym` (the strategy 5.4 terms), `code-home` (repository paths in backticks that start at a top-level name; patterns and shorthand are skipped), `spec` (a `#anchor` in a Spec link names a heading in its page), and `fresh` (a `Verified` date older than the last commit to the Spec page or a Code home path; needs git, otherwise a note). `scripts/test_knowledge_check.py` has 30 tests on temporary hubs and a temporary git repository. The README step 5 names the command. On the current tree the check prints 280 findings (`code-home` 66, `field` 71, `fresh` 142, `source` 1), all left unfixed. The two quoted links in report 03 (lines 40 and 88) are no longer reported: the link check reads Markdown links only, and the quotes have a space before the parenthesis. The owner decision on them stays open. The report 04 `[map]` row and the scanner are still not committed.
+
+## Progress (2026-12-31, branch `agent/swarm-iss108`, M-0182)
+
+Counts from `python3 scripts/knowledge_check.py` (no `--install`, so the census is skipped):
+
+| Kind | 2026-12-14 (recorded) | 2026-12-31 before | 2026-12-31 after |
+| :--- | ---: | ---: | ---: |
+| code-home | 66 | 0 | 0 |
+| field | 71 | 0 | 0 |
+| source | 1 | 0 | 0 |
+| fresh | 142 | 86 | 32 |
+| anchor | not in the 12-14 list | 4 | 0 |
+| **Total** | **280** | **90** | **32** |
+
+The `code-home`, `field` and `source` findings of 12-14 were closed on the branch before this pass (commits `6c07891b`, `e88a588c`, `8583bfa8`). The 12-31 run found none of the three kinds. The 4 `anchor` findings were a stale Board link anchor (`#board-docsdevboardmd`, the heading now reads `docs/planning/BOARD.md`) in `engine-and-project.md`; fixed.
+
+Entries whose claims were compared with spec and code in this pass got `Verified` 2026-12-31 (52 entries in `glossary/`, in commits `83c66554` and `1596a3ed`, plus the anchor fix in the commit that records this progress). Corrections made:
+- ADR entry: the ADR list omitted `0061`.
+- Agent worktree entry: its CONTRIBUTING.md line moved from 113 to 117.
+- Board entry: the `[x]`/`[ ]`/`[~]` counts are now 195/74/117; the pre-commit line is 88.
+- Budget entry: the quoted ISS-034 status is the file's wording.
+- Engine access gating entry: 5 crates declare `bevy`, not 7.
+- Feature flag entry: `test-support` and `profile` are at `opts-game/Cargo.toml:88` and `:90`.
+- opts-debugger entry: the workspace member is at root `Cargo.toml:155`.
+- Milestone entry: the roadmap citation was not found at line 38; now the phase table.
+- `.kennz` entry: one pack (`VA_Motorrad_Wien`) in two identical copies, not two packs.
+- Event entry: the Verified role is now code only; spec was not read.
+
+Still open (32 `fresh` findings, not dated): the Bevy upstream entries (App, Bevy, Bundle, Component, Event (Bevy), Plugin, Schedule), Layer, Leaf adapter, Structure gate, Holidays, IDM, Kinematic model, Map manifest, Saved situation, Scenery object, Time factor, Traffic light program, and 16 omsi-files entries (among them `.sco`, `.sichtbar`, `.rra`, `.dsc`, `.wav`, `.osc`, `.kyb`, `.dat`, `.html`, `global.cfg`). Their spec or upstream claims were not compared in this pass. The census against the install was not re-run.

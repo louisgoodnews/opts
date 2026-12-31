@@ -67,7 +67,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | [Crate graph](#crate-graph) | Process | Project process | 🟢 |
 | [ADR](#adr) | Process | Abbreviation | 🟢 |
 | [Agent worktree (coding session)](#agent-worktree-coding-session) | Process | Project process | 🟢 |
-| [Board](#board-docsdevboardmd) | Process | Project process | 🟢 |
+| [Board](#board-docsplanningboardmd) | Process | Project process | 🟢 |
 | [Budget (per-crate line budget)](#budget-per-crate-line-budget) | Process | Project process | ⚪ |
 | [Clean-room reverse engineering](#clean-room-reverse-engineering) | Process | Project process | 🟢 |
 | [DDD](#ddd) | Process | Abbreviation | 🟢 |
@@ -888,7 +888,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Aliases** | ISS |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-31, spec, glossary editor |
-| **Related** | [Milestone](#milestone-m-nnnn), [Board](#board-docsdevboardmd) |
+| **Related** | [Milestone](#milestone-m-nnnn), [Board](#board-docsplanningboardmd) |
 
 - Status is plain words in the file, for example "open, reported 2026-11-27" or "superseded 2026-11-27 by the owner". The ADR and roadmap status vocabularies differ ([Status marker](#status-marker)).
 
@@ -908,7 +908,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Aliases** | M-number |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-31, spec and code, glossary editor |
-| **Related** | [Phase](#phase), [Board](#board-docsdevboardmd) |
+| **Related** | [Phase](#phase), [Board](#board-docsplanningboardmd) |
 
 - **Change from the old glossary.** The old entry links `docs/roadmap/`, which does not exist (03 §3, row 4). The folder is `docs/src/roadmap/`.
 
@@ -984,7 +984,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | - |
-| **Not to be confused with** | [Board](#board-docsdevboardmd) |
+| **Not to be confused with** | [Board](#board-docsplanningboardmd) |
 | **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Phase](#phase), [Milestone](#milestone-m-nnnn) |
 
