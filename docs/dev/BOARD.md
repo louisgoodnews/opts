@@ -338,7 +338,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 #### M-0027 — Vehicle & Environmental Spatial Audio Simulation (`opts-bevy`)
 - [x] 🟡 **Implement SoundConfigLoader and piecewise curve evaluator** (M-0027, code) — Parse `sound.cfg` and sample non-linear volume/pitch curves. — done: `[sound]` configurations and their curves are read by M-0102 (player), M-0139 (scenery) and M-0140 (AI); see [audio-system](../src/architecture/audio-system.md). Commit `875ca404`.
 - [x] 🟡 **Implement VehicleAudioEmitter and telemetry sync** (M-0027, code) — Bind vehicle engine RPM, road speed, and pneumatic pressure to Bevy spatial audio sinks. — done: loops follow the script variables (M-0102 first slice, 2026-10-20). Commit `3352e6a7`.
-- [~] 🟡 **Implement one-shot trigger system and cockpit acoustics** (M-0027, code) — Trigger switch, door, and horn sounds with interior/exterior attenuation filtering. Event and edge one-shots and interior/exterior rooms done (M-0102); the cabin filter is open.
+- [~] 🟡 **Implement one-shot trigger system and cockpit acoustics** (M-0027, code) — Trigger switch, door, and horn sounds with interior/exterior attenuation filtering. Event and edge one-shots and interior/exterior rooms done (M-0102); tests verified passing on `master` 2026-12-31 (`opts-game --lib player_sound` 6/6, `scenery_sound` 5/5); the cabin filter is open.
 
 #### M-0046 — World Loader Extraction (with M-0024 / M-0025 additions of audit 5037f89a)
 - [ ] 🟠 **Extract the world loader from `opts-game/in_game` into `opts-bevy`, including traffic, pedestrians, articulation and repaint discovery** (M-0046/M-0024, code) — F-016, critical review F-009.
