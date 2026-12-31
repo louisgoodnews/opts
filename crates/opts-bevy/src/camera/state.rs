@@ -18,7 +18,8 @@ pub enum CameraMode {
     Cockpit,
     /// Key 3 — external view of the current vehicle.
     External,
-    /// Key 4 — passenger views (not yet available).
+    /// Key 4 — passenger views, from the passenger camera presets of the vehicle and its trailers
+    /// (available only when the vehicle has one).
     Passenger,
     /// Key 5 — detached free-flying camera.
     FreeRoam,

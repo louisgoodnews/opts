@@ -146,6 +146,13 @@ impl Plugin for PlayerAudioPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ClipLoader>()
             .init_resource::<PlayerAudioStats>()
+            .init_resource::<super::Rooms>()
+            .add_systems(
+                Update,
+                super::collect_rooms
+                    .before(stream_player_voices)
+                    .after(crate::audio_content::poll_clip_loader),
+            )
             .add_systems(
                 Update,
                 (
