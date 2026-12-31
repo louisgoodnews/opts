@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import pathlib
 import sys
 
-from . import git, gate, lifecycle
+from . import git, gate, lifecycle, lock
 from .gh import GitHub, GitHubError
 
 EXIT_DONE, EXIT_REFUSED, EXIT_ERROR = 0, 1, 2
@@ -58,12 +57,11 @@ def _context(args) -> lifecycle.Context:
     branch = args.branch or git.current_branch(cwd)
     owner, repo = git.remote_slug(cwd)
     common = git.common_dir(cwd)
-    lock = os.environ.get("OPTS_BUILD_LOCK")
     return lifecycle.Context(
         cwd=cwd,
         branch=branch,
         github=GitHub(owner, repo, dry_run=args.dry_run),
-        lock_file=pathlib.Path(lock) if lock else common / "prflow" / "build.lock",
+        lock_file=lock.build_lock_file(cwd),
         log_dir=common / "prflow" / "gates",
         dry_run=args.dry_run,
     )

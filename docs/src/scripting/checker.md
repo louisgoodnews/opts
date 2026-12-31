@@ -134,7 +134,7 @@ row in the table above. Codes are stable; never reuse a number.
   on disk.
 
 Run them through the lock wrapper, one build at a time:
-`python -I <scratch>/locked_cargo.py test -p opts-script-lang --no-fail-fast`.
+`python3 scripts/locked.py cargo test -p opts-script-lang --no-fail-fast`.
 
 ## Not in this slice
 
