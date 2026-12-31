@@ -8,8 +8,10 @@ impl ScriptEngine {
     /// Creates an engine for `program`; compile diagnostics stay with the caller.
     #[must_use]
     pub fn new(program: Program) -> Self {
+        let written = written_variables(&program);
         Self {
             program,
+            written,
             vars: VariableStore::default(),
             consts: ConstTable::default(),
             sys: Vec::new(),
@@ -88,4 +90,23 @@ impl ScriptEngine {
     pub fn seed_random(&mut self, seed: u32) {
         self.rng = seed.max(1);
     }
+}
+
+/// The float variable ids that some block stores to (`(S.L.x)`), indexed by id.
+fn written_variables(program: &Program) -> Vec<bool> {
+    let mut written = vec![false; program.names.vars.len()];
+    let stored = program
+        .blocks
+        .iter()
+        .flat_map(|b| b.ops.iter())
+        .filter_map(|op| match op {
+            Op::Store(id) => Some(*id as usize),
+            _ => None,
+        });
+    for id in stored {
+        if let Some(slot) = written.get_mut(id) {
+            *slot = true;
+        }
+    }
+    written
 }
