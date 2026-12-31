@@ -21,9 +21,6 @@ use opts_bevy::bevy::ecs::component::{
 use opts_bevy::bevy::ecs::resource::Resource;
 use opts_bevy::resource_marker;
 
-/// Tile parse jobs the prefetch runs on the async pool at once (M-0024, ISS-070).
-pub(crate) const PREFETCH_IN_FLIGHT: usize = 2;
-
 /// Asset stores the loading systems write to (grouped to stay within Bevy's parameter limit).
 pub struct LoadAssets<'w> {
     /// Meshes.

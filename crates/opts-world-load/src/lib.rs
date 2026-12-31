@@ -27,6 +27,7 @@ pub mod ground_height;
 pub mod job;
 pub use opts_mesh_dir as mesh_dir;
 pub mod plate_surf;
+pub mod prefetch_limit;
 pub use opts_road_surf as road_surf;
 pub mod passenger_hooks;
 pub mod pedestrians;

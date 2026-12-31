@@ -6,24 +6,26 @@ use opts_stream_budget::TILE_SPAWN_ENTITY_CAP;
 
 mod bevy_impls;
 mod hybrid;
+#[cfg(test)]
+mod tests;
 
 pub use bevy_impls::StreamViewpointParams;
 use hybrid::{evictions, plan_frame, refill, HybridState};
 
-/// The first queued tiles whose file is parsed on the async pool ahead of their build (M-0024).
-const PREFETCH_WINDOW: usize = 2;
-const _: () = assert!(PREFETCH_WINDOW <= crate::load_job::PREFETCH_IN_FLIGHT);
-
-/// Queues the tile files of the first [`PREFETCH_WINDOW`] queued tiles for parsing on the async
-/// pool, drops the parses of every other tile, and collects the finished ones. The build of a tile
-/// then takes its parse from the job instead of reading the file on the frame thread.
+/// Queues the tile files of the first queued tiles for parsing on the async pool, drops the parses
+/// of every other tile, and collects the finished ones. The build of a tile then takes its parse
+/// from the job instead of reading the file on the frame thread.
+///
+/// The window is the coordinator's in-flight limit (`max_in_flight`), so the window and the parses
+/// running at once are one number, set by [`crate::prefetch_limit::prefetch_limit`]. Only the parse
+/// timing follows it: the build order is still the queue order.
 pub(crate) fn prefetch_tiles(job: &mut WorldLoadJob) {
     let window: Vec<(i32, i32)> = job
         .queue
         .iter()
         .copied()
         .filter(|key| !job.resident.contains_key(key))
-        .take(PREFETCH_WINDOW)
+        .take(job.parsed.max_in_flight())
         .collect();
     job.parsed.retain(|key| window.contains(key));
     for key in window {
