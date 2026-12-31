@@ -120,6 +120,7 @@ scripts/agent-worktree.sh <topic> [base-branch]   # creates ../opts-wt-<topic> o
 - Never edit or build in the main checkout while another session might be using it, and never check out a branch that another worktree holds.
 - Commit only files your session changed. Before committing, check `git status` and `git diff --cached` for hunks that aren't yours.
 - When done, hand the branch back (merge or pull request); the maintainer merges it into `master` ([decision 0009](docs/decisions/0009-merge-flow-master.md)). Remove the worktree afterwards (`git worktree remove ../opts-wt-<topic>`).
+- `python3 scripts/checkout_status.py` reports every checkout (main and worktrees) that is behind `origin/master`, and which branches are merged and can be removed (`--fetch` updates the ref first, `--main` checks only the main checkout). It only reports; the owner fast-forwards the main checkout with the command it prints.
 - Build directories are large (the shared `target/` was 116 GB on 2026-10-11). A worktree gets its own `target/` by default; point `CARGO_TARGET_DIR` at a shared directory only when no other session is building, because Cargo serialises builds on one directory.
 
 Background: on 2026-10-11 two sessions shared one working tree, and one of them committed the other's unfinished hunks, which did not compile (`7f24124`). See the [critical review 2026-10-11](docs/src/meta/critical-review-2026-10-11.md) (F-001) and [M-0052](docs/src/roadmap/phase-5/M-0052.md).
