@@ -1,0 +1,270 @@
+# ISS-251 preparation: board cards without an issue file, and issue files not on the board
+
+Date: 2026-12-31. Branch `agent/swarm-iss251`, based on `a108bf3b`, milestone M-0182. Preparation only: no issue file, no `BOARD.md` line and no `ROADMAP.md` line was changed, and no issue was created. The counts come from scripts run in `/home/user/opts-scratch-logs/swarm/ISS-251/` (`scan.py`, `issues.py`, `board_iss.py`, `primary.py`, `open.py`, `gen.py`); the tables below are generated from the same data.
+
+Reading rules. Open means `[ ]`, `[~]` or `[!]`; `[!]` does not occur in BOARD.md. "Without ISS" means the card line contains no `ISS-` number. Commit checks use the local `origin/master` ref, which equals `a108bf3b` and was not re-fetched. Classes: **M** milestone card (its title is the milestone name in `docs/src/roadmap/`); **D** duplicate of an issue or another card (the words are quoted); **I** needs its own issue file (proposed title, type, priority); **X** probably finished (commit checked with `merge-base --is-ancestor`); **?** unclear (reason given). Priority map from the card emoji: 🔴 critical, 🟠 high, 🟡 medium, 🟢 low.
+
+## 1. Open cards without an ISS number (92)
+
+| Line | Marker | Class | Short title | Milestone, proposed type and priority, or evidence |
+| ---: | :---: | :---: | :--- | :--- |
+| 105 | `[~]` | M | M-0161 Rail control scheme | milestone M-0161 |
+| 107 | `[~]` | M | M-0153 Stop request and stop-door interlocks | milestone M-0153 |
+| 108 | `[~]` | M | M-0154 Alighting on the real stop sequence | milestone M-0154 (duplicated at 249) |
+| 109 | `[~]` | M | M-0157 Breakdowns, failures and repair | milestone M-0157 |
+| 114 | `[~]` | M | Vehicle controls and systems: the driver's workplace | milestone M-0141 |
+| 115 | `[~]` | I | Dashboard displays and ticket printers: remaining printers and dashboards | task; critical; M-0141/M-0100; open part in the card |
+| 116 | `[~]` | M | Material overlays and light maps | milestone M-0120 |
+| 118 | `[~]` | M | AI traffic depth | milestone M-0111 |
+| 119 | `[~]` | M | Hybrid tile and object streaming | milestone M-0114 |
+| 120 | `[~]` | M | Weather effects on driving and exhaust | milestone M-0117 |
+| 121 | `[~]` | M | OMSI event system research and consolidation | milestone M-0118 |
+| 141 | `[ ]` | X | DXT mip chains with the derived cache (M-0058 phase C) | commit 23f669cd on origin/master (ancestor: yes); open part is a look by the project lead while driving |
+| 142 | `[ ]` | ? | Camera: driver view, cockpit and Alt-menu jump (M-0084) | says "Done 2026-10-19" on branch agent/ahlheim-camera, but no commit hash in the line and the branch is not in this clone; open for the project lead |
+| 143 | `[ ]` | ? | Invisible walls (M-0090 addendum) | two fixes named with no commit hash; open for the project lead check on the maps |
+| 172 | `[ ]` | I | Ahlheim V5 Eichenhöhe: curbs below ground; slab over road | bug; high; M-0090 |
+| 174 | `[~]` | I | Audio spec: [volcurve] variables and [3d] fall-off | task; medium; M-0027 |
+| 198 | `[~]` | M | Native content pack & VBL scripting strategy | milestone M-0207 |
+| 202 | `[~]` | I | Local CI: green run of the local-ci job on Windows and macOS | task; medium; no milestone |
+| 204 | `[ ]` | D | Desk research of 2026-12-23: act on 14 notes covering 38 issues | duplicates the per-issue "Research (2026-12-23)" sections, e.g. ISS-044 "## Research (2026-12-23)"; the note names no issue itself |
+| 222 | `[~]` | M | Migrate opts-bevy off the opts-core OMSI facade | milestone M-0177 |
+| 248 | `[~]` | M | M-0152 Free-drive boarding rule | milestone M-0152 |
+| 249 | `[~]` | D | M-0154 Alighting on the real stop sequence (second card) | same title and milestone as line 108 ("M-0154 Alighting on the real stop sequence"); both [~] |
+| 253 | `[~]` | M | M-0162 Overhead line and pantograph input | milestone M-0162 |
+| 254 | `[~]` | M | M-0163 Cabin climate: auxiliary heater and HVAC | milestone M-0163 |
+| 258 | `[~]` | I | AI road traffic: debug overlay and traffic.* control methods | task; high; M-0049 |
+| 259 | `[~]` | D | Pedestrians: crossings and signals, holidays, separation/LOD | ISS-076 (in-progress) "Pedestrians: crossings and signals, holidays, separation and LOD" |
+| 260 | `[~]` | I | Script-driven animation: SD200 screenshot check, delay | task; medium; M-0045 |
+| 261 | `[~]` | M | Driving with the mouse | milestone M-0143 |
+| 263 | `[~]` | M | Sounds of scenery objects and splines | milestone M-0139 |
+| 264 | `[~]` | M | Sounds of AI traffic | milestone M-0140 |
+| 265 | `[ ]` | M | BRT C2 full fix (deferred) | milestone M-0138; branch agent/c2-full-fix gone |
+| 266 | `[~]` | I | Blocking paths for specific vehicle types: open part | task; high; M-0049 |
+| 267 | `[ ]` | I | Bus-stop sign fonts too small (Ahlheim V5) | bug; high; M-0100 |
+| 268 | `[ ]` | I | Ahlheim V5 Eichenhöhe: platforms below the asphalt plane | bug; high; M-0090 |
+| 269 | `[ ]` | I | Migrate the engine crates to opts-model, module by module | task; high; no milestone; Phase 13 follow-up |
+| 272 | `[~]` | M | Dynamic LOD, Frustum Culling & Occlusion Systems | milestone M-0029 |
+| 273 | `[ ]` | M | DLSS Upscaling (optional) | milestone M-0048 |
+| 275 | `[~]` | M | Editor Mode | milestone M-0051 |
+| 276 | `[ ]` | M | opts-script_editor: specification model and generator | milestone M-0055 |
+| 278 | `[ ]` | M | opts-script_engine: the script runtime as a crate | milestone M-0092 |
+| 279 | `[~]` | M | Script Physics Contract: Torque, Brakes and Wheels | milestone M-0097 |
+| 280 | `[~]` | M | Script Textures: Canvas, Fonts and the ST* API | milestone M-0100 |
+| 281 | `[ ]` | I | Ground decals, Bremen street texture, Berlin floating cars | bug; medium; three bugs bundled: one issue each |
+| 283 | `[~]` | M | Sound Events and Force Feedback | milestone M-0102 |
+| 284 | `[~]` | M | AI Scripts Near the Player | milestone M-0103 |
+| 285 | `[~]` | M | Course Geometry and Path Recognition | milestone M-0105 |
+| 291 | `[~]` | M | M-0062: App Shell and Flow | milestone M-0062 |
+| 292 | `[~]` | I | Settings registry: controls.rebind and gameplay.time_scale rows | task; medium; M-0063 |
+| 294 | `[ ]` | I | M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture | task; low; M-0061 |
+| 295 | `[ ]` | I | HUD review sign-off and glance-time measurement | task; medium; M-0064, test |
+| 296 | `[ ]` | I | Moderated usability test (5 participants, 6 tasks) | task; high; M-0065, test; needs people |
+| 297 | `[ ]` | I | Accessibility audit leftovers: screen reader, gamepad/wheel checks | task; medium; M-0071, M-0083 |
+| 300 | `[~]` | I | Water: per-map water textures and [water] marker rule | task; critical; M-0067 |
+| 303 | `[~]` | M | opts-hardware crate: privacy, profile, probes | milestone M-0081 |
+| 309 | `[~]` | I | Content fidelity pass: remaining R-34 to R-42 items | epic; critical; M-0090; multi-item card |
+| 311 | `[~]` | ? | Roadmap drift audit, intake rule, consistency checks | done parts named with files; the open part is "regular review" with no defined unit of work |
+| 320 | `[ ]` | I | Reference-view sweep for the scripted A/B run (6-8 views, three maps) | task; high; M-0057, test |
+| 321 | `[~]` | I | Coverage-preserving alpha mips and alpha-to-coverage | task; high; M-0059 |
+| 322 | `[ ]` | I | Physical light calibration with cited reference values (step 2) | task; high; M-0060 |
+| 323 | `[ ]` | I | Cold-cache first-run measurement on the two other reference maps | task; medium; M-0058, test |
+| 324 | `[~]` | M | Shadow quality and realism | milestone M-0091 |
+| 327 | `[ ]` | I | Q-ART-01 sign check in a right-hand curve (OMSI comparison) | task; medium; M-0053, test |
+| 330 | `[~]` | I | [couple_front], chains > 4, parked-vehicle trailers | task; low; M-0053 |
+| 333 | `[~]` | I | TileGridManager and coordinate tracking in opts-bevy | task; critical; M-0024 |
+| 335 | `[~]` | ? | Chunk eviction and resource despawning (M-0024) | text says eviction exists and tests pass; no commit hash in the line, so X cannot be confirmed |
+| 340 | `[~]` | I | GroundElevationQuery as the one height service (GroundIndex) | task; medium; M-0025 |
+| 347 | `[~]` | I | One-shot triggers: cabin acoustics filter | task; medium; M-0027 |
+| 350 | `[ ]` | I | Extract the world loader from opts-game into opts-bevy | task; high; M-0046/M-0024 |
+| 352 | `[~]` | I | Verify spline-attachment repeater span against an OMSI reference | task; medium; M-0025, spec; blocked on the reference |
+| 353 | `[ ]` | I | Reproduce and fix floating crossing/object on Rheinhausen | bug; medium; M-0025 |
+| 354 | `[~]` | I | Weather fog and clouds.cfg: remove hard-coded fallback lighting | task; medium; M-0025 |
+| 358 | `[~]` | X | Runtime repaint switching; repaints for AI and parked vehicles (M-0032) | commit 1d7224ba on origin/master (ancestor: yes); remaining wiring is moved to M-0046 by decision 0057 |
+| 387 | `[~]` | I | Script-effect checks S0-S5 (audio recorded only) | task; medium; M-0054, test |
+| 390 | `[~]` | I | [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) | bug; high; M-0054; implemented 9a57c94e, not corpus-verified |
+| 391 | `[ ]` | I | F-TEXT-NOT-SHOWN (408): text textures from named string variables | bug; high; M-0054 |
+| 392 | `[ ]` | I | F-GEOM-OUTSIDE / F-XFORM-SCALE (104): harness false verdicts | bug; high; M-0054 |
+| 393 | `[~]` | ? | F-SCO-PARSE / F-MESH-PARSE (13) and 61 version-10 tiles | only the version-10 tiles are reported read (28bbd5a4, on origin/master); the 13 parse findings have no status |
+| 394 | `[ ]` | I | F-MESH-PROTECTED (1,644): decoder research and re-triage | task; high; M-0054, research |
+| 395 | `[ ]` | I | F-MESH-MISSING (343): decision on optional repair | task; high; M-0054, decision |
+| 486 | `[ ]` | I | Doors 3 and 4 do not open with Shift+/ or Shift+\ | bug; medium; found 2026-12-09 |
+| 487 | `[ ]` | I | MAN NLC 21: engine sound silent inside the trailer | bug; medium; found 2026-12-09 |
+| 488 | `[ ]` | I | Wipers cannot be switched on except with the W key | bug; medium; found 2026-12-09 |
+| 489 | `[ ]` | I | Vehicle list: long names are cut off | bug; medium; found 2026-12-09 |
+| 490 | `[ ]` | D | Exhaust looks like a flat plume, not gas or smoke | ISS-150 (in-progress) "Exhaust puffs are plain grey spheres, not smoke"; same defect |
+| 491 | `[ ]` | I | AI vehicle sounds: one sound for all, too loud inside the bus | bug; medium; found 2026-12-09; related to ISS-073 and line 264 |
+| 492 | `[ ]` | I | Default bus camera too close: trailer not fully in frame | bug; low; found 2026-12-09 |
+| 493 | `[ ]` | I | Cockpit view: mouse wheel zooms instead of cycling views | story; low; requested 2026-12-09 |
+| 494 | `[ ]` | I | Camera pans with the steering input | story; low; found 2026-12-09 |
+| 495 | `[ ]` | I | 3D vehicle preview in the spawn menu (measure render cost first) | task; low; requested 2026-12-09 |
+| 496 | `[ ]` | I | Ego view linked to the player character | story; low; requested 2026-12-09 |
+| 502 | `[ ]` | I | Vehicle assets are not released on despawn | bug; medium; M-0108 leak check |
+| 641 | `[~]` | M | M-0158 Depot wash and tanking | milestone M-0158 |
+
+Summary (counted by `gen.py`): M 33, I 48, D 4, X 2, ? 5; total 92 = 92 open cards without an ISS number.
+
+## 2. Issue files that the board does not name (61)
+
+Board line needed: yes when the status is `backlog`, `in-progress` or `blocked` (open work); no when `done` or `dropped`.
+
+| ID | Status | Folder | Title | Board line needed |
+| :--- | :--- | :--- | :--- | :---: |
+| ISS-057 | done | bugs | ISS-057: Steering sensitivity is too strong | no |
+| ISS-058 | in-progress | bugs | ISS-058: MAN EN92 bus roof is partially transparent | yes |
+| ISS-059 | done | bugs | ISS-059: Barrier animations are broken (Berlin Spandau, Btfh Indira-Gandhi-Strasse) | no |
+| ISS-060 | in-progress | bugs | ISS-060: Barriers at Falkensee Bahnhof are turned wrongly | yes |
+| ISS-061 | in-progress | tasks | ISS-061: Split opts-bevy to make room under its line budget | yes |
+| ISS-062 | in-progress | tasks | ISS-062: Split opts-game to make room under its line budget | yes |
+| ISS-063 | in-progress | tasks | ISS-063: The crate-graph rule that only three crates may depend on Bevy | yes |
+| ISS-064 | in-progress | epics | ISS-064: Epic: split opts-game into smaller crates | yes |
+| ISS-065 | in-progress | epics | ISS-065: Epic: split opts-bevy into smaller crates | yes |
+| ISS-066 | in-progress | epics | ISS-066: Epic: split opts-sim into smaller crates | yes |
+| ISS-067 | in-progress | epics | ISS-067: Epic: split opts-game's omsi_world into smaller crates | yes |
+| ISS-068 | in-progress | epics | ISS-068: Epic: split opts-game's shell and pause functions into smaller crates | yes |
+| ISS-070 | in-progress | tasks | ISS-070: Tile streaming has no async chunk jobs and no opts-bevy module | yes |
+| ISS-072 | in-progress | tasks | ISS-072: AI traffic control methods, splines, legacy AI lists and calibration | yes |
+| ISS-073 | in-progress | gaps | ISS-073: Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scene | yes |
+| ISS-074 | in-progress | bugs | ISS-074: Vehicle controls, start procedures and dashboard displays: open items | yes |
+| ISS-076 | in-progress | tasks | ISS-076: Pedestrians: crossings and signals, holidays, separation and LOD | yes |
+| ISS-077 | in-progress | tasks | ISS-077: Passengers: the cash desk and open boarding items | yes |
+| ISS-078 | in-progress | tasks | ISS-078: AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model | yes |
+| ISS-079 | done | tasks | ISS-079: Course geometry and path recognition: research waiting for approval | no |
+| ISS-080 | done | gaps | ISS-080: SD200 acceleration range is not checked against the reference | no |
+| ISS-081 | backlog | gaps | ISS-081: In-game screenshot check of script-driven animation (SD200) is not done | yes |
+| ISS-083 | in-progress | tasks | ISS-083: Audit the codebase against the coding rules | yes |
+| ISS-085 | in-progress | epics | ISS-085: Epic: split opts-traffic into smaller crates | yes |
+| ISS-086 | done | epics | ISS-086: Epic: split opts-sim-passengers into smaller crates | no |
+| ISS-087 | done | epics | ISS-087: Epic: split opts-omsi-text into smaller crates | no |
+| ISS-088 | done | epics | ISS-088: Epic: split opts-audio into smaller crates | no |
+| ISS-089 | done | epics | ISS-089: Epic: split opts-challenge into smaller crates | no |
+| ISS-090 | in-progress | epics | ISS-090: Epic: split opts-light-quality into smaller crates | yes |
+| ISS-091 | done | epics | ISS-091: Epic: split opts-shell-keys into smaller crates | no |
+| ISS-092 | in-progress | epics | ISS-092: Epic: split opts-spatial-zones into smaller crates | yes |
+| ISS-093 | done | epics | ISS-093: Epic: code audit, size overruns and budget monitoring | no |
+| ISS-094 | in-progress | tasks | ISS-094: Move the tests out of src/ into their own tests/ directories | yes |
+| ISS-096 | in-progress | epics | ISS-096: Epic: opts-debugger, a development toolkit crate | yes |
+| ISS-104 | in-progress | tasks | ISS-104: Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf) | yes |
+| ISS-131 | done | bugs | ISS-131: A failed catalogue open leaves the session without a catalogue and without discovery | no |
+| ISS-141 | in-progress | tasks | ISS-141: Visual check: AI traffic vehicles with and without AO | yes |
+| ISS-142 | in-progress | tasks | ISS-142: Visual check: train windows from a platform, with and without AO | yes |
+| ISS-144 | in-progress | tasks | ISS-144: Scenery light maps on glass parts: check the exclusion | yes |
+| ISS-165 | backlog | tasks | ISS-165: N1: frame work-budget ledger across systems | yes |
+| ISS-166 | dropped | tasks | ISS-166: N2: snapshot-then-commit traffic phases, bit-identical across worker counts | no |
+| ISS-168 | backlog | tasks | ISS-168: N4: content-addressed store for every derived product | yes |
+| ISS-171 | backlog | tasks | ISS-171: N7: mirror image reprojection (render at low rate, reproject in between) | yes |
+| ISS-179 | backlog | tasks | ISS-179: C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred | yes |
+| ISS-181 | backlog | tasks | ISS-181: Owner decision Q2: generalise the streaming budget into a frame ledger, and accept a v | yes |
+| ISS-185 | backlog | tasks | ISS-185: Owner decision Q6: frame target for 60 fps versus 30 fps on the lower settings | yes |
+| ISS-186 | backlog | tasks | ISS-186: Owner decision Q7: measure the two other reference maps cold before any load-time deci | yes |
+| ISS-202 | done | tasks | ISS-202: Research: OPTS content formats an agent must know | no |
+| ISS-203 | done | tasks | ISS-203: Research: export and validation pipeline | no |
+| ISS-204 | done | tasks | ISS-204: Research: SDK packaging, agent context and safety | no |
+| ISS-205 | done | tasks | ISS-205: Research: novel approaches | no |
+| ISS-207 | done | stories | ISS-207: Detect and record the Blender version; declare the supported range | no |
+| ISS-209 | in-progress | stories | ISS-209: Module `28-assets` (fast): Khronos validator and stdlib counts and bounds | yes |
+| ISS-211 | backlog | stories | ISS-211: Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log | yes |
+| ISS-212 | backlog | stories | ISS-212: SDK primer, topic index and size guard | yes |
+| ISS-213 | backlog | stories | ISS-213: OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) | yes |
+| ISS-217 | done | tasks | ISS-217: Research: scripting runtime and engine integration | no |
+| ISS-218 | done | tasks | ISS-218: Research: built-in IDE-like editor for the scripting language | no |
+| ISS-225 | done | tasks | ISS-225: Editor spike: 500-line multi-line buffer on Bevy EditableText; written verdict keep Op | no |
+| ISS-227 | backlog | tasks | ISS-227: Script determinism test and local CI modules 36, 38, 39 | yes |
+| ISS-228 | done | tasks | ISS-228: Sweep every doc in the repository for stale wording | no |
+
+Count: 61 files; board line needed yes 40, no 21.
+
+## 3. Contradictions between board marker and issue status
+
+Primary: the card whose title names the issue. "Verdict" says which side is right, with the evidence from the issue file (its table row and its Done when section, or the lack of one) and the board line.
+
+| Issue | File status | Board line (marker) | Verdict | Evidence |
+| :--- | :--- | :--- | :--- | :--- |
+| ISS-016 | done | 122 [~] | file right | Done when is met: test, spec and board hash (`6395d448`, on origin/master). Its on-screen check is on M-0121, as the file says. Board line: mark ISS-016 `[x]`; keep the M-0121 part open. |
+| ISS-014 | done | 124 [~] (card M-0123) | file right for ISS-014 | Rig test `9e29cfb9`, decision 0073, both on origin/master. No Done when section in the file, so the evidence is the table. Card M-0123 stays `[~]` for its other items. |
+| ISS-052 | done | 173 [ ] (card M-0135 to M-0137) | file right | Table: "done (2026-12-29)" with the M-0135 scope note, commits `689d801f`, `880b70de`. Board card keeps the open M-0136 and M-0137 work. |
+| ISS-018 | done | 244 [~] | file right, check first | Table: done in `8a0148dc` (origin/master). Done when asks for a regenerated settings reference and two bloom tests; the file does not record those runs. |
+| ISS-049 | done | 262 [~] (keyboard rebinding) | file right | Table: M-0142 and M-0035 agree (decision 0081); keyboard rebinding is done on the board itself. Mark line 262 `[x]` with `a63a5730`. |
+| ISS-049 | done | 293 [ ] (gamepad and wheel) and 478 [~] | board right | The issue title is "Gamepad, wheel and driver's desk input". Line 293 says "gamepad and wheel bindings are open". The done status covers only its decision and milestone text, so the file is ahead. Reopen ISS-049 or split the bindings into a new issue. |
+| ISS-044 | done | 473 [~] | board right | Done when point 2 needs a test that fails when the chain spread is removed. The file's own Research section says "No test covers it yet" and the test "has not been written or run". Set the file back to in-progress, or write the test. |
+| ISS-183 | done (commit 87bf1ea6) | 443 [~] | ? (lean board) | Table: "done (code): game check open"; the board says the same. No Done when section. The owner must decide whether a game check is part of done. |
+| ISS-188 | done, no commit listed | 437 [~] (card M-0184) | file right | Table: decided 2026-12-11, page 2026-12-12, ADR 0070. Add the commit hashes (the file lists none) before a `[x]` line is possible. |
+| ISS-167 | backlog | 448 [~] | file right | Table: "open: spike answered ... no-go"; the measurement is in ISS-237. Board says "nothing started", so `[ ]`, not `[~]`. |
+| ISS-172 | backlog | 449 [~] | file right | Table: "open: spike answered ... no-go for the cumulative table", measured in ISS-238. Board `[ ]`. |
+| ISS-241 | backlog | 450 [~] | file right | Table: "blocked by ISS-240". Board `[ ]`. |
+| ISS-242 | backlog | 451 [~] | file right | Table: "not Ready. Micro bench first". Board `[ ]`. |
+| ISS-239 | backlog | 452 [~] | file right | Table: "not Ready. Measure first". Board `[ ]`. |
+| ISS-137 | in-progress | 216 [ ] (card M-0176 "proposed") | file right | Table: pool in code `2f8a66cf` (origin/master), both stories ticked; the research note says it misses when `OPTS_INSTANCING` is off. Board `[~]`. |
+| ISS-042 | in-progress | 471 [ ] ("proposed") | file right | Table: `8c0df16d` (origin/master); the `elec_battery_load` item is open. Board `[~]`. |
+| ISS-048 | in-progress | 477 [ ] | ? | Challenge crates exist (`e34b4f9a`, no caller), but the Done when decision (vision and editor README) is not recorded. Whether code without a caller means "started" is the owner's call. |
+| ISS-197 | in-progress | 547 [x] | file right | Table: size-limit test on origin/master (`7aa1d6f8`); the project lead's sign-off and the audit rerun are open. Board `[x]` is wrong: `[~]`. |
+| ISS-196 | in-progress | 106 [x] (card M-0159) | file right | Table: spatial playback implemented per decision 0088; open: a dated game run and the voice-file licence (owner). Board `[x]` is wrong: `[~]`. |
+| ISS-245 | done (decided, no commit) | 573 [ ] | file right on status | Table: decided by the owner 2026-12-27, decision 0077 exists; the worktree CLAUDE.md section 4 has no `--no-verify` rule any more. The `[x]` line needs a commit hash (decision 0077's commit); the file lists none. |
+| ISS-246 | done (decided, no commit) | 574 [ ] | ? | Table: items 1 to 4 decided, records 0075 and 0076 exist. The later rows of the table were not read in full, so the status of the other items is not checked. |
+| ISS-034 | dropped (superseded) | 684 [x] (Recently Done) | file right | Table: superseded; the owner dropped it 2026-11-27 (`6780c232`). The `[x]` marker means "archived"; the line should say dropped. |
+
+Primary contradictions listed: 22 rows (ISS-226 at line 277 is not one: that card is M-0056 and names ISS-226 only as an overlap).
+
+Mention-level: an issue number that appears later in a card whose marker belongs to another card. Not counted as a status conflict; "?" means the card text could mean the issue is open.
+
+| Issue | File status | Line | Marker | Verdict |
+| :--- | :--- | ---: | :---: | :--- |
+| ISS-025 | done | 125 | `[~]` | ? |
+| ISS-216 | done | 196 | `[~]` | cross-reference |
+| ISS-219 | done | 196 | `[~]` | cross-reference |
+| ISS-220 | done | 196 | `[~]` | cross-reference |
+| ISS-221 | done | 196 | `[~]` | cross-reference |
+| ISS-224 | backlog | 199 | `[~]` | cross-reference |
+| ISS-201 | done | 200 | `[~]` | cross-reference |
+| ISS-206 | done | 200 | `[~]` | cross-reference |
+| ISS-133 | backlog | 215 | `[~]` | ? |
+| ISS-134 | backlog | 215 | `[~]` | ? |
+| ISS-138 | in-progress | 216 | `[ ]` | cross-reference |
+| ISS-139 | done | 216 | `[ ]` | cross-reference |
+| ISS-140 | in-progress | 216 | `[ ]` | cross-reference |
+| ISS-226 | in-progress | 277 | `[ ]` | cross-reference |
+| ISS-159 | backlog | 443 | `[~]` | cross-reference |
+| ISS-237 | backlog | 448 | `[~]` | cross-reference |
+| ISS-238 | backlog | 449 | `[~]` | cross-reference |
+| ISS-169 | backlog | 450 | `[~]` | cross-reference |
+| ISS-170 | backlog | 451 | `[~]` | cross-reference |
+| ISS-173 | backlog | 452 | `[~]` | cross-reference |
+| ISS-162 | in-progress | 457 | `[ ]` | cross-reference |
+| ISS-053 | in-progress | 481 | `[x]` | ? |
+| ISS-232 | in-progress | 557 | `[x]` | cross-reference |
+| ISS-235 | in-progress | 559 | `[x]` | cross-reference |
+| ISS-232 | in-progress | 560 | `[x]` | cross-reference |
+| ISS-208 | in-progress | 568 | `[ ]` | cross-reference |
+| ISS-223 | backlog | 575 | `[x]` | cross-reference |
+| ISS-260 | in-progress | 589 | `[ ]` | cross-reference |
+
+Mention-level rows: 28. "?" rows: ISS-025 (done, but card line 125 says "reopened 2026-11-18"), ISS-053 (in progress, card line 481 `[x]` names it), ISS-133 and ISS-134 (backlog, card line 215 `[~]` "unpaused 2026-12-04").
+
+## 4. Totals (counted by script)
+
+| Measure | Count |
+| :--- | ---: |
+| Checklist lines in BOARD.md (all at column 0) | 387 |
+| `[x]` / `[~]` / `[ ]` | 189 / 116 / 82 |
+| Lines with an ISS number (`[x]` / `[~]` / `[ ]`) | 162 (56 / 63 / 43) |
+| Lines without an ISS number | 225 |
+| Open without an ISS number | 92 |
+| Section 1 classes: M / I / D / X / ? | 33 / 48 / 4 / 2 / 5 (sum 92) |
+| Issue files | 249 (status: in-progress 104, done 78, backlog 64, dropped 2, blocked 1) |
+| Issue files named on the board | 188 |
+| Issue files not named (section 2) | 61 |
+| Issue IDs on the board with no file | 22 (ISS-007 to ISS-041 range, historical) |
+| Primary contradictions (section 3) | 22 |
+
+Ticket figures: the ticket says 373 checklist lines; the file now has 387 (all at column 0). The 225 lines without an ISS number and the 92 open ones match the ticket.
+
+## 5. Recommendation: generate BOARD.md from the issue files?
+
+Not yet, and not in full. (1) Generation would lose the 92 open cards that have no issue file, with their verification notes; 33 of them are milestone cards whose text exists only on the board. (2) It would also lose the legend, the Definitions, the rules and the dated "Last updated" history, which are not in any issue file. (3) The 189 closed lines carry commit hashes that the issue frontmatter does not hold. (4) Feasible first steps: create issue files for the 48 I cards after review; move the 33 M cards into their milestone files as status lines; close the 4 D and 2 X cards. (5) Then generate only the "Board" section between markers. (6) Keep the definitions, legend, rules and history in a hand-written page, and record the change in a new decision; decision 0093 says the board stays hand-written. (7) `roadmap_audit.py` would then read the generated section and the issue frontmatter, and the Status rows of the issue tables would go (ticket AC 3). (8) This is a design decision for the owner.
+
+## 6. Not done
+
+- `scripts/planning/migrate_issues.py report` (ticket AC 2) was not run; it is outside the preparation scope.
+- No commit hash of ISS-245 or ISS-246 decisions was found in the files; their `[x]` lines need one.
+- `docs/dev/research/` has no README or index that lists reports, so no index was edited.
+- The `?` classes in section 1 and the "?" verdicts in section 3 need an owner or orchestrator decision.
+
