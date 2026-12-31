@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | none yet: research spike, moved out of [M-0185](../../src/roadmap/phase-20/M-0185.md) when M-0185 closed (2026-12-13) |
-| **Status** | done: findings note `f64ea7fd` ([iss190-n2-spike-findings.md](../audits/iss190-n2-spike-findings.md)) gives the breakdown and recommends no-go for N2 as specified; the owner has not confirmed the no-go, and the hash criterion is untested (needs N2 code). |
+| **Status** | done: findings note `f64ea7fd` ([iss190-n2-spike-findings.md](../audits/iss190-n2-spike-findings.md)) gives the breakdown and recommends no-go for N2 as specified; the owner confirmed the no-go on 2026-12-31. The hash criterion stays untested (it needs N2 code, which is not written). |
 | **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N2 |
 | **Supersedes** | [ISS-166](ISS-166-perf-n2-snapshot-commit-traffic.md), kept for history |
 
