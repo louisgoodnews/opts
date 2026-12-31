@@ -30,7 +30,7 @@
 | [`.tga`](#tga) | texture with alpha | 21,890 | 🟡 | `opts-bevy` (texture load) |
 | [`.png`, `.jpg`, `.jpeg`](#png-jpg-jpeg) | texture containers | 16,017 / 31,067 / 15 | 🟡 | `opts-bevy` (`.png`, `.jpg` only) |
 | [`.surf`](#surf) | surface image beside a texture | 1,631 | 🟡 | `opts-road-surf` |
-| [`<texture>.cfg`](#texture-cfg) | texture property file | not in 01 | 🟢 | `opts-bevy` (3 keywords) |
+| [`<texture>.cfg`](#texture-cfg) | texture property file | not in 01 | 🟡 | `opts-bevy` (3 keywords) |
 | [`.rra`](#rra) | BMP beside textures | 74 | 🟡 (misc-types) | `opts-omsi-rra` (ISS-111) |
 | [`.itx`](#itx) | remote texture list | 10 | 🟡 draft | `opts-omsi-itx` (ISS-120) |
 | [`.ipr`](#ipr) | date record for `.itx` | 10 | 🟡 draft | `opts-omsi-ipr` (ISS-121) |
@@ -350,22 +350,22 @@ Notes:
 | **Definition** | A property file beside a texture that gives its surface type, whether it gets wet, and whether terrain maps it. |
 | **Spec** | [`text/texture-cfg.md`](../../src/formats/text/texture-cfg.md) |
 | **Report** | reports/01 census |
-| **Code home** | `crates/opts-bevy/src/texture/cfg_flags.rs` (checked by `ls`, 2026-12-14) |
+| **Code home** | `crates/opts-bevy/src/texture/cfg_flags.rs` (checked by `ls`, 2026-12-31) |
 | **Evidence** | [C] [H] [K] ❓ Q-KB13 |
-| **Status** | 🟡 Draft (OPTS reads three keywords; the spec header says 🟢) |
+| **Status** | 🟡 Draft (OPTS reads three keywords; the spec was set to 🟡 on 2026-12-31, down from 🟢) |
 | **Open** | The spec's own "no mutation test" note on the page (line 134) is an unrun test, not a result. ❓ Q-KB13. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, spec and code (ISS-103 recheck) |
 | **Related** | [`.bmp`](#bmp), [`.dds`](#dds), [`.sli`](#sli) |
 
 Notes:
 
 - **Purpose.** A file that sits beside a texture and gives it behaviour: surface type (for tyre sound, grip), whether it gets wet, whether terrain maps it. [C] (`text/texture-cfg.md`, Overview)
 - **Looks like.** Keyword text. A `[keyword]` on its own line, parameters on following lines. Keyword sets: `[surface]` alone in 4,623 files; `[moisture]` with `[surface]` in 2,574 files, and so on. [C] (texture-cfg.md, General Structure). Encoding UTF-8 or ASCII. [C]
-- **Holds.** `[surface]` surface-type number; `[moisture]`, `[puddles]`, `[terrainmapping]`. [C]
+- **Holds.** `[surface]` surface-type number; `[moisture]`, `[puddles]`, `[terrainmapping]`. [C] `[terrainmapping]` has no reader in `crates/` (grep, 2026-12-31).
 - **Needs.** A name built from the texture file name plus `.cfg`, for example `str_asphdrk.bmp.cfg`. Found in the `Texture` folder and in the `texture` sub-folder of objects and splines. A few carry the `.sli` extension. [H] (texture-cfg.md; `sco-sli-audit.md`)
-- **Spec status and readers.** Spec header 🟢 "Specified". The spec's metadata names `opts-bevy` (`src/texture/cfg_flags.rs`), not an OMSI module. The reader is `crates/opts-bevy/src/texture/cfg_flags.rs` (`TextureFlags`); it reads three keywords, `[moisture]`, `[puddles]` and `[surface]`, and ignores indented lines [K; 02 mismatch 2; ISS-103]. OPTS therefore holds 🟡 although the spec says 🟢.
+- **Spec status and readers.** Spec header 🟡 Draft since 2026-12-31 (it was 🟢 "Specified"; the page gives the reason). The spec's metadata names `opts-bevy` (`src/texture/cfg_flags.rs`), not an OMSI module. The reader is `crates/opts-bevy/src/texture/cfg_flags.rs` (`TextureFlags`); it reads three keywords, `[moisture]`, `[puddles]` and `[surface]`, and ignores indented lines [K; 02 mismatch 2; ISS-103]. Spec and code now both say 🟡; the gap that remains is `[terrainmapping]`.
 - **Census.** (census not re-run) 12,000 files: `*.bmp.cfg` 7,071, `*.dds.cfg` 4,696, others. [C: spec, date per page 2026-10-07]. Not separately counted in 01; 01's `.cfg` total is 22,874 and includes these.
 
 <a id="rra"></a>
