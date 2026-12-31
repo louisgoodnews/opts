@@ -11,7 +11,7 @@ Part 1 of the [language specification](README.md). Draft, edition `2027`.
 - `use transit.doors.SwingDoor` makes one name available. There is no form that imports everything.
 - Everything in a module is visible to the pack. `public` makes it visible to other packs.
 - Comments start with `//` and end with the line. `///` documents the element below it and is shown by the editor.
-- A statement ends with the line. A line goes on inside open brackets and before a `|>`. There are no semicolons.
+- A statement ends with the line. A line goes on inside open `(` and `[`, and when the next line starts with `|>`. An `else` may follow `}` on the same or the next line. There are no semicolons.
 
 | Kind of name | Form | Example |
 | :--- | :--- | :--- |
@@ -21,7 +21,9 @@ Part 1 of the [language specification](README.md). Draft, edition `2027`.
 
 Names consist of ASCII letters, digits and `_`, and start with a letter. Another form is an error (`A101`), not a warning, so all packs look alike.
 
-**Reserved words:** `accept` `all` `and` `ask` `at` `build` `connect` `else` `enum` `error` `fail` `false` `first` `fleet` `fn` `for` `from` `give` `hide` `if` `impl` `in` `install` `instance` `let` `module` `mut` `new` `not` `of` `ok` `omit` `on` `option` `or` `out` `public` `refuse` `return` `rule` `rules` `self` `sequence` `speech` `state` `struct` `switch` `test` `to` `trait` `true` `try` `use` `uses` `variant` `wait` `while` `within`
+**Reserved words:** `and` `ask` `else` `enum` `error` `fail` `fails` `false` `fn` `for` `from` `give` `if` `impl` `in` `instance` `is` `let` `module` `mut` `new` `none` `not` `of` `or` `public` `return` `self` `sequence` `struct` `switch` `to` `trait` `true` `try` `use` `variant` `wait` `while` `within`
+
+They cannot name anything (`A102`), with one exception: they may be the outer name of a parameter, as in `green(for vehicle: Vehicle)` (section 1.5). All other words of the language, such as `state`, `out`, `set`, `first`, `at` or `test`, are special only where their construct begins, and are free as names elsewhere.
 
 ## 1.2 Values and types
 
@@ -31,19 +33,22 @@ Names consist of ASCII letters, digits and `_`, and start with a letter. Another
 | `int` | whole numbers, 64 bit | `42`, `1_000` |
 | `number` | decimal numbers without a unit, 64 bit floating point | `0.75`, `30 %` (is `0.3`) |
 | a unit, such as `kg` | a measured value | `17000 kg` |
-| `money(EUR)` | an exact amount in the smallest coin | `2.90 EUR` |
+| `money(EUR)` | an exact amount, counted in the smallest coin | `2.90 EUR` |
 | `text` | Unicode text; `{}` inserts a value | `"door {name} is open"` |
 | `list<T>` | any number of values of one type | `[1, 2, 3]` |
 | `optional<T>` | a value, or `none` | `none` |
 | an `enum` | one of the named cases | `DoorState.Closed` |
-| a `struct` | a thing with fields | `new SwingDoor {}` |
+| a `struct` | a thing or a plain value with fields (section 1.11) | `new Leaf {}` |
 | a `trait` | any thing with this ability | |
 
 - Whole numbers that leave their range, and a division by zero, are runtime faults. They stop the call and are reported; they never wrap around silently.
 - A `number` is never infinite or "not a number". A calculation that would give one is a runtime fault as well.
-- `==` compares `bool`, `int`, `text`, `money`, `enum` and `optional` of these. For `number` and measured values it is an error (`A110`), because rounding makes the answer worthless. Use `<`, `>` or `near(a, other: b, margin: 0.01 m)`.
+- **Decimal numbers give the same result on every machine:** IEEE 754 binary64, rounded to the nearest even value, never fused or reordered by the compiler. `std` has its own `sin`, `sqrt` and so on, and does not use those of the system.
+- **Money** allows `+`, `-`, comparison, and `*` with an `int`, all within one currency (`A113`). Everything else must say how it rounds: `round_money(price * 0.8, to: 0.05 EUR)`. An amount finer than the smallest coin is an error (`A114`).
+- In text, `\n`, `\"`, `\\` and `\{` are the escapes. `{speed:1}` writes one decimal place; without it, the shortest form that reads back as the same number is used.
+- `==` compares `bool`, `int`, `text`, `money`, `enum`, `optional` and `list`, as long as no `number` or measured value is inside. For `number` and measured values it is an error (`A110`), because rounding makes the answer worthless. Use `<`, `>` or `near(a, other: b, margin: 0.01 m)`.
 
-**Ranges.** A type can be limited: `position: 0..1`, `speed_limit: 5 km/h..100 km/h`. Both ends belong to the range. A range without a unit is a `number`; `int(0..9)` limits whole numbers. A constant outside is an error (`A111`). A calculated value outside is held at the nearest end, and the editor reports it once per run.
+**Ranges.** A type can be limited: `position: 0..1`, `speed_limit: 5 km/h..100 km/h`. Both ends belong to the range. A range without a unit is a `number`; `int(0..9)` limits whole numbers. A constant outside is an error (`A111`). A calculated value outside is held at the nearest end, and the editor reports it once per run. An expression always has the type without the range; the range is applied when a value is stored or passed.
 
 **No implicit conversion.** `int` and `number` do not mix (`A112`): `number(count) * 0.5`. The one exception is a whole number written directly in the source, which may stand for a `number`: `2 * width`.
 
@@ -76,10 +81,13 @@ open_time: s = 2.1          // error A121: a unit is missing
 
 - A unit follows its number after one space: `32 kW`. A compound unit is written without spaces: `10 m/s`. In `10 m / s`, `s` is a variable.
 - Unit words are special only behind a number and in the place of a type. A variable may be called `m`.
+- A sign directly before a number belongs to it: `-5 degC` is five degrees below zero.
 - `*` and `/` combine quantities: `120 m / 10 s` is a speed. A result without a name in the table, such as `kg*m`, may be used inside a function, but not as the type of a field (`A122`).
 - `+`, `-` and comparisons need the same quantity (`A120`).
-- **Temperature:** `degC` is a point on the scale, `K` a point or a difference. `20 degC + 5 K` is `25 degC`; `20 degC + 5 degC` is an error (`A123`); `25 degC - 20 degC` is `5 K`.
-- **`dB`** adds to `dB` only. `gain(-6 dB)` gives the factor.
+- **Temperature:** `degC` is a point on the scale, `K` a difference. They never convert into each other (`A123`). `20 degC + 5 K` is `25 degC`, `25 degC - 20 degC` is `5 K`, and `20 degC + 5 degC` is an error. `average(temperatures)` exists for points.
+- **Angle is a quantity of its own.** This keeps `Nm` apart from `J`, and `Hz` apart from `rad/s`: torque times rotation is a power, `1 / 2 s` is a frequency. Where an angle disappears, a function says so: `rolling_speed(rotation, radius: 0.48 m)`, `torque(force, lever: 0.3 m)`.
+- **`dB`** adds to `dB` only. `gain(-6 dB)` gives the factor for the amplitude, about `0.501`.
+- **Stored** is always the first unit of this list: m, s, kg, m/s, m/s2, rad, rad/s, N, Nm, Pa, W, J, V, A, As, degC, K, m3, m3/s, Hz, dB.
 - `number(length, unit: m)` gives the plain number in the named unit.
 
 ## 1.4 Written and inferred types
@@ -95,20 +103,23 @@ fn braking_distance(speed: m/s, deceleration: m/s2) -> m {
 
 - The compiler looks at the first value only, never at later uses. When that is not enough, as in `let found = []`, the type must be written (`A131`): `let found: list<Door> = []`.
 - `types: explicit` in the pack file requires types for local variables too (`A132`).
-- `let` never changes. `let mut` may change its value, but not its type (`A133`).
+- `let` never changes. `let mut` may get another value, but not another type (`A133`).
 
 ## 1.5 Functions
 
 ```text
-fn nearest(doors: list<Door>, place: Point) -> optional<Door> { ... }
+fn nearest(doors: list<Door>, place: Point) -> optional<ref<Door>> { ... }
 ```
 
 - The return type stands behind `->`. Without it, the function returns nothing.
-- Every call names its arguments, except the first: `nearest(doors, place: stop)`. Leaving out a name is an error (`A140`). A wrong order can therefore not go unnoticed.
+- Every call names its arguments: `nearest(doors, place: stop)`. Only the first may go without a name; leaving out another one is an error (`A140`). A wrong order can therefore not go unnoticed.
+- A parameter can have an outer name for the caller and an inner one for the body: `fn green(for vehicle: Vehicle)` is called `green(for: bus)`.
+- **`mut fn`** marks a function that changes the state of its thing. Every `sequence` counts as `mut`. A plain `fn` must not call one on `self` or on its parts (`A144`), so whoever reads `fn` knows that nothing happens.
+- **`fails`** lists the errors a function can report: `fn read() -> bar fails SensorBroken`. It must be written in traits and for `public` functions (`A145`). Elsewhere the compiler works it out.
 - A parameter may have a constant as its default: `chime: bool = true`.
 - Two functions of one name in the same place are an error (`A141`). There is no overloading.
-- A function may call itself only if it lists its errors (see part 4), and never in the `tick` phase (`A142`).
-- `a |> f(b)` means `f(a, b)`: the left value becomes the first argument.
+- In the `tick` phase, functions must not call themselves, directly or through others (`A142`). Where the compiler cannot see it, because a trait stands in between, the instruction budget ends the call.
+- `a |> f(place: b)` means `f(a, place: b)`: the left value becomes the first argument.
 - A function that takes several ticks is a `sequence` (part 4).
 
 **Operators**, from strong to weak. Operators of the same line are read from left to right.
@@ -127,6 +138,8 @@ fn nearest(doors: list<Door>, place: Point) -> optional<Door> { ... }
 | 10 | `\|>` |
 | 11 | `else` |
 
+`else` as an operator gives a replacement for an error or for `none`. It ends a `let`, an assignment, a `return` or an argument; anywhere else it needs parentheses (`A146`): `if (tank.read() else 0 bar) < 5 bar { ... }`.
+
 Comparisons cannot be chained (`A143`): write `a < b and b < c`, or `b in a..c`.
 
 ## 1.6 Control flow
@@ -137,7 +150,8 @@ let label: text = if doors.count > 2 { "long" } else { "short" }
 switch door.phase {
     Closed         => lamp.off()
     Moving(speed)  => lamp.blink(rate: 2 Hz)
-    Blocked        => lamp.on()
+    Open           => lamp.on()
+    Blocked        => lamp.blink(rate: 5 Hz)
 }
 
 for door in doors { door.close() }
@@ -146,9 +160,13 @@ while tank.pressure < 8 bar { compressor.step() }
 ```
 
 - A condition must be a `bool` (`A150`). `if count` does not exist; write `count > 0`.
+- A block that is used as a value has the value of its last line.
+- In the head of `if`, `switch`, `for` and `while`, a `new ... { }` needs parentheses, because `{` begins the block there.
 - As a value, `if` needs an `else`, and both sides the same type (`A151`).
 - `switch` must cover every case (`A152`). `else` covers the rest. For an `enum` of the own pack, `else` gives a hint, because it hides cases that are added later.
-- `for i in 1..3` counts 1, 2, 3. The list of a `for` must not change inside its loop (`A153`).
+- `for i in 1..3` counts 1, 2, 3. A range with two `int` ends consists of `int` here. A range that runs backwards has no elements.
+- Positions in a list begin at 1. `list[i]` gives an `optional`.
+- `for` runs over the list as it was at the start. Changes inside the loop do not disturb it.
 - `break` and `continue` do not exist. A search ends with `return` from a function.
 
 ## 1.7 `enum`
@@ -162,7 +180,9 @@ enum DoorPhase {
 }
 ```
 
-Cases may carry values, which `switch` takes out. A branch that does not need them leaves them out, as `Blocked` does in section 1.6. `optional<T>` is such an `enum` with the cases `some(value)` and `none`.
+The full name of a case is `DoorPhase.Closed`. Where the type is known, `Closed` is enough. Values in a pattern stand in the order of the declaration. Cases may carry values, which `switch` takes out. A branch that does not need them leaves them out, as `Blocked` does in section 1.6. `optional<T>` is such an `enum` with the cases `some(value)` and `none`; these two are written small because they belong to the language.
+
+An **error** is declared in the same way as a struct: `error DoorBlocked { by: text }`. Only errors can stand behind `fail` and `fails` (`A154`).
 
 ## 1.8 `struct`
 
@@ -172,7 +192,7 @@ A `struct` says what a thing is and what it consists of.
 /// A two-leaf swing door.
 struct SwingDoor {
     open_time:  s = 2.1 s            // definition, with a usual value
-    width:      m                    // definition, must be given when created
+    width:      m = 1.2 m            // definition
     state phase: DoorPhase = Closed  // state
     left_leaf:  Leaf = new Leaf {}   // part
     right_leaf: Leaf = new Leaf {}
@@ -187,7 +207,7 @@ struct SwingDoor {
 
 - A struct has **getters only**. It contains no functions (`A160`).
 - State must have a start value (`A161`).
-- A field without a usual value must be given by `new` (`A162`). An unknown field is an error with the nearest known name as a suggestion (`A163`).
+- A field without a usual value must be given by `new` (`A162`). A usual value may use constants and the fields above it. An unknown field is an error with the nearest known name as a suggestion (`A163`).
 - A struct must not contain itself, not even through other structs (`A164`). Use an `optional` part.
 - There is no inheritance.
 
@@ -198,8 +218,8 @@ A `trait` says what a thing can do, without saying how.
 ```text
 trait Door {
     out position: 0..1
-    sequence open()
-    sequence close()
+    sequence open() fails DoorBlocked
+    sequence close() fails DoorBlocked
 
     fn is_open() -> bool { return self.position > 0.95 }   // usual behaviour
 }
@@ -208,7 +228,7 @@ trait Door {
 - `out` is a value that everybody may read.
 - A function with a body is the usual behaviour. An `impl` may replace it.
 - A trait may demand others: `trait PowerDoor: Door + Electric`. This is a demand, not inheritance: nothing is passed on.
-- `x is Door` asks for an ability. In the branch where it is true, `x` can be used as a `Door`. Asking for a struct is an error (`A170`).
+- `x is Door` asks for an ability. In the `if` branch, and behind an `and`, `x` can then be used as a `Door`. This works for `let` names and parameters only, because a field could change in between. Asking for a struct is an error (`A170`).
 
 ## 1.10 `impl`
 
@@ -237,77 +257,131 @@ impl SwingDoor {                                  // without a trait
 }
 ```
 
-- An `impl` **for a trait** must supply every `out` and every function that has no usual behaviour (`A180`), and nothing else (`A181`).
-- `impl` only reads. `impl mut` may change the thing's own state (`A182`).
+- An `impl` **for a trait** must supply every `out` and every function that has no usual behaviour (`A180`), and nothing else (`A181`). It must not report errors that the trait does not list (`A186`). A field or state of the same name does not supply an `out` by itself; write `out position = self.position`.
+- `impl` only reads: it holds no `mut fn` and no `sequence` (`A182`). `impl mut` may change the thing's own state.
+- An `out` expression only reads.
 - One trait has at most one `impl` per struct (`A183`). An `impl` must stand in the pack of the struct or of the trait (`A184`), so two foreign packs cannot contradict each other. An instance may still have its own (part 2).
+- If two traits of a struct have a function of the same name, the call names the trait: `Door.open(entrance)` (`A187`).
 - `self` must be written. Without it, a name is a local variable or a parameter.
 
-**Getters and setters** exist without being written. `door.open_time` reads. `door.open_time = 1.8 s` is possible only when the struct has an `impl mut` and the instance was created with `new mut` (`A185`). They can be written to check a value. Inside a setter, the assignment to its own field writes directly and does not call the setter again:
+**Getters and setters** exist without being written.
+
+- **Getters** exist for everything. A computed value is an `fn` or an `out`.
+- **Setters** exist for definitions, never for state. They need an `impl mut` and a thing that was created with `new mut`.
+- `mut SwingDoor` is the type of such a thing. A function that sets something must ask for it (`A185`):
+
+```text
+fn make_faster(door: mut SwingDoor) {
+    try door.open_time = 1.8 s        // "try", because this setter can fail
+}
+```
+
+A `mut T` can be used where a `T` is wanted, but not the other way round (`A188`). What is set takes effect at the next tick.
+
+A setter can be written to check a value. Inside it, the assignment to its own field writes directly. It is the only place where the thing's own code writes a definition (`A189`):
 
 ```text
 impl mut SwingDoor {
-    set open_time(value: s) {
+    set open_time(value: s) fails TooFast {
         if value < 0.5 s { fail TooFast }
         self.open_time = value
     }
 }
 ```
 
+The two uses of `mut` side by side:
+
+| Written | Allows | Needs |
+| :--- | :--- | :--- |
+| `mut fn`, `sequence` in an `impl mut` | changing **state** | nothing: works on every instance, also on an unchangeable AI bus |
+| `new mut`, `mut T` | changing the **definition** | the instance must have been created that way |
+
 ## 1.11 Ownership
 
-Three rules. The compiler checks them without any extra notation.
+There are **values** and **things**.
+
+- **Values** are copied: `bool`, `int`, `number`, measured values, `money`, `text`, and every `enum`, `list`, `optional` and `struct` that consists only of values and has neither state nor an `impl mut`. A `Point` is a value.
+- Everything else is a **thing**: a door, a ticket, a bus. It exists once.
+
+Four rules for things. The compiler checks them without extra notation, apart from the word `give`.
 
 1. **Every thing has one owner:** the thing it is a part of, the function that created it, or the world.
-2. **Only the owner's side changes state.** Code writes `self.` state and nothing else (`A190`). To make another thing do something, call its functions.
-3. **`give` moves a thing to a new owner.** The old name is dead afterwards (`A191`).
+2. **Only a thing itself changes its state.** Code writes `self.name`, exactly one step (`A190`). `self.left_leaf.phase = Open` is an error; call `self.left_leaf.move_to(1)`.
+3. **`give` moves a thing to a new owner.** The old name is dead afterwards (`A191`), also when it was given away in only one branch. Inside a loop, a thing from outside the loop cannot be given (`A193`). `let b = a` is not possible for a thing (`A194`); write `let b = give a`.
+4. **A parameter only lends.** The function may use the thing, but not keep it, give it away or return it (`A192`), unless the parameter is declared with `give`.
 
 ```text
-let ticket = printer.print(fare: 2.90 EUR)
-give ticket to passenger
-log(ticket.number)              // error A191: the ticket was given to passenger
+trait Receiver {
+    mut fn receive(item: give Ticket)
+}
+
+let ticket = printer.print(fare: 2.90 EUR)    // the function that creates it hands it to us
+passenger.receive(give ticket)
+log(ticket.number)                            // error A191: the ticket was given away
 ```
 
-- A parameter lends a thing: the function may read it and call its functions, but not keep it (`A192`). To keep it, the function must receive it by `give`; its parameter is then written `ticket: give Ticket`.
-- Values (`bool`, `int`, `number`, measured values, `money`, `text`, and `enum`, `list` and `optional` of these) are copied and can be used freely.
-- To remember a thing without owning it, store a **reference**: `target: ref<Stop>`. The thing may disappear, so reading a reference gives an `optional`.
+- `give ticket to passenger` means the same as `passenger.receive(give ticket)`. It needs a function `receive` with a matching parameter (`A195`).
+- `return` passes a new thing to the caller. Something lent can be returned only as a reference.
+- A part can be given away only if its field is `optional`; the field is `none` afterwards (`A196`).
+- **References** remember a thing without owning it: `target: ref<Stop> = ref(stop)`. The thing may disappear, so using a reference gives an `optional`: `if self.target is some(stop) { ... }`. A reference is a value.
 
 ## 1.12 Grammar of this part
 
-`x?` is optional, `x*` any number, `x+` at least one. `sep` is a comma or a new line.
+`x?` is optional, `x*` any number. `items(x)` is `(x (sep x)* sep?)?`, where `sep` is a comma or a new line. `end` is a new line, or the `}` that follows.
 
 ```text
 file        = use* element*
-use         = "use" path
-element     = "public"? (struct | trait | impl | enum | fn | sequence)
-struct      = "struct" TypeName "{" (field sep)* "}"
+use         = "use" path end
+element     = "public"? (struct | error | trait | impl | enum | fn | sequence)
+struct      = "struct" TypeName "{" items(field) "}"
+error       = "error" TypeName ("{" items(field) "}")?
 field       = "state"? name ":" type ("=" expression)?
-trait       = "trait" TypeName (":" path ("+" path)*)? "{" (out | signature body?)* "}"
+trait       = "trait" TypeName (":" path ("+" path)*)? "{" ((out | signature block?) end)* "}"
 out         = "out" name ":" type
-impl        = "impl" "mut"? (path "for")? path "{" (outvalue | set | fn | sequence)* "}"
+impl        = "impl" "mut"? (path "for")? path "{" ((outvalue | set | fn | sequence) end)* "}"
 outvalue    = "out" name "=" expression
-set         = "set" name "(" parameter ")" block
-enum        = "enum" TypeName "{" (Case ("(" parameters ")")? sep)* "}"
-signature   = ("fn" | "sequence") name "(" parameters? ")" ("->" type)?
-fn          = signature block
+set         = "set" name "(" parameter ")" fails? block
+enum        = "enum" TypeName "{" items(Case ("(" parameters ")")?) "}"
+signature   = ("mut"? "fn" | "sequence") name "(" parameters? ")" ("->" type)? fails?
+fails       = "fails" path ("," path)*
+fn          = signature block                  // "fn" and "sequence" alike
 parameters  = parameter ("," parameter)*
-parameter   = name ":" "give"? type ("=" constant)?
-type        = "bool" | "int" ("(" range ")")? | "number" | "text" | unit | range | path
+parameter   = outer? name ":" "give"? type ("=" constant)?
+outer       = name | reserved word
+
+type        = "bool" | "int" ("(" range ")")? | "number" | "text" | unit | range
             | "money" "(" currency ")" | ("list" | "optional" | "ref") "<" type ">"
+            | "mut"? path
 range       = constant ".." constant
-block       = "{" statement* "}"
+path        = (name ".")* (TypeName | name)
+
+block       = "{" (statement end)* "}"
 statement   = let | assign | return | give | fail | for | while | expression
 let         = "let" "mut"? name (":" type)? "=" expression
-assign      = (name | "self" ("." name)+ | expression "." name) "=" expression
+assign      = "try"? (name | expression "." name) "=" expression
 return      = "return" expression?
 give        = "give" name "to" expression
-fail        = "fail" TypeName record?
+fail        = "fail" path record?
 for         = "for" name "in" expression block
 while       = "while" expression block
+
+expression  = the operators of section 1.5, over operand
+operand     = literal | name | "self" | "(" expression ")" | "[" items(expression) "]"
+            | if | switch | new | "give" name | "try" operand
+            | operand "." name | operand "(" arguments? ")" | operand "[" expression "]"
+arguments   = argument ("," argument)*
+argument    = (outer ":")? expression
+if          = "if" expression block ("else" (if | block))?
+switch      = "switch" expression "{" items(pattern "=>" (expression | statement | block)) "}"
+pattern     = path ("(" name ("," name)* ")")? | constant | range | "else"
+test        = expression "is" pattern          // one of the operators
 new         = "new" "mut"? path record
-record      = "{" (name ":" expression sep)* "}"
+record      = "{" items(name ":" expression) "}"
+literal     = "true" | "false" | "none" | number | measured value | money | text
+constant    = "-"? literal | path
 ```
 
-An `expression` is built from the operators in section 1.5, with `if`, `switch`, `new` and calls as its smallest parts. `ask`, `try`, `else` for results, `wait`, `all` and `first` follow in part 4; instances and places in part 2.
+`ask`, `wait`, `all` and `first` follow in part 4; instances and places in part 2.
 
 ## 1.13 Conformance tests
 
@@ -331,4 +405,4 @@ A compiler passes when it reports exactly the named errors in exactly these line
 | O3 | Naming every argument but the first: too strict for `clamp(x, 0, 1)`? | `std` maths may be marked as an exception |
 | O4 | The unit list: what do weather and heating still need? | decide with the first real uses, not in advance |
 | O5 | Generic structs written by authors, such as `Buffer<T>` | not in the first edition; `list`, `optional` and `ref` only |
-| O6 | The ADR writes `green(for: self)`, but `for` is reserved and cannot be read inside the function | a second, inner name: `green(for vehicle: Vehicle)` |
+| O6 | Lists begin at 1. This suits "door 1" and OMSI authors less than programmers expect | keep 1 and test it with authors |

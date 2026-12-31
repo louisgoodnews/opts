@@ -67,22 +67,23 @@ trait Door {
 
 struct SwingDoor {
     open_time: s = 2.1 s         // definition
-    state position: 0..1 = 0     // changed only by the impl
-    left_leaf:  Leaf
-    right_leaf: Leaf
+    left_leaf:  Leaf = new Leaf {}   // each leaf has its own state
+    right_leaf: Leaf = new Leaf {}
 }
 
 impl mut Door for SwingDoor {
+    out position = (self.left_leaf.position + self.right_leaf.position) / 2
+
     sequence open() {
         all {
-            left_leaf.move_to(1)
-            right_leaf.move_to(1)
+            self.left_leaf.move_to(1)
+            self.right_leaf.move_to(1)
         }
     }
     sequence close() {
         all {
-            left_leaf.move_to(0)
-            right_leaf.move_to(0)
+            self.left_leaf.move_to(0)
+            self.right_leaf.move_to(0)
         }
     }
 }
@@ -108,7 +109,7 @@ instance "1520" = new Musterbus_18 {
     door_2.left_leaf.move_to: delayed by 0.3 s          // the default, plus a quirk
 }
 
-impl Door for "1520".door_3 {                           // behaviour of this car only
+impl mut Door for "1520".door_3 {                       // behaviour of this car only
     sequence open() {
         warning_tone.play()
         wait 1 s
@@ -270,7 +271,7 @@ The script decides where a part sits. The 3D model supplies the shape and, if it
 ```text
 struct Musterbus_18 {
     roof_front: Point = body.point("roof_front")                       // a named point of the model
-    roof_rear:  Point = body.at { forward: -4.20 m, up: 3.05 m }       // or a place given in the script
+    roof_rear:  Point = body.at(forward: -4.20 m, up: 3.05 m)       // or a place given in the script
 }
 
 instance "1520" = new Musterbus_18 {
@@ -301,7 +302,7 @@ What Anima describes is complex, so writing it must not be. The rule: **one way 
 
 Inference costs nothing while the simulation runs, because it is finished before the script starts. It is also kept cheap for the compiler: it never looks beyond one function, there are no implicit conversions, and overloads do not exist. That is where Swift's checker becomes slow, and Anima leaves it out. A pack may demand written types everywhere (`types: explicit`).
 
-**Results.** Every call gives a result, without anybody writing `Result` in a signature.
+**Results.** Every call gives a result, without anybody writing `Result` in a signature. Traits and public functions list their possible errors behind `fails`, so that a caller knows them even when another part is installed.
 
 ```text
 ask door_2.open() {                      // deal with both cases
@@ -332,7 +333,7 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 
 | Form | Example | Meaning |
 | :--- | :--- | :--- |
-| Pipe | `passengers \|> waiting() \|> nearest(door_2)` | read from left to right instead of inside out |
+| Pipe | `passengers \|> waiting() \|> nearest(place: door_2)` | read from left to right instead of inside out |
 | Sequence | `wait 1 s`, `all { }`, `first { }` | steps that last several ticks; only allowed in a `sequence` |
 | Handshake | `ask signal.green(for: self) within 20 s { ... }` | one side asks, the other **accepts** or **refuses**, and silence becomes the error `Timeout` |
 | Handover | `give ticket to passenger` | exactly one owner; the giver can no longer use the ticket |
@@ -340,7 +341,7 @@ fail DoorBlocked { by: passenger }       // report an error of my own
 ```text
 // The other side of the handshake.
 impl mut Requests for TrafficLight {
-    on ask green(for: Vehicle) {
+    on ask green(for vehicle: Vehicle) {
         if program.can_extend() { accept } else { refuse BusyJunction }
     }
 }
