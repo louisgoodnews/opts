@@ -5,6 +5,7 @@ Run: python3 scripts/test_asset_check.py"""
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -56,6 +57,64 @@ class CheckGlbTests(unittest.TestCase):
         self.assertRegex(ac.check_glb(ac.sample_glb(), {"vertices": 6})[0], "^expected.json:")
 
 
+def glb_with(edit):
+    """The sample GLB with `edit(gltf)` applied to its JSON chunk; the binary chunk is kept."""
+    data = ac.sample_glb()
+    gltf = ac.read_gltf(data)
+    edit(gltf)
+    json_length = struct.unpack_from("<I", data, 12)[0]
+    binary = data[20 + json_length + 8:]
+    text = json.dumps(gltf).encode("utf-8")
+    text += b" " * (-len(text) % 4)
+    chunks = (struct.pack("<2I", len(text), 0x4E4F534A) + text
+              + struct.pack("<2I", len(binary), 0x004E4942) + binary)
+    return struct.pack("<3I", 0x46546C67, 2, 12 + len(chunks)) + chunks
+
+
+class RealValidatorTests(unittest.TestCase):
+    """The Khronos package itself, found through NODE_PATH as in the gate environment."""
+
+    def setUp(self):
+        try:
+            self.node = ac.node_executable()
+        except ac.Unavailable as error:
+            self.skipTest(str(error))
+        tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+
+    def validate(self, data):
+        path = self.tmp / "file.glb"
+        path.write_bytes(data)
+        try:
+            return ac.khronos_errors(path, self.node)
+        except ac.Unavailable as error:
+            self.skipTest(str(error))
+
+    def test_good_sample_has_no_validator_errors(self):
+        self.assertEqual(self.validate(ac.sample_glb()), [])
+
+    def test_broken_gltf_is_rejected_by_the_validator(self):
+        # Container-valid, so only the Khronos validator sees the bad accessor type.
+        def bad_type(gltf):
+            gltf["accessors"][0]["type"] = "VEC7"
+        problems = self.validate(glb_with(bad_type))
+        self.assertTrue(problems, "the validator accepted a broken glTF")
+        self.assertRegex(problems[0], "^V1: ")
+
+    def test_other_version_than_pinned_is_refused(self):
+        package = self.tmp / "node_modules" / "gltf-validator"
+        package.mkdir(parents=True)
+        (package / "index.js").write_text(FAKE_VALIDATOR, encoding="utf-8")
+        (package / "package.json").write_text(json.dumps({"name": "gltf-validator", "version": "0.0.0",
+                                                          "main": "index.js"}), encoding="utf-8")
+        path = self.tmp / "file.glb"
+        path.write_bytes(ac.sample_glb())
+        with mock.patch.dict(os.environ, {"NODE_PATH": str(package.parent)}):
+            problems = ac.khronos_errors(path, self.node)
+        self.assertIn(f"V1: pinned gltf-validator {ac.GLTF_VALIDATOR_VERSION}, found 0.0.0", problems)
+
+
 class FixtureTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
@@ -105,6 +164,8 @@ class FixtureTests(unittest.TestCase):
         package = self.tmp / "node_modules" / "gltf-validator"
         package.mkdir(parents=True)
         (package / "index.js").write_text(FAKE_VALIDATOR, encoding="utf-8")
+        (package / "package.json").write_text(json.dumps({"name": "gltf-validator", "main": "index.js",
+            "version": ac.GLTF_VALIDATOR_VERSION}), encoding="utf-8")
         self.write(ac.sample_glb())
         with mock.patch.dict(os.environ, {"NODE_PATH": str(package.parent)}):
             self.assertEqual(ac.main(["validator"], root=self.tmp / "assets"), 0)
