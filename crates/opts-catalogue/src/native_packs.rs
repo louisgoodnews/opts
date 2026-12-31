@@ -30,8 +30,8 @@ pub enum NativePackError {
     Manifest {
         /// Manifest file path.
         path: PathBuf,
-        /// Validation error.
-        source: PackError,
+        /// Validation error; boxed because every `Result` of this module carries its size.
+        source: Box<PackError>,
     },
     /// Required `.vbl` behaviour script is missing on disk.
     #[error("missing required VBL script '{0}'")]
@@ -118,7 +118,7 @@ pub fn scan_native_packs(packs_root: &Path) -> Result<Vec<NativePackEntry>, Nati
         let text = read_text(&pack_file)?;
         let pack = PackManifest::from_toml(&text).map_err(|source| NativePackError::Manifest {
             path: pack_file.clone(),
-            source,
+            source: Box::new(source),
         })?;
         let vehicles_root = dir.join(&pack.roots.vehicles);
         let mut vehicle_files = Vec::new();
@@ -146,7 +146,7 @@ fn load_vehicle(pack_root: &Path, vf: &Path) -> Result<NativeVehicleEntry, Nativ
     let manifest =
         VehicleManifest::from_toml(&text).map_err(|source| NativePackError::Manifest {
             path: vf.to_path_buf(),
-            source,
+            source: Box::new(source),
         })?;
     let behaviour_path = pack_root.join(&manifest.behaviour.source);
     if !behaviour_path.is_file() {
@@ -162,7 +162,7 @@ fn load_vehicle(pack_root: &Path, vf: &Path) -> Result<NativeVehicleEntry, Nativ
         .validate_parts(&parts)
         .map_err(|source| NativePackError::Manifest {
             path: vf.to_path_buf(),
-            source,
+            source: Box::new(source),
         })?;
     Ok(NativeVehicleEntry {
         manifest,
@@ -176,6 +176,19 @@ fn load_part(path: &Path) -> Result<PartManifest, NativePackError> {
     let text = read_text(path)?;
     PartManifest::from_toml(&text).map_err(|source| NativePackError::Manifest {
         path: path.to_path_buf(),
-        source,
+        source: Box::new(source),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::NativePackError;
+
+    /// Clippy refuses error types of 128 bytes and more. A path takes 8 bytes more on Windows than
+    /// on Linux, so the limit here is low enough to notice the growth on every system.
+    #[test]
+    fn the_error_stays_small_enough_for_windows() {
+        let size = size_of::<NativePackError>();
+        assert!(size <= 96, "NativePackError has {size} bytes");
+    }
 }
