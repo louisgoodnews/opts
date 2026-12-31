@@ -61,10 +61,12 @@ The roadmap is not here: milestones (`M-NNNN`) stay in
 python3 scripts/planning/planning.py check       # valid, and the generated files are current
 python3 scripts/planning/planning.py generate    # rewrite ISSUES.md and PRIORITY-LIST.md
 python3 scripts/roadmap_audit.py --check         # board, milestones and roadmap agree
+python3 scripts/planning/board_status.py check   # each card's marker matches its issue's status
 ```
 
-Both checks run in the module `20-docs` of the local CI. A merge conflict in a generated file is solved by
-running `generate`, never by hand.
+All three checks run in the module `20-docs` of the local CI. `board_status.py` compares the marker of each issue's own card in `BOARD.md` with its frontmatter status; contradictions that are not explained in `board-status-known.txt` fail the check, and that list can only shrink.
+
+A merge conflict in a generated file is solved by running `generate`, never by hand.
 
 A branch from before the move may still add an issue under `docs/dev/issues/` or a line to
 `docs/dev/BOARD.md`. The check refuses both. `python3 scripts/planning/migrate_issues.py move` and then
