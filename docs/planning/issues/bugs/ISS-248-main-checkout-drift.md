@@ -2,8 +2,8 @@
 id: ISS-248
 type: bug
 title: "Main checkout falls behind after worktree pushes"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0052
@@ -22,7 +22,7 @@ updated: 2026-12-31
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | M-0052 |
-| **Status** | in progress: `scripts/checkout_status.py` reports checkouts behind `origin/master` (`f5ae7243`); open: the sentence in CLAUDE.md section 2 on who fast-forwards the main checkout, an owner decision. |
+| **Status** | done (2026-12-31): CLAUDE.md section 2 says that the owner fast-forwards the main checkout (owner approval 2026-12-31); `scripts/checkout_status.py --main` reports when it is behind (`f5ae7243`, `ce439da0`). |
 | **Area** | process and tooling |
 | **Source** | session of 2026-12-27 |
 

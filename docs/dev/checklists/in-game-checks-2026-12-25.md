@@ -6,7 +6,7 @@ list ([CLAUDE.md](../../../CLAUDE.md) section 6). Commit no screenshot and no OM
 
 ## Common setup (all items)
 
-1. Build the commit under test (`cb9d6e43` or later) and note its hash: `cargo-seq.sh build --release -p opts-game -p opts-cli`.
+1. Build the commit under test (`cb9d6e43` or later) and note its hash: `python3 scripts/locked.py cargo build --release -p opts-game -p opts-cli`.
    Follow the rustrim `game.lock` rule for every run.
 2. In one shell (the binaries are under your target directory; `target/release` is assumed):
 

@@ -22,7 +22,7 @@ fail=0
 note() { echo "[drive-by] $*"; }
 blocker() { echo "[drive-by] BLOCKER: $*" >&2; exit 2; }
 
-[ -x "$GAME" ] || blocker "no game binary at $GAME (build with cargo-seq.sh build -p opts-game)"
+[ -x "$GAME" ] || blocker "no game binary at $GAME (build with python3 scripts/locked.py cargo build -p opts-game)"
 command -v firefox >/dev/null || blocker "firefox not found"
 command -v python3 >/dev/null || blocker "python3 not found"
 [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] || blocker "no display session (DISPLAY/WAYLAND_DISPLAY unset); the game is windowed"

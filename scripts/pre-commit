@@ -24,13 +24,10 @@ set -euo pipefail
 ROOT_DIR="$(git rev-parse --show-toplevel)"
 cd "$ROOT_DIR"
 
-# Every cargo call goes through the build lock (CLAUDE.md section 4): `cargo-seq.sh` is not
-# tracked in git, so fall back to plain `cargo` with a warning when it is not installed here.
-CARGO_SEQ="$(command -v cargo-seq.sh || true)"
-if [ -z "$CARGO_SEQ" ]; then
-    echo >&2 "pre-commit hook: cargo-seq.sh not found; running cargo without the build lock."
-    CARGO_SEQ=cargo
-fi
+# Every cargo call goes through the build lock (CLAUDE.md section 4, `scripts/locked.py`).
+# The path is absolute: the checks may run in an export of the index.
+PYTHON="$(command -v python3 || command -v python)" || { echo >&2 "pre-commit hook: Python 3 not found."; exit 1; }
+CARGO=("$PYTHON" "$ROOT_DIR/scripts/locked.py" cargo)
 
 fail() {
     echo >&2 ""
@@ -74,14 +71,14 @@ fi
 cd "$WORK"
 
 echo "1. Formatting (cargo fmt)..."
-"$CARGO_SEQ" fmt --all -- --check || fail "formatting check failed. Run 'cargo fmt' and stage the result."
+"${CARGO[@]}" fmt --all -- --check || fail "formatting check failed. Run 'cargo fmt' and stage the result."
 
 echo "2. Clippy (-D warnings)..."
-"$CARGO_SEQ" clippy --workspace --all-targets --all-features -- -D warnings \
+"${CARGO[@]}" clippy --workspace --all-targets --all-features -- -D warnings \
     || fail "cargo clippy found warnings or errors."
 
 echo "3. Rustdoc (-D warnings)..."
-RUSTDOCFLAGS="-D warnings" "$CARGO_SEQ" doc --workspace --no-deps \
+RUSTDOCFLAGS="-D warnings" "${CARGO[@]}" doc --workspace --no-deps \
     || fail "rustdoc found warnings or errors (broken or private doc links)."
 
 echo "4. Roadmap copies, links, audit, planning files, crate graph, structure and OMSI boundary..."
@@ -101,7 +98,7 @@ python3 scripts/omsi_uses.py --check \
 
 if [ "${OPTS_PRECOMMIT_TESTS:-0}" = "1" ]; then
     echo "5. Tests (cargo test)..."
-    "$CARGO_SEQ" test --workspace --all-features || fail "tests failed."
+    "${CARGO[@]}" test --workspace --all-features || fail "tests failed."
 fi
 
 record_evidence

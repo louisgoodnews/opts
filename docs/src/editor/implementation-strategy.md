@@ -62,7 +62,7 @@ Total: about 45–60 working weeks, roughly 12–18 months part-time. Low confid
 5. **Layer rules.** Mitigated by ADR-0060: no new Bevy crate, no code in `opts-core`.
 6. **Structure limits.** Signal: `structure_audit.py check` fails. Mitigation: small modules from the start.
 7. **Clean room and protected meshes.** Signal: an export path touches decoded meshes. Mitigation: read-only enforcement in the document layer.
-8. **Shared machine.** Builds are serialised through `cargo-seq.sh`. Mitigation: small test crates.
+8. **Shared machine.** Builds are serialised through `scripts/locked.py`. Mitigation: small test crates.
 
 ## 6. Extensions beyond the current specs
 

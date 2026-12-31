@@ -37,6 +37,9 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
      to origin: `git push origin master`.
   5. Remove your worktree (section 1), then touch the crate sources of the remaining
      worktrees (section 4).
+- The owner fast-forwards the main checkout with `git -C <path> merge --ff-only origin/master`; agents do
+  not touch it. `python3 scripts/checkout_status.py --main` reports whether it is behind and names that
+  command; it never runs it.
 - Never merge a commit that was not checked. If `master` moved after the gate, merge the new
   `master` into the agent branch and gate again.
 - Owner approval is not needed for these steps. Section 11 says what to do instead of asking.
@@ -61,9 +64,9 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
 
 - **Builds run one at a time.** Every `cargo` call holds the build lock. `scripts/local_ci.py` takes
   it itself for the modules that build (ISS-229); a caller that already holds it sets
-  `OPTS_BUILD_LOCK_HELD=1`. Outside the runner use the lock wrapper `cargo-seq.sh` (not tracked in git;
-  locate it with `command -v cargo-seq.sh`), or `seq-run.sh` for other build tools. Never run two
-  Rust builds in parallel.
+  `OPTS_BUILD_LOCK_HELD=1`. Outside the runner, run any command under the build lock with
+  `python3 scripts/locked.py <command>` from your worktree, for example
+  `python3 scripts/locked.py cargo test -p opts-l10n`. Never run two Rust builds in parallel.
   *Why:* on 2026-10-26 five parallel builds powered the machine off.
 - When another session (the rustrim project) is active, also follow its locks:
   `cargo-lowmem.sh`, `heavy.lock` for builds and `game.lock` for game runs; message

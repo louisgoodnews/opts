@@ -14,15 +14,12 @@ compiles. Editing files and `python scripts/local_ci.py --fast` are not builds.
 | You run | The lock |
 | :--- | :--- |
 | `python scripts/local_ci.py ...` | The runner takes it itself for the modules that build, and waits while another run holds it |
-| a single `cargo` call | `cargo-seq.sh <arguments>`; find it with `command -v cargo-seq.sh` (not tracked in git) |
-| another build tool | `seq-run.sh <command>` |
+| any other command that builds | `python3 scripts/locked.py <command>` from your worktree, for example `python3 scripts/locked.py cargo test -p opts-l10n` |
 | `local_ci.py` from a script that already holds the lock | set `OPTS_BUILD_LOCK_HELD=1`, or it waits for you |
 
 - Never start a second build to get around a wait, and never remove a lock that you did not take.
 - When the rustrim project is active, also use `cargo-lowmem.sh`, `heavy.lock` for builds and `game.lock` for game runs,
   and message that session before and after.
-- Bringing the lock wrappers into the repository is open:
-  [ISS-247](../planning/issues/tasks/ISS-247-lock-wrappers-into-repo.md).
 
 ## Before a long build
 

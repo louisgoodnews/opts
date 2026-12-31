@@ -70,7 +70,7 @@
 
 _None._
 
-## In Progress (109)
+## In Progress (107)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -118,8 +118,6 @@ _None._
 - [ISS-200](issues/epics/ISS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · medium · M-0201
 - [ISS-215](issues/epics/ISS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · medium · M-0202
 - [ISS-226](issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · medium · M-0202
-- [ISS-247](issues/tasks/ISS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · medium · M-0052
-- [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · medium · M-0052
 - [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · medium · M-0182
 - [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) Epic: Anima, the OPTS content language · epic · medium · M-0208
 - [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) Anima specification, part 1: types and objects · task · medium · M-0208 · docs
@@ -186,7 +184,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (80)
+## Closed (82)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -244,6 +242,8 @@ _None._
 - [ISS-234](issues/tasks/ISS-234-hook-evidence-reuse.md) Gate: reuse hook evidence for clippy, rustdoc and format when the tree is unchanged · task · medium · completed
 - [ISS-236](issues/tasks/ISS-236-perf-ai-traffic-writes-per-frame.md) AI traffic script path calls `writes()` per name per vehicle per frame · task · medium · M-0194 · completed
 - [ISS-243](issues/tasks/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md) owner decision: should Chrono-overlay tiles use the prefetched base parse? · task · medium · completed
+- [ISS-247](issues/tasks/ISS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · medium · M-0052 · completed
+- [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · medium · M-0052 · completed
 - [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · medium · M-0182 · completed
 - [ISS-004](issues/bugs/ISS-004-control-token-argv.md) Control token on command line and in shell history · bug · low · M-0043 · completed
 - [ISS-018](issues/bugs/ISS-018-bloom-hdr-docs.md) Bloom needs HDR (undocumented); intensities unmeasured; one test · bug · low · M-0122 · completed

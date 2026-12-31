@@ -34,16 +34,16 @@ git-ignored: they are where the fuzzer writes its grown corpus and crash artifac
 ## Running
 
 Needs cargo-fuzz and a nightly toolchain. Every cargo call goes through the shared build
-lock `cargo-seq.sh` (CLAUDE.md section 4). Run from `fuzz/`, with `$SCRATCH` set to a
+lock, `scripts/locked.py` (CLAUDE.md section 4). Run from `fuzz/`, with `$SCRATCH` set to a
 scratch folder outside the repository:
 
 ```sh
-cargo-seq.sh +nightly fuzz build x_parse
+python3 ../scripts/locked.py cargo +nightly fuzz build x_parse
 mkdir -p $SCRATCH/corpus/x_parse $SCRATCH/artifacts
 cp seeds/x_parse/* $SCRATCH/corpus/x_parse/
-cargo-seq.sh +nightly fuzz run x_parse $SCRATCH/corpus/x_parse -- \
+python3 ../scripts/locked.py cargo +nightly fuzz run x_parse $SCRATCH/corpus/x_parse -- \
   -max_total_time=60 -artifact_prefix=$SCRATCH/artifacts/
 ```
 
 The first corpus directory receives the new inputs, so it must be the scratch copy.
-Replay a crash with `cargo-seq.sh +nightly fuzz run x_parse <crash-file>`.
+Replay a crash with `python3 ../scripts/locked.py cargo +nightly fuzz run x_parse <crash-file>`.

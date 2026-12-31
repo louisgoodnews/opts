@@ -2,8 +2,8 @@
 id: ISS-247
 type: task
 title: "Build-lock wrappers live in the scratch folder"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0052
@@ -22,7 +22,7 @@ updated: 2026-12-31
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0052](../../../src/roadmap/phase-5/M-0052.md) |
-| **Status** | in progress: `scripts/locked.py` runs any command under the shared lock (`97a01bd5`); without the lock, two of its tests fail (overlap and waiting, checked 2026-12-31). Open: CLAUDE.md section 4 names the old wrappers, an owner decision. |
+| **Status** | done (2026-12-31): `scripts/locked.py` runs any command under the shared lock (`97a01bd5`); without the lock, two of its tests fail (overlap and waiting). CLAUDE.md section 4 names it since 2026-12-31 (owner approval the same day); the hook, `premerge_gate.sh`, BUILDS.md and the fuzz page use it. The wrapper is in `scripts/`, not `scripts/prflow/`, next to the other commands people call; dated records keep the old names. |
 | **Area** | process and tooling |
 | **Source** | session of 2026-12-27 |
 
