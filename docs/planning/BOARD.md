@@ -574,6 +574,7 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [ ] 🟠 **ISS-250: Board and issue statuses drift again after the 2026-12-27 merges** — [issue file](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md)
 - [ ] 🟠 **ISS-251: Board cards without an issue file, and when BOARD.md becomes generated** — [issue file](issues/tasks/ISS-251-board-cards-without-issue-file.md) · opened 2026-12-31 by [decision 0093](../decisions/0093-template-structure-adopted.md) (M-0182)
 - [ ] 🟡 **ISS-252: Epic: VBL as a complete language (M-0208)** — proposed 2026-12-31; [ADR-0061](../src/adr/0061-vbl-as-a-language.md) waits for the project lead, no code before that · [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md), [M-0208](../src/roadmap/phase-23/M-0208.md)
+- [ ] 🟡 **ISS-253: Research: one definition of the content language for both compilers (M-0208)** — opened 2026-12-31 on the project lead's request; the parts about the Python compiler need access to the vehicle building project · [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md)
 
 **2026-12-27 — ISS-222: bytecode compiler and VM (T3, M-0202)**
 

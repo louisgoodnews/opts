@@ -190,7 +190,7 @@ build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 
 
 **What stays in the engine.** Rendering, collision, the tyre and body solver, audio mixing and path finding remain Rust. VBL sets their parameters and connects to them at declared points; it does not replace them. This limit exists for speed and is moved per extension point, when a need is shown.
 
-**Later content.** A new engine feature that content may influence gets its VBL interface together with the feature, or a written reason why not. That is a change to the Definition of Done and therefore needs the project lead's approval (open question 4).
+**Later content.** A new engine feature that content may influence gets its VBL interface together with the feature, or a written reason why not. That is a change to the Definition of Done and therefore needs the project lead's approval (open question 2).
 
 ### 6. Further language features
 
@@ -323,14 +323,17 @@ All names are fictional. Both proofs are headless tests.
 
 Each step becomes its own milestone after this ADR is accepted.
 
+## ☑️ Answered by the project lead (2026-12-31)
+
+- **One language for authors.** `opts-script-lang` becomes the internal form. Authors learn and see only the outward language.
+- **The specification decides.** A written specification defines the language, and the Python compiler of the vehicle building project and the Rust compiler both follow it. The research for it is [ISS-253](../../planning/issues/tasks/ISS-253-research-one-definition-of-the-language.md).
+
 ## ❓ Open questions for the project lead
 
-1. **Name.** VBL stands for "Vehicle Behaviour Language" but now covers all content. Keep the letters and change the meaning, or rename before content exists?
-2. **`opts-script-lang` as a surface.** Recommended: it becomes the internal form, and authors see only VBL. Otherwise the project documents two languages.
-3. **Who defines VBL?** A VBL compiler in Python exists in the vehicle building project. Recommended: the specification of step 1 decides, and both compilers pass the same conformance tests.
-4. **Later content.** Should "every new feature that content may influence gets a VBL interface or a written reason" become part of the Definition of Done?
-5. **State stays private.** Section 3 gives setters for configuration only, not for state. Is that what "implicit setters" should mean?
-6. **Clean-room reading of the translator.** Section 9 is the project's technical reading of ADR-0002, not legal advice.
+1. **Name.** "Vehicle Behaviour Language" is too narrow now. The project lead suggested OSL (OPTS Scripting Language). That short form and the file extension `.osl` already belong to the Open Shading Language, which Blender supports, and OPTS authors use Blender. Proposal: **Takt**, extension `.takt`: the simulation tick, and the regular-interval timetable of public transport. A search on 2026-12-31 found a small music notation language and an unrelated developer tool of that name; it was not a trademark search. This ADR says VBL until the name is decided.
+2. **Later content.** Should "every new feature that content may influence gets an interface in the language or a written reason" become part of the Definition of Done?
+3. **State stays private.** Section 3 gives setters for configuration only, not for state. Is that what "implicit setters" should mean?
+4. **Clean-room reading of the translator.** Section 9 is the project's technical reading of ADR-0002, not legal advice.
 
 ## 🔗 References
 
