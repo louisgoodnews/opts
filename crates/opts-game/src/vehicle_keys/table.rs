@@ -38,7 +38,7 @@ pub const ACTIONS: &[VehicleKeyAction] = &[
     action!("indicator_off", "blinker_off", "NumpadDecimal", false),
     action!("hazard", "blinker_warn_toggle", "B", false),
     action!("horn", "horn", "H", true),
-    action!("wiper", "kw_wipermode_up", "none", false),
+    action!("wiper", "kw_wipermode_up", "Ctrl+W", false),
     // Buses: the doors one by one and all at once; the trams only clear the doors and choose the
     // side (`bus_doorfront0/1` of a tram are its open and close buttons, which stay on the mouse).
     action!(
@@ -60,7 +60,7 @@ pub const ACTIONS: &[VehicleKeyAction] = &[
     action!(
         "door_3",
         "bus_doorfront2",
-        "Ctrl+NumpadDivide",
+        "Shift+NumpadDivide",
         false,
         Scope::Bus,
         None
@@ -68,7 +68,7 @@ pub const ACTIONS: &[VehicleKeyAction] = &[
     action!(
         "door_4",
         "bus_doorfront3",
-        "Ctrl+NumpadMultiply",
+        "Shift+NumpadMultiply",
         false,
         Scope::Bus,
         None

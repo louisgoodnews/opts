@@ -42,11 +42,11 @@
 | Indicators off | `indicator_off` | Num . | `blinker_off` | no |
 | Hazard lights | `hazard` | B | `blinker_warn_toggle` | no |
 | Horn | `horn` | H | `horn` | yes |
-| Wipers up | `wiper` | none (OMSI: W, the throttle here) | `kw_wipermode_up` | no |
+| Wipers up | `wiper` | Ctrl+W (OMSI: W, the throttle here) | `kw_wipermode_up` | no |
 | Door 1 (buses) | `door_1` | Num / | `bus_doorfront0` | no |
 | Door 2 (buses) | `door_2` | Num * | `bus_doorfront1` | no |
-| Door 3 (buses) | `door_3` | Ctrl+Num / | `bus_doorfront2` | no |
-| Door 4 (buses) | `door_4` | Ctrl+Num * | `bus_doorfront3` | no |
+| Door 3 (buses) | `door_3` | Shift+Num / | `bus_doorfront2` | no |
+| Door 4 (buses) | `door_4` | Shift+Num * | `bus_doorfront3` | no |
 | Door clearance (buses, trams) | `door_clearance` | Num - | `bus_dooraft` | no |
 | All doors at once (buses) | `door_central` | Num + | `bus_doorfront4` and `bus_doorfront5` | no |
 | Door side (trams) | `door_side` | Num * | `kw_s_1` / `kw_s_2` (see below) | no |
@@ -82,5 +82,5 @@ a tram's, where W is the direction selector. The settings page lists the tram ro
 ## Open
 
 * Digits 6 to 9 now raise the interior-light triggers although OMSI's own camera keys are not on them; OPTS's cameras use 0 to 5.
-* Shift+W and Ctrl+W (wiper interval, washer) are dropped like W; the wiper action is unbound by default.
+* OMSI's Shift+W and Ctrl+W (wiper interval, washer) have no key here: W is the throttle, and Ctrl+W steps the wipers up (owner decision 2026-12-31). Release the throttle first: the key acts when W goes down while Ctrl is held.
 * Gamepad and wheel bindings are not available yet ([not available yet](../reference/not-available-yet.md)).
