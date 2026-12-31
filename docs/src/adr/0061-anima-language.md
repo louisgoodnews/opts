@@ -252,7 +252,7 @@ speech WaitingPassenger(bus: Ref<Bus>) {
 }
 
 // Terrain: build phase, repeatable from its seed.
-build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 1 : 1.5) }
+build fn embankment(line: Path, height: m) { terrain.raise(line, height: height, slope: 1 / 1.5) }
 ```
 
 - **State machines** with exhaustive `switch` cover everything with clear states: ticket printers, signal programs, a person who waits, boards and sits.
@@ -443,7 +443,7 @@ All names are fictional. Both proofs are headless tests.
 | B2 | The traffic light follows a program written in Anima and answers the handshake of a bus: accepted, refused and no answer each lead to their own branch. |
 | B3 | The person speaks about the rain only when it rains, and no more often than declared; the same seed gives the same sentences. |
 | B4 | Terrain raised in the `build` phase is identical in two runs from the same seed. |
-| B5 | A script without `uses weather.write` that calls a weather operation does not compile. |
+| B5 | A pack whose `pack.toml` does not list `weather.write` and whose script calls a weather operation does not compile (A321). |
 
 **Translator, later.** C1: a project-written `.osc` door fixture, translated to Anima, gives the same outputs as in the `.osc` VM over the recorded inputs.
 
