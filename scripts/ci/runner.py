@@ -20,6 +20,7 @@ from typing import Callable
 
 import cilib
 from prflow.lock import build_lock
+from skipcount import inner_skips
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 _console_open = True
@@ -63,6 +64,7 @@ class Context:
         self.stop, self.guard = threading.Event(), threading.Lock()
         self.done: dict[str, tuple[str, str]] = {}  # module name -> (result, summary row)
         self.index: dict[str, str] = {}              # module name -> "3/12" for the header line
+        self.inner: dict[str, list[tuple[str, int]]] = {}  # module -> (file, skipped tests) (ISS-244)
 
     @property
     def parallel(self) -> bool:
@@ -96,6 +98,14 @@ def run_process(module: Module, log_path: Path, ctx: Context) -> int:
     return process.returncode
 
 
+def read_log(path: Path) -> str:
+    """The text of a module's log; empty when it cannot be read (the module then has no skips to name)."""
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
 def run_one(module: Module, ctx: Context) -> None:
     """Runs (or reuses) one module and records its result. An error that stops the module is a failure."""
     echo(f"\n=== [{ctx.index[module.name]}] {module.name}: {module.desc} ===")
@@ -114,8 +124,11 @@ def run_one(module: Module, ctx: Context) -> None:
         code = 1
     result = "pass" if reused else {0: "pass", cilib.SKIP: "SKIP"}.get(code, "FAIL")
     row = f"{result:<6} {module.name:<20} {time.monotonic() - start:5.0f} s  {shown(log_path)}"
+    skips = [] if reused else inner_skips(read_log(log_path), module.name)
     with ctx.guard:
         ctx.done[module.name] = (result, row)
+        if skips:
+            ctx.inner[module.name] = skips
     if result == "FAIL" and ctx.fail_fast:
         ctx.stop.set()
 

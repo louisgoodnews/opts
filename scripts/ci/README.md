@@ -90,6 +90,10 @@ exit code and duration.
 
 A skip does not fail the run. `--strict` makes it fail.
 
+A module that runs unittest files can also skip single tests (`OK (skipped=6)`). The summary then has one
+extra line per such module, for example `30-script-tests: 8 test(s) skipped inside the module (test_blender_detect 6,
+test_linux_only 2)`: the skipped tests are named, not counted as a skipped module. They change neither the exit code nor `--strict`.
+
 ## Modules
 
 | Module | Group | Checks | GitHub CI |

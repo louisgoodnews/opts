@@ -30,6 +30,7 @@ import changed  # noqa: E402
 import crosstools  # noqa: E402
 import evidence  # noqa: E402
 import runner  # noqa: E402
+import skipcount  # noqa: E402
 from runner import Module, echo, shown  # noqa: E402
 
 # The two variables are for test_local_ci.py.
@@ -96,14 +97,17 @@ def select(modules: list[Module], options: argparse.Namespace) -> list[Module]:
     return chosen
 
 
-def summarize(report, chosen: list[Module], done: dict, options, commit: str, begin: float) -> int:
-    """Writes the summary. An interrupted run (modules without a result) is a failure, never a pass."""
+def summarize(report, chosen: list[Module], done: dict, options, commit: str, begin: float,
+              inner: dict) -> int:
+    """Writes the summary. An interrupted run (modules without a result) is a failure, never a pass.
+    `inner` names the tests a module skipped inside its run (ISS-244); they fail nothing."""
     results = [done[m.name][0] for m in chosen if m.name in done]
     rows = [done[m.name][1] for m in chosen if m.name in done]
     not_run = [m for m in chosen if m.name not in done]
     failed, skipped = results.count("FAIL"), results.count("SKIP")
     bad = failed > 0 or bool(not_run) or (options.strict and skipped > 0)
-    report("", "=== Summary ===", *rows)
+    report("", "=== Summary ===", *rows,
+           *(skipcount.summary_line(m.name, inner[m.name]) for m in chosen if inner.get(m.name)))
     if not_run:
         report(f"not run: {' '.join(m.name for m in not_run)}")
     if skipped:
@@ -158,7 +162,7 @@ def run_all(chosen: list[Module], options: argparse.Namespace, targets: list[str
         runner.run_modules(chosen, ctx)
     finally:
         # The summary is written even when the run is interrupted (ISS-229): finally, not after the loop.
-        code = summarize(report, chosen, ctx.done, options, commit, begin)
+        code = summarize(report, chosen, ctx.done, options, commit, begin, ctx.inner)
     return code
 
 
