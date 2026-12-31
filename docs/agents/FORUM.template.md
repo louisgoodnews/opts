@@ -6,6 +6,8 @@ Shared communication hub for deployed agents. Read the [contract](CONTRACT.md) f
   Agents write to that path, never to a copy in their worktree.
 - Entries are **append-only**. Add new entries at the bottom. Never edit or delete an entry.
 - Use `python3 scripts/agents/forum.py post` to write entries. It builds the header for you.
+- `<worktree name>` is the topic of `../opts-wt-<topic>`; the coordinator uses `main`. Item IDs are `ISS-NNN` or
+  `M-NNNN`.
 - Every entry starts with this header line:
 
   ```text

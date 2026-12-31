@@ -7,21 +7,7 @@ file stays, with its status updated and a link to the new one).
 
 ## Template
 
-```markdown
-# NNNN: title
-
-| Field | Value |
-| :--- | :--- |
-| **Status** | decided / superseded by NNNN / pending |
-| **Date** | YYYY-MM-DD |
-| **Decided by** | owner / coordinator (standing instruction) / research agent proposal accepted |
-| **Scope** | the work item or milestone this affects |
-
-## Context
-## Options
-## Decision
-## Consequences
-```
+Copy [docs/templates/decision.md](../templates/decision.md), take the next free number, and add a row to the index.
 
 ## Index
 
