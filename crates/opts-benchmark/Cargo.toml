@@ -69,6 +69,11 @@ harness = false
 required-features = ["scenery"]
 
 [[bench]]
+# ISS-239 (ISS-173): the HashMap collision grid against a bench-local CSR grid (renderer-free).
+name = "collision_grid"
+harness = false
+
+[[bench]]
 # M-0028: Criterion benchmark of the vehicle physics step.
 name = "physics"
 harness = false
@@ -107,6 +112,8 @@ glam = { workspace = true }
 
 [dev-dependencies]
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+# ISS-239: the HashMap collision grid measured by `benches/collision_grid.rs`.
+opts-collision = { workspace = true }
 tempfile = "3"
 # M-0058 phase A: the BC encoder measured by `examples/dxt_mips.rs`.
 texpresso = "2.0"
