@@ -146,6 +146,25 @@ class Runner(Fixture):
         self.assertRegex(log, r"(?m)^42$")
         self.assertIn("Local CI PASSED", (run / "summary.txt").read_text(encoding="utf-8"))
 
+    def test_tests_skipped_inside_a_module_are_named_and_change_no_exit_code(self):
+        # ISS-244: a unittest file that skips tests passes, but the summary must show the skips.
+        child = self.checks.parent / "test_fake.py"
+        child.write_text("import unittest\n"
+                         "class T(unittest.TestCase):\n"
+                         "    @unittest.skip('no device')\n"
+                         "    def test_a(self): pass\n"
+                         "    @unittest.skip('no device')\n"
+                         "    def test_b(self): pass\n"
+                         "    def test_c(self): pass\n"
+                         "if __name__ == '__main__':\n"
+                         "    unittest.main()\n", encoding="utf-8")
+        self.add("30-s", f'ci.step("test_fake.py", ["python3", {str(child)!r}])')
+        code, out = self.run_ci()
+        self.assertEqual(code, 0, out)
+        self.assertIn("30-s: 2 test(s) skipped inside the module (test_fake 2)", out)
+        self.assertEqual(self.run_ci("--strict")[0], 0)  # the skips name what was not checked; they fail nothing
+        self.assertRegex(out, r"(?m)^Local CI PASSED in \S+ s: 0 failed, 0 skipped, commit [0-9a-f]{8}$")
+
 
 HOLDER = """
 import pathlib, sys, time
