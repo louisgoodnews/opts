@@ -10,6 +10,7 @@ use crate::audio_content::ClipLoader;
 use crate::sound_logic::{conditions_hold, viewpoint_allows, Playback};
 
 use super::listener::{listener_in_cabin, PlayerListener};
+use super::rooms::Rooms;
 use super::steps::{edge_step, loop_step, variable};
 use super::types::{PlayerAudioStats, PlayerVoice};
 
@@ -30,6 +31,7 @@ type VoiceQuery<'w, 's> = Query<
 pub struct PlayerVoiceState<'w> {
     pub(super) loader: ResMut<'w, ClipLoader>,
     pub(super) stats: ResMut<'w, PlayerAudioStats>,
+    pub(super) rooms: Res<'w, Rooms>,
 }
 
 /// Updates the loops and the `[noloop]` edges twenty times a second.
@@ -46,6 +48,7 @@ pub fn stream_player_voices(
     let PlayerVoiceState {
         mut loader,
         mut stats,
+        rooms,
     } = state;
     *since += time.delta_secs();
     if *since < 0.05 {
@@ -63,7 +66,9 @@ pub fn stream_player_voices(
         else {
             continue;
         };
-        let inside = listener_in_cabin(camera.as_ref().map(|c| c.mode), vehicle_tf, listener);
+        let inside = rooms.inside(parent.parent()).unwrap_or_else(|| {
+            listener_in_cabin(camera.as_ref().map(|c| c.mode), vehicle_tf, listener)
+        });
         inside_any |= inside;
         let Some(active) = conditions_hold(&voice.def.conditions, |n: &str| variable(scripts, n))
         else {

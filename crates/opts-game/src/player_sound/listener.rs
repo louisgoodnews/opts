@@ -21,10 +21,23 @@ pub fn listener_in_cabin(
     vehicle: &GlobalTransform,
     listener: Vec3,
 ) -> bool {
+    listener_in_consist(mode, std::slice::from_ref(vehicle), listener)
+}
+
+/// Whether the listener is inside the vehicle made of `units` (its head and the units behind it).
+/// The cockpit and passenger views are inside and the external view is outside; the walking and
+/// the free view are inside when the listener is in the body box of any unit. A trailer's
+/// interior is therefore inside the vehicle (ISS-304); a solo bus has one unit and keeps its rule.
+#[must_use]
+pub fn listener_in_consist(
+    mode: Option<opts_bevy::CameraMode>,
+    units: &[GlobalTransform],
+    listener: Vec3,
+) -> bool {
     match mode {
         Some(opts_bevy::CameraMode::Cockpit | opts_bevy::CameraMode::Passenger) => true,
         Some(opts_bevy::CameraMode::External) => false,
-        _ => inside_box(vehicle, listener),
+        _ => units.iter().any(|unit| inside_box(unit, listener)),
     }
 }
 

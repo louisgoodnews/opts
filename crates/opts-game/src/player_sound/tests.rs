@@ -15,6 +15,7 @@ use opts_core::formats::sound::SoundConfig;
 use opts_sim::script::ScriptEngine;
 
 mod cabin;
+mod consist;
 mod loops;
 mod rig;
 use rig::*;

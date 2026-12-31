@@ -16,6 +16,7 @@
 
 mod attach;
 mod listener;
+mod rooms;
 mod steps;
 mod stream;
 mod triggers;
@@ -23,6 +24,7 @@ mod types;
 
 pub use attach::{attach, attach_defs, attach_unit};
 pub use listener::{listener_in_cabin, listener_inside, PlayerListener};
+pub use rooms::{collect_rooms, Rooms};
 pub use stream::{stream_player_voices, PlayerVoiceState};
 pub use triggers::{
     fire_player_triggers, preload_one_shots, smooth_player_voices, PlayerAudioPlugin,

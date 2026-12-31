@@ -51,10 +51,12 @@ pub(super) fn rig(name: &str, cfg: &str, script: &str) -> Rig {
     .add_plugins(opts_bevy::audio::OptsAudioPlugin)
     .init_resource::<ClipLoader>()
     .init_resource::<PlayerAudioStats>()
+    .init_resource::<Rooms>()
     .add_systems(
         Update,
         (
             crate::audio_content::poll_clip_loader,
+            collect_rooms,
             stream_player_voices,
             fire_player_triggers,
             smooth_player_voices,
