@@ -2,9 +2,9 @@
 
 # Issues
 
-273 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+285 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (75)
+## Backlog (84)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -32,6 +32,10 @@
 - [ISS-288](issues/tasks/ISS-288-moderated-usability-test-5-participants-6-tasks.md) Moderated usability test: 5 participants, 6 tasks · task · high · M-0065
 - [ISS-292](issues/tasks/ISS-292-reference-view-sweep-for-the-scripted-a-b-run-6-to-8-views-three-maps.md) Reference-view sweep for the scripted A/B run (6 to 8 views, three maps) · task · high · M-0057
 - [ISS-294](issues/tasks/ISS-294-physical-light-calibration-with-cited-reference-values.md) Physical light calibration with cited reference values · task · high · M-0060
+- [ISS-300](issues/bugs/ISS-300-f-text-not-shown-408-text-textures-fed-by-named-string-variables.md) F-TEXT-NOT-SHOWN (408): text textures fed by named string variables · bug · high · M-0054
+- [ISS-301](issues/bugs/ISS-301-f-geom-outside-and-f-xform-scale-104-harness-false-verdicts.md) F-GEOM-OUTSIDE and F-XFORM-SCALE (104): harness false verdicts · bug · high · M-0054
+- [ISS-302](issues/tasks/ISS-302-f-mesh-protected-1-644-keyed-meshes-without-twin-that-the-decoder-reje.md) F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects · task · high · M-0054
+- [ISS-303](issues/tasks/ISS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name · task · high · M-0054
 - [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) Visual check: scenery facade with glass windows at street level, with and without AO · task · medium · M-0176
 - [ISS-145](issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) Epic: editor builder tool for procedural generation, and an asset library · epic · medium · M-0181
 - [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md) OMSI tiles and meshes are read whole and bone payloads are copied · task · medium · M-0192
@@ -59,6 +63,8 @@
 - [ISS-287](issues/tasks/ISS-287-hud-review-sign-off-and-glance-time-measurement.md) HUD review sign-off and glance-time measurement · task · medium · M-0064
 - [ISS-289](issues/tasks/ISS-289-accessibility-audit-leftovers-screen-reader-gamepad-and-wheel-checks.md) Accessibility audit leftovers: screen reader, gamepad and wheel checks · task · medium · M-0071
 - [ISS-295](issues/tasks/ISS-295-q-art-01-sign-check-screenshot-in-a-right-hand-curve.md) Q-ART-01 sign check: screenshot in a right-hand curve · task · medium · M-0053
+- [ISS-304](issues/bugs/ISS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) MAN NLC 21: engine sound is silent inside the trailer · bug · medium
+- [ISS-305](issues/bugs/ISS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) AI vehicle sounds are all the same and too loud, especially inside the bus · bug · medium
 - [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
 - [ISS-050](issues/gaps/ISS-050-virtual-reality.md) Virtual reality has no decision · gap · low · deferred
@@ -81,12 +87,15 @@
 - [ISS-271](issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md) Research: rights on pictures, designs and names · task · low · M-0210
 - [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by ISS-270, ISS-271
 - [ISS-286](issues/tasks/ISS-286-m-0061-leftovers-ui-scale-suggestion-light-high-contrast-loading-captu.md) M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture · task · low · M-0061
+- [ISS-306](issues/bugs/ISS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) Default bus camera is too close: the trailer is not fully visible · bug · low
+- [ISS-307](issues/stories/ISS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) Cockpit view cannot be zoomed: the mouse wheel only cycles views · story · low
+- [ISS-308](issues/stories/ISS-308-camera-does-not-follow-the-steering.md) Camera does not follow the steering · story · low
 
 ## Ready (0)
 
 _None._
 
-## In Progress (115)
+## In Progress (118)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -127,6 +136,7 @@ _None._
 - [ISS-232](issues/tasks/ISS-232-gate-change-based-selection.md) Gate: run only what the change touches, with targeted tests · task · high
 - [ISS-235](issues/tasks/ISS-235-gate-commit-tier.md) Gate: commit tier without tests, run before each commit · task · high
 - [ISS-293](issues/tasks/ISS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) Coverage-preserving alpha mips and alpha-to-coverage · task · high · M-0059
+- [ISS-299](issues/bugs/ISS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · high · M-0054
 - [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story · medium
 - [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · medium · M-0176
 - [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug · medium
@@ -149,6 +159,8 @@ _None._
 - [ISS-278](issues/tasks/ISS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) Local CI: green run of the local-ci job on Windows and macOS · task · medium
 - [ISS-285](issues/tasks/ISS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) Settings registry: controls.rebind and gameplay.time_scale rows · task · medium · M-0063
 - [ISS-296](issues/tasks/ISS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) Implement one-shot trigger system and cockpit acoustics · task · medium · M-0027
+- [ISS-297](issues/tasks/ISS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) Read Weather fog and clouds.cfg; remove hard-coded fallback lighting · task · medium · M-0025
+- [ISS-298](issues/tasks/ISS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) Script-effect checks S0 to S5; audio recorded only · task · medium · M-0054
 - [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) M-0124 marked complete with an open item · task · low · M-0124
 - [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · low · M-0123
 - [ISS-044](issues/tasks/ISS-044-collision-response-beyond-first-version.md) Collision response beyond the first version · task · low · M-0171
