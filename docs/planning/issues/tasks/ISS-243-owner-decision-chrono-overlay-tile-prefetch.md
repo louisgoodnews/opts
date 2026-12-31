@@ -10,10 +10,10 @@ milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [a63a5730]
 labels: []
 created: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # ISS-243: owner decision: should Chrono-overlay tiles use the prefetched base parse?
@@ -22,7 +22,7 @@ updated: 2026-12-29
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none |
-| **Status** | done (implemented in working tree 2026-12-29, pending commit): option (b) via opaque `opts_importer::map_tile_overlay::PrefetchedMapTile` (keeps `opts-bevy` decoupled from `opts-omsi`); `take_prefetched_tile` applies Chrono overlays in memory without re-reading the base file. `PREFETCH_WINDOW` remains 2. |
+| **Status** | done (2026-12-29, `a63a5730`): option (b) via opaque `opts_importer::map_tile_overlay::PrefetchedMapTile` (keeps `opts-bevy` decoupled from `opts-omsi`); `take_prefetched_tile` applies Chrono overlays in memory without re-reading the base file. `PREFETCH_WINDOW` remains 2. |
 | **Area** | governance, streaming and tile reads |
 
 ## Question

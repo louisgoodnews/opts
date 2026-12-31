@@ -168,7 +168,7 @@ _None._
 
 ## Blocked (1)
 
-- [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201
+- [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
 ## Closed (75)
 

@@ -10,10 +10,10 @@ milestone: M-0166
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [a63a5730]
 labels: []
 created: 2026-11-22
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # ISS-045: TrackIR head tracking has no owner decision
@@ -23,7 +23,7 @@ updated: 2026-12-29
 | **Issue** | ISS-045. Research item RG-04 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0166](../../../src/roadmap/phase-18/M-0166.md) TrackIR Head Tracking (proposed 2026-11-22) |
-| **Status** | done (in working tree 2026-12-29, pending commit): `OpentrackUdpSource` (`127.0.0.1:4242`, 48-byte `decode_opentrack_packet`), loopback tests, and `open_default_source` wiring (with no-op fallback on bind error) complete per decision 0079; opentrack licence confirmation remains an owner legal note. |
+| **Status** | done (2026-12-29, `a63a5730`): `OpentrackUdpSource` (`127.0.0.1:4242`, 48-byte `decode_opentrack_packet`), loopback tests, and `open_default_source` wiring (with no-op fallback on bind error) complete per decision 0079; opentrack licence confirmation remains an owner legal note. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
