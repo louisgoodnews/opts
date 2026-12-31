@@ -17,5 +17,6 @@ ci.step("roadmap audit", "python3 scripts/roadmap_audit.py --check")
 ci.step("planning files", "python3 scripts/planning/planning.py check")
 ci.step("board statuses", "python3 scripts/planning/board_status.py check")
 ci.step("crate graph", "python3 scripts/crate_graph.py --check")
+ci.step("SDK size guard", "python3 scripts/sdk_size_check.py")
 
 ci.done()
