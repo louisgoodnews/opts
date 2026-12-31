@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # ISS-242: measure the apply cost of tile spawns before any spawn batch
@@ -22,7 +22,7 @@ updated: 2026-12-27
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0189](../../../src/roadmap/phase-20/M-0189.md) (phase 20) |
-| **Status** | open: not Ready. Micro bench first; the Spandau profile run needs the owner's machine |
+| **Status** | open, partly done: micro bench measured on branch `agent/iss242` (result below, 2026-12-31). Spandau profile run still open: needs the owner's machine |
 | **Area** | performance, tile spawn |
 
 ## Summary
@@ -43,3 +43,12 @@ The Spandau profile run needs the owner's machine and game data. The agent canno
 ## Clean-room note
 
 Spandau is run from the owner's installation; no OMSI asset is copied (ADR-0002).
+
+## Result (2026-12-31, micro bench)
+
+- Bench: `crates/opts-benchmark/benches/spawn_batch.rs` (`cargo bench -p opts-benchmark --bench spawn_batch`). 1,000 parents, three parts each; World apply only; criterion 20 samples, 1 s warm-up, 3 s measurement.
+- `spawn_per_part` median 233.75 µs; `spawn_batch` median 176.39 µs. Reduction about 24.5 %.
+- Decision rule (ISS-170, 40 %): **falsified for this micro bench**. The batch path is not 40 % cheaper.
+- Deviation: `PartOf` is a plain component, not the `ChildOf` relationship. Relationship hooks are not measured. Parents come from `spawn_batch` as `Entity` ids; `Commands::spawn_batch` returns no ids and was not measured.
+- Not read: Bevy 0.20 release notes and migration guide. `bevy.org` does not resolve from this session (WebFetch: ENOTFOUND, 2026-12-31).
+- Open: Spandau baseline with `OPTS_SYSTEM_TIMING` (five repetitions) needs the owner's machine and game data. The agent cannot run it.
