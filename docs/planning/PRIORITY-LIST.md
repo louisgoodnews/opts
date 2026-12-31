@@ -95,7 +95,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 87 | [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
 | 88 | [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | backlog | M-0208 | - |
 | 89 | [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
-| 90 | [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | backlog | M-0208 | ISS-255 |
+| 90 | [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
 | 91 | [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | backlog | M-0208 | ISS-255 |
 | 92 | [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | backlog | M-0208 | ISS-255 |
 | 93 | [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) | M-0124 marked complete with an open item | task | low | minor | in-progress | M-0124 | - |

@@ -111,9 +111,9 @@ instance "1520" = new Musterbus_18 {
 
 impl mut Door for "1520".door_3 {                       // behaviour of this car only
     sequence open() {
-        warning_tone.play()
+        self.warning_tone.play()
         wait 1 s
-        default.open()
+        try default.open()
     }
 }
 ```
@@ -158,8 +158,8 @@ instance "1520" = new Musterbus_18 {
 
 module RoofClimate of "1520" {
     switch roof_climate {
-        true  => install roof.unit = new RoofClimateUnit { cooling: 32 kW } at roof.front
-        false => omit roof.unit
+        true  => install roof_unit = new RoofClimateUnit { cooling: 32 kW } at roof_front
+        false => omit roof_unit
     }
 }
 ```
@@ -275,7 +275,7 @@ struct Musterbus_18 {
 }
 
 instance "1520" = new Musterbus_18 {
-    roof.unit at roof_front { forward: 0.40 m, up: 0.02 m, turn: 180 deg }
+    roof_unit at roof_front { forward: 0.40 m, up: 0.02 m, turn: 180 deg }
 }
 ```
 

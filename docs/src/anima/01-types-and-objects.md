@@ -154,7 +154,7 @@ switch door.phase {
     Blocked        => lamp.blink(rate: 5 Hz)
 }
 
-for door in doors { door.close() }
+for door in doors { try door.close() }
 for i in 1..3     { gong.play() }
 while tank.pressure < 8 bar { compressor.step() }
 ```
