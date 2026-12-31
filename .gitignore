@@ -1,5 +1,7 @@
 /local
 /target
+# The live agent forum (docs/agents/CONTRACT.md section 7); the tracked file is its template
+/docs/agents/FORUM.md
 __pycache__/
 # mdBook output written by scripts/local-ci.sh
 /docs/book/

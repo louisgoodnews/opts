@@ -2,8 +2,8 @@
 """Post to and check the agent forum, docs/agents/FORUM.md.
 
 Usage:
-    forum.py post --agent AGT-007 --worktree task-004-parse-links --type STATUS \
-                  [--item TASK-004] [--message TEXT]
+    forum.py post --agent AGT-007 --worktree parse-links --type STATUS \
+                  [--item ISS-251] [--message TEXT]
     forum.py lint
 
 `post` reads the entry body from stdin when --message is omitted. The forum lives in the main
@@ -24,7 +24,7 @@ import sys
 FORUM_RELPATH = pathlib.PurePosixPath("docs/agents/FORUM.md")
 TEMPLATE_RELPATH = pathlib.PurePosixPath("docs/agents/FORUM.template.md")
 COORDINATOR = "COORD"
-COORDINATOR_WORKTREE = "main"
+COORDINATOR_WORKTREE = "main"  # the main checkout, not a branch
 COORDINATOR_TYPES = frozenset({"DEPLOY", "DECISION", "WAVE-OPEN", "WAVE-CLOSE"})
 AGENT_TYPES = frozenset({"CLAIM", "RELEASE", "STATUS", "QUESTION", "BLOCKER", "READY",
                          "RESEARCH", "RESULT", "DONE", "REMOVED"})
@@ -33,7 +33,7 @@ DEPLOY_FIELDS = ("agent", "worktree", "branch")
 
 AGENT_ID = re.compile(r"AGT-\d{3}")
 WORKTREE = re.compile(r"[a-z0-9][a-z0-9-]*")
-ITEM = re.compile(r"(M-\d{4}|ISS-\d{3}|(MS|EPIC|STORY|TASK|SUB|BUG|GAP)-\d{3})")
+ITEM = re.compile(r"M-\d{4}|ISS-\d{3,}")
 HEADER = re.compile(r"## (\S+) \| (\S+) \| (\S+) \| ([A-Z-]+)(?: (\S+))?")
 
 
@@ -86,7 +86,7 @@ def validate(agent: str, worktree: str, entry_type: str, item: str | None) -> li
         if entry_type in COORDINATOR_TYPES:
             problems.append(f"only {COORDINATOR} may post {entry_type}")
     if item is not None and not ITEM.fullmatch(item):
-        problems.append(f"item ID {item!r} must look like TASK-004")
+        problems.append(f"item ID {item!r} must look like ISS-251 or M-0182")
     return problems
 
 
@@ -180,9 +180,9 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     post_cmd = commands.add_parser("post", help="append an entry")
     post_cmd.add_argument("--agent", required=True, help="AGT-NNN, or COORD")
-    post_cmd.add_argument("--worktree", required=True, help="worktree name, or main")
+    post_cmd.add_argument("--worktree", required=True, help="topic of the worktree (opts-wt-<topic>), or main for the main checkout")
     post_cmd.add_argument("--type", required=True, dest="entry_type")
-    post_cmd.add_argument("--item", help="planning item ID, e.g. TASK-004")
+    post_cmd.add_argument("--item", help="planning item ID, e.g. ISS-251 or M-0182")
     post_cmd.add_argument("--message", help="entry body; stdin is read when omitted")
     commands.add_parser("lint", help="check every header in the forum")
     return parser

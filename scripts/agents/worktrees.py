@@ -1,49 +1,65 @@
 #!/usr/bin/env python3
-"""List worktrees under worktrees/, and remove the ones whose work is merged.
+"""List the agent worktrees `../opts-wt-<topic>`, and remove the ones whose work is merged.
 
 Usage:
-    worktrees.py list
-    worktrees.py remove-merged [--base main] [--dry-run]
+    worktrees.py list [--base REF]
+    worktrees.py remove-merged [--base REF] [--dry-run]
+
+REF is `origin/master` when it exists, else `master`: merges are pushed (decision 0074), and the local
+`master` of the main checkout can be behind. Run `git fetch origin` first.
 
 A worktree is removed only when all of these hold:
-  - its checkout has no uncommitted or untracked changes,
-  - its branch is merged into the base branch, by ancestry or by a merged pull request found
-    with `gh`. Squash merges leave no ancestry, so ancestry alone is not enough.
+  - it is on its own branch `agent/<topic>` and has no uncommitted or untracked changes,
+  - its branch is an ancestor of the base branch: agent branches are merged into `master` without a
+    pull request or a squash (decision 0074), so ancestry is enough to see the merge,
+  - the forum has a DONE entry for the topic. A new branch without commits is an ancestor of the base
+    too, so without the entry the agent may not have started.
 
 After removal the branch is deleted, and a REMOVED entry is posted to the forum under the agent
-that DEPLOY recorded for the worktree. Rules: docs/agents/CONTRACT.md, section 5.
+that DEPLOY recorded for the worktree. Worktrees are created with scripts/agent-worktree.sh.
+Rules: docs/agents/CONTRACT.md, section 5.
 
-Standard library only. Needs git; gh is optional.
+Standard library only. Needs git.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import pathlib
-import shutil
 import subprocess
 import sys
 
 import forum
 
-WORKTREES_DIR = "worktrees"
+PREFIX = "opts-wt-"
+BASES = ("origin/master", "master")
 
 
 def git(cwd: pathlib.Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
 
 
+def default_base(root: pathlib.Path) -> str:
+    """The first of BASES that exists."""
+    return next((ref for ref in BASES if git(root, "rev-parse", "-q", "--verify", ref).returncode == 0), BASES[-1])
+
+
+def topic_of(path: pathlib.Path) -> str:
+    """The topic of a worktree `opts-wt-<topic>`: its name in the forum and in its branch."""
+    return path.name[len(PREFIX):]
+
+
 def worktree_dirs(root: pathlib.Path) -> list:
-    base = root / WORKTREES_DIR
-    if not base.is_dir():
-        return []
-    return sorted(p for p in base.iterdir() if p.is_dir())
+    """The registered worktrees that follow the naming rule and exist on disk."""
+    lines = git(root, "worktree", "list", "--porcelain").stdout.splitlines()
+    paths = [pathlib.Path(line[len("worktree "):]) for line in lines if line.startswith("worktree ")]
+    return sorted(p for p in paths if p.name.startswith(PREFIX) and p.is_dir())
 
 
-def branch_of(path: pathlib.Path):
-    result = git(path, "rev-parse", "--abbrev-ref", "HEAD")
-    return result.stdout.strip() if result.returncode == 0 else None
+def branch_of(path: pathlib.Path) -> str | None:
+    """The checked-out branch, or None for a detached HEAD."""
+    result = git(path, "symbolic-ref", "--short", "-q", "HEAD")
+    return result.stdout.strip() or None
 
 
 def is_clean(path: pathlib.Path) -> bool:
@@ -51,89 +67,78 @@ def is_clean(path: pathlib.Path) -> bool:
     return result.returncode == 0 and result.stdout.strip() == ""
 
 
-def merged_by_ancestry(root: pathlib.Path, branch: str, base: str) -> bool:
+def is_merged(root: pathlib.Path, branch: str, base: str) -> bool:
     return git(root, "merge-base", "--is-ancestor", branch, base).returncode == 0
 
 
-def merged_by_pull_request(root: pathlib.Path, branch: str) -> bool:
-    if shutil.which("gh") is None:
-        return False
-    result = subprocess.run(
-        ["gh", "pr", "list", "--head", branch, "--state", "merged", "--json", "number"],
-        cwd=root, capture_output=True, text=True,
-    )
-    return result.returncode == 0 and bool(json.loads(result.stdout or "[]"))
+def has_done_entry(root: pathlib.Path, topic: str) -> bool:
+    """True when the forum has a DONE entry for the topic, the agent's sign that its work is delivered."""
+    return any(header.group(3) == topic and header.group(4) == "DONE"
+               for header, _ in forum.entries(forum.read_forum(root)) if header)
 
 
-def merge_reason(root: pathlib.Path, branch: str, base: str):
-    """Return 'ancestry', 'pull request', or None when the branch is not merged."""
-    if merged_by_ancestry(root, branch, base):
-        return "ancestry"
-    if merged_by_pull_request(root, branch):
-        return "pull request"
+def keep_reason(root: pathlib.Path, path: pathlib.Path, base: str) -> str | None:
+    """Why the worktree must stay, or None when it may be removed."""
+    topic, branch = topic_of(path), branch_of(path)
+    if branch != f"agent/{topic}":
+        return f"on {branch or 'a detached HEAD'}, not on agent/{topic}"
+    if not is_clean(path):
+        return "uncommitted or untracked changes"
+    if not is_merged(root, branch, base):
+        return f"not merged into {base}"
+    if not has_done_entry(root, topic):
+        return f"in {base}, but the forum has no DONE entry"
     return None
 
 
-def post_removed(root: pathlib.Path, name: str, branch: str, reason: str) -> None:
-    agent = forum.find_deploy_agent(root, name)
+def post_removed(root: pathlib.Path, topic: str, branch: str, base: str) -> None:
+    agent = forum.find_deploy_agent(root, topic)
     if agent is None:
-        print(f"warning {name}: no DEPLOY entry in the forum, REMOVED not posted")
+        print(f"warning {topic}: no DEPLOY entry in the forum, REMOVED not posted")
         return
-    body = f"Removed worktree and deleted branch {branch}; merged by {reason}."
     try:
-        forum.post(root, agent, name, "REMOVED", None, body)
+        forum.post(root, agent, topic, "REMOVED", None,
+                   f"Removed worktree and deleted branch {branch}; merged into {base}.")
     except forum.ForumError as exc:
-        print(f"warning {name}: could not post REMOVED: {exc}")
+        print(f"warning {topic}: could not post REMOVED: {exc}")
 
 
 def remove_one(root: pathlib.Path, path: pathlib.Path, base: str, dry_run: bool) -> bool:
-    name = path.name
-    branch = branch_of(path)
-    if branch is None:
-        print(f"skip {name}: not a git checkout")
+    topic, reason = topic_of(path), keep_reason(root, path, base)
+    if reason is not None:
+        print(f"keep {topic}: {reason}")
         return False
-    if not is_clean(path):
-        print(f"skip {name}: uncommitted or untracked changes")
-        return False
-    reason = merge_reason(root, branch, base)
-    if reason is None:
-        print(f"keep {name}: branch {branch} is not merged into {base}")
-        return False
+    branch = f"agent/{topic}"
     if dry_run:
-        print(f"would remove {name} ({branch}, merged by {reason})")
+        print(f"would remove {topic} ({branch})")
         return True
     if git(root, "worktree", "remove", str(path)).returncode != 0:
-        print(f"error {name}: git refused to remove the worktree")
+        print(f"error {topic}: git refused to remove the worktree")
         return False
-    # Squash-merged branches fail `-d` even though the work is in main, so use `-D`
-    # only when the pull request shows the merge.
-    delete_flag = "-d" if reason == "ancestry" else "-D"
-    if git(root, "branch", delete_flag, branch).returncode != 0:
-        print(f"warning {name}: removed the worktree but could not delete branch {branch}")
-    print(f"removed {name} ({branch}, merged by {reason})")
-    post_removed(root, name, branch, reason)
+    # `-d` also refuses a branch that the main checkout does not contain yet. Then the branch stays.
+    if git(root, "branch", "-d", branch).returncode != 0:
+        print(f"warning {topic}: removed the worktree, but git kept branch {branch}")
+    print(f"removed {topic} ({branch})")
+    post_removed(root, topic, branch, base)
     return True
 
 
 def remove_merged(root: pathlib.Path, base: str, dry_run: bool) -> int:
-    count = sum(remove_one(root, path, base, dry_run) for path in worktree_dirs(root))
-    return count
+    return sum(remove_one(root, path, base, dry_run) for path in worktree_dirs(root))
 
 
 def list_worktrees(root: pathlib.Path, base: str) -> None:
     for path in worktree_dirs(root):
-        branch = branch_of(path)
-        clean = branch is not None and is_clean(path)
-        reason = merge_reason(root, branch, base) if branch else None
-        print(f"{path.name}\t{branch}\tclean={clean}\tmerged={reason or 'no'}")
+        print(f"{topic_of(path)}\t{branch_of(path) or 'detached'}\t{keep_reason(root, path, base) or 'removable'}")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="List and remove merged worktrees.")
+    parser = argparse.ArgumentParser(description="List and remove merged agent worktrees.")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("list", help="show each worktree's branch, state and merge status")
+    show = commands.add_parser("list", help="show each worktree's topic, branch and why it stays")
     remove = commands.add_parser("remove-merged", help="remove worktrees whose work is merged")
-    remove.add_argument("--base", default="main", help="branch the work must be merged into")
+    for command in (show, remove):
+        command.add_argument("--base", help="ref the work must be merged into")
     remove.add_argument("--dry-run", action="store_true", help="report without removing")
     return parser
 
@@ -141,12 +146,14 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list | None = None) -> int:
     args = build_parser().parse_args(argv)
     root = forum.repo_root()
+    base = args.base or default_base(root)
     if args.command == "list":
-        list_worktrees(root, "main")
+        list_worktrees(root, base)
         return 0
-    count = remove_merged(root, args.base, args.dry_run)
-    verb = "would be removed" if args.dry_run else "removed"
-    print(f"{count} worktree(s) {verb}.")
+    count = remove_merged(root, base, args.dry_run)
+    print(f"{count} worktree(s) {'would be removed' if args.dry_run else 'removed'}.")
+    if count and not args.dry_run:
+        print("Now run in each remaining worktree: find crates -name '*.rs' -exec touch {} +  (CLAUDE.md section 4)")
     return 0
 
 

@@ -87,5 +87,3 @@ A build runs under one lock (`<git common dir>/prflow/build.lock`, or the path i
 
 - The tests do not run the real CI or GitHub. The full gate takes a long time and needs the
   toolchain; a first real run should be a dry run on a branch that is not yet merged.
-- `scripts/agents/worktrees.py` still calls `gh pr list`, which is refused in agent sessions. It
-  needs the same `gh api` change before it is used for cleanup.
