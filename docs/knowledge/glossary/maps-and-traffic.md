@@ -92,13 +92,13 @@ Counts are never mixed across reports without a note. Report 01 counts files on 
 | **Definition** | An AI road user of the traffic model: one vehicle on one lane, with a position, a speed and a driver law. |
 | **Spec** | - (design page: [AI road traffic](../../src/architecture/ai-traffic.md)) |
 | **Report** | [03 §4](../reports/03-terminology-audit.md) (term "Agent"; homonym 7) |
-| **Code home** | `crates/opts-traffic/src/agent.rs:66` (`Agent`), `crates/opts-traffic/src/agent/world.rs:14` (`TrafficWorld`) (checked by grep, 2026-12-14) |
+| **Code home** | `crates/opts-traffic/src/agent.rs:66` (`Agent`), `crates/opts-traffic/src/agent/world.rs:14` (`TrafficWorld`) (checked by grep, 2026-12-31) |
 | **Evidence** | [K] |
 | **Status** | 🟡 Draft. Kinematic motion and scheduled routes exist in code; calibration is open |
 | **Open** | Q-AI01, Q-AI04 |
 | **Aliases** | `Agent`; "AI road user" in the design page |
 | **Not to be confused with** | A coding or AI-session agent. The hub never uses bare "agent" for one. An [AI vehicle](#ai-vehicle) is the OMSI vehicle that an agent moves. |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Lane](#lane), [IDM](#idm), [Scheduled traffic](#scheduled-traffic) |
 
 Notes:
@@ -252,7 +252,7 @@ Notes:
 | **Open** | Q-AI07 (unconnected lane ends), Q-AI11 |
 | **Aliases** | - |
 | **Not to be confused with** | OMSI's junction objects, which hold every movement as paths ([AI road traffic §4](../../src/architecture/ai-traffic.md)) |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Lane](#lane), [Traffic light program](#traffic-light-program) |
 
 Notes:
@@ -361,7 +361,7 @@ Notes:
 | **Open** | Q-AI04 (OMSI's spawn and despawn radii) |
 | **Aliases** | Traffic disc |
 | **Not to be confused with** | Pedestrian spawn range (`SPAWN_MIN_M` 25.0, `SPAWN_MAX_M` 140.0 in `crates/opts-world-load/src/pedestrians.rs:39,41`) [K] |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Lane](#lane), [Scheduled traffic](#scheduled-traffic), [Time factor](#time-factor) |
 
 Notes:
@@ -430,7 +430,7 @@ Notes:
 | **Open** | GTFS-Q01 to GTFS-Q05 (see the GTFS page) |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-14, spec and code, glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Timetable](#timetable), [TTData](#ttdata) |
 
 ---
@@ -802,7 +802,7 @@ Notes:
 | **Open** | Passenger journey routing is open (roadmap item text) |
 | **Aliases** | - |
 | **Not to be confused with** | [Route](#route) (vehicle routing by Dijkstra, implemented) |
-| **Verified** | 2026-12-14, code, glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Timetable](#timetable) |
 
 ---

@@ -242,13 +242,13 @@ Notes:
 | **Definition** | A name that a vehicle script raises with an accessor such as `(T.L.name)`; sound configs and announcements consume it. |
 | **Spec** | [OMSI events and triggers](../../src/formats/text/vehicles/events.md); [`.osc` language](../../src/formats/text/vehicles/osc.md) (Calls, triggers, events) |
 | **Report** | [03 §5](../reports/03-terminology-audit.md) (conflict 5: OMSI event against Bevy `Event`) |
-| **Code home** | `crates/opts-sim/src/script/compiler/token.rs:47-49` (accessor kinds local, front, sound); `crates/opts-sim/src/script/compiler/bytecode.rs:118` (`EventKind`); `crates/opts-sim/src/script/vm/step.rs:130` (raise); `crates/opts-sim/src/script/vm/external.rs:67-69` (queues the event); `crates/opts-sim/src/script/mod.rs:61` (`ScriptEvent`). Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-sim/src/script/compiler/token.rs:47-49` (accessor kinds local, front, sound); `crates/opts-sim/src/script/compiler/bytecode.rs:118` (`EventKind`); `crates/opts-sim/src/script/vm/step.rs:130` (raise); `crates/opts-sim/src/script/vm/external.rs:67-69` (queues the event); `crates/opts-sim/src/script/mod.rs:61` (`ScriptEvent`). Checked by `grep`, 2026-12-31. |
 | **Evidence** | [K] [C] (census) ❓ Q-OSC-007 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-OSC-007 (does `(T.L.name)` run a `{trigger:name}` of the same name). Blocks the event-to-trigger link. Q-EV-1 (which engine-raised names exist), Q-EV-3 (order of raisers in one frame). |
 | **Aliases** | `(T.L.name)`, `(T.F.name)`, `(T.S.name)`; `ev_` names (the usual naming, [H] in sound configs) |
 | **Not to be confused with** | **Bevy `Event`** (a Bevy message type; defined in the engine-and-project glossary, not merged into this file). **[Trigger](#trigger)** is the input into a script; an event is the output of a script. |
-| **Verified** | 2026-11-27, spec and code, glossary writer |
+| **Verified** | 2026-12-31, code, glossary writer |
 | **Related** | [Trigger](#trigger), [Event identifiers](#event-identifiers), [Sound config](#sound-config) |
 
 Notes:
@@ -429,13 +429,13 @@ Notes:
 | **Definition** | A vehicle definition for a non-player vehicle: AI road traffic, rail units, trailers used in trains, and parked vehicles. |
 | **Spec** | [Miscellaneous extension types, `.ovh`](../../src/formats/text/misc-types.md) (section `.ovh`); [`.bus` vehicle definition](../../src/formats/text/vehicles/bus.md) (same grammar) |
 | **Report** | [02](../reports/02-format-coverage.md) (coverage matrix row `.ovh`); [01](../reports/01-installation-inventory.md) (file count) |
-| **Code home** | `crates/opts-world-load/src/rail/spec.rs:34` (a trainset built from a `.bus`/`.ovh` chain) and `crates/opts-world-load/src/traffic_variant/groups.rs:132` (file-name filter for `.bus` or `.ovh`). No `.ovh` parser module was found (`grep` for `ovh` in `crates`, 2026-12-14). Whether the `.bus` parser reads `.ovh` is not checked here: ❓. |
+| **Code home** | `crates/opts-world-load/src/rail/spec.rs:34` (a trainset built from a `.bus`/`.ovh` chain) and `crates/opts-world-load/src/traffic_variant/groups.rs:132` (file-name filter for `.bus` or `.ovh`). No `.ovh` parser module was found (`grep` for `ovh` in `crates`, 2026-12-31: the hits are file-name filters and tests only). Whether the `.bus` parser reads `.ovh` is not checked here: ❓. |
 | **Evidence** | [C] (01) [H] ❓ (parser route) |
 | **Status** | 🟡 Draft |
 | **Open** | No Q-ID covers the `.ovh` parser route. The misc-types page is a draft. |
 | **Aliases** | "other vehicle" (spec expansion, not sourced) |
 | **Not to be confused with** | [Bus file](#bus-file): the player's vehicles. The spec says `.ovh` files never appear in the vehicle selection [H]. |
-| **Verified** | 2026-12-14, spec and code (grep), glossary editor |
+| **Verified** | 2026-12-31, spec and code (grep), glossary editor |
 | **Related** | [Train consist file](#train-consist-file) (100 % of its vehicle references are `.ovh`, [H] `zug.md`), [Bus file](#bus-file) |
 
 Notes:
@@ -559,20 +559,20 @@ Notes:
 | **Definition** | A livery or equipment variant of one mesh set, chosen from the `.cti` preset files that a `[CTC]` switch names. |
 | **Spec** | [Repaint system](../../src/formats/text/repaints.md) |
 | **Report** | [02](../reports/02-format-coverage.md) (`opts-repaints` crate, not in `opts-omsi*`) |
-| **Code home** | `crates/opts-repaints/src/lib.rs`; `crates/opts-repaints/src/discover.rs`; `crates/opts-repaints/src/folders.rs:9` (`dirs_ignoring_case`). Checked by `ls` and `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-repaints/src/lib.rs`; `crates/opts-repaints/src/discover.rs`; `crates/opts-repaints/src/folders.rs:9` (`dirs_ignoring_case`). Checked by `ls` and `grep`, 2026-12-31. |
 | **Evidence** | [K] [H] ❓ Q-RP01 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-RP01 (what the `[CTC]` name binds to, and whether the index is a position in a sorted list). 🔴 High. Q-RP03 (item-name comparison), Q-RP04 (merge order and duplicates), Q-RP05 (which setvars are predefined). |
 | **Aliases** | "texture change" (the spec's wording for the selection); "livery" (informal) |
 | **Not to be confused with** | [Setvar](#setvar): an equipment option that a repaint also sets. A repaint is a texture set; a setvar is a script value. |
-| **Verified** | 2026-12-14, spec and code (`opts-repaints` presence and folder rule), glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [CTC](#ctc), [CTCTexture](#ctctexture), [Repaint preset file](#repaint-preset-file), [Repaint template file](#repaint-template-file), [Setvar](#setvar) |
 
 Notes:
 
 - The chain is `[CTC]` in the model config, then a texture folder, then `.cti` files with `[item]` blocks that fill the `[CTCTexture]` slots [H] (`repaints.md`, The chain).
 - The spec says that a repaint's name is the third line of the `.bus` `[friendlyname]` for the default paint [H] (`repaints.md`, selection implementation note, 2026-10-11). The code path is not checked here.
-- The folder lookup that ignores case and merges every match is at `crates/opts-repaints/src/folders.rs:9` [K]. The spec no longer names the old `opts_game::new_game_screen::repaints` path (re-checked 2026-12-14, after ISS-103).
+- The folder lookup that ignores case and merges every match is at `crates/opts-repaints/src/folders.rs:9` [K]. The spec no longer names the old `opts_game::new_game_screen::repaints` path (re-checked 2026-12-31, after ISS-103).
 - A runtime swap now exists: `swap_base_textures` at `crates/opts-bevy/src/model/repaint_swap.rs:16` replaces the base-colour texture of a loaded vehicle's materials in place (M-0032, commit `1d7224ba`, 2026-12-05) [K]. Which repaint selections call it is not traced here.
 - The spec says no `.bus` or `.ovh` keyword names a repaint [C] (a keyword search, 2026-10-04, no command recorded: ❓).
 
@@ -587,13 +587,13 @@ Notes:
 | **Definition** | A text file of `[item]`, `[setvar]` and `[visible]` blocks that define repaints of a texture folder. |
 | **Spec** | [Miscellaneous types, `.cti`](../../src/formats/text/misc-types.md) (section `.cti`); [Repaint system](../../src/formats/text/repaints.md) |
 | **Report** | [01](../reports/01-installation-inventory.md) (3,361 `.cti` files, scan 2026-11-27) |
-| **Code home** | `crates/opts-omsi-text/src/formats/cti.rs:11` (`CtiItem`), `:22` (`CtiSetvar`), `:33` (`CtiFile`), `:43` (`parse`). Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-omsi-text/src/formats/cti.rs:11` (`CtiItem`), `:22` (`CtiSetvar`), `:33` (`CtiFile`), `:43` (`parse`). Checked by `grep`, 2026-12-31. |
 | **Evidence** | [K] [H] [C] (01) |
 | **Status** | 🟡 Draft |
 | **Open** | Q-RP03, Q-RP04 (see [Repaint](#repaint)). The file count conflicts with the repaints page (3,152, 2026-10-04); ISS-107. |
 | **Aliases** | "Texturchange items" (the spec's expansion of the name, with no source given: ❓) |
 | **Not to be confused with** | [Repaint template file](#repaint-template-file): an authoring template for the RepaintTool, not a preset. |
-| **Verified** | 2026-12-14, spec and code (types and parser entry), glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Repaint](#repaint), [Setvar](#setvar), [CTCTexture](#ctctexture) |
 
 Notes:
@@ -694,13 +694,13 @@ Notes:
 | **Definition** | A script variable that a repaint sets when the vehicle is created, so that the scripts switch an equipment option such as a display type or a seat layout. |
 | **Spec** | [Setvars: equipment options of a vehicle](../../src/formats/text/vehicles/setvars.md) |
 | **Report** | - |
-| **Code home** | `crates/opts-omsi-vehicles/src/setvars/catalogue.rs:14` (`SetvarCatalogue`) and `:28` (`build`); re-exported by the facade `crates/opts-core/src/lib.rs:20` (`pub use opts_omsi::{formats, setvars}`); `crates/opts-omsi-text/src/formats/cti.rs:22` (`CtiSetvar`). Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-omsi-vehicles/src/setvars/catalogue.rs:14` (`SetvarCatalogue`) and `:28` (`build`); re-exported by the facade `crates/opts-core/src/lib.rs:20` (`pub use opts_omsi::{formats, setvars}`); `crates/opts-omsi-text/src/formats/cti.rs:22` (`CtiSetvar`). Checked by `grep`, 2026-12-31. |
 | **Evidence** | [K] [H] [C] ❓ Q-SV02 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-SV02 (which setvars react to a change after the vehicle exists; blocks the live behaviour). Q-SV01 (undeclared names), Q-SV03 (accepted values beyond the repaints), Q-SV04 (inactive repaints). |
 | **Aliases** | "equipment option" (spec) |
 | **Not to be confused with** | [Repaint](#repaint): a texture set that sets setvars. A setvar is a value, not a texture. |
-| **Verified** | 2026-12-14, spec and code (catalogue and parser presence), glossary editor |
+| **Verified** | 2026-12-31, code, glossary editor |
 | **Related** | [Repaint preset file](#repaint-preset-file), [Variable list](#variable-list), [Predefined variable](#predefined-variable) |
 
 Notes:
