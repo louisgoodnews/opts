@@ -147,6 +147,8 @@ Every setting is declared once as a `SettingDescriptor` ([registry](../architect
 | `controls.camera.camera_passenger` | Camera: passenger | input binding | `4` | at once | available | Switches to the passenger views (when available). |
 | `controls.camera.camera_free` | Camera: free roam | input binding | `5` | at once | available | Switches to the free camera. |
 | `controls.camera.camera_reset` | Camera: reset the view | input binding | `Shift+Space` | at once | available | Resets the current view to its default, without changing the mode. |
+| `controls.camera.camera_view_prev` | Camera: previous driver view | input binding | `PageUp` | at once | available | Shows the previous driver view of the cockpit or passenger view (wraps around). |
+| `controls.camera.camera_view_next` | Camera: next driver view | input binding | `PageDown` | at once | available | Shows the next driver view of the cockpit or passenger view (wraps around). |
 | `controls.camera.viewpoint_open` | Viewpoint editor: open | input binding | `Shift+Tab` | at once | available | Opens the viewpoint editor in the driver's view. |
 | `controls.camera.viewpoint_save` | Viewpoint editor: save | input binding | `Enter` | at once | available | Saves the viewpoint being edited (Esc cancels). |
 | `controls.camera.viewpoint_scope` | Viewpoint editor: this model only | input binding | `Ctrl+M` | at once | available | Switches the saved viewpoint between this vehicle model and all vehicles. |

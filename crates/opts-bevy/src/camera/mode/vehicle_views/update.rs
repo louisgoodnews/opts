@@ -76,7 +76,10 @@ pub fn update_cockpit_camera(
     tf.translation += vrot * viewpoint.active.local_offset();
     set_fov(
         &mut proj,
-        fov_y_from_horizontal(viewpoint.effective_fov_deg(), window_aspect(&windows)),
+        fov_y_from_horizontal(
+            zoomed_fov_deg(viewpoint.effective_fov_deg(), state.cockpit_zoom),
+            window_aspect(&windows),
+        ),
     );
 }
 

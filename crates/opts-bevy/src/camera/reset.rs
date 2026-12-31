@@ -6,7 +6,7 @@
 //! | Free roam (5) | the pose recorded when the view was entered, speed 5 m/s |
 //! | External (3) | yaw 0, pitch −15°, zoom 14 m, no pan |
 //! | Ego (1) | looking along the head's forward direction |
-//! | Cockpit (2) | the sub camera in use, look angles 0, the **stored viewpoint** of the vehicle (or the vehicle's own view); an open editor is cancelled |
+//! | Cockpit (2) | the sub camera in use, look angles 0, zoom ×1, the **stored viewpoint** of the vehicle (or the vehicle's own view); an open editor is cancelled |
 //! | Passenger (4) | the sub camera in use, look angles 0 |
 //!
 //! The reset never changes the mode, `previous_mode` or the sub camera.
@@ -61,6 +61,7 @@ pub fn reset_view(
         CameraMode::Cockpit => {
             state.view_yaw = 0.0;
             state.view_pitch = 0.0;
+            state.cockpit_zoom = 1.0;
             // Back to the stored viewpoint (or the vehicle's own): a draft is thrown away.
             viewpoint.cancel();
             viewpoint.active = viewpoint.committed;

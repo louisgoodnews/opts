@@ -31,6 +31,21 @@ pub const EXTERNAL_DEFAULT_PITCH_DEG: f32 = -15.0;
 /// whole rear of a 12 m bus.
 pub const EXTERNAL_DEFAULT_ZOOM_M: f32 = 14.0;
 
+/// Limits of the cockpit zoom factor on the view's own field of view (1 is the view's own).
+pub const COCKPIT_ZOOM_RANGE: (f32, f32) = (0.5, 1.5);
+
+/// Horizontal field of view (°) the cockpit zoom keeps within, unless the view's own is outside it.
+pub const COCKPIT_FOV_LIMITS_DEG: (f32, f32) = (20.0, 120.0);
+
+/// The horizontal field of view of the cockpit with the zoom `factor` applied to `base_deg`.
+/// A factor of 1 gives `base_deg` back, even when it lies outside [`COCKPIT_FOV_LIMITS_DEG`].
+#[must_use]
+pub fn zoomed_fov_deg(base_deg: f32, factor: f32) -> f32 {
+    let lo = COCKPIT_FOV_LIMITS_DEG.0.min(base_deg);
+    let hi = COCKPIT_FOV_LIMITS_DEG.1.max(base_deg);
+    (base_deg * factor).clamp(lo, hi)
+}
+
 /// Converts a horizontal field of view to a vertical one for `aspect` (width / height).
 #[must_use]
 pub fn fov_y_from_horizontal(fov_h_deg: f32, aspect: f32) -> f32 {

@@ -10,9 +10,9 @@ Code: `crates/opts-bevy/src/camera/`. Session wiring: `crates/opts-game/src/in_g
 | :--- | :--- | :--- | :--- | :--- |
 | 0 | previous | the last active mode | — | ✅ |
 | 1 | Ego | player human, head anchor | one; mouse look relative to the head (yaw ±120°, pitch ±80°) | ✅ available when a human is loaded; WARN on first press otherwise |
-| 2 | Cockpit | user vehicle | `[add_camera_driver]` list, default `[set_camera_std]`; wheel cycles, wraps; right-drag looks | ✅ |
+| 2 | Cockpit | user vehicle | `[add_camera_driver]` list, default `[set_camera_std]`; PageUp/PageDown step through the list (wrap); wheel zooms the field of view (×0.5 to ×1.5, ISS-307); right-drag looks | ✅ |
 | 3 | External | user vehicle | left-drag orbit, middle-drag pan (`zoom × 0.005` m/px, moves the orbit centre), wheel zoom 0.5–50 m; start distance 1.3 × the length of the whole consist (ISS-306); centre = `[set_camera_outside_center]` | ✅ (vehicle target only; human target with 1) |
-| 4 | Passenger | user vehicle | `[add_camera_pax]`; wheel cycles, wraps; right-drag looks | ✅ for single vehicles; articulated segment flattening waits for trailer spawning |
+| 4 | Passenger | user vehicle | `[add_camera_pax]`; wheel cycles, wraps; PageUp/PageDown step too; right-drag looks | ✅ for single vehicles; articulated segment flattening waits for trailer spawning |
 | 5 | Free roam | none | one | ✅ |
 
 `ModelConfig`/`BusManifest` already expose the camera data (`BusManifest::driver_cameras`, `pax_cameras`, `std_camera_index`, `outside_camera_center` — see `BusVehicle`); conversion to Bevy space uses the existing `camera_preset_to_bevy_transform` (the lateral offset is the vehicle's own: negative is left; an earlier version mirrored it and put the driver's eye on the passenger side, 2026-10-20). No camera transform is hard-coded. The one exception today is the interim chase distance/height, which `opts-game` derives from the vehicle's measured body size.
@@ -35,11 +35,17 @@ Code: `crates/opts-bevy/src/camera/`. Session wiring: `crates/opts-game/src/in_g
 
 ## Reset (Shift+Space)
 
-Fires on the key edge in every mode, never changes the mode or `previous_mode`, and always logs at `DEBUG`. Per-mode defaults: 5 as above; 3 yaw 0, pitch −15°, zoom back to the start distance (1.3 × the length of the whole consist, 14 m without a vehicle), pan 0; 2/4 sub-camera index 0 (or `[set_camera_std]`).
+Fires on the key edge in every mode, never changes the mode or `previous_mode`, and always logs at `DEBUG`. Per-mode defaults: 5 as above; 3 yaw 0, pitch −15°, zoom back to the start distance (1.3 × the length of the whole consist, 14 m without a vehicle), pan 0; 2 the cockpit zoom back to ×1; 2/4 sub-camera index 0 (or `[set_camera_std]`).
 
 ## Design decisions (confirm before 1–4)
 
 1. **3 wheel:** zoom when one target exists, cycle when vehicle and human both exist (context-sensitive, as recommended).
+
+### Cockpit wheel and the driver views (ISS-307)
+
+The wheel in the cockpit zooms; it does not change the view. Before the wheel was taken from the driver views, the only key-free way to reach a second driver view of a cab was the wheel, so the keys were added first: **PageDown** shows the next driver view and **PageUp** the previous one (actions `camera_view_next` and `camera_view_prev` in the `camera` group, rebindable; they wrap like the wheel did). Key 2 still shows the standard view and F3 the first view of the other cab. Passenger views keep the wheel cycle as well.
+
+The cockpit zoom is `CameraState::cockpit_zoom`, a factor on the view's own horizontal field of view (the vehicle's preset, or the `camera.default_fov` setting, or the viewpoint's FOV). One wheel notch multiplies it by 0.9 (up zooms in), limited to 0.5 to 1.5, and the field of view stays within 20° to 120° unless the view's own is outside that. The factor is temporary: it is not saved and not written into the viewpoint. It returns to ×1 with Shift+Space and whenever the mode changes. The wheel does nothing while a menu or the full map is open (`not_modal_active`, as before). No cockpit switch is operated by the wheel: the mouse driving uses the wheel press, and hot spots use the left click.
 
 ### External start distance (ISS-306)
 

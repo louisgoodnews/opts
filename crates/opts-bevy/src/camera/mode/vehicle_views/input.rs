@@ -1,8 +1,30 @@
-//! Vehicle view input: the wheel zoom and the drag that turn the external and cockpit views.
+//! Vehicle view input: the wheel (cockpit zoom, passenger cycle, external zoom), the driver-view
+//! steps and the drag that turns the external and cockpit views.
 
 use super::*;
 
-/// Wheel handling for the vehicle views: cycles sub-cameras (wrapping) in modes 2/4, zooms in mode 3.
+/// One wheel notch multiplies the cockpit zoom factor by this (up zooms in).
+const COCKPIT_ZOOM_PER_NOTCH: f32 = 0.9;
+
+/// Moves the sub camera of the cockpit or passenger view by `steps` (positive = next), wrapping
+/// around the views of the vehicle, and resets the look. Other modes are left alone.
+pub fn step_sub_camera(state: &mut CameraState, bus: &BusVehicle, steps: i32) {
+    let len = match state.mode {
+        CameraMode::Cockpit => bus.driver_camera_count(),
+        CameraMode::Passenger => bus.pax_camera_count(),
+        _ => return,
+    };
+    let next = cycle_index(state.sub_camera_index, steps, len);
+    if next != state.sub_camera_index {
+        tracing::debug!(mode = ?state.mode, from = state.sub_camera_index, to = next, total = len, "sub-camera changed");
+        state.sub_camera_index = next;
+        state.view_yaw = 0.0;
+        state.view_pitch = 0.0;
+    }
+}
+
+/// Wheel handling for the vehicle views: zooms the cockpit field of view (it never changes the
+/// driver view, ISS-307), cycles the passenger views (wrapping) and zooms the external view.
 pub fn handle_vehicle_view_wheel(
     mut wheel: MessageReader<MouseWheel>,
     keys: Res<ButtonInput<KeyCode>>,
@@ -14,23 +36,14 @@ pub fn handle_vehicle_view_wheel(
     if notches == 0.0 || shift {
         return;
     }
-    let steps = notches.round() as i32;
     match state.mode {
-        CameraMode::Cockpit | CameraMode::Passenger => {
-            let Ok(bus) = vehicle.single() else {
-                return;
-            };
-            let len = if state.mode == CameraMode::Cockpit {
-                bus.driver_camera_count()
-            } else {
-                bus.pax_camera_count()
-            };
-            let next = cycle_index(state.sub_camera_index, steps, len);
-            if next != state.sub_camera_index {
-                tracing::debug!(mode = ?state.mode, from = state.sub_camera_index, to = next, total = len, "sub-camera changed");
-                state.sub_camera_index = next;
-                state.view_yaw = 0.0;
-                state.view_pitch = 0.0;
+        CameraMode::Cockpit => {
+            let factor = state.cockpit_zoom * COCKPIT_ZOOM_PER_NOTCH.powf(notches);
+            state.cockpit_zoom = factor.clamp(COCKPIT_ZOOM_RANGE.0, COCKPIT_ZOOM_RANGE.1);
+        }
+        CameraMode::Passenger => {
+            if let Ok(bus) = vehicle.single() {
+                step_sub_camera(&mut state, bus, notches.round() as i32);
             }
         }
         CameraMode::External => {

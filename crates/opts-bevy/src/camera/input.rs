@@ -4,6 +4,7 @@ use bevy::input::ButtonInput;
 use bevy::math::EulerRot;
 use bevy::prelude::*;
 
+use crate::camera::mode::vehicle_views::step_sub_camera;
 use crate::camera::state::{CameraAvailability, CameraMode, CameraState};
 use crate::human::PlayerHead;
 use crate::vehicle::BusVehicle;
@@ -67,6 +68,13 @@ pub fn handle_camera_key_input(
         if reg.just_pressed(&keys, id) {
             requested = Some(mode);
             trigger = id;
+        }
+    }
+    if let Ok(bus) = vehicle.single() {
+        let steps = i32::from(reg.just_pressed(&keys, "camera_view_next"))
+            - i32::from(reg.just_pressed(&keys, "camera_view_prev"));
+        if steps != 0 {
+            step_sub_camera(&mut state, bus, steps);
         }
     }
     let Some(mode) = requested else { return };
