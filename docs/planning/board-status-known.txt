@@ -1,17 +1,8 @@
 # Explained contradictions of scripts/planning/board_status.py (ISS-250). Format: ISS-NNN reason, one per line.
 # A listed issue is a deliberate state until its board line or its file is corrected; `check` fails for a
 # contradiction that is not listed here, and for a line that no longer matches one (remove it then).
-# The correction of these lines is ISS-251 (docs/dev/research/iss251-board-cards-2026-12-31.md, section 3).
-ISS-044 file done, card 473 [~]: Done-when point 2 (a test that fails without the chain-spread removal) is not written, per the file's own Research section.
-ISS-048 file in-progress, card 477 [ ]: challenge crates exist without a caller; whether that is "started" is the owner's call.
-ISS-049 file done, cards 262 [~], 293 [ ] and 478 [~]: gamepad and wheel bindings are open (293), so the file is ahead; reopen it or split the bindings (owner).
-ISS-137 file in-progress, card 216 [ ]: the glass copy pool is in code (2f8a66cf); the card should be [~].
-ISS-159 file backlog, card 443 [~]: a milestone umbrella (M-0189) whose first issue link is ISS-159; the setting of ISS-183 is in, the bench is not started; owner decides the status of ISS-159.
-ISS-167 file backlog, card 448 [~]: spike answered no-go (ISS-237); nothing started, so the card should be [ ].
-ISS-172 file backlog, card 449 [~]: spike answered no-go (ISS-238); nothing started, so the card should be [ ].
-ISS-188 file done (no commit listed), card 437 [~]: decided and written; the file lists no commit hash, so [x] needs one first.
-ISS-196 file in-progress, card 106 [x]: a dated game run and the voice-file licence are open (owner); the card should be [~].
-ISS-197 file in-progress, card 547 [x]: the project lead's sign-off and the audit rerun are open; the card should be [~].
-ISS-210 file blocked, card 568 [ ] under Recently Done: waits for ISS-208 step 2; the card should be [~] and sit in the Blocked section.
-ISS-245 file done (decided, no commit), card 573 [ ]: the [x] needs the commit hash of decision 0077.
-ISS-246 file done (decided), card 574 [ ]: items 1 to 4 are decided; the other rows of the file were not checked.
+ISS-048 file in-progress, card [ ]: challenge crates exist without a caller; whether that is "started" is the owner's call.
+ISS-159 file backlog, card [~]: the card is a milestone umbrella (M-0189) whose first issue link is ISS-159; other work of the milestone has begun.
+ISS-188 file done, card [~]: the card is the milestone M-0184, whose replay format (ISS-191) is open.
+ISS-196 file in-progress, card [x]: the owner closed the milestone card M-0159 on 2026-12-21; the open rest is ISS-196.
+ISS-197 file in-progress, card [x]: the owner closed the milestone card M-0066 on 2026-12-21; the open rest is ISS-197.

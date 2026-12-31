@@ -4,7 +4,7 @@
 
 249 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (60)
+## Backlog (59)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -40,7 +40,6 @@
 - [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md) cache lane sample lists and measure the obstacle pass · task · medium · M-0195
 - [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) CSR collision grid bench against the HashMap grid · task · medium · M-0196
 - [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) allocation count and timing of the OMSI tile scanner · task · medium · blocked by ISS-240
-- [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · medium
 - [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) Research: one definition of the content language for both compilers · task · medium · M-0208 · research
 - [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md) Anima parser: declarations and types · task · medium · M-0209 · blocked by ISS-260
 - [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md) Anima parser: statements and expressions · task · medium · M-0209 · blocked by ISS-261
@@ -187,7 +186,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (79)
+## Closed (80)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -245,6 +244,7 @@ _None._
 - [ISS-234](issues/tasks/ISS-234-hook-evidence-reuse.md) Gate: reuse hook evidence for clippy, rustdoc and format when the tree is unchanged · task · medium · completed
 - [ISS-236](issues/tasks/ISS-236-perf-ai-traffic-writes-per-frame.md) AI traffic script path calls `writes()` per name per vehicle per frame · task · medium · M-0194 · completed
 - [ISS-243](issues/tasks/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md) owner decision: should Chrono-overlay tiles use the prefetched base parse? · task · medium · completed
+- [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · medium · M-0182 · completed
 - [ISS-004](issues/bugs/ISS-004-control-token-argv.md) Control token on command line and in shell history · bug · low · M-0043 · completed
 - [ISS-018](issues/bugs/ISS-018-bloom-hdr-docs.md) Bloom needs HDR (undocumented); intensities unmeasured; one test · bug · low · M-0122 · completed
 - [ISS-030](issues/bugs/ISS-030-settings-frame-time-test.md) Settings-screen frame-time test is load-sensitive · bug · low · M-0063 · completed
