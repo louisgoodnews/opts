@@ -1,23 +1,24 @@
-# ADR-0061: Design VBL as a Complete Language: Behaviours, Instances, a Standard Library and a Legacy Layer
+# ADR-0061: Design VBL as the Language for All OPTS Content
 
 | Metadata | Value |
 | :--- | :--- |
 | **ADR ID** | 0061 |
-| **Status** | 🟡 Proposed |
+| **Status** | 🟡 Proposed (second draft: the object model of the project lead, all content domains) |
 | **Date** | 2026-12-31 |
 | **Deciders** | Project lead |
 | **Supersedes** | None. If accepted, it widens decisions D4 and D7 of the [scripting strategy](../../dev/research/opts-scripting/219-strategy.md) and the VBL stages of the [native pack strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md) (see "What changes") |
 | **Superseded by** | None |
 | **Builds on** | [ADR-0002](0002-clean-room-policy.md), [ADR-0014](0014-data-model-separation.md), [ADR-0059](0059-native-formats-read-only-omsi.md) |
+| **Research** | [What modern languages offer VBL](../../dev/research/opts-scripting/252-modern-language-survey.md) |
 | **Milestone** | [M-0208](../roadmap/phase-23/M-0208.md) |
 
-All VBL code on this page illustrates the design. The syntax is not final, and none of it compiles today unless the page says so.
+All VBL code on this page illustrates the design. The syntax is not final, and none of it compiles today.
 
 ---
 
 ## 📌 Context
 
-VBL is meant to script nearly all OPTS content: vehicles, people, objects. What exists on 2026-12-31 is much smaller:
+What exists on 2026-12-31 is small:
 
 - The `opts-vbl` parser accepts one form, `vehicle <Name> { params { ... } acoustics { ... } }`.
 - The generated logic is one fixed formula. It uses `mass`, `power` and `regen`; every other parameter is ignored without a message (`crates/opts-vbl/src/lower.rs`).
@@ -27,79 +28,203 @@ VBL is meant to script nearly all OPTS content: vehicles, people, objects. What 
 
 The project lead set these requirements on 2026-12-31:
 
-1. An object is separate from its behaviour, through an "instance of" idea.
-2. A single instance may differ from its type in behaviour, not only in values.
-3. VBL must exceed the complexity that OMSI scripts offer, and offer a hands-off way in parallel.
-4. VBL is to be thought of as a complete new language, with a standard library, OPTS functions and a legacy layer that translates `.osc` into `.vbl`. It may become a project of its own.
+1. An object (like a struct) is separate from its implementation (like an `impl`). The implementation is the **generalised default behaviour** of the object.
+2. An **instance** is the specific thing. It may differ in values, in behaviour, and in the type of its parts: the driver's door of one car may be an outward sliding door instead of an inward swinging door, and one leaf of it may open late.
+3. Everything is immutable unless it is declared or created mutable. Getters and setters are implicit.
+4. VBL covers **all content OPTS supports now and later**: weather, terraforming, whole vehicles and their parts, people, traffic lights, right of way.
+5. It must exceed what OMSI scripts can express, and offer a hands-off way in parallel.
+6. It has a standard library, OPTS functions, and a legacy layer that translates `.osc` into `.vbl`. It may become a project of its own.
+7. Modern languages are to be used as a source of ideas.
 
 ---
 
 ## 🎯 Decision
 
-**We will design VBL as a complete language that composes behaviours into types, lets a single instance deviate from its type, and runs on the existing OPTS script VM.**
+**We will design VBL as a complete, statically typed language in which a struct says what a thing is, a trait says what it can do, an `impl` gives its default behaviour, and an instance is one specific thing that may deviate from all of it. Every content domain of OPTS is reached through this one model.**
 
-### 1. Three building blocks
+### 1. The object model
 
-| Block | Question | Example |
+| Element | Question | Example |
 | :--- | :--- | :--- |
-| `behaviour` | What does it do? | a door drive, a waiting passenger |
-| `vehicle`, `object`, `person` (a *type*) | What is it made of? | a bus with three doors |
-| `instance of` | Which one is it? | car 1520 |
+| `struct` | What is it, and what does it consist of? | a door with an opening time and two leaves |
+| `trait` | What can it do? Which operations does it offer? | everything that is a door can `open()` and `close()` |
+| `impl` | How does it do that by default? | the general door behaviour |
+| `variant` | Which named version of a type is it? | the four-door version |
+| `instance` | Which specific thing is it? | car 1520 |
 
-A behaviour declares its surface: `params` (values with units), `needs` (inputs), `exposes` (outputs) and `emits` / `on` (events). Behaviours read and write each other only through that surface. An unconnected `needs` is a compile error.
+```text
+trait Door {
+    out position: 0..1
+    fn open()
+    fn close()
+}
 
-Types are composed from behaviours. **There is no inheritance**, and there is no test for a concrete type (`x instanceof Bus`): code asks for a capability ("has a door"), not for a type.
+struct SwingDoor {
+    open_time: 2.1 s             // configuration, immutable
+    mut position: 0..1 = 0       // state, changed by the impl
+    left_leaf:  Leaf
+    right_leaf: Leaf
+}
 
-### 2. An instance may deviate in three steps
+impl Door for SwingDoor {
+    fn open()  { all { left_leaf.move_to(1); right_leaf.move_to(1) } }
+    fn close() { all { left_leaf.move_to(0); right_leaf.move_to(0) } }
+}
+
+struct Musterbus_18 {
+    mass: 17000 kg
+    driver_door: Door = new SwingDoor {}     // a slot: anything with the trait fits
+    door_2:      Door = new SwingDoor {}
+    door_3:      Door = new SwingDoor {}
+}
+```
+
+- **A part slot names a trait, not a struct.** This is what lets an instance install another kind of door. The compiler checks that the replacement has the trait.
+- **No inheritance between structs.** Shared behaviour comes from traits with defaults, shared construction from parts, and versions from `variant`.
+- Code may ask "is this a `Door`?", but not "is this a `SwingDoor`?". Code that asks for a concrete struct breaks as soon as an instance installs another one.
+
+### 2. Instances
+
+```text
+instance "1520" = new Musterbus_18 {
+    mass: 17250 kg                                      // another value
+    driver_door: new OutwardSlidingDoor { open_time: 1.8 s }   // another type
+    door_2.left_leaf.move_to: delayed by 0.3 s          // the default, plus a quirk
+}
+
+impl Door for "1520".door_3 {                           // behaviour of this car only
+    fn open() { warning_tone.play(); wait 1 s; default.open() }
+}
+```
 
 | Step | Meaning | What stays connected to the type |
 | :--- | :--- | :--- |
 | **Set** | another value | everything else |
-| **Wrap** | the original runs, something is added around a port (delay, scale, clamp, noise, fault) | the original behaviour, including later improvements |
-| **Replace** | another behaviour with a compatible surface | the rest of the vehicle |
+| **Install** | another struct in a slot | the rest of the vehicle |
+| **Wrap** | the default runs, something is added (delay, scale, limit, noise, fault) | the default, including later improvements |
+| **Own `impl`** | operations written for this instance; `default.` calls the general version | every operation that is not written |
 
-- Every part has a stable path, such as `door_2.right_leaf`. An instance can address any part, including one whose author did not foresee it.
-- A path or port that no longer exists in the type is a compile error. A deviation is never dropped silently.
-- The order is fixed: type, then set, then replace, then wrap, in source order.
+- Every part has a stable path (`door_2.left_leaf`). An instance can address any part, including one whose author did not foresee it.
+- A path that no longer exists is a compile error. A deviation is never dropped silently.
+- **One order decides:** struct, then variant, then fleet, then instance; the later one wins. Two changes of the same rank to the same path, for example from two packs, are an error that names both. The tools can show the chain for every value.
 
-### 3. One language, three levels
+### 3. Mutability, getters and setters
+
+"Immutable by default" needs one distinction, because a door that could never change would never open:
+
+| Kind of field | Written as | Who may change it |
+| :--- | :--- | :--- |
+| Configuration | `open_time: 2.1 s` | nobody after creation |
+| State | `mut position: 0..1` | only the object's own `impl` |
+| Output | `out position: 0..1` in a trait | nobody from outside; everybody may read |
+
+- `new X` creates an object whose configuration is fixed. `new mut X` creates one whose configuration can be changed while it exists, for example a car in the editor or a workshop.
+- Neither lets foreign code write into the **state** of an object. Whoever wants the door open calls `open()`; nobody sets `position = 1`. This rule keeps cause and effect traceable, and saves and replays repeatable.
+- A getter exists for every readable field, and a setter only for configuration of a `mut` object. Both are implicit and can be written out, for example to check a value or to compute it. Units and ranges are checked in either case.
+- A change from outside takes effect at the next tick, so the order in which scripts run cannot change the result.
+
+### 4. Three levels in one language
 
 | Level | The author writes | OPTS supplies |
 | :--- | :--- | :--- |
-| **Hands-off** | a type, a year, a condition | everything else, from the standard library |
-| **Adjusted** | single values and deviations | the rest |
-| **Full control** | own behaviours: tick logic, state machines, curves, events | the execution |
+| **Hands-off** | a type, a year, a condition | everything else, from the libraries |
+| **Adjusted** | values, other parts, quirks | the rest |
+| **Full control** | own structs, traits and implementations | the execution |
 
-The level is chosen **per part**, not per vehicle. Hands-off is not a second system: it expands to ordinary VBL that the author can display and continue from. Generated deviations ("condition: worn") come from a seed derived from the instance identity, so a vehicle has the same quirks in every run.
+The level is chosen **per part**. Hands-off is not a second system: it expands to ordinary VBL that the author can display and continue from. Generated quirks ("condition: worn") come from a seed derived from the identity of the instance, so a car has the same quirks in every run.
 
-### 4. The language must be able to express
+### 5. One model, all domains
 
-State machines with timers; curves and tables; events between parts; text for displays and ticket machines; sound triggers; functions and modules; arrays of parts (`doors[1..3]`); units on every physical value. Each feature is accepted against a named need, taken from the documented behaviour of OMSI scripts or from a native pack, not for completeness.
+Not everything in the world runs at the same time or has the same owner. VBL has three **phases**:
 
-### 5. Libraries
+| Phase | When | Used for |
+| :--- | :--- | :--- |
+| `build` | in the editor or while loading; the result is stored | terraforming, placement, map generation, generated quirks |
+| `tick` | fixed simulation steps, under a budget | doors, pneumatics, walking, signal programs |
+| `event` | when something happens | speech, ticket printing, faults |
+
+Domains and what VBL describes in them. The last column names existing crates that are candidates for the connection; the interfaces themselves do not exist yet.
+
+| Domain | VBL describes | Mostly in | Near to |
+| :--- | :--- | :--- | :--- |
+| Weather | courses, fronts, transitions, reactions | `tick`, `event` | `opts-omsi-weather`, `opts-traffic-weather` |
+| Terrain | shaping, embankments, cuttings, planting rules | `build` | `opts-terrain-core` |
+| Vehicles | composition, driving behaviour, articulation limits, gears | `tick` | `opts-sim`, `opts-vehicle-traits` |
+| Vehicle parts | compressed air, brakes, suspension, light, heating, climate, ticket printer, displays | `tick`, `event` | `opts-sim`, `opts-audio-curves` |
+| People | walking speed, habits, what they say, when and how often | `tick`, `event` | `opts-sim-passengers`, `opts-sim-pedestrian` |
+| Traffic lights | programs, requests, priority for public transport | `tick` | `opts-signals` |
+| Right of way | rules per country and junction | `event` | `opts-traffic` |
+| Objects | platform doors, barriers, station displays, depot equipment | `tick`, `event` | `opts-script-lang` (`object`) |
+
+Four forms carry most of this and belong to the language, because plain `if` chains become unreadable here:
+
+```text
+// Sequence: runs over several ticks and can be saved in the middle.
+sequence depart(bus: Bus) {
+    bus.close_doors()
+    first { bus.doors_closed; after 6 s { bus.report(DoorFault) } }
+    bus.release_brake()
+}
+
+// Rules: data with a priority, not code spread over many places.
+rules RightOfWay for Junction {
+    rule signal    priority 30 when junction.has_signal { follow(junction.signal) }
+    rule sign      priority 20 when approach.has_sign   { follow(approach.sign) }
+    rule from_right priority 10 when always             { yield_to(approach.right) }
+}
+
+// Speech: situation, frequency, variety. Texts are keys, so they can be translated.
+speech WaitingPassenger {
+    when bus.delay > 5 min, at most once per 4 min, chance 30 % { say one_of(late_1, late_2) }
+    when weather.rain > 0.5, at most once per 10 min            { say one_of(rain_1) }
+}
+
+// Terrain: build phase, repeatable from its seed.
+build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 1 : 1.5) }
+```
+
+- **State machines** with exhaustive `match` cover everything with clear states: ticket printers, signal programs, a person who waits, boards and sits.
+- **Connections** link parts that exchange air, current or heat (`connect compressor.out -> tank_1.in`). A library solver with fixed steps computes them. VBL has no general equation solver.
+- **Shared things have one owner.** There is one weather and one terrain. A script asks the owner through its operations; competing requests are settled by a declared priority.
+- **Permissions.** A function that touches the world says so: `fn storm() uses weather.write`. A pack lists what it uses, and a door script cannot change the weather unnoticed.
+
+**What stays in the engine.** Rendering, collision, the tyre and body solver, audio mixing and path finding remain Rust. VBL sets their parameters and connects to them at declared points; it does not replace them. This limit exists for speed and is moved per extension point, when a need is shown.
+
+**Later content.** A new engine feature that content may influence gets its VBL interface together with the feature, or a written reason why not. That is a change to the Definition of Done and therefore needs the project lead's approval (open question 4).
+
+### 6. Further language features
+
+- Static types with inference (D2), units on every physical value, value ranges (`0..1`).
+- `enum` with data and exhaustive `match`; a missing value is an explicit optional, there is no `null`.
+- Generic parts (`array<Door, 3>`), functions, modules, curves and tables.
+- Randomness only from named, seeded sources; no access to the wall clock, files or network.
+- **Editions:** a pack names the language edition it was written for. A new edition may change syntax without breaking old packs.
+- Built-in tests: `test "door 2 opens late" { ... }` runs headless.
+
+### 7. Libraries
 
 | Layer | Content | May depend on |
 | :--- | :--- | :--- |
-| `std` | units, maths, curves, timers, filters, state helpers, seeded random; no simulator knowledge | nothing |
-| `opts` | the host functions: world, time, weather, traffic, passengers, sound, displays; versioned, permitted per kind of script | `std` |
-| `transit` | doors, brakes, traction, wipers, climate, displays, waiting and boarding | `std`, `opts` |
+| `std` | units, maths, curves, timers, filters, seeded random; no simulator knowledge | nothing |
+| `opts` | the versioned host interface: `opts.weather`, `opts.terrain`, `opts.traffic`, `opts.people`, `opts.sound`, `opts.display` and more | `std` |
+| `transit` | doors, brakes, air, traction, wipers, climate, displays, signals, waiting and boarding | `std`, `opts` |
 | `legacy` | helpers that reproduce OMSI semantics for translated scripts | `std`, `opts` |
 
 New native content does not use `legacy`; the compiler warns when it does.
 
-### 6. Compiler and runtime
+### 8. Compiler and runtime
 
 - The path is source, syntax tree, checked typed intermediate form, VM bytecode. The detour through generated script text ends.
-- The VM stays: pure Rust, count-based budget, single-threaded and deterministic (D1, D3, D7).
-- Instances of one type share one program. An instance stores its state and its deviations; only a replaced part adds code.
+- The VM stays: pure Rust, count-based budget, single-threaded and deterministic (D1, D3, D7). The budget applies to `tick` and `event`; `build` has its own, larger one.
+- Instances of one type share one program. An instance stores its state and its deviations.
 - Unknown names, unused parameters and unit errors are reported with their source position.
 
-### 7. Legacy layer: `.osc` to `.vbl`
+### 9. Legacy layer: `.osc` to `.vbl`
 
 - OPTS already compiles `.osc` for its script VM, from its own specification ([script VM](../architecture/script-vm.md), [`.osc`](../formats/text/vehicles/osc.md)). The translator starts from that compiled form, not from a second `.osc` parser.
 - **Stage 1, faithful:** the output behaves the same and uses `legacy` helpers. It may read poorly.
-- **Stage 2, lifted:** recognised patterns (timers, switches, door drives) become `transit` behaviours. What is not recognised stays faithful and is marked.
-- **Proof:** the same inputs run through the `.osc` VM and the translated script, and the outputs are compared tick by tick. A difference is a failed translation, reported per script. "It looks right" is not evidence.
+- **Stage 2, lifted:** recognised patterns (timers, switches, door drives) become `transit` structs. What is not recognised stays faithful and is marked.
+- **Proof:** the same inputs run through the `.osc` VM and the translated script, and the outputs are compared tick by tick. A difference is a failed translation, reported per script.
 - Translation is optional. Unmodified OMSI vehicles keep running on the `.osc` VM.
 
 **Clean-room limits ([ADR-0002](0002-clean-room-policy.md)).** A translated script is derived from its original, and the rights of the original author continue to apply. Therefore:
@@ -109,7 +234,7 @@ New native content does not use `legacy`; the compiler warns when it does.
 - Tests in the repository use `.osc` fixtures written by the project.
 - Before a function to share translated scripts is considered, the legal question goes to a lawyer, as ADR-0002 already requires for distribution.
 
-### 8. A separate project, but not yet
+### 10. A separate project, but not yet
 
 VBL lives in this repository in crates that know nothing of Bevy, `opts-game` or OMSI; the host functions reach it through an interface, and the legacy translator is a crate of its own. It moves to its own repository when all three hold:
 
@@ -119,101 +244,97 @@ VBL lives in this repository in crates that know nothing of Bevy, `opts-game` or
 
 ---
 
-## ✅ Worked example and acceptance: car 1520
+## ✅ Acceptance
 
-The operator, the type and the car are fictional.
+All names are fictional. Both proofs are headless tests.
 
-```text
-use transit.doors.SwingDoor
-
-vehicle Musterbus_18 {
-    params { mass: 17000 kg }
-    door_1: instance of SwingDoor { open_time: 2.1 s }
-    door_2: instance of SwingDoor { open_time: 2.1 s }
-    door_3: instance of SwingDoor { open_time: 2.1 s }
-}
-
-// Adjusted: one known quirk.
-instance of Musterbus_18 "1520" {
-    door_2.right_leaf.open: delayed by 0.4 s
-}
-
-// Hands-off: no line of behaviour.
-instance of Musterbus_18 "1521" {
-    year: 2019
-    condition: good
-}
-```
-
-The concept is accepted when a headless test shows all of this:
+**Proof 1, one car.** Car 1520 as in section 2 (without its own `impl`), and car 1521, which consists of `new Musterbus_18 { year: 2019, condition: good }`.
 
 | # | Criterion |
 | :--- | :--- |
-| A1 | On 1520, the right leaf of door 2 starts 0.4 s after the left leaf, within one simulation tick. Doors 1 and 3 and the left leaf match a car without deviations tick by tick. |
-| A2 | 1521 opens and closes all three doors, although its source contains no behaviour. |
-| A3 | When `open_time` of the type changes, both cars follow, and 1520 keeps its delay. |
-| A4 | When `right_leaf` is renamed in the type, 1520 fails to compile, and the error names the path and the source line. |
-| A5 | `SwingDoor` runs unchanged in an `object`, a platform door. |
-| A6 | Two runs, and a run continued from a saved state in the middle of the delay, give identical outputs. |
-| A7 | 100 cars of the type hold one compiled program; the test counts programs. |
-| A8 | A project-written `.osc` door fixture, translated to VBL, gives the same outputs as in the `.osc` VM over the recorded inputs. |
+| A1 | On 1520, the left leaf of door 2 starts 0.3 s after the right leaf, within one simulation tick. Door 3 matches a car without deviations tick by tick. |
+| A2 | The driver's door of 1520 is another struct than that of 1521, and the same calling code opens both. |
+| A3 | 1521 opens and closes all three doors, although its source contains no behaviour. |
+| A4 | When `open_time` in `SwingDoor` changes, door 2 of both cars follows, and 1520 keeps its delay. |
+| A5 | When `left_leaf` is renamed, 1520 fails to compile, and the error names the path and the source line. |
+| A6 | Writing `position` from outside is a compile error. So is changing `mass` of a car created with `new`; with `new mut` it works at the next tick. |
+| A7 | Two runs, and a run continued from a saved state in the middle of the delay, give identical outputs. |
+| A8 | 100 cars of the type hold one compiled program; the test counts programs. |
+
+**Proof 2, not a vehicle.** A stop with a platform door, a traffic light and a waiting person in changing weather.
+
+| # | Criterion |
+| :--- | :--- |
+| B1 | `SwingDoor` runs unchanged as the platform door. |
+| B2 | The traffic light follows a program written in VBL and serves a bus request. |
+| B3 | The person speaks about the rain only when it rains, and no more often than declared; the same seed gives the same sentences. |
+| B4 | Terrain raised in the `build` phase is identical in two runs from the same seed. |
+| B5 | A script without `uses weather.write` that calls a weather operation does not compile. |
+
+**Translator, later.** C1: a project-written `.osc` door fixture, translated to VBL, gives the same outputs as in the `.osc` VM over the recorded inputs.
 
 ---
 
 ## 🧠 Rationale
 
-- **Composition over inheritance.** Vehicles combine independent parts, and the same door belongs in a bus and on a platform. This also matches an entity-component engine.
-- **Wrap is the core.** A quirk written as a wrapper states only what is different. A copied script loses every later fix to the type.
-- **Levels in one language.** Two systems would drift apart, and an author who outgrows the simple one would start again.
-- **Keep the VM.** Budget, determinism and faults are solved there, and a second runtime would double the replay and save problem.
+- **Struct, trait, impl** is known from Rust, the language of the engine, and separates what the project lead wants separated. The trait is the addition that makes exchangeable parts safe.
+- **Wrapping keeps the connection.** A quirk states only what is different. A copied script loses every later fix to the type.
+- **State belongs to its object.** With it, "why did this door open" always has one answer: a call.
+- **Phases** let one language shape terrain and drive a door without giving either the wrong time budget.
+- **Keep the VM.** Budget, determinism and faults are solved there; a second runtime would double the replay and save problem.
 
 ## 🔀 Alternatives considered
 
 | Alternative | Why not |
 | :--- | :--- |
-| Instances change values only | Cannot express a fault that the type's author did not foresee |
-| Class inheritance | Deep chains; an articulated electric bus has no single natural parent |
-| Extend `opts-script-lang` only | It has no declarative level, so it does not give a hands-off way |
+| First draft of this ADR: `behaviour` blocks as the central element | Hides what an object *is*; the struct and `impl` split of the project lead is clearer |
+| Struct inheritance | Deep chains; an articulated electric bus has no single natural parent |
+| Slots with a concrete struct | An instance could then not install another kind of door |
+| Everything mutable, or setters for state | Any script could change any door; saves and replays become unreliable |
+| One language per domain | Weather, signals and people influence each other; eight small languages would each need tools and documentation |
+| Extend `opts-script-lang` only | No declarative level, no part model |
 | Embed Lua or Rhai | Decided against in D1; no units, no part model |
 | A separate repository now | The host interface still changes often; every change would need two coordinated releases |
-| Translate `.osc` text line by line | Gives stack code in new clothes, and there is no proof of equal behaviour |
 
 ## 🔁 What changes in earlier decisions
 
-- **D4** (fixed set of handlers per kind): behaviours may declare events. Writing only to declared outputs stays.
+- **D4** (fixed set of handlers per kind; writes only to declared outputs): kinds and handlers are replaced by traits and phases. Writing only to declared outputs stays and becomes stricter.
 - **D7** (state resets when a declaration changes): stays for the first slice. State per part path would later allow keeping unaffected parts.
 - **Stage D of the native pack strategy** (OMSI vehicles stay on `opts-omsi`): stays the default; the translator is added as an option.
 - **Phase 23 note** ("never copies `.osc` syntax, scripts, or text"): stays true for VBL itself and for the repository.
 
 ## 🌊 Consequences
 
-**Positive:** content is reusable across vehicles, objects and people; a fleet can have individual cars at little cost; mistakes surface at compile time.
+**Positive:** one language for all content; parts are reusable across domains; a fleet has individual cars at little cost; mistakes surface at compile time.
 
-**Negative:** this is a large, long effort: a language, libraries, a translator, documentation and tools. Port and path names become a public interface that needs versions. Wrapping makes it harder to see why a value is what it is, so the tools must show the chain of deviations.
+**Negative:** this is a large, long effort: a language, four libraries, a host interface per domain, a translator, documentation and tools. Paths and traits become a public interface that needs versions. A chain of deviations is harder to read than a single file, so the tools must show it.
 
-**Risk:** the design grows faster than its proof. The countermeasure is the order below: nothing after step 2 starts before car 1520 runs.
+**Risk:** the design grows faster than its proof. The countermeasure is the order below: no domain is built out before proofs 1 and 2 pass.
 
 ## 🪜 Order of work
 
-1. Language specification: grammar, types, units, evaluation order, paths, events.
-2. **Proof: car 1520**, criteria A1 to A7, with one behaviour (a door).
-3. `std` and `opts` interface, with versions and permissions.
-4. `transit`, checked against the eleven modules of the native pack export.
-5. Legacy translator, faithful stage (A8), then lifting.
-6. People: waiting, boarding, choosing a seat. This is the test of whether the state machine model holds.
+1. Language specification, in parts: object model and types; instances and order; phases and permissions; sequences, rules and state machines.
+2. **Proof 1**, car 1520.
+3. **Proof 2**, the stop: shows that the model holds outside vehicles.
+4. `std` and the `opts` interface, with versions and permissions.
+5. Domains one by one: vehicle parts, signals and right of way, people, weather, terrain. Each brings its part of `opts` and `transit`.
+6. Legacy translator: faithful stage (C1), then lifting.
 7. Editor and language tools: completion, chain of deviations, conversion from hands-off to source.
 
 Each step becomes its own milestone after this ADR is accepted.
 
 ## ❓ Open questions for the project lead
 
-1. **Name.** VBL stands for "Vehicle Behaviour Language" but covers people and objects too. Keep the letters and change the meaning, or rename before content exists?
+1. **Name.** VBL stands for "Vehicle Behaviour Language" but now covers all content. Keep the letters and change the meaning, or rename before content exists?
 2. **`opts-script-lang` as a surface.** Recommended: it becomes the internal form, and authors see only VBL. Otherwise the project documents two languages.
 3. **Who defines VBL?** A VBL compiler in Python exists in the vehicle building project. Recommended: the specification of step 1 decides, and both compilers pass the same conformance tests.
-4. **Clean-room reading of the translator.** Section 7 is the project's technical reading of ADR-0002, not legal advice.
+4. **Later content.** Should "every new feature that content may influence gets a VBL interface or a written reason" become part of the Definition of Done?
+5. **State stays private.** Section 3 gives setters for configuration only, not for state. Is that what "implicit setters" should mean?
+6. **Clean-room reading of the translator.** Section 9 is the project's technical reading of ADR-0002, not legal advice.
 
 ## 🔗 References
 
+- [What modern languages offer VBL](../../dev/research/opts-scripting/252-modern-language-survey.md)
 - [Native packs and VBL strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md), [VBL compatibility summary](../../dev/research/vbl-compatibility-2026-12-29.md)
 - [Scripting strategy with D1 to D8](../../dev/research/opts-scripting/219-strategy.md)
 - [Phase 23](../roadmap/phase-23/README.md)

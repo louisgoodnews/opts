@@ -19,16 +19,17 @@ updated: 2026-12-31
 
 ## Description
 
-The project lead asked on 2026-12-31 for VBL to be designed as a complete new language: behaviours separate from
-objects, instances that may differ in behaviour, a standard library, OPTS functions and a legacy layer that
-translates `.osc` into `.vbl`. The design is [ADR-0061](../../../src/adr/0061-vbl-as-a-language.md), status proposed.
+The project lead asked on 2026-12-31 for VBL to be designed as a complete new language: objects separate from
+their implementation, instances that may differ in values, behaviour and the type of their parts, immutability by
+default, all content domains, a standard library, OPTS functions and a legacy layer that translates `.osc` into
+`.vbl`. The design is [ADR-0061](../../../src/adr/0061-vbl-as-a-language.md), status proposed.
 
 No code is written before the ADR is accepted.
 
 ## Done when
 
 - [ ] The acceptance criteria of [M-0208](../../../src/roadmap/phase-23/M-0208.md) are met.
-- [ ] The stories below exist as issues: language specification; proof with car 1520 (A1 to A7).
+- [ ] The stories below exist as issues: language specification; proof 1, car 1520 (A1 to A8); proof 2, the stop (B1 to B5).
 
 ## Notes
 
