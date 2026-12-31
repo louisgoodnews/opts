@@ -163,4 +163,3 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 155 | [ISS-212](issues/stories/ISS-212-sdk-primer-topic-index-and-size-guard.md) | SDK primer, topic index and size guard | story | low | - | backlog | M-0201 | - |
 | 156 | [ISS-213](issues/stories/ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) | OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) | story | low | - | backlog | M-0201 | - |
 | 157 | [ISS-214](issues/stories/ISS-214-module-29-blender-export-extra-re-export-and-compare.md) | Module `29-blender-export` (extra): re-export and compare | story | low | - | backlog | M-0201 | - |
-| 158 | [ISS-249](issues/bugs/ISS-249-iss221-status-stale.md) | ISS-221 ticket still says not merged | bug | low | - | backlog | - | - |

@@ -8,7 +8,7 @@
 | **Commits** | `9f3693d9` start bookkeeping; `11d04e13` the checker; plus the bookkeeping commit that marks ISS-221 done and this report |
 | **Pull request** | none. The coordinator said not to open one until the owner confirms the merge flow; `pr-lifecycle` was not run. |
 | **Fast gate** | not run (no `pr-lifecycle advance` per the coordinator). |
-| **Merged** | no. Not merged into `master`. |
+| **Merged** | yes. Merged into `master` by `201260ec` (merge of `origin/agent/iss221-checker`, 2026-12-27). The strict int/float follow-up is `2bdbcae8` on `master`. |
 
 ## What was built
 
@@ -73,6 +73,6 @@ The new test file imports `opts_script_lang::check`, which does not exist on `f1
 ## Items not finished
 
 - Fast gate (`pr-lifecycle advance`): not run, per the coordinator's instruction.
-- Merge into `master`: not done. Waiting for the owner's merge flow decision.
+- Merge into `master`: done in `201260ec` (2026-12-27). Corrected 2026-12-31 under ISS-249; this section was stale.
 - Local CI modules `36`, `38`, `39` (strategy section 3): not part of T2; not added.
 - Lock wrapper `cwd` fix: owner or coordinator action (see Deviation).

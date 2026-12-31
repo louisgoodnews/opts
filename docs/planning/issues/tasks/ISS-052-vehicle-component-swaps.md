@@ -10,10 +10,10 @@ milestone: M-0169
 epic: null
 blocked_by: []
 relates_to: [ISS-053]
-commits: []
+commits: [689d801f, 880b70de]
 labels: []
 created: 2026-11-22
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # ISS-052: Vehicle component swaps (displays, on-board computer, ticket printer)
