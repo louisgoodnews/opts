@@ -4,7 +4,7 @@
 
 236 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (54)
+## Backlog (53)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -59,7 +59,6 @@
 - [ISS-212](issues/stories/ISS-212-sdk-primer-topic-index-and-size-guard.md) SDK primer, topic index and size guard · story · low · M-0201
 - [ISS-213](issues/stories/ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) · story · low · M-0201
 - [ISS-214](issues/stories/ISS-214-module-29-blender-export-extra-re-export-and-compare.md) Module `29-blender-export` (extra): re-export and compare · story · low · M-0201
-- [ISS-249](issues/bugs/ISS-249-iss221-status-stale.md) ISS-221 ticket still says not merged · bug · low
 
 ## Ready (0)
 
@@ -175,7 +174,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (78)
+## Closed (79)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -255,3 +254,4 @@ _None._
 - [ISS-131](issues/bugs/ISS-131-catalogue-open-failure-not-retried.md) A failed catalogue open leaves the session without a catalogue and without discovery · bug · low · completed
 - [ISS-139](issues/tasks/ISS-139-glass-coverage-trains.md) Glass copies on trains · task · low · M-0176 · completed
 - [ISS-207](issues/stories/ISS-207-pin-the-blender-cli-version-sha-256-and-record-the-verified-flags.md) Detect and record the Blender version; declare the supported range · story · low · M-0201 · completed
+- [ISS-249](issues/bugs/ISS-249-iss221-status-stale.md) ISS-221 ticket still says not merged · bug · low · completed
