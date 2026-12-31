@@ -2,18 +2,18 @@
 id: ISS-237
 type: task
 title: "script VM dispatch bench for the tape decision"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
-milestone: null
+milestone: M-0194
 epic: null
 blocked_by: []
 relates_to: [ISS-167]
-commits: []
+commits: [c9b306c0]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # ISS-237: script VM dispatch bench for the tape decision
@@ -22,7 +22,7 @@ updated: 2026-12-27
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none (measurement for [ISS-167](ISS-167-perf-n3-script-tape.md), research spike 2026-12-27) |
-| **Status** | open: not Ready. Needs an idle machine for the timing run |
+| **Status** | done (2026-12-31, `c9b306c0`): 8.5 to 10 ns per plain op, stable over two runs. The script tape (ISS-167) stays a no-go: the bench does not show that dispatch dominates; the op mix of real vehicle scripts was not measured. |
 | **Area** | performance, script VM benchmarks |
 
 ## Summary

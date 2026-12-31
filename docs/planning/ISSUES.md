@@ -4,7 +4,7 @@
 
 290 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (88)
+## Backlog (87)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -47,7 +47,6 @@
 - [ISS-223](issues/tasks/ISS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted · task · medium · M-0202
 - [ISS-224](issues/tasks/ISS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · medium · M-0202 · blocked by ISS-223
 - [ISS-227](issues/tasks/ISS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) Script determinism test and local CI modules 36, 38, 39 · task · medium · M-0202 · blocked by ISS-223, ISS-226
-- [ISS-237](issues/tasks/ISS-237-perf-script-vm-dispatch-bench.md) script VM dispatch bench for the tape decision · task · medium
 - [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md) cache lane sample lists and measure the obstacle pass · task · medium · M-0195
 - [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) CSR collision grid bench against the HashMap grid · task · medium · M-0196
 - [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) allocation count and timing of the OMSI tile scanner · task · medium · blocked by ISS-240
@@ -224,7 +223,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (83)
+## Closed (84)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -281,6 +280,7 @@ _None._
 - [ISS-231](issues/tasks/ISS-231-gate-parallel-non-building.md) Gate: run the non-building modules beside the build chain · task · medium · completed
 - [ISS-234](issues/tasks/ISS-234-hook-evidence-reuse.md) Gate: reuse hook evidence for clippy, rustdoc and format when the tree is unchanged · task · medium · completed
 - [ISS-236](issues/tasks/ISS-236-perf-ai-traffic-writes-per-frame.md) AI traffic script path calls `writes()` per name per vehicle per frame · task · medium · M-0194 · completed
+- [ISS-237](issues/tasks/ISS-237-perf-script-vm-dispatch-bench.md) script VM dispatch bench for the tape decision · task · medium · M-0194 · completed
 - [ISS-243](issues/tasks/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md) owner decision: should Chrono-overlay tiles use the prefetched base parse? · task · medium · completed
 - [ISS-247](issues/tasks/ISS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · medium · M-0052 · completed
 - [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · medium · M-0052 · completed
