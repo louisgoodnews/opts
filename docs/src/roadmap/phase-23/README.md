@@ -15,7 +15,7 @@ VBL is an original declarative syntax inspired by Modelica, Faust, and BeamNG. I
 3. **[M-0205](M-0205.md)** — `opts-audio-curves` portal low-pass cutoff and room-isolation curve type (`PortalReading`).
 4. **[M-0206](M-0206.md)** — `opts-spatial-zones` vehicle-local `ZoneKind` (`cab`, `saloon`, `bellows`) and exterior tunnel/bridge event bridge.
 5. **[M-0207](M-0207.md)** — Native content pack & VBL scripting strategy (owner decisions `D-P23-1`–`D-P23-4`).
-6. **[M-0208](M-0208.md)** — Anima, the OPTS content language: design and proof ([ADR-0061](../../adr/0061-anima-language.md), proposed 2026-12-31).
+6. **[M-0208](M-0208.md)** — Anima, the OPTS content language: design and proof ([ADR-0061](../../adr/0061-anima-language.md), accepted 2026-12-31).
 
 ## Milestones
 

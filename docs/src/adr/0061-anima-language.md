@@ -3,10 +3,10 @@
 | Metadata | Value |
 | :--- | :--- |
 | **ADR ID** | 0061 |
-| **Status** | 🟡 Proposed (fourth draft: the object model of the project lead, all content domains) |
+| **Status** | ✅ Accepted 2026-12-31 by the project lead (fourth draft) |
 | **Date** | 2026-12-31 |
 | **Deciders** | Project lead |
-| **Supersedes** | None. If accepted, it widens decisions D4 and D7 of the [scripting strategy](../../dev/research/opts-scripting/219-strategy.md) and the VBL stages of the [native pack strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md) (see "What changes") |
+| **Supersedes** | None. It widens decisions D4 and D7 of the [scripting strategy](../../dev/research/opts-scripting/219-strategy.md) and the VBL stages of the [native pack strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md) (see "What changes") |
 | **Superseded by** | None |
 | **Builds on** | [ADR-0002](0002-clean-room-policy.md), [ADR-0014](0014-data-model-separation.md), [ADR-0059](0059-native-formats-read-only-omsi.md) |
 | **Research** | [What modern languages offer Anima](../../dev/research/opts-scripting/252-modern-language-survey.md) |
@@ -497,21 +497,22 @@ All names are fictional. Both proofs are headless tests.
 6. Legacy translator: faithful stage (C1), then lifting.
 7. Editor and language tools: completion, chain of deviations, conversion from hands-off to source.
 
-Each step becomes its own milestone after this ADR is accepted.
+Each step becomes its own milestone.
 
 ## ☑️ Answered by the project lead (2026-12-31)
 
 - **Name.** Anima. The extension is `.anima` and not `.anim`, which Unity and Maya use for animation files. A search on 2026-12-31 found no language of this name; it was not a trademark search.
+- **Ownership check.** The light form of borrow checking in section 9: one owner per state, `give` moves it, no lifetimes.
 - **Style.** Statically typed, no syntactic sugar, compiled by OPTS itself.
 - **One language for authors.** `opts-script-lang` becomes the internal form. Authors learn and see only the outward language.
 - **Every new feature extends the language.** Item 12 of the Definition of Done.
 - **Mutability.** The struct is immutable, the `impl` may be `mut`, the instance decides last (section 5).
 - **The specification decides.** A written specification defines the language, and the Python compiler of the vehicle building project and the Rust compiler both follow it. The research for it is [ISS-253](../../planning/issues/tasks/ISS-253-research-one-definition-of-the-language.md).
 
-## ❓ Open questions for the project lead
+## ❓ Still open
 
-1. **Clean-room reading of the translator.** Section 13 is the project's technical reading of ADR-0002, not legal advice.
-2. **Acceptance of this draft.** The language specification starts when the project lead accepts it.
+- **Clean-room reading of the translator.** Section 13 is the project's technical reading of ADR-0002, not legal advice. Sharing translated scripts waits for a lawyer.
+- **Details of the syntax.** The examples show the direction. The [language specification](../anima/README.md) decides.
 
 ## 🔗 References
 

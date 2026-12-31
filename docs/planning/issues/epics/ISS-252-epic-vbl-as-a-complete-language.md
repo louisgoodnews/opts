@@ -2,7 +2,7 @@
 id: ISS-252
 type: epic
 title: "Epic: Anima, the OPTS content language"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 severity: null
@@ -22,15 +22,19 @@ updated: 2026-12-31
 The project lead asked on 2026-12-31 for VBL to become a complete new language, named Anima: objects separate from
 their implementation, instances that may differ in values, behaviour and the type of their parts, immutability by
 default, all content domains, a standard library, OPTS functions and a legacy layer that translates `.osc` into
-`.anima`. The design is [ADR-0061](../../../src/adr/0061-anima-language.md), status proposed.
+`.anima`. The design is [ADR-0061](../../../src/adr/0061-anima-language.md), accepted on 2026-12-31.
 
-No code is written before the ADR is accepted.
+No compiler code is written before the part of the [specification](../../../src/anima/README.md) that it follows.
 
 ## Done when
 
 - [ ] The acceptance criteria of [M-0208](../../../src/roadmap/phase-23/M-0208.md) are met.
 - [ ] [ISS-253](../tasks/ISS-253-research-one-definition-of-the-language.md) (research for the specification) is done.
-- [ ] The stories below exist as issues: language specification; proof 1, car 1520 (A1 to A12); proof 2, the stop (B1 to B5).
+- [ ] The language specification is written: [part 1](../tasks/ISS-255-anima-specification-part-1-types-and-objects.md),
+      [part 2](../tasks/ISS-256-anima-specification-part-2-instances.md),
+      [part 3](../tasks/ISS-257-anima-specification-part-3-world.md),
+      [part 4](../tasks/ISS-258-anima-specification-part-4-time-and-rules.md).
+- [ ] The stories below exist as issues: proof 1, car 1520 (A1 to A12); proof 2, the stop (B1 to B5).
 
 ## Notes
 
