@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | done: report [205-novel-approaches.md](../research/blender-toolkit/205-novel-approaches.md); combined in the ISS-206 strategy. |
+| **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | done: report [205-novel-approaches.md](../../../dev/research/blender-toolkit/205-novel-approaches.md); combined in the ISS-206 strategy. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 
@@ -20,7 +20,7 @@ Survey new ways to build OPTS content with agents: procedural and parametric kit
 
 ## Research (2026-12-25)
 
-Report: [R-205](../research/blender-toolkit/205-novel-approaches.md).
+Report: [R-205](../../../dev/research/blender-toolkit/205-novel-approaches.md).
 
 ## Clean-room note
 

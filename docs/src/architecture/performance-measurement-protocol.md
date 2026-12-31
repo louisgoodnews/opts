@@ -15,7 +15,7 @@ under this protocol is not evidence for or against a change.
   The 60 seconds before a run count: the load must stay below 2 for 60 s, otherwise the run is aborted.
 * A run that starts with a 1-minute load average of **2 or higher is invalid**. It is
   recorded as invalid, with its numbers, and is not used as evidence (CLAUDE.md §5). The board records
-  that frame times taken on a loaded machine could not separate the settings (`docs/dev/BOARD.md:117`,
+  that frame times taken on a loaded machine could not separate the settings (`docs/planning/BOARD.md:117`,
   `:166`).
 * The load is measured **only before** a run. The game's own load during a run is expected and does
   not invalidate it. A reading taken after the run may be recorded for information, but it does not
@@ -48,7 +48,7 @@ runs follow the shared-machine rules of CLAUDE.md §4 and the other session's lo
   `render.stats`.
 * The **run-to-run spread** is the lowest to the highest of the five repetitions. A change counts only
   when its result lies outside that spread. A difference inside the spread is reported as "same".
-  This is the rule the M-0122 run used (`docs/dev/BOARD.md:117`).
+  This is the rule the M-0122 run used (`docs/planning/BOARD.md:117`).
 
 ## 4. Benches and the 5 % rule
 

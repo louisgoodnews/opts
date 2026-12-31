@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Issue** | ISS-081 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
-| **Milestone** | [M-0045](../../src/roadmap/phase-4/M-0045.md) Script-Driven Vehicle Animation, Lights and Doors |
-| **Status** | open: the SD200 screenshot comparison has not been run; only a desk note exists ([research note](../research/iss081-2026-12-24.md)) |
+| **Milestone** | [M-0045](../../../src/roadmap/phase-4/M-0045.md) Script-Driven Vehicle Animation, Lights and Doors |
+| **Status** | open: the SD200 screenshot comparison has not been run; only a desk note exists ([research note](../../../dev/research/iss081-2026-12-24.md)) |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
@@ -18,7 +18,7 @@ show it is done (`crates/opts-bevy/src/vehicle_anim.rs:22`, `crates/opts-bevy/sr
 ## Evidence
 
 - `docs/src/roadmap/phase-4/M-0045.md:7`: "open: in-game screenshot check (needs an interactive run)".
-- `docs/dev/BOARD.md`: "Script-driven animation: SD200 screenshot check" still open.
+- `docs/planning/BOARD.md`: "Script-driven animation: SD200 screenshot check" still open.
 
 ## Next
 
@@ -33,4 +33,4 @@ show it is done (`crates/opts-bevy/src/vehicle_anim.rs:22`, `crates/opts-bevy/sr
 
 ## Research (2026-12-24)
 
-Desk research: [in-game screenshot check of SD200 animation](../research/iss081-2026-12-24.md). Only the OMSI screenshot comparison is open; the axis rules and the `delay` units are still recorded as unverified in the docs.
+Desk research: [in-game screenshot check of SD200 animation](../../../dev/research/iss081-2026-12-24.md). Only the OMSI screenshot comparison is open; the axis rules and the `delay` units are still recorded as unverified in the docs.

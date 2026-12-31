@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Story** | [ISS-218](../../issues/ISS-218-research-built-in-ide-like-editor-for-the-scripting-language.md) |
+| **Story** | [ISS-218](../../../planning/issues/tasks/ISS-218-research-built-in-ide-like-editor-for-the-scripting-language.md) |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Status** | Research report, proposal for owner decision |
 | **Date** | 2026-12-25 (sources read this day) |

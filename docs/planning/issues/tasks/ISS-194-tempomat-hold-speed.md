@@ -31,7 +31,7 @@ When the player presses `t` while driving, the bus holds the speed it has at tha
 
 ## Research (2026-12-23)
 
-Desk research note: [Driver assists research](../research/iss194-195-driver-assists-2026-12-23.md).
+Desk research note: [Driver assists research](../../../dev/research/iss194-195-driver-assists-2026-12-23.md).
 
 - Answered: `t` is **not** free. It is the default of the `ticket` action (`crates/opts-game/src/vehicle_keys/table.rs:118`), and OMSI's ticket trigger still fires on it because `T` is not reserved (note section 2.1).
 - Answered (proposed only): the hold would act on the pedal values in `crates/opts-bevy/src/vehicle_sim/input.rs:85-108`. Scripted and built-in drive both read those values (note section 4).
@@ -41,4 +41,4 @@ Desk research note: [Driver assists research](../research/iss194-195-driver-assi
 
 ## Research (2026-12-24)
 
-Desk research note: [tempomat key and cancel questions](../research/iss194-2026-12-24.md). `t` is the default of the `ticket` action, so it is not free, and no hold-speed code exists in the vehicle input.
+Desk research note: [tempomat key and cancel questions](../../../dev/research/iss194-2026-12-24.md). `t` is the default of the `ticket` action, so it is not free, and no hold-speed code exists in the vehicle input.

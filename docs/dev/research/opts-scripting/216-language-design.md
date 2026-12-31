@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Story** | [ISS-216](../../issues/ISS-216-research-scripting-language-design.md) |
+| **Story** | [ISS-216](../../../planning/issues/tasks/ISS-216-research-scripting-language-design.md) |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Status** | Research report. Every example is a PROPOSAL, not an accepted syntax. |
 | **Date** | 2026-12-25 |

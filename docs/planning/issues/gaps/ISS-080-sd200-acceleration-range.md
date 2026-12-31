@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-080 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; the vehicle's pull and braking feel) |
-| **Milestone** | [M-0097](../../src/roadmap/phase-4/M-0097.md) Script Physics Contract: Torque, Brakes and Wheels |
+| **Milestone** | [M-0097](../../../src/roadmap/phase-4/M-0097.md) Script Physics Contract: Torque, Brakes and Wheels |
 | **Status** | done: the SD200 rig result (16.2 s to 50 km/h) is recorded on M-0097 (`2ee607af`), outside the range, with no code change; whether the 8 to 14 s reference range is right is open, see Research below. |
 
 ## Problem
@@ -32,4 +32,4 @@ the articulated reference.
 
 ## Research (2026-12-24)
 
-Desk research: [SD200 acceleration range](../research/iss080-2026-12-24.md). The rig result (16.2 s to 50 km/h) is already in M-0097; the open decision is the range itself, because the report says the 8 to 14 s figure has no source.
+Desk research: [SD200 acceleration range](../../../dev/research/iss080-2026-12-24.md). The rig result (16.2 s to 50 km/h) is already in M-0097; the open decision is the range itself, because the report says the 8 to 14 s figure has no source.

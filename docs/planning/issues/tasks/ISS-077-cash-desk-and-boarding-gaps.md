@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-077 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
-| **Milestone** | [M-0101](../../src/roadmap/phase-4/M-0101.md) Doors, Passengers, Tickets and Cash |
+| **Milestone** | [M-0101](../../../src/roadmap/phase-4/M-0101.md) Doors, Passengers, Tickets and Cash |
 | **Status** | in progress: cash desk model on master (`8f548da4`); driver interaction and the game run are open; desk research 2026-12-24, see Research below. |
 
 ## Problem
@@ -32,4 +32,4 @@ experiment note that the status sync did not find.
 
 ## Research (2026-12-24)
 
-Desk research: [cash desk and open boarding items](../research/iss077-2026-12-24.md). The cash desk model, change rule and paid and unpaid tests are on `master` (`8f548da4`); the driver-facing interaction and `GivenTicket` remain open, and the passengers page still says "not built".
+Desk research: [cash desk and open boarding items](../../../dev/research/iss077-2026-12-24.md). The cash desk model, change rule and paid and unpaid tests are on `master` (`8f548da4`); the driver-facing interaction and `GivenTicket` remain open, and the passengers page still says "not built".

@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0191](../../src/roadmap/phase-20/M-0191.md) (phase 20) |
-| **Status** | in progress: allocation counts per step recorded ([report](../research/iss162-allocations-2026-12-25.md)); per-bake count and fix not started |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 8; §4 item 3 |
+| **Milestone** | [M-0191](../../../src/roadmap/phase-20/M-0191.md) (phase 20) |
+| **Status** | in progress: allocation counts per step recorded ([report](../../../dev/research/iss162-allocations-2026-12-25.md)); per-bake count and fix not started |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 8; §4 item 3 |
 
 ## Summary
 
@@ -23,7 +23,7 @@ R8 approved: go ahead with allocation and scratch-buffer reuse. Measure allocati
 
 ## Research (2026-12-23)
 
-Desk research note: [iss162-178-sim-data-structures-2026-12-23](../research/iss162-178-sim-data-structures-2026-12-23.md).
+Desk research note: [iss162-178-sim-data-structures-2026-12-23](../../../dev/research/iss162-178-sim-data-structures-2026-12-23.md).
 
 - Answered: allocation sites per step and per bake, with file:line (section 2.1, 2.2); counting options and licences `stats_alloc` MIT, `dhat` MIT OR Apache-2.0 (section 2.3); unsafe: ISS-182 does not name bench code, precedent `fuzz_parsers.rs:18`.
 - Proposed go: buffer reuse (already approved, R8). Measure first: allocator choice; no `mimalloc` without the count.
@@ -32,4 +32,4 @@ Desk research note: [iss162-178-sim-data-structures-2026-12-23](../research/iss1
 
 ## Measurement (2026-12-25)
 
-[iss162-allocations-2026-12-25](../research/iss162-allocations-2026-12-25.md): 1,181.5, 5,646.1 and 11,225.3 allocations and reallocations per step at 1k, 5k and 10k agents. Per bake: not measured.
+[iss162-allocations-2026-12-25](../../../dev/research/iss162-allocations-2026-12-25.md): 1,181.5, 5,646.1 and 11,225.3 allocations and reallocations per step at 1k, 5k and 10k agents. Per bake: not measured.

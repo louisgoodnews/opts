@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-050. Research item RG-09 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
+| **Issue** | ISS-050. Research item RG-09 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | none (long-term vision item) |
 | **Status** | deferred: owner decision 2026-11-22: long-term vision item, no milestone (board line RG-09); desk research 2026-12-23, see Research below. |
@@ -11,13 +11,13 @@
 
 LOTUS lists virtual reality support. OPTS has no VR code, no milestone and no recorded decision.
 
-- The vision does not mention VR ([vision](../../src/vision.md)).
+- The vision does not mention VR ([vision](../../../src/vision.md)).
 - A search of `docs/src/` and `docs/audit/` for VR terms gives no VR plan. The report's own search matched two documents for the pattern "vr", and neither concerns VR.
 - The source for the LOTUS claim is the store page. It is a vendor claim and is not checked in play.
 
 ## Scope limit
 
-Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Nothing from LOTUS's VR implementation is used. Any future VR design would come from the vendor's public API documentation.
+Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). Nothing from LOTUS's VR implementation is used. Any future VR design would come from the vendor's public API documentation.
 
 ## Work
 
@@ -32,7 +32,7 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Nothing f
 
 ## Research (2026-12-23)
 
-[Gameplay scope note, 2026-12-23](../research/iss046-050-gameplay-scope-2026-12-23.md)
+[Gameplay scope note, 2026-12-23](../../../dev/research/iss046-050-gameplay-scope-2026-12-23.md)
 
 - Answered: the owner's answer is in the vision (vision.md:92). The parity matrix has no VR row, so the second half of Done when is open. Section 5.1.
 - Answered: bevy_mod_openxr 0.6.0 targets Bevy 0.19, not OPTS's 0.20; bevy_oxr 0.3.0 targets 0.14. Platforms not verified. Section 5.2.

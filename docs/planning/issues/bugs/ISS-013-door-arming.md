@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-013 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-013 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (correctness) |
-| **Milestone** | [M-0101](../../src/roadmap/phase-4/M-0101.md) Doors, Passengers, Tickets and Cash (addendum: door arming) |
-| **Feature audit** | FEAT-03 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
+| **Milestone** | [M-0101](../../../src/roadmap/phase-4/M-0101.md) Doors, Passengers, Tickets and Cash (addendum: door arming) |
+| **Feature audit** | FEAT-03 in [feature-audit-2026-11-18](../../../audit/feature-audit-2026-11-18.md) |
 | **Status** | done: commit `9f38f95c`: arming is in the scripts (NLC, Bremen MAN), Rust reads the flags; readback test added. |
 
 ## Problem

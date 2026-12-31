@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-074 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; the driver's workplace) |
-| **Milestone** | [M-0141](../../src/roadmap/phase-4/M-0141.md) Vehicle Controls and Systems; dashboards also [M-0100](../../src/roadmap/phase-4/M-0100.md) |
+| **Milestone** | [M-0141](../../../src/roadmap/phase-4/M-0141.md) Vehicle Controls and Systems; dashboards also [M-0100](../../../src/roadmap/phase-4/M-0100.md) |
 | **Status** | in progress: start recipe tests in `c3d6f406`; the M-0141 and M-0100 open items are not all covered; desk research 2026-12-24, see Research below. |
 
 ## Problem
@@ -41,4 +41,4 @@ items recorded on the two milestone cards are:
 
 ## Research (2026-12-24)
 
-Desk research: [vehicle controls, start procedures and dashboards: open items](../research/iss074-2026-12-24.md). Most open items need a test or a recorded decision rather than a game run; no per-vehicle override table exists, and the board checks, E2/E3 and the frame budget need owner references and decisions.
+Desk research: [vehicle controls, start procedures and dashboards: open items](../../../dev/research/iss074-2026-12-24.md). Most open items need a test or a recorded decision rather than a game run; no per-vehicle override table exists, and the board checks, E2/E3 and the frame budget need owner references and decisions.

@@ -105,4 +105,4 @@ Errors: `Empty`; `Encoding { reason }` (accepted: UTF-8 with or without BOM, UTF
 ## 🔗 Related Documents
 
 - [`global-cfg`](map/global-cfg.md) (`.osn` scenarios), [inventory](inventory.md)
-- ISS-116 (`docs/dev/issues/ISS-116-reader-html.md`)
+- ISS-116 (`docs/planning/issues/tasks/ISS-116-reader-html.md`)

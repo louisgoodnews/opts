@@ -37,6 +37,6 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-Review note: [review-117-2026-12-24.md](../research/review-117-2026-12-24.md). Verdict: needs fixes first.
+Review note: [review-117-2026-12-24.md](../../../dev/research/review-117-2026-12-24.md). Verdict: needs fixes first.
 
-Spec fixes 1 and 2 of the review applied on 2026-12-25. The code comment in `engine_config.rs` stays: decided on 2026-12-26 ([decision record](../decisions/2026-12-26-open-decisions.md), section 3).
+Spec fixes 1 and 2 of the review applied on 2026-12-25. The code comment in `engine_config.rs` stays: decided on 2026-12-26 ([decision record](../../../dev/decisions/2026-12-26-open-decisions.md), section 3).

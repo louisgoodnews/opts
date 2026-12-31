@@ -143,7 +143,7 @@ Anchors: none are used in the glossary, so there are no anchor failures. The fil
 | **`.dds` fallback** | textures.md | `formats/textures.md` | When a `.bmp` is missing OMSI loads a `.dds` of the same base name; other extensions are not in the chain. | OMSI files |
 | **`.kennz`, `.sichtbar`, `.kyb`, `.itx`, `.ipr`, `.xsli`, `.html`, `.dat`, `.wav`** | 10–53 each | `formats/*.md` (stubs; `wav.md` is complete) | Small OMSI or editor files: plate records, visibility twins of `.sli`, key names, remote textures and their dates, a spline-editor project, tutorial pages, the star table, RIFF audio. Each page is a stub unless marked otherwise. | OMSI files |
 | **Q-ID** (`Q-OSC-003`, `Q-M01`, `Q-AI01`, …) | Q-ART 82, Q-M 75, Q-AI 53, Q-SB 44, Q-TX 37, Q-OSC 25 | `formats/*`, `architecture/*` | An open question in a spec, numbered by prefix. Its status is in the spec page, not a central list. | Engine and project |
-| **ISS-NNN** | about 90 files in `docs/dev/issues/` | `docs/dev/issues/` | An issue file with severity, milestone and status. Used for bugs, gaps and epics. | Engine and project |
+| **ISS-NNN** | about 90 files in `docs/planning/issues/` | `docs/planning/issues/` | An issue file with severity, milestone and status. Used for bugs, gaps and epics. | Engine and project |
 | **M-NNNN** | 169 milestone files | `docs/src/roadmap/phase-N/M-NNNN.md` | A milestone (four digits). The glossary already has this entry, but the link is broken (section 3). | Engine and project |
 | **R-NN** (field report) | field-report-2026-10-13 (R-01…R-43) | `docs/src/quality/field-report-2026-10-13.md` | An item from the project lead's hands-on report, traced to a milestone. | Engine and project |
 | **Evidence tags** ([C], [H], [S], [K], [M], [R], 📚, 🌐, ❓) | 35 [C], 26 [H], 8 [S], 5 [K], 5 [M] | format and architecture pages | Provenance markers: [C] counted over the corpus, [H] seen in files, [S] spec, [K] code, [M] measured with repository tools, [R] field report, 📚 community wiki (facts only), 🌐 external literature, ❓ unverified. | Engine and project |
@@ -263,7 +263,7 @@ Rules that go with the format:
 - **`.dds` fallback** — the silent replacement of a missing `.bmp` by a `.dds` of the same name.
 - **Small OMSI files** (`.kennz`, `.sichtbar`, `.kyb`, `.itx`, `.ipr`, `.xsli`, `.html`, `.dat`, `.wav`) — each a short description in its format page; most are stubs.
 - **Q-ID** — an open question in a spec, numbered by prefix (Q-OSC-003, Q-M01).
-- **ISS-NNN** — an issue file in `docs/dev/issues/`.
+- **ISS-NNN** — an issue file in `docs/planning/issues/`.
 - **M-NNNN** — a milestone file, four digits.
 - **R-NN** — an item of the field report of 2026-10-13.
 - **Evidence tag** — the provenance marker of a fact: [C], [H], [S], [K], [M], [R], 📚, 🌐, ❓.

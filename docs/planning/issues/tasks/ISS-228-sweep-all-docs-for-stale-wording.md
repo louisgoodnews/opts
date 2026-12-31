@@ -14,7 +14,7 @@ Every document in the repository is checked against the current state of the cod
 - a claim the code, scripts or roadmap contradicts (a count, a status, a version, a crate name, a command);
 - a dead link or a reference to a file, script or item that no longer exists;
 - a process that the repository no longer uses (for example a merge gate that is not the local CI, or a retired tool);
-- a status line that disagrees with `docs/dev/BOARD.md` or the milestone file.
+- a status line that disagrees with `docs/planning/BOARD.md` or the milestone file.
 
 Historical records are not rewritten. Architecture decisions (`docs/src/adr/`, `docs/decisions/`) keep their text; only their status line is corrected if it is wrong.
 

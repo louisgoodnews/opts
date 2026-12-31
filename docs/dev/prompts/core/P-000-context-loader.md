@@ -31,7 +31,7 @@ Read, in order:
 5. docs/src/glossary.md — shared vocabulary
 6. docs/src/adr/0001-why-bevy-and-rust.md — tech choices
 7. docs/src/adr/0002-clean-room-policy.md — legal guardrails
-8. dev/BOARD.md — current active work
+8. planning/BOARD.md — current active work
 
 After reading, produce a "State of the Project" summary with:
 - Current phase (from ROADMAP.md)

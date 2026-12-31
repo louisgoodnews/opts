@@ -302,7 +302,7 @@ class Selection(unittest.TestCase):
         self.assertIsNone(self.plan("mystery/thing.rs").packages)
 
     def test_docs_select_the_doc_checks_and_no_cargo_module(self):
-        found = self.plan("docs/dev/BOARD.md")
+        found = self.plan("docs/planning/BOARD.md")
         self.assertIn("20-docs", found.modules)
         self.assertEqual(found.packages, [])
         self.assertFalse(set(selection.CARGO_MODULES) & found.modules)

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issues** | [ISS-180](../issues/ISS-180-perf-q1-mirror-ladder.md), [ISS-189](../issues/ISS-189-perf-q10-mirror-lag.md), [ISS-158](../issues/ISS-158-perf-mirror-cost.md) |
+| **Issues** | [ISS-180](../../planning/issues/tasks/ISS-180-perf-q1-mirror-ladder.md), [ISS-189](../../planning/issues/tasks/ISS-189-perf-q10-mirror-lag.md), [ISS-158](../../planning/issues/tasks/ISS-158-perf-mirror-cost.md) |
 | **Date** | 2026-12-25 (desk research: code and docs; no build, no test run, no game run) |
 | **Base** | `a7bfeb65`, which contains `8e925e37` |
 
@@ -40,7 +40,7 @@
 * The decision: "A slightly delayed mirror picture via reprojection (N7) is accepted, provided it is checked
   visually against the noise floor (M-0187)." (`ISS-189-perf-q10-mirror-lag.md:16`).
 * In code: the picture is older because of the 4th-frame cadence above. There is no reprojection code;
-  [ISS-171](../issues/ISS-171-perf-n7-mirror-reprojection.md) tracks it and is open.
+  [ISS-171](../../planning/issues/tasks/ISS-171-perf-n7-mirror-reprojection.md) tracks it and is open.
 * Not done: no record of a visual check was found, of either the slower refresh or reprojection.
 
 ## Still open

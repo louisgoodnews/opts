@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-005 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-005 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (robustness) |
-| **Milestone** | [M-0018](../../src/roadmap/phase-3/M-0018.md) 3D Mesh Asset Loaders and Conversion Bridge (`.o3d` and `.x`), which owns the `.x` reader |
+| **Milestone** | [M-0018](../../../src/roadmap/phase-3/M-0018.md) 3D Mesh Asset Loaders and Conversion Bridge (`.o3d` and `.x`), which owns the `.x` reader |
 | **Feature audit** | none (project audit PRJ-04, safety 6) |
 | **Status** | done: counts bounded by the tokens left, with truncation tests, in `0e7efdb5` (see Outcome). |
 
@@ -35,7 +35,7 @@ The binary reader bounds its counts: `MAX_LIST = 50_000_000` in `x/binary.rs:26`
 
 ## Tile offset overflow (fuzz regression, 2026-11-30)
 
-The cargo-fuzz run of `map_tile_parse` (see [ISS-006](ISS-006-parser-fuzz.md), section "cargo-fuzz run") crashed at 135 s: `crates/opts-omsi-map/src/formats/map/tile/scan.rs:49:19`, `attempt to add with overflow`. `LineCursor::strings` (`tile/scan.rs`) computed `pos + count` with a count parsed from the file (`18446744073709551615`), so any record that reached it after one field overflowed.
+The cargo-fuzz run of `map_tile_parse` (see [ISS-006](../gaps/ISS-006-parser-fuzz.md), section "cargo-fuzz run") crashed at 135 s: `crates/opts-omsi-map/src/formats/map/tile/scan.rs:49:19`, `attempt to add with overflow`. `LineCursor::strings` (`tile/scan.rs`) computed `pos + count` with a count parsed from the file (`18446744073709551615`), so any record that reached it after one field overflowed.
 
 - Fix: `strings` takes the record line and returns `Result`; an end offset that does not fit in `usize` is `MapParseError::InvalidNumber` (field `string value count`). Counts whose end fits are truncated to the record as before (the existing "cut short" behaviour). Callers are `parse/objects.rs` and `attachment.rs` (two sites).
 - Regression test: `crates/opts-omsi-map/tests/tile_offset_overflow.rs`, a 66-byte synthetic record (byte literal, no OMSI content) returns `InvalidNumber`.

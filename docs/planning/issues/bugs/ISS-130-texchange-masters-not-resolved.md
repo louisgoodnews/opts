@@ -4,16 +4,16 @@
 | :--- | :--- |
 | **Issue** | ISS-130 (first-run log review, 2026-12-02) |
 | **Severity** | minor (visual; the meshes load with the material colour) |
-| **Milestone** | [M-0120](../../src/roadmap/phase-12/M-0120.md) (Material Overlays and Light Maps); owner to confirm, decision [0046](../../decisions/0046-texchange-default-entry.md) |
+| **Milestone** | [M-0120](../../../src/roadmap/phase-12/M-0120.md) (Material Overlays and Light Maps); owner to confirm, decision [0046](../../../decisions/0046-texchange-default-entry.md) |
 | **Status** | in progress: default entry resolved (`5599cbf4`); variable-driven selection open |
 
 ## Problem
 
 A vehicle model names a texture in `[matl_change]` (for example `SD80_02_texchange.bmp`, `linienband1.bmp`). For a texchange master, that name is not a file. It is defined in a `chtex` file (`[newtexchangemaster]` with a variable name and `[entries]`), and the variable picks the entry shown. OPTS looked the name up as a file, did not find it, and logged `texture not found`.
 
-Evidence and classification: [decision 0041](../../decisions/0041-missing-texture-texchange-masters.md). Its `zielband1` classification is corrected by [decision 0046](../../decisions/0046-texchange-default-entry.md) (not a master; missing install content). `zielband2` is missing install content, unchanged.
+Evidence and classification: [decision 0041](../../../decisions/0041-missing-texture-texchange-masters.md). Its `zielband1` classification is corrected by [decision 0046](../../../decisions/0046-texchange-default-entry.md) (not a master; missing install content). `zielband2` is missing install content, unchanged.
 
-Format: [texchange.md](../../src/formats/text/texchange.md).
+Format: [texchange.md](../../../src/formats/text/texchange.md).
 
 ## Done (on `agent/iss-130-texchange`)
 

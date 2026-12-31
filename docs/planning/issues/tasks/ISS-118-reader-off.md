@@ -42,10 +42,10 @@ the home of this reader.
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss118-2026-12-24.md). The reader and its tests exist (`e131497a`; 14 test attributes, not run). The crate-graph diagram and table still call the crate a placeholder or planned, and the file count differs (5 vs 7).
+[Research note](../../../dev/research/iss118-2026-12-24.md). The reader and its tests exist (`e131497a`; 14 test attributes, not run). The crate-graph diagram and table still call the crate a placeholder or planned, and the file count differs (5 vs 7).
 
 ## Review (2026-12-24)
 
-Review note: [review-118-2026-12-24.md](../research/review-118-2026-12-24.md). Verdict: needs fixes first.
+Review note: [review-118-2026-12-24.md](../../../dev/research/review-118-2026-12-24.md). Verdict: needs fixes first.
 
 Review fixes applied on 2026-12-25: the branch reference is replaced by the commits, and the file count is 7 (2026-11-29) in the spec, this issue and the crate graph. The graph no longer calls the crate a placeholder.

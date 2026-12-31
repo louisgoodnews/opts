@@ -54,7 +54,7 @@ A bus that stands at a bus stop gets passengers: people appear beside the stop, 
 
 ## 5. Cash desk (specification, not built)
 
-Written 2026-11-27 for [ISS-077](../../dev/issues/ISS-077-cash-desk-and-boarding-gaps.md). The cash desk, its money model and the change action belong to [M-0156](../roadmap/phase-16/M-0156.md), which is open and not started. Nothing below is in the code yet.
+Written 2026-11-27 for [ISS-077](../../planning/issues/tasks/ISS-077-cash-desk-and-boarding-gaps.md). The cash desk, its money model and the change action belong to [M-0156](../roadmap/phase-16/M-0156.md), which is open and not started. Nothing below is in the code yet.
 
 * **What the driver does.** At the cab's cash desk, the driver picks the ticket for a waiting passenger from the map's pack (`GetTicketName`, `GetTicketValue`), takes the money the passenger hands over, and gives change coin by coin (`GiveChangeCoin`, one call per coin or bill). The index runs over the currency file's coins, then its bills ([callbacks](../formats/text/vehicles/callbacks.md)). The ticket printer then publishes the ticket index in `GivenTicket`.
 * **What the passenger pays.** The price of the ticket drawn from the `.otp` pack (`TicketBook::price`). The stop-dependent fare is [M-0170](../roadmap/phase-18/M-0170.md) and is not part of this model. A passenger holds at least the exact fare ([money](../formats/text/money.md)), so the change is the sum paid minus the fare.

@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0197](../../src/roadmap/phase-20/M-0197.md) (phase 20) |
+| **Milestone** | [M-0197](../../../src/roadmap/phase-20/M-0197.md) (phase 20) |
 | **Status** | open: owner 2026-12-11: measure first, no crate yet; no measurement yet; desk research 2026-12-23, see Research below |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C2 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §6 C2 |
 
 ## Summary
 
@@ -23,7 +23,7 @@ C2 decided 2026-12-11: measure first (zero-copy measurements, R9). No crate befo
 
 ## Research (2026-12-23)
 
-Full note: [iss163-175 file read and derived store](../research/iss163-175-file-read-and-derived-store-2026-12-23.md).
+Full note: [iss163-175 file read and derived store](../../../dev/research/iss163-175-file-read-and-derived-store-2026-12-23.md).
 
 - The safe copy removals need no new crate; they fit in the existing reader and parser crates (note §2.2).
 - Proposed: no-go for a new crate now. ADR 0066 is not needed until a measurement justifies it (note §8).

@@ -1,6 +1,6 @@
 # R-204: SDK packaging, agent context, safety and licensing
 
-Story: [ISS-204](../../issues/ISS-204-sdk-packaging-agent-context-and-safety.md) · Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Epic [ISS-200](../../issues/ISS-200-blender-agent-toolkit-epic.md)
+Story: [ISS-204](../../../planning/issues/tasks/ISS-204-sdk-packaging-agent-context-and-safety.md) · Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Epic [ISS-200](../../../planning/issues/epics/ISS-200-blender-agent-toolkit-epic.md)
 
 ## Summary
 

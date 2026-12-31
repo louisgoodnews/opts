@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Story** | [ISS-219](../../issues/ISS-219-strategy-scripting-design-first-slice-and-owner-decisions.md) |
+| **Story** | [ISS-219](../../../planning/issues/tasks/ISS-219-strategy-scripting-design-first-slice-and-owner-decisions.md) |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Status** | Strategy proposal for owner decision. Nothing here is accepted syntax or accepted design. |
 | **Inputs** | [216](216-language-design.md), [217](217-runtime-and-engine.md), [218](218-editor.md), [README](README.md) |
@@ -178,6 +178,6 @@ Dependencies: T1 then T2 then T3 then T4 then T5; T6 runs in parallel with T1 to
 ## 7. Sources
 
 - Reports read in full: [216-language-design.md](216-language-design.md), [217-runtime-and-engine.md](217-runtime-and-engine.md), [218-editor.md](218-editor.md), [README.md](README.md).
-- Story: [ISS-219](../../issues/ISS-219-strategy-scripting-design-first-slice-and-owner-decisions.md).
+- Story: [ISS-219](../../../planning/issues/tasks/ISS-219-strategy-scripting-design-first-slice-and-owner-decisions.md).
 - Cited by the reports and not re-read here: `docs/src/architecture/osc-runtime.md`, `determinism-replays.md`, `script-vm.md`, `hot-reload.md`, `ui-spikes.md`, `gui-interaction-layer.md`, `docs/src/adr/0002-clean-room-policy.md`.
 - Reports' external sources (full lists in 216 lines 162 to 173, 217 lines 106 to 121, 218 lines 108 to 130): `github.com/mlua-rs/mlua`, `github.com/rhaiscript/rhai`, `github.com/bytecodealliance/wasmtime`, `luau.org/sandbox`, `github.com/kyren/piccolo`, `github.com/rune-rs/rune`, `bevy.org/news/bevy-0-20/`, `github.com/mvlabat/bevy_egui`, `github.com/tauri-apps/wry`, `github.com/bazelbuild/starlark` (spec).

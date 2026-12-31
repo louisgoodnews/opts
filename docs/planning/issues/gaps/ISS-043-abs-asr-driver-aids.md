@@ -2,15 +2,15 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-043. Research item RG-02 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
+| **Issue** | ISS-043. Research item RG-02 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor (provisional; rises to major if the scripts supply the aids and OPTS does not run them) |
-| **Milestone** | [M-0165](../../src/roadmap/phase-18/M-0165.md) ABS and ASR Driver Aids (proposed 2026-11-22) |
+| **Milestone** | [M-0165](../../../src/roadmap/phase-18/M-0165.md) ABS and ASR Driver Aids (proposed 2026-11-22) |
 | **Status** | open: in scope by owner decision 2026-11-22, milestone M-0165 proposed (not approved to start); desk research 2026-12-23, see Research below. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 
-The brake model states that it has no ABS ([brakes.rs](../../../crates/opts-sim/src/vehicle/brakes.rs), line 8). The vehicle-functions catalogue lists ABS and ASR as functions of the vehicle ([vehicle-functions](../../src/simulation/vehicle-functions.md), lines 117 to 122). It names the scripts that carry them: the GN92 brake script, the drive scripts for ASR, and the Urbino and `cp_asr` parts. It also states a host requirement: with wheel speeds derived from chassis speed, as today, ABS never engages.
+The brake model states that it has no ABS ([brakes.rs](../../../../crates/opts-sim/src/vehicle/brakes.rs), line 8). The vehicle-functions catalogue lists ABS and ASR as functions of the vehicle ([vehicle-functions](../../../src/simulation/vehicle-functions.md), lines 117 to 122). It names the scripts that carry them: the GN92 brake script, the drive scripts for ASR, and the Urbino and `cp_asr` parts. It also states a host requirement: with wheel speeds derived from chassis speed, as today, ABS never engages.
 
 - A grep of `crates/` for ABS or ASR logic finds no anti-lock or traction code. Wheel-slip code exists in `wheels.rs`.
 - The word "ABS" does appear in `crates/opts-bevy` and `crates/opts-game/tests`, in comments about an "ABS self-test" for the ignition start (`vehicle_setup/runner.rs`, line 12; `vehicle_setup/tests/stepping.rs`, line 7; `vehicle_start/census.rs`, line 121). These are a start-up wait, not an anti-lock function. A later grep should not count them as ABS.
@@ -18,7 +18,7 @@ The brake model states that it has no ABS ([brakes.rs](../../../crates/opts-sim/
 
 ## Scope limit
 
-Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The scripts may be read to infer logic, units and variable names, in prose only. Do not copy script text into the repository or into this file. Do not write an ABS model from OMSI internals. Any model must come from OPTS's own measurements and the public documentation.
+Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). The scripts may be read to infer logic, units and variable names, in prose only. Do not copy script text into the repository or into this file. Do not write an ABS model from OMSI internals. Any model must come from OPTS's own measurements and the public documentation.
 
 ## Work
 
@@ -35,7 +35,7 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The scrip
 
 ## Research (2026-12-23)
 
-Desk research: [ABS, ASR and electric state of charge: open questions](../research/iss042-043-abs-asr-soc-2026-12-23.md).
+Desk research: [ABS, ASR and electric state of charge: open questions](../../../dev/research/iss042-043-abs-asr-soc-2026-12-23.md).
 
 - Answered: wheel speeds are per wheel only for the head's axles, under script drive while moving; trailer axles and the non-script path use chassis speed (section 2.1).
 - Answered: ABS and ASR logic is on master (`aids.rs`, `forces.rs:74-117`, commit `53241a8e`), off by default. Its commit body says the pre-commit gate was skipped, and a grep finds no test that names it. The "no ABS logic" claim above is stale (section 2.3).

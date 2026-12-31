@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0190](../../src/roadmap/phase-20/M-0190.md) (phase 20) |
+| **Milestone** | [M-0190](../../../src/roadmap/phase-20/M-0190.md) (phase 20) |
 | **Status** | open: approved 2026-12-11, not started; owner decision 2026-12-21: re-scope after a trace of the per-pixel work at tile spawn; desk research 2026-12-23, see Research below |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 7; §3.1 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 7; §3.1 |
 
 ## Summary
 
@@ -24,7 +24,7 @@ R7 approved: go ahead with ground composition off the frame thread. Scalar path 
 
 ## Research (2026-12-23)
 
-Desk research note: [spawn cost and tile coordinator, 2026-12-23](../research/iss157-161-170-spawn-cost-2026-12-23.md).
+Desk research note: [spawn cost and tile coordinator, 2026-12-23](../../../dev/research/iss157-161-170-spawn-cost-2026-12-23.md).
 
 - Answered: `compose_tile_ground` has no game caller; the frame path calls `compose_tile_material` (`tile_ground/terrain.rs:82`), whose per-pixel CPU work is `mask_array` and `resample`. The blend is on the GPU (`ground_layers.wesl:60-63`) (§2.1-§2.3).
 - Nothing from this path runs on a task pool; only the `.map` parse does (§2.2).

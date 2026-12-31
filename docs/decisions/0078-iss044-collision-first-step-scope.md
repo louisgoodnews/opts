@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-044](../dev/issues/ISS-044-collision-response-beyond-first-version.md); milestone [M-0171](../src/roadmap/phase-18/M-0171.md); the "Not yet" list of [collisions](../src/simulation/collisions.md)
+- **Scope:** [ISS-044](../planning/issues/tasks/ISS-044-collision-response-beyond-first-version.md); milestone [M-0171](../src/roadmap/phase-18/M-0171.md); the "Not yet" list of [collisions](../src/simulation/collisions.md)
 
 ## Context
 The first collision version exists. The chain push (`push_part`, `crates/opts-world-load/src/collision/player/chain.rs:12`) and the AI braking for the player's boxes (`crates/opts-traffic/src/obstacles.rs:84`) are already built, so the page's "Not yet" list is stale in part. The research note of 2026-12-23 proposed a scope for each item. The memo of 2026-12-27 recommends option B: contact events and the chain test only.

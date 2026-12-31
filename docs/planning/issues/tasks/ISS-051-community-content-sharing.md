@@ -2,21 +2,21 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-051. Research item RG-10 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
+| **Issue** | ISS-051. Research item RG-10 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
-| **Milestone** | [Phase 6](../../src/roadmap/phase-6/README.md) Modding Ecosystem; depends on [M-0051](../../src/roadmap/phase-6/M-0051.md) Editor Mode (E1 to E6 open, not started). Scheduled after the editor, per the owner 2026-11-26. |
+| **Milestone** | [Phase 6](../../../src/roadmap/phase-6/README.md) Modding Ecosystem; depends on [M-0051](../../../src/roadmap/phase-6/M-0051.md) Editor Mode (E1 to E6 open, not started). Scheduled after the editor, per the owner 2026-11-26. |
 | **Status** | decided 2026-12-27 by the agent (decision 0082): first version is manual file sharing plus a static git index; nothing hosted; mod.io and Workshop deferred. Open: M-0031 page is not in the repository; Workshop answer; hosting is an owner question. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
 
-OPTS plans a modding ecosystem in Phase 6. The phase is planned but not started, and its first item (M-0031, modding architecture and packaging) is planned ([phase 6](../../src/roadmap/phase-6/README.md)). The vision says modders publish vehicles, maps and scenarios ([vision](../../src/vision.md), line 137).
+OPTS plans a modding ecosystem in Phase 6. The phase is planned but not started, and its first item (M-0031, modding architecture and packaging) is planned ([phase 6](../../../src/roadmap/phase-6/README.md)). The vision says modders publish vehicles, maps and scenarios ([vision](../../../src/vision.md), line 137).
 
 The gap is the sharing and distribution layer, not the content formats. OMSI 2 has an add-on and mod ecosystem, and its Steam Workshop support is unverified. LOTUS lists a Steam Workshop for extra content and a level editor for sharing. Neither is used as a design source.
 
 ## Scope limit
 
-Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Packaging and distribution are specified for OPTS's own package format. No OMSI or LOTUS package, Workshop metadata or upload format is copied.
+Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). Packaging and distribution are specified for OPTS's own package format. No OMSI or LOTUS package, Workshop metadata or upload format is copied.
 
 ## Work
 
@@ -30,7 +30,7 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Packaging
 
 ## Research (2026-12-23)
 
-Desk research note: [iss051-100-106 community facts](../research/iss051-100-106-community-facts-2026-12-23.md).
+Desk research note: [iss051-100-106 community facts](../../../dev/research/iss051-100-106-community-facts-2026-12-23.md).
 
 - Answered: a first-version sharing option comparison (manual files, git or static index, mod.io, Steam Workshop) with cost, account, licence, moderation, integrity and offline criteria. Proposed: manual files plus a static git index for the first version, with mod.io and Workshop deferred (section 6 of the note).
 - Answered in part: no Steam Workshop for OMSI 2 was found (medium-low confidence; store page and SteamDB did not load). Community sharing is by manual copy and fan sites (snippets).

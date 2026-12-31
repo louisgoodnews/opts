@@ -54,4 +54,4 @@ Decided by the owner (2026-12-08): the stop brake (Haltestellenbremse) releases 
 
 ## Research (2026-12-24)
 
-Desk note: [../research/iss151-2026-12-24.md](../research/iss151-2026-12-24.md). The throttle gate (step.rs) and the parking-brake hold (forces.rs) are in the code. The script reading (Story 6.1) and the game measurements stay open.
+Desk note: [../research/iss151-2026-12-24.md](../../../dev/research/iss151-2026-12-24.md). The throttle gate (step.rs) and the parking-brake hold (forces.rs) are in the code. The script reading (Story 6.1) and the game measurements stay open.

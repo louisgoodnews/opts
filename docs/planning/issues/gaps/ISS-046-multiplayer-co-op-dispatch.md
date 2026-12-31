@@ -2,14 +2,14 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-046. Research item RG-05 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
+| **Issue** | ISS-046. Research item RG-05 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | none (vision only) |
 | **Status** | deferred: owner decision 2026-11-22: vision item, no milestone (board line RG-05); desk research 2026-12-23, see Research below. |
 
 ## Problem
 
-The vision lists multiplayer as a long-term item with dispatcher and driver roles ([vision](../../src/vision.md), line 91). No milestone, roadmap line or design exists for it.
+The vision lists multiplayer as a long-term item with dispatcher and driver roles ([vision](../../../src/vision.md), line 91). No milestone, roadmap line or design exists for it.
 
 LOTUS offers multiplayer tours, a control centre, a signal box, radio communication and online co-op. Its reviewers criticise the multiplayer performance. According to the research, the OMSI 2 base game has no multiplayer. That statement was not checked against the base manual (report section 2.2).
 
@@ -17,7 +17,7 @@ The gap is a planning gap. The vision names a feature that nothing scopes.
 
 ## Scope limit
 
-Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The design uses OPTS's own state model. LOTUS's multiplayer code and protocol are not used, and no LOTUS content is copied. The LOTUS facts are community or store claims and stay tagged as in the report.
+Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). The design uses OPTS's own state model. LOTUS's multiplayer code and protocol are not used, and no LOTUS content is copied. The LOTUS facts are community or store claims and stay tagged as in the report.
 
 ## Work
 
@@ -32,7 +32,7 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The desig
 
 ## Research (2026-12-23)
 
-[Gameplay scope note, 2026-12-23](../research/iss046-050-gameplay-scope-2026-12-23.md)
+[Gameplay scope note, 2026-12-23](../../../dev/research/iss046-050-gameplay-scope-2026-12-23.md)
 
 - Answered: the determinism rules permit lockstep in principle but claim bit equality only on one machine, so cross-machine lockstep is not supported (section 4.1).
 - Answered: public Bevy networking crates and their Bevy versions (bevy_replicon, lightyear, bevy_renet, bevy_quinnet target Bevy 0.20; bevy_matchbox 0.15 targets 0.19). Section 4.2.

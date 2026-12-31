@@ -23,7 +23,7 @@ You are closing out an OPTS milestone and preparing the next cycle.
 - ROADMAP.md
 - The completed milestone file from P-002
 - The Milestone Summary from P-005
-- dev/BOARD.md
+- planning/BOARD.md
 
 ## Task
 

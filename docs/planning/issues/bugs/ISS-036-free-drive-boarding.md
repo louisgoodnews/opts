@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-036 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-036 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (player) |
-| **Milestone** | [M-0152](../../src/roadmap/phase-16/M-0152.md) Free-drive boarding rule; builds on [M-0101](../../src/roadmap/phase-4/M-0101.md) |
-| **Feature audit** | FEAT-05 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
+| **Milestone** | [M-0152](../../../src/roadmap/phase-16/M-0152.md) Free-drive boarding rule; builds on [M-0101](../../../src/roadmap/phase-4/M-0101.md) |
+| **Feature audit** | FEAT-05 in [feature-audit-2026-11-18](../../../audit/feature-audit-2026-11-18.md) |
 | **Status** | in progress: rule and tests on master (`7e465ce7`, `d834b520`, `7960b323`); `vehicle.passengers` now exposes `dest: {line, title}` (2026-12-30) to unblock the negative half of the in-game check at a timetabled stop. |
 
 ## Problem
@@ -20,9 +20,9 @@ A free drive (the wizard default, "No trip") boards no passenger at any stop.
 
 A free drive (no trip) boards any waiting person whose destination the stop serves. The line and destination of the bus are not matched. The rule is recorded in:
 
-- [M-0101 card](../../src/roadmap/phase-4/M-0101.md) (status line)
-- [passengers.md](../../src/simulation/passengers.md) (Destinations bullet)
-- [M-0152](../../src/roadmap/phase-16/M-0152.md)
+- [M-0101 card](../../../src/roadmap/phase-4/M-0101.md) (status line)
+- [passengers.md](../../../src/simulation/passengers.md) (Destinations bullet)
+- [M-0152](../../../src/roadmap/phase-16/M-0152.md)
 
 ## Work
 

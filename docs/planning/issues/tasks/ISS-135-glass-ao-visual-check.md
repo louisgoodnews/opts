@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-135 (Epic 4 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
+| **Issue** | ISS-135 (Epic 4 of [M-0175](../../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
-| **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
+| **Milestone** | [M-0175](../../../src/roadmap/phase-12/M-0175.md) |
 | **Status** | in progress: the owner accepted the before and after images (`fc48e17f`); Story 4.1 and bookkeeping boxes are unticked, and M-0175 (2026-12-13) still asks for a human sign-off |
 
 ## Goal
@@ -28,6 +28,6 @@ The speckle must be gone at the cabin pose, and the interior must still be shade
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss135-2026-12-24.md)
+[Research note](../../../dev/research/iss135-2026-12-24.md)
 
 The cabin-pose numbers are in ISS-136 and M-0175, but the Story 4.1 boxes are unticked, no after-fix seat value exists, and the owner sign-off conflicts with the 2026-12-13 note in M-0175.

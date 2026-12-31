@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-091 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-091 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 5-line overrun) |
-| **Milestone** | none; epic (follows [ISS-062](ISS-062-split-opts-game.md), stage 1) |
+| **Milestone** | none; epic (follows [ISS-062](../tasks/ISS-062-split-opts-game.md), stage 1) |
 | **Status** | done: the single planned stage landed (`1d942c47`); budget criterion dropped in `6780c232` |
 
 ## Problem
@@ -58,7 +58,7 @@ the gate. The crate holds the shell's message keys, so it grows with every new s
 4. Workspace, budget file at measured size, crate graph row.
 5. Lower `opts-shell-keys` to 207 (measured) after the merge; never raise it.
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 8.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 8.
 
 ## Done when
 

@@ -3,14 +3,14 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) (phase 20) |
+| **Milestone** | [M-0193](../../../src/roadmap/phase-20/M-0193.md) (phase 20) |
 | **Status** | open: approved 2026-12-11 by the owner; not started, no implementation commit; desk research 2026-12-23, see Research below |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 10; §5 N4 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 10; §5 N4 |
 
 ## Summary
 
-The DXT chain cache is SHA-256 keyed with atomic writes and a 4 GiB LRU (`crates/opts-bevy/src/texture/chain_cache.rs:1-20`, `docs/dev/BOARD.md:135`). Warm Köln load 0.2 s versus about 4 s cold (`BOARD.md:320`).
+The DXT chain cache is SHA-256 keyed with atomic writes and a 4 GiB LRU (`crates/opts-bevy/src/texture/chain_cache.rs:1-20`, `docs/planning/BOARD.md:135`). Warm Köln load 0.2 s versus about 4 s cold (`BOARD.md:320`).
 
 ## Owner decision (2026-12-11)
 
@@ -24,7 +24,7 @@ R10 approved: go ahead with the content-addressed derived-data store, starting w
 
 ## Research (2026-12-23)
 
-Full note: [iss163-175 file read and derived store](../research/iss163-175-file-read-and-derived-store-2026-12-23.md).
+Full note: [iss163-175 file read and derived store](../../../dev/research/iss163-175-file-read-and-derived-store-2026-12-23.md).
 
 - Current chain cache: 128-bit truncated SHA-256 key, versioned file name and header, FNV checksum, temp file and rename, mtime LRU prune once per process at 4 GiB (note §3). The key does not cover the decoder or `texpresso` version, which is the main gap.
 - Candidate products checked (note §4.1): the audit's CPU ground composition is not used by the game (benchmark only); merged meshes are not shareable across maps because placement is in the key.

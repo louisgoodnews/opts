@@ -101,4 +101,4 @@ The first checkbox stays open. The list covers the code path (rows 1 to 30) with
 
 ## Research (2026-12-24)
 
-Desk note: [../research/iss148-2026-12-24.md](../research/iss148-2026-12-24.md). Re-checks the code trace (no road or ground distance rule) and sets out the options. The three distance captures stay open and come first.
+Desk note: [../research/iss148-2026-12-24.md](../../../dev/research/iss148-2026-12-24.md). Re-checks the code trace (no road or ground distance rule) and sets out the options. The three distance captures stay open and come first.

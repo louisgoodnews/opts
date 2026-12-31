@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-138 (Epic 2 of [M-0176](../../src/roadmap/phase-12/M-0176.md)) |
+| **Issue** | ISS-138 (Epic 2 of [M-0176](../../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
-| **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
+| **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
 | **Status** | in progress: glass store reaches AI traffic (`0b3392b6`); visual check with a bus at 20 to 30 m open (story 2.2) |
 
 ## Goal
@@ -26,6 +26,6 @@ AI traffic vehicles load through the segment path with `None` for the glass stor
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss138-2026-12-24.md)
+[Research note](../../../dev/research/iss138-2026-12-24.md)
 
 The glass store reaches traffic as the issue says; the traffic check at 20 to 30 m with a bus is still open, and ISS-141 measured a van and a car at 10 to 15 m only.

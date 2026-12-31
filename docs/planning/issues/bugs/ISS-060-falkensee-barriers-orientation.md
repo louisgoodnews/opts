@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-060 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-060 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (player) |
 | **Milestone** | to be triaged |
 | **Status** | in progress: Falkensee crossing arms turned 90 degrees (`89c0025f`, test in `tile/tests.rs`); the fails-on-parent result is not recorded and one game check is open (triage 2026-12-21). |

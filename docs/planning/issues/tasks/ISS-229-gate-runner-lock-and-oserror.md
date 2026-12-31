@@ -4,7 +4,7 @@
 | **Milestone** | none |
 | **Status** | done 2026-12-27, commit `bdac26b1` (`agent/gate-tooling`). |
 | **Area** | CI tooling (`scripts/local_ci.py`, `scripts/ci/`) |
-| **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), options K and the OSError fix |
+| **Source** | [gate optimisation research](../../../dev/research/gate-optimisation-2026-12-27.md), options K and the OSError fix |
 
 ## Summary
 

@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Issue** | ISS-056. Owner report 2026-11-22, with screenshots (light theme, Einstellungen, Grafik page). Category QoL with an accessibility angle |
 | **Severity** | minor (the owner did not rate it; minor is proposed here and can be raised) |
-| **Milestone** | [M-0065](../../src/roadmap/phase-9/M-0065.md) Accessibility, Localisation and Validation (scope addendum 2026-11-22) |
-| **Status** | in progress: contrast fix `d3fd638e`, changed by [decision 0018](../../decisions/0018-disabled-reset-cue-restored.md); the audit still skips disabled labels and the on-screen check is open; see Research below. |
+| **Milestone** | [M-0065](../../../src/roadmap/phase-9/M-0065.md) Accessibility, Localisation and Validation (scope addendum 2026-11-22) |
+| **Status** | in progress: contrast fix `d3fd638e`, changed by [decision 0018](../../../decisions/0018-disabled-reset-cue-restored.md); the audit still skips disabled labels and the on-screen check is open; see Research below. |
 
 ## Problem
 
@@ -22,7 +22,7 @@ Estimate (not measured): with the scrim, the disabled label colour is `0.62 x Su
 
 ## Why the audit does not catch it
 
-The WCAG 2.2 audit in [M-0065](../../src/roadmap/phase-9/accessibility-audit.md) runs `text_contrast` on "every visible, enabled text" (its rule table, line 18). The disabled reset label is therefore never measured. WCAG 1.4.3 exempts inactive components, but the project's bar for text is 4.5:1 on each theme and 7:1 in high contrast, as the audit's own rule states. The design language sets the same themes table ([design language](../../src/roadmap/phase-9/design-language.md), line 44).
+The WCAG 2.2 audit in [M-0065](../../../src/roadmap/phase-9/accessibility-audit.md) runs `text_contrast` on "every visible, enabled text" (its rule table, line 18). The disabled reset label is therefore never measured. WCAG 1.4.3 exempts inactive components, but the project's bar for text is 4.5:1 on each theme and 7:1 in high contrast, as the audit's own rule states. The design language sets the same themes table ([design language](../../../src/roadmap/phase-9/design-language.md), line 44).
 
 ## Fix direction
 
@@ -30,7 +30,7 @@ Keep the disabled look, but do not let the scrim reduce the reset label below th
 
 ## Fix and checks (agent/qol-fix)
 
-- Rules cited: text contrast 4.5:1 and 7:1 in high contrast ([design language](../../src/roadmap/phase-9/design-language.md), themes table and rules; [accessibility audit](../../src/roadmap/phase-9/accessibility-audit.md), rule `text_contrast`).
+- Rules cited: text contrast 4.5:1 and 7:1 in high contrast ([design language](../../../src/roadmap/phase-9/design-language.md), themes table and rules; [accessibility audit](../../../src/roadmap/phase-9/accessibility-audit.md), rule `text_contrast`).
 - Measured with the scrim (old): the disabled label on the light theme is 1.84:1 against the Surface with the default accent (test `disabled_text_label_meets_the_text_minimum_on_every_theme`, removal check: FAILED, `Light: the disabled Reset label is 1.84:1 on the surface, needs 4.5:1`). A scrim alone cannot fix this: with a Primary label, the scrim would need to be almost transparent, so the disabled look would vanish.
 - Fix: a disabled text button draws its label in `OnSurfaceVariant` and no scrim covers it (`components/button/disabled.rs`, `sync_text_button_labels`, `scrim_drawn`). Computed ratios for `OnSurfaceVariant` on Surface (base palettes): Light 8.90:1, Dark 10.91:1, High contrast 16.83:1.
 - Not done: the audit does not measure disabled labels yet (the extension named in this issue), and the on-screen check is open. The disabled label is grey, not blue, so it still reads as disabled; the owner should confirm this on screen.
@@ -43,4 +43,4 @@ Keep the disabled look, but do not let the scrim reduce the reset label below th
 
 ## Research (2026-12-24)
 
-See the [research note](../research/iss056-2026-12-24.md). The code follows decision 0018 (a measured blend, not the OnSurfaceVariant colour this issue describes); the audit still skips disabled labels.
+See the [research note](../../../dev/research/iss056-2026-12-24.md). The code follows decision 0018 (a measured blend, not the OnSurfaceVariant colour this issue describes); the audit still skips disabled labels.

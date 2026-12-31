@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Ticket** | [ISS-226](../issues/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) |
+| **Ticket** | [ISS-226](../../planning/issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) |
 | **Branch** | `agent/iss226-editor-mvp` (merged to `master`, decision 0074) |
 | **Commits** | `54ba48d4` buffer slice in `opts-script-lang`; the ticket, board and this hand-back are in the commits that follow it |
 | **Status** | partly done: the L2 buffer is done; the `opts-gui` view and most of the eight features are open |

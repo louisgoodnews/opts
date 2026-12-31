@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-018 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-018 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (correctness, docs) |
-| **Milestone** | [M-0122](../../src/roadmap/phase-12/M-0122.md) Graphics overhaul (bloom); the setting is in the [settings registry](../../src/roadmap/phase-9/M-0063.md) (M-0063) |
-| **Feature audit** | FEAT-11 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
+| **Milestone** | [M-0122](../../../src/roadmap/phase-12/M-0122.md) Graphics overhaul (bloom); the setting is in the [settings registry](../../../src/roadmap/phase-9/M-0063.md) (M-0063) |
+| **Feature audit** | FEAT-11 in [feature-audit-2026-11-18](../../../audit/feature-audit-2026-11-18.md) |
 | **Status** | done: HDR dependency documented and removal test added in `8a0148dc`; bloom intensities stay marked unmeasured; desk research 2026-12-24, see Research below. |
 
 ## Problem
@@ -36,4 +36,4 @@
 
 ## Research (2026-12-24)
 
-See the [research note](../research/iss018-2026-12-24.md). The HDR note, the pinned intensities and the second removal test are on master; M-0122 line 23 still says bloom is unconsumed, which is stale.
+See the [research note](../../../dev/research/iss018-2026-12-24.md). The HDR note, the pinned intensities and the second removal test are on master; M-0122 line 23 still says bloom is unconsumed, which is stale.

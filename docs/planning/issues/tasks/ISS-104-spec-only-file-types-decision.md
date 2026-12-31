@@ -5,7 +5,7 @@
 | **Issue** | ISS-104 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation accuracy; `.rdy` is large) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: owner decision 2026-12-21: keep the .rdy cache; readers exist for all six types (ISS-110 to ISS-115); spec status stays draft and the done-when items are not all checked ([research note](../research/iss104-2026-12-24.md)) |
+| **Status** | in progress: owner decision 2026-12-21: keep the .rdy cache; readers exist for all six types (ISS-110 to ISS-115); spec status stays draft and the done-when items are not all checked ([research note](../../../dev/research/iss104-2026-12-24.md)) |
 
 ## Problem
 
@@ -42,4 +42,4 @@ Each type has a status that matches the code, and a recorded decision on whether
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss104-2026-12-24.md). All six types have reader crates on this branch, so the 'no reader' premise is stale, and no game crate uses them. Still open: record the `.rdy` decision in `misc-types.md` and fix the stale crate-graph placeholders.
+[Research note](../../../dev/research/iss104-2026-12-24.md). All six types have reader crates on this branch, so the 'no reader' premise is stale, and no game crate uses them. Still open: record the `.rdy` decision in `misc-types.md` and fix the stale crate-graph placeholders.

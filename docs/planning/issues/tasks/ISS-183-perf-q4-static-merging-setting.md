@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
+| **Milestone** | [M-0189](../../../src/roadmap/phase-20/M-0189.md) (phase 20) |
 | **Status** | done (code): `87bf1ea6`; game check open |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 4 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §9 question 4 |
 
 ## Summary
 
@@ -20,7 +20,7 @@ The options list from the audit is kept below for the record.
 
 ## Research (2026-12-24)
 
-Note: [iss183-2026-12-24.md](../research/iss183-2026-12-24.md). Not carried out: merging is still the `OPTS_INSTANCING=merge` environment variable (`crates/opts-bevy-instancing/src/lib.rs:27-35`), with no settings key. Open: default value and scope.
+Note: [iss183-2026-12-24.md](../../../dev/research/iss183-2026-12-24.md). Not carried out: merging is still the `OPTS_INSTANCING=merge` environment variable (`crates/opts-bevy-instancing/src/lib.rs:27-35`), with no settings key. Open: default value and scope.
 
 Update 2026-12-25: the setting `graphics.static_merging` landed in `87bf1ea6` (PR #40), off by default; this paragraph describes the state before that change.
 

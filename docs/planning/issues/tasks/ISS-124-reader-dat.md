@@ -40,6 +40,6 @@ Commits: reader `c6c46db0`; spec and tracking `docs(formats, ISS-124): record th
 
 ## Review (2026-12-24)
 
-[Review note](../research/review-124-2026-12-24.md): needs fixes first.
+[Review note](../../../dev/research/review-124-2026-12-24.md): needs fixes first.
 
 Review fixes 1, 3 and 4 applied on 2026-12-25. Fix 2 is partial: the spec now says the decimal counts of the remaining rows were not recorded; stating them needs `helper/stars.dat`.

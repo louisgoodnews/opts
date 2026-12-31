@@ -5,7 +5,7 @@
 | **Status** | Accepted (2026-12-09, see the owner decisions below) |
 | **Date** | 2026-12-09 |
 | **Decided by** | Project owner, 2026-12-09, accepting the research agent's recommended options (commit `6c9405be`) |
-| **Scope** | [ISS-152](../dev/issues/ISS-152-epic-align-opts-to-template-project.md) story E0, D4; milestone [M-0182](../src/roadmap/phase-19/M-0182.md) |
+| **Scope** | [ISS-152](../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md) story E0, D4; milestone [M-0182](../src/roadmap/phase-19/M-0182.md) |
 | **Supersedes** | None |
 
 Research: research agent report, 2026-12-09. The comparison table and sources are in a scratch file outside the repository; the facts used here are in the Context and Options sections.

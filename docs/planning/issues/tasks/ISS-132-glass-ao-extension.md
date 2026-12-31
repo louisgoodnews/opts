@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-132 (Epic 1 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
+| **Issue** | ISS-132 (Epic 1 of [M-0175](../../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
-| **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
+| **Milestone** | [M-0175](../../../src/roadmap/phase-12/M-0175.md) |
 | **Status** | in progress: glass copy with its shader exists (`d6640869`); the unticked story boxes below remain |
 
 ## Goal
@@ -28,6 +28,6 @@ Glass needs an extended material whose fragment shader sets the PBR occlusion te
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss132-2026-12-24.md)
+[Research note](../../../dev/research/iss132-2026-12-24.md)
 
 The extension, its shader and the routing exist, but the routing is in `model/o3d_loading/part_builder/glass_copy.rs`, not `glass/sync.rs`; the normal override, not the occlusion term, is the working fix (ISS-136).

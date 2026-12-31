@@ -37,4 +37,4 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-Review note: [review-112-2026-12-24.md](../research/review-112-2026-12-24.md). Verdict: needs fixes first.
+Review note: [review-112-2026-12-24.md](../../../dev/research/review-112-2026-12-24.md). Verdict: needs fixes first.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Story** | [ISS-203](../../issues/ISS-203-export-and-validation-pipeline.md) |
+| **Story** | [ISS-203](../../../planning/issues/tasks/ISS-203-export-and-validation-pipeline.md) |
 | **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
 | **Status** | research complete; no code, no format change |
 | **Clean room** | Read only `docs/src/`, the Rust readers and the CI scripts. No OMSI binary, string dump or asset was used (ADR-0002). The community Blender add-on was not opened. |

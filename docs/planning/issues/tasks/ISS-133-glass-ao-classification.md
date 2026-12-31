@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-133 (Epic 2 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
+| **Issue** | ISS-133 (Epic 2 of [M-0175](../../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
-| **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
-| **Status** | open: proposed 2026-12-03; no classification commit found, only a desk note ([note](../research/iss133-2026-12-24.md)) |
+| **Milestone** | [M-0175](../../../src/roadmap/phase-12/M-0175.md) |
+| **Status** | open: proposed 2026-12-03; no classification commit found, only a desk note ([note](../../../dev/research/iss133-2026-12-24.md)) |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Goal
@@ -27,6 +27,6 @@ Only glass receives the occlusion override, and the decision is a pure function 
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss133-2026-12-24.md)
+[Research note](../../../dev/research/iss133-2026-12-24.md)
 
 No pure classification function exists in `glass/look.rs`: the decision is in `glass_copy_of`, which also reads the run-time bindings, and the mirror, plain and water exclusions have no tests.

@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | in progress: owner decided 2026-12-11: accept a delayed mirror picture, with a visual check; no reprojection code yet; slower refresh in code (`8e925e37`), visual check open ([reconciliation](../research/iss180-189-reconciliation-2026-12-25.md)); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 10; §5 N7 |
+| **Milestone** | [M-0187](../../../src/roadmap/phase-20/M-0187.md) (phase 20) |
+| **Status** | in progress: owner decided 2026-12-11: accept a delayed mirror picture, with a visual check; no reprojection code yet; slower refresh in code (`8e925e37`), visual check open ([reconciliation](../../../dev/research/iss180-189-reconciliation-2026-12-25.md)); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §9 question 10; §5 N7 |
 
 ## Summary
 
@@ -20,4 +20,4 @@ The options list from the audit is kept below for the record.
 
 ## Research (2026-12-24)
 
-Note: [iss189-2026-12-24.md](../research/iss189-2026-12-24.md). Not carried out: there is no reprojection code (`reproject` finds nothing in `crates/`). The decision accepts the idea, subject to a visual check in M-0187; ISS-171 and M-0187 read differently on whether N7 is to be built.
+Note: [iss189-2026-12-24.md](../../../dev/research/iss189-2026-12-24.md). Not carried out: there is no reprojection code (`reproject` finds nothing in `crates/`). The decision accepts the idea, subject to a visual check in M-0187; ISS-171 and M-0187 read differently on whether N7 is to be built.

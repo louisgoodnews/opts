@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-068 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-068 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic under [ISS-064](ISS-064-epic-split-opts-game.md) |
-| **Status** | in progress: shell leaves done (`e11e408e`, `ca46dd7b`), pause menu open ([research note](../research/iss068-2026-12-24.md)). |
+| **Status** | in progress: shell leaves done (`e11e408e`, `ca46dd7b`), pause menu open ([research note](../../../dev/research/iss068-2026-12-24.md)). |
 
 ## Problem
 
@@ -59,6 +59,6 @@ feature modules listed in ISS-064 stage 3. They have to be split before stage 3.
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss068-2026-12-24.md).
+[Research note](../../../dev/research/iss068-2026-12-24.md).
 
 The shell is about 370 lines and its leaves are done; the pause menu (about 1,660 lines) is the remaining work, and the two calls from the help screen can be re-pointed first.

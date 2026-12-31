@@ -4,7 +4,7 @@
 | **Milestone** | none |
 | **Status** | done 2026-12-27 on `agent/gate-select`, commit `ce3bcc24`; hook not installed, so no evidence line yet |
 | **Area** | CI tooling (`scripts/pre-commit`, `scripts/local_ci.py`) |
-| **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option H |
+| **Source** | [gate optimisation research](../../../dev/research/gate-optimisation-2026-12-27.md), option H |
 
 ## Summary
 

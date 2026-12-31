@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0196](../../src/roadmap/phase-20/M-0196.md) (phase 20) |
+| **Milestone** | [M-0196](../../../src/roadmap/phase-20/M-0196.md) (phase 20) |
 | **Status** | open: spike answered on desk 2026-12-27: traffic half no-go (no consumer); static CSR waits for the 1.5× bench in [ISS-239](ISS-239-perf-collision-grid-csr-bench.md). See "Spike answers, 2026-12-27" in the desk note |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N9 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §5 N9 |
 
 ## Summary
 
@@ -22,7 +22,7 @@ N9 decided 2026-12-11: research spike first (CSR grid against the current `HashM
 
 ## Research (2026-12-23)
 
-Desk research note: [iss162-178-sim-data-structures-2026-12-23](../research/iss162-178-sim-data-structures-2026-12-23.md).
+Desk research note: [iss162-178-sim-data-structures-2026-12-23](../../../dev/research/iss162-178-sim-data-structures-2026-12-23.md).
 
 - Answered: current layout is `HashMap<(i32,i32), Vec<(K, Obb)>>` with 16 m cells; `remove` is O(all entries) (section 5.1).
 - Only static, tile-keyed users exist. No traffic box grid exists in the repo, so the per-class traffic grid has no consumer (section 5.1).

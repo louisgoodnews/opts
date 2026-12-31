@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue | [ISS-152](../issues/ISS-152-epic-align-opts-to-template-project.md), [ISS-192](../issues/ISS-192-opts-cli-command-groups.md) |
+| Issue | [ISS-152](../../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md), [ISS-192](../../planning/issues/stories/ISS-192-opts-cli-command-groups.md) |
 | Date | 2026-12-29 |
 | Base | `1d5821c5b` + Story C/D/L working-tree changes |
 | Scope | Research & recommended design for `opts-game` panic-hook wiring and `opts-bevy` `debug.dump` / `debug.check` control handlers (no Bevy build run) |

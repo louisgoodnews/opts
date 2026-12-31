@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-045](../issues/ISS-045-trackir-head-tracking.md) (TrackIR head tracking); [ISS-049](../issues/ISS-049-gamepad-wheel-and-desk-input.md) (gamepad, wheel, driver's desk). Related: ISS-073 (force feedback) |
+| **Issue(s)** | [ISS-045](../../planning/issues/gaps/ISS-045-trackir-head-tracking.md) (TrackIR head tracking); [ISS-049](../../planning/issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) (gamepad, wheel, driver's desk). Related: ISS-073 (force feedback) |
 | **Cards** | [M-0166](../../src/roadmap/phase-18/M-0166.md), [M-0168](../../src/roadmap/phase-18/M-0168.md), [M-0035](../../src/roadmap/phase-7/M-0035.md), [M-0142](../../src/roadmap/phase-7/M-0142.md); [input devices](../../src/reference/input-devices.md); [ADR-0006](../../src/adr/0006-control-protocol.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
@@ -173,11 +173,11 @@ Status: **proposed**, not decided. Placement must be checked against the crate t
 
 | File | Line or claim | Problem | Proposed fix |
 | :--- | :--- | :--- | :--- |
-| [ISS-045](../issues/ISS-045-trackir-head-tracking.md) | "OPTS has no head-tracking code or documentation" | Stale. `crates/opts-bevy/src/head_track/` exists (`head_track/mod.rs:20-36`), the cockpit camera uses it (`camera/mode/vehicle_views/update.rs:23-45`), a setting exists (`crates/opts-game/src/head_track_settings.rs:13-15`), and it is documented (`docs/src/reference/settings.md:67-68`). The code came in with `448b2799` (2026-11-25), which is on master; its commit body says it was not built at that time. | Update the problem statement; record that the backend is a no-op and untested on hardware |
-| [ISS-045](../issues/ISS-045-trackir-head-tracking.md) | Search of `crates/` and `docs/src/` finds hits only in the research report | Stale (see above) | Same |
+| [ISS-045](../../planning/issues/gaps/ISS-045-trackir-head-tracking.md) | "OPTS has no head-tracking code or documentation" | Stale. `crates/opts-bevy/src/head_track/` exists (`head_track/mod.rs:20-36`), the cockpit camera uses it (`camera/mode/vehicle_views/update.rs:23-45`), a setting exists (`crates/opts-game/src/head_track_settings.rs:13-15`), and it is documented (`docs/src/reference/settings.md:67-68`). The code came in with `448b2799` (2026-11-25), which is on master; its commit body says it was not built at that time. | Update the problem statement; record that the backend is a no-op and untested on hardware |
+| [ISS-045](../../planning/issues/gaps/ISS-045-trackir-head-tracking.md) | Search of `crates/` and `docs/src/` finds hits only in the research report | Stale (see above) | Same |
 | [M-0166](../../src/roadmap/phase-18/M-0166.md) | Objective says "OPTS has no head-tracking code" | Stale | Milestone owner to update |
-| [ISS-049](../issues/ISS-049-gamepad-wheel-and-desk-input.md) | "The analogue axes for throttle and steering are not rebindable" | Partly stale: pad axis rows exist (`action_settings/pad.rs:19-30`); no capture UI | Reword |
-| [ISS-049](../issues/ISS-049-gamepad-wheel-and-desk-input.md) | "M-0142's status line says gamepad and wheel rebinding is still open" | Already fixed: M-0142 line 7 says the gamepad and wheel are M-0035's | Remove the contradiction from the Problem section |
+| [ISS-049](../../planning/issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) | "The analogue axes for throttle and steering are not rebindable" | Partly stale: pad axis rows exist (`action_settings/pad.rs:19-30`); no capture UI | Reword |
+| [ISS-049](../../planning/issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) | "M-0142's status line says gamepad and wheel rebinding is still open" | Already fixed: M-0142 line 7 says the gamepad and wheel are M-0035's | Remove the contradiction from the Problem section |
 | [input-devices.md](../../src/reference/input-devices.md) | Gamepad rebinding "not in the Settings screen yet" | Accurate, but the page does not mention the `controls.pad.*` pedal and steering rows | Add a line on them |
 | [ADR-0006](../../src/adr/0006-control-protocol.md) | "Bevy 0.14" (line 21) | Stale: the workspace is on Bevy 0.20 | ADR owner |
 

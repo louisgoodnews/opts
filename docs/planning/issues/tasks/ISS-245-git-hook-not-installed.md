@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | decided 2026-12-27 by the owner (relayed by the coordinator): the hook is not installed and its rule is removed from CLAUDE.md section 4 and CONTRIBUTING.md. Record [0077](../../decisions/0077-pre-commit-hook-not-installed.md). Reason: the hook is not active in this clone and the local gate is the merge check. |
+| **Status** | decided 2026-12-27 by the owner (relayed by the coordinator): the hook is not installed and its rule is removed from CLAUDE.md section 4 and CONTRIBUTING.md. Record [0077](../../../decisions/0077-pre-commit-hook-not-installed.md). Reason: the hook is not active in this clone and the local gate is the merge check. |
 | **Area** | process and tooling |
 | **Source** | gate runs on 2026-12-27 (ISS-229/230 hand-back) |
 

@@ -3,11 +3,11 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P3 |
-| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
+| **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Epic** | [ISS-200](../epics/ISS-200-blender-agent-toolkit-epic.md) |
 | **Status** | in progress: module `28-assets`, counts and bounds (V2, V3), negatives and skip rules are on branch `agent/iss209-assets-validator` (`347017da`); open: needs the npm package `gltf-validator` (network download, not pinned yet) for AT2 and the validator half of AT4, and the fixtures of ISS-210. The Node.js floor 18 is a first guess. |
 | **Area** | agent tooling, Blender, content authoring |
-| **Strategy item** | S3 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
+| **Strategy item** | S3 in [206-strategy.md](../../../dev/research/blender-toolkit/206-strategy.md), section 6 |
 
 ## Summary
 
@@ -24,4 +24,4 @@ Module `28-assets` (fast): Khronos validator and stdlib counts and bounds. This 
 
 ## Clean-room note
 
-Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).

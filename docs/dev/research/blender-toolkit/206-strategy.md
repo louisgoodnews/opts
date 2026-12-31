@@ -1,6 +1,6 @@
 # R-206: Strategy for the Blender agent toolkit
 
-Story: [ISS-206](../../issues/ISS-206-implementation-options-and-the-first-slice.md) · Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Epic [ISS-200](../../issues/ISS-200-blender-agent-toolkit-epic.md) · Date 2026-12-25 (UTC).
+Story: [ISS-206](../../../planning/issues/tasks/ISS-206-implementation-options-and-the-first-slice.md) · Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Epic [ISS-200](../../../planning/issues/epics/ISS-200-blender-agent-toolkit-epic.md) · Date 2026-12-25 (UTC).
 Inputs: R-201 to R-205 in this directory, cited as `[R201 §x]`.
 
 Tags: **[R]** = the research recommends it (owner sign-off still open where §5 says so). **[P]** = a proposal of this strategy, not verified by any run.

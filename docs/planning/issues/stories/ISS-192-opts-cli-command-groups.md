@@ -3,13 +3,13 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md) (phase 19, Template Alignment) |
+| **Milestone** | [M-0182](../../../src/roadmap/phase-19/M-0182.md) (phase 19, Template Alignment) |
 | **Status** | done (`a63a5730c`, on `master`): `app` (`paths`, `status`), `version`, `completions`, `config`, `log`, `debug` (`crashes`, `dump`, `check`), `--dry-run`, `--format`, exit codes, game-side `debug.dump`/`debug.check` + `with_report_sink` wiring, and integration tests pass. |
-| **Parent** | [ISS-152](ISS-152-epic-align-opts-to-template-project.md), Story C |
+| **Parent** | [ISS-152](../epics/ISS-152-epic-align-opts-to-template-project.md), Story C |
 
 ## Summary
 
-Story C of [ISS-152](ISS-152-epic-align-opts-to-template-project.md) asks for the `opts-cli` command
+Story C of [ISS-152](../epics/ISS-152-epic-align-opts-to-template-project.md) asks for the `opts-cli` command
 groups `app`, `debug`, `log`, `config` and `version`, a `--dry-run` flag on every command with side
 effects, generated shell completions, and integration tests.
 
@@ -44,5 +44,5 @@ None. Game-side `opts-debugging` wiring (`debug.dump` / `debug.check` handlers i
 
 ## Owner decisions
 
-- D1–D6 are recorded in [ISS-152](ISS-152-epic-align-opts-to-template-project.md).
-- `app` (`paths`, `status`) and `opts-debugging` sink injection accepted per [iss152-owner-decisions-2026-12-29.md](../research/iss152-owner-decisions-2026-12-29.md).
+- D1–D6 are recorded in [ISS-152](../epics/ISS-152-epic-align-opts-to-template-project.md).
+- `app` (`paths`, `status`) and `opts-debugging` sink injection accepted per [iss152-owner-decisions-2026-12-29.md](../../../dev/research/iss152-owner-decisions-2026-12-29.md).

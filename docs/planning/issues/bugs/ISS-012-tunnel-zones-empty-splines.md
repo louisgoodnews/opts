@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-012 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-012 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (correctness) |
-| **Milestone** | [M-0115](../../src/roadmap/phase-11/M-0115.md) Tunnel Detection and Spatial Zones |
-| **Feature audit** | FEAT-06 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
+| **Milestone** | [M-0115](../../../src/roadmap/phase-11/M-0115.md) Tunnel Detection and Spatial Zones |
+| **Feature audit** | FEAT-06 in [feature-audit-2026-11-18](../../../audit/feature-audit-2026-11-18.md) |
 | **Status** | in progress: feed fixed (`cd2ccceb`) and real-data run done (`4bcfe9e4`); `zones.query` in play, thresholds, precision and recall and the on-screen check are open (see Outcome). |
 
 ## Problem
@@ -16,7 +16,7 @@ The covered-section thresholds (3.5 m height, 2.0 m width, 15 m length, `crates/
 
 ## Sequencing
 
-Start only after [M-0164](../../src/roadmap/phase-17/M-0164.md) (Help table, branch `agent/feature-gap`) is merged to `master`. The two branches touch different files, but the owner asked for this order.
+Start only after [M-0164](../../../src/roadmap/phase-17/M-0164.md) (Help table, branch `agent/feature-gap`) is merged to `master`. The two branches touch different files, but the owner asked for this order.
 
 ## Work
 
@@ -118,7 +118,7 @@ on-screen overlay check, and the `sync_tile_zones` feed test (done 2026-11-23, b
 
 ## Labelled set, second and third maps (2026-11-23, `agent/iss012-thresholds`)
 
-- Labels by profile (roof run, the 2026-11-17 candidate lists), table in [iss012-berlin-spandau-labels.md](../research/iss012-berlin-spandau-labels.md). Recall of the 15 m rule: 7 of 12 roofed placements, 91 % of their length (acceptance 95 %). All five misses are 10 m placements. Precision 7 of 7, but no roofed non-tunnel placement exists on these maps to test against.
+- Labels by profile (roof run, the 2026-11-17 candidate lists), table in [iss012-berlin-spandau-labels.md](../../../dev/research/iss012-berlin-spandau-labels.md). Recall of the 15 m rule: 7 of 12 roofed placements, 91 % of their length (acceptance 95 %). All five misses are 10 m placements. Precision 7 of 7, but no roofed non-tunnel placement exists on these maps to test against.
 - Threshold: unchanged. Recommendation for the owner (decision open): a 10 m minimum fits this set, but lowering needs a precision test on bridges, canopies or station roofs from another map.
 - Not done: the in-game check; the heights were not re-read in this run (the scratch probe was queued behind the shared build lock and stopped).
 

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-055. Owner report 2026-11-22, with screenshots (dark theme, Hilfe > Steuerung). Category QoL |
 | **Severity** | minor |
-| **Milestone** | [M-0174](../../src/roadmap/phase-18/M-0174.md) UI alignment and spacing consistency (Help and Settings). Placed in the Phase 18 research backlog as a QoL item until the owner names a better phase |
+| **Milestone** | [M-0174](../../../src/roadmap/phase-18/M-0174.md) UI alignment and spacing consistency (Help and Settings). Placed in the Phase 18 research backlog as a QoL item until the owner names a better phase |
 | **Status** | in progress: Help key chips fixed (`21aeec92`); on-screen check and the Settings key rows are open (see Status of the checks). M-0174 is still proposed. |
 
 ## Problem
@@ -41,4 +41,4 @@ Give the key column one sizing rule shared by all Help rows: a fixed chip width 
 
 ## Research (2026-12-24)
 
-See the [research note](../research/iss055-2026-12-24.md). The fixed 240 px key chip is on this branch and the cited line numbers are stale; the Settings rows still have no shared rule and the screenshot is not recorded.
+See the [research note](../../../dev/research/iss055-2026-12-24.md). The fixed 240 px key chip is on this branch and the cited line numbers are stale; the Settings rows still have no shared rule and the screenshot is not recorded.

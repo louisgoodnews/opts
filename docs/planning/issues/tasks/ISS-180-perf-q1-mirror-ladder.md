@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P0 |
-| **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | in progress: owner decided 2026-12-11: halve the mirror refresh from level 1 or 2; in code from level 1 (`8e925e37`, ISS-158), measurement open with ISS-158 ([reconciliation](../research/iss180-189-reconciliation-2026-12-25.md)); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 1 |
+| **Milestone** | [M-0187](../../../src/roadmap/phase-20/M-0187.md) (phase 20) |
+| **Status** | in progress: owner decided 2026-12-11: halve the mirror refresh from level 1 or 2; in code from level 1 (`8e925e37`, ISS-158), measurement open with ISS-158 ([reconciliation](../../../dev/research/iss180-189-reconciliation-2026-12-25.md)); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §9 question 1 |
 
 ## Summary
 
@@ -20,8 +20,8 @@ The options list from the audit is kept below for the record.
 
 ## Research (2026-12-24)
 
-Note: [iss180-2026-12-24.md](../research/iss180-2026-12-24.md). Not carried out: the ladder in `crates/opts-light-quality/src/ladder.rs:44-45` is unchanged. Open: start at level 1 or 2, and whether ambient panes follow the ladder.
+Note: [iss180-2026-12-24.md](../../../dev/research/iss180-2026-12-24.md). Not carried out: the ladder in `crates/opts-light-quality/src/ladder.rs:44-45` is unchanged. Open: start at level 1 or 2, and whether ambient panes follow the ladder.
 
 ## Mirrors on other vehicles (2026-12-26)
 
-Answered from the code ([decision record](../decisions/2026-12-26-open-decisions.md), section 4): from level 1 the player's mirrors refresh every 4th frame and the mirrors on other vehicles every 8th (`mirror_every` 4 times `AMBIENT_EVERY_FACTOR` 2, `crates/opts-bevy/src/mirrors/ambient/mod.rs:45`, `:129-132`). The behaviour is kept.
+Answered from the code ([decision record](../../../dev/decisions/2026-12-26-open-decisions.md), section 4): from level 1 the player's mirrors refresh every 4th frame and the mirrors on other vehicles every 8th (`mirror_every` 4 times `AMBIENT_EVERY_FACTOR` 2, `crates/opts-bevy/src/mirrors/ambient/mod.rs:45`, `:129-132`). The behaviour is kept.

@@ -40,4 +40,4 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-Review note: [review-111-2026-12-24.md](../research/review-111-2026-12-24.md). Verdict: ready for the human review.
+Review note: [review-111-2026-12-24.md](../../../dev/research/review-111-2026-12-24.md). Verdict: ready for the human review.

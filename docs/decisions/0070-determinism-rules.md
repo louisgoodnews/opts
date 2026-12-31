@@ -93,4 +93,4 @@ The owner's choice between options A, B and C sets the scope in item 1 and the b
 - Page: [determinism-replays.md](../src/architecture/determinism-replays.md)
 - Baseline test: `crates/opts-traffic/tests/determinism_baseline.rs`
 - Milestone: [M-0184](../src/roadmap/phase-20/M-0184.md); phase: [phase 20 README](../src/roadmap/phase-20/README.md)
-- Issue: [ISS-188](../dev/issues/ISS-188-perf-q9-determinism-page.md); audit: `docs/dev/audits/perf-paradigms-2026-12-11.md` §8
+- Issue: [ISS-188](../planning/issues/tasks/ISS-188-perf-q9-determinism-page.md); audit: `docs/dev/audits/perf-paradigms-2026-12-11.md` §8

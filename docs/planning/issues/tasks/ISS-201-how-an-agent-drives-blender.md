@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | done: report [201-blender-control-surfaces.md](../research/blender-toolkit/201-blender-control-surfaces.md); combined in the ISS-206 strategy. |
+| **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | done: report [201-blender-control-surfaces.md](../../../dev/research/blender-toolkit/201-blender-control-surfaces.md); combined in the ISS-206 strategy. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 
@@ -20,7 +20,7 @@ Find the ways an agent can drive Blender: the `bpy` Python API run headless, an 
 
 ## Research (2026-12-25)
 
-Report: [R-201](../research/blender-toolkit/201-blender-control-surfaces.md).
+Report: [R-201](../../../dev/research/blender-toolkit/201-blender-control-surfaces.md).
 
 ## Clean-room note
 

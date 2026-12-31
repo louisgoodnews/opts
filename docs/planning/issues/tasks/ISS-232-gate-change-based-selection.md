@@ -4,7 +4,7 @@
 | **Milestone** | none |
 | **Status** | in progress 2026-12-27: code in `ce3bcc24`; open: full-run timing comparison (owner: no full gates) |
 | **Area** | CI tooling (`scripts/local_ci.py`, `scripts/ci/`) |
-| **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option E |
+| **Source** | [gate optimisation research](../../../dev/research/gate-optimisation-2026-12-27.md), option E |
 
 ## Summary
 

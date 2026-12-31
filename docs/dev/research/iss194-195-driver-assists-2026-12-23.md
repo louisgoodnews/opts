@@ -2,7 +2,7 @@
 
 | Item | Value |
 | :--- | :--- |
-| Issue(s) | [ISS-194](../issues/ISS-194-tempomat-hold-speed.md), [ISS-195](../issues/ISS-195-spurhalteassistent-lane-keeping.md) |
+| Issue(s) | [ISS-194](../../planning/issues/tasks/ISS-194-tempomat-hold-speed.md), [ISS-195](../../planning/issues/tasks/ISS-195-spurhalteassistent-lane-keeping.md) |
 | Date | 2026-12-23 |
 | Base commit | `99709fa0` |
 | Scope | Desk research: repository and public sources. No build, no game run, no OMSI installation. |

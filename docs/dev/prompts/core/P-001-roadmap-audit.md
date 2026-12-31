@@ -26,7 +26,7 @@ You are auditing the OPTS project for documentation drift.
 - docs/src/introduction.md
 - docs/src/vision.md
 - docs/src/roadmap/ (all phase folders and milestone files)
-- dev/BOARD.md
+- planning/BOARD.md
 
 ## Task
 
@@ -43,7 +43,7 @@ You are auditing the OPTS project for documentation drift.
    - Phases in ROADMAP without folders
    - Orphaned milestone files not referenced from ROADMAP
 
-3. Cross-reference dev/BOARD.md against the ROADMAP:
+3. Cross-reference planning/BOARD.md against the ROADMAP:
    - Active work items with no corresponding milestone
    - Milestones marked "in progress" in ROADMAP but not on the BOARD
 

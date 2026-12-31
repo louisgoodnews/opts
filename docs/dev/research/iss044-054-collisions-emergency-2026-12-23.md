@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue(s) | [ISS-044](../issues/ISS-044-collision-response-beyond-first-version.md), [ISS-054](../issues/ISS-054-roaming-emergency-services.md) |
+| Issue(s) | [ISS-044](../../planning/issues/tasks/ISS-044-collision-response-beyond-first-version.md), [ISS-054](../../planning/issues/tasks/ISS-054-roaming-emergency-services.md) |
 | Cards | [M-0171](../../src/roadmap/phase-18/M-0171.md), [M-0173](../../src/roadmap/phase-18/M-0173.md), [M-0049](../../src/roadmap/phase-4/M-0049.md), [M-0111](../../src/roadmap/phase-11/M-0111.md) |
 | Date | 2026-12-23 |
 | Base commit | `99709fa0` |
@@ -189,7 +189,7 @@ Proposed trigger for "passengers want to leave" in [M-0171](../../src/roadmap/ph
 - [collisions.md](../../src/simulation/collisions.md), line 13: "the AI agent is kinematic and does not react yet" is stale. Phantom agents exist (`crates/opts-traffic/src/obstacles.rs:84`).
 - [collisions.md](../../src/simulation/collisions.md), line 28: "`player_collisions` currently pushes the head only" is stale. `push_part` spreads along the chain (`crates/opts-world-load/src/collision/player/chain.rs:12-45`). The test is missing.
 - [collisions.md](../../src/simulation/collisions.md), line 26 and the strategy items: item 1 is largely built; item 4 is built.
-- [ISS-044](../issues/ISS-044-collision-response-beyond-first-version.md), line 15: "pushes the head of a bus or trailer only" is stale for the same reason.
+- [ISS-044](../../planning/issues/tasks/ISS-044-collision-response-beyond-first-version.md), line 15: "pushes the head of a bus or trailer only" is stale for the same reason.
 - [ai-traffic.md](../../src/architecture/ai-traffic.md), line 235: "takes every group that `unsched_vehgroups.txt` gives a default density of 1 or more" contradicts `groups.rs:51-53`.
 - [ai-traffic.md](../../src/architecture/ai-traffic.md), line 56: "Emergency vehicles additionally read engine-provided `TrafficPriority`" is a format statement, not code. Not implemented.
 - [M-0173](../../src/roadmap/phase-18/M-0173.md), line 10: "M-0111 (traffic depth, the `TrafficPriority` item of M-0049)" is wrong: M-0111 has no such item.

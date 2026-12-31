@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-084 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-084 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (budget, architecture) |
 | **Milestone** | none; epic (stage 2 of [ISS-064](ISS-064-epic-split-opts-game.md) is this crate) |
-| **Status** | in progress: the planned split landed (e.g. `f9047d99`; budget dropped in `6780c232`); the remaining crate still declares `bevy` and the owner has not closed the epic ([research note](../research/iss084-2026-12-24.md)) |
+| **Status** | in progress: the planned split landed (e.g. `f9047d99`; budget dropped in `6780c232`); the remaining crate still declares `bevy` and the owner has not closed the epic ([research note](../../../dev/research/iss084-2026-12-24.md)) |
 
 ## Problem
 
@@ -34,7 +34,7 @@ crate must lose code, not gain a higher budget.
 
 1. **`opts-ground-height`** (467 lines): `in_game/omsi_world/ground_height` with its tests (424) and
    `plate_surf` (43). Depends on `opts-bevy`, `opts-collision`, `opts-core`, Bevy. Bevy-facing, so it
-   needs the rule 4 exemption ([ISS-063](ISS-063-bevy-dependency-rule.md)). Coordinate with
+   needs the rule 4 exemption ([ISS-063](../tasks/ISS-063-bevy-dependency-rule.md)). Coordinate with
    [ISS-067](ISS-067-epic-split-omsi-world.md) so the same files do not move twice.
 2. **`opts-session-vehicles`** (394 lines): `session_vehicles/*`. No reference to `settings` or `look`.
    Bevy-facing (exemption needed).
@@ -46,7 +46,7 @@ After stages 1 to 3, `opts-game-state` keeps `alerts`, `app_state`, `viewpoint_k
 
 ## Decisions needed
 
-1. The Bevy exemption for the three new crates (rule 4 amendment, [ISS-063](ISS-063-bevy-dependency-rule.md)).
+1. The Bevy exemption for the three new crates (rule 4 amendment, [ISS-063](../tasks/ISS-063-bevy-dependency-rule.md)).
    Needed before stage 1 merges.
 2. Confirm that the estimated 504 is replaced by the measured total after the split (292), and that
    the split is the way to meet it.
@@ -70,7 +70,7 @@ After stages 1 to 3, `opts-game-state` keeps `alerts`, `app_state`, `viewpoint_k
    `docs/dev/crate-budget.txt` at its measured size, and to the crate graph (node, edge, row).
 5. Lower the `opts-game-state` budget to the measured total after each stage; never raise it.
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 1.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 1.
 
 ## Done when
 
@@ -80,4 +80,4 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 
 ## Research (2026-12-24)
 
-Note: [iss084-2026-12-24.md](../research/iss084-2026-12-24.md). The split has already landed (eight commits on 2026-11-26), and the budget it targets was dropped on 2026-11-27.
+Note: [iss084-2026-12-24.md](../../../dev/research/iss084-2026-12-24.md). The split has already landed (eight commits on 2026-11-26), and the budget it targets was dropped on 2026-11-27.

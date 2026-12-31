@@ -6,7 +6,7 @@
 | **Role** | Runtime debugging toolkit: invariants, crash reports, timing spans, introspection snapshots, health checks |
 | **Kind** | Library (`opts_debugging`) |
 | **Status** | 🟢 Implemented (std-only; decision 0058 / D4) |
-| **Tracking** | [ISS-152](../dev/issues/ISS-152-epic-align-opts-to-template-project.md) Story D, [M-0182](../src/roadmap/phase-19/M-0182.md) |
+| **Tracking** | [ISS-152](../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md) Story D, [M-0182](../src/roadmap/phase-19/M-0182.md) |
 
 ## 🎯 Purpose
 

@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) (phase 20) |
+| **Milestone** | [M-0193](../../../src/roadmap/phase-20/M-0193.md) (phase 20) |
 | **Status** | open: adopted by the owner 2026-12-11; no design or code yet (M-0193 not started); desk research 2026-12-23, see Research below |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N4; §6 C3 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §5 N4; §6 C3 |
 
 ## Summary
 
@@ -23,7 +23,7 @@ N4 decided 2026-12-11: adopt, prototyped on the instancing meshes first (M-0189,
 
 ## Research (2026-12-23)
 
-Full note: [iss163-175 file read and derived store](../research/iss163-175-file-read-and-derived-store-2026-12-23.md).
+Full note: [iss163-175 file read and derived store](../../../dev/research/iss163-175-file-read-and-derived-store-2026-12-23.md).
 
 - Answered: key composition (kind, generator version with dependency fingerprint, input hashes, options, platform), invalidation, writers, corruption, eviction (note §4.2 to §4.3). Proposed for sign-off.
 - Public prior art with the read mode of each source (Bazel, Unreal DDC, Bevy processor): note §4.4. Most sources were search snippets only.

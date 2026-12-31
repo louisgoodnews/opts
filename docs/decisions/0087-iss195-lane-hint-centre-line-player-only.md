@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-195](../dev/issues/ISS-195-spurhalteassistent-lane-keeping.md); the vehicle input in `crates/opts-bevy`; the lane reference in `crates/opts-traffic/src/source/segments.rs`
+- **Scope:** [ISS-195](../planning/issues/tasks/ISS-195-spurhalteassistent-lane-keeping.md); the vehicle input in `crates/opts-bevy`; the lane reference in `crates/opts-traffic/src/source/segments.rs`
 
 ## Context
 The owner asked for a lane-keeping assistant. The paths exist: a `[path]` record carries a width (parsed at `crates/opts-omsi-scenery/src/formats/scenery/sli/parse/profile.rs:57`), and the lane centre is the spline centre line offset by `offset_x` (`segments.rs:40`). Traffic does not read the width, and no lane-keeping code exists. Whether the width is the full lane width is not yet checked. The memo of 2026-12-27 recommends the centre line as the lane, as a hint only, for the player's bus.

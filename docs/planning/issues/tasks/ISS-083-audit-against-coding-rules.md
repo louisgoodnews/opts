@@ -9,7 +9,7 @@
 
 ## Problem
 
-The coding rules are written down ([standards](../../src/contributing/standards.md), [documentation standards](../../src/contributing/documentation-standards.md), and the structure rules enforced by the pre-commit gates: file and function line limits, crate budgets, the crate graph, and clippy with warnings as errors). The codebase has not been checked against all of them since the recent splits and the batches of agent work. Several branches were merged without the gates running, so the rules may be broken in places nobody has looked at.
+The coding rules are written down ([standards](../../../src/contributing/standards.md), [documentation standards](../../../src/contributing/documentation-standards.md), and the structure rules enforced by the pre-commit gates: file and function line limits, crate budgets, the crate graph, and clippy with warnings as errors). The codebase has not been checked against all of them since the recent splits and the batches of agent work. Several branches were merged without the gates running, so the rules may be broken in places nobody has looked at.
 
 ## Work
 
@@ -26,4 +26,4 @@ The coding rules are written down ([standards](../../src/contributing/standards.
 
 ## Research (2026-12-24)
 
-Desk research: [audit against the coding rules](../research/iss083-2026-12-24.md). Approximate counts show about 10 files over 150 code lines with an empty ratchet, 8 dead-code allows, and four Bevy-dependent crates, one of which conflicts with an owner note; the audit script, clippy and tests were not run.
+Desk research: [audit against the coding rules](../../../dev/research/iss083-2026-12-24.md). Approximate counts show about 10 files over 150 code lines with an empty ratchet, 8 dead-code allows, and four Bevy-dependent crates, one of which conflicts with an owner note; the audit script, clippy and tests were not run.

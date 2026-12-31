@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-137 (Epic 1 of [M-0176](../../src/roadmap/phase-12/M-0176.md)) |
+| **Issue** | ISS-137 (Epic 1 of [M-0176](../../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
-| **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | in progress: pool in code (`2f8a66cf`), both stories ticked; the [research note](../research/iss137-2026-12-24.md) says it misses when `OPTS_INSTANCING` is off and the loader path has no test |
+| **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
+| **Status** | in progress: pool in code (`2f8a66cf`), both stories ticked; the [research note](../../../dev/research/iss137-2026-12-24.md) says it misses when `OPTS_INSTANCING` is off and the loader path has no test |
 
 ## Goal
 
@@ -22,6 +22,6 @@ Each glass part currently adds a new copy to the glass store (`glass_copy_of` ha
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss137-2026-12-24.md)
+[Research note](../../../dev/research/iss137-2026-12-24.md)
 
 The pool exists and is per load job; it reuses copies within a job when the parts cache returns the same handles, but misses on new base ids when `OPTS_INSTANCING` is off, and no test covers the loader path.

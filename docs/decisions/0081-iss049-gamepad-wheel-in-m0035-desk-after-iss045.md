@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-049](../dev/issues/ISS-049-gamepad-wheel-and-desk-input.md); [M-0035](../src/roadmap/phase-7/M-0035.md) (gamepad and wheel); [M-0142](../src/roadmap/phase-7/M-0142.md) (status line); [M-0168](../src/roadmap/phase-18/M-0168.md) (driver's desk)
+- **Scope:** [ISS-049](../planning/issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md); [M-0035](../src/roadmap/phase-7/M-0035.md) (gamepad and wheel); [M-0142](../src/roadmap/phase-7/M-0142.md) (status line); [M-0168](../src/roadmap/phase-18/M-0168.md) (driver's desk)
 
 ## Context
 M-0142's status line said gamepad and wheel rebinding was open in that milestone. Its own Out of scope section and M-0035 both gave it to M-0035. The owner put the desk in scope on 2026-11-22 (M-0168, proposed). The desk research found that the analogue pad axes already exist, so the "not rebindable" statement is stale. The control protocol (ADR-0006) is for tooling and is not a device interface. The memo of 2026-12-27 recommends option A.

@@ -45,7 +45,7 @@ recurring milestone workflow this composite task augments.
 | Roadmap | `ROADMAP.md` (expanded in place) |
 | New phase folders | `docs/src/roadmap/phase-N/` |
 | New milestones | `docs/src/roadmap/phase-N/M-NNNN.md` |
-| Board | `docs/dev/BOARD.md` |
+| Board | `docs/planning/BOARD.md` |
 | Summary | `docs/src/SUMMARY.md` |
 | Implementation | `crates/**/*.rs`, `docs/crates/*.md` |
 
@@ -70,7 +70,7 @@ Example filename: `a-3f7c9e02b1d4e8a6_2026-10-10_14-30-52.md`.
 - `docs/src/contributing/standards.md`
 - `docs/src/glossary.md`
 - `ROADMAP.md`
-- `docs/dev/BOARD.md`
+- `docs/planning/BOARD.md`
 - The most recent audit in `docs/src/meta/audits/` (if any)
 - The most recent critical review in `docs/src/meta/`
 
@@ -120,7 +120,7 @@ Verify and report before starting:
 3. `docs/dev/prompts/README.md` exists.
 4. `docs/src/meta/audits/` exists (create if missing).
 5. `ROADMAP.md` exists and is well-formed.
-6. `docs/dev/BOARD.md` exists.
+6. `docs/planning/BOARD.md` exists.
 7. The most recent documentation freeze report exists under
    `docs/src/meta/`.
 

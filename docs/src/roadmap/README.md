@@ -385,7 +385,7 @@ Note: **🎓 Tutorials & Examples**
 ## 🧩 Phase 10: Sessions, World Completeness & Vehicle Dynamics
 *Goal: Turn the driving demo into a session-based simulator: water and correct content in the world, sessions with several user vehicles that can be saved and restored, and vehicles whose own mass, axles, suspension and brakes are respected by a shared world physics. Status: planned 2026-10-13 from the project lead's [field report](../quality/field-report-2026-10-13.md); in progress (status sync 2026-10-25: M-0068/69/73/78/106 done, M-0066 complete 2026-12-21, M-0079/M-0138 deferred, M-0104 obsolete). Documents: [phase page](phase-10/README.md).*
 
-- [x] **🚗 Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns** — [M-0066](phase-10/M-0066.md) — ✅ complete 2026-12-21 by owner request: all tasks done and merged 2026-10-19 (`06078494`, `ccc15ae1`); project-lead sign-off in [ISS-197](../../dev/issues/ISS-197-m0066-lead-signoff-and-size-limit-test.md) (not yet accepted)
+- [x] **🚗 Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns** — [M-0066](phase-10/M-0066.md) — ✅ complete 2026-12-21 by owner request: all tasks done and merged 2026-10-19 (`06078494`, `ccc15ae1`); project-lead sign-off in [ISS-197](../../planning/issues/tasks/ISS-197-m0066-lead-signoff-and-size-limit-test.md) (not yet accepted)
   - [ ] Parked cars: no scrambled, missing or transparent meshes (R-01); BRT Citaro UV/mesh issues (R-09); flipped or misaligned building meshes (R-17); scrambled lantern posts (R-18); fixes with regression tests, remaining content defects registered.
 - [ ] **🔬 UV Decoder Fleet Validation** — [M-0079](phase-10/M-0079.md) — ⏸ deferred by the project lead 2026-10-13
   - [ ] Decode every keyed `.o3d` of an installation, coverage report with the per-mesh table and the known-broken list, `opts-cli validate-uvs`, visual spot-checks, CI item. The heuristic decoder (P-1013 phases A–C) was retired 2026-10-16 (exact decoding, o3d.md Addendum 15), so this validation has no subject; candidate for retirement.
@@ -531,7 +531,7 @@ Note: **🎓 Tutorials & Examples**
   - [~] Rear-door and baby-switch interlocks: the host holds back door openers above 3 km/h and not the rear button or the baby switch (test in `opts-bevy`). The script interlocks (`door-3.osc:73-76, 104-106, 407-413`) are open for a game check; no host test.
 - [~] **🗺️ Alighting on the real stop sequence** — [M-0154](phase-16/M-0154.md) (GAP-14)
   - [~] Passengers on a timetable run alight at a later stop of the run, coupled to the run's stop index (`bus.set_stop`); free drives keep the ride length. Three-stop tests in `opts-sim-passengers`. Slice in `b7944581` on `agent/m0154-alighting`; in-game check open.
-- [x] **🔊 Passenger greetings and voices** — [M-0159](phase-16/M-0159.md) (GAP-16) — closed 2026-12-21 by owner request; first slice `f65b84f1`; game-run check moved to [ISS-196](../../dev/issues/ISS-196-m0159-greeting-game-run-and-spatial-playback.md)
+- [x] **🔊 Passenger greetings and voices** — [M-0159](phase-16/M-0159.md) (GAP-16) — closed 2026-12-21 by owner request; first slice `f65b84f1`; game-run check moved to [ISS-196](../../planning/issues/tasks/ISS-196-m0159-greeting-game-run-and-spatial-playback.md)
   - [ ] Greeting on boarding, voice per ticket pack, through the audio system.
 - [~] **🧽 Depot wash and tanking** — [M-0158](phase-16/M-0158.md) (GAP-19) — in progress on `agent/m0158-depot-places`: the depot wash and timed tanking model; `[depot]` placed objects give depot places, but the corpus check is mixed (5 of 10 sampled are depot-like, 3 are not), so no in-game caller yet.
   - [ ] Wash in a depot zone (`veh_wash`); tanking takes a modelled time at a depot or station.
@@ -583,38 +583,38 @@ Note: **🎓 Tutorials & Examples**
 ## 🧱 Phase 19: Template Alignment (standard crates)
 *Goal: align OPTS to the template project in `local/agentic-starter-for-rust-main`: `opts-cli`, `opts-logging` and `opts-debugging` as the three standard crates, with the template's acceptance rules. Status: proposed 2026-12-09 by the project lead; three owner decisions (D1 to D3 in ISS-152) come first.*
 
-- [ ] **🧱 Standard Crates: cli, logging, debugging** — [M-0182](phase-19/M-0182.md) — 📝 proposed 2026-12-09 ([ISS-152](../../dev/issues/ISS-152-epic-align-opts-to-template-project.md))
+- [ ] **🧱 Standard Crates: cli, logging, debugging** — [M-0182](phase-19/M-0182.md) — 📝 proposed 2026-12-09 ([ISS-152](../../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md))
   - Decided D1 to D3 (2026-12-09: extend `opts-cli`, extend `opts-logging`, keep `opts-debugger` and create `opts-debugging`).
   - [x] Decision D4: the dependency record in `docs/decisions/` (`de5532bd`, [decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md)).
   - [ ] `opts-logging`: levels, structured events, sinks, scopes, spans, bounded queue, redaction, configuration precedence.
   - [ ] `opts-debugging`: crash reports, invariants, timing, introspection, health checks, feature-gated helpers.
   - [ ] `opts-cli`: command groups `app`, `debug`, `log`, `config`, `version`; `--dry-run`, `--format json`, exit codes, completions.
-  - [ ] Tracked as [ISS-192](../../dev/issues/ISS-192-opts-cli-command-groups.md): the missing groups, `--dry-run` and generated completions.
+  - [ ] Tracked as [ISS-192](../../planning/issues/stories/ISS-192-opts-cli-command-groups.md): the missing groups, `--dry-run` and generated completions.
 
 ---
 
 ## ⚡ Phase 20: Performance and machine utilisation
 *Goal: turn the performance paradigm audit (`docs/dev/audits/perf-paradigms-2026-12-11.md`) into measured work: trustworthy measurements first, then the traffic tick, tile spawn budget, mirror cost, coordinator and the measured work that follows. Status: proposed 2026-12-11; M-0185 done, M-0183, M-0184 and M-0188 in progress, the rest not started; all ten owner questions decided 2026-12-11 (ISS-180 to ISS-189).*
 
-- [x] **⚡ Measurement trustworthiness** — [M-0183](phase-20/M-0183.md) — ✅ Complete (2026-12-21): protocol page and gate script `b87f3e20`, benches `4b915de1`, load-before-only rule `b02e930d`, frame runs `b0bd24dc` ([ISS-155](../../dev/issues/ISS-155-perf-measurement-trustworthy.md))
-- [~] **⚡ Determinism rules** — [M-0184](phase-20/M-0184.md) — 🟡 in progress 2026-12-12: rules page and baseline test written; ADR 0070 accepted 2026-12-13; ADR 0071 replay format proposed on master, review in progress; replay format open ([ISS-188](../../dev/issues/ISS-188-perf-q9-determinism-page.md), [ISS-191](../../dev/issues/ISS-191-perf-replay-format.md))
-- [x] **⚡ Traffic tick data structures** — [M-0185](phase-20/M-0185.md) — ✅ closed 2026-12-13 at `5cddc00a`: four behaviour-preserving slices and a phantom-scan block skip on master; golden hashes unchanged; valid steady-state bench shows about 9× lower p50 at 1k, 5k and 10k agents (earlier 'no gain' result superseded). N2 research spike moved to ISS-190. [ISS-190](../../dev/issues/ISS-190-perf-n2-snapshot-commit-spike.md)
-- [ ] **⚡ Tile spawn budget** — [M-0186](phase-20/M-0186.md) — 🟡 in progress: entity cap per streaming frame; measurement open ([ISS-157](../../dev/issues/ISS-157-perf-tile-spawn-spikes.md))
-- [ ] **⚡ Mirror-camera cost** — [M-0187](phase-20/M-0187.md) — 🚧 in progress: refresh cadence in code, measurement open ([ISS-158](../../dev/issues/ISS-158-perf-mirror-cost.md))
-- [~] **⚡ Tile coordinator and load path** — [M-0188](phase-20/M-0188.md) — 🟡 in progress 2026-12-25: indexed coordinator lookup; in-flight limit, load timings and N5 open ([ISS-160](../../dev/issues/ISS-160-perf-tile-coordinator-quadratic.md))
-- [~] **⚡ Static merging and instancing** — [M-0189](phase-20/M-0189.md) — 🟡 in progress: setting in (ISS-183), game check open ([ISS-159](../../dev/issues/ISS-159-perf-static-merging.md))
-- [ ] **⚡ Ground composition off the frame thread** — [M-0190](phase-20/M-0190.md) — 📝 proposed 2026-12-11 ([ISS-161](../../dev/issues/ISS-161-perf-ground-compose-frame-thread.md))
-- [~] **⚡ Allocation and scratch buffers** — [M-0191](phase-20/M-0191.md) — 🚧 in progress: allocation counts per step recorded; fix not started ([ISS-162](../../dev/issues/ISS-162-perf-allocation-per-step.md))
-- [ ] **⚡ Zero-copy read path** — [M-0192](phase-20/M-0192.md) — 📝 proposed 2026-12-11 ([ISS-163](../../dev/issues/ISS-163-perf-zero-copy-omsi-read.md))
-- [ ] **⚡ Content-addressed derived-data store** — [M-0193](phase-20/M-0193.md) — 📝 proposed 2026-12-11 ([ISS-164](../../dev/issues/ISS-164-perf-content-addressed-derived-data.md))
-- [ ] **⚡ Script-tape compilation (research)** — [M-0194](phase-20/M-0194.md) — 📝 proposed 2026-12-11 ([ISS-167](../../dev/issues/ISS-167-perf-n3-script-tape.md))
-- [ ] **⚡ Arc-length lane tables (research)** — [M-0195](phase-20/M-0195.md) — 📝 proposed 2026-12-11 ([ISS-172](../../dev/issues/ISS-172-perf-n8-arc-length-tables.md))
-- [ ] **⚡ New crate C1: opts-spatial-lanes** — [M-0196](phase-20/M-0196.md) — 📝 proposed 2026-12-11 ([ISS-174](../../dev/issues/ISS-174-perf-c1-opts-spatial-lanes.md))
-- [ ] **⚡ New crate C2: opts-omsi-view** — [M-0197](phase-20/M-0197.md) — 📝 proposed 2026-12-11 ([ISS-175](../../dev/issues/ISS-175-perf-c2-opts-omsi-view.md))
-- [ ] **⚡ New crate C3: opts-derived** — [M-0198](phase-20/M-0198.md) — 📝 proposed 2026-12-11 ([ISS-176](../../dev/issues/ISS-176-perf-c3-opts-derived.md))
-- [ ] **⚡ New crate C4: opts-frame-ledger** — [M-0199](phase-20/M-0199.md) — 📝 proposed 2026-12-11 ([ISS-177](../../dev/issues/ISS-177-perf-c4-opts-frame-ledger.md))
-- [ ] **⚡ New crate C5: opts-simd-math** — [M-0200](phase-20/M-0200.md) — 📝 proposed 2026-12-11 ([ISS-178](../../dev/issues/ISS-178-perf-c5-opts-simd-math.md))
-  - C6 (`opts-gpu-cull`) is deferred: [ISS-179](../../dev/issues/ISS-179-perf-c6-opts-gpu-cull-deferred.md).
+- [x] **⚡ Measurement trustworthiness** — [M-0183](phase-20/M-0183.md) — ✅ Complete (2026-12-21): protocol page and gate script `b87f3e20`, benches `4b915de1`, load-before-only rule `b02e930d`, frame runs `b0bd24dc` ([ISS-155](../../planning/issues/gaps/ISS-155-perf-measurement-trustworthy.md))
+- [~] **⚡ Determinism rules** — [M-0184](phase-20/M-0184.md) — 🟡 in progress 2026-12-12: rules page and baseline test written; ADR 0070 accepted 2026-12-13; ADR 0071 replay format proposed on master, review in progress; replay format open ([ISS-188](../../planning/issues/tasks/ISS-188-perf-q9-determinism-page.md), [ISS-191](../../planning/issues/tasks/ISS-191-perf-replay-format.md))
+- [x] **⚡ Traffic tick data structures** — [M-0185](phase-20/M-0185.md) — ✅ closed 2026-12-13 at `5cddc00a`: four behaviour-preserving slices and a phantom-scan block skip on master; golden hashes unchanged; valid steady-state bench shows about 9× lower p50 at 1k, 5k and 10k agents (earlier 'no gain' result superseded). N2 research spike moved to ISS-190. [ISS-190](../../planning/issues/tasks/ISS-190-perf-n2-snapshot-commit-spike.md)
+- [ ] **⚡ Tile spawn budget** — [M-0186](phase-20/M-0186.md) — 🟡 in progress: entity cap per streaming frame; measurement open ([ISS-157](../../planning/issues/tasks/ISS-157-perf-tile-spawn-spikes.md))
+- [ ] **⚡ Mirror-camera cost** — [M-0187](phase-20/M-0187.md) — 🚧 in progress: refresh cadence in code, measurement open ([ISS-158](../../planning/issues/tasks/ISS-158-perf-mirror-cost.md))
+- [~] **⚡ Tile coordinator and load path** — [M-0188](phase-20/M-0188.md) — 🟡 in progress 2026-12-25: indexed coordinator lookup; in-flight limit, load timings and N5 open ([ISS-160](../../planning/issues/tasks/ISS-160-perf-tile-coordinator-quadratic.md))
+- [~] **⚡ Static merging and instancing** — [M-0189](phase-20/M-0189.md) — 🟡 in progress: setting in (ISS-183), game check open ([ISS-159](../../planning/issues/tasks/ISS-159-perf-static-merging.md))
+- [ ] **⚡ Ground composition off the frame thread** — [M-0190](phase-20/M-0190.md) — 📝 proposed 2026-12-11 ([ISS-161](../../planning/issues/tasks/ISS-161-perf-ground-compose-frame-thread.md))
+- [~] **⚡ Allocation and scratch buffers** — [M-0191](phase-20/M-0191.md) — 🚧 in progress: allocation counts per step recorded; fix not started ([ISS-162](../../planning/issues/tasks/ISS-162-perf-allocation-per-step.md))
+- [ ] **⚡ Zero-copy read path** — [M-0192](phase-20/M-0192.md) — 📝 proposed 2026-12-11 ([ISS-163](../../planning/issues/tasks/ISS-163-perf-zero-copy-omsi-read.md))
+- [ ] **⚡ Content-addressed derived-data store** — [M-0193](phase-20/M-0193.md) — 📝 proposed 2026-12-11 ([ISS-164](../../planning/issues/tasks/ISS-164-perf-content-addressed-derived-data.md))
+- [ ] **⚡ Script-tape compilation (research)** — [M-0194](phase-20/M-0194.md) — 📝 proposed 2026-12-11 ([ISS-167](../../planning/issues/tasks/ISS-167-perf-n3-script-tape.md))
+- [ ] **⚡ Arc-length lane tables (research)** — [M-0195](phase-20/M-0195.md) — 📝 proposed 2026-12-11 ([ISS-172](../../planning/issues/tasks/ISS-172-perf-n8-arc-length-tables.md))
+- [ ] **⚡ New crate C1: opts-spatial-lanes** — [M-0196](phase-20/M-0196.md) — 📝 proposed 2026-12-11 ([ISS-174](../../planning/issues/tasks/ISS-174-perf-c1-opts-spatial-lanes.md))
+- [ ] **⚡ New crate C2: opts-omsi-view** — [M-0197](phase-20/M-0197.md) — 📝 proposed 2026-12-11 ([ISS-175](../../planning/issues/tasks/ISS-175-perf-c2-opts-omsi-view.md))
+- [ ] **⚡ New crate C3: opts-derived** — [M-0198](phase-20/M-0198.md) — 📝 proposed 2026-12-11 ([ISS-176](../../planning/issues/tasks/ISS-176-perf-c3-opts-derived.md))
+- [ ] **⚡ New crate C4: opts-frame-ledger** — [M-0199](phase-20/M-0199.md) — 📝 proposed 2026-12-11 ([ISS-177](../../planning/issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md))
+- [ ] **⚡ New crate C5: opts-simd-math** — [M-0200](phase-20/M-0200.md) — 📝 proposed 2026-12-11 ([ISS-178](../../planning/issues/tasks/ISS-178-perf-c5-opts-simd-math.md))
+  - C6 (`opts-gpu-cull`) is deferred: [ISS-179](../../planning/issues/tasks/ISS-179-perf-c6-opts-gpu-cull-deferred.md).
   - ADRs to be written when their milestone starts: 0065 to 0069 (new crates), 0070 (determinism), 0071 (`unsafe`); see the phase page.
 
 ---
@@ -622,12 +622,12 @@ Note: **🎓 Tutorials & Examples**
 ## 🧰 Phase 21: Content authoring tooling
 *Goal: let an AI agent create OPTS content (scenery objects, vehicles, interiors) in Blender, with the project documentation as its SDK and the local CI as the check. Status: proposed 2026-12-25; research and strategy written, implementation not started.*
 
-- [ ] **🧰 Blender agent toolkit: research and strategy** — [M-0201](phase-21/M-0201.md) — 📝 proposed 2026-12-25 ([ISS-200](../../dev/issues/ISS-200-blender-agent-toolkit-epic.md)); reports in [docs/dev/research/blender-toolkit/](../../dev/research/blender-toolkit)
+- [ ] **🧰 Blender agent toolkit: research and strategy** — [M-0201](phase-21/M-0201.md) — 📝 proposed 2026-12-25 ([ISS-200](../../planning/issues/epics/ISS-200-blender-agent-toolkit-epic.md)); reports in [docs/dev/research/blender-toolkit/](../../dev/research/blender-toolkit)
 
 ## 🧩 Phase 22: OPTS scripting language and built-in editor
 *Goal: an OPTS scripting language, easy to learn and use, for scripts on vehicles, people and objects and for extending the core application, with a built-in IDE-like editor. Status: proposed 2026-12-25; research and strategy written, implementation not started.*
 
-- [ ] **🧩 Scripting language: research and strategy** — [M-0202](phase-22/M-0202.md) — 📝 proposed 2026-12-25 ([ISS-215](../../dev/issues/ISS-215-epic-opts-scripting-language-and-built-in-editor.md)); reports in [docs/dev/research/opts-scripting/](../../dev/research/opts-scripting)
+- [ ] **🧩 Scripting language: research and strategy** — [M-0202](phase-22/M-0202.md) — 📝 proposed 2026-12-25 ([ISS-215](../../planning/issues/epics/ISS-215-epic-opts-scripting-language-and-built-in-editor.md)); reports in [docs/dev/research/opts-scripting/](../../dev/research/opts-scripting)
 
 ## 🔌 Phase 23: VBL Compatibility
 *Goal: make OPTS natively compatible with the Vehicle Behaviour Language (VBL, `.vbl`) as a high-level declarative front-end compiling to `opts-script-lang`, with full unit parity, diagnostic mapping for `opts-script-canvas`, portal low-pass acoustics, and vehicle-local spatial zones. Status: complete 2026-12-29 (`24ddf7c1c`; [research summary](../../dev/research/vbl-compatibility-2026-12-29.md)).*
@@ -660,7 +660,7 @@ Note: **🎓 Tutorials & Examples**
 
 - [ ] Add a mutation test for `[matl_alpha]` modes 0–3 and `[light_enh_2]` field order to the kit (M-0006)
 - [ ] Add a case-sensitivity probe (`[NIGHTMAPMODE]`, `$CUTEND`) to the kit (M-0006)
-Note: Create or retire the milestone IDs M-0001 to M-0005 referenced by `docs/dev/BOARD.md` but absent from `docs/src/roadmap/` (M-0006) — done in M-0007
+Note: Create or retire the milestone IDs M-0001 to M-0005 referenced by `docs/planning/BOARD.md` but absent from `docs/src/roadmap/` (M-0006) — done in M-0007
 Note: Reconcile the BOARD's Ready/Backlog items with the specs already drafted (`.o3d`, `.x`, `.sco`, `.sli`, `.hof`, `.osc`, varlist, constfile, `org`, textures, map tiles) (M-0006) — done in M-0007
 Note: Fill the empty root `README.md` and the empty phase README stubs under `docs/src/roadmap/` (M-0006) — done in M-0007
 Note: Tick the Phase 0 items that exist on disk (ADR-0001/0002, GitHub workflows) or document why they stay open (M-0006) — done in M-0007

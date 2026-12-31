@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-134 (Epic 3 of [M-0175](../../src/roadmap/phase-12/M-0175.md)) |
+| **Issue** | ISS-134 (Epic 3 of [M-0175](../../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
-| **Milestone** | [M-0175](../../src/roadmap/phase-12/M-0175.md) |
-| **Status** | open: proposed 2026-12-03; no interplay test commit found, only a desk note ([note](../research/iss134-2026-12-24.md)) |
+| **Milestone** | [M-0175](../../../src/roadmap/phase-12/M-0175.md) |
+| **Status** | open: proposed 2026-12-03; no interplay test commit found, only a desk note ([note](../../../dev/research/iss134-2026-12-24.md)) |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Goal
@@ -27,6 +27,6 @@ The override must not change behaviour when ambient occlusion is off or the anti
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss134-2026-12-24.md)
+[Research note](../../../dev/research/iss134-2026-12-24.md)
 
 `ao_for` is unchanged and has tests; the override is independent of the AO setting by crate layering, but no test asserts it, and the `msaa4` byte-identical claim has no test or step.

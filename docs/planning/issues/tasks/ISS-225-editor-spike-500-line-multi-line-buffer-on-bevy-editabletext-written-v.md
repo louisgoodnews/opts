@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
+| **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Status** | done: 4b658d1c (2026-12-25): verdict keep Option A; 4 capabilities pass, undo fails (not built into the widget); desktop checklist open |
 | **Area** | scripting language, runtime, editor |
-| **Strategy item** | T6 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
+| **Strategy item** | T6 in [219-strategy.md](../../../dev/research/opts-scripting/219-strategy.md), section 5 |
 
 ## Summary
 

@@ -5,7 +5,7 @@
 | **Status** | decided (decisions 1 and 2); decision 3 pending |
 | **Date** | 2026-12-09 |
 | **Decided by** | owner, relayed by the coordinator |
-| **Scope** | [M-0051](../src/roadmap/phase-6/M-0051.md) (editor S1), [M-0046](../src/roadmap/phase-4/M-0046.md) and [ISS-069](../dev/issues/ISS-069-world-loader-home-in-opts-bevy.md) |
+| **Scope** | [M-0051](../src/roadmap/phase-6/M-0051.md) (editor S1), [M-0046](../src/roadmap/phase-4/M-0046.md) and [ISS-069](../planning/issues/tasks/ISS-069-world-loader-home-in-opts-bevy.md) |
 
 ## Context
 

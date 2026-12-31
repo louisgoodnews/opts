@@ -23,7 +23,7 @@ implementation plan.
 ## Inputs
 - ROADMAP.md (current state)
 - docs/src/roadmap/ (existing phases and milestones)
-- dev/BOARD.md
+- planning/BOARD.md
 - The Documentation Drift Report from P-001, if available
 
 ## Task

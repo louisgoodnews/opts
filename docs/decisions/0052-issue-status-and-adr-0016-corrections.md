@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-03 |
 | **Decided by** | the coordinating session, on a read-only research report (agent `a7a5ee10`), verified against `git merge-base --is-ancestor`, `crates/opts-omsi-binary/Cargo.toml` and `crates/opts-omsi-reader/Cargo.toml` |
-| **Scope** | [ISS-125](../dev/issues/ISS-125-script-text-install-root-guard.md), [ISS-108](../dev/issues/ISS-108-knowledge-hub-validation-check.md), [ISS-109](../dev/issues/ISS-109-epic-omsi-reader-foundation.md), [ADR-0016](../src/adr/0016-omsi-reader-foundation.md) |
+| **Scope** | [ISS-125](../planning/issues/bugs/ISS-125-script-text-install-root-guard.md), [ISS-108](../planning/issues/tasks/ISS-108-knowledge-hub-validation-check.md), [ISS-109](../planning/issues/epics/ISS-109-epic-omsi-reader-foundation.md), [ADR-0016](../src/adr/0016-omsi-reader-foundation.md) |
 
 ## Context
 

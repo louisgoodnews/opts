@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-052](../dev/issues/ISS-052-vehicle-component-swaps.md); [M-0169](../src/roadmap/phase-18/M-0169.md); [M-0135](../src/roadmap/phase-14/M-0135.md)
+- **Scope:** [ISS-052](../planning/issues/tasks/ISS-052-vehicle-component-swaps.md); [M-0169](../src/roadmap/phase-18/M-0169.md); [M-0135](../src/roadmap/phase-14/M-0135.md)
 
 ## Context
 Displays, on-board computers and ticket printers are not named in M-0135's file. The memo of 2026-12-27 recommended option A (put them into M-0135). But the scope note of 2026-11-25 in M-0135 already records the owner's decision: the component swap is approved as M-0169, which builds on M-0135's override design and does not change its schema. M-0135 stays design-only. M-0169's own status line still said "Proposed ... not approved to start", which contradicts that note.

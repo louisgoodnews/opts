@@ -17,7 +17,7 @@ no source, Cargo, test or budget file was changed. No build or test was run.
 - `crate::` and `super::` references were grepped per module group. Cut lines and cycles are
   listed per crate.
 - Rules: the crate graph rule (only `opts-bevy`, `opts-gui` and `opts-game` may depend on Bevy,
-  with the exemptions in [ISS-063](../issues/ISS-063-bevy-dependency-rule.md)) applies to every new
+  with the exemptions in [ISS-063](../../planning/issues/tasks/ISS-063-bevy-dependency-rule.md)) applies to every new
   crate. The exemption list is not yet written into rule 4 (ISS-063 says "still to be written"), so
   each new crate that depends on `bevy` is a blocker until that amendment lands.
 
@@ -358,5 +358,5 @@ Facades keep their existing rows.
 ### Monitoring
 
 The crates at or above 90 percent of their budget (81 of 82 budget entries) are listed in
-[ISS-093](../issues/ISS-093-epic-code-audit-and-monitoring.md). Seventy of them sit exactly at
+[ISS-093](../../planning/issues/epics/ISS-093-epic-code-audit-and-monitoring.md). Seventy of them sit exactly at
 their budget, so any growth fails the gate. The list is regenerated after each split.

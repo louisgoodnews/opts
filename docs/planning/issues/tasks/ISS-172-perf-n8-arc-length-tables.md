@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0195](../../src/roadmap/phase-20/M-0195.md) (phase 20) |
+| **Milestone** | [M-0195](../../../src/roadmap/phase-20/M-0195.md) (phase 20) |
 | **Status** | open: spike answered on desk 2026-12-27: no-go for the cumulative table; small go to cache lane samples, measured in [ISS-238](ISS-238-perf-lane-sample-cache-and-obstacle-pass.md). See "Spike answers, 2026-12-27" in the desk note |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N8 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §5 N8 |
 
 ## Summary
 
@@ -22,7 +22,7 @@ N8 decided 2026-12-11: research spike first, measured against the lane index of 
 
 ## Research (2026-12-23)
 
-Desk research note: [iss162-178-sim-data-structures-2026-12-23](../research/iss162-178-sim-data-structures-2026-12-23.md).
+Desk research note: [iss162-178-sim-data-structures-2026-12-23](../../../dev/research/iss162-178-sim-data-structures-2026-12-23.md).
 
 - Answered: `point_at` is closed form on one line or arc; `s` is already arc length; no cumulative table exists (section 4.1).
 - Stale premises: `blocked_by_obstacle` is spawn-only (`spawn.rs:26`); `gaps.rs:38` is a binary search now (section 4.2).

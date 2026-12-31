@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Issue** | ISS-069 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (structure; no player-visible effect) |
-| **Milestone** | [M-0046](../../src/roadmap/phase-4/M-0046.md) World Loader in `opts-bevy` |
-| **Status** | done: the loader's home is `opts-world-load` ([decision 0062](../../decisions/0062-editor-s1-start-and-loader-home.md), recorded on M-0046 and the Phase 4 checklist); `opts-gui` removed from `opts-bevy` in `051ee6e0`. |
+| **Milestone** | [M-0046](../../../src/roadmap/phase-4/M-0046.md) World Loader in `opts-bevy` |
+| **Status** | done: the loader's home is `opts-world-load` ([decision 0062](../../../decisions/0062-editor-s1-start-and-loader-home.md), recorded on M-0046 and the Phase 4 checklist); `opts-gui` removed from `opts-bevy` in `051ee6e0`. |
 
 ## Problem
 
@@ -44,6 +44,6 @@ crate. `opts-bevy` still does not own the loader, and it still depends on `opts-
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss069-2026-12-24.md).
+[Research note](../../../dev/research/iss069-2026-12-24.md).
 
 Item 1 is decided (`opts-world-load`), and item 2 looks done: commit `051ee6e0` removed `opts-gui` from `opts-bevy`, which the decision record and the Phase 4 checklist do not yet say.

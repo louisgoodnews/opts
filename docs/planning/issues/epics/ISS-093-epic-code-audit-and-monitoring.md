@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-093 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-093 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (structure gate, coding rules) |
-| **Milestone** | none; epic (follows [ISS-083](ISS-083-audit-against-coding-rules.md) and [M-0151](../../src/roadmap/phase-15/M-0151.md)) |
+| **Milestone** | none; epic (follows [ISS-083](../tasks/ISS-083-audit-against-coding-rules.md) and [M-0151](../../../src/roadmap/phase-15/M-0151.md)) |
 | **Status** | done: closed as won't do (owner decision 2026-11-27, `7bc7e5c4`). The per-crate budget monitoring is dropped with the per-crate budget (ISS-034 superseded). The file and function overruns cleared earlier stay cleared. |
 
 ## Problem
@@ -14,7 +14,7 @@ Three things were open at the same time when this was filed, and each had its ow
 1. The structure gate reports 4 files and 6 functions over their size limits (150 lines per file, 80 per
    function). The ratchet files `docs/dev/structure-known.txt` and `function-known.txt` are empty, so
    these are new failures, not grandfathered ones.
-2. The coding-rules audit of 2026-11-26 ([coding-rules-2026-11-26](../audits/coding-rules-2026-11-26.md))
+2. The coding-rules audit of 2026-11-26 ([coding-rules-2026-11-26](../../../dev/audits/coding-rules-2026-11-26.md))
    found 30 failing rules and proposed a fix order (its section 9). Steps 2 to 5 are open.
 3. The nine over-budget crates ([ISS-084](ISS-084-epic-split-opts-game-state.md) to
    [ISS-092](ISS-092-epic-split-opts-spatial-zones.md)) are being split. Other crates are at or near
@@ -77,7 +77,7 @@ the tests in the owner's gate. One issue per crate if a crate has more than one 
 ### 3. Owner decisions (audit section 7, before any code)
 
 The audit lists 16 rules that look wrong or out of date. The ones that need an owner decision before code:
-the 25 crates that depend on Bevy against rule 5 (see [ISS-063](ISS-063-bevy-dependency-rule.md));
+the 25 crates that depend on Bevy against rule 5 (see [ISS-063](../tasks/ISS-063-bevy-dependency-rule.md));
 the 26 crates with no tests (rule 11); the 67 missing crate pages (rule 12); the `unwrap` scope (rule 7);
 the public `Arguments`/`Returns` docs (rule 8); the commit format (rule 13). These are decided by the owner
 and written as rule edits in their own changes.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Ticket** | [ISS-222](../issues/ISS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md) |
+| **Ticket** | [ISS-222](../../planning/issues/tasks/ISS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md) |
 | **Branch** | `agent/iss222` (from `origin/master` `2ca2dacb`, merged with `origin/master` `1422c373`) |
 | **Status** | done for the object slice; the vehicle and person host surface is open (see below) |
 | **Strategy** | [219-strategy.md](opts-scripting/219-strategy.md), section 5, item T3; acceptance A2 and A3 |

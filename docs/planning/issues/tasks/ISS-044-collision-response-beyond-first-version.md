@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-044. Research item RG-03 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
+| **Issue** | ISS-044. Research item RG-03 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
-| **Milestone** | [M-0171](../../src/roadmap/phase-18/M-0171.md) Collision Response: Passengers, Police and Ambulance (proposed 2026-11-22) |
+| **Milestone** | [M-0171](../../../src/roadmap/phase-18/M-0171.md) Collision Response: Passengers, Police and Ambulance (proposed 2026-11-22) |
 | **Status** | done (in working tree 2026-12-29, pending commit): chain-push tests (`chain.rs`), `CollisionEvent` + `coll_energy` (`event.rs`), and `docs/src/simulation/collisions.md` "Not yet" list updated per decision 0078. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
@@ -12,7 +12,7 @@
 
 OPTS has a first version of collision response, and the collisions page lists what is still open.
 
-- The first version covers static objects, AI vehicles and ground steps ([collisions](../../src/simulation/collisions.md)).
+- The first version covers static objects, AI vehicles and ground steps ([collisions](../../../src/simulation/collisions.md)).
 - The page's own "Not yet" list names pedestrians and `[crashmode_pole]` (line 35).
 - Item 4 of the page notes that `player_collisions` pushes the head of a bus or trailer only (line 28). The push is not spread along the chain.
 - OMSI 2 lists accident handling as community guidance. LOTUS says its collision physics are not yet implemented. The report uses both as context, not as a spec.
@@ -21,7 +21,7 @@ The trailer seam test (ISS-011) is a separate question about the joint. It is no
 
 ## Scope limit
 
-Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Any response model must be specified from OPTS's own measurements and public documentation. Do not use OMSI or LOTUS internals, and do not copy their script or accident text.
+Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). Any response model must be specified from OPTS's own measurements and public documentation. Do not use OMSI or LOTUS internals, and do not copy their script or accident text.
 
 ## Work
 
@@ -37,7 +37,7 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Any respo
 
 ## Research (2026-12-23)
 
-Research note: [collisions, emergency vehicles and passenger thresholds (ISS-044, ISS-054)](../research/iss044-054-collisions-emergency-2026-12-23.md).
+Research note: [collisions, emergency vehicles and passenger thresholds (ISS-044, ISS-054)](../../../dev/research/iss044-054-collisions-emergency-2026-12-23.md).
 
 - Answered: the chain push is built (`push_part`, `crates/opts-world-load/src/collision/player/chain.rs:12`) and the AI already brakes for the player's boxes as phantom agents (`crates/opts-traffic/src/obstacles.rs:84`); the page's "Not yet" and item 4 are stale (section 4).
 - Answered: each "Not yet" entry has a proposed scope. In scope: contact events and `coll_energy` (first step), a test for the chain push, and protected collision meshes (count first). Out of scope: sound, pedestrians, `[crashmode_pole]`, per-wheel blocking, trees as ghosts (section 4).

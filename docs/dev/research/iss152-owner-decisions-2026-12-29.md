@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue | [ISS-152](../issues/ISS-152-epic-align-opts-to-template-project.md), [ISS-192](../issues/ISS-192-opts-cli-command-groups.md) |
+| Issue | [ISS-152](../../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md), [ISS-192](../../planning/issues/stories/ISS-192-opts-cli-command-groups.md) |
 | Date | 2026-12-29 |
 | Base commit | `1d5821c5b` + working-tree Story C/D/L changes |
 | Scope | Research & recommendations aligned with `CLAUDE.md`, decisions `0058` / `0059`, and layer boundaries |

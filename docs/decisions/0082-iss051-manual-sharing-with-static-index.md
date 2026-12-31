@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-051](../dev/issues/ISS-051-community-content-sharing.md); [Phase 6](../src/roadmap/phase-6/README.md) (modding ecosystem), its M-0031 (modding architecture and packaging)
+- **Scope:** [ISS-051](../planning/issues/tasks/ISS-051-community-content-sharing.md); [Phase 6](../src/roadmap/phase-6/README.md) (modding ecosystem), its M-0031 (modding architecture and packaging)
 
 ## Context
 The vision says modders publish vehicles, maps and scenarios ([vision](../src/vision.md)). Phase 6 is planned, not started. The research compared four first-version options on cost, account, licence, moderation, integrity and offline use. No Steam Workshop for OMSI 2 was confirmed (medium-low confidence). A hosted channel adds an external service, which the ticket says needs its own owner decision.

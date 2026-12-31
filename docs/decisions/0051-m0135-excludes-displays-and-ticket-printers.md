@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-03 |
 | **Decided by** | the owner, on 2026-11-22 (ISS-052) and 2026-11-25 (M-0135 scope), recorded by the coordinating session on a read-only research report (agent `a2d8f194`) |
-| **Scope** | [M-0135](../src/roadmap/phase-14/M-0135.md), [ISS-052](../dev/issues/ISS-052-vehicle-component-swaps.md), [M-0169](../src/roadmap/phase-18/M-0169.md) |
+| **Scope** | [M-0135](../src/roadmap/phase-14/M-0135.md), [ISS-052](../planning/issues/tasks/ISS-052-vehicle-component-swaps.md), [M-0169](../src/roadmap/phase-18/M-0169.md) |
 
 ## Context
 

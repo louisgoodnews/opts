@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | done: report [203-export-and-validation.md](../research/blender-toolkit/203-export-and-validation.md); combined in the ISS-206 strategy. |
+| **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | done: report [203-export-and-validation.md](../../../dev/research/blender-toolkit/203-export-and-validation.md); combined in the ISS-206 strategy. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 
@@ -20,7 +20,7 @@ Find how a Blender scene becomes an OPTS asset: export paths (`.o3d` writer or a
 
 ## Research (2026-12-25)
 
-Report: [R-203](../research/blender-toolkit/203-export-and-validation.md).
+Report: [R-203](../../../dev/research/blender-toolkit/203-export-and-validation.md).
 
 ## Clean-room note
 

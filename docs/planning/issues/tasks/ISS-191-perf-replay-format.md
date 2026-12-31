@@ -3,14 +3,14 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0184](../../src/roadmap/phase-20/M-0184.md) (phase 20) |
-| **Status** | in progress: owner wants a replay format (2026-12-13, ADR 0070 question 5); [ADR 0071](../../decisions/0071-replay-format.md) drafted in `63b3a65b` (option C, input log with keyframes), status proposed, not accepted. The owner or reviewer must accept it before any feature claims replay support. |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §8; [determinism-replays.md](../../src/architecture/determinism-replays.md) §8 |
-| **Depends on** | [ADR 0070](../../decisions/0070-determinism-rules.md) (accepted 2026-12-13, option A) |
+| **Milestone** | [M-0184](../../../src/roadmap/phase-20/M-0184.md) (phase 20) |
+| **Status** | in progress: owner wants a replay format (2026-12-13, ADR 0070 question 5); [ADR 0071](../../../decisions/0071-replay-format.md) drafted in `63b3a65b` (option C, input log with keyframes), status proposed, not accepted. The owner or reviewer must accept it before any feature claims replay support. |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §8; [determinism-replays.md](../../../src/architecture/determinism-replays.md) §8 |
+| **Depends on** | [ADR 0070](../../../decisions/0070-determinism-rules.md) (accepted 2026-12-13, option A) |
 
 ## Summary
 
-[determinism-replays.md](../../src/architecture/determinism-replays.md) §8 says the format is not decided. The rules make a replay possible only if the inputs and the seed are recorded. A format that stores state instead has to be checked against the bit-equality test in §6. Until a format exists, no feature may claim replay support.
+[determinism-replays.md](../../../src/architecture/determinism-replays.md) §8 says the format is not decided. The rules make a replay possible only if the inputs and the seed are recorded. A format that stores state instead has to be checked against the bit-equality test in §6. Until a format exists, no feature may claim replay support.
 
 ## Owner decision (2026-12-13)
 
@@ -32,4 +32,4 @@ Replay format wanted now. It needs its own decision record and a check against �
 
 ## Research (2026-12-24)
 
-Desk research note: [replay format check against ADR 0071 and the code](../research/iss191-2026-12-24.md). The traffic step has one random draw, and the vehicle step has no bit-equality test; the decision stays with the owner or reviewer.
+Desk research note: [replay format check against ADR 0071 and the code](../../../dev/research/iss191-2026-12-24.md). The traffic step has one random draw, and the vehicle step has no bit-equality test; the decision stays with the owner or reviewer.

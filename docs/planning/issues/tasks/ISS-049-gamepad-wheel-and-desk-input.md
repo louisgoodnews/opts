@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-049. Research item RG-08 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
+| **Issue** | ISS-049. Research item RG-08 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
-| **Milestone** | [M-0035](../../src/roadmap/phase-7/M-0035.md) for gamepad and wheel (owner decision 2026-11-22; [M-0142](../../src/roadmap/phase-7/M-0142.md) status line now agrees); [M-0168](../../src/roadmap/phase-18/M-0168.md) Driver's Desk Hardware Interface (proposed 2026-11-22) for the desk |
+| **Milestone** | [M-0035](../../../src/roadmap/phase-7/M-0035.md) for gamepad and wheel (owner decision 2026-11-22; [M-0142](../../../src/roadmap/phase-7/M-0142.md) status line now agrees); [M-0168](../../../src/roadmap/phase-18/M-0168.md) Driver's Desk Hardware Interface (proposed 2026-11-22) for the desk |
 | **Status** | done (in working tree 2026-12-29, pending commit): M-0142 and M-0035 agree, analogue axes (`throttle`, `brake`, `steering`) added to `M-0035` per decision 0081, and desk interface has proposed milestone `M-0168`. Hardware wheel test and `hidapi` licence review remain follow-ups. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
@@ -14,14 +14,14 @@ OMSI 2 lists steering-wheel and joystick axis settings, with a wheel setup guide
 
 OPTS state:
 
-- Keyboard rebinding has a first slice. The registry has 26 built-in actions, and the key list is in `crates/opts-game/src/vehicle_keys.rs` and the help modules ([M-0142](../../src/roadmap/phase-7/M-0142.md)).
-- M-0142's status line says gamepad and wheel rebinding is still open. Its "Out of scope" section says the gamepad and steering wheel mapping needs [M-0035](../../src/roadmap/phase-7/M-0035.md)'s device work. These two statements disagree and need one answer.
+- Keyboard rebinding has a first slice. The registry has 26 built-in actions, and the key list is in `crates/opts-game/src/vehicle_keys.rs` and the help modules ([M-0142](../../../src/roadmap/phase-7/M-0142.md)).
+- M-0142's status line says gamepad and wheel rebinding is still open. Its "Out of scope" section says the gamepad and steering wheel mapping needs [M-0035](../../../src/roadmap/phase-7/M-0035.md)'s device work. These two statements disagree and need one answer.
 - The analogue axes for throttle and steering are not rebindable. M-0142 names them as M-0035's.
-- There is no device plugin interface for a driver's desk. The control protocol ([ADR-0006](../../src/adr/0006-control-protocol.md)) is for tooling and is not a device interface.
+- There is no device plugin interface for a driver's desk. The control protocol ([ADR-0006](../../../src/adr/0006-control-protocol.md)) is for tooling and is not a device interface.
 
 ## Scope limit
 
-Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Device support is specified from the public documentation of the input APIs and from OPTS's own tests. No OMSI or LOTUS input code or configuration files are used.
+Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). Device support is specified from the public documentation of the input APIs and from OPTS's own tests. No OMSI or LOTUS input code or configuration files are used.
 
 ## Work
 
@@ -36,7 +36,7 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). Device su
 
 ## Research (2026-12-23)
 
-Desk research note: [gamepad, wheel, desk and force feedback](../research/iss045-049-input-devices-2026-12-23.md).
+Desk research note: [gamepad, wheel, desk and force feedback](../../../dev/research/iss045-049-input-devices-2026-12-23.md).
 
 - Answered: gamepads come from gilrs 0.11.2 through bevy_gilrs 0.20.0. The candidate licences pass `deny.toml`. Rumble is two motors on Linux and Windows only (§3, §6).
 - Answered: analogue pad axes for throttle, brake and steering already exist (`gamepad_input`). The "not rebindable" statement is stale (§5).

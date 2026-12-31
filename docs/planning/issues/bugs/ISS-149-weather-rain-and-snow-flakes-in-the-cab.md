@@ -159,4 +159,4 @@ and is not drawn with the rain material, no new material is needed, and a decisi
 
 ## Research (2026-12-24)
 
-Desk note: [../research/iss149-2026-12-24.md](../research/iss149-2026-12-24.md). Confirms that the cab particle layer has no view scope and that snow has its own dot material. The cab capture and the snow-streak clip stay open.
+Desk note: [../research/iss149-2026-12-24.md](../../../dev/research/iss149-2026-12-24.md). Confirms that the cab particle layer has no view scope and that snow has its own dot material. The cab capture and the snow-streak clip stay open.

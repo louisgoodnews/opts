@@ -38,5 +38,5 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-- Review note: [review-113-2026-12-24.md](../research/review-113-2026-12-24.md)
+- Review note: [review-113-2026-12-24.md](../../../dev/research/review-113-2026-12-24.md)
 - Verdict: needs fixes first (the feedback rule in `[feedback]` is stricter than the spec says; see the note).

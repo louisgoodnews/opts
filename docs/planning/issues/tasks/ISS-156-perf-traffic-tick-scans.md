@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P0 |
-| **Milestone** | [M-0185](../../src/roadmap/phase-20/M-0185.md) (phase 20) |
+| **Milestone** | [M-0185](../../../src/roadmap/phase-20/M-0185.md) (phase 20) |
 | **Status** | done: closed 2026-12-13 with M-0185 at `5cddc00a` (slices `6fd93131`, `c24257e6`, `f3fbb22c`, `816c4779`); about 9x lower p50 in the steady-state bench |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 2; §3.3 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 2; §3.3 |
 
 ## Summary
 

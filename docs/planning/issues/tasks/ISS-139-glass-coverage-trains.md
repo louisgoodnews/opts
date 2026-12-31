@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-139 (Epic 3 of [M-0176](../../src/roadmap/phase-12/M-0176.md)) |
+| **Issue** | ISS-139 (Epic 3 of [M-0176](../../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
-| **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
+| **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
 | **Status** | done: train paths receive the glass store (`504cff2f`), run-time exclusion pinned by tests (`deb4c66f`); the train visual check is ISS-142 |
 
 ## Goal
@@ -22,6 +22,6 @@ Trains load through `rail/ai/train.rs` and `scheduled/spawn/train.rs` with `None
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss139-2026-12-24.md)
+[Research note](../../../dev/research/iss139-2026-12-24.md)
 
 Both train paths receive the glass store and the run-time exclusion rule is pinned by five unit tests; which train parts are actually edited, and the train visual check (ISS-142), are not verified.

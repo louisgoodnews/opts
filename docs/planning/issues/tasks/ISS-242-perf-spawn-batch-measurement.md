@@ -3,7 +3,7 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
+| **Milestone** | [M-0189](../../../src/roadmap/phase-20/M-0189.md) (phase 20) |
 | **Status** | open: not Ready. Micro bench first; the Spandau profile run needs the owner's machine |
 | **Area** | performance, tile spawn |
 

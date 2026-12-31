@@ -1,6 +1,6 @@
 # ISS-094 test move plan
 
-Status: planning only. No file has been moved. Owner decisions: [ISS-094](../issues/ISS-094-move-in-source-tests-to-tests-dirs.md)
+Status: planning only. No file has been moved. Owner decisions: [ISS-094](../../planning/issues/tasks/ISS-094-move-in-source-tests-to-tests-dirs.md)
 (2026-12-21). Measured at commit `23ee0091` (base of `agent/iss094-plan`).
 
 ## 1. Inventory

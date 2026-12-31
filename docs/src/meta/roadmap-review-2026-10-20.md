@@ -1,6 +1,6 @@
 # Roadmap Review — 2026-10-20
 
-*Dry run of [P-1010](../../dev/prompts/process/P-1010-roadmap-review.md) for [M-0119](../roadmap/phase-11/M-0119.md). Evidence window: 188 merge commits since 2026-09-20 (187 of them since 2026-10-12), the 80 most recent read one by one (`git log --merges --since=2026-10-12`); milestone status lines of phases 4, 5, 9, 10, 11 and 12 (`grep -m1 '\*\*Status\*\*' docs/src/roadmap/phase-*/M-*.md`); [BOARD](../../dev/BOARD.md); [structure refactoring report](structure-refactoring-2026-10-19.md). Nothing in the roadmap was changed by this review; every item below is a proposal for the project lead.*
+*Dry run of [P-1010](../../dev/prompts/process/P-1010-roadmap-review.md) for [M-0119](../roadmap/phase-11/M-0119.md). Evidence window: 188 merge commits since 2026-09-20 (187 of them since 2026-10-12), the 80 most recent read one by one (`git log --merges --since=2026-10-12`); milestone status lines of phases 4, 5, 9, 10, 11 and 12 (`grep -m1 '\*\*Status\*\*' docs/src/roadmap/phase-*/M-*.md`); [BOARD](../../planning/BOARD.md); [structure refactoring report](structure-refactoring-2026-10-19.md). Nothing in the roadmap was changed by this review; every item below is a proposal for the project lead.*
 
 ## Stale Items
 

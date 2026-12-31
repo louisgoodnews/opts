@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Issue(s) | [ISS-076](../issues/ISS-076-pedestrians-crossings-holidays-lod.md); milestone [M-0050](../../src/roadmap/phase-4/M-0050.md); related [M-0049](../../src/roadmap/phase-4/M-0049.md), [M-0113](../../src/roadmap/phase-11/M-0113.md); design [Pedestrians](../../src/simulation/pedestrians.md); decision [0015](../../decisions/0015-holidays-deferred-in-day-rule.md) |
+| Issue(s) | [ISS-076](../../planning/issues/tasks/ISS-076-pedestrians-crossings-holidays-lod.md); milestone [M-0050](../../src/roadmap/phase-4/M-0050.md); related [M-0049](../../src/roadmap/phase-4/M-0049.md), [M-0113](../../src/roadmap/phase-11/M-0113.md); design [Pedestrians](../../src/simulation/pedestrians.md); decision [0015](../../decisions/0015-holidays-deferred-in-day-rule.md) |
 | Date | 2026-12-23 |
 | Base commit | `99709fa0` |
 | Scope | Desk research: repository and public sources. No build, no game run, no OMSI installation. |

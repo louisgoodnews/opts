@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-047](../dev/issues/ISS-047-career-and-progression.md); milestone [M-0167](../src/roadmap/phase-18/M-0167.md); relates to [M-0156](../src/roadmap/phase-16/M-0156.md) (cash desk)
+- **Scope:** [ISS-047](../planning/issues/gaps/ISS-047-career-and-progression.md); milestone [M-0167](../src/roadmap/phase-18/M-0167.md); relates to [M-0156](../src/roadmap/phase-16/M-0156.md) (cash desk)
 
 ## Context
 The vision promises a single-player career with progression ([vision](../src/vision.md)). No milestone planned it until the owner put it in scope on 2026-11-22 (M-0167, proposed, scope confirmation pending). The code has a placeholder `career.rs` in `opts-game`, with no integration test. Two money fields exist; the cash-desk ledger on base is the desk model that M-0156 builds. The memo of 2026-12-27 recommends option B, with the money part on the cash-desk model.

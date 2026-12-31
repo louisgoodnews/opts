@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-085 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-085 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (budget, architecture) |
-| **Milestone** | none; epic (traffic features: [M-0049](../../src/roadmap/phase-4/M-0049.md), [M-0111](../../src/roadmap/phase-11/M-0111.md)) |
-| **Status** | in progress: stages 0 and 1 landed (`40b770c0`, `0d8a0843`); optional stage 2 not started ([research note](../research/iss085-2026-12-24.md)) |
+| **Milestone** | none; epic (traffic features: [M-0049](../../../src/roadmap/phase-4/M-0049.md), [M-0111](../../../src/roadmap/phase-11/M-0111.md)) |
+| **Status** | in progress: stages 0 and 1 landed (`40b770c0`, `0d8a0843`); optional stage 2 not started ([research note](../../../dev/research/iss085-2026-12-24.md)) |
 
 ## Problem
 
@@ -55,7 +55,7 @@ is the base that the other groups depend on, and the feature work of M-0111 adds
 2. Whether stage 2 is wanted now (room for M-0111) or later.
 3. The agent tests (about 1,450 lines inside `src/agent/tests*`): they stay in `src/` in this epic.
    Moving them to `tests/` would lower the count without a split, which is a separate owner decision
-   (see [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), decision D1).
+   (see [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), decision D1).
 
 ## Owner decisions (2026-11-26)
 
@@ -76,7 +76,7 @@ is the base that the other groups depend on, and the feature work of M-0111 adds
 Known file overrun in this crate: `crates/opts-traffic/src/graph/locate.rs` (222 lines, over the
 150-line file limit). It moves with `graph`; its split is tracked in [ISS-093](ISS-093-epic-code-audit-and-monitoring.md).
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 2.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 2.
 
 ## Done when
 
@@ -86,4 +86,4 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 
 ## Research (2026-12-24)
 
-Note: [iss085-2026-12-24.md](../research/iss085-2026-12-24.md). Stages 0 and 1 have landed (Blinker went to the lanes crate, not `opts-vehicle-traits`); stage 2 is not started and the budget it served was dropped on 2026-11-27.
+Note: [iss085-2026-12-24.md](../../../dev/research/iss085-2026-12-24.md). Stages 0 and 1 have landed (Blinker went to the lanes crate, not `opts-vehicle-traits`); stage 2 is not started and the budget it served was dropped on 2026-11-27.

@@ -2,11 +2,11 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-033 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-033 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (architecture, test hygiene) |
-| **Milestone** | [M-0040](../../src/roadmap/phase-5/M-0040.md) Code-quality debt (test support feature-gated 2026-10-11, commit 28249ea8); the structure ratchet is [M-0147](../../src/roadmap/phase-15/README.md) |
+| **Milestone** | [M-0040](../../../src/roadmap/phase-5/M-0040.md) Code-quality debt (test support feature-gated 2026-10-11, commit 28249ea8); the structure ratchet is [M-0147](../../../src/roadmap/phase-15/README.md) |
 | **Audit** | Project audit 2026-11-18, architecture 6 (PRJ-13) |
-| **Status** | done: `testing` module gated behind `test-support` (`471ae479`, `5e324f63`); [decision 0030](../../decisions/0030-opts-gui-test-support-feature.md) records option b. Both dead-code allows were already resolved before. |
+| **Status** | done: `testing` module gated behind `test-support` (`471ae479`, `5e324f63`); [decision 0030](../../../decisions/0030-opts-gui-test-support-feature.md) records option b. Both dead-code allows were already resolved before. |
 
 ## Problem
 

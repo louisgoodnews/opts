@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | [ISS-221](../issues/ISS-221-checker-static-types-with-inference-object-kind-ownership-declared-out.md) (strategy T2, [219-strategy.md](opts-scripting/219-strategy.md) section 5) |
+| **Issue** | [ISS-221](../../planning/issues/tasks/ISS-221-checker-static-types-with-inference-object-kind-ownership-declared-out.md) (strategy T2, [219-strategy.md](opts-scripting/219-strategy.md) section 5) |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
 | **Branch** | `agent/iss221-checker` (from `origin/master` 950a43d7; ISS-220 `f14ab98b` is an ancestor) |
 | **Commits** | `9f3693d9` start bookkeeping; `11d04e13` the checker; plus the bookkeeping commit that marks ISS-221 done and this report |

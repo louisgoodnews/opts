@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Story** | [ISS-225](../../issues/ISS-225-editor-spike-500-line-multi-line-buffer-on-bevy-editabletext-written-v.md) |
+| **Story** | [ISS-225](../../../planning/issues/tasks/ISS-225-editor-spike-500-line-multi-line-buffer-on-bevy-editabletext-written-v.md) |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Inputs** | [218](218-editor.md) (Option A), [219](219-strategy.md) (D5) |
 | **Date** | 2026-12-25 |

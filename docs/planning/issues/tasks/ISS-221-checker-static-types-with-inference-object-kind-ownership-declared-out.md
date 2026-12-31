@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | done: 11d04e13 (checker), in `master` (through 201260ec); strict `int`/`float` follow-up ([0076](../../decisions/0076-integer-float-strict.md)) implemented 2026-12-29 in `opts-script-lang` (`ty.rs`, `ops.rs`, `mod.rs`, fixtures, tests, and `docs/src/scripting/checker.md`). Host surface order: below. |
+| **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
+| **Status** | done: 11d04e13 (checker), in `master` (through 201260ec); strict `int`/`float` follow-up ([0076](../../../decisions/0076-integer-float-strict.md)) implemented 2026-12-29 in `opts-script-lang` (`ty.rs`, `ops.rs`, `mod.rs`, fixtures, tests, and `docs/src/scripting/checker.md`). Host surface order: below. |
 | **Area** | scripting language, runtime, editor |
-| **Strategy item** | T2 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
+| **Strategy item** | T2 in [219-strategy.md](../../../dev/research/opts-scripting/219-strategy.md), section 5 |
 
 ## Summary
 
@@ -27,7 +27,7 @@ The language is OPTS's own. No OMSI script syntax or text is used (ADR-0002).
 
 ## Decisions (2026-12-27, by the agent)
 
-**1. int and float (ISS-246 item 1): strict, option (b).** Decision [0076](../../decisions/0076-integer-float-strict.md). Follow-up, in this ticket:
+**1. int and float (ISS-246 item 1): strict, option (b).** Decision [0076](../../../decisions/0076-integer-float-strict.md). Follow-up, in this ticket:
 - `crates/opts-script-lang/src/check/ops.rs`: remove the int-float widening in `number_result`, the comparison and the division.
 - `crates/opts-script-lang/src/check/ty.rs` (`accepts`): a `float` slot accepts only `float`.
 - Error message suggests the float literal (`write 2.0`).
@@ -49,6 +49,6 @@ Stays placeholder (`Unknown` or no unit) until ISS-223 supplies it; the reposito
 
 No game field was invented.
 
-**3. Allocator (ISS-246 item 3).** Not in this ticket; see ISS-240 and [0075](../../decisions/0075-counting-allocator-via-stats-alloc.md).
+**3. Allocator (ISS-246 item 3).** Not in this ticket; see ISS-240 and [0075](../../../decisions/0075-counting-allocator-via-stats-alloc.md).
 
 **4. Chrono overlays (ISS-246 item 4).** Not in this ticket; see ISS-243.

@@ -5,7 +5,7 @@
 | **Issue** | ISS-095 (owner request, 2026-11-26: investigate the opts-bevy cycle, create issues, fix) |
 | **Severity** | major (architecture; blocks the epics ISS-090 and ISS-092) |
 | **Milestone** | none; owned by ISS-093 (code audit, restructuring and monitoring) |
-| **Status** | in progress: rule recorded (`de19c188`); the spatial-zones cycle is gone and the research note suggests closing as superseded, not yet decided ([research note](../research/iss095-2026-12-24.md)) |
+| **Status** | in progress: rule recorded (`de19c188`); the spatial-zones cycle is gone and the research note suggests closing as superseded, not yet decided ([research note](../../../dev/research/iss095-2026-12-24.md)) |
 
 ## Problem
 
@@ -49,4 +49,4 @@ moved part must not depend on `opts-bevy`.
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss095-2026-12-24.md). The spatial-zones cycle no longer exists: `opts-spatial-zones` reaches Bevy through `opts-bevy-core` (ISS-127), not `opts-bevy`. The note suggests closing ISS-095 as superseded, after a cargo-resolved check.
+[Research note](../../../dev/research/iss095-2026-12-24.md). The spatial-zones cycle no longer exists: `opts-spatial-zones` reaches Bevy through `opts-bevy-core` (ISS-127), not `opts-bevy`. The note suggests closing ISS-095 as superseded, after a cargo-resolved check.

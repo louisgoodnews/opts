@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-027 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-027 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (records) |
-| **Milestone** | [M-0124](../../src/roadmap/phase-12/M-0124.md) Passenger Load Physics |
+| **Milestone** | [M-0124](../../../src/roadmap/phase-12/M-0124.md) Passenger Load Physics |
 | **Status** | in progress: **M-0124 half verified green on `master` (2026-12-30):** all 5 `opts-sim` test binaries (`16/16` tests) pass with the owner thresholds for criteria 2 and 3 (`passenger_load_drive` 2/2, `passenger_mass` 7/7, `passenger_mass_acceleration` 2/2, `passenger_mass_braking` 1/1, `steer_axle_load` 4/4). **Still open:** `M-0101` acceptance criteria 2 and 3 (`GivenTicket` and `GetHumanCountOn*` from placed passengers). |
 
 ## Problem
@@ -22,7 +22,7 @@ The card's status and note (2026-11-22), the phase README row, the board line an
 | Acceleration | direction only | `passenger_mass.rs`: a full bus reaches under 0.92 of the empty speed after 6 s; no 10 s distance, no margin from the mass ratio (criterion 2) |
 | Braking | direction only | `passenger_mass.rs`: a full bus stops further than an empty one from 50 km/h; no margin, no mass-ratio bound (criterion 3) |
 
-Closure needs the two missing checks with their documented margins, green on master. Criterion 4's rear-axle clause stays with [M-0073](../../src/roadmap/phase-10/M-0073.md), as recorded on 2026-11-16. The tests were not run on 2026-11-22; the claims above come from reading them.
+Closure needs the two missing checks with their documented margins, green on master. Criterion 4's rear-axle clause stays with [M-0073](../../../src/roadmap/phase-10/M-0073.md), as recorded on 2026-11-16. The tests were not run on 2026-11-22; the claims above come from reading them.
 
 ## Done when
 
@@ -46,4 +46,4 @@ Still open for closure: the M-0124 acceleration check (10 s distance, margin fro
 
 ## Research (2026-12-24)
 
-See the [research note](../research/iss027-2026-12-24.md). Master has the owner thresholds for criteria 2 and 3 and the card records them; the board line and this file still show the older open state, and the tests were not run here.
+See the [research note](../../../dev/research/iss027-2026-12-24.md). Master has the owner thresholds for criteria 2 and 3 and the card records them; the board line and this file still show the older open state, and the tests were not run here.

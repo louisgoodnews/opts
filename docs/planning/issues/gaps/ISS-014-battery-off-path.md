@@ -2,11 +2,11 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-014 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-014 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (correctness) |
-| **Milestone** | [M-0160](../../src/roadmap/phase-17/M-0160.md) Battery-off path test and cockpit script check |
-| **Feature audit** | FEAT-08 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
-| **Status** | done: rig test `9e29cfb9` (verified `1/1` passing on `master` 2026-12-30); [decision 0073](../../decisions/0073-iss014-assume-missing-endif.md) assumes the missing `{endif}`, pinned by `script_vm::unclosed_if` (`4821afee`). The game files are not edited; `M-0160` and `BOARD.md` closed 2026-12-30. |
+| **Milestone** | [M-0160](../../../src/roadmap/phase-17/M-0160.md) Battery-off path test and cockpit script check |
+| **Feature audit** | FEAT-08 in [feature-audit-2026-11-18](../../../audit/feature-audit-2026-11-18.md) |
+| **Status** | done: rig test `9e29cfb9` (verified `1/1` passing on `master` 2026-12-30); [decision 0073](../../../decisions/0073-iss014-assume-missing-endif.md) assumes the missing `{endif}`, pinned by `script_vm::unclosed_if` (`4821afee`). The game files are not edited; `M-0160` and `BOARD.md` closed 2026-12-30. |
 
 ## Problem
 

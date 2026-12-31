@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-163](../issues/ISS-163-perf-zero-copy-omsi-read.md), [ISS-164](../issues/ISS-164-perf-content-addressed-derived-data.md), [ISS-168](../issues/ISS-168-perf-n4-derived-store.md), [ISS-169](../issues/ISS-169-perf-n5-index-sidecar.md), [ISS-175](../issues/ISS-175-perf-c2-opts-omsi-view.md) |
+| **Issue(s)** | [ISS-163](../../planning/issues/tasks/ISS-163-perf-zero-copy-omsi-read.md), [ISS-164](../../planning/issues/tasks/ISS-164-perf-content-addressed-derived-data.md), [ISS-168](../../planning/issues/tasks/ISS-168-perf-n4-derived-store.md), [ISS-169](../../planning/issues/tasks/ISS-169-perf-n5-index-sidecar.md), [ISS-175](../../planning/issues/tasks/ISS-175-perf-c2-opts-omsi-view.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
 | **Scope** | Desk research: repository and public sources. No build, no game run, no OMSI installation. |
@@ -269,6 +269,6 @@ Desk-only answer. Nothing was built or timed in this spike.
 
 - **Question (ISS-169):** can an offset index give zero-parse record views of OMSI text files with at least 2× speed-up for used records, and is the index build cheaper than what it saves on the first load?
 - **Answer:** no-go for the offset sidecar as specified. Section 7 holds: records are not seekable (record length depends on count fields and on `[version]`, and some records bind to earlier ones), and a loaded tile uses every object (`tile_build/steps/objects.rs:15-40`). For loaded tiles there is no unused record to skip, so the 2× falsifier cannot be met by construction. The sidecar could only help tiles that the streamer never parses, and it does not parse those.
-- **Open, measurement:** whether the per-line allocations of the tile scanner (`crates/opts-omsi-map/src/formats/map/tile/scan.rs:70`, `scan_tile_blocks`) dominate the parse. Procedure: section 8, ISS-169 row. Allocation counting needs an allocator policy first. Carried by [ISS-241](../issues/ISS-241-perf-tile-scan-allocation-count.md), blocked by [ISS-240](../issues/ISS-240-owner-decision-unsafe-counting-allocator.md).
-- **Open, owner:** whether Chrono-overlay tiles should reuse the prefetched base parse instead of reading it again (`job/lookup/tiles.rs:74-84`). Carried by [ISS-243](../issues/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md). It bears on the read cost, not on the sidecar answer.
+- **Open, measurement:** whether the per-line allocations of the tile scanner (`crates/opts-omsi-map/src/formats/map/tile/scan.rs:70`, `scan_tile_blocks`) dominate the parse. Procedure: section 8, ISS-169 row. Allocation counting needs an allocator policy first. Carried by [ISS-241](../../planning/issues/tasks/ISS-241-perf-tile-scan-allocation-count.md), blocked by [ISS-240](../../planning/issues/tasks/ISS-240-owner-decision-unsafe-counting-allocator.md).
+- **Open, owner:** whether Chrono-overlay tiles should reuse the prefetched base parse instead of reading it again (`job/lookup/tiles.rs:74-84`). Carried by [ISS-243](../../planning/issues/tasks/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md). It bears on the read cost, not on the sidecar answer.
 - **Decision status:** the sidecar is closed as no-go. The scanner allocation count is still required before any tile-scanner change; it is not required for the sidecar answer.

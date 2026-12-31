@@ -35,7 +35,7 @@ File times, used only as evidence of order: `Readme_Liesmich_*` dated 13 Jul; `O
 | File | Statement | Note |
 | :--- | :--- | :--- |
 | `docs/knowledge/reports/01-installation-inventory.md` lines 370 to 372, 450 | The three figures, and Q-I01 | The source of the conflict |
-| `docs/dev/issues/ISS-106-omsi-version-conflict.md` | The same three figures, and `coordinates.md` | The issue |
+| `docs/planning/issues/tasks/ISS-106-omsi-version-conflict.md` | The same three figures, and `coordinates.md` | The issue |
 | `docs/src/architecture/coordinates.md` lines 24, 118; `docs/src/formats/binary/x.md` line 268, 294; `docs/src/formats/binary/o3d.md` lines 286, 320; `docs/src/roadmap/phase-1/M-0002.md` line 56 | "OMSI 2.3.004", the in-engine mutation runs of 2026-10-05 | Test runs by the project; they agree with the log header |
 | `docs/src/formats/text/timetable.md` line 27; `docs/knowledge/glossary/omsi-files.md` line 765 | `Created with Omsi Version 2.3.004` | The banner the engine writes into timetable files; a second engine-written string with the same value |
 | `docs/src/simulation/rail-vehicles.md` line 101 | "user-driven trains only work reliably in OMSI 2.2.032 (2.3+ despawns them unpredictably)" | Behaviour claimed for a different build. Open, see below |

@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0196](../../src/roadmap/phase-20/M-0196.md) (phase 20) |
+| **Milestone** | [M-0196](../../../src/roadmap/phase-20/M-0196.md) (phase 20) |
 | **Status** | open: approved 2026-12-11 with the traffic tick work; `crates/opts-spatial-lanes` does not exist (M-0196 not started) |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C1 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §6 C1 |
 
 ## Summary
 
@@ -23,4 +23,4 @@ C1 decided 2026-12-11: create `opts-spatial-lanes`, together with the traffic ti
 
 ## Research (2026-12-24)
 
-[Desk research note](../research/iss174-2026-12-24.md): the leader scan the issue names has already changed, and the remaining cost is the per-step arc samples and the obstacle-by-lane pass. Measure before creating the crate; ADR 0065 is not written.
+[Desk research note](../../../dev/research/iss174-2026-12-24.md): the leader scan the issue names has already changed, and the remaining cost is the per-step arc samples and the obstacle-by-lane pass. Measure before creating the crate; ADR 0065 is not written.

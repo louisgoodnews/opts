@@ -38,5 +38,5 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-- Review note: [review-114-2026-12-24.md](../research/review-114-2026-12-24.md)
+- Review note: [review-114-2026-12-24.md](../../../dev/research/review-114-2026-12-24.md)
 - Verdict: needs fixes first (the spec says bare keywords are read as flags; the reader keeps them as empty values; see the note).

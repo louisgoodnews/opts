@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue(s) | [ISS-162](../issues/ISS-162-perf-allocation-per-step.md), [ISS-167](../issues/ISS-167-perf-n3-script-tape.md), [ISS-172](../issues/ISS-172-perf-n8-arc-length-tables.md), [ISS-173](../issues/ISS-173-perf-n9-class-collision-grids.md), [ISS-178](../issues/ISS-178-perf-c5-opts-simd-math.md) |
+| Issue(s) | [ISS-162](../../planning/issues/tasks/ISS-162-perf-allocation-per-step.md), [ISS-167](../../planning/issues/tasks/ISS-167-perf-n3-script-tape.md), [ISS-172](../../planning/issues/tasks/ISS-172-perf-n8-arc-length-tables.md), [ISS-173](../../planning/issues/tasks/ISS-173-perf-n9-class-collision-grids.md), [ISS-178](../../planning/issues/tasks/ISS-178-perf-c5-opts-simd-math.md) |
 | Milestones | M-0191, M-0194, M-0195, M-0196, M-0200 (phase 20) |
 | Date | 2026-12-23 |
 | Base commit | `99709fa0` |
@@ -345,14 +345,14 @@ Desk-only answers. Nothing was built or timed in this spike (no cargo, no bench)
 ### ISS-167: script tape
 
 - **Answer:** no-go for the tape as specified. The VM resolves variables, constants, curves and system values at compile time (3.1), so a tape would remove no name lookups. The remaining run-time work is `Call`, `External`, `Event`, string ops (3.2) and the host-side `writes()` scan (3.3).
-- **New finding (not in the audit):** `writes()` runs per AI vehicle, per name, per frame, and each call is O(program size). It is the one name-based cost on a per-frame path. Follow-up: [ISS-236](../issues/ISS-236-perf-ai-traffic-writes-per-frame.md).
-- **Still open (measurement):** dispatch share of run time. The tape is re-opened only if dispatch dominates. Carried by [ISS-237](../issues/ISS-237-perf-script-vm-dispatch-bench.md).
+- **New finding (not in the audit):** `writes()` runs per AI vehicle, per name, per frame, and each call is O(program size). It is the one name-based cost on a per-frame path. Follow-up: [ISS-236](../../planning/issues/tasks/ISS-236-perf-ai-traffic-writes-per-frame.md).
+- **Still open (measurement):** dispatch share of run time. The tape is re-opened only if dispatch dominates. Carried by [ISS-237](../../planning/issues/tasks/ISS-237-perf-script-vm-dispatch-bench.md).
 - **Decision status:** recommendation accepted as the desk answer; the tape stays closed unless ISS-237 shows dispatch dominates.
 
 ### ISS-172: arc-length tables
 
 - **Answer:** no-go for the cumulative arc-length and 1 m sample tables as specified. `point_at(s)` is closed form (4.1), so the table would replace 2 or 3 trig calls. The 1e-9 m criterion cannot hold for a 1 m table on curved lanes (4.4): chord error is about h²/(8R), which is 2.5 cm at R = 5 m.
-- **Go (small):** cache the per-lane `arc_samples` list, which is rebuilt every step when an obstacle exists (4.3, item 1). Carried by [ISS-238](../issues/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md), together with the obstacle-pass split.
+- **Go (small):** cache the per-lane `arc_samples` list, which is rebuilt every step when an obstacle exists (4.3, item 1). Carried by [ISS-238](../../planning/issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md), together with the obstacle-pass split.
 - **Still open:** the obstacle-pass split and memory per lane on the three maps. The maps are not in this session; the owner runs the loader.
 - **Decision status:** no-go on the table; the cache is a go only after the ISS-238 measurement.
 
@@ -361,5 +361,5 @@ Desk-only answers. Nothing was built or timed in this spike (no cargo, no bench)
 - **Answer, traffic half:** no consumer. No traffic box grid exists (5.1), so the per-class traffic grid has nothing to replace. Closed as no-go for that half.
 - **Answer, static half:** the current layout (`HashMap<(i32, i32), Vec<(K, Obb)>>`) is used only by static, tile-keyed boxes and the ground plates (5.1). A CSR grid is a go only if it is at least 1.5× faster per query at 10k boxes, with identical results (5.4). Not measured.
 - **Fact found while reading:** `remove` is O(all entries) on every tile unload (`grid.rs:50-55`). A tile-local CSR drops its arrays on unload, which would remove that cost too. Counted in the same bench.
-- **Still open (measurement):** query speed-up and rebuild cost. Carried by [ISS-239](../issues/ISS-239-perf-collision-grid-csr-bench.md).
+- **Still open (measurement):** query speed-up and rebuild cost. Carried by [ISS-239](../../planning/issues/tasks/ISS-239-perf-collision-grid-csr-bench.md).
 - **Decision status:** traffic half closed as no-go; static CSR waits for the ISS-239 bench.

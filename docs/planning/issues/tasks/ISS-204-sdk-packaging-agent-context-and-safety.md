@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | done: report [204-sdk-packaging-and-safety.md](../research/blender-toolkit/204-sdk-packaging-and-safety.md); combined in the ISS-206 strategy. |
+| **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | done: report [204-sdk-packaging-and-safety.md](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md); combined in the ISS-206 strategy. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 
@@ -20,7 +20,7 @@ Decide how the SDK is packaged for an agent: the documentation bundle, the tool 
 
 ## Research (2026-12-25)
 
-Report: [R-204](../research/blender-toolkit/204-sdk-packaging-and-safety.md).
+Report: [R-204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md).
 
 ## Clean-room note
 

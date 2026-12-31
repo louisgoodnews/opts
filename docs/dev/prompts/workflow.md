@@ -15,7 +15,7 @@
 │    └─→ Critiques the plan; approves, revises, or rejects    │
 ├─────────────────────────────────────────────────────────────┤
 │  P-004  Board Update             (run after plan approval)  │
-│    └─→ Populates dev/BOARD.md with active work items        │
+│    └─→ Populates planning/BOARD.md with active work items   │
 ├─────────────────────────────────────────────────────────────┤
 │  P-005  Implementation           (run to execute the plan)  │
 │    └─→ Writes code + docs/crates + inline documentation     │

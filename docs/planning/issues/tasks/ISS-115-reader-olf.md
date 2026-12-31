@@ -39,5 +39,5 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-- Review note: [review-115-2026-12-24.md](../research/review-115-2026-12-24.md)
+- Review note: [review-115-2026-12-24.md](../../../dev/research/review-115-2026-12-24.md)
 - Verdict: ready for the human review (no contradictions; four gaps to record, see the note).

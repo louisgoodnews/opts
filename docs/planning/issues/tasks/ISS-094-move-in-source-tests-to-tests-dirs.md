@@ -44,4 +44,4 @@ the limit. In `opts-traffic`, 2,394 of 6,103 counted lines are tests (see the cr
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss094-2026-12-24.md). Three of the four named crates are already moved; the `opts-traffic` module at `src/agent.rs:242` is still in `src/`. The budget clause cannot be met because the budget file was removed, and the widening decision is still open.
+[Research note](../../../dev/research/iss094-2026-12-24.md). Three of the four named crates are already moved; the `opts-traffic` module at `src/agent.rs:242` is still in `src/`. The budget clause cannot be met because the budget file was removed, and the widening decision is still open.

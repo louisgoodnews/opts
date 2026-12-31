@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-089 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-089 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 6-line overrun) |
-| **Milestone** | [M-0172](../../src/roadmap/phase-18/M-0172.md) Scenario Editor: Scenarios, Challenges and Scoring (the feature that grows this crate) |
+| **Milestone** | [M-0172](../../../src/roadmap/phase-18/M-0172.md) Scenario Editor: Scenarios, Challenges and Scoring (the feature that grows this crate) |
 | **Status** | done: both stages landed (`e34b4f9a`); budget criterion dropped in `6780c232`; test moves are ISS-094 |
 
 ## Problem
@@ -65,7 +65,7 @@ gate. M-0172 (ISS-048) adds to the scorer and the rules, so the crate will grow 
    measured size, crate graph row.
 5. Lower `opts-challenge` to 12 (measured) after the merge; never raise it.
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 6.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 6.
 
 ## Done when
 
@@ -75,4 +75,4 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 
 ## Research (2026-12-24)
 
-Note: [iss089-2026-12-24.md](../research/iss089-2026-12-24.md). Both stages (model and scorer, facade of 5 lines) have landed on 2026-11-26, before M-0172; nothing in the workspace consumes `opts-challenge` yet.
+Note: [iss089-2026-12-24.md](../../../dev/research/iss089-2026-12-24.md). Both stages (model and scorer, facade of 5 lines) have landed on 2026-11-26, before M-0172; nothing in the workspace consumes `opts-challenge` yet.

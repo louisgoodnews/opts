@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P0 |
-| **Milestone** | [M-0184](../../src/roadmap/phase-20/M-0184.md) (phase 20) |
-| **Status** | done: decided 2026-12-11; page written 2026-12-12 (`docs/src/architecture/determinism-replays.md`), ADR 0070 binding ([research note](../research/iss188-2026-12-24.md)) |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 9; §8 |
+| **Milestone** | [M-0184](../../../src/roadmap/phase-20/M-0184.md) (phase 20) |
+| **Status** | done: decided 2026-12-11; page written 2026-12-12 (`docs/src/architecture/determinism-replays.md`), ADR 0070 binding ([research note](../../../dev/research/iss188-2026-12-24.md)) |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §9 question 9; §8 |
 
 ## Summary
 
@@ -20,4 +20,4 @@ The options list from the audit is kept below for the record.
 
 ## Research (2026-12-24)
 
-Note: [iss188-2026-12-24.md](../research/iss188-2026-12-24.md). Carried out: `docs/src/architecture/determinism-replays.md` exists (written 2026-12-12) and ADR 0070 makes its rules binding. Open: three stale citations on the page and the replay format (ADR 0071, proposed).
+Note: [iss188-2026-12-24.md](../../../dev/research/iss188-2026-12-24.md). Carried out: `docs/src/architecture/determinism-replays.md` exists (written 2026-12-12) and ADR 0070 makes its rules binding. Open: three stale citations on the page and the replay format (ADR 0071, proposed).

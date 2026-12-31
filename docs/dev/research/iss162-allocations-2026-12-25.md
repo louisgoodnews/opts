@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue | [ISS-162](../issues/ISS-162-perf-allocation-per-step.md), milestone M-0191 |
+| Issue | [ISS-162](../../planning/issues/tasks/ISS-162-perf-allocation-per-step.md), milestone M-0191 |
 | Status | Measurement. No simulation code changed. |
 | Base | `cb9d6e43` (no allocation change made for ISS-162 before this count) |
 | Earlier desk research | [iss162-178-sim-data-structures-2026-12-23](iss162-178-sim-data-structures-2026-12-23.md) §2 |

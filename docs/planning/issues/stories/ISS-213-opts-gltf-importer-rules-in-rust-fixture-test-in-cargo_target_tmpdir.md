@@ -3,11 +3,11 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P3 |
-| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
+| **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Epic** | [ISS-200](../epics/ISS-200-blender-agent-toolkit-epic.md) |
 | **Status** | open: no branch or commit yet; owner decisions D1 to D7 answered 2026-12-25 (strategy section 9); start in order. |
 | **Area** | agent tooling, Blender, content authoring |
-| **Strategy item** | S7 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
+| **Strategy item** | S7 in [206-strategy.md](../../../dev/research/blender-toolkit/206-strategy.md), section 6 |
 
 ## Summary
 
@@ -24,4 +24,4 @@ OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`). This i
 
 ## Clean-room note
 
-Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).

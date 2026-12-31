@@ -5,7 +5,7 @@
 | **Priority** | P2 |
 | **Milestone** | not assigned: deferred (no milestone in phase 20; revisit after M-0183 and M-0189) |
 | **Status** | deferred: by the owner 2026-12-11, no milestone (`docs/src/roadmap/phase-20/README.md`) |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C6; §4 item 15 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §6 C6; §4 item 15 |
 
 ## Summary
 
@@ -22,4 +22,4 @@ C6 decided 2026-12-11: deferred, recorded as deferred. Not created in phase 20.
 
 ## Research (2026-12-24)
 
-[Desk research note](../research/iss179-2026-12-24.md): Bevy already picks GPU culling for the adapter and OPTS does not override it. Bevy's `NoCpuCulling` switch is unused and worth testing before any custom pass; the revisit needs a timing-layer share that `render.stats` does not give.
+[Desk research note](../../../dev/research/iss179-2026-12-24.md): Bevy already picks GPU culling for the adapter and OPTS does not override it. Bevy's `NoCpuCulling` switch is unused and worth testing before any custom pass; the revisit needs a timing-layer share that `render.stats` does not give.

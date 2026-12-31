@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-145](../issues/ISS-145-epic-editor-procedural-builder-and-asset-library.md); cards [M-0181](../../src/roadmap/phase-14/M-0181.md), [M-0051](../../src/roadmap/phase-6/M-0051.md), [M-0137](../../src/roadmap/phase-14/M-0137.md); decisions [0062](../../decisions/0062-editor-s1-start-and-loader-home.md), [0063](../../decisions/0063-editor-element-ids.md) |
+| **Issue(s)** | [ISS-145](../../planning/issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md); cards [M-0181](../../src/roadmap/phase-14/M-0181.md), [M-0051](../../src/roadmap/phase-6/M-0051.md), [M-0137](../../src/roadmap/phase-14/M-0137.md); decisions [0062](../../decisions/0062-editor-s1-start-and-loader-home.md), [0063](../../decisions/0063-editor-element-ids.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
 | **Scope** | Desk research: repository and public sources. No build, no game run, no OMSI installation. |
@@ -271,7 +271,7 @@ Grass is not in the native model at all; it should follow vegetation once a gras
 | [implementation-strategy.md](../../src/editor/implementation-strategy.md) | 76 | Lists "houses, streets, walkways and trees". Rails and grass are missing from the list that ISS-145 and M-0181 name. |
 | [decision 0063](../../decisions/0063-editor-element-ids.md) | Decision 2 | Fixes UUID v7 for new splines. Generated splines need a stable ID on rerun; amendment needed (section 5.3). |
 | [CONTRIBUTING.md](../../../CONTRIBUTING.md) | 55 | Lists `opts-model` as L1. Consistent with the code, but a shared RNG cannot live there without a layer decision (section 4). |
-| [ISS-145](../issues/ISS-145-epic-editor-procedural-builder-and-asset-library.md) | Scope | Says "a new L2 crate for generation rules". No crate exists yet; the name and layer are open. |
+| [ISS-145](../../planning/issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) | Scope | Says "a new L2 crate for generation rules". No crate exists yet; the name and layer are open. |
 | [M-0181](../../src/roadmap/phase-14/M-0181.md) | Phase A | "Decision on the owning crates" is still open; this note's section 4 and 7 supply the inputs. |
 
 ## 10. Sources

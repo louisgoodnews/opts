@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Issue** | ISS-079 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (research; no player-visible change yet) |
-| **Milestone** | [M-0105](../../src/roadmap/phase-4/M-0105.md) Course Geometry and Path Recognition |
-| **Status** | done: the owner approved M-0105 on 2026-11-26 (`a46a5df3`); research record `docs/src/architecture/minimap-path-recognition.md`. The remaining code is tracked on [M-0105](../../src/roadmap/phase-4/M-0105.md). |
+| **Milestone** | [M-0105](../../../src/roadmap/phase-4/M-0105.md) Course Geometry and Path Recognition |
+| **Status** | done: the owner approved M-0105 on 2026-11-26 (`a46a5df3`); research record `docs/src/architecture/minimap-path-recognition.md`. The remaining code is tracked on [M-0105](../../../src/roadmap/phase-4/M-0105.md). |
 
 ## Problem
 
@@ -18,7 +18,7 @@ lists it under the script chain as proposed.
 
 - `docs/src/roadmap/phase-4/M-0105.md:7`: "Proposed (2026-10-14) - research only, needs approval";
   its status sync (2026-10-25) says it is partly overtaken.
-- `docs/dev/BOARD.md`: "Course Geometry and Path Recognition (M-0105) ... Proposed".
+- `docs/planning/BOARD.md`: "Course Geometry and Path Recognition (M-0105) ... Proposed".
 
 ## Next
 

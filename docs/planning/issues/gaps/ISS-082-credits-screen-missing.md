@@ -5,7 +5,7 @@
 | **Issue** | ISS-082 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | Phase 4 checklist item "The Game Binary" (decided 2026-11-26 on the owner's deferral; no new milestone card) |
-| **Status** | in progress: a Credits tab is on the Help page (`c782b47b`); the owner decides whether that is enough; milestone to be assigned ([research note](../research/iss082-2026-12-24.md)) |
+| **Status** | in progress: a Credits tab is on the Help page (`c782b47b`); the owner decides whether that is enough; milestone to be assigned ([research note](../../../dev/research/iss082-2026-12-24.md)) |
 
 ## Problem
 
@@ -30,4 +30,4 @@ Credits screen. No milestone card covers it.
 
 ## Research (2026-12-24)
 
-Desk research: [Credits screen](../research/iss082-2026-12-24.md). A Credits tab already exists on the Help page (commit `c782b47b`, on `master`); the owner must decide whether that suffices or a main-menu screen is wanted, and the build state is unverified.
+Desk research: [Credits screen](../../../dev/research/iss082-2026-12-24.md). A Credits tab already exists on the Help page (commit `c782b47b`, on `master`); the owner must decide whether that suffices or a main-menu screen is wanted, and the build state is unverified.

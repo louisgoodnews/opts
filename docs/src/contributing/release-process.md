@@ -16,7 +16,7 @@ The last refactoring cycle before a public version ([P-1015](../../dev/prompts/p
 | 6 | The crate documents match the tree | `python3 scripts/crate_graph.py --check` exits 0 and every crate in `Cargo.toml` has `docs/crates/<crate>.md` |
 | 7 | Documentation links hold and the roadmap is in step | `python3 scripts/check_links.py` and `python3 scripts/roadmap_audit.py --check` exit 0 |
 | 8 | The cycle report exists | `docs/src/meta/structure-refactoring-<date>.md` is committed, with the before and after table and the reverted refactorings |
-| 9 | Nothing is in flight on the files being released | `docs/dev/BOARD.md` has no open item announced as frozen for a cycle batch |
+| 9 | Nothing is in flight on the files being released | `docs/planning/BOARD.md` has no open item announced as frozen for a cycle batch |
 
 **Who signs off:** the project lead approves the gate (the last checkpoint of the cycle prompt); a session never tags a release by itself. A failed condition is not waived in the commit message: it is fixed, or recorded on the BOARD with the project lead's decision and a date.
 

@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-025 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-025 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (records) |
-| **Milestone** | none of its own: a records fix to [`roadmap_audit.py`](../../../scripts/roadmap_audit.py) and the board |
+| **Milestone** | none of its own: a records fix to [`roadmap_audit.py`](../../../../scripts/roadmap_audit.py) and the board |
 | **Status** | done: hash rule in `bb72edfa`, hashes and board split in `2aa34e86`; 17 legacy lines stay explained in `roadmap-audit-known.txt`. The roadmap extension is [ISS-129](ISS-129-roadmap-x-line-hash.md). |
 
 ## Problem
@@ -13,7 +13,7 @@ The board rule says every `[x]` line carries a commit hash, so a reader can find
 
 ## Rule (H01)
 
-`roadmap_audit.py` reports H01 for each `- [x]` line of `docs/dev/BOARD.md` that cites no commit hash git resolves. A hash counts only if `git cat-file --batch-check` resolves it to a commit, so an invented or mistyped hash fails like a missing one. The finding is classified like the others: `--check` fails unless it is explained in `docs/dev/roadmap-audit-known.txt`, and an explanation whose line has since changed (its slug is its bold title) is reported as stale. The unit tests are in `scripts/test_roadmap_audit.py`, run from `scripts/local-ci.sh`.
+`roadmap_audit.py` reports H01 for each `- [x]` line of `docs/planning/BOARD.md` that cites no commit hash git resolves. A hash counts only if `git cat-file --batch-check` resolves it to a commit, so an invented or mistyped hash fails like a missing one. The finding is classified like the others: `--check` fails unless it is explained in `docs/dev/roadmap-audit-known.txt`, and an explanation whose line has since changed (its slug is its bold title) is reported as stale. The unit tests are in `scripts/test_roadmap_audit.py`, run from `scripts/local-ci.sh`.
 
 ## Result
 
@@ -30,7 +30,7 @@ The board rule says every `[x]` line carries a commit hash, so a reader can find
 
 - **Legacy lines.** Each unhashed `[x]` line was searched by its milestone id, its branch and its subject or date (`git log master`). A commit was taken only where its subject or the line names the same item, and it is an ancestor of master. Choices of note: a merge named by the line's branch counts where the line cites that branch; a feature commit counts where the line names the file or item it added. 39 lines now cite a hash.
 - **Audit.** Before: 61 findings, all explained (56 H01, 3 R02, 1 B02, 1 F01), exit 0. After: 22 findings, all explained (17 H01, the same 5 others), exit 0. 39 known entries removed.
-- **Board.** The combined records line is split: ISS-025 `[x]` (this issue) and ISS-027 `[~]` ([issue](ISS-027-m0124-evidence.md)).
+- **Board.** The combined records line is split: ISS-025 `[x]` (this issue) and ISS-027 `[~]` ([issue](../tasks/ISS-027-m0124-evidence.md)).
 
 ### Leftover legacy lines (17, still in `roadmap-audit-known.txt`)
 
@@ -58,7 +58,7 @@ The board rule says every `[x]` line carries a commit hash, so a reader can find
 
 **Question.** Should H01 extend from the board to the checked lines of `ROADMAP.md` and the milestone pages? The extension was written on `agent/iss025-hash` as `09300cc8` (`x-line-without-hash`, `x-line-hash-unresolved`). It was committed with `--no-verify` and was not merged.
 
-**Decision.** No. H01 stays on [`docs/dev/BOARD.md`](../BOARD.md) only, which is what is merged. `09300cc8` is not merged. The roadmap extension is a separate open issue, [ISS-129](ISS-129-roadmap-x-line-hash.md).
+**Decision.** No. H01 stays on [`docs/planning/BOARD.md`](../../BOARD.md) only, which is what is merged. `09300cc8` is not merged. The roadmap extension is a separate open issue, [ISS-129](ISS-129-roadmap-x-line-hash.md).
 
 **Count on the current tree (`d1cd0fdb`), 2026-11-30.** The branch's `roadmap_audit.py` was run from a scratch copy of the tree (the files it reads, with `GIT_DIR` set to the repository's object store). The same rule was counted separately with a small script over the same files:
 

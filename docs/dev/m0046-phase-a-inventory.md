@@ -3,9 +3,9 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Milestone** | [M-0046](../src/roadmap/phase-4/M-0046.md) World Loader, Phase A (Plan) |
-| **Issue** | [ISS-069](issues/ISS-069-world-loader-home-in-opts-bevy.md) (the target crate is an open owner decision) |
+| **Issue** | [ISS-069](../planning/issues/tasks/ISS-069-world-loader-home-in-opts-bevy.md) (the target crate is an open owner decision) |
 | **Status** | Documents only, 2026-12-09. No code changed. Written from the tree at `master` `273dd415`. |
-| **Relates to** | [ISS-064](issues/ISS-064-epic-split-opts-game.md), [editor implementation strategy](../src/editor/implementation-strategy.md) §4 (Sprint 1, item 4) |
+| **Relates to** | [ISS-064](../planning/issues/epics/ISS-064-epic-split-opts-game.md), [editor implementation strategy](../src/editor/implementation-strategy.md) §4 (Sprint 1, item 4) |
 
 Phase A asks for two things: the interface between `WorldLoadJob` (game session: map choice, entry
 point, vehicle) and the loader (tiles, caches, decode pool), and the list of `opts-game` types that

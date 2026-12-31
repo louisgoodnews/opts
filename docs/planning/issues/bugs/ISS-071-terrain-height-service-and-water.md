@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-071 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; floating objects are visible) |
-| **Milestone** | [M-0025](../../src/roadmap/phase-4/M-0025.md) Terrain Heightmap and Water Surface |
+| **Milestone** | [M-0025](../../../src/roadmap/phase-4/M-0025.md) Terrain Heightmap and Water Surface |
 | **Status** | in progress: height query, border normals and waves are on master (`0c31321d`, `1336008b`, `d5b24fbf`); the seam screenshot and the Rheinhausen object are open; desk research 2026-12-23, see Research below. |
 
 ## Problem
@@ -45,7 +45,7 @@ The terrain mesh, carve, layered ground and water with depth tint work. Four thi
 
 ## Research (2026-12-23)
 
-Desk research note: [ISS-070 and ISS-071: height service, normals, water, tile streaming threads (2026-12-23)](../research/iss070-071-terrain-streaming-2026-12-23.md).
+Desk research note: [ISS-070 and ISS-071: height service, normals, water, tile streaming threads (2026-12-23)](../../../dev/research/iss070-071-terrain-streaming-2026-12-23.md).
 
 - Answered: the game already reads its heights through `GroundIndex`, which holds a `GroundElevationQuery` (§2.1). The two-source claim is stale. Proposed single service: `GroundIndex::height_at`; the per-tile terrain clone remains (§2.3).
 - Answered: normals are stitched at tile borders (`border_normals.rs:41-57`); the transient seam depends on build order, the final state does not (§3.3). Visibility is still unseen.

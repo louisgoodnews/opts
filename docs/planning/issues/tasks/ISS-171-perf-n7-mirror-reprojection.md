@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0187](../../src/roadmap/phase-20/M-0187.md) (phase 20) |
+| **Milestone** | [M-0187](../../../src/roadmap/phase-20/M-0187.md) (phase 20) |
 | **Status** | open: adopted 2026-12-11 with the mirror refresh change; no reprojection code yet (M-0187 not started) |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N7 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §5 N7 |
 
 ## Summary
 
@@ -23,4 +23,4 @@ N7 decided 2026-12-11: adopt, together with the mirror refresh change (Q1, ISS-1
 
 ## Research (2026-12-24)
 
-[Desk research note](../research/iss171-2026-12-24.md): mirror pictures are plain render targets on a standard material, so reprojection needs a custom material and virtual panels must be excluded. A plane warp is exact only for rotation, so the visual check must include translation.
+[Desk research note](../../../dev/research/iss171-2026-12-24.md): mirror pictures are plain render targets on a standard material, so reprojection needs a custom material and virtual panels must be excluded. A plane warp is exact only for rotation, so the visual check must include translation.

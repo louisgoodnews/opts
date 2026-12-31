@@ -35,7 +35,7 @@ Replication is judged against OMSI. OPTS's own parts are judged against the play
 | Scenarios with a goal and a score | OPTS's own | Not started. No scenario or challenge code exists ([M-0172](../src/roadmap/phase-18/M-0172.md)) | A player starts a named scenario, sees a goal, and gets a score at the end |
 | Roaming emergency and service vehicles | Replication, then OPTS's own | Groups spawn from map data; siren priority open ([M-0173](../src/roadmap/phase-18/M-0173.md)) | A police car appears on the road at a plausible time and gives way to the player when its siren sounds |
 | Scripting for scenarios and new content | OPTS's own | Decision open ([scripting-dsl.md](scripting-dsl.md)) | A creator writes a scenario that a player can start, without a Rust change |
-| Multiplayer dispatch | OPTS's own | Vision item, no milestone ([ISS-046](../dev/issues/ISS-046-multiplayer-co-op-dispatch.md)) | Two players share one route, one driving and one dispatching |
+| Multiplayer dispatch | OPTS's own | Vision item, no milestone ([ISS-046](../planning/issues/gaps/ISS-046-multiplayer-co-op-dispatch.md)) | Two players share one route, one driving and one dispatching |
 | Career and progression | OPTS's own | Vision item, no milestone (RG-06) | A player's depot, money and vehicles change between sessions |
 | Virtual reality | OPTS's own | Out of scope as a vision item (owner decision 2026-11-22, recorded in the [vision](../src/vision.md)) | Not tested |
 

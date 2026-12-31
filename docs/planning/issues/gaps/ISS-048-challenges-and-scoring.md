@@ -2,20 +2,20 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-048. Research item RG-07 in the [feature report](../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
+| **Issue** | ISS-048. Research item RG-07 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
-| **Milestone** | [M-0172](../../src/roadmap/phase-18/M-0172.md) Scenario Editor: Scenarios, Challenges and Scoring (proposed 2026-11-22) |
+| **Milestone** | [M-0172](../../../src/roadmap/phase-18/M-0172.md) Scenario Editor: Scenarios, Challenges and Scoring (proposed 2026-11-22) |
 | **Status** | in progress: the challenge model and scorer crates exist (`e34b4f9a`) but have no caller; milestone M-0172 is proposed and the scope is not in the vision or editor README; desk research 2026-12-23, see Research below. |
 
 ## Problem
 
-LOTUS offers a tight-schedule challenge, a difficult-traffic challenge, special passengers and challenges that grow over time. OPTS has free drive and a sandbox. The vision adds a scenario editor for community challenges ([vision](../../src/vision.md), line 90), but OPTS has no challenge rules and no scoring. The OMSI base game does not show this as a feature in the inventory.
+LOTUS offers a tight-schedule challenge, a difficult-traffic challenge, special passengers and challenges that grow over time. OPTS has free drive and a sandbox. The vision adds a scenario editor for community challenges ([vision](../../../src/vision.md), line 90), but OPTS has no challenge rules and no scoring. The OMSI base game does not show this as a feature in the inventory.
 
-The editor scope lists timetables, terrain, splines and traffic rules as planned phases ([editor README](../../src/editor/README.md)). It does not name challenges or scores.
+The editor scope lists timetables, terrain, splines and traffic rules as planned phases ([editor README](../../../src/editor/README.md)). It does not name challenges or scores.
 
 ## Scope limit
 
-Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The challenge rules are OPTS's own. No LOTUS challenge text, rules or layouts are copied, and LOTUS maps and scenarios are not used.
+Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). The challenge rules are OPTS's own. No LOTUS challenge text, rules or layouts are copied, and LOTUS maps and scenarios are not used.
 
 ## Work
 
@@ -32,7 +32,7 @@ Clean-room rule ([ADR-0002](../../src/adr/0002-clean-room-policy.md)). The chall
 
 ## Research (2026-12-23)
 
-[Gameplay scope note, 2026-12-23](../research/iss046-050-gameplay-scope-2026-12-23.md)
+[Gameplay scope note, 2026-12-23](../../../dev/research/iss046-050-gameplay-scope-2026-12-23.md)
 
 - Answered: the three challenge crates exist, were split under ISS-089, and have no caller. The problem statement is stale. Section 2.1.
 - Answered: public punctuality definitions differ; the scorer's symmetric 60 s window is not one of them. Proposed on-time window -60 s to +300 s. Section 2.2.

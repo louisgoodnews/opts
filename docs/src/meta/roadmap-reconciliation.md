@@ -7,7 +7,7 @@
   - Canonical Roadmap [`docs/src/roadmap/README.md`](../roadmap/README.md)
   - Phase READMEs (`docs/src/roadmap/phase-*/README.md`)
   - Milestone Files (`M-0000.md` through `M-0012.md`)
-  - Development Board [`docs/dev/BOARD.md`](../../dev/BOARD.md)
+  - Development Board [`docs/dev/BOARD.md`](../../planning/BOARD.md)
 
 ---
 

@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-067 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-067 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic under [ISS-064](ISS-064-epic-split-opts-game.md) |
-| **Status** | in progress: first moves on master (`6c141435`); the code is now in `opts-world-load`, so the epic needs retargeting ([research note](../research/iss067-2026-12-24.md)). |
+| **Status** | in progress: first moves on master (`6c141435`); the code is now in `opts-world-load`, so the epic needs retargeting ([research note](../../../dev/research/iss067-2026-12-24.md)). |
 
 ## Problem
 
@@ -65,6 +65,6 @@ feature modules that depend on it, so it has to be split first.
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss067-2026-12-24.md).
+[Research note](../../../dev/research/iss067-2026-12-24.md).
 
 The `omsi_world` code left in `opts-game` is 936 lines; the 20,000 lines moved to `opts-world-load`, so the epic needs retargeting to that crate.

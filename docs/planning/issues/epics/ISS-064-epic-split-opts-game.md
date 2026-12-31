@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-064 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-064 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
-| **Milestone** | none; epic. Supersedes the open stages of [ISS-062](ISS-062-split-opts-game.md) |
-| **Status** | in progress: stages 1 and 2 done on master, stage 3 open ([research note](../research/iss064-2026-12-24.md)). |
+| **Milestone** | none; epic. Supersedes the open stages of [ISS-062](../tasks/ISS-062-split-opts-game.md) |
+| **Status** | in progress: stages 1 and 2 done on master, stage 3 open ([research note](../../../dev/research/iss064-2026-12-24.md)). |
 
 ## Problem
 
@@ -42,7 +42,7 @@ merged), before the pending feature branches (ISS-042 to ISS-054), which add sev
 
 1. The name and the boundary of the shared-types crate (`opts-game-state` proposed). The rule: the
    crate holds types and pure helpers only; systems, UI and Bevy plugins stay in `opts-game`.
-2. Whether the crate may depend on `bevy` (see [ISS-063](ISS-063-bevy-dependency-rule.md), which is
+2. Whether the crate may depend on `bevy` (see [ISS-063](../tasks/ISS-063-bevy-dependency-rule.md), which is
    still open on the rule). Stage 2 needs the answer, since the state types derive Bevy traits.
 
 ## Method (for every stage)
@@ -69,6 +69,6 @@ merged), before the pending feature branches (ISS-042 to ISS-054), which add sev
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss064-2026-12-24.md).
+[Research note](../../../dev/research/iss064-2026-12-24.md).
 
 Stages 1 and 2 are done (stage 2 as a facade under ISS-084) and the stage 3 modules are still in `opts-game`; the 80,000 target looks met on grep counts, but its gate was removed.

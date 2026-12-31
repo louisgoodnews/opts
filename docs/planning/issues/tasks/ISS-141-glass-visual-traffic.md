@@ -3,7 +3,7 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
+| **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
 | **Status** | in progress: ZOLL van and Civic pass on same-traffic pairs, measured 2026-12-04 (`1d1c1aa5`); other vehicles, the skipped panes and the owner's look open |
 
 ## Problem
@@ -41,4 +41,4 @@ The glass copies on AI traffic (ISS-138) have no visual check yet. The camera mu
 
 ## Research (2026-12-24)
 
-Desk note: [../research/iss141-2026-12-24.md](../research/iss141-2026-12-24.md). Covers the coordinate frames, the recorded same-traffic pairs, the glass-copy gate and the alpha and sync gap, with four options. The owner's look and the skipped traffic panes stay open.
+Desk note: [../research/iss141-2026-12-24.md](../../../dev/research/iss141-2026-12-24.md). Covers the coordinate frames, the recorded same-traffic pairs, the glass-copy gate and the alpha and sync gap, with four options. The owner's look and the skipped traffic panes stay open.

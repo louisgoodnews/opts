@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-087 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-087 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; small overrun) |
-| **Milestone** | none; epic (follows the split of `opts-omsi` in [docs/dev/crate-split-omsi.md](../crate-split-omsi.md)) |
+| **Milestone** | none; epic (follows the split of `opts-omsi` in [docs/dev/crate-split-omsi.md](../../../dev/crate-split-omsi.md)) |
 | **Status** | done: all stages landed (last `3ba20a66`); budget criterion dropped in `6780c232`; test moves are ISS-094 |
 
 ## Problem
@@ -47,7 +47,7 @@ reader, so it grows with each new file format.
    after `opts-omsi-map`, `opts-omsi-vehicles`).
 2. Whether stage 2 is wanted now, or only stage 0 and 1 (the budget is met after stage 1).
 3. The test files (about 600 path-named test lines and 256 inline): kept in `src/` in this epic
-   (see [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), decision D1).
+   (see [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), decision D1).
 
 ## Owner decisions (2026-11-26)
 
@@ -64,7 +64,7 @@ reader, so it grows with each new file format.
 4. Workspace, `crates/opts-omsi-text/Cargo.toml`, budget file at measured size, crate graph row.
 5. Lower the budget after each merge to the measured total; never raise it.
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 4.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 4.
 
 ## Done when
 
@@ -74,4 +74,4 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 
 ## Research (2026-12-24)
 
-Note: [iss087-2026-12-24.md](../research/iss087-2026-12-24.md). All four stages (scanner, timetable, weather, sound) have landed on 2026-11-26; the scanner also depends on `opts-omsi-reader`, which the issue did not mention.
+Note: [iss087-2026-12-24.md](../../../dev/research/iss087-2026-12-24.md). All four stages (scanner, timetable, weather, sound) have landed on 2026-11-26; the scanner also depends on `opts-omsi-reader`, which the issue did not mention.

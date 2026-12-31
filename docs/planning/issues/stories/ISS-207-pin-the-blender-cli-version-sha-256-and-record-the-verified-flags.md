@@ -3,11 +3,11 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P3 |
-| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Epic** | [ISS-200](ISS-200-blender-agent-toolkit-epic.md) |
+| **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Epic** | [ISS-200](../epics/ISS-200-blender-agent-toolkit-epic.md) |
 | **Status** | done: `66f8554c` (`sdk/blender_detect.py`, range in `sdk/blender_range.json`, to be confirmed against real installs) |
 | **Area** | agent tooling, Blender, content authoring |
-| **Strategy item** | S1 in [206-strategy.md](../research/blender-toolkit/206-strategy.md), section 6 |
+| **Strategy item** | S1 in [206-strategy.md](../../../dev/research/blender-toolkit/206-strategy.md), section 6 |
 
 ## Summary
 
@@ -24,4 +24,4 @@ Detect the installed Blender version, check it against a supported range, and re
 
 ## Clean-room note
 
-Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).

@@ -39,4 +39,4 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-[Review note](../research/review-121-2026-12-24.md): ready for the human review.
+[Review note](../../../dev/research/review-121-2026-12-24.md): ready for the human review.

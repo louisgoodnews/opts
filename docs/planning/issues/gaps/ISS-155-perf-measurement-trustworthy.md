@@ -3,13 +3,13 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P0 |
-| **Milestone** | [M-0183](../../src/roadmap/phase-20/M-0183.md) (phase 20) |
-| **Status** | done: M-0183 ticked on the board; protocol, idle gate, three benches and frame runs (`26229920`, `b1fefaa0`); spawn and script benches follow with their milestones; gaps in the [research note](../research/iss155-2026-12-24.md) |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 1; §7; §2.3 |
+| **Milestone** | [M-0183](../../../src/roadmap/phase-20/M-0183.md) (phase 20) |
+| **Status** | done: M-0183 ticked on the board; protocol, idle gate, three benches and frame runs (`26229920`, `b1fefaa0`); spawn and script benches follow with their milestones; gaps in the [research note](../../../dev/research/iss155-2026-12-24.md) |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 1; §7; §2.3 |
 
 ## Summary
 
-The board records that M-0122 frame times cannot separate settings on a loaded machine (`docs/dev/BOARD.md:117`, `:166`). The audit's first recommendation is a fixed protocol and benches before any other item is ranked by measured gain.
+The board records that M-0122 frame times cannot separate settings on a loaded machine (`docs/planning/BOARD.md:117`, `:166`). The audit's first recommendation is a fixed protocol and benches before any other item is ranked by measured gain.
 
 ## Owner decision (2026-12-11)
 
@@ -25,4 +25,4 @@ R1 approved: measure first on an idle machine. This goes first, before any other
 
 ## Research (2026-12-24)
 
-[Desk research note](../research/iss155-2026-12-24.md): the protocol and the idle gate exist, but the gate reads one load sample instead of the 60 s the protocol asks for, and the five 2026-12-11 runs have no raw output in the repository.
+[Desk research note](../../../dev/research/iss155-2026-12-24.md): the protocol and the idle gate exist, but the gate reads one load sample instead of the 60 s the protocol asks for, and the five 2026-12-11 runs have no raw output in the repository.

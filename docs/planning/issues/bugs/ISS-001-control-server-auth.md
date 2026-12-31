@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-001 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-001 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | blocker (safety) |
-| **Milestone** | [M-0043](../../src/roadmap/phase-5/M-0043.md) CLI Control Protocol & Hot Reload (owns [ADR-0006](../../src/adr/0006-control-protocol.md) and the [control protocol](../../src/architecture/control-protocol.md)) |
-| **Audit** | PRJ-02 in [project-audit-2026-11-18](../../audit/project-audit-2026-11-18.md), safety note 1 |
+| **Milestone** | [M-0043](../../../src/roadmap/phase-5/M-0043.md) CLI Control Protocol & Hot Reload (owns [ADR-0006](../../../src/adr/0006-control-protocol.md) and the [control protocol](../../../src/architecture/control-protocol.md)) |
+| **Audit** | PRJ-02 in [project-audit-2026-11-18](../../../audit/project-audit-2026-11-18.md), safety note 1 |
 | **Status** | done: commit `0c6f1fbb` (short tokens refused, failed `auth` calls throttled), 2026-11-22. |
 
 ## Problem
@@ -25,7 +25,7 @@ Refuse empty and short tokens (at least 32 random characters). Throttle failed `
 
 ## Work
 
-1. Spec first: state the token rules in the [control protocol](../../src/architecture/control-protocol.md) (sections 1 and 7) before code.
+1. Spec first: state the token rules in the [control protocol](../../../src/architecture/control-protocol.md) (sections 1 and 7) before code.
 2. `start` refuses an empty token and a token shorter than the minimum, on every bind.
 3. A throttle for failed `auth` per peer address and globally, with a lockout; `auth` is covered by it.
 4. Non-loopback bind is allowed only with a valid token and the throttle in place.

@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-065 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-065 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
-| **Milestone** | none; epic. Supersedes [ISS-061](ISS-061-split-opts-bevy.md) |
-| **Status** | in progress: stages 1 and 2 on master, stage 3 open ([research note](../research/iss065-2026-12-24.md)). |
+| **Milestone** | none; epic. Supersedes [ISS-061](../tasks/ISS-061-split-opts-bevy.md) |
+| **Status** | in progress: stages 1 and 2 on master, stage 3 open ([research note](../../../dev/research/iss065-2026-12-24.md)). |
 
 ## Problem
 
@@ -36,7 +36,7 @@ marker moved out as well (estimated 41,700). Neither is merged.
    moved set or in a crate already split out.
 3. **Shared types (needs the owner's decision):** the types and pure helpers that many modules use
    (the camera and vehicle component types, `ai_variables`, the script variable types). A shared crate
-   needs `bevy` as a direct dependency, which ties to [ISS-063](ISS-063-bevy-dependency-rule.md).
+   needs `bevy` as a direct dependency, which ties to [ISS-063](../tasks/ISS-063-bevy-dependency-rule.md).
 4. **Large areas, one sub-issue each once stage 3 is in:** `control` (about 4,000 lines: the control
    protocol server and its handlers), `capture` (about 2,900), `mirrors` (about 2,800), `scenery_runtime`
    (about 2,300), `texture` (about 2,100), `model` (about 1,700), `terrain` (about 1,400), `weather`
@@ -46,7 +46,7 @@ marker moved out as well (estimated 41,700). Neither is merged.
 
 1. The boundary of the shared-types crate, the same question as for `opts-game` in
    [ISS-064](ISS-064-epic-split-opts-game.md).
-2. Whether a crate may depend on `bevy` directly ([ISS-063](ISS-063-bevy-dependency-rule.md)). Stage 3
+2. Whether a crate may depend on `bevy` directly ([ISS-063](../tasks/ISS-063-bevy-dependency-rule.md)). Stage 3
    cannot start without it.
 
 ## Method (for every stage)
@@ -72,6 +72,6 @@ marker moved out as well (estimated 41,700). Neither is merged.
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss065-2026-12-24.md).
+[Research note](../../../dev/research/iss065-2026-12-24.md).
 
 Stages 1 and 2 are on master and `opts-bevy` is about 40,600 lines; stage 3 (shared component types) is the open decision, and the 35,000 target has no gate.

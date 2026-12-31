@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Story** | [ISS-205](../../issues/ISS-205-novel-approaches.md), milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Story** | [ISS-205](../../../planning/issues/tasks/ISS-205-novel-approaches.md), milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
 | **Date** | 2026-12-25 |
 | **Scope** | Desk research only. No build, no game run, no OMSI file read. |
 | **Clean-room** | [ADR-0002](../../../src/adr/0002-clean-room-policy.md) and CLAUDE.md section 8 apply to every row below. |

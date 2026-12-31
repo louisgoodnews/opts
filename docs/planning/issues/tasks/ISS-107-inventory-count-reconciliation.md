@@ -39,7 +39,7 @@ Every count in the hub and the specs names its scan date and comes from one refe
 
 ## Resolution (2026-11-29)
 
-Re-run with `python3 scripts/install_counts.py --install "<OMSI_ROOT>" --date 2026-11-29` (default suffix list plus the extra suffixes listed in report 01). Every count is in the table of [report 01, Re-count](../../knowledge/reports/01-installation-inventory.md#re-count-2026-11-29-iss-105-iss-107) with its definition and split.
+Re-run with `python3 scripts/install_counts.py --install "<OMSI_ROOT>" --date 2026-11-29` (default suffix list plus the extra suffixes listed in report 01). Every count is in the table of [report 01, Re-count](../../../knowledge/reports/01-installation-inventory.md#re-count-2026-11-29-iss-105-iss-107) with its definition and split.
 
 - Step 1: `inventory.md` header now states that its counts are superseded (2026-10-04 scan) by report 01.
 - Step 2: `.bus` 1,497 whole install, 1,492 is `Vehicles/` only (explained). `.map` 18,309 whole install, 18,307 under `maps/` (explained). Both checked with case-sensitive and case-insensitive counts: `.bus` has no upper-case names, `.map` none either.

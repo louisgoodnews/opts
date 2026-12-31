@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | none; moved from [M-0066](../../src/roadmap/phase-10/M-0066.md), which closed 2026-12-21 by owner request |
-| **Status** | in progress: the size-limit regression test is on master (`7aa1d6f8`, `validate_tests.rs`); the project lead's sign-off and the audit rerun are open ([research note](../research/iss197-2026-12-24.md)). |
+| **Milestone** | none; moved from [M-0066](../../../src/roadmap/phase-10/M-0066.md), which closed 2026-12-21 by owner request |
+| **Status** | in progress: the size-limit regression test is on master (`7aa1d6f8`, `validate_tests.rs`); the project lead's sign-off and the audit rerun are open ([research note](../../../dev/research/iss197-2026-12-24.md)). |
 | **Area** | `opts-bevy` mesh validation (`crates/opts-bevy/src/model.rs:33`, the `MAX_PLAUSIBLE_EXTENT_M` limit); mesh audit registry |
 
 ## Summary
@@ -28,4 +28,4 @@ Also: no fleet-wide audit rerun after the fixes is cited in the registry. Rerun 
 
 ## Research (2026-12-24)
 
-Desk research note: [extent limit, sign-off and audit rerun](../research/iss197-2026-12-24.md). The size-limit regression test already exists in `validate_tests.rs`, so the second item is stale; the lead sign-off and the audit rerun are still open.
+Desk research note: [extent limit, sign-off and audit rerun](../../../dev/research/iss197-2026-12-24.md). The size-limit regression test already exists in `validate_tests.rs`, so the second item is stale; the lead sign-off and the audit rerun are still open.

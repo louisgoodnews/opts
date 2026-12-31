@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-045](../dev/issues/ISS-045-trackir-head-tracking.md); milestone [M-0166](../src/roadmap/phase-18/M-0166.md); the TrackIR row of the [parity matrix](../audit/omsi-parity-matrix-2026-11-18.md)
+- **Scope:** [ISS-045](../planning/issues/gaps/ISS-045-trackir-head-tracking.md); milestone [M-0166](../src/roadmap/phase-18/M-0166.md); the TrackIR row of the [parity matrix](../audit/omsi-parity-matrix-2026-11-18.md)
 
 ## Context
 The owner put head tracking in scope on 2026-11-22 (M-0166, proposed). The question left open was the device route. The head-tracking code exists (`crates/opts-bevy/src/head_track/`), but its device is a no-op, so no pose arrives. The TrackIR SDK is Windows-only in practice, and its terms were not read. opentrack is a UDP source that runs on all three platforms. The memo of 2026-12-27 recommends option A.

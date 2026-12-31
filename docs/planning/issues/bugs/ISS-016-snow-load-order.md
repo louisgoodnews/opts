@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-016 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-016 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (correctness) |
-| **Milestone** | [M-0121](../../src/roadmap/phase-12/M-0121.md) Wetness and snow on vehicles and scenery |
-| **Feature audit** | FEAT-09 in [feature-audit-2026-11-18](../../audit/feature-audit-2026-11-18.md) |
+| **Milestone** | [M-0121](../../../src/roadmap/phase-12/M-0121.md) Wetness and snow on vehicles and scenery |
+| **Feature audit** | FEAT-09 in [feature-audit-2026-11-18](../../../audit/feature-audit-2026-11-18.md) |
 | **Status** | done: scenery textures follow the snow cover (`6395d448`); on-screen evidence stays on M-0121, as this issue's Done-when says. |
 
 ## Problem

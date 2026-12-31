@@ -5,7 +5,7 @@
 | **Issue** | ISS-102 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (`.prt` covers about 16,000 tile companion files) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: traced 2026-11-29 (`e8cd905d`, verdicts below, [note](../research/iss102-readers-2026-11-29.md)); runtime questions open |
+| **Status** | in progress: traced 2026-11-29 (`e8cd905d`, verdicts below, [note](../../../dev/research/iss102-readers-2026-11-29.md)); runtime questions open |
 
 ## Problem
 
@@ -52,4 +52,4 @@ The report 03 reference `folder.rs:22` is wrong; the reader is at lines 155-171.
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss102-2026-12-24.md). The spec pages do not carry the 2026-11-29 verdicts. Non-test code has no reader for `.prt`, `.hole` or `.mp3`, and reads `.dsc` only for weather and chrono files; the runtime question stays open.
+[Research note](../../../dev/research/iss102-2026-12-24.md). The spec pages do not carry the 2026-11-29 verdicts. Non-test code has no reader for `.prt`, `.hole` or `.mp3`, and reads `.dsc` only for weather and chrono files; the runtime question stays open.

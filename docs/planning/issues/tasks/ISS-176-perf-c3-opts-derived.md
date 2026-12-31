@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0198](../../src/roadmap/phase-20/M-0198.md) (phase 20) |
+| **Milestone** | [M-0198](../../../src/roadmap/phase-20/M-0198.md) (phase 20) |
 | **Status** | deferred: until the N4 design is signed off (owner, 2026-12-11, `docs/src/roadmap/phase-20/M-0193.md`) |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C3 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §6 C3 |
 
 ## Summary
 
@@ -22,4 +22,4 @@ C3 decided 2026-12-11: follows once the N4 design (ISS-168) is signed off, then 
 
 ## Research (2026-12-24)
 
-[Desk research note](../research/iss176-2026-12-24.md): the model caches are unbounded maps with no eviction beyond hot reload. An L1 crate would need `sha2` and `directories` unless the file store stays in `opts-bevy`, and the N4 design is not yet signed off.
+[Desk research note](../../../dev/research/iss176-2026-12-24.md): the model caches are unbounded maps with no eviction beyond hot reload. An L1 crate would need `sha2` and `directories` unless the file store stays in `opts-bevy`, and the N4 design is not yet signed off.

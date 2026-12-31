@@ -110,4 +110,4 @@ Synthetic fixtures only: a valid CRLF table; an LF table without a final line br
 
 - [Inventory](inventory.md)
 - [Installation inventory (report 01)](../../knowledge/reports/01-installation-inventory.md)
-- ISS-124 (`docs/dev/issues/ISS-124-reader-dat.md`)
+- ISS-124 (`docs/planning/issues/tasks/ISS-124-reader-dat.md`)

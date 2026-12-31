@@ -34,7 +34,7 @@
 | [M-0199](M-0199.md) | New crate C4: `opts-frame-ledger` (ADR-gated) | 🟠 High | ISS-177, ISS-181 | (l) |
 | [M-0200](M-0200.md) | New crate C5: `opts-simd-math` (ADR-gated) | 🟡 Medium | ISS-178, ISS-182, ISS-188 | (l) |
 
-C6 (`opts-gpu-cull`) is deferred and has no milestone: [ISS-179](../../../dev/issues/ISS-179-perf-c6-opts-gpu-cull-deferred.md).
+C6 (`opts-gpu-cull`) is deferred and has no milestone: [ISS-179](../../../planning/issues/tasks/ISS-179-perf-c6-opts-gpu-cull-deferred.md).
 
 ## Where each part of the audit lands
 
@@ -102,4 +102,4 @@ Docs only for this planning step. Code milestones follow `CLAUDE.md`: measuremen
 
 ## Relations
 
-Phase 5 (tooling and performance) holds the benchmark and LOD work this phase builds on. Phase 12 owns the instancing and visual-fidelity items that M-0189 and M-0187 touch. Phase 10 owns the traffic and vehicle work that M-0185 touches. `docs/dev/BOARD.md` lists these milestones in its Backlog.
+Phase 5 (tooling and performance) holds the benchmark and LOD work this phase builds on. Phase 12 owns the instancing and visual-fidelity items that M-0189 and M-0187 touch. Phase 10 owns the traffic and vehicle work that M-0185 touches. `docs/planning/BOARD.md` lists these milestones in its Backlog.

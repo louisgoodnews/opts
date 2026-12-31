@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P3 |
-| **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | in progress: decision 0072 (option 2) is in code (`86701345`); night capture and owner's look open ([research note](../research/iss144-2026-12-24.md)) |
+| **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
+| **Status** | in progress: decision 0072 (option 2) is in code (`86701345`); night capture and owner's look open ([research note](../../../dev/research/iss144-2026-12-24.md)) |
 
 ## Problem
 
@@ -42,4 +42,4 @@ The code is unchanged in this branch; the finding is recorded only.
 
 ## Research (2026-12-24)
 
-Desk note: [../research/iss144-2026-12-24.md](../research/iss144-2026-12-24.md). Decision 0072 (option 2) is in the code; the note lists what remains (a night capture, and ISS-140's stale wording).
+Desk note: [../research/iss144-2026-12-24.md](../../../dev/research/iss144-2026-12-24.md). Decision 0072 (option 2) is in the code; the note lists what remains (a night capture, and ISS-140's stale wording).

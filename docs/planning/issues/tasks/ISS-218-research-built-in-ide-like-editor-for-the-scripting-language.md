@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | done: report `b3cde8b3` in [218-editor.md](../research/opts-scripting/218-editor.md). |
+| **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
+| **Status** | done: report `b3cde8b3` in [218-editor.md](../../../dev/research/opts-scripting/218-editor.md). |
 | **Area** | scripting language, runtime, editor (no code yet) |
 | **Kind** | research |
 

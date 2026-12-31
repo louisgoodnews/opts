@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-070 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (frame cost is already measured and fixed by M-0089) |
-| **Milestone** | [M-0024](../../src/roadmap/phase-4/M-0024.md) OMSI Map Tile Grid and Chunk Streaming |
+| **Milestone** | [M-0024](../../../src/roadmap/phase-4/M-0024.md) OMSI Map Tile Grid and Chunk Streaming |
 | **Status** | in progress: async tile parse job in `6594cbb7`; the measurement in Done-when and the M-0024 test are open; desk research 2026-12-23, see Research below. |
 
 ## Problem
@@ -21,7 +21,7 @@ built, and no `opts-bevy` tile module exists. M-0024's card also names an integr
 - `crates/opts-world-load/src/tile/streaming.rs`: the only `Task`/`spawn` words are in doc comments
   (line 87-88); no `AsyncComputeTaskPool` in the tile path.
 - `ls crates/opts-bevy/tests/map_stream_sync.rs`: no such file.
-- `docs/dev/BOARD.md` (M-0024 block): "the `opts-bevy` module does not" exist; the async item is open.
+- `docs/planning/BOARD.md` (M-0024 block): "the `opts-bevy` module does not" exist; the async item is open.
 - `docs/src/roadmap/phase-4/M-0024.md:7`: "async jobs, `opts-bevy` module and extraction open".
 
 ## Next
@@ -38,9 +38,9 @@ built, and no `opts-bevy` tile module exists. M-0024's card also names an integr
 
 ## Research (2026-12-23)
 
-Desk research note: [ISS-070 and ISS-071: height service, normals, water, tile streaming threads (2026-12-23)](../research/iss070-071-terrain-streaming-2026-12-23.md).
+Desk research note: [ISS-070 and ISS-071: height service, normals, water, tile streaming threads (2026-12-23)](../../../dev/research/iss070-071-terrain-streaming-2026-12-23.md).
 
-- Answered: the only work of a tile load on a pool is the read and parse of the base `.map` file for the first two queued tiles (§6.1, [`tile/streaming.rs:19-34`](../../../crates/opts-world-load/src/tile/streaming.rs)). The rest runs on the frame, in budgeted steps (§6.2). The "no `AsyncComputeTaskPool`" evidence of this issue is stale.
+- Answered: the only work of a tile load on a pool is the read and parse of the base `.map` file for the first two queued tiles (§6.1, [`tile/streaming.rs:19-34`](../../../../crates/opts-world-load/src/tile/streaming.rs)). The rest runs on the frame, in budgeted steps (§6.2). The "no `AsyncComputeTaskPool`" evidence of this issue is stale.
 - Answered: the measurements in `streaming-performance.md` §9 (Spandau, one flight, worst frame 36.9 ms) do not support more threading for driving; the loading-screen cost is cold model loading, which the parse job does not touch (§6.3).
 - Open for the owner: whether one Spandau run is enough for the "Done when" measurement clause. Needs traffic on, a second map, and the prefetch measured on and off (§6.5). Owner decides.
 - Answered: `crates/opts-bevy/tests/map_stream_sync.rs` exists; it tests the coordinator only, not tile streaming. Not run here (§6.5).

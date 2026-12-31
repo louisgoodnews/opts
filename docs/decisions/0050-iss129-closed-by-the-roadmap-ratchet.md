@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-03 |
 | **Decided by** | the coordinating session, on a read-only research report (agent `a65e8d48`), verified in `scripts/roadmap_audit.py`, `scripts/roadmap_hash_ratchet.py` and `docs/dev/roadmap-hash-baseline.txt` |
-| **Scope** | [ISS-129](../dev/issues/ISS-129-roadmap-x-line-hash.md), [decision 0032](0032-roadmap-hash-ratchet.md) |
+| **Scope** | [ISS-129](../planning/issues/gaps/ISS-129-roadmap-x-line-hash.md), [decision 0032](0032-roadmap-hash-ratchet.md) |
 
 ## Context
 

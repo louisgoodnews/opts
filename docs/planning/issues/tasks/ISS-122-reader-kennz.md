@@ -38,6 +38,6 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-[Review note](../research/review-122-2026-12-24.md): needs fixes first.
+[Review note](../../../dev/research/review-122-2026-12-24.md): needs fixes first.
 
 Spec fixes 1 and 2 of the review applied on 2026-12-25. The review also says a cut inside the number can parse; `record.rs` rejects it (no letter code follows), so the spec says only the letter-code case.

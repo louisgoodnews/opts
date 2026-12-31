@@ -6,7 +6,7 @@
 | **Milestone** | none |
 | **Status** | in progress 2026-12-27: code in `ce3bcc24`; warm commit-tier timing open |
 | **Area** | CI tooling (`scripts/local_ci.py`, `scripts/pre-commit`, `scripts/prflow/`) |
-| **Source** | [gate optimisation research](../research/gate-optimisation-2026-12-27.md), option D |
+| **Source** | [gate optimisation research](../../../dev/research/gate-optimisation-2026-12-27.md), option D |
 
 ## Summary
 

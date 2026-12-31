@@ -1,6 +1,6 @@
 # Crate split: budget room for the exhaust-outlet work (M-0117, ISS-038)
 
-> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](issues/ISS-034-total-line-budget.md)).
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](../planning/issues/gaps/ISS-034-total-line-budget.md)).
 
 Branch `agent/weather-2`, based on `agent/split-game` (the `opts-vdf` split, `27372ee1`). Purpose:
 the staged exhaust-outlet work (M-0117) takes two crates over their total line budgets

@@ -3,7 +3,7 @@
 The VM runs a script that the checker accepted. It lives in the crate `opts-script-lang`
 (layer L2, no engine dependency), in `crates/opts-script-lang/src/vm/`. Strategy item T3 and its
 acceptance tests A2 and A3 are in [ISS-219](../../dev/research/opts-scripting/219-strategy.md)
-and [ISS-222](../../dev/issues/ISS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md).
+and [ISS-222](../../planning/issues/tasks/ISS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md).
 
 ## Pipeline
 

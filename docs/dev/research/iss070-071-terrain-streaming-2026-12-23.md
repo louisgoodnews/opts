@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-070](../issues/ISS-070-tile-streaming-async-jobs.md), [ISS-071](../issues/ISS-071-terrain-height-service-and-water.md) |
+| **Issue(s)** | [ISS-070](../../planning/issues/tasks/ISS-070-tile-streaming-async-jobs.md), [ISS-071](../../planning/issues/bugs/ISS-071-terrain-height-service-and-water.md) |
 | **Cards** | [M-0024](../../src/roadmap/phase-4/M-0024.md), [M-0025](../../src/roadmap/phase-4/M-0025.md), [M-0053](../../src/roadmap/phase-4/M-0053.md), [M-0186](../../src/roadmap/phase-20/M-0186.md), [M-0190](../../src/roadmap/phase-20/M-0190.md), [M-0089](../../src/roadmap/phase-4/M-0089.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |

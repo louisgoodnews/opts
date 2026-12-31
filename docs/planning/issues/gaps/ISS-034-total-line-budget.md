@@ -2,11 +2,11 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-034 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-034 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (code quality) |
-| **Milestone** | [M-0147](../../src/roadmap/phase-15/M-0147.md) Structure Audit v2 and the ratchet gates (the ratchet this extends); the file limit is [M-0151](../../src/roadmap/phase-15/M-0151.md) |
+| **Milestone** | [M-0147](../../../src/roadmap/phase-15/M-0147.md) Structure Audit v2 and the ratchet gates (the ratchet this extends); the file limit is [M-0151](../../../src/roadmap/phase-15/M-0151.md) |
 | **Audit** | Project audit 2026-11-18, architecture 4 (PRJ-14) |
-| **Status** | superseded: the owner dropped the per-crate total budget on 2026-11-27 (`6780c232`); no replacing check, recorded in [ISS-093](ISS-093-epic-code-audit-and-monitoring.md). The per-file and per-function ratchets stay. |
+| **Status** | superseded: the owner dropped the per-crate total budget on 2026-11-27 (`6780c232`); no replacing check, recorded in [ISS-093](../epics/ISS-093-epic-code-audit-and-monitoring.md). The per-file and per-function ratchets stay. |
 
 ## Problem
 
@@ -18,7 +18,7 @@ The 2026-11-18 audit found that `structure_audit.py check` passes, but every rat
 2. `check_crate_budget` in `scripts/structure_audit.py` fails when a crate is over its budget, or has no entry. A budget is only lowered by hand; `seed` does not write it, so `seed` cannot absorb growth.
 3. The budgets are set to the totals on 2026-11-22 (opts-game 91,320; opts-bevy 45,877; 17 crates, 211,399 in all). No per-file or per-function ratchet was raised.
 4. `scripts/test_structure_audit.py` has `test_the_total_budget_per_crate_fails_on_growth_and_on_a_missing_entry`: a one-line growth fails with `over its total budget of`, a missing entry fails with `not in docs/dev/crate-budget.txt`, and the tree passes at the budget.
-5. The spec is in [setup.md](../../src/contributing/setup.md) (the structure step).
+5. The spec is in [setup.md](../../../src/contributing/setup.md) (the structure step).
 
 ## Checks
 

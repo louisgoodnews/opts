@@ -8,7 +8,7 @@
 | **Scope** | `opts-catalogue-service` startup (`open_catalogue_with_retry`, `start_catalogue_service`); `opts-catalogue` open unchanged |
 
 ## Context
-[ISS-131](../dev/issues/ISS-131-catalogue-open-failure-not-retried.md): the first-run log showed `database is locked` after the 5 s busy wait of one open (decision 0040 (on branch `agent/first-run-errors`, not yet on master), on `agent/first-run-errors`). Startup logged the error and returned. No catalogue service was inserted, so no discovery ran, the menus stayed empty, and the player saw nothing but a log line.
+[ISS-131](../planning/issues/bugs/ISS-131-catalogue-open-failure-not-retried.md): the first-run log showed `database is locked` after the 5 s busy wait of one open (decision 0040 (on branch `agent/first-run-errors`, not yet on master), on `agent/first-run-errors`). Startup logged the error and returned. No catalogue service was inserted, so no discovery ran, the menus stayed empty, and the player saw nothing but a log line.
 
 Every `Catalogue::open` writes (`schema::prepare` runs `INSERT ... ON CONFLICT` on `meta`), so a second connection that holds the write lock makes the open wait for the full busy timeout and then fail.
 

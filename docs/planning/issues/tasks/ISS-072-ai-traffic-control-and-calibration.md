@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-072 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
-| **Milestone** | [M-0049](../../src/roadmap/phase-4/M-0049.md) AI Road Traffic (depth in [M-0111](../../src/roadmap/phase-11/M-0111.md)) |
+| **Milestone** | [M-0049](../../../src/roadmap/phase-4/M-0049.md) AI Road Traffic (depth in [M-0111](../../../src/roadmap/phase-11/M-0111.md)) |
 | **Status** | in progress: legacy AI list reader in `be8ece11`; control methods, `[splinehelper]` arms and calibration are open; desk research 2026-12-23, see Research below. |
 
 ## Problem
@@ -24,7 +24,7 @@ scheduled AI are done. Four things in M-0049 stay open:
 - Control table: `"traffic.dump"`, `"traffic.scheduled"`, `"traffic.set_density"` (grep under
   `crates/`).
 - `docs/src/roadmap/phase-4/M-0049.md:42`: legacy `[ailist]` "still skipped"; line 52: Q-AI04 open.
-- `docs/dev/BOARD.md`, M-0049 block: debug overlay done; "`traffic.*` control methods" open.
+- `docs/planning/BOARD.md`, M-0049 block: debug overlay done; "`traffic.*` control methods" open.
 
 ## Next
 
@@ -41,7 +41,7 @@ scheduled AI are done. Four things in M-0049 stay open:
 
 ## Research (2026-12-23)
 
-Full note: [ISS-072 and ISS-078 AI traffic research](../research/iss072-078-ai-traffic-2026-12-23.md).
+Full note: [ISS-072 and ISS-078 AI traffic research](../../../dev/research/iss072-078-ai-traffic-2026-12-23.md).
 
 - Item 1 (control methods): neither M-0049 nor control-protocol.md names a missing method; only dump and set_density are named, both built. Proposed: one read-only `traffic.density` (note section 2).
 - Item 2 (`[splinehelper]`): these are junction arms, spline profiles inside `.sco` objects, not AI scripts. They are parsed but not turned into lanes. No corpus count of arms exists (note section 3).

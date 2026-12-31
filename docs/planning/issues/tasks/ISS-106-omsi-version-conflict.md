@@ -39,7 +39,7 @@ The hub states one version rule: which string names the build, and which build e
 
 ## Research (2026-12-23)
 
-Desk research note: [iss051-100-106 community facts](../research/iss051-100-106-community-facts-2026-12-23.md).
+Desk research note: [iss051-100-106 community facts](../../../dev/research/iss051-100-106-community-facts-2026-12-23.md).
 
 - Answered: no public changelog found that ties 2.3.004 or 2.2.032 to a date or Steam build. Only one store listing snippet shows v2.3.004 for the base game (section 4).
 - Still open: the Steam build mapping (SteamDB patch notes not reachable from this run). The source for the rail-feature version is not found; the only 2.2.032 statement is the repo's own, tagged [SDK] without a source.

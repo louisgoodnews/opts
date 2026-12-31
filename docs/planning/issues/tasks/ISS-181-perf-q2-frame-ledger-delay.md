@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P0 |
-| **Milestone** | [M-0186](../../src/roadmap/phase-20/M-0186.md) (phase 20) |
+| **Milestone** | [M-0186](../../../src/roadmap/phase-20/M-0186.md) (phase 20) |
 | **Status** | open: owner decided 2026-12-11: frame ledger, a visible spawn delay is accepted; not yet in code (M-0186); recorded in `docs/src/roadmap/phase-20/M-0186.md` |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 2 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §9 question 2 |
 
 ## Summary
 
@@ -21,4 +21,4 @@ The options list from the audit is kept below for the record.
 
 ## Research (2026-12-24)
 
-Note: [iss181-2026-12-24.md](../research/iss181-2026-12-24.md). Partly carried out: the decision is recorded, but no frame ledger exists in code (`crates/opts-stream-budget/src/frame.rs`), and the 30 % threshold has no metric yet. ISS-177 still says C4 is deferred.
+Note: [iss181-2026-12-24.md](../../../dev/research/iss181-2026-12-24.md). Partly carried out: the decision is recorded, but no frame ledger exists in code (`crates/opts-stream-budget/src/frame.rs`), and the 30 % threshold has no metric yet. ISS-177 still says C4 is deferred.

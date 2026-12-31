@@ -37,7 +37,7 @@ One figure, with its definition, its scan date and its command, used in every pa
 
 ## Resolution (2026-11-29)
 
-- **Presence (the scan's question):** 14,459 of 16,523 listed tiles are present in their map folder (2,064 missing); exact-case and case-insensitive agree. Command: `python3 scripts/install_counts.py --install "<OMSI_ROOT>" --tiles --date 2026-11-29`. Recorded in [report 01, Re-count](../../knowledge/reports/01-installation-inventory.md#re-count-2026-11-29-iss-105-iss-107).
+- **Presence (the scan's question):** 14,459 of 16,523 listed tiles are present in their map folder (2,064 missing); exact-case and case-insensitive agree. Command: `python3 scripts/install_counts.py --install "<OMSI_ROOT>" --tiles --date 2026-11-29`. Recorded in [report 01, Re-count](../../../knowledge/reports/01-installation-inventory.md#re-count-2026-11-29-iss-105-iss-107).
 - **Requirement (the spec's Q-G04 question):** not answerable from files. The proxy (a missing tile named by a timetable, list, situation or Chrono text of its map) finds 0 of 2,064. Whether a route requires a listed tile stays open, needs an in-game test.
 - **Spec figure:** `global-cfg.md` Q-G04 and Q-M09 in `tiles.md` now state the 2026-11-29 figures with scope and command. The 11,471 of 16,639 figure is kept only as "not reproduced"; the 36 coordinate mismatches reproduce, the 116 extra records do not.
 - **18,307 and 18,309:** explained by scope (2 `.map` files lie outside `maps/`), see ISS-107.

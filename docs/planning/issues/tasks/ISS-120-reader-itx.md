@@ -38,4 +38,4 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-[Review note](../research/review-120-2026-12-24.md): needs fixes first (the spec page has a wrong `BadPath` rule for an empty destination, a wrong "cut mid-entry" claim, and a file count that reads as 11).
+[Review note](../../../dev/research/review-120-2026-12-24.md): needs fixes first (the spec page has a wrong `BadPath` rule for an empty destination, a wrong "cut mid-entry" claim, and a file count that reads as 11).

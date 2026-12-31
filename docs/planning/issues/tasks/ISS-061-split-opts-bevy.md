@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-061 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-061 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | to be triaged |
-| **Status** | in progress: stages 1 and 2 on master, budget gate removed 2026-11-27; the research suggests ISS-065 supersedes this, not decided ([research note](../research/iss061-2026-12-24.md)). |
+| **Status** | in progress: stages 1 and 2 on master, budget gate removed 2026-11-27; the research suggests ISS-065 supersedes this, not decided ([research note](../../../dev/research/iss061-2026-12-24.md)). |
 
 ## Problem
 
@@ -69,6 +69,6 @@ Modules that depend on other modules (`environment`, `weather`, `camera`, `vehic
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss061-2026-12-24.md).
+[Research note](../../../dev/research/iss061-2026-12-24.md).
 
 The moves in this issue are already on master and `opts-bevy` is about 40,600 lines, but the budget gate that set the target was removed on 2026-11-27; the issue can likely close as superseded by ISS-065.

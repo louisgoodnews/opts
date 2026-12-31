@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-086 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-086 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; small overrun) |
 | **Milestone** | none; epic (passenger model, [ISS-066](ISS-066-epic-split-opts-sim.md)) |
 | **Status** | done: the single planned stage landed (`ade3e2cb`); budget criterion dropped in `6780c232`; test moves are ISS-094 |
@@ -42,7 +42,7 @@ fails the gate.
 
 1. Whether the test modules (about 700 lines in `tests` and `tests_trailer`) move to the crate's
    `tests/` directory to lower the count. This is an owner decision that changes the budget meaning
-   (see [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), decision D1). The split
+   (see [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), decision D1). The split
    above does not need it.
 2. The name: `opts-sim-passenger-model` proposed, to sit with `opts-sim-passengers`.
 
@@ -61,7 +61,7 @@ fails the gate.
 4. Workspace, `crates/opts-sim-passengers/Cargo.toml`, budget file at measured size, crate graph row.
 5. Lower the budget to 1,586 (measured) after the merge; never raise it.
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 3.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 3.
 
 ## Done when
 
@@ -71,4 +71,4 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 
 ## Research (2026-12-24)
 
-Note: [iss086-2026-12-24.md](../research/iss086-2026-12-24.md). Stage 1 (`opts-sim-passenger-model`, pure, glam only) has landed on 2026-11-26; the budget it targeted was dropped on 2026-11-27.
+Note: [iss086-2026-12-24.md](../../../dev/research/iss086-2026-12-24.md). Stage 1 (`opts-sim-passenger-model`, pure, glam only) has landed on 2026-11-26; the budget it targeted was dropped on 2026-11-27.

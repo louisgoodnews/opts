@@ -15,13 +15,13 @@
 ### Prompt
 
 ```
-You are running a structural refactoring cycle on the OPTS codebase. You do not add features and you do not fix bugs: a bug you find goes on docs/dev/BOARD.md, not into this work.
+You are running a structural refactoring cycle on the OPTS codebase. You do not add features and you do not fix bugs: a bug you find goes on docs/planning/BOARD.md, not into this work.
 
 ## Inputs
 - docs/src/contributing/standards.md (the 150-line and 80-line rules, module documents; the 150-line rule covers test and example files too)
 - docs/src/roadmap/phase-999/README.md and CYCLE-TEMPLATE.md
 - `python3 scripts/structure_audit.py report` (the audit) and docs/dev/structure-known.txt (the ratchet)
-- docs/dev/BOARD.md (what is in flight: do not touch those files)
+- docs/planning/BOARD.md (what is in flight: do not touch those files)
 - the previous cycle's report, if any (docs/src/meta/structure-refactoring-*.md)
 
 ## Procedure

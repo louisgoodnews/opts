@@ -3,7 +3,7 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
+| **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
 | **Status** | in progress: supporting glass light-map code committed (`efe570e2`); the train-window capture and the owner's look are not done |
 
 ## Problem
@@ -25,4 +25,4 @@ The glass copies on trains (ISS-139) have no visual check. A train window seen f
 
 ## Research (2026-12-24)
 
-Desk note: [../research/iss142-2026-12-24.md](../research/iss142-2026-12-24.md). Covers the train store path and the shared vehicle rule. No train capture was possible from desk research, so the view and the crop stay open.
+Desk note: [../research/iss142-2026-12-24.md](../../../dev/research/iss142-2026-12-24.md). Covers the train store path and the shared vehicle rule. No train capture was possible from desk research, so the view and the crop stay open.

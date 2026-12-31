@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0200](../../src/roadmap/phase-20/M-0200.md) (phase 20) |
+| **Milestone** | [M-0200](../../../src/roadmap/phase-20/M-0200.md) (phase 20) |
 | **Status** | open: owner 2026-12-11: measure first; not started; desk research 2026-12-23, see Research below |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §6 C5 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §6 C5 |
 
 ## Summary
 
@@ -23,7 +23,7 @@ C5 decided 2026-12-11: measure first. Changed 2026-12-11: replaces the earlier "
 
 ## Research (2026-12-23)
 
-Desk research note: [iss162-178-sim-data-structures-2026-12-23](../research/iss162-178-sim-data-structures-2026-12-23.md).
+Desk research note: [iss162-178-sim-data-structures-2026-12-23](../../../dev/research/iss162-178-sim-data-structures-2026-12-23.md).
 
 - Answered: `std::simd` is nightly-only per search snippets (not fetched; `doc.rust-lang.org` did not resolve); pinned toolchain is 1.97.1 (section 6.1).
 - Stable alternative `wide` 1.8.0: Zlib OR Apache-2.0 OR MIT, Rust 1.90 (section 6.2). Autovectorisable SoA scalar code needs no crate and no `unsafe`.

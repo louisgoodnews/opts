@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-090 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-090 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 2-line overrun) |
-| **Milestone** | none; epic (split of `opts-bevy`, [ISS-061](ISS-061-split-opts-bevy.md)) |
-| **Status** | in progress: the Bevy-free core landed (`3bb848bf`); the planned `ladder` and `resolve` moves did not happen and the epic is not closed ([research note](../research/iss090-2026-12-24.md)) |
+| **Milestone** | none; epic (split of `opts-bevy`, [ISS-061](../tasks/ISS-061-split-opts-bevy.md)) |
+| **Status** | in progress: the Bevy-free core landed (`3bb848bf`); the planned `ladder` and `resolve` moves did not happen and the epic is not closed ([research note](../../../dev/research/iss090-2026-12-24.md)) |
 
 ## Problem
 
@@ -38,7 +38,7 @@ budget is 1,030, an estimate from ISS-061 (2026-11-25). It is over by 2 lines an
 
 ## Decisions needed
 
-1. The Bevy exemption for `opts-light-quality-core` ([ISS-063](ISS-063-bevy-dependency-rule.md), rule 4).
+1. The Bevy exemption for `opts-light-quality-core` ([ISS-063](../tasks/ISS-063-bevy-dependency-rule.md), rule 4).
    Needed before the merge.
 2. Whether a 2-line overrun should be solved by a split (this epic) or by cutting 2 lines. The brief
    asks for the split.
@@ -61,7 +61,7 @@ budget is 1,030, an estimate from ISS-061 (2026-11-25). It is over by 2 lines an
 4. Workspace, `crates/opts-light-quality/Cargo.toml`, budget file at measured size, crate graph row.
 5. Lower `opts-light-quality` to its measured total after the merge; never raise it.
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 7.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 7.
 
 ## Done when
 
@@ -71,4 +71,4 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 
 ## Research (2026-12-24)
 
-Note: [iss090-2026-12-24.md](../research/iss090-2026-12-24.md). A Bevy-free core (`levels` only, no dependencies) has landed on 2026-11-26; `ladder` and `resolve` stayed in the facade, so the planned Bevy exemption is not needed.
+Note: [iss090-2026-12-24.md](../../../dev/research/iss090-2026-12-24.md). A Bevy-free core (`levels` only, no dependencies) has landed on 2026-11-26; `ladder` and `resolve` stayed in the facade, so the planned Bevy exemption is not needed.

@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P0 |
-| **Milestone** | [M-0186](../../src/roadmap/phase-20/M-0186.md) (phase 20) |
+| **Milestone** | [M-0186](../../../src/roadmap/phase-20/M-0186.md) (phase 20) |
 | **Status** | open: adopted by the owner 2026-12-11; no design or code yet (M-0186 not started) |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N1; §6 C4 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §5 N1; §6 C4 |
 
 ## Summary
 
@@ -23,4 +23,4 @@ N1 decided 2026-12-11: adopt, as the frame ledger of M-0186. Changed 2026-12-11:
 
 ## Research (2026-12-24)
 
-[Desk research note](../research/iss165-2026-12-24.md): the only budget today is the 8 ms wall-clock streaming budget, and frame times are already held in the render stats. The written design still needs the frame target, the cost classes and the p90 window.
+[Desk research note](../../../dev/research/iss165-2026-12-24.md): the only budget today is the 8 ms wall-clock streaming budget, and frame times are already held in the render stats. The written design still needs the frame target, the cost classes and the p90 window.

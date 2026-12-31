@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-066 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-066 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic. Builds on the earlier opts-sim split plan (`docs/dev/crate-split-sim.md`) |
-| **Status** | in progress: stages 1 to 3 on master; the vehicle split is not done ([research note](../research/iss066-2026-12-24.md)). |
+| **Status** | in progress: stages 1 to 3 on master; the vehicle split is not done ([research note](../../../dev/research/iss066-2026-12-24.md)). |
 
 ## Problem
 
@@ -68,6 +68,6 @@ The collision module was already moved out to `opts-collision` (per `docs/dev/cr
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss066-2026-12-24.md).
+[Research note](../../../dev/research/iss066-2026-12-24.md).
 
 Stages 1 to 3 are on master, and the `script` module has no code dependency on `vehicle`, so it can move before the vehicle split.

@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-092 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-092 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 6-line overrun) |
-| **Milestone** | none; epic (split of `opts-bevy`, [ISS-061](ISS-061-split-opts-bevy.md)) |
+| **Milestone** | none; epic (split of `opts-bevy`, [ISS-061](../tasks/ISS-061-split-opts-bevy.md)) |
 | **Status** | in progress: Bevy-free parts moved to `opts-spatial-zones-core` and `-model` (`45a3f729`), not the planned `-view` crate; the change is not recorded as closing the epic |
 
 ## Problem
@@ -40,7 +40,7 @@ is 946, from 2026-11-25 (crate split from `opts-bevy`). It is over by 6 lines an
 
 ## Decisions needed
 
-1. The Bevy exemption for `opts-spatial-zones-view` ([ISS-063](ISS-063-bevy-dependency-rule.md), rule 4).
+1. The Bevy exemption for `opts-spatial-zones-view` ([ISS-063](../tasks/ISS-063-bevy-dependency-rule.md), rule 4).
 2. Facade or consumer change: `opts-bevy` depends on `opts-spatial-zones` and uses the overlay and
    ceiling. A facade cannot re-export the view (the view depends on the base, and a re-export in the base
    would be a cycle). Either `opts-bevy` depends on the view directly (a consumer path change) or the
@@ -63,7 +63,7 @@ is 946, from 2026-11-25 (crate split from `opts-bevy`). It is over by 6 lines an
    measured size, crate graph row.
 5. Lower `opts-spatial-zones` to 635 (measured) after the merge; never raise it.
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 9.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 9.
 
 ## Done when
 

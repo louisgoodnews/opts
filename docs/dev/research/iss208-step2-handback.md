@@ -1,6 +1,6 @@
 # Hand-back: ISS-208 step 2, glTF export of the bench kit (2026-12-27)
 
-Branch `agent/iss208-step2` from `origin/master` (`1422c373`). Ticket: [ISS-208](../issues/ISS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md).
+Branch `agent/iss208-step2` from `origin/master` (`1422c373`). Ticket: [ISS-208](../../planning/issues/stories/ISS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md).
 Scope: the export in `sdk/kits/bench.py` and its helpers. No Blender was run (none is installed here, and the Blender MCP tools were not used).
 
 ## Done

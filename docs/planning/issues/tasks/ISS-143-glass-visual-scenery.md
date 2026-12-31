@@ -3,7 +3,7 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0176](../../src/roadmap/phase-12/M-0176.md) |
+| **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
 | **Status** | decided 2026-12-27 by the agent (decision 0085): one facade near the bus route, captured with and without AO, facade picked in the game run. Open: the capture and the owner's look. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
@@ -26,4 +26,4 @@ The glass copies on scenery objects (ISS-140) have no visual check. A building w
 
 ## Research (2026-12-24)
 
-Desk note: [../research/iss143-2026-12-24.md](../research/iss143-2026-12-24.md). Covers the scenery glass copy path and the options for a facade check. The facade choice and the capture stay open.
+Desk note: [../research/iss143-2026-12-24.md](../../../dev/research/iss143-2026-12-24.md). Covers the scenery glass copy path and the options for a facade check. The facade choice and the capture stay open.

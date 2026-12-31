@@ -2,10 +2,10 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-062 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-062 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | to be triaged |
-| **Status** | in progress: stage 1 leaves on master, stage 2 is the `opts-game-state` facade; feature modules are still in `opts-game` ([research note](../research/iss062-2026-12-24.md)). |
+| **Status** | in progress: stage 1 leaves on master, stage 2 is the `opts-game-state` facade; feature modules are still in `opts-game` ([research note](../../../dev/research/iss062-2026-12-24.md)). |
 
 ## Problem
 
@@ -84,6 +84,6 @@ checked again after stage 2.
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss062-2026-12-24.md).
+[Research note](../../../dev/research/iss062-2026-12-24.md).
 
 Stage 1 leaves are on master, and stage 2 exists as the `opts-game-state` facade; the feature modules (weather, passengers, help, save) are still in `opts-game` and are tracked by ISS-084 and ISS-064.

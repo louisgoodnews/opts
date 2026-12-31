@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue** | [ISS-083](../issues/ISS-083-audit-against-coding-rules.md) |
+| **Issue** | [ISS-083](../../planning/issues/tasks/ISS-083-audit-against-coding-rules.md) |
 | **Scope** | The coding standards, the documentation standards, the setup and developer-switch pages, and the checks that `scripts/pre-commit` runs |
 | **Code basis** | Branch `agent/iss-083-audit-against-coding-rules`, based on integration `6449ee30` (82 workspace crates, 3,558 measured `.rs` files, 666 Markdown files) |
 | **Status** | First pass: measurement only. Nothing was fixed and no rule was changed. |

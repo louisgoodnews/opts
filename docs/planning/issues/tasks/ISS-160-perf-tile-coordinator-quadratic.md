@@ -3,13 +3,13 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P0 |
-| **Milestone** | [M-0188](../../src/roadmap/phase-20/M-0188.md) (phase 20) |
+| **Milestone** | [M-0188](../../../src/roadmap/phase-20/M-0188.md) (phase 20) |
 | **Status** | in progress: indexed coordinator lookup merged in `c2942f39` (PR #37; code `95eaa2bd`); in-flight limit and load timings open |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §1.1 item 6; §7.2 item 3 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 6; §7.2 item 3 |
 
 ## Summary
 
-`coordinator.rs:77-81` linear scan, called from `:39-42`, quadratic for large maps. `PREFETCH_IN_FLIGHT` is 2 (`crates/opts-world-load/src/load_job.rs:25`) on a 16-thread machine. Cold-cache open item at `docs/dev/BOARD.md:320` (Köln cold about 4 s, warm 0.2 s).
+`coordinator.rs:77-81` linear scan, called from `:39-42`, quadratic for large maps. `PREFETCH_IN_FLIGHT` is 2 (`crates/opts-world-load/src/load_job.rs:25`) on a 16-thread machine. Cold-cache open item at `docs/planning/BOARD.md:320` (Köln cold about 4 s, warm 0.2 s).
 
 ## Owner decision (2026-12-11)
 
@@ -23,7 +23,7 @@ R6 approved: go ahead: key set for the queue lookup, in-flight prefetch limit fr
 
 ## Research (2026-12-23)
 
-Desk research note: [spawn cost and tile coordinator, 2026-12-23](../research/iss157-161-170-spawn-cost-2026-12-23.md).
+Desk research note: [spawn cost and tile coordinator, 2026-12-23](../../../dev/research/iss157-161-170-spawn-cost-2026-12-23.md).
 
 - Answered: the linear scan is real, but the game keeps the coordinator at no more than two keys per frame (`streaming.rs:24-30`), so it is quadratic only for a direct caller such as the existing bench (§5.1-§5.2).
 - Answered: FIFO order must be kept by any key set; `cancel` and `retain` must update it too (§5.3).

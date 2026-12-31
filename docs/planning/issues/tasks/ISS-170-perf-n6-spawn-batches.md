@@ -3,9 +3,9 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P1 |
-| **Milestone** | [M-0189](../../src/roadmap/phase-20/M-0189.md) (phase 20) |
+| **Milestone** | [M-0189](../../../src/roadmap/phase-20/M-0189.md) (phase 20) |
 | **Status** | open: spike answered on desk 2026-12-27: no batch format until the apply cost is measured in [ISS-242](ISS-242-perf-spawn-batch-measurement.md). See "Spike answer, 2026-12-27" in the desk note |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §5 N6 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §5 N6 |
 
 ## Summary
 
@@ -22,7 +22,7 @@ N6 decided 2026-12-11: research spike first (measure the apply cost before any b
 
 ## Research (2026-12-23)
 
-Desk research note: [spawn cost and tile coordinator, 2026-12-23](../research/iss157-161-170-spawn-cost-2026-12-23.md).
+Desk research note: [spawn cost and tile coordinator, 2026-12-23](../../../dev/research/iss157-161-170-spawn-cost-2026-12-23.md).
 
 - Answered: Bevy 0.20.x provides `Commands::spawn_batch` and `insert_batch`, with the bounds and the `ChildOf` case (§4.2). OPTS uses neither.
 - Answered: transform static-subtree optimisation is on by default and not changed by OPTS (§4.3).

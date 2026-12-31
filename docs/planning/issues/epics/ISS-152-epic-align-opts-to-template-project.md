@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Issue** | ISS-152 |
 | **Severity** | feature (epic; no defect) |
-| **Milestone** | [M-0182](../../src/roadmap/phase-19/M-0182.md), Phase 19 (proposed 2026-12-09 by the project lead's request) |
+| **Milestone** | [M-0182](../../../src/roadmap/phase-19/M-0182.md), Phase 19 (proposed 2026-12-09 by the project lead's request) |
 | **Template** | `local/agentic-starter-for-rust-main` (untracked in this repository; the template's own rules are in its `docs/prompts/standard-crates.md`, `docs/rules/principles.md` and `docs/rules/rust.md`) |
 | **Status** | done (`a63a5730c`, 2026-12-29: stories C, D, and L implemented across `opts-cli`, `opts-logging`, `opts-debugging`, `opts-bevy`, and `opts-game`; all check/test clean) |
 
@@ -27,31 +27,31 @@ OPTS already has crates with these names or close to them. The epic cannot start
 | `crates/opts-cli` | 58 files, 4,754 lines: the command-line client of the running game's control protocol (`opts-cli --port 44201 <method>`), argument parsing, protocol types. L3. | A command protocol that operates the whole application: groups `app`, `debug`, `log`, `config`, `version`; `--dry-run`; `--format json`; fixed exit codes; generated completions. | **D1**: extend `opts-cli` with the template groups, keeping the control protocol as one group (recommended), or split the control client into its own crate and give `opts-cli` the template shape. |
 | `crates/opts-logging` | 25 files, 2,201 lines: centralised logging on `tracing`, `tracing-subscriber`, `tracing-appender`; non-blocking writers, subsystem routing, rotation, crash telemetry. L0. | Levels trace to error; typed key-value events; human and JSON output; sinks with size or time rolling; scopes per application, crate, module and file; spans with context; bounded queue with a documented drop policy; redaction; configuration from file, environment and flags. | **D2**: extend in place (recommended; the stack already matches the template's choice) or replace. The stack decision still has to be recorded in `docs/decisions/` (story L1). |
 | `crates/opts-debugger` | 1,111 lines: a development toolkit that reads frame, timing and trace files and bundles a run for debugging (ISS-096). | `opts-debugging`: crash reports, invariants, timing spans, introspection snapshots, health checks, debug-only helpers behind a feature flag. | **D3**: the name. `opts-debugger` (existing, a dev tool) and `opts-debugging` (the template crate) are one letter apart. Recommended: keep `opts-debugger` as the file-reading tool and create `opts-debugging` as the runtime toolkit, or rename `opts-debugger` into `opts-debugging` and move its frame tools under the new crate. |
-| Decision record | Decision records 0001 to 0059 exist (`docs/decisions/`). | Choosing a logging or debugging dependency is a decision; a research agent compares the options and the result is recorded in `docs/decisions/`. | **D4** decided: [decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md). |
+| Decision record | Decision records 0001 to 0059 exist (`docs/decisions/`). | Choosing a logging or debugging dependency is a decision; a research agent compares the options and the result is recorded in `docs/decisions/`. | **D4** decided: [decision 0058](../../../decisions/0058-iss152-d4-standard-crate-dependencies.md). |
 
 **Decided by the owner, 2026-12-09:**
 
 - **D1: extend `opts-cli`.** The template's command groups are added to the existing crate; the control-protocol client stays as one group.
 - **D2: extend `opts-logging` in place.** The existing `tracing` stack is kept; the template's requirements are added to it.
 - **D3: keep `opts-debugger`, create `opts-debugging`.** `opts-debugger` stays the frame and trace tool (ISS-096). `opts-debugging` is the runtime toolkit of the template (crash reports, invariants, timing, introspection, health checks).
-- **D5: exit codes follow the template (decided 2026-12-11 by the owner).** `0` success, `1` failure, `2` usage error, `3` connection error, `4` protocol error. Defined in `crates/opts-cli/src/exit.rs`, documented in [exit codes and output formats](../../crates/opts-cli-exit-codes-and-output.md). Connection and protocol codes move from `2` and `3`; usage errors move from `1` to `2`.
+- **D5: exit codes follow the template (decided 2026-12-11 by the owner).** `0` success, `1` failure, `2` usage error, `3` connection error, `4` protocol error. Defined in `crates/opts-cli/src/exit.rs`, documented in [exit codes and output formats](../../../crates/opts-cli-exit-codes-and-output.md). Connection and protocol codes move from `2` and `3`; usage errors move from `1` to `2`.
 - **D6: output format (decided 2026-12-11 by the owner).** `--format human|json` (default `human`) is the output flag. `--json` stays as an alias of `--format json`; the two cannot be combined.
-- **D4: dependencies ([decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md)).** `opts-logging` keeps `tracing` and adds no crate; `opts-debugging` uses std only; `opts-cli` adds `clap_complete` 4.6.12 (one new crate). Size rolling and redaction are written in `opts-logging`. The owner accepted these choices in commit `6c9405be`.
+- **D4: dependencies ([decision 0058](../../../decisions/0058-iss152-d4-standard-crate-dependencies.md)).** `opts-logging` keeps `tracing` and adds no crate; `opts-debugging` uses std only; `opts-cli` adds `clap_complete` 4.6.12 (one new crate). Size rolling and redaction are written in `opts-logging`. The owner accepted these choices in commit `6c9405be`.
 
 ## 3. Stories
 
 ### Story E0: decisions (first, nothing else starts before it)
 
 - [x] D1, D2 and D3 decided 2026-12-09, each with a line in the Decision section above.
-- [x] Research for the logging and debugging dependencies, compared against the current `tracing` stack; the result in `docs/decisions/` (D4): [decision 0058](../../decisions/0058-iss152-d4-standard-crate-dependencies.md), accepted 2026-12-09.
-- [x] Keep `ISS-152` as the umbrella epic with `ISS-192` for `opts-cli` (accepted 2026-12-29 per [iss152-owner-decisions-2026-12-29.md](../research/iss152-owner-decisions-2026-12-29.md)).
+- [x] Research for the logging and debugging dependencies, compared against the current `tracing` stack; the result in `docs/decisions/` (D4): [decision 0058](../../../decisions/0058-iss152-d4-standard-crate-dependencies.md), accepted 2026-12-09.
+- [x] Keep `ISS-152` as the umbrella epic with `ISS-192` for `opts-cli` (accepted 2026-12-29 per [iss152-owner-decisions-2026-12-29.md](../../../dev/research/iss152-owner-decisions-2026-12-29.md)).
 
 ### Story C: `opts-cli` (template crate 1)
 
 - [x] Command groups as data: `app` (`paths`, `status`), `debug` (`crashes`, `dump`, `check`), `log` (`tail`), `config` (`show`), `version`, and `completions` (`bash|zsh`). Existing control-protocol commands stay under `control`.
 - [x] `debug` drives `opts-debugging` (story D: `debug dump`, `debug check`, `debug crashes`). `log` tails log files (`log tail`; live level changes stay on `log.filter`). `config` shows client settings (`config show`). `version` prints versions (`version`).
 - [x] `version` group (first slice, branch `agent/iss152-version`): `opts-cli version` prints the `opts-cli`, protocol and `rust-version` versions with no server, human or `--format json`, exit `0`. Tests: `tests/version_test.rs`, `group::tests`, `version::tests`.
-- [x] Exit codes fixed and documented in one place (D5): `crates/opts-cli/src/exit.rs` and [the reference page](../../crates/opts-cli-exit-codes-and-output.md); usage errors return `2`. Tests: `run::tests::missing_command_and_bad_arguments_exit_with_the_usage_code`, `tests/protocol_test.rs` (codes 3 and 4).
+- [x] Exit codes fixed and documented in one place (D5): `crates/opts-cli/src/exit.rs` and [the reference page](../../../crates/opts-cli-exit-codes-and-output.md); usage errors return `2`. Tests: `run::tests::missing_command_and_bad_arguments_exit_with_the_usage_code`, `tests/protocol_test.rs` (codes 3 and 4).
 - [x] `--format human|json` on every command (a global flag), `--json` kept as an alias (D6). Tests: `run::tests::format_flag_and_json_alias_select_the_same_output`, `run::tests::an_unknown_format_is_a_usage_error_and_json_conflicts_with_format`.
 - [ ] Every command works without a prompt: inputs from flags, arguments or stdin.
 - [ ] `--dry-run` on every command with side effects.
@@ -105,5 +105,5 @@ OPTS already has crates with these names or close to them. The epic cannot start
 
 ## Research (2026-12-24 & 2026-12-29)
 
-- [Desk research note (2026-12-24)](../research/iss152-2026-12-24.md): the three crates against their stories.
-- [Owner decision recommendations (2026-12-29)](../research/iss152-owner-decisions-2026-12-29.md): recommendations for `app` subcommands, `opts-debugging` → `opts-logging` forwarding, epic structure, and `opts-game` wiring.
+- [Desk research note (2026-12-24)](../../../dev/research/iss152-2026-12-24.md): the three crates against their stories.
+- [Owner decision recommendations (2026-12-29)](../../../dev/research/iss152-owner-decisions-2026-12-29.md): recommendations for `app` subcommands, `opts-debugging` → `opts-logging` forwarding, epic structure, and `opts-game` wiring.

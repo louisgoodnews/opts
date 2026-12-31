@@ -1,7 +1,7 @@
 # ISS-190 findings: N2 snapshot-then-commit, steady-state breakdown and speed-up bound
 
 - **Date:** 2026-12-13
-- **Issue:** [ISS-190](../issues/ISS-190-perf-n2-snapshot-commit-spike.md) (supersedes [ISS-166](../issues/ISS-166-perf-n2-snapshot-commit-traffic.md))
+- **Issue:** [ISS-190](../../planning/issues/tasks/ISS-190-perf-n2-snapshot-commit-spike.md) (supersedes [ISS-166](../../planning/issues/tasks/ISS-166-perf-n2-snapshot-commit-traffic.md))
 - **Recommendation:** no-go for N2 as specified. **Proposed, not decided:** the owner decides.
 - **Base:** `8bfa439c` (master changed only docs after it). No code changed; the instrumentation used for the breakdown was reverted before this note was written.
 

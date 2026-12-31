@@ -3,11 +3,11 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P3 |
-| **Milestone** | none; moved from [M-0159](../../src/roadmap/phase-16/M-0159.md), which closed 2026-12-21 by owner request |
+| **Milestone** | none; moved from [M-0159](../../../src/roadmap/phase-16/M-0159.md), which closed 2026-12-21 by owner request |
 | **Status** | in progress: spatial playback at `door_world` with `Distance::new(1.0, 41.0)` implemented 2026-12-29 per decision 0088; open: dated game run and voice-file licence (owner). |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-game` passenger greetings (`passengers/greeting.rs`, `passengers/feed.rs`); audio playback |
-| **Decisions** | [0020](../../decisions/0020-m0159-voices-runtime-reference.md), [0029](../../decisions/0029-m0159-voice-rule.md) |
+| **Decisions** | [0020](../../../decisions/0020-m0159-voices-runtime-reference.md), [0029](../../../decisions/0029-m0159-voice-rule.md) |
 
 ## Summary
 
@@ -36,7 +36,7 @@ Not yet testable. Once question 1 is decided, write the criteria: the greeting p
 
 ## Research (2026-12-23)
 
-Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retarder](../research/iss073-196-sound-events-2026-12-23.md).
+Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retarder](../../../dev/research/iss073-196-sound-events-2026-12-23.md).
 
 - The greeting is non-spatial today (`passengers/greeting.rs:44-46`, no `.spatial` and no `Transform`).
 - Smallest change (section 6.4): pass `PassengerRig::door_world(entry, frames)` (`passengers/rig/doors.rs:56`) into the greeter, add `.spatial(Distance::new(1, 41))` and a `Transform`. Keep the `1/max` Bevy scale (`opts-audio/src/engine.rs:95`).
@@ -46,4 +46,4 @@ Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retar
 
 ## Research (2026-12-24)
 
-Desk research note: [greeting playback, spatial options and licence](../research/iss196-2026-12-24.md). The greeting is non-spatial (`greeting.rs:45-46`); the door position and spatial API exist to add it, and the owner must define "distance" and the voice licence.
+Desk research note: [greeting playback, spatial options and licence](../../../dev/research/iss196-2026-12-24.md). The greeting is non-spatial (`greeting.rs:45-46`); the door position and spatial API exist to add it, and the owner must define "distance" and the voice licence.

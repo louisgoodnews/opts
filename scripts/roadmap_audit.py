@@ -40,7 +40,7 @@ from roadmap_hash_ratchet import checked_lines, compare, read_baseline, unhashed
 ROOT = Path(__file__).resolve().parent.parent
 PHASES = ROOT / "docs/src/roadmap"
 ROADMAP = ROOT / "ROADMAP.md"
-BOARD = ROOT / "docs/dev/BOARD.md"
+BOARD = ROOT / "docs/planning/BOARD.md"
 FIELD_REPORTS = sorted((ROOT / "docs/src/quality").glob("field-report-*.md"))
 KNOWN = ROOT / "docs/dev/roadmap-audit-known.txt"
 

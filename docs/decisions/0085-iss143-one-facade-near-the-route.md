@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-143](../dev/issues/ISS-143-glass-visual-scenery.md); milestone [M-0176](../src/roadmap/phase-12/M-0176.md)
+- **Scope:** [ISS-143](../planning/issues/tasks/ISS-143-glass-visual-scenery.md); milestone [M-0176](../src/roadmap/phase-12/M-0176.md)
 
 ## Context
 The glass copies on scenery objects (ISS-140) have no visual check. The check needs one building facade with glass windows, seen from the street. The desk note of 2026-12-24 covers the glass copy path and the options. The facade itself is chosen in a game run.

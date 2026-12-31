@@ -21,7 +21,7 @@ You are implementing an approved OPTS milestone.
 ## Inputs
 - The approved milestone file from P-002
 - The Adversarial Review from P-003
-- dev/BOARD.md (updated in P-004)
+- planning/BOARD.md (updated in P-004)
 - All specs referenced by the plan
 - The OPTS workspace structure in crates/
 
@@ -55,7 +55,7 @@ Execute the implementation plan step by step. For each step:
    for the touched crates.
 2. Fix any failures before proceeding. Before a merge,
    `scripts/local-ci.sh` must exit 0 on the merged commit.
-3. Update the corresponding work item in dev/BOARD.md to "Review"
+3. Update the corresponding work item in planning/BOARD.md to "Review"
    or "Done" as appropriate.
 
 ### Documentation in docs/crates/

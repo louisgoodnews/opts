@@ -3,14 +3,14 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P0 |
-| **Milestone** | [M-0188](../../src/roadmap/phase-20/M-0188.md) (phase 20) |
+| **Milestone** | [M-0188](../../../src/roadmap/phase-20/M-0188.md) (phase 20) |
 | **Status** | open: owner decided 2026-12-11: measure the two other maps cold first; measurement not yet done (M-0188); recorded in `docs/src/roadmap/phase-20/M-0188.md` |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
-| **Audit** | [perf-paradigms-2026-12-11](../audits/perf-paradigms-2026-12-11.md) §9 question 7; §1.1 item 6 |
+| **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §9 question 7; §1.1 item 6 |
 
 ## Summary
 
-Should the two other reference maps be measured cold (P0 item 6) before any load-time decision? The BOARD record covers Köln only (`docs/dev/BOARD.md:320`).
+Should the two other reference maps be measured cold (P0 item 6) before any load-time decision? The BOARD record covers Köln only (`docs/planning/BOARD.md:320`).
 
 ## Decision (owner, 2026-12-11)
 
@@ -21,4 +21,4 @@ The options list from the audit is kept below for the record.
 
 ## Research (2026-12-24)
 
-Note: [iss186-2026-12-24.md](../research/iss186-2026-12-24.md). Not carried out: only Köln has a cold-cache measurement (BOARD.md:322, the issue cites :320). The method is in the protocol page §8; no run was made.
+Note: [iss186-2026-12-24.md](../../../dev/research/iss186-2026-12-24.md). Not carried out: only Köln has a cold-cache measurement (BOARD.md:322, the issue cites :320). The method is in the protocol page §8; no run was made.

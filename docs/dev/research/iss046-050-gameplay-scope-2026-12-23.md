@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-046](../issues/ISS-046-multiplayer-co-op-dispatch.md) · [ISS-047](../issues/ISS-047-career-and-progression.md) · [ISS-048](../issues/ISS-048-challenges-and-scoring.md) · [ISS-050](../issues/ISS-050-virtual-reality.md) |
+| **Issue(s)** | [ISS-046](../../planning/issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) · [ISS-047](../../planning/issues/gaps/ISS-047-career-and-progression.md) · [ISS-048](../../planning/issues/gaps/ISS-048-challenges-and-scoring.md) · [ISS-050](../../planning/issues/gaps/ISS-050-virtual-reality.md) |
 | **Cards** | [M-0167](../../src/roadmap/phase-18/M-0167.md) (career), [M-0172](../../src/roadmap/phase-18/M-0172.md) (challenges), [phase 18](../../src/roadmap/phase-18/README.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
@@ -256,7 +256,7 @@ Source: [crates.io JSON](https://crates.io/api/v1/crates/bevy_mod_openxr) and [R
 | at 90 Hz | 11.1 ms | 🌐 snippet |
 | at 120 Hz | 8.3 ms | 🌐 snippet |
 | Default app refresh | 72 Hz | 🌐 snippet |
-| ISS-185 target (owner, 2026-12-11) | 60 fps on high (16.7 ms), 30 fps on low (33.3 ms) | [ISS-185](../issues/ISS-185-perf-q6-frame-target.md); [performance protocol §6](../../src/architecture/performance-measurement-protocol.md) |
+| ISS-185 target (owner, 2026-12-11) | 60 fps on high (16.7 ms), 30 fps on low (33.3 ms) | [ISS-185](../../planning/issues/tasks/ISS-185-perf-q6-frame-target.md); [performance protocol §6](../../src/architecture/performance-measurement-protocol.md) |
 | Protocol status | "Proposed … Not yet accepted" (performance-measurement-protocol.md:5); no pass or fail until accepted (§6, line 71) | [K] |
 | Simulation step | 64 Hz fixed (app.rs:88) | [K] |
 
@@ -291,11 +291,11 @@ Owner decision needed: the VR frame target (and whether VR is a 90 Hz or a 72 Hz
 
 | File | Line or claim | Problem |
 | :--- | :--- | :--- |
-| [ISS-048](../issues/ISS-048-challenges-and-scoring.md) | Problem: "OPTS has no challenge rules and no scoring" | Stale: three crates exist (§2.1). |
-| [ISS-047](../issues/ISS-047-career-and-progression.md) | Problem: "No milestone or roadmap line plans it" | Stale: M-0167 exists, and a first version of the code runs on `master`. |
-| [ISS-050](../issues/ISS-050-virtual-reality.md) | Problem: "The vision does not mention VR" | Stale: vision.md:92. |
-| [ISS-050](../issues/ISS-050-virtual-reality.md) | "Done when": parity matrix row | No VR row in the matrix; the matrix predates the decision. |
-| [ISS-089](../issues/ISS-089-epic-split-opts-challenge.md) | Budget in `docs/dev/crate-budget.txt` | File removed in `6780c232` (2026-11-27). Budget reference stale. |
+| [ISS-048](../../planning/issues/gaps/ISS-048-challenges-and-scoring.md) | Problem: "OPTS has no challenge rules and no scoring" | Stale: three crates exist (§2.1). |
+| [ISS-047](../../planning/issues/gaps/ISS-047-career-and-progression.md) | Problem: "No milestone or roadmap line plans it" | Stale: M-0167 exists, and a first version of the code runs on `master`. |
+| [ISS-050](../../planning/issues/gaps/ISS-050-virtual-reality.md) | Problem: "The vision does not mention VR" | Stale: vision.md:92. |
+| [ISS-050](../../planning/issues/gaps/ISS-050-virtual-reality.md) | "Done when": parity matrix row | No VR row in the matrix; the matrix predates the decision. |
+| [ISS-089](../../planning/issues/epics/ISS-089-epic-split-opts-challenge.md) | Budget in `docs/dev/crate-budget.txt` | File removed in `6780c232` (2026-11-27). Budget reference stale. |
 | [M-0156](../../src/roadmap/phase-16/M-0156.md) | Status line 7: "`GiveChangeCoin` is logged only" | Stale: desk built, commit `8f548da4`. |
 | [parity matrix](../../../docs/audit/omsi-parity-matrix-2026-11-18.md) | GAP-06 (line 212): "MISSING" | Stale for the desk (§3.3); also no VR row. |
 | [session-save.md](../../src/architecture/session-save.md) §4 | Section table | Omits `career` (registered at `sections.rs:155`). |

@@ -58,4 +58,4 @@ Research: `docs/dev/research/opts-debugger-2026-11-26.md` (merged). The stages b
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss096-2026-12-24.md). `opts-debugger` exists with the `frames` and `escapes` tools; the research doc's advice to reuse `opts-cli` conflicts with owner decision 3 (own client), which the code follows. The owner needs to settle that and the trace routing.
+[Research note](../../../dev/research/iss096-2026-12-24.md). `opts-debugger` exists with the `frames` and `escapes` tools; the research doc's advice to reuse `opts-cli` conflicts with owner decision 3 (own client), which the code follows. The owner needs to settle that and the trace routing.

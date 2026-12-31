@@ -427,7 +427,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Kind** | OPTS concept (development toolkit) |
 | **Domain** | Engine and project |
 | **Definition** | A development toolkit crate for inspecting a run; no game crate depends on it. |
-| **Spec** | [ISS-096](../../dev/issues/ISS-096-epic-opts-debugger-toolkit.md) (open) |
+| **Spec** | [ISS-096](../../planning/issues/epics/ISS-096-epic-opts-debugger-toolkit.md) (open) |
 | **Report** | `docs/dev/research/opts-debugger-2026-11-26.md` (exists, checked by ls, 2026-12-14) |
 | **Code home** | `crates/opts-debugger/` (modules `frames`, `escapes`, `timing`, `bundle`, `trace`, `client`; checked by ls, 2026-12-14) |
 | **Evidence** | [K] `crates/opts-debugger/src/lib.rs` (module list); [K] root `Cargo.toml:153` (workspace member); [C] `grep -ln opts-debugger crates/*/Cargo.toml` finds only the crate's own manifest, 2026-12-14 |
@@ -742,7 +742,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Verified** | 2026-12-14, spec and code, glossary editor |
 | **Related** | [Hook](#hook) |
 
-### Board (docs/dev/BOARD.md)
+### Board (docs/planning/BOARD.md)
 
 | Field | Value |
 | :--- | :--- |
@@ -751,8 +751,8 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Definition** | The work board of items with checkbox markers; a script checks it against the roadmap pages. |
 | **Spec** | - |
 | **Report** | - |
-| **Code home** | `docs/dev/BOARD.md`; `scripts/roadmap_audit.py` (checked by ls, 2026-12-14) |
-| **Evidence** | [C] `grep -c '^- \[x\]' docs/dev/BOARD.md` gives 148, `'^- \[ \]'` gives 86, `'^- \[~\]'` gives 93, 2026-12-14; [K] `scripts/pre-commit` line 90 |
+| **Code home** | `docs/planning/BOARD.md`; `scripts/roadmap_audit.py` (checked by ls, 2026-12-14) |
+| **Evidence** | [C] `grep -c '^- \[x\]' docs/planning/BOARD.md` gives 148, `'^- \[ \]'` gives 86, `'^- \[~\]'` gives 93, 2026-12-14; [K] `scripts/pre-commit` line 90 |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | BOARD |
@@ -767,7 +767,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Kind** | Project process |
 | **Domain** | Engine and project |
 | **Definition** | A per-crate ceiling on code lines, checked by the structure gate. The owner dropped it on 2026-11-27. |
-| **Spec** | [ISS-034](../../dev/issues/ISS-034-total-line-budget.md) (status row) |
+| **Spec** | [ISS-034](../../planning/issues/gaps/ISS-034-total-line-budget.md) (status row) |
 | **Report** | - |
 | **Code home** | - (the file named in ISS-034 was removed; checked by ls, 2026-12-14) |
 | **Evidence** | [H] ISS-034 status: "superseded 2026-11-27 by the owner: the per-crate total budget is dropped"; [C] `ls docs/dev/crate-budget.txt` finds no file, 2026-12-14 |
@@ -878,10 +878,10 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | :--- | :--- |
 | **Kind** | Project process |
 | **Domain** | Engine and project |
-| **Definition** | An issue file `ISS-NNN-<slug>.md` in `docs/dev/issues/` that records one bug, gap or epic. |
-| **Spec** | [ISS-034](../../dev/issues/ISS-034-total-line-budget.md) (example) |
+| **Definition** | An issue file `ISS-NNN-<slug>.md` in `docs/planning/issues/` that records one bug, gap or epic. |
+| **Spec** | [ISS-034](../../planning/issues/gaps/ISS-034-total-line-budget.md) (example) |
 | **Report** | - |
-| **Code home** | `docs/dev/issues/` (checked by ls, 2026-12-14) |
+| **Code home** | `docs/planning/issues/` (checked by ls, 2026-12-14) |
 | **Evidence** | [H] file names and the header table (Issue, Severity, Milestone, Status) of ISS-034, ISS-096, ISS-097, ISS-098, ISS-106 |
 | **Status** | 🟢 Specified |
 | **Open** | - |
@@ -1013,7 +1013,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Kind** | Project process |
 | **Domain** | Engine and project |
 | **Definition** | The check that enforces the file and function size ratchets; run by the hook. |
-| **Spec** | [ISS-034](../../dev/issues/ISS-034-total-line-budget.md) (the ratchets that stay) |
+| **Spec** | [ISS-034](../../planning/issues/gaps/ISS-034-total-line-budget.md) (the ratchets that stay) |
 | **Report** | - |
 | **Code home** | `scripts/structure_audit.py` (`check` command), `scripts/test_structure_audit.py` (checked by ls, 2026-12-14) |
 | **Evidence** | [K] `scripts/pre-commit` lines 92 to 95 |

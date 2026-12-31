@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-03 |
 | **Decided by** | the coordinating session, on a read-only research report (agent `a8f9e258`) |
-| **Scope** | `crates/opts-bevy/src/model/texture_load.rs` (`find_texture`), [ISS-100](../dev/issues/ISS-100-texture-fallback-chain.md), `docs/src/formats/textures.md` |
+| **Scope** | `crates/opts-bevy/src/model/texture_load.rs` (`find_texture`), [ISS-100](../planning/issues/tasks/ISS-100-texture-fallback-chain.md), `docs/src/formats/textures.md` |
 
 ## Context
 

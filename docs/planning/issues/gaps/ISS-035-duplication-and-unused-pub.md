@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-035 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-035 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (code quality) |
-| **Milestone** | [M-0040](../../src/roadmap/phase-5/M-0040.md) Code-quality debt |
+| **Milestone** | [M-0040](../../../src/roadmap/phase-5/M-0040.md) Code-quality debt |
 | **Audit** | Project audit 2026-11-18, architecture 8 |
 | **Status** | done: duplication scan and unused-pub check in `1e376e19` (`scripts/dup_scan.py`, `scripts/test_dup_scan.py`). No code was removed; the cleanup waits for the owner's plan (below). |
 

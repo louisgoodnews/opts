@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **Issue** | ISS-145 |
 | **Severity** | feature (proposed; no defect) |
-| **Milestone** | [M-0181](../../src/roadmap/phase-14/M-0181.md), Phase 14 (assigned 2026-12-08 by the project lead's request) |
-| **Depends on** | [M-0051 Editor Mode](../../src/roadmap/phase-6/M-0051.md) (Specified, not started): the editor must exist before a builder tool can live in it. Related: [M-0137](../../src/roadmap/phase-14/M-0137.md) (in-game visual mesh editor, proposed) |
+| **Milestone** | [M-0181](../../../src/roadmap/phase-14/M-0181.md), Phase 14 (assigned 2026-12-08 by the project lead's request) |
+| **Depends on** | [M-0051 Editor Mode](../../../src/roadmap/phase-6/M-0051.md) (Specified, not started): the editor must exist before a builder tool can live in it. Related: [M-0137](../../../src/roadmap/phase-14/M-0137.md) (in-game visual mesh editor, proposed) |
 | **Status** | open: proposed 2026-12-08, blocked until the editor exists (M-0051); decision deferred: the editor is not started, so the generator specs wait for it; scope unchanged. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
@@ -23,12 +23,12 @@ The project lead asked for a builder tool inside the editor that generates map c
 ## Scope and open questions
 
 - The builder is an editor tool. It does not run in the game loop, so it is not a runtime system.
-- Output format and storage: generated content must be written in the native model (`opts-model`, TOML), not as OMSI files. OMSI is read-only input ([ADR-0002](../../src/adr/0002-clean-room-policy.md)).
-- Procedural rules (how a street, a house row or a rail curve is generated) need a specification before code, following the documentation-driven rule of [CONTRIBUTING.md](../../../CONTRIBUTING.md). A spec under `docs/src/` comes first.
+- Output format and storage: generated content must be written in the native model (`opts-model`, TOML), not as OMSI files. OMSI is read-only input ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)).
+- Procedural rules (how a street, a house row or a rail curve is generated) need a specification before code, following the documentation-driven rule of [CONTRIBUTING.md](../../../../CONTRIBUTING.md). A spec under `docs/src/` comes first.
 - Which crate owns it: a new L2 crate for generation rules (no Bevy), and editor UI in the editor crate. The layering rules of CONTRIBUTING.md apply.
 - Asset library licence: every asset must be original or under a licence that allows redistribution; no OMSI assets are copied (ISS scope rule, CLAUDE.md section 8).
 
-## Acceptance (to be refined when the editor exists; the full plan is in [M-0181](../../src/roadmap/phase-14/M-0181.md))
+## Acceptance (to be refined when the editor exists; the full plan is in [M-0181](../../../src/roadmap/phase-14/M-0181.md))
 
 1. A spec for each generator (houses, rail, walkway, street, vegetation) exists under `docs/src/`.
 2. Each generator is deterministic for a seed.
@@ -37,7 +37,7 @@ The project lead asked for a builder tool inside the editor that generates map c
 
 ## Research (2026-12-23)
 
-Desk research note: [iss145-procedural-builder-2026-12-23](../research/iss145-procedural-builder-2026-12-23.md).
+Desk research note: [iss145-procedural-builder-2026-12-23](../../../dev/research/iss145-procedural-builder-2026-12-23.md).
 
 - Native model (Q1): only objects and the project manifest exist. Splines, terrain, attachments, rules and light maps are not in `opts-model`; vegetation fits `NativeObject` now, streets and rails need the spline record first (section 2).
 - Methods (Q2): OpenDRIVE spiral and cubic lane width for streets; CGA shape and split grammar for houses; Bridson Poisson-disk for vegetation; straight skeleton for roofs; WFC not needed for v1 (section 3). Rail numeric limits are not verified: the EBO §6 snippets conflict, and the official texts were not reachable (section 3.2).

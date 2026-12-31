@@ -1,6 +1,6 @@
 # 👀 Review Checklist: What Needs a Look in the Running Game
 
-_Written 2026-10-29. Companion to the Review column of [`BOARD.md`](BOARD.md) and to the "verification debt" point of the [gap analysis](../src/meta/gap-analysis-2026-10-29.md)._
+_Written 2026-10-29. Companion to the Review column of [`BOARD.md`](../planning/BOARD.md) and to the "verification debt" point of the [gap analysis](../src/meta/gap-analysis-2026-10-29.md)._
 
 Most of the work on this project is checked headlessly (tests, the control protocol, corpus runs). That finds defects but cannot say whether a bus looks and feels right. This page lists, in one place, what is waiting for a person to look at the running game, with the steps and what you should see. Each item takes a few minutes.
 

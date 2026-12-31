@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | decided 2026-12-27 by the agent: option (a), `stats_alloc` as a dev-dependency; OPTS adds no `unsafe`. Record [0075](../../decisions/0075-counting-allocator-via-stats-alloc.md). Open: add the crate after its licence and supply-chain check; then [ISS-241](ISS-241-perf-tile-scan-allocation-count.md) and the counts in [ISS-162](ISS-162-perf-allocation-per-step.md) can run. |
+| **Status** | decided 2026-12-27 by the agent: option (a), `stats_alloc` as a dev-dependency; OPTS adds no `unsafe`. Record [0075](../../../decisions/0075-counting-allocator-via-stats-alloc.md). Open: add the crate after its licence and supply-chain check; then [ISS-241](ISS-241-perf-tile-scan-allocation-count.md) and the counts in [ISS-162](ISS-162-perf-allocation-per-step.md) can run. |
 | **Area** | governance, unsafe policy |
 
 ## Question
@@ -28,4 +28,4 @@ No OMSI binary or asset is involved.
 
 Option (a). Reason: no `unsafe` is written in any OPTS crate, so the workspace lint and the ISS-182 exception are not touched, and the test-scoped `allow` precedent stays as it is. Option (b) would add a new exception to §2.10 for a need that (a) meets.
 
-Consequences: `Cargo.toml` dev-dependency and `Cargo.lock` change in one gated commit (licence and supply-chain check first). Third-party `unsafe` in the crate is outside the OPTS lint. Full record: [0075](../../decisions/0075-counting-allocator-via-stats-alloc.md).
+Consequences: `Cargo.toml` dev-dependency and `Cargo.lock` change in one gated commit (licence and supply-chain check first). Third-party `unsafe` in the crate is outside the OPTS lint. Full record: [0075](../../../decisions/0075-counting-allocator-via-stats-alloc.md).

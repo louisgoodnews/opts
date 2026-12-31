@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Story** | [ISS-217](../../issues/ISS-217-research-scripting-runtime-and-engine-integration.md) |
+| **Story** | [ISS-217](../../../planning/issues/tasks/ISS-217-research-scripting-runtime-and-engine-integration.md) |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Date** | 2026-12-25 |
 | **Scope** | Research only. No code, no build, no OMSI binary or asset (ADR-0002). |

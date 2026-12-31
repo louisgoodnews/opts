@@ -11,7 +11,7 @@
 
 For each pillar of the vision (vehicle, world, transit, passenger, game, modding) and each area M-0074 lists (passengers and ticketing, timetables and routes, stops and displays, audio, weather, traffic rules, trams and rail, save games, mods, editor, release) the table says what exists, which milestone carries it, and what is missing. A gap is called **"no milestone"** only after a search of `ROADMAP.md`, the milestone files and the vision for the topic found nothing that plans it (searches: career, scenario, OpenStreetMap, GTFS, depot, transfer, demand, scoring, rail signalling, multiplayer, trolleybus). A topic that is *out of scope* of a milestone is listed as such, with the milestone that says so.
 
-Nothing here was tested in the running game. "Done" is what the roadmap and the code say; whether it feels right is the project lead's judgement, as for the items in the Review column of the [board](../../dev/BOARD.md).
+Nothing here was tested in the running game. "Done" is what the roadmap and the code say; whether it feels right is the project lead's judgement, as for the items in the Review column of the [board](../../planning/BOARD.md).
 
 ## The areas
 
@@ -53,4 +53,4 @@ Railway signalling, multiplayer and a damage model are deliberately not proposed
 
 ## How to use this
 
-The project lead can mark each proposal *wanted*, *later* or *no*; an approved one becomes an item and a milestone by the intake rule, and enters the [priority list](../../../priority-list.md) at the tier the project lead chooses. The M-0074 task "expansion pass" is done when this has been reviewed.
+The project lead can mark each proposal *wanted*, *later* or *no*; an approved one becomes an item and a milestone by the intake rule, and enters the [priority list](../../planning/archive/priority-list-2026-10-28.md) at the tier the project lead chooses. The M-0074 task "expansion pass" is done when this has been reviewed.

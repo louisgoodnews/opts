@@ -46,5 +46,5 @@ Freeze and Catalogue Schema Design prompts) and move here when they are next rev
 ## Conventions
 
 Every prompt starts with an `ID / Category / Prerequisites / Follow-up / Last Updated` table and ends with
-a *Related Prompts* section using relative links. Paths inside the prompts such as `dev/BOARD.md` refer to
-`docs/dev/BOARD.md`.
+a *Related Prompts* section using relative links. Paths inside the prompts such as `planning/BOARD.md` refer to
+`docs/planning/BOARD.md`.

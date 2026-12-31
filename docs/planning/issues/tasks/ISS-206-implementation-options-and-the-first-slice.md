@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0201](../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | done: strategy `f686b275` in [206-strategy.md](../research/blender-toolkit/206-strategy.md); owner decisions D1 to D7 answered 2026-12-25. |
+| **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Status** | done: strategy `f686b275` in [206-strategy.md](../../../dev/research/blender-toolkit/206-strategy.md); owner decisions D1 to D7 answered 2026-12-25. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 
@@ -20,7 +20,7 @@ Read R-201 to R-205 and propose one strategy: architecture, the first vertical s
 
 ## Research (2026-12-25)
 
-Report: [R-206](../research/blender-toolkit/206-strategy.md).
+Report: [R-206](../../../dev/research/blender-toolkit/206-strategy.md).
 
 ## Clean-room note
 

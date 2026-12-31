@@ -3,10 +3,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Priority** | P2 |
-| **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
+| **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Status** | done: f14ab98b |
 | **Area** | scripting language, runtime, editor |
-| **Strategy item** | T1 in [219-strategy.md](../research/opts-scripting/219-strategy.md), section 5 |
+| **Strategy item** | T1 in [219-strategy.md](../../../dev/research/opts-scripting/219-strategy.md), section 5 |
 
 ## Summary
 

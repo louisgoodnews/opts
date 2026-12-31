@@ -21,7 +21,7 @@ You are reviewing the OPTS project against its roadmap and proposing what should
 
 ## Inputs
 - ROADMAP.md and docs/src/roadmap/ (all phases, milestone files)
-- docs/dev/BOARD.md
+- docs/planning/BOARD.md
 - Recent merges: `git log --merges --since=<last review or 60 days>` on master
 - Recent reports under docs/src/meta/ and docs/src/quality/
 - Open questions (❓) in docs/src/architecture/ and docs/src/formats/ that recent work touched

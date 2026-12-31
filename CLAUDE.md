@@ -2,7 +2,7 @@
 
 This file is read by Claude Code at the start of every session, and by people
 before they touch the repository. Each rule gives its reason. The Definition of
-Ready and Definition of Done live in [docs/dev/BOARD.md](docs/dev/BOARD.md);
+Ready and Definition of Done live in [docs/planning/BOARD.md](docs/planning/BOARD.md);
 [CONTRIBUTING.md](CONTRIBUTING.md) has the full setup. If a rule here and one of
 those documents disagree, the disagreement is a defect: fix both in the same change.
 
@@ -115,7 +115,7 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
 ## 6. Board and roadmap
 
 - Update the bookkeeping on the same branch **at the start** and **at completion**:
-  - [docs/dev/BOARD.md](docs/dev/BOARD.md): the item's `[ ]` / `[~]` / `[x]` line and a short note;
+  - [docs/planning/BOARD.md](docs/planning/BOARD.md): the item's `[ ]` / `[~]` / `[x]` line and a short note;
   - the milestone file's `Status` line and checkboxes;
   - the phase page (`docs/src/roadmap/phase-N/README.md`);
   - `ROADMAP.md`, then `python3 scripts/gen_roadmap_copy.py` for the book copy;
@@ -166,7 +166,7 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   *Why:* the M-0151 splits left about 30 failing tests.
 - Every public item has rustdoc, and each new module has `//!` documentation (BOARD DoD 4, 5).
 - The Definition of Ready and Definition of Done are in
-  [docs/dev/BOARD.md](docs/dev/BOARD.md). They are the completion bar for every work item.
+  [docs/planning/BOARD.md](docs/planning/BOARD.md). They are the completion bar for every work item.
 
 ## 11. Unclear work and questions
 
@@ -174,7 +174,7 @@ those documents disagree, the disagreement is a defect: fix both in the same cha
   report into `docs/dev/research/` in the repository (never only in a scratch folder), commits
   it on its branch and merges it under section 2.
 - A question for the owner, a problem outside the current task, or a new idea: open a new
-  ticket in `docs/dev/issues/` (next free ISS number, status `open`, a line on the board). Do
+  ticket in `docs/planning/issues/` (next free ISS number, status `open`, a line on the board). Do
   not stop to wait for an answer.
 - Reports go into `docs/`. Scratch files (logs, intermediate output) stay in the scratch folder.
 - The owner is asked only for permanent deletion of data, changes to the vision, and changes to

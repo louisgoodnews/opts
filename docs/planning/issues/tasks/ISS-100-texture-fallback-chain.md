@@ -5,7 +5,7 @@
 | **Issue** | ISS-100 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which textures render, and where a missing texture is hidden) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: fallback chain implemented and tested on `master` (`dfc7c169`, `texture_fallback_chain`; an OPTS superset of T204, decision (c)); the in-game fallback test (Q-R03) has not been run ([research](../research/iss100-texture-chain-2026-11-29.md)) |
+| **Status** | in progress: fallback chain implemented and tested on `master` (`dfc7c169`, `texture_fallback_chain`; an OPTS superset of T204, decision (c)); the in-game fallback test (Q-R03) has not been run ([research](../../../dev/research/iss100-texture-chain-2026-11-29.md)) |
 
 ## Problem
 
@@ -39,7 +39,7 @@ The fallback rule that OMSI runs is recorded with a test ID, and the code either
 
 ## Research (2026-12-23)
 
-Desk research note: [iss051-100-106 community facts](../research/iss051-100-106-community-facts-2026-12-23.md).
+Desk research note: [iss051-100-106 community facts](../../../dev/research/iss051-100-106-community-facts-2026-12-23.md).
 
 - Answered: no community source found lists OMSI's fallback extensions. One German forum reply says `.bmp` first, then other formats; it conflicts with the spec and is unverified (section 3).
 - Still open: Q-R03 (whether `.tga`, `.png` or `.jpg` alternates are tried). The runtime test (fixtures plus log check) is restated in section 3 of the note and is not run.

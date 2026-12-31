@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-088 (local register: [issues-2026-11-18](../../audit/issues-2026-11-18.md)) |
+| **Issue** | ISS-088 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 3-line overrun) |
-| **Milestone** | none; epic (split of `opts-bevy`, [ISS-061](ISS-061-split-opts-bevy.md)) |
+| **Milestone** | none; epic (split of `opts-bevy`, [ISS-061](../tasks/ISS-061-split-opts-bevy.md)) |
 | **Status** | done: the curves split landed (`e210efb7`); budget criterion dropped in `6780c232`; test moves are ISS-094 |
 
 ## Problem
@@ -58,7 +58,7 @@ gate.
 4. Workspace, `crates/opts-audio/Cargo.toml`, budget file at measured size, crate graph row.
 5. Lower `opts-audio` to 707 (measured) after the merge; never raise it.
 
-Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), section 5.
+Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-26.md), section 5.
 
 ## Done when
 
@@ -68,4 +68,4 @@ Research: [crate-splits-2026-11-26](../research/crate-splits-2026-11-26.md), sec
 
 ## Research (2026-12-24)
 
-Note: [iss088-2026-12-24.md](../research/iss088-2026-12-24.md). The curves split (`opts-audio-curves`, no dependencies, no Bevy type) has landed on 2026-11-26; the 3-line overrun it fixed no longer fails any gate.
+Note: [iss088-2026-12-24.md](../../../dev/research/iss088-2026-12-24.md). The curves split (`opts-audio-curves`, no dependencies, no Bevy type) has landed on 2026-11-26; the 3-line overrun it fixed no longer fails any gate.

@@ -101,7 +101,7 @@ Precedence: **profile over base**, field by field. A field absent from the profi
 
 1. **Chains.** Is a profile of a profile forbidden in the first version? (The milestone says no chains; confirm.)
 2. **Base change.** When the fingerprint differs, should the profile load with a warning (proposed) or be refused?
-3. **Component swaps.** [ISS-052](../../dev/issues/ISS-052-vehicle-component-swaps.md) moved to [M-0169](../roadmap/phase-18/M-0169.md). Confirm that this schema does not carry swap fields.
+3. **Component swaps.** [ISS-052](../../planning/issues/tasks/ISS-052-vehicle-component-swaps.md) moved to [M-0169](../roadmap/phase-18/M-0169.md). Confirm that this schema does not carry swap fields.
 4. **Mesh addressing.** Is `target_mesh` plus `target_index` enough, or should it use the `model.cfg` path?
 5. **Physics fields.** Which axle and brake fields should become overridable, and who owns the physics side (no consumer exists yet)?
 6. **Engine limits.** Should `max_rpm` come from the constfile (as proposed) or from a new engine file? No file in the code sets it today.

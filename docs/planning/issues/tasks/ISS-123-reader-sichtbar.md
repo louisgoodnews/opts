@@ -38,6 +38,6 @@ the home of this reader.
 
 ## Review (2026-12-24)
 
-[Review note](../research/review-123-2026-12-24.md): needs fixes first.
+[Review note](../../../dev/research/review-123-2026-12-24.md): needs fixes first.
 
 Spec fix 1 of the review applied on 2026-12-25. Fix 2 (the crate graph calling the crate a placeholder) was already made on `master`.

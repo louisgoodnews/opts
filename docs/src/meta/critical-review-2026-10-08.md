@@ -375,7 +375,7 @@ Despite declaring a dedicated `crates/opts-benchmark` crate in the workspace, th
 
 ## 🗺️ Roadmap Expansion
 
-Following the findings of this critical review, the project roadmap has been expanded in [`ROADMAP.md`](../../../ROADMAP.md), [`docs/src/roadmap/`](../roadmap), and [`docs/dev/BOARD.md`](../../dev/BOARD.md):
+Following the findings of this critical review, the project roadmap has been expanded in [`ROADMAP.md`](../../../ROADMAP.md), [`docs/src/roadmap/`](../roadmap), and [`docs/dev/BOARD.md`](../../planning/BOARD.md):
 
 ### Categorization & Statistics
 - **Total Findings Audited:** 21 (F-001 through F-021)

@@ -69,7 +69,7 @@ Community summaries of OMSI's map editor manual exist (for example a 2011 manual
 [M-0172](../src/roadmap/phase-18/M-0172.md) needs:
 
 * A **scenario file** with the map, the start time and position, the vehicle, the timetable reference and the goal. Declarative.
-* A **rule set** for challenges: punctuality against the timetable and passengers carried ([ISS-048](../dev/issues/ISS-048-challenges-and-scoring.md)). These rules read data OPTS already models: timetable arrival times and passenger counts ([M-0101](../src/roadmap/phase-4/M-0101.md)). A declarative rule language is enough.
+* A **rule set** for challenges: punctuality against the timetable and passengers carried ([ISS-048](../planning/issues/gaps/ISS-048-challenges-and-scoring.md)). These rules read data OPTS already models: timetable arrival times and passenger counts ([M-0101](../src/roadmap/phase-4/M-0101.md)). A declarative rule language is enough.
 * A **scoring output**: a session summary or a stored result (owner decision 2 in the [README](README.md)).
 * An **event hook** for scenario steps (a stop reached, a time passed). Simple triggers are enough for a first version.
 

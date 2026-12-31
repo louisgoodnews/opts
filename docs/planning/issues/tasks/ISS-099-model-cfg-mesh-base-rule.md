@@ -11,7 +11,7 @@
 
 Rule: the config's own folder when it resolves every mesh; otherwise the vehicle's `model\` folder when it resolves strictly more; ties go to the config folder. The install root is never a base. This is what `opts-mesh-dir` (`mesh_base_dir`) already does, so the spec was the part that was wrong.
 
-Evidence: [`docs/dev/research/iss099-mesh-base-2026-11-29.md`](../research/iss099-mesh-base-2026-11-29.md). 352,723 references in 2,401 configs: the rule resolves 98.8 %, config folder alone 94.5 %, `model\` alone 98.5 %. 16 of 505 vehicle folders disagree. The two named counter-examples (Studio Polygon Lite, MB C2 BVG) resolve from `model\` (99.8 % and 99.9 %), so they are the `model\` side of the rule. `model_cfg.md` line 104 is corrected to the rule.
+Evidence: [`docs/dev/research/iss099-mesh-base-2026-11-29.md`](../../../dev/research/iss099-mesh-base-2026-11-29.md). 352,723 references in 2,401 configs: the rule resolves 98.8 %, config folder alone 94.5 %, `model\` alone 98.5 %. 16 of 505 vehicle folders disagree. The two named counter-examples (Studio Polygon Lite, MB C2 BVG) resolve from `model\` (99.8 % and 99.9 %), so they are the `model\` side of the rule. `model_cfg.md` line 104 is corrected to the rule.
 
 Still open: the in-game mutation check (Q-R01) and whether OMSI breaks ties toward the config folder. Those need a game run. The code is not changed here.
 
@@ -42,4 +42,4 @@ One `[mesh]` base rule, confirmed for each named family and for the rest of the 
 
 ## Research (2026-12-24)
 
-[Research note](../research/iss099-2026-12-24.md). The code in `mesh_base_dir` implements the verdict rule. The doc comments of `model_mesh_dir` and `mesh_base_dir` do not state it, and Q-R01 stays open until the in-game check.
+[Research note](../../../dev/research/iss099-2026-12-24.md). The code in `mesh_base_dir` implements the verdict rule. The doc comments of `model_mesh_dir` and `mesh_base_dir` do not state it, and Q-R01 stays open until the in-game check.

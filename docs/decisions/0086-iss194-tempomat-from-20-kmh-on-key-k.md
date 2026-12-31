@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-194](../dev/issues/ISS-194-tempomat-hold-speed.md); the key registry in `crates/opts-game/src/vehicle_keys/table.rs` and `crates/opts-bevy/src/action_keys/catalog.rs`
+- **Scope:** [ISS-194](../planning/issues/tasks/ISS-194-tempomat-hold-speed.md); the key registry in `crates/opts-game/src/vehicle_keys/table.rs` and `crates/opts-bevy/src/action_keys/catalog.rs`
 
 ## Context
 The owner asked that `t` hold the current speed. `t` is not free: it is the default of the `ticket` action (`crates/opts-game/src/vehicle_keys/table.rs:118`, `"T"`). The key list in `control/keys/tables.rs` is a table of key names and is not a binding. The default bindings of the registry use no plain `K`, `I`, `O`, `U`, `V` or `Y`. The memo of 2026-12-27 recommends engaging from 20 km/h, without downhill braking.
