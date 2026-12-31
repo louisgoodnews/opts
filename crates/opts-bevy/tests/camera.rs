@@ -87,3 +87,7 @@ mod modes;
 mod shift;
 #[path = "camera/sync.rs"]
 mod sync;
+#[path = "camera/wheel.rs"]
+mod wheel;
+#[path = "camera/zoom.rs"]
+mod zoom;

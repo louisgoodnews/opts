@@ -44,6 +44,13 @@ pub(super) const CAMERA_GROUP: Group = (
             keys::HELP_KEY_CAMERA_RESET,
             CAMERA,
         ),
+        rebindable(
+            &["camera_view_prev", "camera_view_next"],
+            "PageUp / PageDown",
+            &[KeyCode::PageUp, KeyCode::PageDown],
+            keys::HELP_KEY_CAMERA_VIEW,
+            CAMERA,
+        ),
         bind(
             "Tab",
             &[KeyCode::Tab],

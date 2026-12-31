@@ -130,6 +130,7 @@ help-key-rail-lever = Fahrhebel hoch, runter (Bahnen)
 help-key-camera = Ego-, Cockpit-, Außen-, Fahrgast-, freie Kamera
 help-key-camera-prev = Vorherige Kamera
 help-key-camera-reset = Aktuelle Ansicht auf ihren Standard zurücksetzen (in der Fahrersicht auf den gespeicherten Blickpunkt)
+help-key-camera-view = Vorherige und nächste Fahrersicht (Cockpit- und Fahrgastsicht)
 help-key-viewpoint = Fahrersicht: Blickpunkt bearbeiten (Augenposition und Sichtfeld); Tab speichert, Esc bricht ab
 help-key-virtual-mirrors = Fahrersicht: virtuelle Spiegel (dann den Bereich des linken oder eines rechten Spiegels anklicken, um ihn als Bild einzublenden; erneut Tab blendet die Bereiche aus); Umschalt + Tab bearbeitet den Blickpunkt (Augenposition und Sichtfeld), Tab speichert, Esc bricht ab
 help-key-pause-menu = Pause-Menü

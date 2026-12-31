@@ -124,6 +124,9 @@ pub const ACTIONS: &[ActionDef] = &[
     def("camera", "camera_passenger", "4"),
     def("camera", "camera_free", "5"),
     def("camera", "camera_reset", "Shift+Space"),
+    // The driver views of the cockpit and passenger views (ISS-307): the wheel zooms the cockpit.
+    def("camera", "camera_view_prev", "PageUp"),
+    def("camera", "camera_view_next", "PageDown"),
     // The viewpoint editor of the driver's view. Ctrl+M: plain M is the bus's engine start.
     road("camera", "viewpoint_open", "Shift+Tab"),
     road("camera", "viewpoint_save", "Enter"),

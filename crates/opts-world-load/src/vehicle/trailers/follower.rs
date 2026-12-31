@@ -38,6 +38,8 @@ pub(super) struct ChainState {
     /// whether it pulls; a unit that states none adds nothing.
     pub powered_kg: f32,
     pub total_kg: f32,
+    /// Length (m) of the units behind the head, summed (the external view's start distance, ISS-306).
+    pub length_m: f32,
 }
 
 /// Spawns one following unit behind the chain so far. `false` when it cannot be loaded and the
@@ -91,6 +93,8 @@ pub(super) fn spawn_follower(
         (&cfg, &model, dir),
     );
     tracing::info!(trailer = %name, meshes = count, vertices = verts, "trailer segment attached");
+    // The unit's length (its `[boundingbox]`, y is longitudinal) counts towards the consist.
+    st.length_m += manifest.bounding_box.map_or(0.0, |(size, _)| size.y.abs());
     st.layout.push(super::super::super::rail::Part {
         entity: seg,
         name,

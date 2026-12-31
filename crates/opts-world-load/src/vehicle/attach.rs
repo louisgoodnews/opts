@@ -27,8 +27,8 @@ pub(super) fn attach_trailers(
     (meshes, materials, images, glass): crate::stores::SegmentStores<'_>,
     root: Entity,
     (bus_dir, manifest): (&Path, &BusManifest),
-) {
-    let (trailer_cams, trailer_driver_cams) = spawn_trailer_chain(
+) -> f32 {
+    let (trailer_cams, trailer_driver_cams, trailers_length_m) = spawn_trailer_chain(
         job,
         commands,
         (meshes, materials, images, glass),
@@ -43,4 +43,5 @@ pub(super) fn attach_trailers(
             }
         });
     }
+    trailers_length_m
 }

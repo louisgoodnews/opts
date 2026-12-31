@@ -92,6 +92,8 @@ keys! {
     HELP_KEY_CAMERA_PREV = "help-key-camera-prev",
     /// Message `help-key-camera-reset`.
     HELP_KEY_CAMERA_RESET = "help-key-camera-reset",
+    /// Message `help-key-camera-view`.
+    HELP_KEY_CAMERA_VIEW = "help-key-camera-view",
     /// Message `help-key-viewpoint`.
     HELP_KEY_VIEWPOINT = "help-key-viewpoint",
     /// Message `help-key-virtual-mirrors`.
