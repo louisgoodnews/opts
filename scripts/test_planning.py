@@ -33,6 +33,14 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(planning.parse_value(r' "mode 3 as \"blend\" # not a comment"  # comment'),
                          'mode 3 as "blend" # not a comment')
 
+    def test_a_hash_inside_quotes_is_not_a_comment(self):
+        for raw, value in ((" 'it # x'", "it # x"), (" 'it # x'  # comment", "it # x"),
+                           (" ['a # b', \"c # d\"]  # comment", ["a # b", "c # d"]), (" don't  # it's a comment", "don't"),
+                           (" a#b", "a#b"), (" # only a comment", None)):
+            self.assertEqual(planning.parse_value(raw), value, raw)
+        with self.assertRaises(ValueError):
+            planning.parse_value(" 'it # x")
+
     def test_the_body_is_not_data_and_a_missing_block_is_an_error(self):
         self.assertEqual(planning.parse_frontmatter("---\nid: ISS-001\n---\n\n# Body: no\n"), {"id": "ISS-001"})
         with self.assertRaises(ValueError):
@@ -99,6 +107,13 @@ class ValidateTests(Fixture):
         self.expect("created must be a date", created="yesterday")
         self.expect("blocked_by must be a list", blocked_by="ISS-001")
         self.expect("field 'updated' is missing", updated=...)
+
+    def test_a_list_in_a_single_value_field_is_named_with_its_file(self):
+        for name in ("epic", "milestone", "created", "updated", "id", "type", "title", "status", "resolution",
+                     "priority", "severity"):
+            with self.subTest(name):
+                self.expect(f"docs/planning/issues/tasks/x.md: {name} must be a single value, not a list",
+                            name="x.md", **{name: "[ISS-001]"})
 
     def test_resolution_follows_the_status(self):
         self.expect("needs a resolution", status="done")

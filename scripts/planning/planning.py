@@ -38,6 +38,7 @@ SEVERITIES = ["critical", "major", "minor", "trivial"]
 REQUIRED = ("id", "type", "title", "status", "resolution", "priority", "severity", "milestone",
             "blocked_by", "relates_to", "commits", "created", "updated")
 LIST_FIELDS = ("blocked_by", "relates_to", "commits", "labels")
+SCALAR_FIELDS = tuple(name for name in REQUIRED if name not in LIST_FIELDS) + ("epic",)
 COLUMNS = {"backlog": "Backlog", "ready": "Ready", "in-progress": "In Progress",
            "blocked": "Blocked", "done": "Closed", "dropped": "Closed"}
 
@@ -50,7 +51,6 @@ TABLE_STATUS = {
 }
 
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
-TRAILING_COMMENT = re.compile(r"\s+#.*$")
 KEY = re.compile(r"[a-z_]+")
 ISSUE_ID = re.compile(r"ISS-\d{3,}")
 MILESTONE_ID = re.compile(r"M-\d{4}")
@@ -66,13 +66,30 @@ def strip_quotes(text: str) -> str:
     return text
 
 
+def strip_comment(text: str) -> str:
+    """Cut a trailing ` # comment`. A quote opens at the start of the value or of a list part, so an
+    apostrophe inside a word is text, and ` #` inside quotes stays."""
+    quote, before = None, ""
+    for index, char in enumerate(text):
+        if quote:
+            quote = None if char == quote else quote
+        elif char == "#" and (index == 0 or text[index - 1].isspace()):
+            return text[:index].rstrip()
+        elif char in "\"'" and before in ("", "[", ","):
+            quote = char
+        before = before if char.isspace() else char
+    if quote:
+        raise ValueError(f"no closing quote in {text!r}")
+    return text
+
+
 def parse_value(raw: str):
     """Turn the text after `key:` into None, a list of strings, or a string.
     A double-quoted value is read as a JSON string, so it may hold quotes and ` #`."""
     value = raw.strip()
     if value.startswith('"'):
         return json.JSONDecoder().raw_decode(value)[0]
-    value = TRAILING_COMMENT.sub("", " " + value).strip()
+    value = strip_comment(value)
     if value in ("", "null", "~"):
         return None
     if value.startswith("[") and value.endswith("]"):
@@ -142,6 +159,13 @@ class Item:
         return f"[{self.id}]({self.path.relative_to(PLANNING)})"
 
 
+def drop_lists(data: dict) -> list:
+    """Empty the single-value fields that hold a list, and say so: the later checks rely on their type."""
+    wrong = [name for name in SCALAR_FIELDS if isinstance(data.get(name), list)]
+    data.update(dict.fromkeys(wrong))
+    return [f"{name} must be a single value, not a list" for name in wrong]
+
+
 def load(root: pathlib.Path, problems: list) -> list:
     items = []
     for path in sorted((root / ISSUES).rglob("*.md")):
@@ -152,6 +176,7 @@ def load(root: pathlib.Path, problems: list) -> list:
         except ValueError as exc:
             problems.append(f"{rel}: {exc}")
             continue
+        problems += [f"{rel}: {problem}" for problem in drop_lists(data)]
         items.append(Item(data.get("id") or "", data.get("type") or "", data.get("title") or "",
                           data.get("status") or "", rel, data, text))
     return items
