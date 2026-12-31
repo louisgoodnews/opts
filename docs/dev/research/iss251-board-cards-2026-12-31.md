@@ -267,4 +267,3 @@ Not yet, and not in full. (1) Generation would lose the 92 open cards that have 
 - No commit hash of ISS-245 or ISS-246 decisions was found in the files; their `[x]` lines need one.
 - `docs/dev/research/` has no README or index that lists reports, so no index was edited.
 - The `?` classes in section 1 and the "?" verdicts in section 3 need an owner or orchestrator decision.
-
