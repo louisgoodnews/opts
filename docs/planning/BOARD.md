@@ -585,6 +585,7 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [ ] 🟡 **ISS-257: Anima specification, part 3: world (M-0208)** — waits for ISS-255 · [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md)
 - [ ] 🟡 **ISS-258: Anima specification, part 4: time and rules (M-0208)** — waits for ISS-255 · [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md)
 - [x] 🟡 **ISS-254: local_ci prints lines of two parallel modules into one line (M-0052)** — fixed 2026-12-31 in `803a6204` with a test that fails without the fix · [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md)
+- [x] 🟠 **ISS-259: The Windows check fails because NativePackError is too large (M-0207)** — fixed 2026-12-31 in `384821bd` with a test that fails without the fix · [ISS-259](issues/bugs/ISS-259-native-pack-error-too-large-on-windows.md)
 
 **2026-12-27 — ISS-222: bytecode compiler and VM (T3, M-0202)**
 

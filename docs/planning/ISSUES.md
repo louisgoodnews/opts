@@ -2,7 +2,7 @@
 
 # Issues
 
-235 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+236 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
 ## Backlog (56)
 
@@ -175,7 +175,7 @@ _None._
 
 - [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by ISS-208
 
-## Closed (77)
+## Closed (78)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -196,6 +196,7 @@ _None._
 - [ISS-059](issues/bugs/ISS-059-barrier-animation-spandau.md) Barrier animations are broken (Berlin Spandau, Btfh Indira-Gandhi-Strasse) · bug · high · completed
 - [ISS-080](issues/gaps/ISS-080-sd200-acceleration-range.md) SD200 acceleration range is not checked against the reference · gap · high · M-0097 · completed
 - [ISS-093](issues/epics/ISS-093-epic-code-audit-and-monitoring.md) Epic: code audit, size overruns and budget monitoring · epic · high · wont-do
+- [ISS-259](issues/bugs/ISS-259-native-pack-error-too-large-on-windows.md) The Windows check fails because NativePackError is too large · bug · high · M-0207 · completed
 - [ISS-147](issues/bugs/ISS-147-vehicle-menu-transparent-and-not-clickable.md) The in-game vehicle menu has no background, and its buttons do not respond to clicks · bug · high · completed
 - [ISS-183](issues/tasks/ISS-183-perf-q4-static-merging-setting.md) Owner decision Q4: productise static merging as a setting now? · task · high · M-0189 · completed
 - [ISS-187](issues/tasks/ISS-187-perf-q8-derived-cache-size.md) Owner decision Q8: accept the existing 4 GiB limit for all derived data? · task · high · M-0193 · completed
