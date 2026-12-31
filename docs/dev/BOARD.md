@@ -349,7 +349,7 @@ _Work that is planned but not yet ready — dependencies unmet, scope unclear, o
 
 #### M-0032 — Repaints & Liveries
 - [x] 🟡 **Move repaint discovery out of `new_game_screen`; world loading imports `opts_repaints`** (M-0032, refactor) — critical review F-009. Narrowed per decision 0057: discovery stays in `opts-repaints` (it depends on `opts-bevy`); boundary test `repaint_boundary_tests`. `1d7224ba`
-- [~] 🟢 **Runtime repaint switching; repaints for AI and parked vehicles** (M-0032, code) — material swap `swap_base_textures` in `opts-bevy` shipped (`1d7224ba`); wiring into the Alt vehicle menu and the world-loading menu imports move to M-0046 (decision 0057).
+- [~] 🟢 **Runtime repaint switching; repaints for AI and parked vehicles** (M-0032, code) — material swap `swap_base_textures` in `opts-bevy` shipped (`1d7224ba`); tests verified passing on `master` 2026-12-31 (`opts-repaints` 6/6, 1 ignored; `opts-bevy --lib repaint_swap` 2/2; `opts-game --lib repaint_boundary_tests` 1/1); wiring into the Alt vehicle menu and the world-loading menu imports move to M-0046 (decision 0057).
 
 #### M-0038 — Scrambled-Mesh Completion
 - [x] 🟡 **State-chain research on the twin corpus; record negatives in o3d.md** (M-0038, research) — F-001. Done 2026-10-16 (`c3d10946`, [report](../src/meta/scramble-chain-2026-10-16.md), o3d.md Addendum 14).
