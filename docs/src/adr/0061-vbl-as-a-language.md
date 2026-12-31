@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **ADR ID** | 0061 |
-| **Status** | 🟡 Proposed (second draft: the object model of the project lead, all content domains) |
+| **Status** | 🟡 Proposed (third draft: the object model of the project lead, all content domains) |
 | **Date** | 2026-12-31 |
 | **Deciders** | Project lead |
 | **Supersedes** | None. If accepted, it widens decisions D4 and D7 of the [scripting strategy](../../dev/research/opts-scripting/219-strategy.md) and the VBL stages of the [native pack strategy](../../dev/research/native-packs-and-vbl-strategy-2026-12-29.md) (see "What changes") |
@@ -23,6 +23,7 @@ What exists on 2026-12-31 is small:
 - The `opts-vbl` parser accepts one form, `vehicle <Name> { params { ... } acoustics { ... } }`.
 - The generated logic is one fixed formula. It uses `mass`, `power` and `regen`; every other parameter is ignored without a message (`crates/opts-vbl/src/lower.rs`).
 - VBL is turned into `opts-script-lang` source text, which is then parsed and checked again.
+- Equipment options are OMSI script variables that a repaint sets by name; native content has nothing comparable.
 - `opts-script-lang` has `let`, `if`, `while`, calls and two handlers (`spawn`, `tick`) for three kinds (`vehicle`, `person`, `object`). It has no user functions, modules, state machines, curves or events between parts.
 - Each runtime instance owns its compiled program (`Runtime::new(program, entity, budget)`).
 
@@ -30,11 +31,12 @@ The project lead set these requirements on 2026-12-31:
 
 1. An object (like a struct) is separate from its implementation (like an `impl`). The implementation is the **generalised default behaviour** of the object.
 2. An **instance** is the specific thing. It may differ in values, in behaviour, and in the type of its parts: the driver's door of one car may be an outward sliding door instead of an inward swinging door, and one leaf of it may open late.
-3. Everything is immutable unless it is declared or created mutable. Getters and setters are implicit.
-4. VBL covers **all content OPTS supports now and later**: weather, terraforming, whole vehicles and their parts, people, traffic lights, right of way.
-5. It must exceed what OMSI scripts can express, and offer a hands-off way in parallel.
-6. It has a standard library, OPTS functions, and a legacy layer that translates `.osc` into `.vbl`. It may become a project of its own.
-7. Modern languages are to be used as a source of ideas.
+3. A struct is immutable and has getters only. An `impl` may be mutable. The instance decides last whether it can be changed. Getters and setters are implicit.
+4. Loading goes from the general to the specific: struct, `impl`, instance. Modules of an instance switch equipment, as set-vars do in OMSI content.
+5. VBL covers **all content OPTS supports now and later**: weather, terraforming, whole vehicles and their parts, people, animals, sound emitters, traffic lights, right of way. Every new OPTS feature must extend the language.
+6. It must exceed what OMSI scripts can express, and offer a hands-off way in parallel.
+7. It has a standard library, OPTS functions, and a legacy layer that translates `.osc` into `.vbl`. It may become a project of its own.
+8. Modern languages are to be used as a source of ideas, and AI agents will write scripts or help to write them.
 
 ---
 
@@ -60,13 +62,13 @@ trait Door {
 }
 
 struct SwingDoor {
-    open_time: 2.1 s             // configuration, immutable
-    mut position: 0..1 = 0       // state, changed by the impl
+    open_time: 2.1 s             // definition
+    state position: 0..1 = 0     // changed only by the impl
     left_leaf:  Leaf
     right_leaf: Leaf
 }
 
-impl Door for SwingDoor {
+impl mut Door for SwingDoor {
     fn open()  { all { left_leaf.move_to(1); right_leaf.move_to(1) } }
     fn close() { all { left_leaf.move_to(0); right_leaf.move_to(0) } }
 }
@@ -106,24 +108,74 @@ impl Door for "1520".door_3 {                           // behaviour of this car
 
 - Every part has a stable path (`door_2.left_leaf`). An instance can address any part, including one whose author did not foresee it.
 - A path that no longer exists is a compile error. A deviation is never dropped silently.
-- **One order decides:** struct, then variant, then fleet, then instance; the later one wins. Two changes of the same rank to the same path, for example from two packs, are an error that names both. The tools can show the chain for every value.
+- **One order decides:** struct, `impl`, variant, fleet, module, instance; the later one wins. Two changes of the same rank to the same path, for example from two packs, are an error that names both. The tools can show the chain for every value.
 
-### 3. Mutability, getters and setters
+### 3. From the general to the specific: loading and the default instance
 
-"Immutable by default" needs one distinction, because a door that could never change would never open:
+Loading always runs from top to bottom:
 
-| Kind of field | Written as | Who may change it |
+1. the **struct**: what the thing is;
+2. its **`impl`**: how such a thing behaves in general;
+3. the **instance**: what is special about this one, with its options and modules.
+
+What appears in OPTS is always an instance:
+
+| What the player or the map asks for | What is loaded |
+| :--- | :--- |
+| A repaint that names an instance | that instance |
+| A type, without a specific one | the `default instance` of the type, if one is defined |
+| The same, and no default instance exists | struct and `impl` alone: the general behaviour |
+
+A repaint may name an instance and set its options; it contains no behaviour. The rule holds for everything that can be placed: vehicles, people, animals, objects, sound emitters.
+
+### 4. Options and modules: equipment that is there or not
+
+OMSI repaints switch equipment with `[setvar]` lines, for example whether a bus has an air conditioning unit on its roof ([setvars](../formats/text/vehicles/setvars.md)). Here this becomes a typed **option** and a **module** that reacts to it.
+
+```text
+instance "1520" = new Musterbus_18 {
+    option roof_climate: bool = false
+}
+
+module RoofClimate of "1520" {
+    switch roof_climate {
+        true  => install roof.unit = new RoofClimateUnit { cooling: 32 kW }
+        false => omit roof.unit
+    }
+}
+```
+
+- `module ... of` names an **instance**, not the vehicle type. A fleet name may stand there too, so that 80 equal cars do not need 80 modules.
+- **`omit` and `hide` are different.** `omit`: the part is not loaded; it has no weight, draws no power and makes no sound. `hide`: it is there and works, but is not drawn.
+- Options have a type and a list of permitted values, and `switch` must cover all of them. A misspelt option name is a compile error.
+- Options are read while loading. Changing one later needs a `mut` instance and takes effect at the next tick.
+- The legacy translator turns `[setvar]` lines into options and the switches in the scripts into modules, where it recognises them.
+
+### 5. Mutability, getters and setters
+
+| Element | Written as | Meaning |
 | :--- | :--- | :--- |
-| Configuration | `open_time: 2.1 s` | nobody after creation |
-| State | `mut position: 0..1` | only the object's own `impl` |
-| Output | `out position: 0..1` in a trait | nobody from outside; everybody may read |
+| Struct | `struct` | always immutable: getters only, no setters |
+| Implementation | `impl` | operations that only read, for example a sign |
+| | `impl mut` | operations may change the thing, and setters exist |
+| Instance | `new` | nothing about it can be changed from outside, **even if its `impl` is `mut`** |
+| | `new mut` | it can be changed through the operations and setters of its `impl mut` |
 
-- `new X` creates an object whose configuration is fixed. `new mut X` creates one whose configuration can be changed while it exists, for example a car in the editor or a workshop.
-- Neither lets foreign code write into the **state** of an object. Whoever wants the door open calls `open()`; nobody sets `position = 1`. This rule keeps cause and effect traceable, and saves and replays repeatable.
-- A getter exists for every readable field, and a setter only for configuration of a `mut` object. Both are implicit and can be written out, for example to check a value or to compute it. Units and ranges are checked in either case.
+**The instance has the last word.** An AI bus is created with `new` and stays as it was defined. The player's bus or a bus in the editor is created with `new mut`. `new mut` without an `impl mut` is a compile error. `immut` may be written for emphasis and means the same as leaving it out.
+
+One distinction is needed, because an immutable AI bus must still drive and open its doors:
+
+| | Example | On an immutable instance |
+| :--- | :--- | :--- |
+| **Definition** | mass, installed door, opening time, options | fixed |
+| **State** | speed, door position, air pressure | changes, but only through the thing's own `impl mut` |
+
+- No foreign code writes state, whether the instance is `mut` or not. Whoever wants the door open calls `open()`; nobody sets `position = 1`. This keeps saves and replays repeatable, and "why did this door open" always has one answer.
+- Getters and setters are implicit and can be written out, for example to check or compute a value. Units and ranges are checked in either case.
 - A change from outside takes effect at the next tick, so the order in which scripts run cannot change the result.
+- A thing with a plain `impl` has no state and needs no tick, which makes thousands of signs and trees cheap.
 
-### 4. Three levels in one language
+### 6. Three levels in one language
 
 | Level | The author writes | OPTS supplies |
 | :--- | :--- | :--- |
@@ -133,7 +185,7 @@ impl Door for "1520".door_3 {                           // behaviour of this car
 
 The level is chosen **per part**. Hands-off is not a second system: it expands to ordinary VBL that the author can display and continue from. Generated quirks ("condition: worn") come from a seed derived from the identity of the instance, so a car has the same quirks in every run.
 
-### 5. One model, all domains
+### 7. One model, all domains
 
 Not everything in the world runs at the same time or has the same owner. VBL has three **phases**:
 
@@ -190,9 +242,9 @@ build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 
 
 **What stays in the engine.** Rendering, collision, the tyre and body solver, audio mixing and path finding remain Rust. VBL sets their parameters and connects to them at declared points; it does not replace them. This limit exists for speed and is moved per extension point, when a need is shown.
 
-**Later content.** A new engine feature that content may influence gets its VBL interface together with the feature, or a written reason why not. That is a change to the Definition of Done and therefore needs the project lead's approval (open question 2).
+**Every new feature extends the language.** A new OPTS feature is finished only when the language can control it. The project lead decided this on 2026-12-31; it is item 12 of the Definition of Done in the [board](../../planning/BOARD.md). Until the host interface exists, the interface of a feature is written into the [language coverage register](../../dev/language-coverage.md), so that nothing has to be collected later.
 
-### 6. Further language features
+### 8. Further language features
 
 - Static types with inference (D2), units on every physical value, value ranges (`0..1`).
 - `enum` with data and exhaustive `match`; a missing value is an explicit optional, there is no `null`.
@@ -201,7 +253,17 @@ build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 
 - **Editions:** a pack names the language edition it was written for. A new edition may change syntax without breaking old packs.
 - Built-in tests: `test "door 2 opens late" { ... }` runs headless.
 
-### 7. Libraries
+### 9. Written by people and by AI agents
+
+Much of this content will be written by AI agents or with their help. What helps them also helps people:
+
+- **One way to write it.** One official formatter, no style variants, few special cases.
+- **Errors that can be acted on.** Every diagnostic has a stable code, a position and, where possible, a proposed fix, as text and as JSON.
+- **A readable interface.** The compiler exports all traits, units, options and permissions as a schema, so an agent does not have to guess names.
+- **Fast proof.** `test` blocks run headless and give the same result every time.
+- **Bounded damage.** Permissions (`uses`) and the budget apply to agent-written scripts like to all others.
+
+### 10. Libraries
 
 | Layer | Content | May depend on |
 | :--- | :--- | :--- |
@@ -212,14 +274,14 @@ build fn embankment(line: Path, height: m) { terrain.raise(line, height, slope: 
 
 New native content does not use `legacy`; the compiler warns when it does.
 
-### 8. Compiler and runtime
+### 11. Compiler and runtime
 
 - The path is source, syntax tree, checked typed intermediate form, VM bytecode. The detour through generated script text ends.
 - The VM stays: pure Rust, count-based budget, single-threaded and deterministic (D1, D3, D7). The budget applies to `tick` and `event`; `build` has its own, larger one.
 - Instances of one type share one program. An instance stores its state and its deviations.
 - Unknown names, unused parameters and unit errors are reported with their source position.
 
-### 9. Legacy layer: `.osc` to `.vbl`
+### 12. Legacy layer: `.osc` to `.vbl`
 
 - OPTS already compiles `.osc` for its script VM, from its own specification ([script VM](../architecture/script-vm.md), [`.osc`](../formats/text/vehicles/osc.md)). The translator starts from that compiled form, not from a second `.osc` parser.
 - **Stage 1, faithful:** the output behaves the same and uses `legacy` helpers. It may read poorly.
@@ -234,7 +296,7 @@ New native content does not use `legacy`; the compiler warns when it does.
 - Tests in the repository use `.osc` fixtures written by the project.
 - Before a function to share translated scripts is considered, the legal question goes to a lawyer, as ADR-0002 already requires for distribution.
 
-### 10. A separate project, but not yet
+### 13. A separate project, but not yet
 
 VBL lives in this repository in crates that know nothing of Bevy, `opts-game` or OMSI; the host functions reach it through an interface, and the legacy translator is a crate of its own. It moves to its own repository when all three hold:
 
@@ -257,9 +319,11 @@ All names are fictional. Both proofs are headless tests.
 | A3 | 1521 opens and closes all three doors, although its source contains no behaviour. |
 | A4 | When `open_time` in `SwingDoor` changes, door 2 of both cars follows, and 1520 keeps its delay. |
 | A5 | When `left_leaf` is renamed, 1520 fails to compile, and the error names the path and the source line. |
-| A6 | Writing `position` from outside is a compile error. So is changing `mass` of a car created with `new`; with `new mut` it works at the next tick. |
+| A6 | Writing `position` from outside is a compile error. So is changing `mass` of a car created with `new`; with `new mut` it works at the next tick. The car created with `new` still opens its doors. |
 | A7 | Two runs, and a run continued from a saved state in the middle of the delay, give identical outputs. |
 | A8 | 100 cars of the type hold one compiled program; the test counts programs. |
+| A9 | With `roof_climate = false`, the unit is not loaded: the car is lighter by its mass and has no such part. With `true` it is there. A misspelt option does not compile. |
+| A10 | A repaint that names 1520 loads 1520. Asking for the type loads the default instance if there is one, and otherwise struct and `impl` alone. |
 
 **Proof 2, not a vehicle.** A stop with a platform door, a traffic light and a waiting person in changing weather.
 
@@ -279,7 +343,7 @@ All names are fictional. Both proofs are headless tests.
 
 - **Struct, trait, impl** is known from Rust, the language of the engine, and separates what the project lead wants separated. The trait is the addition that makes exchangeable parts safe.
 - **Wrapping keeps the connection.** A quirk states only what is different. A copied script loses every later fix to the type.
-- **State belongs to its object.** With it, "why did this door open" always has one answer: a call.
+- **The instance decides mutability.** It is the last and most specific reference, so one look at it answers whether a thing can change.
 - **Phases** let one language shape terrain and drive a door without giving either the wrong time budget.
 - **Keep the VM.** Budget, determinism and faults are solved there; a second runtime would double the replay and save problem.
 
@@ -290,6 +354,7 @@ All names are fictional. Both proofs are headless tests.
 | First draft of this ADR: `behaviour` blocks as the central element | Hides what an object *is*; the struct and `impl` split of the project lead is clearer |
 | Struct inheritance | Deep chains; an articulated electric bus has no single natural parent |
 | Slots with a concrete struct | An instance could then not install another kind of door |
+| `impl` writes into the struct | The struct would then no longer say what the general thing is; two cars of a type could change each other |
 | Everything mutable, or setters for state | Any script could change any door; saves and replays become unreliable |
 | One language per domain | Weather, signals and people influence each other; eight small languages would each need tools and documentation |
 | Extend `opts-script-lang` only | No declarative level, no part model |
@@ -313,7 +378,7 @@ All names are fictional. Both proofs are headless tests.
 
 ## 🪜 Order of work
 
-1. Language specification, in parts: object model and types; instances and order; phases and permissions; sequences, rules and state machines.
+1. Language specification, in parts: object model, types and mutability; instances, options, modules and order; phases and permissions; sequences, rules and state machines.
 2. **Proof 1**, car 1520.
 3. **Proof 2**, the stop: shows that the model holds outside vehicles.
 4. `std` and the `opts` interface, with versions and permissions.
@@ -326,14 +391,14 @@ Each step becomes its own milestone after this ADR is accepted.
 ## ☑️ Answered by the project lead (2026-12-31)
 
 - **One language for authors.** `opts-script-lang` becomes the internal form. Authors learn and see only the outward language.
+- **Every new feature extends the language.** Item 12 of the Definition of Done.
+- **Mutability.** The struct is immutable, the `impl` may be `mut`, the instance decides last (section 5).
 - **The specification decides.** A written specification defines the language, and the Python compiler of the vehicle building project and the Rust compiler both follow it. The research for it is [ISS-253](../../planning/issues/tasks/ISS-253-research-one-definition-of-the-language.md).
 
 ## ❓ Open questions for the project lead
 
-1. **Name.** "Vehicle Behaviour Language" is too narrow now. The project lead suggested OSL (OPTS Scripting Language). That short form and the file extension `.osl` already belong to the Open Shading Language, which Blender supports, and OPTS authors use Blender. Proposal: **Takt**, extension `.takt`: the simulation tick, and the regular-interval timetable of public transport. A search on 2026-12-31 found a small music notation language and an unrelated developer tool of that name; it was not a trademark search. This ADR says VBL until the name is decided.
-2. **Later content.** Should "every new feature that content may influence gets an interface in the language or a written reason" become part of the Definition of Done?
-3. **State stays private.** Section 3 gives setters for configuration only, not for state. Is that what "implicit setters" should mean?
-4. **Clean-room reading of the translator.** Section 9 is the project's technical reading of ADR-0002, not legal advice.
+1. **Name.** The language is to stand for what brings things to life, not only for vehicles or timetables. Proposal: **Anima** (Latin for what animates a body), extension `.anima`: the struct is the body, the `impl` its anima. Searches on 2026-12-31 found no language of that name and no use of the extension; `.anim`, used by Unity and Maya, is close. It was not a trademark search. Considered: "Takt" (rejected by the project lead: too narrow), "Live" (hard to search for, known from music software), "Vita" (PlayStation Vita), OSL and `.opts.osl` (both end in `.osl`, the extension of the Open Shading Language that Blender supports). This ADR says VBL until the name is decided.
+2. **Clean-room reading of the translator.** Section 12 is the project's technical reading of ADR-0002, not legal advice.
 
 ## 🔗 References
 

@@ -30,7 +30,7 @@ No code is written before the ADR is accepted.
 
 - [ ] The acceptance criteria of [M-0208](../../../src/roadmap/phase-23/M-0208.md) are met.
 - [ ] [ISS-253](../tasks/ISS-253-research-one-definition-of-the-language.md) (research for the specification) is done.
-- [ ] The stories below exist as issues: language specification; proof 1, car 1520 (A1 to A8); proof 2, the stop (B1 to B5).
+- [ ] The stories below exist as issues: language specification; proof 1, car 1520 (A1 to A10); proof 2, the stop (B1 to B5).
 
 ## Notes
 

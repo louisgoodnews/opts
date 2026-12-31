@@ -82,6 +82,11 @@ A work item may enter the **Done** column only when:
     `--no-verify` or a docs-only bypass) is logged in the commit body with
     its reason, and the gates it skipped are run and recorded by hand
     (ISS-023). Commits under `crates/` run the tests by default.
+12. A new feature extends the OPTS scripting language, so that scripts can
+    control it (project lead, 2026-12-31). Until the host interface exists
+    ([ADR-0061](../src/adr/0061-vbl-as-a-language.md)), the feature's row in the
+    [language coverage register](../dev/language-coverage.md) counts. Fixes,
+    refactorings, tests and documentation are not features.
 
 The working rules that apply to every agent and human session (worktrees,
 builds, gates, merge flow, board updates, attribution) are in
