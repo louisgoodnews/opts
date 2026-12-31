@@ -62,3 +62,17 @@ Research note: [collisions, emergency vehicles and passenger thresholds (ISS-044
 - Answered: a push on trailer k turns it about its hitch up to its joint limit and passes the rest forward to the head, which is translated only (section 4.8). No test covers it yet.
 - Open for the owner: whether the head should yaw from a push on a trailer, and whether the collision energy event goes into M-0171 or the audio milestone.
 - Open for a run: the test in section 4.8 has not been written or run (no build here).
+
+## Mutation proof (2026-12-31)
+
+Mutations were applied one at a time in the worktree (not committed) and restored with `git checkout`. Test command: `cargo test -p opts-world-load --lib chain`. Baseline: 4 passed (exit 0).
+
+| Mutation (in `chain.rs`) | Failing test | Assertion text |
+| :--- | :--- | :--- |
+| (a) remainder not handed to the unit ahead (the `if left.length() > SPREAD_MIN_M { push_part(...); place(...) }` block removed) | `large_trailer_push_clamps_joint_and_spreads_remainder_to_head` | `excess push must spread forward into the head` |
+| (a) same mutation | `small_trailer_push_is_mostly_absorbed_by_joint_rotation` | `expected small radial remainder, got 0.0000 m` |
+| (b) joint angle not clamped (`.clamp(-max_alpha, max_alpha)` removed) | `large_trailer_push_clamps_joint_and_spreads_remainder_to_head` | `assertion failed: (alpha.abs() - sim.consist[0].max_alpha).abs() < 1e-4` |
+| (c) push goes to the head only (early head translation for every part) | `large_trailer_push_clamps_joint_and_spreads_remainder_to_head` | `assertion failed: (alpha.abs() - sim.consist[0].max_alpha).abs() < 1e-4` |
+| (c) same mutation | `small_trailer_push_is_mostly_absorbed_by_joint_rotation` | `assertion failed: sim.consist[0].heading.abs() > 0.2` |
+
+Reading: every mutation makes at least one existing test fail, so no new test was needed for this proof. Mutation (c) is caught by the joint assertions, not by the head-distance check: a head-only push also moves the head by more than 0.5 m, so the "spreads" wording of that test is proven only by mutation (a). Not covered: a three-vehicle chain and a push in the reverse direction; the two existing tests use one trailer and a push in +x.
