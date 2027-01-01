@@ -58,3 +58,7 @@ Prepared by a desk-research agent from the ticket and linked notes. The target v
 **Owner provides:** the choice of the setting (A, B or C).
 
 **Evidence gaps.** Whether a named preset exists (option C) is not verified.
+
+## Agent brief
+
+Proposal for the owner, not a decision: [owner briefs for OPTS-185 and OPTS-186](../../../dev/research/opts-185-186-owner-briefs-2027-01-01.md).
