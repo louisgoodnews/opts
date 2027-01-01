@@ -4,7 +4,7 @@
 
 312 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (81)
+## Backlog (80)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -69,7 +69,6 @@
 - [ISS-133](issues/tasks/ISS-133-glass-ao-classification.md) Pure mapping and classification of the AO override · task · low · M-0175
 - [ISS-134](issues/tasks/ISS-134-glass-ao-interplay.md) Interplay with the ambient occlusion setting · task · low · M-0175
 - [ISS-211](issues/stories/ISS-211-tool-wrappers-blender_run-and-asset_validate-job-folder-timeout-hash-l.md) Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log · story · low · M-0201
-- [ISS-212](issues/stories/ISS-212-sdk-primer-topic-index-and-size-guard.md) SDK primer, topic index and size guard · story · low · M-0201
 - [ISS-213](issues/stories/ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) · story · low · M-0201
 - [ISS-214](issues/stories/ISS-214-module-29-blender-export-extra-re-export-and-compare.md) Module `29-blender-export` (extra): re-export and compare · story · low · M-0201
 - [ISS-264](issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md) Epic: vehicles and complex objects from pictures · epic · low · M-0210
@@ -242,7 +241,7 @@ _None._
 - [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by ISS-270, ISS-271
 - [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by ISS-326, ISS-331
 
-## Closed (87)
+## Closed (88)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -328,6 +327,7 @@ _None._
 - [ISS-131](issues/bugs/ISS-131-catalogue-open-failure-not-retried.md) A failed catalogue open leaves the session without a catalogue and without discovery · bug · low · completed
 - [ISS-139](issues/tasks/ISS-139-glass-coverage-trains.md) Glass copies on trains · task · low · M-0176 · completed
 - [ISS-207](issues/stories/ISS-207-pin-the-blender-cli-version-sha-256-and-record-the-verified-flags.md) Detect and record the Blender version; declare the supported range · story · low · M-0201 · completed
+- [ISS-212](issues/stories/ISS-212-sdk-primer-topic-index-and-size-guard.md) SDK primer, topic index and size guard · story · low · M-0201 · completed
 - [ISS-249](issues/bugs/ISS-249-iss221-status-stale.md) ISS-221 ticket still says not merged · bug · low · completed
 - [ISS-335](issues/tasks/ISS-335-rustfmt-toml-from-template.md) Add rustfmt.toml with width 100 and Unix newlines; the edition stays 2021 until the owner decides · task · low · completed · tooling · template
 - [ISS-336](issues/tasks/ISS-336-template-prompt-and-item-doc.md) Adopt the template's standard-crates prompt and item-doc template, or record why not · task · low · completed · docs · template

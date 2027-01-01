@@ -211,23 +211,22 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 203 | [ISS-209](issues/stories/ISS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) | Module `28-assets` (fast): Khronos validator and stdlib counts and bounds | story | low | - | in-progress | M-0201 | - |
 | 204 | [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) | Committed fixtures `assets/test/bench/` and `expected.json` | story | low | - | blocked | M-0201 | ISS-208 |
 | 205 | [ISS-211](issues/stories/ISS-211-tool-wrappers-blender_run-and-asset_validate-job-folder-timeout-hash-l.md) | Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log | story | low | - | backlog | M-0201 | - |
-| 206 | [ISS-212](issues/stories/ISS-212-sdk-primer-topic-index-and-size-guard.md) | SDK primer, topic index and size guard | story | low | - | backlog | M-0201 | - |
-| 207 | [ISS-213](issues/stories/ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) | OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) | story | low | - | backlog | M-0201 | - |
-| 208 | [ISS-214](issues/stories/ISS-214-module-29-blender-export-extra-re-export-and-compare.md) | Module `29-blender-export` (extra): re-export and compare | story | low | - | backlog | M-0201 | - |
-| 209 | [ISS-264](issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md) | Epic: vehicles and complex objects from pictures | epic | low | - | backlog | M-0210 | - |
-| 210 | [ISS-265](issues/epics/ISS-265-references-and-facts-for-a-rebuild.md) | Epic: references and facts for a rebuild | epic | low | - | backlog | M-0210 | - |
-| 211 | [ISS-266](issues/epics/ISS-266-a-modular-system-of-vehicle-parts.md) | Epic: a modular system of vehicle parts | epic | low | - | backlog | M-0210 | - |
-| 212 | [ISS-267](issues/epics/ISS-267-the-rebuild-loop-from-pictures.md) | Epic: the rebuild loop from pictures | epic | low | - | backlog | M-0210 | - |
-| 213 | [ISS-268](issues/epics/ISS-268-from-a-rebuilt-shape-to-a-vehicle-for-the-game.md) | Epic: from a rebuilt shape to a vehicle for the game | epic | low | - | backlog | M-0210 | - |
-| 214 | [ISS-269](issues/epics/ISS-269-scripting-rebuilt-objects-with-anima.md) | Epic: scripting rebuilt objects with Anima | epic | low | - | backlog | M-0210 | - |
-| 215 | [ISS-270](issues/tasks/ISS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) | Research: findings of the earlier project and the state of the art | task | low | - | backlog | M-0210 | - |
-| 216 | [ISS-271](issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md) | Research: rights on pictures, designs and names | task | low | - | backlog | M-0210 | - |
-| 217 | [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) | Strategy: rebuilding vehicles from pictures, and the first slice | task | low | - | blocked | M-0210 | ISS-270, ISS-271 |
-| 218 | [ISS-286](issues/tasks/ISS-286-m-0061-leftovers-ui-scale-suggestion-light-high-contrast-loading-captu.md) | M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture | task | low | - | backlog | M-0061 | - |
-| 219 | [ISS-306](issues/bugs/ISS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) | Default bus camera is too close: the trailer is not fully visible | bug | low | - | backlog | - | - |
-| 220 | [ISS-307](issues/stories/ISS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) | Cockpit view cannot be zoomed: the mouse wheel only cycles views | story | low | - | backlog | - | - |
-| 221 | [ISS-308](issues/stories/ISS-308-camera-does-not-follow-the-steering.md) | Camera does not follow the steering | story | low | - | backlog | - | - |
-| 222 | [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) | 3D vehicle preview in the spawn menu, with repaints and modules live | task | low | - | backlog | - | - |
-| 223 | [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) | Ego view linked to the player character is missing | story | low | - | backlog | - | - |
-| 224 | [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) | W cannot be bound in the tram layout, although the page says it is free | bug | low | - | backlog | M-0141 | - |
-| 225 | [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | blocked | - | ISS-326, ISS-331 |
+| 206 | [ISS-213](issues/stories/ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) | OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) | story | low | - | backlog | M-0201 | - |
+| 207 | [ISS-214](issues/stories/ISS-214-module-29-blender-export-extra-re-export-and-compare.md) | Module `29-blender-export` (extra): re-export and compare | story | low | - | backlog | M-0201 | - |
+| 208 | [ISS-264](issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md) | Epic: vehicles and complex objects from pictures | epic | low | - | backlog | M-0210 | - |
+| 209 | [ISS-265](issues/epics/ISS-265-references-and-facts-for-a-rebuild.md) | Epic: references and facts for a rebuild | epic | low | - | backlog | M-0210 | - |
+| 210 | [ISS-266](issues/epics/ISS-266-a-modular-system-of-vehicle-parts.md) | Epic: a modular system of vehicle parts | epic | low | - | backlog | M-0210 | - |
+| 211 | [ISS-267](issues/epics/ISS-267-the-rebuild-loop-from-pictures.md) | Epic: the rebuild loop from pictures | epic | low | - | backlog | M-0210 | - |
+| 212 | [ISS-268](issues/epics/ISS-268-from-a-rebuilt-shape-to-a-vehicle-for-the-game.md) | Epic: from a rebuilt shape to a vehicle for the game | epic | low | - | backlog | M-0210 | - |
+| 213 | [ISS-269](issues/epics/ISS-269-scripting-rebuilt-objects-with-anima.md) | Epic: scripting rebuilt objects with Anima | epic | low | - | backlog | M-0210 | - |
+| 214 | [ISS-270](issues/tasks/ISS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) | Research: findings of the earlier project and the state of the art | task | low | - | backlog | M-0210 | - |
+| 215 | [ISS-271](issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md) | Research: rights on pictures, designs and names | task | low | - | backlog | M-0210 | - |
+| 216 | [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) | Strategy: rebuilding vehicles from pictures, and the first slice | task | low | - | blocked | M-0210 | ISS-270, ISS-271 |
+| 217 | [ISS-286](issues/tasks/ISS-286-m-0061-leftovers-ui-scale-suggestion-light-high-contrast-loading-captu.md) | M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture | task | low | - | backlog | M-0061 | - |
+| 218 | [ISS-306](issues/bugs/ISS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) | Default bus camera is too close: the trailer is not fully visible | bug | low | - | backlog | - | - |
+| 219 | [ISS-307](issues/stories/ISS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) | Cockpit view cannot be zoomed: the mouse wheel only cycles views | story | low | - | backlog | - | - |
+| 220 | [ISS-308](issues/stories/ISS-308-camera-does-not-follow-the-steering.md) | Camera does not follow the steering | story | low | - | backlog | - | - |
+| 221 | [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) | 3D vehicle preview in the spawn menu, with repaints and modules live | task | low | - | backlog | - | - |
+| 222 | [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) | Ego view linked to the player character is missing | story | low | - | backlog | - | - |
+| 223 | [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) | W cannot be bound in the tram layout, although the page says it is free | bug | low | - | backlog | M-0141 | - |
+| 224 | [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | blocked | - | ISS-326, ISS-331 |

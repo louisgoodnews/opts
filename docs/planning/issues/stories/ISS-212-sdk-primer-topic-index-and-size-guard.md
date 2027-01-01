@@ -2,18 +2,18 @@
 id: ISS-212
 type: story
 title: "SDK primer, topic index and size guard"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: null
 milestone: M-0201
 epic: ISS-200
 blocked_by: []
 relates_to: []
-commits: []
+commits: [4d4f4665]
 labels: []
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 # ISS-212: SDK primer, topic index and size guard
@@ -23,7 +23,7 @@ updated: 2026-12-25
 | **Priority** | P3 |
 | **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
 | **Epic** | [ISS-200](../epics/ISS-200-blender-agent-toolkit-epic.md) |
-| **Status** | open: no branch or commit yet; owner decisions D1 to D7 answered 2026-12-25 (strategy section 9); start in order. |
+| **Status** | done: primer, index, topics and size guard in commit `4d4f4665` on master; verified 2027-01-01 (see Verification). |
 | **Area** | agent tooling, Blender, content authoring |
 | **Strategy item** | S6 in [206-strategy.md](../../../dev/research/blender-toolkit/206-strategy.md), section 6 |
 
@@ -37,8 +37,16 @@ SDK primer, topic index and size guard. This is one step of the first vertical s
 
 ## Acceptance criteria
 
-- The always-loaded payload is at most 16 KB and one topic at most 60 KB; `20-docs` passes.
-- The module or tool follows the rules in `CLAUDE.md` (agent worktree, one build at a time, no attribution in commits or PRs).
+- [x] The always-loaded payload is at most 16 KB and one topic at most 60 KB; `20-docs` passes. (Verified: payload 4981 B of 16384 B; largest topic 1754 B of 61440 B; `20-docs` exit 0.)
+- [x] The module or tool follows the rules in `CLAUDE.md` (agent worktree, one build at a time, no attribution in commits or PRs). (Verified: `scripts/sdk_size_check.py` and `scripts/test_sdk_size.py` are stdlib only and are run by `20-docs` and `30-script-tests`; the commit carries no attribution.)
+
+## Verification
+
+- Size guard: `python3 scripts/sdk_size_check.py` exit 0.
+- Unit tests: `python3 -m unittest scripts/test_sdk_size.py` 8 tests, exit 0.
+- `python3 scripts/check_links.py`: 0 broken links.
+- `python3 scripts/ci/checks/20-docs.py`: RESULT pass.
+- Files are under `sdk/` (primer, index, topics), not `docs/`. They are agent-facing and the size guard reads that path, so they were not copied into `docs/`.
 
 ## Clean-room note
 
