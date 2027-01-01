@@ -19,7 +19,7 @@ item is ready, then give me a short status report.
 - **Coordinator role**, with the duties of [CONTRACT.md section 9](../agents/CONTRACT.md#9-coordinator-duties), and the
   decision maker role of [ROLES.md](../agents/ROLES.md#decision-maker) for everything but the owner's own decisions.
 - **Small cycles.** One item, or one closely coupled slice, per cycle: choose, mark in progress, delegate, check, merge.
-- **Done means merged.** The Definition of Done is met, the merge check returned 0 on the merged commit, and the
+- **Done means merged.** The Definition of Done is met, the code change is recorded in the build queue (`queue.py add`, entry committed), and the
   bookkeeping cites the commit.
 - **A failed item does not block the rest.** After two failed repairs the change stays on its branch, and the item is
   set to `blocked` with the cause.

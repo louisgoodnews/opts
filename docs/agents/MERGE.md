@@ -10,8 +10,8 @@ the agent stops after step 3 and hands the branch back.
 ```sh
 git status                                           # 1. everything is committed
 git fetch origin && git merge origin/master          # 2. bring master in, solve conflicts, commit
-python scripts/local_ci.py --changed --strict        # 3. the merge check, on exactly this commit
-git push origin HEAD:master                          # 4. fast-forward master to the checked commit
+python3 scripts/queue/queue.py add                   # 3. code change: record it, then commit the entry
+git push origin HEAD:master                          # 4. fast-forward master to the recorded commit
 ```
 
 5. Post `DONE`, if you are deployed. Remove the worktree ([CONTRACT.md section 5](CONTRACT.md#5-worktrees)).

@@ -30,7 +30,8 @@ The template's rule of a `tests/` folder in every module was not adopted (decisi
 | :--- | :--- | :--- |
 | While working | `python scripts/local_ci.py --fast` | nothing; it compiles nothing |
 | Before a commit that will be merged | `python scripts/local_ci.py --changed --tier commit` | nothing; it compiles the tests and runs none |
-| Before a merge, on the exact commit | `python scripts/local_ci.py --changed --strict` | the merge |
+| Code change, before the merge | `python3 scripts/queue/queue.py add` (entry, no compile) | nothing; the batch run decides |
+| Every 250 open entries | `python3 scripts/queue/queue.py batch`, run under the build lock | the batch run on `master` (CLAUDE.md section 4, [docs/queue/README.md](../queue/README.md)) |
 
 - The rules for these commands are in CLAUDE.md section 4; the modules are in
   [scripts/ci/README.md](../../scripts/ci/README.md).

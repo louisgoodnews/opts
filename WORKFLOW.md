@@ -45,17 +45,19 @@ Commit each complete step. Commit unfinished work too before you leave it: `git 
 | :--- | :--- |
 | While working | `python scripts/local_ci.py --fast` |
 | Before a commit that will be merged | `python scripts/local_ci.py --changed --tier commit` |
-| Before the merge | `python scripts/local_ci.py --changed --strict` |
+| Code change, before the merge | `python3 scripts/queue/queue.py add`, then commit the entry |
+| Every 250 open entries | `python3 scripts/queue/queue.py batch` (the batch run, under the build lock) |
 
-Only the last one decides a merge. If a check fails, fix the cause. The runner holds the build lock itself; for other builds see
+A code change is recorded, not compiled at the merge; the batch run is the compile gate (CLAUDE.md section 4,
+[docs/queue/README.md](docs/queue/README.md)). If a check fails, fix the cause. The runner holds the build lock itself; for other builds see
 [BUILDS.md](docs/agents/BUILDS.md).
 
 ## 6. Merge
 
 1. Finish the bookkeeping: board, issue, milestone, `ROADMAP.md`, changelog.
 2. Merge `origin/master` into your branch, solve the conflicts, commit.
-3. Run the merge check on that commit and read the summary.
-4. Push the checked commit to `master`. If `master` moved, go back to step 2.
+3. If the commit changes code, record it with `python3 scripts/queue/queue.py add` and commit the entry. Run `--fast --strict` and read the summary.
+4. Push the commit to `master`. If `master` moved, go back to step 2.
 5. Remove the worktree, and touch the crate sources of the remaining ones.
 
 Commands, conflict rules and details: [MERGE.md](docs/agents/MERGE.md).
