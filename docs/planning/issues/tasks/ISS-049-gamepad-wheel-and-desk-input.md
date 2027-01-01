@@ -62,3 +62,43 @@ Desk research note: [gamepad, wheel, desk and force feedback](../../../dev/resea
 - Open for the owner: whether desk input goes through the registry or the control protocol (§4.2, §8). The desk itself is in scope since 2026-11-22.
 - Open for a wheel test: wheel axis codes on Linux and Windows, and the dead zone (§3.2, §8).
 - Open for licence review: the hidapi C library and its `build.rs` GPL header (§4.3).
+
+## Decision brief (2026-12-31)
+
+### Q1. Does M-0142 or M-0035 own gamepad and wheel rebinding?
+
+The two milestone pages contradict each other. Decision 0081 already answers it: M-0035 owns them.
+- `docs/src/roadmap/phase-7/M-0142.md:30` ("Out of scope: gamepad and steering wheel mapping (needs M-0035's device work)").
+- `docs/src/roadmap/phase-7/M-0035.md:20` and `:26` (M-0035 owns the rebinding, deliverable 1).
+- `docs/decisions/0081-iss049-gamepad-wheel-in-m0035-desk-after-iss045.md` (exists; its decision text was not read in full).
+
+Options:
+- (a) M-0035 owns it; fix the status line and out-of-scope text of M-0142. Benefit: matches decision 0081 and M-0035. Cost: two docs edits. Risk: low.
+- (b) Move gamepad and wheel into M-0142. Benefit: one milestone for all keys. Cost: M-0142 grows, and decision 0081 has to be reversed. Risk: reopens a settled decision.
+
+Recommendation: (a). If the owner defers, the contradiction stays, and the ticket's "Done when" point 1 stays unmet.
+
+Owner provides: a yes to (a). No other data needed.
+
+### Q2. Is a driver's desk interface in scope, and does its input go through the registry or the control protocol?
+
+The ticket says the desk has been in scope since 2026-11-22 (line 62, and the milestone note at line 25). Open: registry (the key and action registry of M-0142) or control protocol (ADR-0006).
+
+Options:
+- (a) Registry: desk input becomes actions like keys. Benefit: one path for every input; it reuses the rebinding work. Cost: the registry is a keyboard-first design and needs axis types (M-0142 already has analogue axes, line 27). Risk: a desk with many axes could clutter it.
+- (b) Control protocol: desk is a tooling device. Benefit: keeps the game input simple. Cost: the protocol is for tooling (ticket line 38, ADR-0006), so a player's desk would depend on tooling. Risk: mixes two purposes.
+- (c) Out of scope: record it and close M-0168. Benefit: no device work. Cost: a named feature is dropped. Risk: low, if the owner really does not want it.
+
+Recommendation: (a), decided together with ISS-045 (TrackIR), as the ticket asks (line 47). The desk milestone M-0168 stays "proposed" until then.
+
+Owner provides: the choice, and confirmation that the desk is still wanted.
+
+### Q3. The hidapi licence.
+
+The hidapi C library and its `build.rs` GPL header are not reviewed (ticket line 26 item 4; research note section 4.3, `docs/dev/research/iss045-049-input-devices-2026-12-23.md`). Options: (a) accept hidapi after a licence review by the owner; (b) use a pure-Rust HID path, if one passes `deny.toml`; (c) no desk hardware yet. Recommendation: (c) until Q2 is decided, because no desk code exists (`crates/opts-game/src/force_feedback.rs` has a device that does nothing, per the ticket, line 61).
+
+Owner provides: a licence decision. Legal review is outside this brief.
+
+### Q4. Wheel hardware test.
+
+The wheel axis codes on Linux and Windows and the dead zone are not known (ticket line 63). Owner provides: one wheel and a test run on each OS, with the axis values recorded. Until then the wheel binding stays unbuilt.

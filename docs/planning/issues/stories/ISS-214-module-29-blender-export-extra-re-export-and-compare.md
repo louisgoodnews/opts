@@ -43,3 +43,12 @@ Module `29-blender-export` (extra): re-export and compare. This is one step of t
 ## Clean-room note
 
 Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+No open question found. The ticket states no decision that is missing. Its gate is dependency order, not an owner choice.
+
+- Dependencies: ISS-208 and ISS-210 both exist as tickets (`docs/planning/issues/tasks/ISS-208-*.md`, `ISS-210-*.md`). Their status was not read in this brief (unverified).
+- The owner decisions D1 to D7 were answered on 2026-12-25 (`docs/dev/research/blender-toolkit/206-strategy.md:202`, section 9). The ticket's status line cites this.
+
+Owner needs: nothing for this ticket. When ISS-208 and ISS-210 close, this ticket can start. Deferral has no cost beyond waiting, since the ticket is low priority and in backlog.

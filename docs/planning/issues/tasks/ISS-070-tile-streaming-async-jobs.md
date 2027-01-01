@@ -63,3 +63,30 @@ Desk research note: [ISS-070 and ISS-071: height service, normals, water, tile s
 - Open for the owner: whether one Spandau run is enough for the "Done when" measurement clause. Needs traffic on, a second map, and the prefetch measured on and off (§6.5). Owner decides.
 - Answered: `crates/opts-bevy/tests/map_stream_sync.rs` exists; it tests the coordinator only, not tile streaming. Not run here (§6.5).
 - Stale claims for other files are listed in §8 of the note (M-0024, streaming-performance.md §4 and §5).
+
+## Decision brief (2026-12-31)
+
+### Q1. Is async tile decoding still needed after M-0089?
+
+The ticket's evidence (line 39-40: "no `AsyncComputeTaskPool` in the tile path") is stale. The code already runs the base `.map` parse on a pool for the first queued tiles: `crates/opts-world-load/src/tile/streaming.rs:19-34` (`prefetch_tiles` calls `job.parsed.request`, verified). The rest builds on the frame in budgeted steps (research §6.2). The measured worst frame is 36.9 ms (ticket line 47; `streaming-performance.md` §9, not opened here).
+
+Options:
+- (a) Close the async item as not needed. Benefit: no work; the card records the measurement. Cost: the "Done when" measurement must be accepted. Risk: a second map could show a different worst frame.
+- (b) Keep the partial async parse and record it as done for the parse step. Benefit: matches the code. Cost: the card must be reworded. Risk: low.
+- (c) Build full async tile build. Benefit: smaller frame spikes. Cost: a large change; the research says the loading-screen cost is cold model loading, which this would not touch (research §6.3). Risk: high.
+
+Recommendation: (b) now, then (a) once the second-map measurement (Q2) is in. Not (c).
+
+Owner provides: the choice.
+
+### Q2. Is one Spandau run enough for the "Done when" measurement?
+
+Open for the owner (research §6.5). The research asks for traffic on, a second map, and prefetch measured on and off. Owner provides: one game run per setting, under the game lock, and the worst-frame numbers. Until then the measurement clause stays open.
+
+### Q3. Which test does the card name?
+
+The card names `crates/opts-bevy/tests/map_stream_sync.rs`, which exists but tests the coordinator only, not tile streaming (research; ticket line 64 in the research section). Options: (a) change the card to name the existing coordinator test, and add a new streaming test as a separate item; (b) add a streaming test under the same name. Recommendation: (a), because it keeps the names true.
+
+Owner provides: a yes to (a).
+
+If the owner defers: the card keeps a test name that does not test streaming, and the "Done when" stays open.

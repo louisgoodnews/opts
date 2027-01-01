@@ -65,3 +65,31 @@ Still open for closure: the M-0124 acceleration check (10 s distance, margin fro
 ## Research (2026-12-24)
 
 See the [research note](../../../dev/research/iss027-2026-12-24.md). Master has the owner thresholds for criteria 2 and 3 and the card records them; the board line and this file still show the older open state, and the tests were not run here.
+
+## Decision brief (2026-12-31)
+
+### Q1. Close the M-0124 acceleration and braking items now, or keep them reopened until M-0101 is evidenced?
+
+The ticket contradicts itself on whether the margins are still open. Line 52 says "The criteria 2 and 3 margins ... are still an owner decision". Line 67 says master "has the owner thresholds for criteria 2 and 3". The board line still shows the older state (line 67).
+
+Options:
+- (a) Close M-0124 criteria 2 and 3 on the recorded thresholds, after a green run on master. Benefit: the card, board and ROADMAP agree. Cost: one test run, and the owner confirms the thresholds in the tests. Risk: if the thresholds were never approved, a closure rests on an unconfirmed margin.
+- (b) Keep M-0124 reopened until M-0101 criteria 2 and 3 are also evidenced. Benefit: one closure. Cost: M-0124 stays open for work that is not its own. Risk: the board keeps showing a closed-looking item as open.
+- (c) Split: close M-0124 on (a), and keep M-0101 open as its own item. Benefit: each card says one thing. Cost: two edits to the cards. Risk: low.
+
+Recommendation: (c). The M-0124 tests exist: `crates/opts-sim/tests/passenger_mass_acceleration.rs`, `crates/opts-sim/tests/passenger_mass_braking.rs`. The ticket itself records them as green on master (line 26). I did not run them (no cargo in this brief), and I did not verify the threshold values in the test bodies (unverified).
+
+If the owner defers: M-0124 stays reopened, and the board and ticket disagree until the next status sync.
+
+Owner provides: confirmation that the thresholds in the two test files are the approved margins, and a go-ahead for one test run on master under the build lock.
+
+### Q2. Who runs the green run, and when?
+
+Options: (a) an agent run under the build lock (benefit: fast; cost: build time on a shared machine); (b) the owner runs it on their machine. Recommendation: (a) when Q1 is answered, as CLAUDE.md §4 requires one build at a time.
+
+Owner provides: a slot for the build, or a decision to accept the run on the agent's machine.
+
+### Evidence read
+- `docs/planning/issues/tasks/ISS-027-m0124-evidence.md` lines 26, 43, 52, 63, 67.
+- `docs/src/roadmap/phase-12/M-0124.md` exists. Its content was not compared in this brief (unverified).
+- `crates/opts-sim/tests/passenger_mass*.rs` (five files) exist.

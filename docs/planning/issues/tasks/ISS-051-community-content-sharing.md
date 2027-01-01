@@ -54,3 +54,38 @@ Desk research note: [iss051-100-106 community facts](../../../dev/research/iss05
 - Answered in part: no Steam Workshop for OMSI 2 was found (medium-low confidence; store page and SteamDB did not load). Community sharing is by manual copy and fan sites (snippets).
 - Still open for the owner: whether to host anything at all in a first version, and the ADR-0002 risk of repackaged OMSI assets (mitigations listed, not decided).
 - Still open: the Steam store and Workshop tab, to confirm the Workshop answer.
+
+## Decision brief (2026-12-31)
+
+### Q1. Does the first version host anything?
+
+Decision 0082 already says no: manual file sharing plus a static git index, nothing hosted (`docs/decisions/0082-iss051-manual-sharing-with-static-index.md`). The ticket still lists "hosting is an owner question" (line 26 and line 55).
+
+Options:
+- (a) No hosting in v1 (decision 0082). Benefit: no external service, no moderation, no account. Cost: sharing is manual. Risk: low for a first version.
+- (b) mod.io. Benefit: discovery and integrity built in. Cost: an external account and service, and a licence and moderation burden. Risk: the ticket's own comparison rates it on cost, account, licence, moderation, integrity and offline (line 53).
+- (c) Steam Workshop. Benefit: the community's usual channel. Cost: needs Steam; no OMSI 2 Workshop was found (line 54, medium-low confidence). Risk: a source for OMSI's Workshop support is unverified.
+
+Recommendation: (a), which matches decision 0082. If the owner defers, decision 0082 stands as the default, since it is already recorded.
+
+Owner provides: a yes or no to hosting in v1.
+
+### Q2. Is there an OMSI 2 Steam Workshop?
+
+Unverified. The store page and SteamDB did not load in the research (line 54; the research note is `docs/dev/research/iss051-100-106-community-facts-2026-12-23.md`, section 6). Owner provides: a check of the Steam store and Workshop tab on their machine, with a yes or no. This only matters if (c) is ever considered.
+
+### Q3. ADR-0002 risk: repackaged OMSI assets.
+
+Mitigations are listed in the research note, not decided (line 55). The risk: a package could carry OMSI `.o3d`, `.sco`, `.dds` or map files, which CLAUDE.md §8 forbids in the repository and in pull requests.
+
+Options:
+- (a) A package validator rejects the OMSI asset extensions and map file names. Benefit: enforces §8 in code. Cost: a small tool later. Risk: false positives on a user's own files.
+- (b) A written rule only. Benefit: no code. Cost: no enforcement. Risk: a slip goes unnoticed.
+
+Recommendation: (a), written into M-0031's scope when Phase 6 starts.
+
+Owner provides: the choice.
+
+### Q4. Where is the M-0031 page?
+
+`docs/src/roadmap/phase-6/M-0031.md` does not exist in this worktree (checked, not found). The ticket's Work item 1 needs it. Owner provides: the path or the content. Until then, the sharing section cannot be added to M-0031.

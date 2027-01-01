@@ -65,3 +65,30 @@ Full note: [ISS-072 and ISS-078 AI traffic research](../../../dev/research/iss07
 - Item 3 (options A and B): proposed A, keep scheduled vehicles out of the drive. Option B as written changes nothing, because no listed vehicle is a bus, and it would double-attach the script engine (note section 6.3).
 - Car-following defaults: T, s0 and δ match the IDM example; a and b are higher than the example (note section 7).
 - Still open for the owner: whether a scheduled bus's script writes `M_Wheel` (OMSI observation), and whether to add an App-based call-site test.
+
+## Decision brief (2026-12-31)
+
+### Q1. How is the load-time gate tested?
+
+The gate sits in `finish_spawned`, reached through the public `spawn_traffic` system (ticket Next 2). The gate call is at `crates/opts-world-load/src/traffic/spawn/agent/place.rs:92` (`if request.is_none() && ai_script::is_fallback(&head_bus_path)`, verified). The research says two of the ticket's claims are wrong: `SpawnLocals` and the others are tuple aliases, not structs with `pub(super)` fields, and `job_for_tests` is `pub(crate)` (ticket Research section).
+
+Options:
+- (a) A predicate `!scheduled && is_fallback(path)` in `ai_script/fallback.rs`, unit-tested in the crate. Benefit: tests the rule without a harness; no new API. Cost: the call site stays untested. Risk: a later change at the call site passes tests.
+- (b) A `test-support` feature that exposes the spawn path. Benefit: tests the whole path. Cost: a new public surface and a feature flag. Risk: test-only API leaks.
+- (c) An App-level integration test. Benefit: the real path. Cost: needs a loaded world, a lane graph and meshes (ticket Next 2). Risk: slow and brittle.
+
+Recommendation: (a) now, and (c) later only if the call site changes. Owner provides: the choice.
+
+### Q2. Scheduled listed vehicles: keep them out of the drive, or give them the script?
+
+The guard is at `place.rs:79-92`: a scheduled vehicle (`request` is set) runs its timetable script and skips the fallback drive. Option A keeps them out (the record says so). Option B drops the guard, so a bus has two acceleration sources (the research says Option B as written changes nothing, because no listed vehicle is a bus, section 6.3).
+
+Options: (a) keep out (benefit: one acceleration source; cost: scheduled buses never use the drive); (b) give them the drive (benefit: uniform driving; cost: two sources fight over the pedals). Recommendation: (a), the research's choice.
+
+Owner provides: a yes to (a).
+
+### Q3. In-game check of criteria 1 and 2.
+
+Open (ticket Next 5): step time, speed jump at the switch, and criterion 2. Needs a game run under the shared game lock (`game.lock`, CLAUDE.md §4). Also open from the research: whether a scheduled bus's script writes `M_Wheel`. Owner provides: one game run and the observed values.
+
+If the owner defers: the scheduled-vehicle decision (Q2) still stands, and the in-game criteria stay open.

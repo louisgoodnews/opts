@@ -61,3 +61,21 @@ Each type has a status that matches the code, and a recorded decision on whether
 ## Research (2026-12-24)
 
 [Research note](../../../dev/research/iss104-2026-12-24.md). All six types have reader crates on this branch, so the 'no reader' premise is stale, and no game crate uses them. Still open: record the `.rdy` decision in `misc-types.md` and fix the stale crate-graph placeholders.
+
+## Decision brief (2026-12-31)
+
+### Q1. The `.rdy` decision (keep the cache or not): already decided.
+
+The owner decision of 2026-12-21 is to keep the `.rdy` cache, and `misc-types.md` records it (ticket line 57, verified in the ticket; the page itself not opened here). Remaining for the owner: nothing on `.rdy`. Decision 2026-12-21 stands. If the owner wants it reopened, the trade-off is: the install holds about 1.7 GiB of `.rdy` files (census, ticket line 34), so keeping the cache means keeping that reader (ISS-110) and its disk use in the design, while dropping it means rebuilding from `.map.terrain` at load time (report 02; the rebuild cost is unverified).
+
+### Q2. Do `.oop` and `.olf` need a game consumer?
+
+Readers now exist for all six types (ISS-110 to ISS-115 exist as files: `docs/planning/issues/tasks/ISS-110-reader-rdy.md` to `ISS-115-reader-olf.md`, verified by listing). The research says no game crate uses them (`docs/dev/research/iss104-2026-12-24.md`). Options: (a) keep them as tooling readers, documented as "not used by the game" (benefit: no loss; cost: maintenance of unused readers); (b) remove the readers and keep the spec as "not used" (benefit: less code; cost: the spec loses its reader). Recommendation: (a), since the readers exist and are tested.
+
+Owner provides: the choice.
+
+### Q3. Close ISS-104?
+
+Most Done-when items are met on 2026-12-31 (ticket lines 56-59). Open: the `.rra` mark in `docs/src/formats/inventory.md:86` (ticket line 59), and the crate-graph placeholders (the research says they are stale). Owner decides whether to close once the inventory line is fixed.
+
+If the owner defers: the ticket stays in progress, and the inventory row stays wrong.
