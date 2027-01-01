@@ -2,15 +2,15 @@
 id: ISS-336
 type: task
 title: "Adopt the template's standard-crates prompt and item-doc template, or record why not"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: null
 milestone: null
 epic: ISS-152
 blocked_by: []
 relates_to: [ISS-333, ISS-152]
-commits: []
+commits: [3e9f1a4d]
 labels: [docs, template]
 created: 2027-01-01
 updated: 2027-01-01
@@ -26,9 +26,9 @@ Two template files are missing from OPTS (found by [ISS-333](../../../dev/resear
 
 ## Done when
 
-- [ ] Each file is either adopted in OPTS's words (paths and crate names changed to `opts-*`) or declined with a reason in [0093](../../../decisions/0093-template-structure-adopted.md).
-- [ ] If adopted, `docs/prompts/README.md` and `docs/templates/README.md` list the new file.
-- [ ] Links are checked (`python3 scripts/check_links.py`).
+- [x] Each file is either adopted in OPTS's words (paths and crate names changed to `opts-*`) or declined with a reason in [0093](../../../decisions/0093-template-structure-adopted.md).
+- [x] If adopted, `docs/prompts/README.md` and `docs/templates/README.md` list the new file.
+- [x] Links are checked (`python3 scripts/check_links.py`).
 
 ## Notes
 

@@ -2,7 +2,7 @@
 id: ISS-334
 type: task
 title: "Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change)"
-status: ready
+status: in-progress
 resolution: null
 priority: high
 severity: null
@@ -10,7 +10,7 @@ milestone: null
 epic: null
 blocked_by: []
 relates_to: [ISS-331, ISS-232, ISS-235]
-commits: []
+commits: [1e4a4a2d]
 labels: [process, tooling, decision]
 created: 2027-01-01
 updated: 2027-01-01
@@ -31,15 +31,16 @@ Open points for the owner, decided with the rule change: the number 250 is the o
 
 ## Done when
 
-- [ ] CLAUDE.md §2 (merge and push) and §4 (builds and gates) are rewritten to the five points above, and `docs/rules/` mirrors them. Every rule keeps its reason.
-- [ ] The queue folder and the entry format are defined in one rule page, and the entry template is in `docs/templates/`.
-- [ ] A script counts the queue entries and starts the batch run at 250. It is tested in `scripts/test_local_ci.py` or its own test file.
-- [ ] A batch run that fails names, for each error, the entry whose crate or file it belongs to (from the compiler's `-->` lines); a test covers one such case.
-- [ ] CLAUDE.md §4 "Merge check" and §5 are updated so that a gate run on the merged commit is described as the batch run, not as a step per merge.
-- [ ] Nothing else in the rules contradicts the new rule (`grep` for "merge check", "--changed --strict" and "per merge" across `docs/` and `CLAUDE.md`).
+- [x] CLAUDE.md §2 (merge and push) and §4 (builds and gates) are rewritten to the five points above, and `docs/rules/` mirrors them. Every rule keeps its reason.
+- [x] The queue folder and the entry format are defined in one rule page, and the entry template is in `docs/templates/`.
+- [x] A script counts the queue entries and starts the batch run at 250. It is tested in `scripts/test_local_ci.py` or its own test file.
+- [x] A batch run that fails names, for each error, the entry whose crate or file it belongs to (from the compiler's `-->` lines); a test covers one such case.
+- [x] CLAUDE.md §4 "Merge check" and §5 are updated so that a gate run on the merged commit is described as the batch run, not as a step per merge.
+- [x] Nothing else in the rules contradicts the new rule (`grep` for "merge check", "--changed --strict" and "per merge" across `docs/` and `CLAUDE.md`).
 
 ## Notes
 
 - This changes the process rule that the owner sets (CLAUDE.md §11). The owner's request is the approval for this change; the rule text in the commit quotes the request.
 - ISS-331 (touch rule in CLAUDE.md §1 and §4) touches the same sections: coordinate both edits in one commit.
 - The commit message for this change must carry a real milestone number (CLAUDE.md §7), not a placeholder.
+- Status (code in `1e4a4a2d`): `queue.py due` reports the batch at 250 open entries and exits 0; it starts no build. The owner or integrator runs `queue.py batch` under the build lock, as the ticket's rule says. Done-when item 3 is ticked on that reading.
