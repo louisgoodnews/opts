@@ -4,7 +4,7 @@
 
 310 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (83)
+## Backlog (82)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -88,7 +88,6 @@
 - [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) Ego view linked to the player character is missing · story · low
 - [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) W cannot be bound in the tram layout, although the page says it is free · bug · low · M-0141
 - [ISS-335](issues/tasks/ISS-335-rustfmt-toml-from-template.md) Add rustfmt.toml with width 100 and Unix newlines; the edition stays 2021 until the owner decides · task · low · tooling · template
-- [ISS-336](issues/tasks/ISS-336-template-prompt-and-item-doc.md) Adopt the template's standard-crates prompt and item-doc template, or record why not · task · low · docs · template
 
 ## Ready (1)
 
@@ -240,7 +239,7 @@
 - [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by ISS-270, ISS-271
 - [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by ISS-326, ISS-331
 
-## Closed (86)
+## Closed (87)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -328,3 +327,4 @@
 - [ISS-139](issues/tasks/ISS-139-glass-coverage-trains.md) Glass copies on trains · task · low · M-0176 · completed
 - [ISS-207](issues/stories/ISS-207-pin-the-blender-cli-version-sha-256-and-record-the-verified-flags.md) Detect and record the Blender version; declare the supported range · story · low · M-0201 · completed
 - [ISS-249](issues/bugs/ISS-249-iss221-status-stale.md) ISS-221 ticket still says not merged · bug · low · completed
+- [ISS-336](issues/tasks/ISS-336-template-prompt-and-item-doc.md) Adopt the template's standard-crates prompt and item-doc template, or record why not · task · low · completed · docs · template
