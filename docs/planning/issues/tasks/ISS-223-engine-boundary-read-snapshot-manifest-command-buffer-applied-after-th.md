@@ -50,3 +50,31 @@ Recorded in [ISS-221](ISS-221-checker-static-types-with-inference-object-kind-ow
 - Must supply: `throttle` unit and range; the type of `position` and of `walk_toward`'s first parameter; the return type of `nearest`; the meaning of a typed handle (216 #2) once it is chosen.
 - Writes: only manifest outputs (D4). `throttle` is listed as one.
 - Until this ticket: the placeholders in `catalogue.rs` stay as they are.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket, ISS-221 and the strategy note. The strategy's decisions D1 to D8 are accepted (2026-12-25). The open items are four host-surface values and the dependency status.
+
+**Stale dependency (verified).** The ticket says it depends on ISS-222. ISS-222 is `status: done` (its ticket file). The frontmatter still lists it as blocked; the owner can clear the block.
+
+### Question 1. Unit and range of `throttle`
+
+ISS-221 says `throttle` is a float write, declared output only, with no unit in the catalogue. **Options:** (A) a fraction from 0.0 to 1.0; (B) percent from 0 to 100. **Recommendation: (A)**, the usual form for a pedal, and it matches the way the controller takes input (not verified in code by me). **If the owner defers:** the checker keeps `throttle` as `Unknown`.
+
+**Owner provides:** the unit.
+
+### Question 2. Types of `position`, `walk_toward` and the return type of `nearest`
+
+All three are `Unknown` in `crates/opts-script-lang/src/check/catalogue.rs` (per ISS-221). **Recommendation:** take the types from the manifest this ticket creates, with the handle choice in Question 3. **Owner provides:** nothing beyond Question 3, unless the owner wants a specific type.
+
+### Question 3. Typed handle for `nearest` and `position`
+
+ISS-221 puts this after ISS-223 (decision 216 #2). **Options:** (A) a typed handle (a wrapper that names the object kind) (recommended): the checker can then refuse a person handle where a vehicle handle is meant; (B) a plain id. **Risk of (B):** the checker cannot check ownership. **Owner provides:** the choice.
+
+### Question 4. Manifest as the single source
+
+ISS-221 item 4 already decides that the catalogue is generated from the manifest (ISS-223). No question. Listed for the record.
+
+**If the owner defers:** the placeholders in `catalogue.rs` stay and the checker stays permissive on these values.
+
+**Evidence gaps.** The catalogue file was not re-read by me.

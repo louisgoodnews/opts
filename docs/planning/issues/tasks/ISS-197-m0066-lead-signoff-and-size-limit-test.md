@@ -47,3 +47,38 @@ Also: no fleet-wide audit rerun after the fixes is cited in the registry. Rerun 
 ## Research (2026-12-24)
 
 Desk research note: [extent limit, sign-off and audit rerun](../../../dev/research/iss197-2026-12-24.md). The size-limit regression test already exists in `validate_tests.rs`, so the second item is stale; the lead sign-off and the audit rerun are still open.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and the desk note. Item 2 is already done in code. Items 1 and 3 need the project lead and a build; the brief gives the options.
+
+**Stale premise (verified).** The ticket says no test names the 3,000 m limit. Three tests exist in `crates/opts-bevy/src/model/o3d_loading/validate_tests.rs`: the constant is pinned to `3000.0` (line 40), a mesh just under passes (line 45), and a mesh just over is rejected (line 55). The check is at `validate.rs:39-40` and the constant at `crates/opts-bevy/src/model.rs:33` (both verified). I did not run the tests.
+
+### Question 1. Close item 2 by documentation?
+
+- **(A) Yes: update the ticket to cite the three tests** (recommended). Benefit: the record matches the code. Cost: none. Risk: the tests were not run by me; the gate must run them.
+- **(B) Tighten the test with a reason** (a fixture tied to the largest accepted mesh). Cost: the largest accepted mesh is not recorded. Risk: a test that pins a number nobody can explain.
+
+**Recommendation: (A).** **If the owner defers:** no effect.
+
+**Owner provides:** confirmation of (A).
+
+### Question 2. Project-lead sign-off
+
+The sign-off needs a named project lead and a written line with the date. The ticket names no person. Options: (A) a written line in the ticket naming the map and position checked, or "no defect found"; (B) a play-through recorded with the map and position. **Recommendation: (A), one line, with the map and position.** Any defect found is either fixed or registered as a content defect.
+
+**Owner provides:** the lead's name or role, and the sign-off line.
+
+### Question 3. Chicago blocks (`DBC_Map`) and the distant view
+
+The registry says the blocks "need a view from a distance, not yet taken" (MI-0039, `docs/src/quality/mesh-issue-registry.md:83`, per the note). M-0066 says "from 30 m up". **Options:** (A) accept the 30 m view and record MI-0039 as checked at that distance; (B) take the distant view and register the result. **Recommendation: (B)**, because the registry itself asks for it, and it needs a game run. **Owner provides:** the view and the result.
+
+### Question 4. Hamburg backdrops above the limit
+
+Backdrops up to 3,200 m (MI-0058) are larger than the 3,000 m limit, so they are rejected. The docs describe this as intended. The comment at `model.rs:27-32` says "up to 3,200 m observed". **Options:** (A) keep the rejection as intended and correct the comment (recommended); (B) raise the limit with a reason and a test. **Owner provides:** confirmation that skipping them is intended.
+
+### Question 5. Audit rerun outlier count
+
+The offline audit (`crates/opts-omsi/examples/mesh_audit.rs`, per the note) has not been rerun after the fixes. **Recommendation:** rerun once without decode (fast), record the count, and set no pass threshold yet. **Owner provides:** a build and the owner's mesh data, or the agent can run it with the data present.
+
+**Evidence gaps.** The audit count and the lead sign-off are not in the repository; I did not run the tests.

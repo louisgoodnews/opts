@@ -39,3 +39,25 @@ The options list from the audit is kept below for the record.
 ## Research (2026-12-24)
 
 Note: [iss189-2026-12-24.md](../../../dev/research/iss189-2026-12-24.md). Not carried out: there is no reprojection code (`reproject` finds nothing in `crates/`). The decision accepts the idea, subject to a visual check in M-0187; ISS-171 and M-0187 read differently on whether N7 is to be built.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. The owner accepted a slightly delayed mirror picture on 2026-12-11, subject to a visual check. The slower refresh is in code (ISS-180). What is open is the visual check.
+
+**Evidence (verified).** The slower refresh is in `crates/opts-light-quality/src/ladder.rs:6-7` and the ambient cadence in `crates/opts-bevy/src/mirrors/ambient/mod.rs:131` (see ISS-180). No reprojection code exists (ISS-189 note; ISS-171 brief).
+
+### Question 1. Keep the slower refresh, or go further?
+
+- **(A) Keep the slower refresh, after a visual check** (recommended). Benefit: already in code. Cost: up to three frames of delay at level 1. Risk: a stale picture at speed.
+- **(B) Revert to full refresh.** Benefit: no visible delay. Cost: the CPU saving is lost. Risk: none for the picture.
+- **(C) Add reprojection** (ISS-171). Not for this decision; it needs its own measurement.
+
+**Recommendation: (A), with the check covering rotation and translation** (the plane warp in ISS-171 is exact only for rotation; this check applies to the refresh as well). **If the owner defers:** the current state stays.
+
+**Owner provides:** the visual check against the noise floor of the shadow test, at full rate and at level 1, moving and turning.
+
+### Question 2. Which written rule governs the mirror picture?
+
+ISS-189 and ISS-171 say different things (the ISS-189 note). **Owner provides:** one line in M-0187 naming the accepted delay and the check.
+
+**Evidence gaps.** The noise-floor figure is not in the ticket; the owner provides it.

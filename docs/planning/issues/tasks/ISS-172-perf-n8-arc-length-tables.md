@@ -46,3 +46,27 @@ Desk research note: [iss162-178-sim-data-structures-2026-12-23](../../../dev/res
 - Stale premises: `blocked_by_obstacle` is spawn-only (`spawn.rs:26`); `gaps.rs:38` is a binary search now (section 4.2).
 - Accuracy: a 1 m table on arcs has chord error about h²/(8R), so the 1e-9 m criterion cannot hold. Proposed no-go for the table; go (small) to cache per-lane sample lists (section 4.4, 4.5).
 - Open for measurement: obstacle-pass split (sample build vs O(obstacles × lanes) scan); bench `traffic_obstacle_pass` in `traffic_step.rs`.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. The spike is answered; two points remain.
+
+**Premise check.** `point_at` is closed form on a line or an arc, and `s` is already arc length; no cumulative table exists (state note, 2026-12-23 note §4.1; second-hand). `blocked_by_obstacle` is defined at `crates/opts-traffic/src/obstacles.rs:56` and `add_phantoms` at `:84` (both verified). The ticket's claim that it runs at spawn only (`spawn.rs:26`) is not verified by me. The ticket's `gaps.rs:38` path is not found at `crates/opts-traffic/src/gaps.rs`; the gap search may have moved.
+
+**Accuracy argument.** A 1 m sample table on an arc has a chord error of about h²/(8R). For a 50 m radius that is about 2.5 mm, so the ticket's 1e-9 m agreement cannot hold for a table (this arithmetic is mine, not from a bench).
+
+### Question 1. Build the cumulative table, cache the lane samples, or both?
+
+- **(A) No table** (recommended for the table). Benefit: no new accuracy loss. Cost: none. Risk: the ticket's 5× to 20× estimate is not reached on that route.
+- **(B) Cache per-lane sample lists** (the state note's small go). Benefit: removes the per-step sample build. Cost: memory per lane (to be measured on the three maps). Risk: small.
+- **(C) Both.** Not recommended until (B) is measured.
+
+**Recommendation: (B), gated on ISS-238 (the obstacle-pass split).** **If the owner defers:** the obstacle pass runs as now.
+
+**Owner provides:** the ISS-238 bench run on an idle machine.
+
+### Question 2. Change the 1e-9 m criterion?
+
+The falsifier is "outputs agree to 1e-9 m; falsified if speed-up is below 3×". With a table the criterion cannot hold. **Options:** (A) keep 1e-9 m and accept no table (then only the cache is possible); (B) set the tolerance to the measured table error bound and say so in the ticket. **Recommendation: (B) only if the table is ever built; otherwise (A) and record that the criterion applies to the cache, which returns exact values.** **Owner provides:** the tolerance decision.
+
+**Evidence gaps.** The 2.5 mm figure is my estimate for R = 50 m and h = 1 m.

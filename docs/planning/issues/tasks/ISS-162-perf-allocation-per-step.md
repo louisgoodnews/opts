@@ -82,3 +82,47 @@ ownership. That is not a small change. The count is recorded only.
 
 Still open: the p50/p99 check of the traffic bench, and the allocator decision (no global allocator
 in the product; the counting allocator is a dev-dependency of one test binary).
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and the linked notes. Nothing here is decided. No build or bench was run; the counts below are copied from the ticket's measurement sections and marked as such.
+
+**Evidence, cited by the ticket (not re-run by me).** Per step: 1,181.5, 5,646.1 and 11,225.3 allocations and reallocations at 1k, 5k and 10k agents (`docs/dev/research/iss162-allocations-2026-12-25.md`). Per bake: `flush` makes about 138 to 150 allocations and 22 reallocations, nearly constant from 1,000 to 10,000 parts; the `bake` loop makes 294 allocations and 2,208 reallocations at 10,000 parts and 2.57 MB (ticket, 2026-12-31). The counting test exists: `crates/opts-bevy-instancing/tests/bake_allocations.rs:1-5` (verified), and `stats_alloc` is a dev-dependency of that crate (verified in `crates/opts-bevy-instancing/Cargo.toml`).
+
+**Code pointers (verified).** `crates/opts-bevy-instancing/src/bake.rs:92-95` (`flush` drains and sorts groups). `crates/opts-traffic/src/agent/step.rs:19-27` (per-step `Vec` values, as the ticket says).
+
+### Question 1. Should the product use a global allocator (for example `mimalloc`)?
+
+- **(A) No, not now.** Benefit: no product-wide change; the counts show the bake growth is in the code, not the allocator. Cost: traffic p50 may stay as it is. Risk: low.
+- **(B) Add `mimalloc` globally.** Benefit: fewer allocator calls across the game. Cost: a C build dependency, and no measurement ties it to traffic. Risk: moderate; it affects every crate.
+- **(C) Use a counting allocator only in a bench or test** (already the case).
+
+**Recommendation: (A).** The ticket itself says no global allocator without a recorded decision; the measurements point at the `Vec` growth in `bake` and the per-step `Vec`s, which a code change can remove.
+
+**If the owner defers:** nothing changes; no global allocator is added.
+
+**Owner provides:** the decision to record "no global allocator" in the ticket.
+
+### Question 2. Should buffer reuse in `flush` be done?
+
+- **(A) Yes, reuse the vertex and index buffers.** Cost: the buffers are moved into each `Mesh` asset, so reuse needs a copy or a change of ownership; the ticket calls this "not a small change". Risk: copying costs as much as allocating.
+- **(B) No for `flush`; pre-size the `bake` vectors instead.** The ticket's own data says the reallocations come from `Vec` growth in `extend` inside `bake`, not from `flush`. Pre-sizing those vectors is a small, testable change (untested by me; it needs a build).
+- **(C) Close the allocation work with the recorded counts.**
+
+**Recommendation: (B), then re-measure with `bake_allocations.rs`.** If the reallocation count does not fall, choose (C).
+
+**If the owner defers:** the counts stay recorded; the ticket stays in progress.
+
+**Owner provides:** the decision; a build and a test run come later.
+
+### Question 3. What allocation reduction counts as success, and which idle-machine window runs the traffic bench?
+
+The ticket has no numeric target for the per-step reduction and no p50/p99 acceptance number beyond "no regression". Options: (A) set a reduction target now, for example 50 % fewer allocations per step, with the owner confirming; (B) accept "no regression" only. **Recommendation: (A)**, because without a number the ticket cannot close. The p50/p99 check needs an idle machine; the owner should name a window.
+
+**Owner provides:** the target number and the window.
+
+### Also for the owner: the counting-allocator decision
+
+`stats_alloc` was chosen by the agent on 2026-12-27 (ISS-240, option (a); record 0075). The supply-chain check was recorded on 2026-12-31. The owner should confirm that choice, because the ticket's "no `unsafe` without a decision" rule depends on it.
+
+**Evidence gaps.** I did not re-run any allocation count or bench; the numbers in this brief come from the ticket and the linked record.
