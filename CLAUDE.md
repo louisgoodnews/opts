@@ -57,9 +57,10 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   their own branch; only the batch run on `master` counts as the gate. A full workspace build runs only
   when the owner asks or a manifest, lockfile, `build.rs`, `.cargo/` or a shared crate changed.
   The queue rule, entry format and commands are in [docs/queue/README.md](docs/queue/README.md).
-- Never merge a commit with code that was not checked. If `master` moved after the entry was made,
-  merge the new `master` into the agent branch and record its code changes again (section 4). When `master` moved only by changes as in the
-  point above, the fast check on the merged commit is enough.
+- Code merged before a batch run is checked by that batch run (section 4); a failing batch keeps its entries
+  open until fixed. If `master` moved after the entry was made, merge the new `master` into the agent branch and
+  record its code changes again. When `master` moved only by changes as in the point above, the fast check on
+  the merged commit is enough.
 - Owner approval is not needed for these steps. Section 11 says what to do instead of asking.
 - `integration` is not a merge target; it stays where it is (an ancestor of `master`).
   The commit hook is not installed in this clone (decision 0077); the queue needs no hook (section 4).
