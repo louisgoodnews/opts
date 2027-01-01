@@ -52,3 +52,16 @@ show it is done (`crates/opts-bevy/src/vehicle_anim.rs:22`, `crates/opts-bevy/sr
 ## Research (2026-12-24)
 
 Desk research: [in-game screenshot check of SD200 animation](../../../dev/research/iss081-2026-12-24.md). Only the OMSI screenshot comparison is open; the axis rules and the `delay` units are still recorded as unverified in the docs.
+
+## Decision brief (2026-12-31)
+
+**Question 1: How is the SD200 screenshot check done?** The only open item is a comparison against OMSI reference screenshots at the same positions. The check needs an interactive game run. The axis rules and the `delay` units are not verified (ticket).
+- A. The owner runs the game at the listed positions and compares with owner-supplied reference screenshots. Benefit: closes the item with real evidence. Cost: owner time and a game run. Risk: low.
+- B. Accept the desk review and close, noting the axis rules as unverified. Benefit: closes now. Cost: the check is not done. Risk: an axis error stays hidden.
+- C. Drop the check; keep the tests as they are. Benefit: no cost. Cost: a real check is lost. Risk: medium.
+
+*Recommendation: A.* The agent can prepare the list of positions now (the decision memo's first step). Reference images must be the owner's, not extracted from an installation (ticket). *If deferred:* M-0045 stays open, and the board item stays open.
+
+**Evidence read:** `ISS-081` Problem, Next and Research; the memo entry in `docs/dev/research/decision-memos-2026-12-27.md` (section B). `docs/src/roadmap/phase-4/M-0045.md:7` cited by ticket; not opened.
+
+**Owner needs:** a game run on a machine with the game; reference screenshots from the owner's own copy; the choice among A, B or C.

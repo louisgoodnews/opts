@@ -61,3 +61,20 @@ Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md), section
 - Answered: what the session save stores; `career` is not in session-save.md section 4. Section 3.2.
 - Answered: the money relation to M-0156. Two money fields exist; the desk ledger is built on base. Proposed single model fed from the desk. Section 3.3.
 - Still open for the owner: confirm M-0167 scope, and define costs and fare. Section 3.4 is a proposed first slice.
+
+## Decision brief (2026-12-31)
+
+**Question 1: Is career in the scope of M-0167, and when?** The ticket says the agent decided "career in scope" on 2026-12-27 (decision 0080), with owner confirmation still to come. The vision promises single-player career (`docs/src/vision.md:89`, verified).
+- A. Yes, money first, independent of M-0156. Benefit: starts now. Cost: two money models. Risk: high, the ticket's own warning.
+- B. Yes, money first, only after M-0156. Benefit: one money model. Cost: waits for M-0156. Risk: low.
+- C. No; amend the vision line. Benefit: clear. Cost: a promised feature is dropped. Risk: medium.
+
+*Recommendation: B,* as the decision memo (`docs/dev/research/decision-memos-2026-12-27.md`, item 047) also says. *If deferred:* the agent's decision stands as recorded; the money code keeps placeholder values.
+
+**Question 2: What are the costs and the fare?** The ticket says the owner sets them. Options: (A) set now in the M-0156 cash-desk model; (B) set after a first play test; (C) keep placeholders with a note. *Recommendation:* A, so the numbers live in one model. *If deferred:* the values stay placeholders (`crates/opts-game/src/career.rs`, cited by the ticket; not opened here).
+
+**Question 3: Which money model is the single one?** The ticket finds two money fields, with the desk ledger built on base. Options: (A) the M-0156 desk ledger is the source, and career reads it; (B) career keeps its own. *Recommendation:* A.
+
+**Evidence read:** `ISS-047` Problem, Research and frontmatter; `docs/src/vision.md:89`. Not opened: the career code and M-0156 (unverified).
+
+**Owner needs:** confirm the scope (Q1), the costs and fare (Q2), and the money model (Q3).
