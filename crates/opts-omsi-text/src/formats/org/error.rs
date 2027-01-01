@@ -15,18 +15,5 @@ pub enum OrgParseError {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_error_display() {
-        assert_eq!(
-            OrgParseError::EmptyPool.to_string(),
-            "Registration pool is empty"
-        );
-        assert_eq!(
-            OrgParseError::DecodeError("invalid utf8".to_string()).to_string(),
-            "Failed to decode text: invalid utf8"
-        );
-    }
-}
+#[path = "error/tests/unit.rs"]
+mod tests;

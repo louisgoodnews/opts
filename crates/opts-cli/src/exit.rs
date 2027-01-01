@@ -16,14 +16,5 @@ pub const CONNECTION: u8 = 3;
 pub const PROTOCOL: u8 = 4;
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn codes_are_the_documented_ones() {
-        assert_eq!(
-            [SUCCESS, FAILURE, USAGE, CONNECTION, PROTOCOL],
-            [0, 1, 2, 3, 4]
-        );
-    }
-}
+#[path = "exit/tests/unit.rs"]
+mod tests;

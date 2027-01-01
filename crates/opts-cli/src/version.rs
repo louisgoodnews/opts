@@ -29,14 +29,5 @@ pub fn show(mode: OutputMode) -> u8 {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn the_info_names_the_three_versions() {
-        let info = version_info();
-        assert_eq!(info["opts_cli"], env!("CARGO_PKG_VERSION"));
-        assert_eq!(info["protocol_version"], PROTOCOL_VERSION);
-        assert!(info["rust_version"].as_str().is_some_and(|v| !v.is_empty()));
-    }
-}
+#[path = "version/tests/unit.rs"]
+mod tests;

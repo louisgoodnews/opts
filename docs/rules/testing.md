@@ -13,12 +13,12 @@
 
 | Test | Place |
 | :--- | :--- |
-| Unit test | In the file it tests, `#[cfg(test)] mod tests`; when the file gets too long, in a sibling `tests.rs` (standards 3.10 and 3.14 R2) |
+| Unit test | In `<module>/tests/*.rs` next to the module, declared as `#[cfg(test)] #[path = "..."] mod tests;` (decision [0094](../decisions/0094-unit-tests-in-module-tests-folder.md)) |
 | Integration test | The crate's `tests/` folder |
 | Doc test | The rustdoc of the item |
 | Script test | `scripts/test_<name>.py` |
 
-The template's rule of a `tests/` folder in every module was not adopted (decision 0059, D3).
+The template's rule of a `tests/` folder in every module is adopted (decision 0094); 0059 D3 is superseded in that point.
 
 - A test that needs a temporary folder uses `env!("CARGO_TARGET_TMPDIR")` with `tempfile::tempdir_in(...)`,
   never the system temp folder (CLAUDE.md section 3).
