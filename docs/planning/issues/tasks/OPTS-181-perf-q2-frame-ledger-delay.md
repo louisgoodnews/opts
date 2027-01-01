@@ -62,3 +62,7 @@ Prepared by a desk-research agent from the ticket and linked notes. The decision
 The owner's decision (2026-12-12) adopted the audit's placeholder of 30 %. It is a decision, not a question; the ticket should keep it. **Owner provides:** nothing, unless the owner wants a different value after the baseline (OPTS-165).
 
 **Evidence gaps.** The render-statistics location named in the state note (`opts-bevy-instancing/src/render_stats/frames.rs`) was not verified by me.
+
+## Agent brief
+
+Proposal (not a decision): [owner briefs for OPTS-181 and OPTS-184](../../../dev/research/opts-181-184-owner-briefs-2027-01-01.md).
