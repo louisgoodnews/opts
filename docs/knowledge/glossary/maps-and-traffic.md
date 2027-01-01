@@ -774,7 +774,7 @@ Notes:
 | **Code home** | `-` (no reader for `.map.prt`: grep of `crates/**/*.rs` finds no such extension, checked 2026-12-14; `timeline.prt.cfg` is referenced only by tests) |
 | **Evidence** | [H] (record layout in the spec); [C] (counts, three dates) |
 | **Status** | 🔴 Not specified as a read file, and no reader by grep. The tiles spec gives a layout; the purpose is ❓ |
-| **Open** | Q-M08 (`.prt` and `.surf`); OPTS-102 (trace the tile loader) |
+| **Open** | Q-M11 (`.prt` and `.surf`); OPTS-102 (trace the tile loader) |
 | **Aliases** | `.prt` (the spec also calls it a cache index ❓) |
 | **Not to be confused with** | [Timeline cache](#chrono) (`timeline.prt.cfg`) |
 | **Verified** | 2026-12-14, spec and code, glossary editor |

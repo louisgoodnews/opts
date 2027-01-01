@@ -274,7 +274,7 @@ Reading `.terrain` (descriptive): read `u32 n = 60`; read `(n+1)²` `f32` height
 | Q-M06 | `[rule]` index semantics and the `flag` field; `[relabel]`/`[typ]`/`[delete]` target semantics. | 🟡 Medium | ✅ **Overlay semantics resolved (2026-10-17, corpus):** see [Chrono overlay blocks](#chrono-overlay-blocks): `[rule]` upserts by (owner, path, type, flag), `[kill_rule]` removes by (path, type), `[relabel]` replaces all strings of the selected object/`[attachObj]`, `[typ]` swaps `.sco`/`.sli`, `[delete]` removes the selection. The meaning of the `trafficdensity` flag belongs to the density model. |
 | Q-M08 | What OMSI does with the per-map `water.tga`, `water_bump.bmp` and `water_envmap.bmp` (47 maps, fixed names, never referenced): colour pattern, normal perturbation, environment reflection, and whether `water.tga`'s alpha sets the opacity. Needs an in-engine comparison. | 🟢 Low |
 | Q-M07 | `.water` header `1`; whether a `.water` file without the `[water]` marker is drawn, and the interpolation inside the tile (bilinear vs two triangles) need an in-engine check; `.LM.bmp` orientation. The four values are resolved: corner levels (see `.map.water`). | 🟡 Medium |
-| Q-M08 | Purpose of `.prt` (cache?) and `.surf`; are they safe to ignore? | 🟢 Low |
+| Q-M11 | Purpose of `.prt` (cache?) and `.surf`; are they safe to ignore? | 🟢 Low |
 | Q-M09 | Why 2,064 of the 16,523 tiles listed in the 47 map `global.cfg` files are missing (2026-11-29; the earlier 11,471 of 16,639 is not reproduced ❓), and whether OMSI tolerates missing tiles. | 🟡 Medium |
 | Q-M10 | A `[spline]` is stored on the tile it starts in but may run on across the tile border: whose terrain must give way under it? | 🟢 Low | ✅ **Resolved for OPTS (2026-10-16):** both. Carving each tile only under its own splines left road surface under the next tile's terrain (Neuenbreid: 286 m of 51 km of road on neighbour tiles covered, against 7 m of 482 km on the splines' own tiles; `spline_terrain_cover` example). Each tile is now also carved under the footprints of its eight neighbours' splines (`opts_bevy::footprint_from_neighbour`, since 2026-10-17 the neighbours' surface ribbons in `carve_terrain`); afterwards 0 m. Registry: MI-0043. |
 
@@ -296,7 +296,7 @@ Facts marked 📚 come from the OMSI community wiki (`reboot.omsi-webdisk.de`, C
 - **Corpus:** `/…/steamapps/common/OMSI 2/`, entire tree, scanned 2026-10-04.
 - **Files inspected:** `template/map/newmap.map`, `maps/Berlin-Spandau/tile_2402_11279.map`, `tile_2380_11287.map`, `tile_2381_11287.map`, `tile_2383_11286.map`, `tile_2379_11288.map(.terrain)`, `tile_2385_11288.map(.prt, .water)`, several `Chrono/…/tile_*.map` overlays, `Sceneryobjects/Kreuz_MC/model/Einm_erzgebirgs.o3d.hole`, `Sceneryobjects/Buildings_RUE/texture/str_betonplatten.bmp.surf`.
 - **Techniques:** BOM/encoding census; keyword census (counts, files, line counts) over all 13,938 `.map`; `[object]` layout derived from variable-list structure and checked per `[version]` (position of the first texture string); percentile statistics of fields in a 400-file sample; size and header tally of binary companions; BMP header decode.
-- **Not done:** the Open Questions without a ✅ status (Q-M03, Q-M04 in part, Q-M05, Q-M07, Q-M08, Q-M09). The Q-M01 and Q-M02 resolutions cite Mutation Kit 2 without a test ID; see OPTS-098.
+- **Not done:** the Open Questions without a ✅ status (Q-M03, Q-M04 in part, Q-M05, Q-M07, Q-M08, Q-M09, Q-M11). The Q-M01 and Q-M02 resolutions cite Mutation Kit 2 without a test ID; see OPTS-098.
 
 ---
 

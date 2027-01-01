@@ -1069,7 +1069,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-map/src/formats/map/tile.rs` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] ❓ Q-M01 |
 | **Status** | 🟡 Draft |
-| **Open** | Q-M01 (🟢 Low in the page: tile size, cell size, origin; test not cited, so ❓ until the ID is found, OPTS-098). Q-M02 closed in the page; Q-M03 is still open (the page's "Not done" list). Q-M05 (versions 11 to 13; `[version]` with two lines in 655 files) 🟡. **Q-M08 is used twice in `tiles.md`** (water texture purpose and `.prt` purpose); the spec owner should renumber. Q-G04 (tile existence, in `global-cfg.md`; OPTS-105). |
+| **Open** | Q-M01 (🟢 Low in the page: tile size, cell size, origin; test not cited, so ❓ until the ID is found, OPTS-098). Q-M02 closed in the page; Q-M03 is still open (the page's "Not done" list). Q-M05 (versions 11 to 13; `[version]` with two lines in 655 files) 🟡. The duplicate Q-M08 in `tiles.md` is renumbered: the `.prt` / `.surf` row is now Q-M11 (OPTS-098). Q-G04 (tile existence, in `global-cfg.md`; OPTS-105). |
 | **Aliases** | - |
 | **Not to be confused with** | **Map** is the whole level, a folder `maps/<Map>/` with 47 instances [C: 01]. `.map` is one tile file inside it. The square is the "Tile" term in the maps glossary. |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1156,7 +1156,7 @@ Notes:
 | **Code home** | - |
 | **Evidence** | [C] [K] ❓ Q-M08 |
 | **Status** | ⚪ Not used in code |
-| **Open** | Q-M08 in `tiles.md` (purpose: cache or ignorable) 🟢 Low. OPTS-102. |
+| **Open** | Q-M11 in `tiles.md` (purpose: cache or ignorable) 🟢 Low. OPTS-102. |
 | **Aliases** | - |
 | **Not to be confused with** | `timeline.prt.cfg`, the chrono path cache in each map folder [spec: chrono.md], a different file. |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -2284,6 +2284,6 @@ One line each. Each is recorded here, not resolved by the writer.
 23. `.hum`: 61 (01) against 58 (humans.md, "all 58 corpus files parse").
 24. `.sli`: 16,878 (01 census), 15,825 (01 under `Splines/`), 12,382 (sli.md sample).
 25. Texture mutation citation: `textures.md` line 19 now says the records are not in the repository (OPTS-098), and T204 (line 52) is marked not re-tested.
-26. Mutation Q-ID in `tiles.md`: Q-M01 is tile size there, but the strategy (§8.2) gives Q-M01 as world-space handedness; `Q-M08` is used twice in `tiles.md`.
+26. Mutation Q-ID in `tiles.md`: Q-M01 is tile size there, but the strategy (§8.2) gives Q-M01 as world-space handedness; `Q-M08` was used twice in `tiles.md`; the `.prt` / `.surf` row is now Q-M11 (OPTS-098).
 27. Spec-status overstatement: `text/texture-cfg.md` is 🟢 but its reader uses three keywords (02 mismatch 2; OPTS-103). OPTS holds the entry at 🟡.
 28. Module names: 02 still records `opts_core` names that the current pages no longer carry (OPTS-103). The names below are the real ones found by grep on 2026-12-14: `opts-omsi-binary` (`o3d`, `x`), `opts-omsi-map` (`tile`, `terrain`, `water`, `global`, `lists`, `chrono`, `osn`), `opts-omsi-vehicles` (`bus`, `hof`, `model`, `paths`, `cabin`), `opts-omsi-scenery` (`sco`, `sli`, `trains::zug`), `opts-omsi-text` (`humans`, `org`, `ticketpack`, `money`, `oft`, `cti`, `constfile`, `varlist`, `envir`, `engine_config`), `opts-omsi-timetable`, `opts-omsi-sound`, `opts-omsi-weather`, `opts-wav`, `opts-road-surf`, `opts-sim` (`script`), `opts-bevy` (`texture`), `opts-repaints`, and the stub readers `opts-omsi-rdy`, `-rra`, `-itx`, `-ipr`, `-sichtbar`, `-xsli`, `-kyb`, `-off`, `-html`, `-ocu`, `-amf`, `-olf`, `-oop`, `-kennz`, `-dat`.

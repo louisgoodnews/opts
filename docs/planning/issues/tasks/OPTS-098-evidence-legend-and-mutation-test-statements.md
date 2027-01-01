@@ -13,7 +13,7 @@ relates_to: []
 commits: [e9e30085]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 # OPTS-098: Reconcile the evidence legend and the "no mutation tests" statements
@@ -80,8 +80,19 @@ Done on `agent/iss098-legend`:
 7. **`[S]` and `[C]` in the `.osc` guide.** `text/vehicles/osc-guide.md:13` defines `[S]` as "a format spec" and `[C]` as "a corpus script". The overview defines `[S]` as a sample statistic.
 8. **Strategy §3.1 is missing two tags.** `📖` and `[I]` are used in the corpus but not defined there. The strategy says it defines "all nine" tags, so it needs an update.
 9. **`🌐` collision.** Sixteen `## 🌐 Community Cross-Check` headings and `🌐 Global Metadata`/`🌐 [global_strings]` headings use the icon as a section marker, not as the evidence tag. The overview now says so. Owner decides whether to change the heading icon.
-10. **Duplicate ID.** `map/tiles.md` has two rows named Q-M08 (the `.prt`/`.surf` row and the water-file row).
+10. **Duplicate ID.** `map/tiles.md` has two rows named Q-M08 (the `.prt`/`.surf` row and the water-file row). **Done 2027-01-01:** the `.prt`/`.surf` row is Q-M11 (Q-M10 is the resolved `[spline]` row); references in the glossary updated. See `docs/dev/research/opts-098-legend-2027-01-01.md`.
 11. **Not done.** The Done-when check "a reviewer checks three sampled `[M]` claims against their records" cannot be done until item 1 is resolved.
+
+## Check (2027-01-01)
+
+Against the "Done when" list (report: `docs/dev/research/opts-098-legend-2027-01-01.md`, §5):
+
+- [x] No sentence contradicts a recorded result: met mechanically, because the repository holds no record to contradict. The page-level lines stay (item 3).
+- [ ] The overview legend lists nine tags and each tag used in `formats` and `architecture` appears in it. **Open:** the legend lists eleven; `✅`, `📈` and `[P]` in architecture pages are not listed. Owner decides (report §4, items 7–8).
+- [ ] Every `T` test ID is found in a recorded result. **Open:** no record in the repository (item 1).
+- [ ] A reviewer checks three sampled `[M]` claims against their records. **Open:** depends on item 1.
+
+Status stays in progress. Not closed: the owner questions in the report §4 are open.
 
 ## Decision brief (2026-12-31)
 
