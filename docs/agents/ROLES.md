@@ -36,7 +36,7 @@ deployed agents work together; [WORKFLOW.md](../../WORKFLOW.md) has the git step
 - Duties: [CONTRACT.md section 9](CONTRACT.md#9-coordinator-duties). Takes items from
   [BOARD.md](../planning/BOARD.md) and [PRIORITY-LIST.md](../planning/PRIORITY-LIST.md).
 - Does not implement an item it coordinates.
-- Reads the exit code of the merge check itself before it merges a handed-back branch.
+- Reads the exit code of `local_ci.py --fast --strict` itself, and checks that the branch's code changes have queue entries, before it merges a handed-back branch.
 
 ## Implementer
 

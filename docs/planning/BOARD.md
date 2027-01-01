@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 121 | 1 | 83 | 19 | 86 |
+| 122 | 0 | 83 | 19 | 86 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (121)
+## In Progress (122)
 
 - 🔴 [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -99,6 +99,7 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [ISS-293](issues/tasks/ISS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) Coverage-preserving alpha mips and alpha-to-coverage · task · M-0059
 - 🟠 [ISS-299](issues/bugs/ISS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · M-0054
 - 🟠 [ISS-313](issues/tasks/ISS-313-blocking-paths-for-specific-vehicle-types.md) Blocking paths for specific vehicle types · task · M-0049
+- 🟠 [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
 - 🟡 [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story
 - 🟡 [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · M-0176
 - 🟡 [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug
@@ -179,9 +180,9 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-208](issues/stories/ISS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · M-0201
 - 🟢 [ISS-209](issues/stories/ISS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · M-0201
 
-## Ready (1)
+## Ready (0)
 
-- 🟠 [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
+_None._
 
 ## Backlog (83)
 

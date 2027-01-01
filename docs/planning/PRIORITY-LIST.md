@@ -80,7 +80,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 72 | [ISS-314](issues/epics/ISS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | blocked | - | ISS-318 |
 | 73 | [ISS-322](issues/epics/ISS-322-anima-cost-measurement.md) | Epic: Anima budget and cost measurement | epic | high | - | backlog | - | - |
 | 74 | [ISS-326](issues/epics/ISS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
-| 75 | [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | ready | - | - |
+| 75 | [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | in-progress | - | - |
 | 76 | [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
 | 77 | [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
 | 78 | [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) | Visual check: scenery facade with glass windows at street level, with and without AO | task | medium | - | backlog | M-0176 | - |
