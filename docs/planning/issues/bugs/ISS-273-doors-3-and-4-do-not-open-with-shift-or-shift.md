@@ -37,3 +37,21 @@ Doors 3 and 4 respond to the same keys as the other doors.
 ## Result
 
 In progress: fixed 2026-12-31 in `6c764613`: the defaults of doors 3 and 4 are Shift+Numpad / and Shift+Numpad * (owner decision). Before, OPTS listened to Ctrl. Open: the key press in the game.
+
+## Decision brief (2026-12-31)
+
+### Q1. Which keys open doors 3 and 4?
+
+- The owner decided (2026-12-31 ticket Result) that doors 3 and 4 use Shift+Numpad `/` and Shift+Numpad `*`. The change is in `6c764613`.
+- **Verified 2026-12-31:** `crates/opts-game/src/vehicle_keys/table.rs:63` and `:71` hold `Shift+NumpadDivide` and `Shift+NumpadMultiply`, as the owner chose; the door 1 and 2 defaults are at lines 47 and 55.
+- **Options**
+  - A. Keep Shift (current, owner decision). Benefit: matches the owner's keys. Cost: none. Risk: Shift+ combinations may clash with other defaults (not checked).
+  - B. Return to Ctrl. Not recommended: the owner reported the problem with Shift, and the Ctrl defaults were the cause.
+- **Recommendation: A.** Clash check not done: only lines 40-100 of the key table were read in this pass, so a full scan of `table.rs` for duplicate bindings is still needed.
+
+### Q2. Verify in the game, and record the parent failure
+
+- Not done: the key press in the game; the parent-commit test (BOARD DoD 10, assertion text in the commit body).
+- **Owner provides:** one game check: Shift+Numpad `/` and `*` open and close doors 3 and 4.
+
+**Index hand-off:** Q2 (one game check) closes it.

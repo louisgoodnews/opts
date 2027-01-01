@@ -83,3 +83,27 @@ AO off with the same override: the windshield is unchanged (luma 0.5030 against 
 - The source of the brightening and speckle is identified with a measured experiment, recorded here.
 - A fix is chosen, with an Off value that reproduces today's picture (MAE below the card's 0.5 % limit, measured against the run-to-run noise of 0.45 to 0.81 %).
 - The windshield luma with AO on is within the M-0122 contact-darkening band, and the seats still darken.
+
+## Decision brief (2026-12-31)
+
+### Q1. Which fix for the glass brightening with AO on?
+
+- **Options**
+  - A. Glass shader sets the pane's shading normal to its own world normal (`glass_ao.wesl`). Benefit: the measured cause is addressed; the windshield luma returns to 0.499 against 0.503 with AO off; glass-only. Cost: a small shader change. Risk: low; the opaque surfaces still darken.
+  - B. Disable the normal prepass when AO is on. Benefit: fixes the cause for all materials. Cost: SSAO needs the prepass, so AO quality falls. Risk: medium, global.
+  - C. Accept the brightening. Cost: the M-0122 contact darkening is not met on glass. Risk: visible defect.
+- **Evidence:** `crates/opts-bevy/src/shaders/glass_ao.wesl` exists (verified 2026-12-31). The table and the cause (normal prepass) are in the ticket lines 67-77 (measured by the ticket's author; not re-measured here). The Bevy line references (`bevy_pbr-0.20.0`) are **unverified**.
+- **Recommendation: A.** The fix is measured and reversible.
+- **If the owner defers:** the M-0175 design stays unfixed, and the M-0122 AO deliverable stays blocked.
+
+### Q2. The acceptance limit is below the measured run-to-run noise
+
+- The acceptance asks for a mean absolute error below 0.5 % for the Off value. The measured noise is 0.45 to 0.81 % (ticket lines 79-84). The limit cannot be met reliably at the upper noise.
+- **Options**
+  - A. Raise the limit to cover the measured noise (for example 1 %, with the reason recorded). Benefit: an honest test. Cost: a looser limit. Risk: small drift undetected.
+  - B. Reduce the noise (fixed seed, more repeats, median). Cost: runtime. Risk: none.
+  - C. Keep 0.5 % and accept that the test may fail for noise. Risk: false failures.
+- **Recommendation: B, and A only if B cannot reach 0.5 %.**
+- **Owner provides:** the limit value, and a visual sign-off of the cabin view with AO on.
+
+**Index hand-off:** Q1 (fix A) and Q2 (the noise limit) block the sign-off.

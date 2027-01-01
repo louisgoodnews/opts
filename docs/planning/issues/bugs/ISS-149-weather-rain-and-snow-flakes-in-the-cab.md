@@ -178,3 +178,35 @@ and is not drawn with the rain material, no new material is needed, and a decisi
 ## Research (2026-12-24)
 
 Desk note: [../research/iss149-2026-12-24.md](../../../dev/research/iss149-2026-12-24.md). Confirms that the cab particle layer has no view scope and that snow has its own dot material. The cab capture and the snow-streak clip stay open.
+
+## Decision brief (2026-12-31)
+
+The owner decided on 2026-12-21 to keep the cab clear of precipitation. The snow-setting and streak questions are still open.
+
+### Q1. How is rain kept out of the cab?
+
+- **Options**
+  - A. Exclude the falling-particle layer when the camera is inside the cab (hide or cull it by camera mode). Benefit: the cab is clear, as decided. Cost: a camera-mode check in the precipitation system. Risk: rain through the windscreen may disappear too; check the window overlay.
+  - B. Keep the particle layer and rely on the window overlays for the windscreen. Benefit: smallest change. Cost: particles may still reach the cab if a roof or bulkhead mesh is hidden. Risk: the defect stays.
+  - C. Accept the behaviour and record it. Contradicts the owner's 2026-12-21 decision; not recommended.
+- **Evidence:** `crates/opts-game/src/in_game/weather/precip/layer.rs:253-264` (layer without a `ViewScope`) and `system.rs:122-190`. Verified 2026-12-31: a grep finds no `camera_is_inside` in `precip/system.rs`. The window overlays go through `ViewScope` (`crates/opts-bevy/src/view_scope.rs:56-80`, cited, unverified). The flag of the overlay mesh (viewpoint 0, 1, 2 or 3) is in the model file; not checked.
+- **Recommendation: A**, and check the windscreen with the overlay setting (Off, Full).
+- **If the owner defers:** rain may appear in the cab, which the owner rejected.
+- **Owner provides:** a cab capture in rain and in snow (the cab view is not yet captured).
+
+### Q2. Do snow flakes need their own material?
+
+- **Options**
+  - A. No. The code already gives snow its own dot material (`precip/assets.rs:89-92`, cited; the trace says snow is not drawn with the rain material). Benefit: no change. Risk: none if the clip agrees.
+  - B. Give flakes a motion-independent look (a decision file under `docs/decisions/`). Cost: work for a possible artefact.
+- **Recommendation: A, after a short motion clip.** The streak may be motion blur (the drift about 1.35 m/s against a fall of 1.4 m/s, per the trace), not the material.
+- **Owner provides:** one still frame and one short clip of snowfall from the cab.
+
+### Q3. Wording of the snow-setting rule for the player
+
+- The ticket proposes: "The snow setting changes how much snow falls in a snowy weather. It has no effect in clear or rainy weather. Choose a snowy weather, such as Winter Snowfall, to see it."
+- **Options:** (A) accept the wording; (B) show an in-game message when the setting has no effect.
+- **Recommendation: A**, and add B only if the owner wants a message.
+- **Owner provides:** approval of the wording (in German as well, if the game text is German).
+
+**Index hand-off:** Q1 (hide particles in the cab, after a capture) is the most important.

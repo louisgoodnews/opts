@@ -77,3 +77,18 @@ The fix (`b2425a45`) does not change the game's behaviour yet. In the game the k
 The pane's scroll systems (wheel and paging keys) ran under `not_modal_active`. The vehicle menu sets `MenuModalActive` while the pause menu is open, so on *Pause -> Settings* the systems never ran. The fix gates them on the report modal only (`no_report_modal`). Live: Page Down scrolls the pane to its end. The wheel is covered by a headless test with the flag set; a real-mouse check in the game is open.
 
 Record: [ui-checks/2026-12-10-settings-scroll.md](../../../dev/ui-checks/2026-12-10-settings-scroll.md), section *Cause found and re-check with the gate fix*.
+
+## Decision brief (2026-12-31)
+
+### Q1. How is the real mouse wheel in the game checked?
+
+- **Options**
+  - A. The owner runs one real-mouse wheel check on the Graphics page at 1920x1080. Benefit: closes the last open item. Cost: one session. Risk: low.
+  - B. Add a cursor command to the control protocol and test the wheel headless. Benefit: repeatable. Cost: a protocol change. Risk: moderate.
+  - C. Close with the headless tests and the key check as evidence. Cost: the wheel is unverified in game. Risk: a wheel-only defect could remain.
+- **Evidence:** `key_scroll_pane` at `crates/opts-game/src/settings_screen/page/systems.rs:117` and `scroll_pane` at `:89` (verified 2026-12-31). The paging test file `crates/opts-game/src/settings_screen/tests/scroll_keys.rs` exists (verified). The gate fix (`dd73c7b7`, no-report-modal) is per the ticket (unverified here).
+- **Recommendation: A.** Cheaper than B.
+- **If the owner defers:** keys work (confirmed in game 2026-12-10); the wheel is unconfirmed.
+- **Owner provides:** one real-mouse wheel check.
+
+**Index hand-off:** Q1 (one wheel check).

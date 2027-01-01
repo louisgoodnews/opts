@@ -60,3 +60,21 @@ Give the key column one sizing rule shared by all Help rows: a fixed chip width 
 ## Research (2026-12-24)
 
 See the [research note](../../../dev/research/iss055-2026-12-24.md). The fixed 240 px key chip is on this branch and the cited line numbers are stale; the Settings rows still have no shared rule and the screenshot is not recorded.
+
+## Decision brief (2026-12-31)
+
+### Q1. Should the Settings key rows share the Help key-column rule?
+
+- **Options**
+  - A. Apply the same fixed key-column width to the Settings rows, after a screenshot check. Benefit: one rule across Help and Settings (the owner named both). Cost: a layout change on a second screen. Risk: long rebound key texts may need truncation.
+  - B. Keep the fix to Help and record why Settings differs (its rows are not key chips). Benefit: smallest change. Cost: the owner's general complaint remains partly open. Risk: low.
+  - C. Replace the fixed 240 px width with a measured column (grid track sized to the longest text). Benefit: no guessed width. Cost: more code. Risk: moderate layout change.
+- **Evidence**
+  - Fixed width `KEY_CHIP_WIDTH` (240 px) and tests `help::tests::chip_column` per ticket lines 55-56 (commit `21aeec92`). Not re-verified in this pass.
+  - The width test uses an estimate of 9 px per character (ticket line 56): **not a measurement**.
+  - Research note `docs/dev/research/iss055-2026-12-24.md` exists (69 lines, not read in this pass).
+- **Recommendation: A after a dated 1920x1080 screenshot, with C as the fallback if a rebound key is wider than 240 px.** Also record the screenshot path in the ticket (the done-when needs it).
+- **If the owner defers:** the Help table aligns for default keys; Settings and rebound keys stay unchecked.
+- **Owner provides:** a screenshot at 1920x1080 (Help, default keys) and a choice A, B or C. Milestone M-0174 is still "proposed"; confirm it.
+
+**Index hand-off:** one decision (Q1), plus the screenshot.

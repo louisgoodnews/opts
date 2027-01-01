@@ -56,3 +56,20 @@ A free drive (no trip) boards any waiting person whose destination the stop serv
 - Removal check for the `update_passengers` test (2026-11-22, `agent/passengers-system`): with `(Some(_), None) => false` it fails at `the served person boards through the open entry` (left 0, right 1); with the arm restored it passes.
 - Open: the in-game check (M-0152 acceptance 3, a free drive at a timetabled stop). The game was not run.
 - M-0152 and the board say what was built, with the commit hash.
+
+## Decision brief (2026-12-31)
+
+### Q1. Does the free-drive boarding rule need a game check before the ticket closes?
+
+- **Options**
+  - A. Close on the tests plus the owner decision (2026-11-22). Benefit: fast; three tests drive the real boarding path. Cost: the timetabled-stop case is not seen in the game. Risk: low, the rule is narrow.
+  - B. Require one in-game check at a timetabled stop (M-0152 acceptance 3) before closing. Benefit: covers the negative half (a person whose destination the stop does not serve stays). Cost: one game session. Risk: low.
+  - C. Also write the rule as a line in `passengers.md` first (work step 1), if spec and decision differ. Cost: a short doc edit. Risk: none.
+- **Evidence**
+  - `admits` in `crates/opts-sim-passengers/src/passengers/destination.rs:91`; the match arm `(Some(_), None) => true` is at line 95 (verified 2026-12-31). The ticket cites the old path `crates/opts-sim/...:88`, now moved.
+  - Tests named in the ticket are in `crates/opts-sim-passengers`/`opts-game` (names not re-run here; **unverified**).
+- **Recommendation: B, plus C if the spec line is missing.** The tests prove the branch; only the game proves the stop logic at a timetabled stop.
+- **If the owner defers:** the ticket stays `in-progress`; the free drive already boards in code on master.
+- **Owner provides:** one game run: a free drive with a bus at a stop that serves some waiting passengers. Report which board.
+
+**Index hand-off:** Q1 (in-game check before close) is the single decision.

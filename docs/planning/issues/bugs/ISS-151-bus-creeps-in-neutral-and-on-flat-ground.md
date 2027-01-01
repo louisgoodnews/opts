@@ -73,3 +73,29 @@ Decided by the owner (2026-12-08): the stop brake (Haltestellenbremse) releases 
 ## Research (2026-12-24)
 
 Desk note: [../research/iss151-2026-12-24.md](../../../dev/research/iss151-2026-12-24.md). The throttle gate (step.rs) and the parking-brake hold (forces.rs) are in the code. The script reading (Story 6.1) and the game measurements stay open.
+
+## Decision brief (2026-12-31)
+
+The owner decided on 2026-12-08: no creep on flat ground; on a slope the driver holds the bus with a brake. The code fix (`513485ee`, tests in `crates/opts-sim/src/vehicle/tests/creep.rs`, verified present) is in. Open: the neutral signal and the game measurements.
+
+### Q1. How is neutral reached for the scripted drive?
+
+- **Options**
+  - A. Keep the OPTS-side cut of scripted torque at zero throttle (current fix). Benefit: works without knowing the script. Cost: the script's own gear logic still does not see neutral. Risk: a neutral-specific behaviour the script expects is missed.
+  - B. Use a neutral trigger the vehicle has. The ticket says `model_SD77.cfg:845-902` defines no `automatic_N` (cited, **unverified here**), so B needs a different trigger or the script's logic. Cost: script reading. Risk: wrong trigger.
+  - C. Both: A now, and read the main script (in own words, under ADR-0002 and CLAUDE.md §8) to confirm how the selector and torque react.
+- **Recommendation: C.** A is already in place and tested; the reading confirms that it masks nothing.
+- **If the owner defers:** A stays in place; the gear selector stays at 4 in neutral (observed 2026-12-08).
+
+### Q2. Does the stop brake need its own state?
+
+- The owner said the stop brake (Haltestellenbremse) releases only after the brake is released. The code uses the existing parking brake as the stop brake (`VehicleInputs::parking_brake`).
+- **Options:** A. Reuse the parking brake (current; meets the decision). B. Model a separate stop brake state. Cost: new state, new tests. Risk: moderate.
+- **Recommendation: A** until a separate stop brake is needed.
+
+### Q3. Game measurements and the owner's look
+
+- Needed: `vehicle.script_vars m_wheel` and `terrain.height` at the Berlin-Spandau SD200 start, before and after, on flat ground and on a slope (ticket Story 6.2, third box, still unchecked).
+- **Owner provides:** the look on flat ground and on a slope; one game run.
+
+**Index hand-off:** Q1 (keep the cut, read the script to confirm) and the game measurement.

@@ -44,3 +44,18 @@ the repo.
 
 - The cause is named with the object and the orientation values.
 - A fix is merged with a test that fails without it.
+
+## Decision brief (2026-12-31)
+
+### Q1. Is the 90-degree turn of the Falkensee arms the right orientation?
+
+- **Options**
+  - A. Accept the fix in `89c0025f` after one game check at Falkensee Bahnhof. Benefit: closes the ticket. Cost: one run. Risk: low.
+  - B. Compare with the Spandau barriers (ISS-059, not in this group) first, and use the same rule. Benefit: one orientation rule for both stations. Cost: a second ticket's research. Risk: the two stations may differ.
+  - C. Reopen the cause analysis (`origin_from_mesh`, anim rotation; ticket lines 37-41). Cost: time. Risk: low.
+- **Evidence:** the ticket names `89c0025f` and a test in `tile/tests.rs`. Neither was verified in this pass; the commit is not re-checked.
+- **Recommendation: A, and record the parent-commit test failure (BOARD DoD 10).** If the game shows the arms still wrong, go to B.
+- **If the owner defers:** the fix stays on `master`, unchecked in game.
+- **Owner provides:** one screenshot or a game check at Falkensee Bahnhof; the fails-on-parent result (or its omission) for the commit body.
+
+**Index hand-off:** Q1 (one game check).
