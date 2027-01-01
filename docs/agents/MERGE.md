@@ -1,6 +1,6 @@
 # Merging into master
 
-Agents merge their own branches, without pull requests and without GitHub checks. The local merge check decides.
+Agents merge their own branches, without pull requests and without GitHub checks. A code change is recorded in the build queue ([docs/queue/README.md](../queue/README.md)); the batch run on `master` is the compile gate.
 The rules are CLAUDE.md sections 2 and 4, from the decisions [0074](../decisions/0074-worktree-merge-flow.md) and
 [0089](../decisions/0089-gate-change-based-selection.md). A task text can keep the merge for the coordinator; then
 the agent stops after step 3 and hands the branch back.
@@ -10,8 +10,8 @@ the agent stops after step 3 and hands the branch back.
 ```sh
 git status                                           # 1. everything is committed
 git fetch origin && git merge origin/master          # 2. bring master in, solve conflicts, commit
-python scripts/local_ci.py --changed --strict        # 3. the merge check, on exactly this commit
-git push origin HEAD:master                          # 4. fast-forward master to the checked commit
+python3 scripts/queue/queue.py add                   # 3. code change: record it, then commit the entry
+git push origin HEAD:master                          # 4. fast-forward master to the recorded commit
 ```
 
 5. Post `DONE`, if you are deployed. Remove the worktree ([CONTRACT.md section 5](CONTRACT.md#5-worktrees)).

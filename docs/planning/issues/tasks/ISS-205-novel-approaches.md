@@ -10,10 +10,10 @@ milestone: M-0201
 epic: null
 blocked_by: []
 relates_to: [ISS-206]
-commits: []
+commits: [74b18cda]
 labels: []
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 # ISS-205: Research: novel approaches
@@ -43,3 +43,7 @@ Report: [R-205](../../../dev/research/blender-toolkit/205-novel-approaches.md).
 ## Clean-room note
 
 Findings about OMSI content come from the docs in `docs/src/formats/`, the reader code, and the project's own corpus notes only. No OMSI binary, string dump or asset is used (ADR-0002).
+
+## Verification
+
+- 2027-01-01: verified against master. Report R-205 (`docs/dev/research/blender-toolkit/205-novel-approaches.md`) added in commit 74b18cda. It proposes eight approaches (A1 to A8), each with risk, clean-room constraint and cheapest test, and ranks them by value against effort with reasons.

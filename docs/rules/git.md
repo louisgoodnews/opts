@@ -22,7 +22,7 @@ The step-by-step procedure is [WORKFLOW.md](../../WORKFLOW.md). The rules are CL
 
 ## Merging
 
-- An agent merges its own branch into `master` and pushes it, without a pull request, after the merge check passed
+- An agent merges its own branch into `master` and pushes it, without a pull request. A code change is recorded in the build queue first (its entry is committed); the batch run is the compile gate
   on that exact commit. The rules are in [MERGE.md](../agents/MERGE.md).
 - Commits are not squashed. A history that others can have fetched MUST NOT be rewritten, and `master` is never
   force-pushed.

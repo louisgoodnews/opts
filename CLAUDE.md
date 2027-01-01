@@ -30,11 +30,11 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   agent merges it itself. No pull request, no GitHub checks: the local gate decides.
   1. Commit on the agent branch. Commit only the files your session changed.
   2. Merge `origin/master` into the agent branch and resolve conflicts. Commit.
-  3. If the commit changes code, record it in the build queue (section 4, ISS-334). Until the queue
-     exists, run the merge check of section 4 on that exact commit: `python scripts/local_ci.py --changed --strict`
-     (no full gate, owner decision 2026-12-27). Read the summary yourself and name every module you
-     did not run in the hand-back. A commit without code changes skips this step (next bullet).
-  4. Merge the gated commit into `master` (fast-forward or merge commit) and push `master`
+  3. If the commit changes code, record it: run `python3 scripts/queue/queue.py add` and commit the
+     entry it writes in `docs/queue/entries/` as its own commit on the branch (ISS-334). The entry is
+     Markdown and needs no check. Nothing compiles at the merge; the batch run of section 4 is the
+     gate. A commit without code changes skips this step (next bullet).
+  4. Merge the commit, with its entry, into `master` (fast-forward or merge commit) and push `master`
      to origin: `git push origin master`.
   5. Remove your worktree (section 1), then touch the crate sources of the remaining
      worktrees (section 4).
@@ -56,14 +56,14 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   lines of the compiler); the other entries stay queued. Worktrees may compile and test at any time on
   their own branch; only the batch run on `master` counts as the gate. A full workspace build runs only
   when the owner asks or a manifest, lockfile, `build.rs`, `.cargo/` or a shared crate changed.
-  Until ISS-334 delivers the queue folder and its counter, the per-merge check of section 4 still applies
-  to code changes.
-- Never merge a commit with code that was not checked. If `master` moved after the gate, merge the
-  new `master` into the agent branch and gate again. When `master` moved only by changes as in the
-  point above, the fast check on the merged commit is enough.
+  The queue rule, entry format and commands are in [docs/queue/README.md](docs/queue/README.md).
+- Code merged before a batch run is checked by that batch run (section 4); a failing batch keeps its entries
+  open until fixed. If `master` moved after the entry was made, merge the new `master` into the agent branch and
+  record its code changes again. When `master` moved only by changes as in the point above, the fast check on
+  the merged commit is enough.
 - Owner approval is not needed for these steps. Section 11 says what to do instead of asking.
 - `integration` is not a merge target; it stays where it is (an ancestor of `master`).
-  The commit hook is not installed in this clone (decision 0077): run the merge check by hand (section 4).
+  The commit hook is not installed in this clone (decision 0077); the queue needs no hook (section 4).
   *Why:* merging through `integration` duplicated the merges and caused repeated conflicts in
   the board and roadmap files. Pull requests added a draft and ready step that GitHub did not
   always apply, and it blocked merges that the local gate had already passed.
@@ -99,17 +99,23 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   *Why:* the full workspace gate took 1 000 to 3 000 s; owner decision 2026-12-27 is no full gate.
 - **Commit tier (ISS-235).** `python scripts/local_ci.py --changed --tier commit` runs for each commit
   that is going to be merged: modules 10 to 50 and 70, without running tests. `60-test` only compiles
-  the test binaries of the selected packages (decision 0091). It never decides a merge: the merge check
-  runs every test of the selected packages.
-- **Merge check.** Until the build queue of ISS-334 exists, before a merge of code, `python scripts/local_ci.py --changed --strict`
-  must exit 0 on the commit that is merged. Afterwards it is the batch run of section 2 (every 250 entries,
-  or on the owner's request, or for a manifest, lockfile, `build.rs`, `.cargo/` or shared crate change). Its logs are in `target/local-ci/`; read the summary and name every `SKIP`
+  the test binaries of the selected packages (decision 0091). It never decides a merge: the batch run
+  (section 4) runs every test of the selected packages.
+- **Batch run (the gate, ISS-334).** A merge of code is not checked per merge. Code changes are recorded
+  (section 2, step 3) and `python3 scripts/queue/queue.py due` says when 250 entries are open. Then the batch
+  runs, under the build lock: `python3 scripts/queue/queue.py batch` prints the crates and the commands
+  (`cargo check`, `cargo test` and a debug build of the changed crates and their dependents; a full workspace
+  build only on the owner's request or for a manifest, lockfile, `build.rs`, `.cargo/` or shared crate change).
+  A failing batch is explained with `queue.py explain <output file>`: each error goes to the entry whose file
+  or crate it belongs to, and its entries stay open until fixed. A passing batch is recorded with `queue.py seal`.
+  `python scripts/local_ci.py --changed --strict` stays available as a check in a worktree; it is no per-merge
+  step. Its logs are in `target/local-ci/`; read the summary and name every `SKIP`
   line in the hand-back, because a skipped module checked nothing. `--fast` compiles nothing: use it
   while working, never as the gate. A change to a `cfg` line that names an operating system (also inside
   `any`, `all` or `not`), or to a manifest or lockfile, also runs the other systems (`--os all`; the
   runner adds it; decision 0092).
   *Source:* owner instructions 2026-12-23 and 2026-12-27; modules in [scripts/ci/README.md](scripts/ci/README.md).
-- **Hook evidence (ISS-234).** The merge check reuses the result of `15-format`, `50-clippy` and
+- **Hook evidence (ISS-234).** A gate run (`--changed --strict`) reuses the result of `15-format`, `50-clippy` and
   `70-rustdoc` from a pre-commit hook run (`target/precommit-evidence/evidence.log`), but only when the
   tree hash of the merged commit equals the tree of that run. Any other tree runs the module. The hook
   is not installed in this clone (decision 0077), so no evidence exists yet.
@@ -129,8 +135,10 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
 
 ## 5. Verify agent reports
 
-- A report that says "tests pass" is not proof. Before merging an agent branch,
-  run the full gate in its worktree and read the exit code yourself.
+- A report that says "tests pass" is not proof. Before merging an agent branch, check that its code
+  changes have entries in `docs/queue/entries/`, run `python3 scripts/local_ci.py --fast --strict` in its
+  worktree, and read the exit codes yourself. The batch run on `master` (section 4) is the compile gate;
+  a failing batch is explained per entry, not per branch.
 - An idle or "waiting on background work" notice is not progress. Check the
   worktree (`git -C <wt> status`); stop the agent if nothing changes.
 - Merge committed work only.

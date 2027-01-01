@@ -2,8 +2,8 @@
 id: ISS-202
 type: task
 title: "Research: OPTS content formats an agent must know"
-status: done
-resolution: completed
+status: in-progress
+resolution: null
 priority: medium
 severity: null
 milestone: M-0201
@@ -13,7 +13,7 @@ relates_to: [ISS-206]
 commits: []
 labels: []
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 # ISS-202: Research: OPTS content formats an agent must know
@@ -22,7 +22,7 @@ updated: 2026-12-25
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | done: report [202-opts-content-formats.md](../../../dev/research/blender-toolkit/202-opts-content-formats.md); combined in the ISS-206 strategy. |
+| **Status** | in progress: report [202-opts-content-formats.md](../../../dev/research/blender-toolkit/202-opts-content-formats.md); combined in the ISS-206 strategy. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 
@@ -43,3 +43,7 @@ Report: [R-202](../../../dev/research/blender-toolkit/202-opts-content-formats.m
 ## Clean-room note
 
 Findings about OMSI content come from the docs in `docs/src/formats/`, the reader code, and the project's own corpus notes only. No OMSI binary, string dump or asset is used (ADR-0002).
+
+## Verification
+
+- 2027-01-01: NOT verified. Report R-202 (`docs/dev/research/blender-toolkit/202-opts-content-formats.md`, commit 1de18cbb) gives facts per content type, clean-room constraints per format, and 16 gaps (section 2). But the acceptance criterion "Gaps in the docs are named as issues" is not met: the report says the gaps "could become an issue", and no ticket exists for them in `docs/planning/issues/` (grep for the gap topics finds none). Missing: file one issue per gap (or a ticket that lists them), then set done again.

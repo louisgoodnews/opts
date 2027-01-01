@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 121 | 1 | 82 | 19 | 87 |
+| 124 | 0 | 81 | 19 | 86 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (121)
+## In Progress (124)
 
 - 🔴 [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -99,6 +99,7 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [ISS-293](issues/tasks/ISS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) Coverage-preserving alpha mips and alpha-to-coverage · task · M-0059
 - 🟠 [ISS-299](issues/bugs/ISS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · M-0054
 - 🟠 [ISS-313](issues/tasks/ISS-313-blocking-paths-for-specific-vehicle-types.md) Blocking paths for specific vehicle types · task · M-0049
+- 🟠 [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
 - 🟡 [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story
 - 🟡 [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · M-0176
 - 🟡 [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug
@@ -107,6 +108,8 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [ISS-153](issues/bugs/ISS-153-rail-trains-on-normal-tracks.md) Rail vehicles drive on the normal railroads, not on their own track · bug
 - 🟡 [ISS-197](issues/tasks/ISS-197-m0066-lead-signoff-and-size-limit-test.md) Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) · task
 - 🟡 [ISS-200](issues/epics/ISS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · M-0201
+- 🟡 [ISS-202](issues/tasks/ISS-202-opts-content-formats-an-agent-must-know.md) Research: OPTS content formats an agent must know · task · M-0201
+- 🟡 [ISS-203](issues/tasks/ISS-203-export-and-validation-pipeline.md) Research: export and validation pipeline · task · M-0201
 - 🟡 [ISS-215](issues/epics/ISS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · M-0202
 - 🟡 [ISS-226](issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · M-0202
 - 🟡 [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · M-0182
@@ -179,11 +182,11 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-208](issues/stories/ISS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · M-0201
 - 🟢 [ISS-209](issues/stories/ISS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · M-0201
 
-## Ready (1)
+## Ready (0)
 
-- 🟠 [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
+_None._
 
-## Backlog (82)
+## Backlog (81)
 
 - 🔴 [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · M-0186
 - 🔴 [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · M-0199 · deferred
@@ -266,7 +269,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) 3D vehicle preview in the spawn menu, with repaints and modules live · task
 - 🟢 [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) Ego view linked to the player character is missing · story
 - 🟢 [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) W cannot be bound in the tram layout, although the page says it is free · bug · M-0141
-- 🟢 [ISS-336](issues/tasks/ISS-336-template-prompt-and-item-doc.md) Adopt the template's standard-crates prompt and item-doc template, or record why not · task · docs · template
 
 ## Blocked (19)
 
@@ -290,7 +292,7 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by ISS-270, ISS-271
 - 🟢 [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by ISS-326, ISS-331
 
-## Closed (87)
+## Closed (86)
 
 - 🔴 [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
@@ -330,8 +332,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [ISS-198](issues/gaps/ISS-198-macos-gaps-in-local-ci-and-bench-scripts.md) macOS gaps in the local CI and the benchmark scripts · gap · completed
 - 🟡 [ISS-199](issues/tasks/ISS-199-first-run-of-the-extra-checks.md) findings of the first run of the advisories, unused-dependency and secrets checks · task · completed
 - 🟡 [ISS-201](issues/tasks/ISS-201-how-an-agent-drives-blender.md) Research: how an agent drives Blender · task · M-0201 · completed
-- 🟡 [ISS-202](issues/tasks/ISS-202-opts-content-formats-an-agent-must-know.md) Research: OPTS content formats an agent must know · task · M-0201 · completed
-- 🟡 [ISS-203](issues/tasks/ISS-203-export-and-validation-pipeline.md) Research: export and validation pipeline · task · M-0201 · completed
 - 🟡 [ISS-204](issues/tasks/ISS-204-sdk-packaging-agent-context-and-safety.md) Research: SDK packaging, agent context and safety · task · M-0201 · completed
 - 🟡 [ISS-205](issues/tasks/ISS-205-novel-approaches.md) Research: novel approaches · task · M-0201 · completed
 - 🟡 [ISS-206](issues/tasks/ISS-206-implementation-options-and-the-first-slice.md) Strategy: implementation options and the first slice · task · M-0201 · completed
@@ -379,6 +379,7 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-207](issues/stories/ISS-207-pin-the-blender-cli-version-sha-256-and-record-the-verified-flags.md) Detect and record the Blender version; declare the supported range · story · M-0201 · completed
 - 🟢 [ISS-249](issues/bugs/ISS-249-iss221-status-stale.md) ISS-221 ticket still says not merged · bug · completed
 - 🟢 [ISS-335](issues/tasks/ISS-335-rustfmt-toml-from-template.md) Add rustfmt.toml with width 100 and Unix newlines; the edition stays 2021 until the owner decides · task · completed · tooling · template
+- 🟢 [ISS-336](issues/tasks/ISS-336-template-prompt-and-item-doc.md) Adopt the template's standard-crates prompt and item-doc template, or record why not · task · completed · docs · template
 
 ## Open milestones without a ticket (34)
 

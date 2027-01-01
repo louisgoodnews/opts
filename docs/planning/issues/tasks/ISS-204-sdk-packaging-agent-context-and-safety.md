@@ -10,10 +10,10 @@ milestone: M-0201
 epic: null
 blocked_by: []
 relates_to: [ISS-206]
-commits: []
+commits: [7800cf95]
 labels: []
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 # ISS-204: Research: SDK packaging, agent context and safety
@@ -43,3 +43,7 @@ Report: [R-204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safe
 ## Clean-room note
 
 Findings about OMSI content come from the docs in `docs/src/formats/`, the reader code, and the project's own corpus notes only. No OMSI binary, string dump or asset is used (ADR-0002).
+
+## Verification
+
+- 2027-01-01: verified against master. Report R-204 (`docs/dev/research/blender-toolkit/204-sdk-packaging-and-safety.md`) added in commit 7800cf95. It defines the SDK contents with sizes and a context budget, a safety model for file access, network and subprocess use, and a licence table for every component named. Some licence entries are marked "from memory" or "not verified" in the report; none of those components is bundled by the proposed SDK.

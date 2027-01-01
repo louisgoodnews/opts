@@ -204,7 +204,7 @@ By contributing to this project, you **affirm** that:
 5. **Wait for review:** A maintainer will review your PR. We may request changes.
 6. **Merge:** Once approved and `scripts/local-ci.sh` passes on the commit, your PR will be merged. GitHub CI is extra information, not the gate. The steps above are run with `scripts/pr-lifecycle.py` (open, advance, merge, reject; see `scripts/prflow/README.md`), which runs the same gate on the exact commit.
 
-**Pre-merge gate:** Before any merge into `master`, run `python scripts/local_ci.py --changed --strict` on the exact commit to merge; it must exit 0 (CLAUDE.md section 4). `scripts/premerge_gate.sh` is the shorter form without tests (Clippy and Rustdoc with `-D warnings` on the HEAD tree) and does not replace it. A change that touches no code needs only the fast check (CLAUDE.md section 2).
+**Pre-merge gate:** Before any merge into `master`, a code change is recorded in the build queue: run `python3 scripts/queue/queue.py add` on the commit and commit the entry (CLAUDE.md section 2, [docs/queue/README.md](docs/queue/README.md)). The compile gate is the batch run on `master`, at 250 open entries. `python scripts/local_ci.py --fast --strict` must exit 0 on the merged commit. `scripts/premerge_gate.sh` is the shorter form without tests (Clippy and Rustdoc with `-D warnings` on the HEAD tree) and does not replace the batch run. A change that touches no code needs only the fast check (CLAUDE.md section 2).
 
 ---
 
