@@ -66,3 +66,44 @@ Full note: [ISS-072 and ISS-078 AI traffic research](../../../dev/research/iss07
 - Item 3 (legacy `[ailist]`): the parser reads it (`lists.rs:68-71`), so "still skipped" is stale. Proposed: close as read (note section 4).
 - Item 4 (Q-AI04): the spawn count is the baseline setting, capped at 25 m per vehicle. The L0 = 80 m formula only feeds a trace line, so L0 calibration does not change counts. Literature check against Wikipedia traffic-flow bands is in section 5.
 - Still open for the owner: OMSI measurement (protocol A9), an installation scan for `[ailist]` and `[splinehelper]`, and the hourly-profile check (no source reached).
+
+## Decision brief (2026-12-31)
+
+### Q1. Which `traffic.*` control methods are in scope?
+
+Existing: `traffic.dump`, `traffic.scheduled` and `traffic.set_density` (the ticket, Evidence). The research says neither M-0049 nor `control-protocol.md` names a missing method (`docs/dev/research/iss072-078-ai-traffic-2026-12-23.md`, section 2).
+
+Options:
+- (a) Add one read-only `traffic.density`. Benefit: a way to inspect density without changing it. Cost: one method, one test, one docs line. Risk: low.
+- (b) Record the checklist as met with the three existing methods. Benefit: no work. Cost: the checklist is not re-read. Risk: a method the owner expected is missing.
+- (c) Build the full list the checklist might name. Cost: unknown, since the list is not in the ticket.
+
+Recommendation: (a), with the check that M-0049's checklist (not read here) names no other method.
+
+Owner provides: the choice.
+
+### Q2. `[splinehelper]` arms: an AI-script item or a road item?
+
+The research says these are junction arms and spline profiles inside `.sco` objects, not AI scripts, and they are parsed but not turned into lanes (research section 3). No corpus count exists.
+
+Options:
+- (a) Move the item out of the AI-script card into the road or junction work, and record the corpus count as a to-do. Benefit: the card matches what the item is. Cost: a card edit and a new home. Risk: the item may lose its owner.
+- (b) Implement the arms now. Benefit: lanes at junctions. Cost: large and unmeasured, with no count. Risk: high.
+
+Recommendation: (a). Owner provides: the new home (a milestone), or a yes to (a) with "home to be decided".
+
+### Q3. Legacy `[ailist]` is read, so the "still skipped" claim is stale.
+
+The parser reads it: `crates/opts-omsi-map/src/formats/map/lists.rs` uses `opts_omsi_ailist::legacy` (line 11, verified), and the research cites lines 68-71 (not opened here). `docs/src/roadmap/phase-4/M-0049.md:42` still says "legacy `[ailist]`" is open (verified).
+
+Options: (a) close as read, and fix the M-0049 line (benefit: matches code; cost: an edit); (b) keep open until a corpus scan. Recommendation: (a). Owner provides: a yes. An installation scan is a separate, optional step.
+
+### Q4. Calibration of `trafficdensity` against OMSI (Q-AI04, `docs/src/roadmap/phase-4/M-0049.md:52`).
+
+The spawn count is the baseline, capped at 25 m per vehicle; the L0 = 80 m formula only feeds a trace line, so calibrating L0 changes no counts (research section 5). What is missing is an OMSI measurement (protocol A9 in the research), which needs a game run.
+
+Options: (a) run the OMSI measurement and record the answer; (b) record Q-AI04 as answered by the code's own baseline, and mark the OMSI calibration as not planned. Recommendation: (b) until a reference run exists.
+
+Owner provides: either an OMSI reference measurement, or the decision for (b).
+
+If the owner defers: the ticket stays in progress, with the four items open.

@@ -176,3 +176,30 @@ through the sequential lock (`cargo-seq.sh`).
 - No wrapper of another crate's type exists in `opts-bevy`.
 - The rule 4 text (`crate-graph.md`) names the list the grep gives, and says the list does not grow.
 - `python3 scripts/crate_graph.py --check` passes.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 4.**
+
+**Status check (grep, 2026-12-31).** `grep -l '^bevy\b' crates/*/Cargo.toml` is the ticket's method. The rule-4 list is the four exempt crates plus the facade `opts-bevy-core`. The remaining work is stage 4 (rule text) and the runtime checks.
+
+### Q1. Sign-off on the `MainCamera` reflection removal (stage 1 deviation)
+
+- **A. Accept.** The ticket found no `register_type` or type-registry lookup of `MainCamera`. The current file `crates/opts-main-camera/src/lib.rs:14-15` derives only `Debug, Clone, Copy, Default`, as the ticket says. Benefit: no hand-written `Reflect` for a unit marker. Cost: a type that can no longer be reflected. Risk: a future reflection use fails at compile time, not at runtime, so the risk is low.
+- **B. Restore `Reflect`** with a manual impl. Benefit: no behaviour change at all. Cost: a manual impl the ticket found unjustified.
+
+**Recommendation: A.** The ticket's reasoning holds for what the repository does today.
+
+### Q2. Runtime checks that need a game run
+
+Two checks are open: `contains_resource::<T>()` for the converted resources, and the loading pipeline's tuple rebinding (`LoadAssetsParams`, `crates/opts-game` `in_game/loading_pipeline.rs`) in a real world load. Both need a run. **Owner needs:** one game session with a world load and a resource-presence log. Not done here.
+
+### Q3. Milestone
+
+Unassigned. **Owner needs:** name the milestone.
+
+### Q4. Rule 4 text (stage 4)
+
+The ticket says the rule text changes only when an exempt crate (`opts-gui`, `opts-game`, `opts-game-state`) drops `bevy`. Those three still declare it (the ticket's 2026-12-29 state). So stage 4 cannot happen soon. **Recommendation:** amend the wording now to say the list shrinks and does not grow (decision 1), which is true today, and leave the names for later. **If the owner defers:** the rule text describes a list that no longer matches the ticket's own 2026-12-29 state.
+
+**Owner needs:** Q1 (A); a game run for Q2; a milestone for Q3; a yes to the Q4 wording.

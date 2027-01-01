@@ -105,3 +105,27 @@ checked again after stage 2.
 [Research note](../../../dev/research/iss062-2026-12-24.md).
 
 Stage 1 leaves are on master, and stage 2 exists as the `opts-game-state` facade; the feature modules (weather, passengers, help, save) are still in `opts-game` and are tracked by ISS-084 and ISS-064.
+
+## Decision brief (2026-12-31)
+
+### Q1. Agree the name and boundary of the shared-types crate (stage 2).
+
+The ticket says stage 2 changes the dependency direction of `app_state` and `settings`, and needs the owner's agreement before code (lines 99-100). The research says the facade `opts-game-state` exists (line 107; `crates/opts-game-state` exists, verified).
+
+Options:
+- (a) Accept `opts-game-state` as it is, with only the types and pure helpers. Benefit: the crate exists. Cost: one boundary to keep clean. Risk: the crate is a Bevy dependency (decision in ISS-063, 2026-11-25).
+- (b) Rename and redo the boundary. Benefit: a cleaner name. Cost: the crate is already in use. Risk: churn.
+
+Recommendation: (a). Owner provides: the yes to (a), so that stage 2 moves can start.
+
+### Q2. Which feature module moves first?
+
+Options: (a) `passengers` (916 and 717 lines incl. tests, depends on `app_state`, `in_game`, `settings`: small dependency set); (b) `in_game/weather` (1,691 lines, six dependencies); (c) `save` (1,089 plus 929, depends on `passengers`, so it waits for (a)). Recommendation: (a), because its dependency set is smallest and it unblocks `save`. The line counts come from the ticket (approximate, not re-measured).
+
+Owner provides: the order, or a yes to (a).
+
+### Q3. The budget (same as ISS-061 Q2).
+
+The target of 88,000 lines (line 43) depends on the budget gate, which was removed (see ISS-061 Q2). Owner decides with ISS-061.
+
+If the owner defers: stage 1 is on master, stage 2 waits, and the crate stays at its current size.

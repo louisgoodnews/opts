@@ -36,3 +36,31 @@ OPTS gets a scripting language of its own for scripts on vehicles, people and ob
 - An accepted strategy exists and names the owner decisions.
 - Implementation issues for the first slice exist.
 - No language, runtime or editor code lands under this epic until the owner accepts the strategy.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 2.** The epic asks no new question; its open decisions are D1 to D8 in `docs/dev/research/opts-scripting/219-strategy.md` §4.
+
+**Inconsistency to fix first.** The status line says the owner accepted the strategy on 2026-12-25. The strategy file says "Strategy proposal for owner decision. Nothing here is accepted syntax or accepted design", and §4 still lists D1 to D8 with no recorded answer. **Owner needs to confirm the answers in writing**, and copy them into §4.
+
+### Q1. Confirm the answers to D1 to D8
+
+Recommendations in the strategy (for reference):
+- D1 own language and VM, with Rhai only as a throwaway prototype. Fallback: an embedded Lua-like language if the VM cost is too high.
+- D2 braces and required static types with inference.
+- D3 a count-based instruction budget per script kind, set from the slice's measurements (the 80 µs figure in `script-vm.md` was not re-checked).
+- D4 a fixed handler set per kind; writes only to declared outputs; no extension scripts until their boundary is researched.
+- D5 editor route: the spike first, web view as fallback.
+- D6 the slice runs on a named object; run records as JSON lines in the session folder.
+- D7 reset state on a changed declaration; no parallel scripts in the slice.
+- D8 accept the cost range as a planning figure only; plan LSP later on the same checker.
+
+**If the owner defers:** ISS-220 and ISS-225 are already started (ticket), and their scope depends on D1, D2 and D5.
+
+### Q2. Which decisions gate the started implementation issues?
+
+ISS-220 and ISS-225 have started (not merged). **Recommendation:** check each against D1 and D5 before merge; if the owner has not confirmed them, keep both on their branches.
+
+**Owner needs:** confirm Q1 in writing; confirm Q2 (tell the team which of D1 and D5 the started work depends on).
+
+**Evidence.** `docs/dev/research/opts-scripting/219-strategy.md` lines 7, 101-128 (read). The research files 216 to 218 and 225 were not opened in full (unverified).

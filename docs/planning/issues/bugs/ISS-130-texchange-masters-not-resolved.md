@@ -46,3 +46,24 @@ Rule: entry 0 (the first entry) when no variable value is in scope, decision 004
 
 - Variable-driven selection: every master shows entry 0 at all times. The value-to-entry mapping for values 1 and up is not verified (`texchange.md`, Selection).
 - Owner decision: milestone (proposed M-0120).
+
+## Decision brief (2026-12-31)
+
+### Q1. How should the variable-driven selection of texchange masters work?
+
+- **Options**
+  - A. Keep entry 0 for every master (decision 0046). Benefit: matches the verified part; no risk of a wrong mapping. Cost: variant pictures never show. Risk: visible mismatch on vehicles with several liveries.
+  - B. Implement the variable lookup now with values 1 and up. Benefit: correct pictures. Cost: the mapping of values 1 and up is unverified (`texchange.md`, Selection). Risk: wrong pictures if the mapping is wrong.
+  - C. Verify the mapping first by reading the vehicle script that sets the variable (allowed for unit and logic, reported in own words, CLAUDE.md §8), then choose B. Cost: one reading pass. Risk: low.
+- **Evidence:** `docs/decisions/0046-texchange-default-entry.md` (decided; the selection rule and the "values 1 and up not verified" note); `docs/src/formats/text/texchange.md` (exists; Selection section). Code pointers in the ticket (`opts-omsi-vehicles`, `opts-bevy`) were not re-checked.
+- **Recommendation: C, then B only if the mapping is confirmed.** Keep A meanwhile.
+- **If the owner defers:** every master shows entry 0; the visual gap stays, and the behaviour is documented.
+- **Owner provides:** approval for the script reading under the clean-room rule, and a game check of one variant vehicle.
+
+### Q2. Milestone for the ticket
+
+- Decision 0046 assigns M-0120 and the ticket says "owner to confirm (proposed M-0120)".
+- **Recommendation: confirm M-0120.** Alternative: a new milestone (more bookkeeping, no gain).
+- **Owner provides:** a yes or no.
+
+**Index hand-off:** Q1 (verify the mapping, then decide) and Q2 (confirm M-0120).

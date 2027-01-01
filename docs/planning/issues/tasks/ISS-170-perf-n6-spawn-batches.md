@@ -46,3 +46,25 @@ Desk research note: [spawn cost and tile coordinator, 2026-12-23](../../../dev/r
 - Answered: transform static-subtree optimisation is on by default and not changed by OPTS (§4.3).
 - Open: Bevy 0.20 release notes were not read (blocked). The 40 % falsifier needs the apply cost measured apart from recording: procedure in §4.5.
 - Open for the owner: a micro bench, then a Spandau profile run on an idle machine.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. Nothing is decided. A micro-bench result now exists.
+
+**Evidence (verified in the ticket).** ISS-242 (`status: open, partly done`, result 2026-12-31): `spawn_per_part` median 233.75 µs, `spawn_batch` median 176.39 µs for 1,000 parents with three parts each (World apply only). That is about 24.5 % less. The ticket's falsifier is 40 % on Spandau. The bench is `crates/opts-benchmark/benches/spawn_batch.rs` (verified). Game code does not use `spawn_batch` (grep of `crates/`, first matches only the bench; state note §2.3 agrees). The micro result is therefore below the threshold, but it is not the Spandau measurement the falsifier names.
+
+### Question 1. Close N6 now, or run the Spandau profile first?
+
+- **(A) Close N6 as falsified on the micro bench.** Benefit: no batch format to maintain. Cost: none. Risk: a real frame could have a larger apply share than the micro bench shows, because `ApplyDeferred` and the hierarchy are in play.
+- **(B) Run the Spandau profile** (`OPTS_SYSTEM_TIMING`, five repetitions, `performance-measurement-protocol.md`), then decide (recommended). Benefit: the falsifier is tested on the named map. Cost: owner machine and game data. Risk: none.
+- **(C) Build the batch format anyway.** Not recommended; the micro result is against it.
+
+**Recommendation: (B), and if the apply share of a real frame is small, close as no-go.** **If the owner defers:** no format is built; the ticket stays open.
+
+**Owner provides:** the Spandau profile run.
+
+### Question 2. Bevy 0.20 changes to spawn and hierarchy
+
+The ticket asks for the Bevy 0.20 release notes and migration guide, which were not read (`bevy.org` did not resolve on 2026-12-23 or 2026-12-31). **Recommendation:** an agent with web access reads them and records any change to `spawn_batch`, `StaticTransformOptimizations` or the hierarchy in the ISS-170 note. **If the owner defers:** the note remains unverified.
+
+**Evidence gaps.** Only the micro bench was run; its relationship choice (`PartOf` as a plain component, not `ChildOf`) differs from the game, as ISS-242 states.

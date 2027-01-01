@@ -110,3 +110,40 @@ Entries whose claims were compared with spec and code in this pass got `Verified
 - Event entry: the Verified role is now code only; spec was not read.
 
 Still open (32 `fresh` findings, not dated): the Bevy upstream entries (App, Bevy, Bundle, Component, Event (Bevy), Plugin, Schedule), Layer, Leaf adapter, Structure gate, Holidays, IDM, Kinematic model, Map manifest, Saved situation, Scenery object, Time factor, Traffic light program, and 16 omsi-files entries (among them `.sco`, `.sichtbar`, `.rra`, `.dsc`, `.wav`, `.osc`, `.kyb`, `.dat`, `.html`, `global.cfg`). Their spec or upstream claims were not compared in this pass. The census against the install was not re-run.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence read in this pass: `scripts/knowledge_check.py` exists; `docs/knowledge/reports/03-terminology-audit.md:40` holds the quoted row with `[Vision] (vision.md)`. Other claims are taken from the ticket and marked as such.
+
+Open questions: 3.
+
+### Q1. Quoted broken links inside the audit report: exempt them, or rewrite the quotes?
+
+The audit report (`docs/knowledge/reports/03-terminology-audit.md`, lines 40 and 88) quotes two old links. The 2026-11-29 run reported them; the 2026-12-14 run no longer does, because the quotes have a space before the parenthesis. The owner decision is still open.
+
+- **(a) Exempt quotations inside the audit reports, with a marker line.** Benefit: the record of the bug stays exact. Cost: a small rule in the checker and its test. Risk: a real broken link written in the same form would also be exempt if the marker is careless.
+- **(b) Rewrite the quoted text to show the corrected target, with a note "was".** Benefit: no exemption rule. Cost: the audit no longer quotes what it audited. Risk: low.
+- **(c) Keep the findings and let them fail.** Benefit: simplest. Cost: the check never passes on the current tree. Risk: people stop running it.
+
+- **Evidence:** ticket Progress (2026-11-29, paragraph "Findings"; 2026-12-14, last paragraph). `scripts/knowledge_check.py` exists (read).
+- **Recommendation: (a).** The audit is a record, and a quote of a broken link should not be "fixed". Keep the exemption narrow: only inside `docs/knowledge/reports/03-*`. **If deferred:** the check passes today by the space-before-parenthesis accident, which is fragile; nothing else is affected.
+- **Owner needs to provide:** the choice (a), (b) or (c).
+
+### Q2. Run the committed scanner on the install to reproduce the report 04 `[map]` row?
+
+- **(a) Owner runs the check command on the install and records the count.** Benefit: closes the last Done-when item. Cost: one run on the owner's machine.
+- **(b) Agent commits the scanner from report 04 and the owner runs it later.** Benefit: the scanner is in the repo. Cost: agent work; the scanner is "scratch" today (ticket 12-14 progress).
+- **Recommendation: (b) then (a).** **If deferred:** report 04's `[map]` row has no committed reproduction; the counts in ISS-105 rely on `install_counts.py`, which is committed.
+- **Owner needs to provide:** a run on the installation and the number it prints.
+
+### Q3. Date the 32 remaining `fresh` findings?
+
+The 2026-12-31 progress lists 32 entries that have no Verified date since their last source change. Most are Bevy upstream entries and `omsi-files` entries.
+
+- **(a) Agent compares each with its spec and code and sets the date.** Benefit: the check passes. Cost: one pass per entry; some will be corrected.
+- **(b) Mark the upstream Bevy entries as "external; not checked" and exempt them.** Benefit: fast. Cost: a new exemption rule.
+- **Recommendation: (a) for the 16 `omsi-files` entries (they cite OMSI files and must be right); (b) for the 7 upstream Bevy entries.** **If deferred:** the freshness check keeps 32 findings; no runtime effect.
+- **Owner needs to provide:** nothing, unless the `.sco`, `.rra` or `.kyb` entries need an install check.
+
+### Decision order for this ticket
+Q1, then Q2. Q3 is mechanical work and can follow.

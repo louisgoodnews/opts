@@ -59,3 +59,25 @@ the home of this reader.
 
 - Review note: [review-115-2026-12-24.md](../../../dev/research/review-115-2026-12-24.md)
 - Verdict: ready for the human review (no contradictions; four gaps to record, see the note).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Done-when and Review (read). `docs/dev/research/review-115-2026-12-24.md` named, not opened (unverified); the ticket says it lists "four gaps to record".
+
+Open questions: 2.
+
+### Q1. Record the four review gaps in the spec, or fix them?
+
+- **(a) Record each gap as an open point in the spec (❓), no code change.** Benefit: fast, honest. Cost: the spec lists gaps. Risk: low.
+- **(b) Close the gaps in the reader and tests.** Benefit: fuller coverage. Cost: unknown, since the gaps are not read in this pass. Risk: medium.
+- **Recommendation: (a)**, then sign-off. **If deferred:** the verdict "ready for the human review" still holds; the gaps are not yet written down in the spec (unverified).
+- **Owner needs to provide:** nothing for (a).
+
+### Q2. The 2 files without a language-code header: listed as exceptions?
+
+- **(a) Keep them listed (as in Done-when line 52).** Benefit: none needed. Risk: low.
+- **Recommendation: (a).** **If deferred:** exception stays.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1, then the sign-off.

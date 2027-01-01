@@ -65,3 +65,29 @@ Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retar
 ## Research (2026-12-24)
 
 Desk research note: [greeting playback, spatial options and licence](../../../dev/research/iss196-2026-12-24.md). The greeting is non-spatial (`greeting.rs:45-46`); the door position and spatial API exist to add it, and the owner must define "distance" and the voice licence.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket, decision 0088 and the code. The distance question is answered by 0088 and the spatial playback is in code. Two items remain for the owner: the dated game run and the voice-file licence.
+
+**Stale premise (verified).** The desk note and the brief in the decisions memo say the greeting is non-spatial at `greeting.rs:44-46`. That is out of date. The greeter takes the door position (`crates/opts-game/src/passengers/feed.rs:117` passes `rig.door_world(entry, frames)`, verified), and `greet` creates a spatial emitter with reference and maximum distances (`crates/opts-game/src/passengers/greeting.rs:37`, `:53-57`, with `GREETING_REF_DISTANCE_M = 1.0` at `:17` and `GREETING_MAX_DISTANCE_M = 41.0` at `:19`, verified).
+
+### Question 1. What does "distance" mean in acceptance 2?
+
+Decided by decision 0088 (accepted): spatial playback, a source at the door, 1 m reference, 41 m maximum, inverse-distance fall-off. **No further decision is needed.** The calibration of the level at those distances is not decided; the owner can accept the defaults after the game run.
+
+### Question 2. Licence of the voice files
+
+- **(A) Confirm the licence of the installed voice files in writing, with the licence text kept in the repository's notes, before any shipping** (recommended). Benefit: a clear legal basis. Cost: owner time; may need a licence from the source. Risk: voices cannot ship until done.
+- **(B) Ship without the voice files** (tone cue only, which the code already plays, `greeting.rs:44-46`). Benefit: no licence question for release. Cost: less feature. Risk: none.
+- **(C) Replace the voices with recordings the project owns.** Cost: recording. Risk: time.
+
+**Recommendation: (B) for any release until (A) is complete.** **If the owner defers:** the development build can keep the voices; the release cannot.
+
+**Owner provides:** the licence decision and the licence file.
+
+### Question 3. Dated game run
+
+A passenger boards in a game session on a map whose ticket pack has a voice folder; the date, the map name and the distance at which the greeting plays are recorded in the board line. **Owner provides:** the run and the record.
+
+**Evidence gaps.** Calibration values and the game run were not verified; the code build was not run.

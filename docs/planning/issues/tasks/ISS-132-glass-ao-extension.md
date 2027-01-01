@@ -49,3 +49,29 @@ Glass needs an extended material whose fragment shader sets the PBR occlusion te
 [Research note](../../../dev/research/iss132-2026-12-24.md)
 
 The extension, its shader and the routing exist, but the routing is in `model/o3d_loading/part_builder/glass_copy.rs`, not `glass/sync.rs`; the normal override, not the occlusion term, is the working fix (ISS-136).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Research section (read), Story 1.1 and 1.2 (read). Code pointers checked in this pass: `crates/opts-bevy/src/model/o3d_loading/part_builder/glass_copy.rs` has `glass_copy_of`, which gates on `is_runtime_edited` and the glass surface kind (read, lines around 19-30). The ticket's path `glass/sync.rs:18` was not re-read (unverified).
+
+Open questions: 2.
+
+### Q1. Keep the occlusion-term fix (set `diffuse_occlusion` and `specular_occlusion` to 1), or switch to the normal override that ISS-136 found to work?
+
+- **(a) Keep the occlusion-term fix as written.** Benefit: matches the ticket. Cost: the ticket's own research says it is not the working fix. Risk: the speckle may persist.
+- **(b) Replace the plan with the normal override (ISS-136), and rewrite Stories 1.1 and 1.2 to match.** Benefit: matches what works; the ticket's text is brought up to date. Cost: a rewrite of the ticket and a new test plan. Risk: low.
+- **(c) Drop the extension and keep the current glass copy only.** Benefit: less code. Cost: loses the fix. Risk: the speckle returns on the bus interior.
+- **Recommendation: (b).** The research note (ticket line 51) says the normal override is the working fix, and ISS-135 measured the result. **If deferred:** the ticket keeps a plan that its research calls wrong; the code already in `master` (the extension, the shader) stays.
+- **Owner needs to provide:** the choice. No game run is needed to decide; the run is part of ISS-136/135.
+
+### Q2. Routing location: the ticket says `glass/sync.rs:18`, the research says the routing is in `glass_copy.rs`. Which one is the fix point?
+
+- **(a) Follow the research: fix the routing in `glass_copy.rs`, and correct the ticket's Story 1.2.** Benefit: the ticket points to real code. Cost: one text edit. Risk: none.
+- **Recommendation: (a).** **If deferred:** Story 1.2 points to the wrong file; an agent may edit the wrong code.
+- **Owner needs to provide:** nothing.
+
+### Also open (not a decision)
+Story 1.1 third box (premultiply and alpha test against `glass/look.rs`) is unticked. It needs an agent test, not an owner decision.
+
+### Decision order for this ticket
+Q1.

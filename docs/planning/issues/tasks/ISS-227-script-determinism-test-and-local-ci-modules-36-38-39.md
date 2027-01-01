@@ -42,3 +42,9 @@ Script determinism test and local CI modules 36, 38, 39. Decisions D1 to D8 of t
 ## Clean-room note
 
 The language is OPTS's own. No OMSI script syntax or text is used (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+No open question found.
+
+The ticket is blocked by ISS-223 and ISS-226 (lines 11 and 35). Its acceptance items (A4 in the full gate, the new modules 36, 38 and 39 in `--list`) are implementation work. Nothing is needed from the owner now.

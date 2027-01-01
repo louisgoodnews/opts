@@ -61,3 +61,26 @@ The code is unchanged in this branch; the finding is recorded only.
 ## Research (2026-12-24)
 
 Desk note: [../research/iss144-2026-12-24.md](../../../dev/research/iss144-2026-12-24.md). Decision 0072 (option 2) is in the code; the note lists what remains (a night capture, and ISS-140's stale wording).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Trace and Finding sections (read). Decision 0072 exists (`docs/decisions/0072-iss144-scenery-glass-light-maps.md`, checked by path in this pass). The query line `scenery_runtime/effects.rs` excludes glass parts with `Without<MeshMaterial3d<GlassMaterial>>` (read in this pass, the code has that filter).
+
+Open questions: 2.
+
+### Q1. Night capture: which scenery glass part, and who checks it?
+
+The decision (option 2) is in the code; what remains is a night capture and the owner's look. The ticket asks for a capture showing that the light map on a station pane changes with its variable.
+
+- **(a) Agent captures at night on one station pane with AO on and off; records numbers; owner looks.** Benefit: the claim is measured. Cost: one game session. Risk: low.
+- **(b) Owner checks only, without numbers.** Benefit: fast. Cost: no recorded evidence.
+- **Recommendation: (a).** **If deferred:** the change stays unverified at night; the code is in.
+- **Owner needs to provide:** a night game session and the look.
+
+### Q2. Correct ISS-140's stale wording (its "exclusion" statement).
+
+- **Recommendation:** edit ISS-140's Story 4.1 (decided under Q1 in ISS-140). **If deferred:** the two tickets disagree.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1.

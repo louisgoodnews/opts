@@ -57,3 +57,35 @@ Desk research note: [iss051-100-106 community facts](../../../dev/research/iss05
 - Answered: the repo's ticket and chrono docs show a map or chrono entry can name a ticket pack for a period; prices come from the `.otp` pack (section 5.2).
 - Still open: which pack wins when two active chrono entries each name one. Needs a runtime test or OMSI rule source.
 - Historical BVG fares found only as fragments (context only, section 5.3). Not for any spec.
+
+## Decision brief (2026-12-31)
+
+### Q1. Is stop-dependent fare computation inside M-0156's scope?
+
+Decision 0035 already answers the stop part: M-0170 builds fares by stops only, and zone fares are not built (`docs/decisions/0035-m0170-bystops-only.md`, Context: ByZones has no data source; the zone table in `crates/opts-sim-passengers/src/passengers/fare.rs` is a placeholder). The ticket still asks for the decision (line 42, and Done-when line 49).
+
+Options:
+- (a) Keep M-0156 as it is. Stop fares stay in M-0170, as decision 0035 records. Benefit: no change. Cost: the ticket's "scope decision" is a records edit. Risk: low.
+- (b) Extend M-0156 to cover stop fares. Benefit: one milestone for money. Cost: M-0156 grows, and the cash-desk work (ISS-077) gets bigger. Risk: blurs two milestones the ticket deliberately kept apart (line 25).
+
+Recommendation: (a). Record it on the M-0156 card. If the owner defers, the ticket stays in progress with an open scope line.
+
+Owner provides: a yes to (a).
+
+### Q2. The zone rule (Citaro ticket printer logic).
+
+Open: the rule for the zone case. The ticket asks for a prose-only reading of the script (line 43). No zone data exists in the repository (decision 0035). Options: (a) defer zone fares, and keep the zone case out of the spec (benefit: no unverified rule; cost: zone maps have no fares). (b) Read the script in prose and write a rule marked ❓ (benefit: a spec exists; cost: the rule is unverified). Recommendation: (a) until a map needs zones.
+
+Owner provides: whether any map in scope uses zone fares. Without that, the zone case stays deferred.
+
+### Q3. The 1986 to 1994 price-rise claim.
+
+Unverified: no public source found that fares rise (line 56). The repository's claim rests on the base manual, which is not in this worktree. Options: (a) mark the claim ❓ in the spec; (b) drop it. Recommendation: (a) with the note that the base manual is missing, so it cannot be checked here.
+
+Owner provides: the base manual, or a decision to drop the claim.
+
+### Q4. Which ticket pack wins when two active chrono entries name one each?
+
+Open (line 58). Options: (a) a runtime test with a map that has two overlapping entries (benefit: the answer is observed; cost: a game run under the game lock); (b) the OMSI rule source, if a prose reading is allowed (cost: unverified until read). Recommendation: (a). Until then the code has no known rule for it.
+
+Owner provides: a game run with a map that has two overlapping chrono entries, and the observed pack.

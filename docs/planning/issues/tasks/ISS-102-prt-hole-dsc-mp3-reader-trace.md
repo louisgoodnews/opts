@@ -71,3 +71,31 @@ The report 03 reference `folder.rs:22` is wrong; the reader is at lines 155-171.
 ## Research (2026-12-24)
 
 [Research note](../../../dev/research/iss102-2026-12-24.md). The spec pages do not carry the 2026-11-29 verdicts. Non-test code has no reader for `.prt`, `.hole` or `.mp3`, and reads `.dsc` only for weather and chrono files; the runtime question stays open.
+
+## Decision brief (2026-12-31)
+
+### Q1. Do OPTS or OMSI open `.prt` and `.hole` at all?
+
+Verdict (b): no OPTS reader. The nearest sibling join for `.prt` is `.terrain` (`crates/opts-world-load/src/tile_ground/terrain.rs:35`, cited by the ticket). The mesh loader reads `.o3d` only (`crates/opts-bevy/src/loader.rs:47`, verified). Whether OMSI itself opens them needs a live log (question (c) in the ticket). `.prt` covers 16,071 files (census) and is the largest open item.
+
+Options:
+- (a) Record "no OPTS reader" and mark OMSI's use ❓, with no runtime test. Benefit: cheap and true. Cost: the spec may be wrong about what OMSI needs. Risk: low for OPTS, since it builds tiles from `.map`.
+- (b) Run a live log of opened paths. Benefit: settles OMSI's use. Cost: a game run; the log is a tool output, so ADR-0002 §1 applies. Risk: low.
+
+Recommendation: (a) now. (b) only if a `.prt` or `.hole` is needed for correct rendering.
+
+Owner provides: a yes to (a), or a game run for (b).
+
+### Q2. Does any `.dsc` reader cover global and vehicle files?
+
+Verdict: read for weather and chrono files (`crates/opts-omsi-weather/src/folder.rs:155-171`, verified; `crates/opts-omsi-map/src/formats/chrono/entry/scan.rs:67-68`, cited). Not read for map-level `global_<LANG>.dsc` or vehicle `.dsc`. The counts for these configs were not completed (ticket verdicts). Options: (a) complete the config-name count (cheap, docs-only), then decide; (b) decide now that map and vehicle `.dsc` are out of scope. Recommendation: (a).
+
+Owner provides: a yes to (a); then the decision on the result.
+
+### Q3. `.mp3`: keep in the spec, or remove?
+
+No config in the scanned set names a `.mp3` (0). Sound clips are decoded as WAV only (`crates/opts-game/src/audio_content.rs:21-25`, verified). Options: (a) record "not read, no config uses it" and drop `.mp3` from the sound spec; (b) keep it as ❓. Recommendation: (a), with the 18 files noted as unexplained.
+
+Owner provides: the choice.
+
+If the owner defers: the four rows keep the traced statuses above, and the runtime questions stay open.

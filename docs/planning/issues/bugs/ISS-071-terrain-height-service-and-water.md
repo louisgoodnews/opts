@@ -69,3 +69,32 @@ Desk research note: [ISS-070 and ISS-071: height service, normals, water, tile s
 - Answered: normals are stitched at tile borders (`border_normals.rs:41-57`); the transient seam depends on build order, the final state does not (§3.3). Visibility is still unseen.
 - Answered: waves exist (`water/waves.rs`, since `d5b24fbf`). Vertex displacement at a 5 to 6.5 m grid is under-sampled; proposed: fragment-shader waves, or flat by decision (§4.3). Owner decides.
 - Open: the Rheinhausen object is not reproduced; the entry point "Juliansberg" and a camera position are needed (§5.3). A possible cause (absolute-height crossings) is an inference, not verified.
+
+## Decision brief (2026-12-31)
+
+### Q1. Which height service becomes the single source?
+
+- **Options**
+  - A. `GroundIndex` becomes the service (add `height_at`; it already holds a `GroundElevationQuery`). Benefit: the game uses it in 9 files already; small change. Cost: the per-tile terrain clone stays. Risk: low.
+  - B. `GroundElevationQuery` in `opts-bevy` becomes the service and the game moves to it. Benefit: the tested service is the one used. Cost: a larger change across 9 files. Risk: medium.
+  - C. Keep both and add a parity test that both return the same height. Benefit: cheapest. Cost: two sources stay. Risk: drift.
+- **Evidence:** `crates/opts-bevy/src/terrain_query.rs` is the only user of `GroundElevationQuery` (grep 2026-11-26 per ticket). Verified 2026-12-31: the file exists. Research note `docs/dev/research/iss070-071-terrain-streaming-2026-12-23.md` (289 lines, **not read in this pass**) sets out §2.1 and §2.3.
+- **Recommendation: A, plus the parity test from C before the change is removed.**
+- **If the owner defers:** the vehicle articulation keeps its own sampler (M-0053); the two paths can disagree.
+
+### Q2. Water waves: fragment-shader waves, or flat by decision?
+
+- **Options**
+  - A. Fragment-shader waves (research §4.3). Benefit: visible waves at any grid. Cost: shader work and a review. Risk: performance on low-end GPUs.
+  - B. Record the water as flat by decision. Benefit: no cost; the depth tint stays. Cost: a visible gap against the vehicle-sim goals. Risk: low.
+  - C. Vertex waves on a finer grid. Cost: vertex count rises. Risk: under-sampling stays a problem.
+- **Recommendation: B now, with A as the next step if a screenshot shows the flat water as a defect.** Vertex displacement on the current grid is under-sampled (ticket line 70), so C is not recommended.
+- **Owner provides:** a decision (A or B).
+
+### Q3. Rheinhausen floating object and the seam screenshot
+
+- The object is not reproduced. Needed: the entry point "Juliansberg" and a camera position (research §5.3).
+- **Owner provides:** the camera position and one screenshot; one screenshot of a tile border for the normal seam.
+- **Options:** (A) wait for the reproduction (recommended); (B) close as not reproducible after a fixed period. Cost of B: a real defect may stay unrecorded.
+
+**Index hand-off:** Q1 (service A) and Q2 (water B for now); Q3 waits on the owner.

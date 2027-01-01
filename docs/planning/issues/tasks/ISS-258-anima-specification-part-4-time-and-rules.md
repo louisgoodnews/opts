@@ -34,3 +34,23 @@ state machines, `rules`, `speech` and connections (ADR-0061, sections 7 and 9).
   *Review 2026-12-31:* the second reader's review is in [anima-spec-review-2026-12-31.md](../../../dev/research/anima-spec-review-2026-12-31.md) (42 findings, two notes). The box stays open: O3 and O5 are open, and O4 is only partly decided (F-12).
 - [x] Every need that comes from OMSI behaviour names its source in the docs (ADR-0002).
   *Checked 2026-12-31:* part 4 names no need that comes from OMSI behaviour. The rule of three faults (4.3) is the VM of OPTS, not OMSI: `opts-script-lang`, `vm/fault.rs`, `DISABLE_AFTER = 3`, cited in the text. Speech, connections, rules and handshakes are ADR-0061 design.
+
+## Decision brief (2026-12-31)
+
+Three open questions. Source: `docs/src/anima/04-time-and-rules.md:427-435` and `docs/dev/research/anima-spec-review-2026-12-31.md` (F-12).
+
+### Q1. Is three faults in a row the right number? (O3)
+- **Recommendation:** keep three and defer the change until proof 1 measures the faults of real scripts. The rule is implemented: `crates/opts-script-lang/src/vm/runtime.rs:184` uses `DISABLE_AFTER` (defined in `vm/fault.rs`, imported at line 12).
+- **Owner needs:** nothing until proof 1 runs.
+
+### Q2. Which media do connections need besides air, current and heat? (O4)
+Coolant is decided as the next medium, not yet in the table. Fuel is open (row O4).
+- **a. Leave fuel out of edition 2027.** Benefit: smaller scope. Cost: vehicles with fuel cannot be modelled as connections. Risk: a later edition change.
+- **b. Add fuel to the medium table now.** Benefit: covers OMSI-style vehicles. Cost: unit and rule design. Risk: behaviour not specified.
+- **c. Decide when a vehicle needs fuel (recommended).** Same pattern as O5 in part 1.
+- **Evidence:** review F-12 says O4 is only partly decided.
+- **Owner needs:** a, b or c.
+
+### Q3. Conversations between two people (O5).
+- **Recommendation:** keep the tendency (a sequence with questions) and defer until proof 2 has tried it.
+- **Owner needs:** nothing now.

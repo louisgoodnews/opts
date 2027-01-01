@@ -88,3 +88,25 @@ Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-2
 - `opts-spatial-zones` is at or below its budget (measured).
 - `opts-spatial-zones-view` has a budget entry and a crate-graph row, and its Bevy use is exempt.
 - No consumer path changed, or the change is recorded with decision 2.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 2.**
+
+### Q1. Bevy exemption for `opts-spatial-zones-view` (rule 4)
+
+**Not needed**, under the owner's Bevy routing rule of 2026-11-26: the view crate imports Bevy through `opts-bevy`. **Recommendation: record it as answered.**
+
+### Q2. Facade or consumer change for the view crate
+
+The view crate (`ceiling`, `overlay`) depends on the base; a re-export in the base would be a cycle, as the ticket says. Options:
+
+- **A. `opts-bevy` depends on the view crate directly.** Benefit: the split is clean. Cost: the consumer edits in `opts-bevy` (the ticket says a few). Risk: low; the graph has no cycle because the view depends on the base and not on `opts-bevy`.
+- **B. The base keeps the view types in another form** (for example, moves the overlay data types into the base). Benefit: no consumer change. Cost: the base gains code it should not have. Risk: the base grows back over budget.
+- **C. Do not split; apply the global test rule.** Benefit: the ticket's numbers suggest the count falls well below budget. The tests inside `src/` total about 480 lines (the registry, sampler, ceiling, overlay, query and tests rows of the ticket's table), against a 6-line overrun. Cost: one move. Risk: the re-measure may differ (unverified).
+
+**Recommendation: C first.** If the re-measure still fails the gate, A.
+
+**If the owner defers:** the gate stays 6 lines over.
+
+**Owner needs:** confirm Q1 (answered); a choice of A, B or C (C recommended).

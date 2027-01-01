@@ -63,3 +63,30 @@ Keep the disabled look, but do not let the scrim reduce the reset label below th
 ## Research (2026-12-24)
 
 See the [research note](../../../dev/research/iss056-2026-12-24.md). The code follows decision 0018 (a measured blend, not the OnSurfaceVariant colour this issue describes); the audit still skips disabled labels.
+
+## Decision brief (2026-12-31)
+
+### Q1. Which colour rule applies to a disabled Reset label?
+
+- **Options**
+  - A. Decision 0018 rule: a measured, lower-emphasis role that reaches the text minimum, or the scrim restored for Reset rows. Benefit: keeps the disabled cue the decision restored. Cost: needs the blend wired in (finding A13). Risk: low.
+  - B. `OnSurfaceVariant` for disabled text buttons (the rule this ticket's fix section describes). Benefit: simple; 8.9:1 light, 10.9:1 dark, 16.8:1 high contrast (ticket lines 53). Cost: the Reset cue on default rows looks enabled, which decision 0018 rejected. Risk: users read the control as active.
+  - C. Dim the container, not the label. Benefit: text keeps full contrast. Cost: a new visual language. Risk: design review needed.
+- **Evidence**
+  - `docs/decisions/0018-disabled-reset-cue-restored.md`: option 3 chosen; the cue must stay visible; a test must check a measured contrast step, not a colour inequality.
+  - Ticket line 53 (OnSurfaceVariant fix in `components/button/disabled.rs`; file exists, verified) and line 65 (research says the code follows the decision 0018 blend). **The ticket contradicts itself and decision 0018 was written against the earlier commit.** Confirm the code state before deciding.
+- **Recommendation: A.** It is the rule the owner already accepted on 2026-12-01. Then wire the blend (A13) and add the test decision 0018 asks for.
+- **If the owner defers:** the current code state stays; the audit does not measure disabled labels, so a regression would not be caught.
+- **Owner provides:** the choice A, B or C, and a screen check of the disabled Reset button on the light theme.
+
+### Q2. The opts-gui crate budget is too small for the change (blocker)
+
+- **Options**
+  - A. Raise the opts-gui budget. Benefit: unblocks the change. Cost: the size ratchet is weaker. Risk: growth without a cut.
+  - B. Cut about 84 lines from opts-gui elsewhere first. Benefit: keeps the ratchet. Cost: an extra refactor. Risk: touches unrelated code.
+  - C. Move the disabled-label code into another crate that has room. Cost: layering review (CONTRIBUTING crate table). Risk: boundary change.
+- **Evidence:** the ticket cites `docs/dev/crate-budget.txt` (18409). **That file is not in this checkout (verified 2026-12-31).** `docs/dev/research/iss056-2026-12-24.md` line 20 says the budget was raised to 18493; the current value is not measured (its line 61).
+- **Recommendation: A, with the new value stated in the commit.** The 2026-12-24 note already records a raise; confirm and record it.
+- **Owner provides:** approval of the budget value.
+
+**Index hand-off:** Q1 (colour rule) is the most important; Q2 is a budget number.

@@ -58,3 +58,25 @@ the home of this reader.
 Review note: [review-117-2026-12-24.md](../../../dev/research/review-117-2026-12-24.md). Verdict: needs fixes first.
 
 Spec fixes 1 and 2 of the review applied on 2026-12-25. The code comment in `engine_config.rs` stays: decided on 2026-12-26 ([decision record](../../../dev/decisions/2026-12-26-open-decisions.md), section 3).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: the Review section (read) and `docs/dev/decisions/2026-12-26-open-decisions.md` section 3 (read in this pass). The decision record already chose option (a): keep the comment, no code edit.
+
+Open questions: 2.
+
+### Q1. Confirm the 2026-12-26 decision on the "DirectInput" comment, and approve its follow-up wording fix.
+
+- **(a) Confirm: keep the comment; fix the `.kyb` crate's top-level wording from "DirectInput scan codes" to "probably DirectInput scan codes, open as Q-03".** Benefit: matches the spec's own "probably ❓". Cost: one line in `crates/opts-omsi-kyb/src/lib.rs`. Risk: none.
+- **(b) Reopen: replace the comment with "classic PC scan code".** Benefit: less DirectInput-specific. Cost: changes two files and the correct numbering evidence. Risk: the recorded check of the installed file agrees with DirectInput (decision record, section 3).
+- **(c) Mark the code as unknown.** Cost: loses the working evidence.
+- **Recommendation: (a).** The decision record's evidence (92 `[vehicles]` entries map to known DirectInput keys, and four `.kyb` codes match) supports it. **If deferred:** the follow-up stays undone; `lib.rs` claims more than the spec does. Unverified in this pass: the `lib.rs` line (the decision record cites `crates/opts-omsi-kyb/src/lib.rs:7-9`).
+- **Owner needs to provide:** the confirmation.
+
+### Q2. Sign off the spec page once the follow-up is done.
+
+- **Recommendation:** sign off after Q1. **If deferred:** draft stays.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1. It is already decided in substance; it needs only the owner's confirmation.

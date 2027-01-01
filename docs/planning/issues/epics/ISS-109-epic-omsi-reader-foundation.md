@@ -106,3 +106,28 @@ their own issue will be written then, and it moves the decoding out of `opts-bev
 - `cargo test --workspace --no-fail-fast` passes with the stage-specific tests added.
 - `python3 scripts/structure_audit.py check` exits 0.
 - `docs/src/architecture/crate-graph.md` shows the new edges.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 3.**
+
+### Q1. Must `opts-omsi-binary` depend on `opts-omsi-reader` (open *Done when* item)?
+
+The ADR `docs/src/adr/0016-omsi-reader-foundation.md` says it does not, and gives the reason: the binary readers parse byte slices the caller supplies and do no file I/O. Its line 28 says the binary branch depends only on `opts-omsi-text` (decision 0052). The ticket's *Done when* requires the edge.
+
+- **A. Accept the graph as built and amend the ticket's *Done when*.** Benefit: no unused dependency; matches the code's purpose. Cost: one line edited in the ticket. Risk: a future reader needing file lookup in binary code has to route it through the caller.
+- **B. Add the edge now.** Benefit: matches the ticket. Cost: a dependency with no use. Risk: the base and the binary branch become coupled with no gain.
+
+**Recommendation: A.** The ADR already asks the owner to confirm this.
+
+### Q2. Chunk walking: in scope or dropped?
+
+The ticket's stage 3 says chunk walking was not done, because the `.o3d` format has no chunk length field (`docs/src/formats/binary/o3d-chunks.md`, per the ticket). **Recommendation: drop it from this epic's scope** and record it as out of scope, since a generic walker cannot be specified from the spec. **If the owner defers:** the *Done when* list stays unmet on this item.
+
+### Q3. Texture decoding (`.dds`, `.bmp`, `.tga`) and the milestone
+
+Out of scope for this epic per the ticket (follow-up issue when stage 3 exists). The milestone is unassigned. **Recommendation:** open the follow-up issue now so the decoding move (ISS-095 routing) is tracked; the owner assigns the milestone.
+
+**Evidence.** ADR lines 19, 28 and 48 (read). The `opts-omsi-text` crate and decision 0052 file were not opened here (unverified).
+
+**Owner needs:** confirm Q1 (A) and Q2 (drop); assign the milestone (Q3).

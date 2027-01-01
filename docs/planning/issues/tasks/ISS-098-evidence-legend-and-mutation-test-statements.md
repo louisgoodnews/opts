@@ -82,3 +82,34 @@ Done on `agent/iss098-legend`:
 9. **`🌐` collision.** Sixteen `## 🌐 Community Cross-Check` headings and `🌐 Global Metadata`/`🌐 [global_strings]` headings use the icon as a section marker, not as the evidence tag. The overview now says so. Owner decides whether to change the heading icon.
 10. **Duplicate ID.** `map/tiles.md` has two rows named Q-M08 (the `.prt`/`.surf` row and the water-file row).
 11. **Not done.** The Done-when check "a reviewer checks three sampled `[M]` claims against their records" cannot be done until item 1 is resolved.
+
+## Decision brief (2026-12-31)
+
+### Q1. Records of the Mutation Kit 1 and 2 results.
+
+No result record for T01 to T12, T204 or T205 exists in the repository (ticket, Resolution, "Records searched"). The citations point to a path that no longer exists (`/tmp/opts-mutation-run/`, cited at `x.md:294` and `o3d.md:320`, per the ticket).
+
+Options:
+- (a) The owner finds the results outside the repository and adds them, or cites where they are kept. Benefit: the `[M]` claims become checkable. Cost: owner time. Risk: the results may not exist.
+- (b) Demote the claims that have no record to ❓. Benefit: the docs stop claiming tests that cannot be shown. Cost: some known facts become "unverified". Risk: a reader may think the fact is less sure than it is.
+- (c) Both: demote now, restore the tag when a record is found.
+
+Recommendation: (c). Owner provides: the records, or the decision to demote.
+
+### Q2. `[M]` claims without test IDs (tiles.md Q-M01 to Q-M03 and lines 140, 142, 153).
+
+The legend rule says `[M]` needs a test ID (ticket Left for owner, item 2). Options: add IDs (needs item 1), or demote to ❓. Recommendation: demote until Q1 is answered.
+
+### Q3. Stale "no mutation tests" and "round is complete" lines.
+
+Four architecture and roadmap claims say different things (ticket items 3 and 4; `docs/src/architecture/coordinates.md:16-24`, `docs/src/roadmap/README.md:96-98`, `docs/src/roadmap/phase-1/M-0003.md:31`). Options: (a) soften the architecture claim to what a record shows; (b) keep it and cite a record. Recommendation: (a), because no record is in the repository.
+
+### Q4. Fix the duplicate Q-M08 row and the `[M]` meaning in three architecture pages.
+
+Trivial: the duplicate ID in `docs/src/formats/map/tiles.md` (ticket item 10). And `[M]` means "measured with repository tools" in three architecture pages versus a Mutation Kit result in the formats (ticket item 5). Recommendation: fix the duplicate now; decide the `[M]` meaning once (the formats' meaning is the majority and `strategy.md` §3.1 follows it).
+
+### Q5. The 🌐 heading icon.
+
+Sixteen headings use 🌐 as a section marker, not as the evidence tag (ticket item 9). Owner decides whether to change the heading icon. Recommendation: leave it, since the overview now says so.
+
+If the owner defers: the legend is fixed, but the records question and the `[M]` claims stay as they are.

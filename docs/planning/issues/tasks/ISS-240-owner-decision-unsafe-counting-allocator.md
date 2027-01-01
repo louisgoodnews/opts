@@ -73,3 +73,16 @@ Checked before the dependency was added (`stats_alloc` 0.1.10, the version in `C
 
 Verdict: nothing found that speaks against the crate. The points to know are that its last release is
 from 2022 and that its `unsafe` is third-party, outside the OPTS lint, as decision 0075 already says.
+
+## Decision brief (2026-12-31)
+
+One open question, and it is a governance point.
+
+### Q1. Ratify the delegated choice of `stats_alloc` (option a), or allow `unsafe` in test and bench allocators (option b)?
+- **a. Ratify decision 0075 (recommended).** Benefit: OPTS writes no `unsafe`; the ISS-182 exception is not touched. The crate has no dependencies and its licence is MIT (ticket lines 55-58). Cost: the crate's `unsafe` is third-party and outside the OPTS lint. Risk: the last release is from 2022-03-30 (ticket line 61).
+- **b. Allow `#[allow(unsafe_code)]` in test allocators under a new ADR.** Benefit: first-party code that the project reviews. Cost: a new exception to the standards, section 2.10. Risk: more `unsafe` in the repository.
+- **Evidence:** `docs/decisions/0075-counting-allocator-via-stats-alloc.md:5` ("decided by decision agent (owner delegation, 2026-12-27)"); `docs/planning/issues/tasks/ISS-182-perf-q3-unsafe-policy.md:34` (owner decision on `unsafe`, 2026-12-11); ticket lines 51-75 (supply-chain check, 2026-12-31).
+- **Note:** the ticket header calls this an "owner decision" but the record says the agent decided under delegation. The supply-chain check is already written, and the crate is in use by a test of `opts-bevy-instancing` (ticket line 68).
+- **Recommendation:** a. A short "yes" from the owner closes the ticket.
+- **If the owner defers:** the crate stays in use under 0075, which the owner has not confirmed.
+- **Owner needs:** a yes or no to decision 0075. `CLAUDE.md` section 11 asks for owner input on changes to rules, and ISS-182 governs `unsafe`.

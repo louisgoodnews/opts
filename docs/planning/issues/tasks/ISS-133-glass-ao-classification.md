@@ -48,3 +48,19 @@ Only glass receives the occlusion override, and the decision is a pure function 
 [Research note](../../../dev/research/iss133-2026-12-24.md)
 
 No pure classification function exists in `glass/look.rs`: the decision is in `glass_copy_of`, which also reads the run-time bindings, and the mirror, plain and water exclusions have no tests.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Research section (read); `docs/dev/research/decision-memos-2026-12-27.md` (read in this pass; it lists ISS-133 as "Recherche", no owner decision needed: "Reine Funktion mit Test"). Code: `glass_copy_of` in `crates/opts-bevy/src/model/o3d_loading/part_builder/glass_copy.rs` reads the runtime bindings (read, as in ISS-132).
+
+Open questions: 1.
+
+### Q1. Write the pure classification function and its tests now?
+
+- **(a) Yes: add the pure function in `glass/look.rs` and tests for glass, mirror, plain and water.** Benefit: the rule can be tested without a GPU; the exclusions get tests for the first time. Cost: a small refactor of `glass_copy_of`. Risk: low.
+- **(b) No: leave the rule inside `glass_copy_of` and add only the tests through the function.** Benefit: no refactor. Cost: tests need the runtime bindings. Risk: medium.
+- **Recommendation: (a)**, as the memo says. **If deferred:** the exclusions of mirror, plain and water stay untested; the visual result is not changed.
+- **Owner needs to provide:** nothing; this is not a decision the owner must make (memo, section C).
+
+### Decision order for this ticket
+Q1 is a go-ahead only. No other owner input.

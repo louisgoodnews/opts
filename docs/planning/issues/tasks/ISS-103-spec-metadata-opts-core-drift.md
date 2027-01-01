@@ -76,3 +76,21 @@ Every "Parser Crate" and "Parser Module" row names the crate and module that hol
 - For every metadata row changed, the named module resolves: a reviewer checks each with `grep` for the module name under `crates/opts-omsi*`. Met 2026-11-30 by a script over all Parser Crate/Module values: each crate name has a directory under `crates/`; 46 of 47 `crate::fn` names resolve by grep under the crate (the miss is the historical note in `osc.md`); the `src/texture/cfg_flags.rs` path resolves under `crates/opts-bevy`.
 - `texture-cfg.md` status is decided and recorded in the page. Open 2026-11-30: the page is still 🟢 Specified while its Parser Module row says the reader reads three keywords. Met 2026-12-31: status set to 🟡 Draft, reason in the status row and in the "Keyword coverage" paragraph (reader arms at `crates/opts-bevy/src/texture/cfg_flags.rs:29-31`; `[terrainmapping]` has no reader). Open: the `[terrainmapping]` reader gap.
 - Report 02 mismatches 1, 2, 4 and 5 are closed in a new report. Open 2026-11-30: the 2026-11-30 update of report 02 says mismatch 1 is "not addressed", and does not close 2, 4 or 5. Met 2026-12-31 in [docs/knowledge/reports/2026-12-31-format-mismatch-recheck.md](../../../knowledge/reports/2026-12-31-format-mismatch-recheck.md): 1 closed (107 metadata rows checked; one historical `opts-core` note left), 2 closed by downgrade (keyword gap open), 4 closed (named modules resolve; `.ovh` row corrected), 5 closed (five pages checked). Still open: mismatch 3 and 6 to 11 (not in scope), and `inventory.md:86` ✅ for `.rra`.
+
+## Decision brief (2026-12-31)
+
+### Q1. The `[terrainmapping]` keyword and the status of `texture-cfg.md`.
+
+The page is now 🟡 Draft (recorded on 2026-12-31 per the ticket). The only reader arms are at `crates/opts-bevy/src/texture/cfg_flags.rs:29-31` (verified: `[moisture]`, `[puddles]`, `[surface]`). `[terrainmapping]` has no reader. Options: (a) keep 🟡 and state in the page that `[terrainmapping]` is out of scope; (b) add a reader for it (code, with the build rule). Recommendation: (a), because no milestone needs it (not checked, unverified).
+
+Owner provides: the choice.
+
+### Q2. `text/environment.md` names `.dsc` under `opts_omsi_weather` with no reader for map `.dsc` files.
+
+The ticket keeps the original claim on purpose (line 37). Options: (a) narrow the row to "weather and chrono `.dsc` only" (benefit: true; cost: one row edit); (b) keep it. Recommendation: (a), and it matches ISS-102 Q2.
+
+### Q3. Left from the recheck: `inventory.md:86` shows ✅ for `.rra`, and mismatches 3 and 6 to 11 are not in scope.
+
+The inventory page is not `misc-types.md`, so ISS-104 does not fix it (ISS-104 Done-when, last item). Owner decides whether to fix it under this ticket (recommended, one line) or in a new ticket. Mismatches 3 and 6 to 11 in report 02 remain open; owner decides whether they need a ticket (CLAUDE.md §11 says a new idea or problem gets its own ticket).
+
+If the owner defers: the ✅ on `.rra` stays, and the report 02 mismatches stay open.

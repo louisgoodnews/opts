@@ -31,3 +31,17 @@ Not recorded on the card. An OMSI reference or a screenshot of the stop named in
 
 - [ ] A screenshot of the stop named in the report, or an OMSI reference, is recorded in the issue. The project lead's screenshot or position is still awaited.
 - [ ] The scaling rule in `text_texture.rs` is changed only after that evidence exists.
+
+## Decision brief (2026-12-31)
+
+### Q1. What font size is correct for the stop-sign text?
+
+- **Options**
+  - A. Leave the scaling rule as it is (it matches the layout rules). Benefit: no change without proof. Cost: the report stays open. Risk: the text is too small in the game.
+  - B. Enlarge the script-texture scaling for all stops. Benefit: fixes the report if it is right. Cost: changes every stop of every map. Risk: text overflows fields (520x110 and 60 px rows).
+  - C. Get a reference first: a screenshot of the stop named in the report (Altenheim, tile 4,-15), or an OMSI reference. Cost: a reply from the project lead. Risk: none.
+- **Recommendation: C, and A meanwhile.** The ticket says no defect can be proven without a reference.
+- **If the owner defers:** the report stays open; nothing changes.
+- **Owner provides:** the screenshot or position from the project lead; the size the owner expects.
+
+**Index hand-off:** Q1 (the reference first).

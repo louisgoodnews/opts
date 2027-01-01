@@ -44,3 +44,26 @@ The glass copies on trains (ISS-139) have no visual check. A train window seen f
 ## Research (2026-12-24)
 
 Desk note: [../research/iss142-2026-12-24.md](../../../dev/research/iss142-2026-12-24.md). Covers the train store path and the shared vehicle rule. No train capture was possible from desk research, so the view and the crop stay open.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Story 2.1, 2.2 and Research (read). Priority P2.
+
+Open questions: 2.
+
+### Q1. Is a train window check required for M-0176, or can the desk result stand?
+
+The research says no train capture was possible from desk research. The check needs a train on a track near a platform, with AO on and off.
+
+- **(a) Require the capture; agent finds the train in a game session (rail agents in `traffic.dump`, or the rail AI pool).** Benefit: a real measurement. Cost: one game session, possibly more if no train is near a platform. Risk: a train may not be visible from a platform at all.
+- **(b) Accept the desk result and the paired method from ISS-141 as the check for trains, and close the window check as "not in the route".** Benefit: fast. Cost: trains are not measured. Risk: medium, if the window material differs.
+- **Recommendation: (a)**, but time-boxed to one session; if no train is near a platform, fall back to (b) and say so. **If deferred:** the ticket stays open at P2; ISS-140's checklist still has it.
+- **Owner needs to provide:** the game session; and the choice of fallback (b) if the capture fails.
+
+### Q2. Owner's look before closing.
+
+- **Recommendation:** the owner looks at the pair once Q1 gives a result. **If deferred:** the ticket stays open.
+- **Owner needs to provide:** the look.
+
+### Decision order for this ticket
+Q1.

@@ -67,3 +67,21 @@ the home of this reader.
 Review note: [review-118-2026-12-24.md](../../../dev/research/review-118-2026-12-24.md). Verdict: needs fixes first.
 
 Review fixes applied on 2026-12-25: the branch reference is replaced by the commits, and the file count is 7 (2026-11-29) in the spec, this issue and the crate graph. The graph no longer calls the crate a placeholder.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Review section and Log (read). `docs/dev/research/review-118-2026-12-24.md` read in part: four fixes; the "Review fixes applied on 2026-12-25" line in this ticket says the branch reference and file count are fixed.
+
+Open questions: 1.
+
+### Q1. Sign off the `.off` spec page after the 2026-12-25 fixes?
+
+The review's fixes are recorded as applied (file count 7, branch reference replaced, crate graph no longer a placeholder). No open content question remains in the ticket.
+
+- **(a) Owner signs off.** Benefit: the page is final. Cost: reading. Risk: low.
+- **(b) Agent re-runs the review against the current spec first.** Benefit: confirms the fixes. Cost: one pass. Risk: none.
+- **Recommendation: (b) then (a)**, because the review verdict in the ticket is still "needs fixes first" and the ticket does not say it was re-run. **If deferred:** draft stays; reader stays on `master`.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1.

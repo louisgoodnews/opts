@@ -43,3 +43,11 @@ SDK primer, topic index and size guard. This is one step of the first vertical s
 ## Clean-room note
 
 Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+**No open question found.** The slice output is decided: glTF only (D1, `docs/dev/research/blender-toolkit/206-strategy.md` section 9, line 206). The size limits in the acceptance criteria (16 KB always-loaded, 60 KB per topic) are stated in the ticket and trace to research 204 (not opened; unverified). They are limits to apply, not owner choices.
+
+**Owner needs:** nothing for this ticket.
+
+**Evidence read:** `ISS-212` Depends on and Acceptance; `206-strategy.md` section 9 (line 206).

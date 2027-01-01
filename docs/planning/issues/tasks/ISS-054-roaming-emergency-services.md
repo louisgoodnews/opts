@@ -63,3 +63,33 @@ Research note: [collisions, emergency vehicles and passenger thresholds (ISS-044
 - Answered: `TrafficPriority` and `TrafficPriorityWarningNeeded` are not read or written by any system; they are zero-fed input rows (`crates/opts-sim/src/script/inputs/table/cab.rs:49`). The siren item is open in M-0049 Phase E (`docs/src/roadmap/phase-4/M-0049.md:67`), not in M-0111 (section 2.4).
 - Answered from public sources (German Wikipedia, StVO text not reached): §11(2) free lane, §38 clear the way, §35 special rights; a proposed AI priority rule is in section 3.
 - Open: whether one map spawns and drives the emergency groups (needs the game and OMSI), and the StVO texts from gesetze-im-internet.de (host did not resolve here).
+
+## Decision brief (2026-12-31)
+
+### Q1. Does `global.cfg` control roaming or service vehicles?
+
+Answered: no. The format page says so in its addendum of 2026-12-27 (`docs/src/formats/map/global-cfg.md:235-239`): `global.cfg` has no roaming or service key; the groups come from `ailists.cfg`, `unsched_vehgroups.txt` and `unsched_trafficdens.txt`. Decision 0084 records it. Remaining for the owner: the meaning of the group `Emergency` (ticket line 26).
+
+Options for the kind of group `Emergency`:
+- (a) Treat it as a generic emergency group and let the map's lists decide the vehicles. Benefit: no guess. Cost: the ticket's label for the service is not fixed. Risk: low.
+- (b) Give it a named service (police, ambulance or fire) in the docs. Benefit: clearer for modders. Cost: needs the owner's knowledge of the map's vehicles. Risk: a wrong label is repeated.
+
+Recommendation: (a). Owner provides: the service that `Emergency` means in the maps the owner plays, if known.
+
+### Q2. Where does the siren priority belong: M-0049 Phase E or M-0111?
+
+The research found the siren item open in M-0049 Phase E, not in M-0111 (`docs/src/roadmap/phase-4/M-0049.md:67`, the unchecked `TrafficPriority` line, verified). `TrafficPriority` and `TrafficPriorityWarningNeeded` are zero-fed rows and no system reads them (`crates/opts-sim/src/script/inputs/table/cab.rs:49`, verified; the architecture page says emergency vehicles read them at `docs/src/architecture/ai-traffic.md:56`).
+
+Options:
+- (a) Keep it in M-0049 Phase E, where the item already is. Benefit: no move. Cost: Phase E waits. Risk: emergency vehicles stay without priority until Phase E.
+- (b) Move it to M-0111, with the reason. Benefit: AI depth sits in one milestone. Cost: a move and an edit to the board. Risk: M-0049 loses its open item.
+
+Recommendation: (a), as the research note suggests.
+
+Owner provides: the choice.
+
+### Q3. One-map game check and the density check.
+
+The ticket needs one map where the emergency groups spawn and drive, and a density check against the traffic curve (lines 46-49). Unverified: the research did not run the game (the ticket says so). Owner provides: a game run on one map, under the game lock, and the group names seen.
+
+If the owner defers: the groups are known to spawn from code (`crates/opts-world-load/src/traffic_variant/groups.rs:54`, cited by the ticket; not opened in this brief), but the behaviour near the player is unverified.

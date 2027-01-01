@@ -60,3 +60,23 @@ items recorded on the two milestone cards are:
 ## Research (2026-12-24)
 
 Desk research: [vehicle controls, start procedures and dashboards: open items](../../../dev/research/iss074-2026-12-24.md). Most open items need a test or a recorded decision rather than a game run; no per-vehicle override table exists, and the board checks, E2/E3 and the frame budget need owner references and decisions.
+
+## Decision brief (2026-12-31)
+
+### Q1. Build the per-vehicle key-to-trigger override table?
+
+- **Options**
+  - A. Build the table now. Benefit: vehicles whose scripts use other names start. Cost: a data format and a reader. Risk: scope growth; no vehicle in the repo needs it yet.
+  - B. Document the limit and close the item until a vehicle needs it. Benefit: no cost. Cost: one family may stay unstartable. Risk: low.
+  - C. Defer to M-0141 with a named trigger (the first vehicle that fails). Benefit: evidence-driven. Risk: low.
+- **Evidence:** the ticket cites `docs/src/roadmap/phase-4/M-0141.md:7` and `:57` (**unverified here**); research `docs/dev/research/iss074-2026-12-24.md` says no override table exists (not re-read).
+- **Recommendation: C.** No vehicle in the evidence needs it.
+- **Owner provides:** a choice; a list of the vehicle families the owner wants started.
+
+### Q2. Board checks: E2 and E3 argument semantics, the frame budget, and the HH109 text
+
+- **Options:** for E2/E3, (A) decide them from the OMSI reference (must be a description, not copied content); (B) record them as open. For the frame budget, (A) set a number; (B) keep it open.
+- **Recommendation:** set a frame budget number (owner to give), and mark E2/E3 as open until a reference exists. The HH109 large text needs a screenshot.
+- **Owner provides:** a frame-budget number; screenshots of NG272, HH109 and NF6D; a view on E2/E3.
+
+**Index hand-off:** Q1 (document and defer) and Q2 (frame-budget number, screenshots).

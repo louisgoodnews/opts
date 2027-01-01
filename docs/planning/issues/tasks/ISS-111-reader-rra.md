@@ -59,3 +59,28 @@ the home of this reader.
 ## Review (2026-12-24)
 
 Review note: [review-111-2026-12-24.md](../../../dev/research/review-111-2026-12-24.md). Verdict: ready for the human review.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: the Done-when list and the Review line in this ticket (read). `docs/dev/research/review-111-2026-12-24.md` not opened (unverified).
+
+Open questions: 2.
+
+### Q1. Sign off the `.rra` spec page (review verdict: "ready for the human review").
+
+- **(a) Owner signs off now.** Benefit: the page is final. Cost: owner reading time. Risk: low; the review found no blocking point.
+- **(b) Owner signs off after the other format tickets, to keep one review round.** Benefit: batch review. Cost: delay. Risk: low.
+- **Recommendation: (a).** **If deferred:** the draft stays; the reader stays on `master`.
+- **Owner needs to provide:** the sign-off.
+
+### Q2. The four OLE2 files: listed as unsupported, or add an OLE2 reader?
+
+The Done-when says 4 of 74 files are OLE2 and listed as unsupported.
+
+- **(a) Keep them listed as unsupported.** Benefit: no new work. Cost: 4 files not read. Risk: low unless a consumer needs them.
+- **(b) Write an OLE2 reader.** Benefit: full coverage. Cost: a new container parser; clean-room rules apply (ADR-0002). Risk: medium.
+- **Recommendation: (a).** No crate consumes `opts-omsi-rra` yet (Done-when line 55-56). **If deferred:** the exception stays listed.
+- **Owner needs to provide:** nothing, unless a needed feature depends on those 4 files.
+
+### Decision order for this ticket
+Q1. Q2 only when a consumer appears.

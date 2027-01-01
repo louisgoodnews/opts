@@ -42,3 +42,11 @@ Object-script run path in `opts-game`: attach to the named object, start/stop at
 ## Clean-room note
 
 The language is OPTS's own. No OMSI script syntax or text is used (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+No open question found.
+
+The ticket states that the owner accepted decisions D1 to D8 on 2026-12-25 (line 31). The strategy file lists D1 to D8 as questions and shows no recorded answers (`docs/dev/research/opts-scripting/219-strategy.md:101-126`). Ask the owner to confirm that the answers are recorded somewhere, or to add them to the strategy file.
+
+Dependency only: blocked by ISS-223 (not in group 06, status not read). Nothing is needed from the owner for this ticket itself.

@@ -2,9 +2,9 @@
 
 # Issues
 
-290 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+305 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (85)
+## Backlog (99)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -14,7 +14,6 @@
 - [ISS-047](issues/gaps/ISS-047-career-and-progression.md) Career and progression are promised but not planned · gap · high · M-0167
 - [ISS-159](issues/tasks/ISS-159-perf-static-merging.md) Static merging (instancing layer c) is researched but not productised · task · high · M-0189
 - [ISS-161](issues/tasks/ISS-161-perf-ground-compose-frame-thread.md) Ground composition allocates and runs per pixel on the frame path · task · high · M-0190
-- [ISS-164](issues/tasks/ISS-164-perf-content-addressed-derived-data.md) Derived products are cached ad hoc; extend the DXT chain cache to all derived products · task · high · M-0193
 - [ISS-168](issues/tasks/ISS-168-perf-n4-derived-store.md) N4: content-addressed store for every derived product · task · high · M-0193
 - [ISS-169](issues/tasks/ISS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · high · M-0188 · blocked by ISS-240
 - [ISS-170](issues/tasks/ISS-170-perf-n6-spawn-batches.md) N6: pre-serialised spawn batches applied on the frame thread in chunks · task · high · M-0189
@@ -36,6 +35,9 @@
 - [ISS-301](issues/bugs/ISS-301-f-geom-outside-and-f-xform-scale-104-harness-false-verdicts.md) F-GEOM-OUTSIDE and F-XFORM-SCALE (104): harness false verdicts · bug · high · M-0054
 - [ISS-302](issues/tasks/ISS-302-f-mesh-protected-1-644-keyed-meshes-without-twin-that-the-decoder-reje.md) F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects · task · high · M-0054
 - [ISS-303](issues/tasks/ISS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name · task · high · M-0054
+- [ISS-314](issues/epics/ISS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · high · blocked by ISS-318
+- [ISS-322](issues/epics/ISS-322-anima-cost-measurement.md) Epic: Anima budget and cost measurement · epic · high · docs · research
+- [ISS-326](issues/epics/ISS-326-epic-benchmark-provenance-and-replay-measurement.md) Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) · epic · high · research · performance
 - [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) Visual check: scenery facade with glass windows at street level, with and without AO · task · medium · M-0176
 - [ISS-145](issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) Epic: editor builder tool for procedural generation, and an asset library · epic · medium · M-0181
 - [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md) OMSI tiles and meshes are read whole and bone payloads are copied · task · medium · M-0192
@@ -63,6 +65,17 @@
 - [ISS-304](issues/bugs/ISS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) MAN NLC 21: engine sound is silent inside the trailer · bug · medium
 - [ISS-305](issues/bugs/ISS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) AI vehicle sounds are all the same and too loud, especially inside the bus · bug · medium
 - [ISS-311](issues/bugs/ISS-311-vehicle-assets-are-not-released-on-despawn.md) Vehicle assets are not released on despawn · bug · medium · M-0108
+- [ISS-315](issues/epics/ISS-315-offline-tile-visibility.md) Epic: offline portal and cell visibility for map tiles · epic · medium · blocked by ISS-318
+- [ISS-316](issues/epics/ISS-316-far-field-traffic-tiers.md) Epic: far-field traffic tiers with exact lane-queue handoff · epic · medium · blocked by ISS-318
+- [ISS-317](issues/epics/ISS-317-dds-mip-loading-by-screen-size.md) Epic: DDS mip loading sized by projected texture size · epic · medium · blocked by ISS-318
+- [ISS-318](issues/epics/ISS-318-replay-driven-frame-benchmark.md) Epic: replay-driven frame benchmark from the scripted drive · epic · medium
+- [ISS-320](issues/epics/ISS-320-anima-compile-speed.md) Epic: Anima compile speed (parse, check, startup) · epic · medium · docs · research · blocked by ISS-260
+- [ISS-321](issues/epics/ISS-321-anima-runtime-speed-and-memory.md) Epic: Anima run speed and memory per instance · epic · medium · docs · research · blocked by ISS-262, ISS-323
+- [ISS-323](issues/tasks/ISS-323-anima-performance-spec-decisions.md) Anima performance: owner decisions D1 to D5 · task · medium · docs · decision
+- [ISS-327](issues/epics/ISS-327-epic-derived-data-cache-key-fingerprint.md) Epic: chain-cache key from a generator fingerprint instead of a constant (P1) · epic · medium · research · performance · textures · blocked by ISS-326
+- [ISS-328](issues/epics/ISS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · medium · research · build · tests · blocked by ISS-331
+- [ISS-329](issues/epics/ISS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · medium · research · performance · streaming · blocked by ISS-326
+- [ISS-331](issues/tasks/ISS-331-owner-decisions-from-cross-runtime-proposals.md) Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) · task · medium · decision · research
 - [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
 - [ISS-050](issues/gaps/ISS-050-virtual-reality.md) Virtual reality has no decision · gap · low · deferred
@@ -91,12 +104,13 @@
 - [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) 3D vehicle preview in the spawn menu, with repaints and modules live · task · low
 - [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) Ego view linked to the player character is missing · story · low
 - [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) W cannot be bound in the tram layout, although the page says it is free · bug · low · M-0141
+- [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by ISS-326, ISS-331
 
 ## Ready (0)
 
 _None._
 
-## In Progress (120)
+## In Progress (121)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -132,6 +146,7 @@ _None._
 - [ISS-136](issues/bugs/ISS-136-glass-brightens-with-ao.md) Window glass brightens and speckles with screen-space ambient occlusion on · bug · high · M-0175
 - [ISS-141](issues/tasks/ISS-141-glass-visual-traffic.md) Visual check: AI traffic vehicles with and without AO · task · high · M-0176
 - [ISS-162](issues/tasks/ISS-162-perf-allocation-per-step.md) Allocation per traffic step and per bake: measure before choosing an allocator · task · high · M-0191
+- [ISS-164](issues/tasks/ISS-164-perf-content-addressed-derived-data.md) Derived products are cached ad hoc; extend the DXT chain cache to all derived products · task · high · M-0193
 - [ISS-189](issues/tasks/ISS-189-perf-q10-mirror-lag.md) Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? · task · high · M-0187
 - [ISS-191](issues/tasks/ISS-191-perf-replay-format.md) Replay format for saved sessions and traffic runs · task · high · M-0184
 - [ISS-232](issues/tasks/ISS-232-gate-change-based-selection.md) Gate: run only what the change touches, with targeted tests · task · high

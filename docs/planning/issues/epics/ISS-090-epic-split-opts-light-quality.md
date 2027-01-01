@@ -90,3 +90,29 @@ Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-2
 ## Research (2026-12-24)
 
 Note: [iss090-2026-12-24.md](../../../dev/research/iss090-2026-12-24.md). A Bevy-free core (`levels` only, no dependencies) has landed on 2026-11-26; `ladder` and `resolve` stayed in the facade, so the planned Bevy exemption is not needed.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 3.**
+
+### Q1. Bevy exemption for `opts-light-quality-core` (rule 4)
+
+**Not needed.** The research of 2026-12-24 says the Bevy-free core (`levels` only, with no dependencies) has landed, and `ladder` and `resolve` stayed in the facade. The owner's Bevy routing rule (2026-11-26) also says new crates import Bevy through `opts-bevy`. **Recommendation: record it as not needed.**
+
+### Q2. Solve the 2-line overrun by a split or by cutting 2 lines?
+
+- **A. Cut or move 2 lines** (for example a comment or a helper that belongs elsewhere). Benefit: gate green at once. Cost: none real. Risk: none.
+- **B. Complete the split** (`ladder` and `resolve` into the core). Benefit: the structure the ticket wants. Cost: a larger move for a 2-line problem. Risk: a churn change.
+- **C. Apply the owner's global test rule first**, then re-measure. Benefit: the tests in `src/` (485 lines per the ticket) leave the count; the overrun may disappear with no code change. Cost: one move.
+
+**Recommendation: C, then A if still over.** The brief asks for the split, but the split is not needed to pass the gate if C works.
+
+### Q3. How are the 485 test lines divided between the core and the facade?
+
+The ticket asks whether tests in `src/` count, which is decision D1 of the research. The owner's global rule of 2026-11-26 already answers it: tests in `src/` move to `tests/` and the budget counts only code under `src/`.
+
+**Recommendation: apply the global rule** (same as Q2 C); no separate division is needed.
+
+**If the owner defers:** the gate stays 2 lines over, which is a real failure of `scripts/structure_audit.py check` (ticket).
+
+**Owner needs:** confirm Q1 (not needed); choose Q2 C then A.

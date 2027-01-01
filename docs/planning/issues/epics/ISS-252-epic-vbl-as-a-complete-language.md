@@ -40,3 +40,11 @@ No compiler code is written before the part of the [specification](../../../src/
 
 - Found while writing: `opts-vbl` ignores unknown parameters without a message (`crates/opts-vbl/src/lower.rs`).
   The proof must report them.
+
+## Decision brief (2026-12-31)
+
+**No open question found.** The epic records a decided design and a sequence of work. ADR-0061 is accepted (`docs/src/adr/0061-anima-language.md:6`, "Accepted 2026-12-31 by the project lead"). The remaining items are research (ISS-253) and specification parts (ISS-255 to ISS-258, all task files present), plus two proof stories. None asks the owner to choose.
+
+**Observation, not a question.** The Notes say `opts-vbl` ignores unknown parameters without a message (`crates/opts-vbl/src/lower.rs`, cited by the ticket; not opened here, so unverified). The Done-when list already requires the proof to report them.
+
+**Owner needs:** nothing for this ticket.

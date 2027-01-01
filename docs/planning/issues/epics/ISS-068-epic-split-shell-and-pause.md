@@ -80,3 +80,22 @@ feature modules listed in ISS-064 stage 3. They have to be split before stage 3.
 [Research note](../../../dev/research/iss068-2026-12-24.md).
 
 The shell is about 370 lines and its leaves are done; the pause menu (about 1,660 lines) is the remaining work, and the two calls from the help screen can be re-pointed first.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 1. The ticket says "none", but one conflict needs the owner.**
+
+### Q1. Was the shared-state decision approved? (ISS-064 stage 2)
+
+ISS-068 says: "None beyond the shared-state decision already approved (ISS-063, ISS-064 stage 2)". ISS-064 says the same decision "needs the owner's decision". The two tickets disagree.
+
+- **A. Confirm it as approved, citing the ISS-084 split and the 2026-11-26 owner decisions.** Benefit: the pause work can continue; the pause stage depends on the shell's key types, which are already in `opts-game-state`. Cost: one line in ISS-064. Risk: low.
+- **B. Leave it open.** Cost: the pause menu and the help screen wait.
+
+**Recommendation: A**, and correct ISS-064 so the two tickets agree.
+
+**Evidence.** The shell leaves are done (commits `e11e408e`, `ca46dd7b`, per the ticket). The pause menu (about 1,660 lines per the ticket's research note) is the remaining work. Not re-measured here (unverified).
+
+**If the owner defers:** the pause stage waits; the shell stage is not affected.
+
+**Owner needs:** a yes to A.

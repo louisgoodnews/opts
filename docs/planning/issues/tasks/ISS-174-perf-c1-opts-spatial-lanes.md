@@ -42,3 +42,30 @@ C1 decided 2026-12-11: create `opts-spatial-lanes`, together with the traffic ti
 ## Research (2026-12-24)
 
 [Desk research note](../../../dev/research/iss174-2026-12-24.md): the leader scan the issue names has already changed, and the remaining cost is the per-step arc samples and the obstacle-by-lane pass. Measure before creating the crate; ADR 0065 is not written.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. Nothing is decided. Same crate-or-module question as ISS-184; the two briefs should be decided together.
+
+**Premise check (verified).** `crates/opts-spatial-lanes` does not exist. `crates/opts-traffic-lanes` exists and already holds part of the traffic speed-up (M-0185, per ISS-184). The obstacle scan the ticket names is at `crates/opts-traffic/src/obstacles.rs` (verified by the ISS-172 brief's grep). The leader scan has already changed (ISS-174 note, second-hand).
+
+### Question 1. New crate, or module in `opts-traffic-lanes`?
+
+- **(A) Module first** (recommended). Benefit: no new L2 crate, no new ADR until a bench needs one. Cost: a later move if the crate is needed. Risk: low.
+- **(B) New crate now**, as the owner decided on 2026-12-11 (ADR 0065 approved). Benefit: matches the decision. Cost: a crate, an ADR, and a review of an unbuilt boundary. Risk: an unnecessary cut.
+
+**Recommendation: (A) until the baseline (ISS-238) shows the need.** **If the owner defers:** nothing is built; the ADR stays unwritten.
+
+**Owner provides:** confirmation that the crate decision of 2026-12-11 can be re-checked after the bench.
+
+### Question 2. ADR 0065: when is it written?
+
+Approved on 2026-12-11 (ISS-184). The file does not exist (verified: `docs/decisions/` has no `0065`). **Recommendation:** write it in the milestone that creates the crate or module, with the content the owner has approved. **Owner provides:** nothing now.
+
+### Question 3. Which threshold applies to the obstacle pass?
+
+The ticket proposes below 1 ms per step at 5,000 agents and 50 obstacles, "estimate, to be set from the baseline". The bench `traffic_obstacle_pass` exists (`crates/opts-benchmark/benches/traffic_step.rs:58`, verified), with obstacle counts 0, 50 and 200. **Recommendation:** run the baseline first and let the owner set the threshold from the numbers. **If the owner defers:** no threshold, so no pass or fail.
+
+**Owner provides:** the baseline run and the threshold choice.
+
+**Evidence gaps.** The `gaps.rs:38` pointer in the ticket's summary was not found at `crates/opts-traffic/src/gaps.rs`.

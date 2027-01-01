@@ -62,3 +62,32 @@ Desk research note: [iss051-100-106 community facts](../../../dev/research/iss05
 - Answered: no community source found lists OMSI's fallback extensions. One German forum reply says `.bmp` first, then other formats; it conflicts with the spec and is unverified (section 3).
 - Still open: Q-R03 (whether `.tga`, `.png` or `.jpg` alternates are tried). The runtime test (fixtures plus log check) is restated in section 3 of the note and is not run.
 - Stale line numbers: `find_texture` is now at `texture_load.rs:85`, not 75-80 (section 7 follow-ups).
+
+## Decision brief (2026-12-31)
+
+### Q1. Is the broad fallback chain OMSI's rule, or a deviation?
+
+The code tries the exact name first, then `dds`, `bmp`, `tga`, `png` and `jpg` in each folder (`crates/opts-bevy/src/model/texture_load.rs:85-99`, list at line 89, verified), then a same-named file anywhere under the install. The spec says only `.bmp` to `.dds` (`docs/src/formats/textures.md:52-55`, as the ticket cites; not opened here).
+
+Options:
+- (a) Keep the broad chain as a documented OPTS deviation, until a game test runs. Benefit: textures load that OMSI might load; no change now. Cost: a miss that OMSI reports can render in OPTS. Risk: hides a missing texture.
+- (b) Narrow `find_texture` to `dds` and `bmp`. Benefit: matches the spec. Cost: a code change, with the sequential build rule; textures that OMSI does load through other names would break. Risk: high without the game test.
+- (c) Run the game test first (Q3), then choose (a) or (b). Benefit: decided by observation. Cost: a game run. Risk: low.
+
+Recommendation: (c), with (a) as the interim. Not (b) before the test.
+
+Owner provides: the choice, and the game test (Q3).
+
+### Q2. Apply the same rule to the two other readers?
+
+Readers: `crates/opts-world-load/src/road_surf_load.rs` and `crates/opts-catalogue/src/extract/refs.rs` (both exist, verified; their lines not opened). Options: (a) align both with the rule Q1 decides; (b) record why they differ. Recommendation: (a) once Q1 is answered.
+
+### Q3. Runtime test: does OMSI try `.tga`, `.png` or `.jpg` before it logs a miss?
+
+Open (ticket Next 1; Done-when line 53). Needs a game run with our own fixtures (never OMSI assets, ADR-0002 §3 and §5, CLAUDE.md §8). Owner provides: the game run, the fixtures made by OPTS, and the log check.
+
+### Q4. Where is the test ID recorded?
+
+Once Q3 is run, the result is written into `textures.md` with its tag (Done-when line 53). Owner provides: nothing beyond Q3.
+
+If the owner defers: the broad chain stays as an OPTS deviation, and Q-R03 stays open.

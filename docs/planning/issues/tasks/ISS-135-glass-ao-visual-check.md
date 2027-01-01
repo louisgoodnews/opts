@@ -49,3 +49,25 @@ The speckle must be gone at the cabin pose, and the interior must still be shade
 [Research note](../../../dev/research/iss135-2026-12-24.md)
 
 The cabin-pose numbers are in ISS-136 and M-0175, but the Story 4.1 boxes are unticked, no after-fix seat value exists, and the owner sign-off conflicts with the 2026-12-13 note in M-0175.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Story 4.1, 4.2 and Research (read). The 2026-12-13 note in M-0175 is cited by the ticket but not opened (unverified).
+
+Open questions: 2.
+
+### Q1. Which sign-off counts: the owner's acceptance of the images on 2026-12-04, or a new look after Story 4.1 is re-run?
+
+- **(a) The 2026-12-04 acceptance counts; close the ticket now.** Benefit: fast. Cost: the Story 4.1 numbers are not recorded, and the ticket's own research says the after-fix seat value does not exist. Risk: a speckle claim without recorded numbers.
+- **(b) Re-run Story 4.1 (AO on and off, cabin pose, same crop), record the numbers, then the owner looks once more.** Benefit: the claim is measured. Cost: one game session; one owner look. Risk: low.
+- **(c) Close as "no speckle, numbers in ISS-136", without Story 4.1.** Benefit: fast. Cost: the ticket's own boxes stay unticked.
+- **Recommendation: (b).** The numbers decide the claim and the M-0175 note of 2026-12-13 asks for a sign-off that the ticket does not have. **If deferred:** the ticket stays `in-progress`; the glass speckle fix is in use either way.
+- **Owner needs to provide:** a game session at `bus_interior` (AO on, AO off) or the screenshots; and the one-time look.
+
+### Q2. Bookkeeping: record the result in M-0122 Notes and the board.
+
+- **Recommendation:** after Q1, one line in M-0122 and BOARD, with the commit hash (BOARD rule). **If deferred:** nothing changes.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1.

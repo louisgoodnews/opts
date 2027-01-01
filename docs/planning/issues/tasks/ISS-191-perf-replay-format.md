@@ -51,3 +51,37 @@ Replay format wanted now. It needs its own decision record and a check against �
 ## Research (2026-12-24)
 
 Desk research note: [replay format check against ADR 0071 and the code](../../../dev/research/iss191-2026-12-24.md). The traffic step has one random draw, and the vehicle step has no bit-equality test; the decision stays with the owner or reviewer.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket, ADR 0071 and the desk note. Nothing is accepted yet: ADR 0071 is proposed, and no feature may claim replay support until it is accepted and checked.
+
+**Evidence (verified by me).** The only random draw in the traffic step is `self.rng.below(total)` at `crates/opts-traffic/src/agent/routing.rs:90`, and the generator is seeded at `crates/opts-traffic/src/agent/world.rs:61`. The pinned hash is `GOLDEN` at `crates/opts-traffic/tests/determinism_baseline.rs:21`, checked at `:92`. The vehicle step has no bit-equality test (desk note, §"What the code does today"; `crates/opts-sim/src/vehicle/step.rs:50` exists, verified).
+
+### Question 1. Accept option C (input log with keyframes)?
+
+- **(A) Input log only.** Benefit: small. Cost: a divergence cannot be located; seeking needs a rerun from step 0. Risk: high for debugging.
+- **(B) Full state snapshot per step.** Benefit: easy to read. Cost: large (about 2.3 GB for ten minutes at 200 agents, ADR estimate, not measured). Risk: tied to the struct layout.
+- **(C) Input log with keyframes** (ADR recommendation). Benefit: localises the first divergent keyframe. Cost: keyframe state must cover more than the six hashed fields. Risk: moderate.
+
+**Recommendation: (C).** **If the owner defers:** no replay feature is possible; nothing else is blocked.
+
+**Owner provides:** acceptance of ADR 0071 by the owner or by a delegated reviewer (ADR 0070, item 6).
+
+### Question 2. Keyframe interval and keyframe content
+
+ADR 0071 proposes K = 64 steps and full-state keyframes. **Recommendation:** K = 64 as a starting point, with full state (not only the hash), so a divergence can be inspected. **Owner provides:** confirmation; the cost can be measured later.
+
+### Question 3. Widen the §6 gate from six fields to the step-relevant state?
+
+The current gate hashes `id`, `lane`, `s`, `speed`, `accel` and `lateral` once at the end of the run. A log that replays to the same six values could still differ elsewhere. **Recommendation: yes, widen it before a replay claim,** which changes ADR 0070 item 5 and so needs the reviewer. **If the owner defers:** the gate stays narrow and replay claims stay forbidden.
+
+### Question 4. Which seed rule is right?
+
+The code draws randomness only for route branches. The doc comment on `TrafficWorld::new` says the seed also fixes lane changes. A text search found no `rng` use in the lane-change code (desk note; the search covered `opts-traffic/src` only). **Recommendation:** correct the doc comment to match the code, unless a lane-change draw is found. **Owner provides:** confirmation.
+
+### Question 5. First scope
+
+Recommended: the traffic step only. The saved-session question (whether a session replay is in scope now) is separate and the owner decides it. **Owner provides:** the scope choice.
+
+**Evidence gaps.** No build, test or replay was run. The lane-graph source path was not traced (desk note).

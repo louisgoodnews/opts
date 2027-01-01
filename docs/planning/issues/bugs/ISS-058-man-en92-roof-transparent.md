@@ -76,3 +76,21 @@ transparency therefore cannot be confirmed or excluded from the text files.
    elsewhere (for example the sort order of the blended dirt overlay on the roof).
 3. Game reproduction (step 1 of Next) is not done in this pass: a build of `opts-game` is needed first, and it does not
    change the decision above.
+
+## Decision brief (2026-12-31)
+
+### Q1. May the repository read the roof material's alpha from the binary `.o3d` file?
+
+- **Options**
+  - A. Allow a read of the diffuse alpha with the existing `o3d_materials` tool. Benefit: decides the cause from data. Cost: it is a binary read of an OMSI file, which the ticket itself rules out. Risk: a clean-room policy exception (ADR-0002, CLAUDE.md §8).
+  - B. Reproduce in the game first: record the camera position and the material from the game, no binary read. Benefit: stays within policy; shows the real symptom. Cost: a game run. Risk: the symptom may be the dirt overlay's sort order, not the roof.
+  - C. Close as intended model transparency. Cost: if it is a defect, a visible bug stays. Risk: medium.
+- **Evidence**
+  - `EN92_1.tga` has no `[matl_alpha]`, no `[alphascale]`, and an empty transmap (ticket lines 44-50, from `model_EN92.cfg`, unverified here).
+  - Loader threshold: `effective_diffuse_alpha` in `crates/opts-bevy/src/material.rs:48` (verified); the blend branch is in the same file (cited at line 79, unverified).
+  - Contradiction in the ticket: the header says "fixed in code (`82079af5`)", while the investigation section says "blocked on an owner decision; no code change". Confirm which is true.
+- **Recommendation: B first, then A only if the game run cannot show the cause.** The policy question should be answered by the owner, not assumed by the agent.
+- **If the owner defers:** the roof stays as it is; the ticket stays blocked.
+- **Owner provides:** (1) the policy decision A or not; (2) a game screenshot with the camera position; (3) confirmation whether `82079af5` changed this roof or only a test.
+
+**Index hand-off:** Q1 (policy decision on binary reads) is the decision; the game check is needed anyway.

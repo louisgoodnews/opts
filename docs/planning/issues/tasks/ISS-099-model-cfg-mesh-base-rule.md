@@ -61,3 +61,29 @@ One `[mesh]` base rule, confirmed for each named family and for the rest of the 
 ## Research (2026-12-24)
 
 [Research note](../../../dev/research/iss099-2026-12-24.md). The code in `mesh_base_dir` implements the verdict rule. The doc comments of `model_mesh_dir` and `mesh_base_dir` do not state it, and Q-R01 stays open until the in-game check.
+
+## Decision brief (2026-12-31)
+
+### Q1. Is the count-based rule enough, or run the in-game check (Q-R01)?
+
+The verdict (line 30) is recorded and the counts are in `docs/dev/research/iss099-mesh-base-2026-11-29.md`: the rule resolves 98.8 % of 352,723 references in 2,401 configs (ticket line 32). The in-game check asks whether OMSI prefers the config folder on a tie, and it stays open (line 34).
+
+Options:
+- (a) Accept the count-based rule as [C] and leave the in-game check open, with the remaining 1.2 % named. Benefit: the rule is settled for the loader. Cost: a tie rule stays unknown. Risk: low, since 16 of 505 folders disagree and ties are rare.
+- (b) Run the in-game mutation (move one `.o3d`, observe). Benefit: settles the tie rule. Cost: a game run; ADR-0002 allows it. Risk: low.
+
+Recommendation: (a) now; (b) only if a tie case appears in practice.
+
+Owner provides: the choice. For (b), a game run.
+
+### Q2. The doc comment of `model_mesh_dir` must state the rule (ticket Next 4).
+
+The research says the doc comments of `model_mesh_dir` and `mesh_base_dir` do not state the rule (ticket research). `crates/opts-mesh-dir/src/lib.rs` holds the code (verified present). Options: (a) update the doc comment to the verdict (benefit: spec and code agree; cost: a code-comment change that needs the sequential build rule, CLAUDE.md §4); (b) leave the comment and note the spec as the source. Recommendation: (a).
+
+Owner provides: a yes to (a).
+
+### Q3. The 1.2 % that resolve under neither base.
+
+Options: (a) record them as dangling for OMSI too (no rule found); (b) look for a third base. Recommendation: (a), with the count, since the counter-examples already use the two bases.
+
+If the owner defers: the spec line 104 stays as it is (it is already correct), and the doc comment is out of date.

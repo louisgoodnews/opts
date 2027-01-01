@@ -29,3 +29,9 @@ Syntax tree and parser for the elements and types in [specification part 1](../.
 - [ ] `A004`, `A006`, `A101` and `A102` have conformance files.
 - [ ] After an error, the next element is read normally.
 - [ ] `opts-anima` passes Clippy, the structure limits and the documentation check; `scripts/local_ci.py --changed --strict` exits 0.
+
+## Decision brief (2026-12-31)
+
+No open question found in the ticket.
+
+Note: it depends on ISS-260, so the crate layer question in the ISS-260 brief applies here too.

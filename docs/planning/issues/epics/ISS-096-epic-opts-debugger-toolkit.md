@@ -77,3 +77,28 @@ Research: `docs/dev/research/opts-debugger-2026-11-26.md` (merged). The stages b
 ## Research (2026-12-24)
 
 [Research note](../../../dev/research/iss096-2026-12-24.md). `opts-debugger` exists with the `frames` and `escapes` tools; the research doc's advice to reuse `opts-cli` conflicts with owner decision 3 (own client), which the code follows. The owner needs to settle that and the trace routing.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 3.**
+
+**Status check.** The crate exists: `crates/opts-debugger/Cargo.toml`. A grep over `crates/*/Cargo.toml` finds no other crate that depends on `opts-debugger`, so the "no game crate depends on it" rule holds (as checked here).
+
+### Q1. Milestone assignment
+
+The ticket says "none yet; to be assigned by the owner". Options: assign to an existing phase (the owner knows which), or leave it as a development tool with no milestone. **Recommendation:** assign it to the phase that owns development tooling, once the owner names it. Nothing in the code depends on the answer. **If the owner defers:** the work continues without a milestone.
+
+### Q2. Reuse `opts-cli` for the client, or an own client?
+
+- **A. Own client inside `opts-debugger`**, as the owner decided on 2026-11-26 (decision 3). Benefit: no dependency on the CLI; the crate stands alone. Cost: the protocol code is duplicated and must be kept in step with the server. Risk: drift between the two clients.
+- **B. Reuse `opts-cli`**, as the research recommends. Benefit: no duplicate. Cost: the owner's decision is reversed. Risk: the CLI's own changes reach the debugger.
+
+**Recommendation: A**, since the owner decided it; the research note's advice should be marked as superseded. The ticket's Research section says the code already follows A.
+
+### Q3. Trace tool routing through `opts-bevy`
+
+Decision 2 of 2026-11-26 already says the trace tool routes through `opts-bevy` for the trace types. The ticket's status still says this "needs settling". **Recommendation: record it as answered.**
+
+**Also for the owner (not a question):** decision 4 says each server change that adds entity, resource or asset dumps needs a review before it merges. Who does that review is not named in the ticket. Owner needs to name the reviewer.
+
+**Owner needs:** Q1 milestone; confirm Q2 (A) and Q3 (answered); name the reviewer for server changes.

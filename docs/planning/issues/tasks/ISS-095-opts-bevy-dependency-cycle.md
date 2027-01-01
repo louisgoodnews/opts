@@ -68,3 +68,23 @@ moved part must not depend on `opts-bevy`.
 ## Research (2026-12-24)
 
 [Research note](../../../dev/research/iss095-2026-12-24.md). The spatial-zones cycle no longer exists: `opts-spatial-zones` reaches Bevy through `opts-bevy-core` (ISS-127), not `opts-bevy`. The note suggests closing ISS-095 as superseded, after a cargo-resolved check.
+
+## Decision brief (2026-12-31)
+
+### Q1. Close ISS-095 as superseded?
+
+The research says the spatial-zones cycle no longer exists: `opts-spatial-zones` reaches Bevy through `opts-bevy-core` (ISS-127), not through `opts-bevy` (`docs/dev/research/iss095-2026-12-24.md`). The crate graph confirms the facade: `docs/src/architecture/crate-graph.md:119` names `opts-bevy-core` as the "Lower Bevy facade (ISS-127, option a)" (verified).
+
+Options:
+- (a) Close as superseded, after a cargo-resolved check of the graph. Benefit: the ticket matches the code. Cost: one check (cargo metadata, no build). Risk: low.
+- (b) Keep it open as the rule record. Benefit: the rule stays visible. Cost: an open ticket with no work. Risk: low.
+
+Recommendation: (a), and move the rule (Q2) into the standards.
+
+Owner provides: the yes to (a). The cargo-resolved check needs to run under the build lock.
+
+### Q2. Put the split rule into the standards.
+
+The rule to apply to every remaining split (ticket lines 58-60) is only in this ticket. Options: (a) add it to the epic method and to `docs/src/contributing/standards.md` (benefit: future splits see it; cost: a rule change, which CLAUDE.md §11 says the owner approves); (b) keep it in the ticket only. Recommendation: (a). Owner provides: the approval, since it changes the rules.
+
+If the owner defers: the rule applies to epics ISS-090 and ISS-092 only, from this ticket.

@@ -67,3 +67,24 @@ the home of this reader.
 ## Review (2026-12-24)
 
 [Review note](../../../dev/research/review-119-2026-12-24.md): needs fixes first (the spec page says "no dependency"; the reader depends on `thiserror`).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: the Finding and Review sections (read); `review-119-2026-12-24.md` verdict "needs fixes first" (read in part: the spec says "no dependency" at its line 61; the reader depends on `thiserror`, per the review, `crates/opts-omsi-xsli/Cargo.toml`, unverified in this pass).
+
+Open questions: 2.
+
+### Q1. Is a `thiserror` dependency acceptable for the XML reader, or should the reader drop it?
+
+- **(a) Keep the dependency; correct the spec's "no dependency" line.** Benefit: no code change; `thiserror` is a small, common crate. Cost: a dependency in an L2 crate (CLAUDE.md §9 asks for layering only, not an empty dependency list). Risk: low.
+- **(b) Drop `thiserror`; write the error type by hand.** Benefit: zero dependencies, which matches the spec's wording. Cost: small code change and tests. Risk: low.
+- **Recommendation: (a)**, because `thiserror` is already used across the workspace (unverified in this pass). **If deferred:** the spec says something untrue; fix it in the same change.
+- **Owner needs to provide:** the choice.
+
+### Q2. Sign off the spec page after Q1.
+
+- **Recommendation:** sign off after the wording fix. **If deferred:** draft stays.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1.

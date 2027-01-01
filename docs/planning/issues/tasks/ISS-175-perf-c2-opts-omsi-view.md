@@ -47,3 +47,25 @@ Full note: [iss163-175 file read and derived store](../../../dev/research/iss163
 - Proposed: no-go for a new crate now. ADR 0066 is not needed until a measurement justifies it (note §8).
 - The audit's file list is partly wrong: `read.rs:32` is not on the map path, and `compose_tile_ground` has no game caller (note, Follow-ups).
 - ADR 0071 is the replay format, not the unsafe exception.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. Nothing is decided. The owner already said "measure first, no crate yet" (2026-12-11).
+
+**Premise check.** The copy removals named in the ticket fit the existing reader and parser crates; no new crate is needed for them (2026-12-23 note §2.2, second-hand). The reader at `crates/opts-omsi-reader/src/read.rs:32` is verified, but its production call path is not confirmed (see ISS-163).
+
+### Question 1. Create `opts-omsi-view`, or improve the existing crates?
+
+- **(A) No new crate; safe copy removals in the existing reader and parser** (recommended). Benefit: no new boundary, no ADR 0066 yet. Cost: the changes land in crates that are not named for it. Risk: low, if measured first.
+- **(B) Create `opts-omsi-view` (L1) with memory mapping.** Benefit: zero-copy reads. Cost: `unsafe`, which ISS-182 allows for this crate (M-0197). Risk: undefined behaviour if the file changes (memmap2 documentation, second-hand), and a SIGBUS on truncation.
+- **(C) Create the crate with only the safe reader.** Benefit: a home for the views. Cost: a crate with no unsafe reason to exist. Risk: an empty boundary.
+
+**Recommendation: (A), and do not use memory mapping.** **If the owner defers:** no change; the copies stay.
+
+**Owner provides:** confirmation that memory mapping is out of scope, and the trace run in ISS-163.
+
+### Question 2. Which ADR applies?
+
+ADR 0066 is named for the crate and is not written; it is needed only for (B) or (C). ADR 0071 is the replay format and is not the unsafe exception (ISS-163). **Recommendation: no ADR until a measurement justifies the crate.** **Owner provides:** nothing now.
+
+**Evidence gaps.** The memmap2 behaviour is second-hand; I did not read the crate documentation.

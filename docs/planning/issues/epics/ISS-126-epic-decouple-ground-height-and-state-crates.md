@@ -178,3 +178,32 @@ not on `integration`) was written for the wrapper design: its wrapper sections a
 - The `opts-game` test suite has no failing test (the settings profile round-trip is fixed).
 - `cargo test --workspace --no-fail-fast` passes on `integration` after the last stage, and no consumer
   path changed.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 4.** The epic's in-force decisions are listed in its decision table; the brief covers the ones that are open.
+
+**Status check (grep, 2026-12-31).** The two edges that stages 5 and 6 remove are still present: `crates/opts-game-settings/Cargo.toml:17` (`opts-gui`) and `crates/opts-session-vehicles/Cargo.toml:19` (`opts-world-stats`). The new crates `opts-theme-core` and `opts-camera-setup` do not exist yet in `crates/`. So stages 4 to 7 are, as the ticket says, open.
+
+### Q1. Entity IDs in data crates (D-ENTITY)
+
+- **A. Keep `u64` bits (`Entity::to_bits`) in data fields.** Benefit: the data crates stay plain, and saved files hold no Bevy type. Cost: a conversion at each boundary. Risk: a bad conversion can point at the wrong entity.
+- **B. Use `Entity` through the `opts-bevy` facade.** Benefit: the type is checked. Cost: the data crate carries a Bevy type. Risk: low, since the facade rule allows it.
+
+**Recommendation: A for any field that is saved, and B for in-memory fields.** The ticket marks this "re-decide at the entity fields (`opts-rail-state`, `opts-session-vehicles`)". **If the owner defers:** the `u64` choice stays.
+
+### Q2. Theme scope (D-THEME, extended scope accepted?)
+
+The ticket says the extended scope is "in force". The new crate `opts-theme-core` would carry `chrono` and an optional `serde`, and `opts-gui` re-exports the items. **Recommendation: proceed as in force**, and check that no `serde` feature leaks to crates that do not need it. **If the owner defers:** `opts-game-settings` keeps its `opts-gui` edge, which the ticket's *Done when* allows only if the owner accepts it in writing.
+
+### Q3. Camera (D-CAMERA a2)
+
+Only `CameraSetup` moves to a new Bevy-free crate. **Recommendation: proceed as in force**; the ticket's own numbers (9 consumer files, 6 edits, against 73 for option a1) support it. **If the owner defers:** `opts-session-vehicles` keeps its `opts-world-stats` edge.
+
+### Q4. The failing `opts-game` test and the flaky `opts-world-load` test
+
+The ticket does not name the failing settings test, and gives no cause for the flaky one (`crates/opts-world-load/src/tile/zones_system_tests.rs:50`). These are not design decisions; they need a run. **Owner needs:** run `cargo test -p opts-game` and record the failing test name; run the zones test ten times to confirm flakiness. Neither run was done here (no build, per the brief).
+
+**Note for the owner.** The ticket refers to "`integration`" as the current state. `CLAUDE.md` section 2 says `integration` is not a merge target and is an ancestor of `master`. Check which branch the close-out run should use.
+
+**Owner needs:** confirm Q1 (A for saved fields, B in memory); confirm Q2 and Q3 as in force; the test run in Q4.

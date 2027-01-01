@@ -82,3 +82,22 @@ Decision: the sample build is under 10 % of the obstacle pass, so **no cache is 
 Memory per lane, derived from the data structure (not measured on a map). A lane of 100 m gives 101 samples (`s` = 0, 1, ..., 100). As `f64` that is 808 bytes. `Vec` grows by doubling from 4, so the buffer built by `arc_samples` has capacity 128: 1,024 bytes on the heap. Stored per lane as a `(LaneId, Vec<f64>)` pair, the entry adds 32 bytes (4-byte id, 24-byte `Vec` header, padding). That is about 1,056 bytes per 100 m lane, or about 10.6 bytes per metre of lane. The three reference maps: **open**, the owner's installation has to run the loader; the agent cannot produce that figure.
 
 Commits: `test(benchmark)` for the bench and this section. No `perf(traffic)` commit, because step 3 does not apply.
+
+## Decision brief (2026-12-31)
+
+Two open questions. Pointer defect in the ticket: it cites `crates/opts-traffic-lanes/.../obstacles.rs:84-133`. The function is `add_phantoms` at `crates/opts-traffic/src/obstacles.rs:84` (verified), and `arc_samples` is in `crates/opts-traffic/src/obstacles/footprint.rs:16`.
+
+### Q1. Waive the acceptance item "cache `arc_samples` per lane", since the measured sample build is under 10 % of the obstacle pass (ticket lines 78-80)?
+- **a. Waive: no cache, close with the measured split (recommended).** Benefit: no memory cost, no code. Cost: the written criterion is not met. Risk: a later need for the cache must be measured again.
+- **b. Build the cache as a separate variant anyway.** Benefit: criterion met. Cost: memory per lane, derived at about 10.6 bytes per metre (ticket line 82; not measured on any map). Risk: memory on large maps.
+- **c. Re-run the bench with the default settings before deciding.** Benefit: stable numbers. Cost: a long run. Risk: none.
+- **Evidence:** ticket lines 47-58 (medians differ by more than 5 % between runs, for example 10k/200 at 25.4 and 17.3 ms), lines 78-80 (share of sample build 4.5 to 7.7 %, below 10 % in every run).
+- **Recommendation:** c, then a. The 10 % threshold holds in every run, so a is supported even with the noise.
+- **If the owner defers:** the ticket stays in backlog; no code changes.
+- **Owner needs:** waive the criterion (a), or order b.
+
+### Q2. Memory per lane on the three reference maps.
+- **a. Owner runs the loader and records the figure.** Benefit: a real number. Cost: owner time. Risk: none.
+- **b. Accept the derived estimate (recommended).** Benefit: nothing to run. Cost: unverified on real maps. Risk: an underestimate if real lanes differ from the 100 m model.
+- **Recommendation:** b. Option a is needed only if Q1 is answered with b.
+- **Owner needs:** the loader run only if Q1 = b.

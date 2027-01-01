@@ -47,3 +47,30 @@ Desk research note: [spawn cost and tile coordinator, 2026-12-23](../../../dev/r
 - Answered: FIFO order must be kept by any key set; `cancel` and `retain` must update it too (§5.3).
 - Answered: `PREFETCH_IN_FLIGHT` is a constant 2, not a core count; `opts-hardware` exposes `logical_cores`, but `opts-world-load` does not depend on it (§5.4-§5.5).
 - Open for the owner: the bench run, and cold and warm timings of the three maps (§5.6).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Priority P0. Evidence: Owner decision, Acceptance and Research (read). The ticket cites `load_job.rs:25` for the constant; in this pass the window is read from `job.parsed.max_in_flight()` in `prefetch_tiles` of the world-load `streaming.rs` (read, about lines 20-31); `load_job.rs` was not opened. The ticket's status says the in-flight limit now follows the core count (`6efed867`, half the logical cores, clamped 2 to 8). Not re-checked in this pass (unverified).
+
+Open questions: 2.
+
+### Q1. Cold and warm times of the three reference maps: who measures them?
+
+The ticket's Acceptance asks for cold and warm times of three maps (BOARD line 320 gives Köln: cold about 4 s, warm 0.2 s). They need the game installation.
+
+- **(a) Owner runs the cold and warm timing on the three maps on the machine with the install.** Benefit: the number is real. Cost: owner time. Risk: low.
+- **(b) Agent runs it if the install is present on the agent machine.** Benefit: no owner time. Cost: the agent's machine may not match the owner's.
+- **Recommendation: (a)**, recorded with the machine's core count, since the in-flight limit now depends on it. **If deferred:** the Acceptance item stays open; the merged change has no before-and-after number for cold loading.
+- **Owner needs to provide:** the three timings (cold, warm) and the core count of the machine.
+
+### Q2. Accept the in-flight limit "half the logical cores, 2 to 8" as the recorded rule?
+
+The Acceptance says "recorded". The status says it is done (`6efed867`).
+
+- **(a) Accept the rule as written and record it in the ticket.** Benefit: closes the item. Cost: none. Risk: the rule is a guess until Q1 measures it.
+- **(b) Hold it until the bench at 100, 1,000 and 5,000 queued tiles is done.** Benefit: measured. Cost: time.
+- **Recommendation: (a) now, checked by (b) in the bench.** **If deferred:** the clamp stays in code, unmeasured.
+- **Owner needs to provide:** nothing beyond Q1.
+
+### Decision order for this ticket
+Q1 (the timings); the bench at 100 to 5,000 tiles needs no owner decision and can run in parallel.

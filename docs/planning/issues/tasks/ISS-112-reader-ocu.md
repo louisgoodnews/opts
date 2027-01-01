@@ -56,3 +56,28 @@ the home of this reader.
 ## Review (2026-12-24)
 
 Review note: [review-112-2026-12-24.md](../../../dev/research/review-112-2026-12-24.md). Verdict: needs fixes first.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: the Done-when list (read) and the Review line (read). The review note `docs/dev/research/review-112-2026-12-24.md` was read in part: its verdict is "needs fixes first", and its first contradiction is the crate-graph node for `opts-omsi-ocu`, which still says "Placeholder: no reader yet" (review-112, "Contradictions to fix", item 1).
+
+Open questions: 2.
+
+### Q1. Must the review fixes land before the owner signs off the spec?
+
+- **(a) Agent applies the fixes first (crate-graph node), then the owner signs off.** Benefit: a clean page. Cost: one agent pass. Risk: none.
+- **(b) Owner signs off now; the crate-graph fix is a separate change.** Benefit: faster. Cost: a known wrong node stays for a while. Risk: low.
+- **Recommendation: (a).** **If deferred:** the spec itself has no contradiction (review-112 says so), so the reader is usable; only the graph is wrong.
+- **Owner needs to provide:** the sign-off.
+
+### Q2. The crate-graph row: is a consumer needed before the checkbox is ticked?
+
+Done-when line 53 is unticked: "shows the consumers of the crate: N/A for now".
+
+- **(a) Tick it as N/A, with the graph's own 0-difference result as evidence.** Benefit: closes the item. Cost: none. Risk: none.
+- **(b) Leave it open until a consumer exists.** Benefit: none. Cost: the ticket never closes by itself.
+- **Recommendation: (a).** **If deferred:** the ticket stays `in-progress` with one open box.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1.

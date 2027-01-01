@@ -96,3 +96,23 @@ runs was not recorded: the script took its timestamp when it queued the lock, no
 ## Clean-room note
 
 Synthetic boxes only. No OMSI asset is read (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+Two open questions.
+
+### Q1. Accept the no-go for the CSR grid?
+The measured speed-up is 1.35 at 0.5 m and 1.34 at 3 m; the rule requires at least 1.5 (ticket lines 38, 61-63).
+- **a. Accept the no-go; keep the HashMap grid (recommended).** Benefit: no change. Cost: none now. Risk: none in this measurement.
+- **b. Change only the hasher to an Fx-style hasher.** Benefit: 1.27 to 1.32 with a small change (ticket lines 57, 60). Cost: a hasher decision. Risk: it is below the 1.5 rule, so it needs a separate decision; the key-collision behaviour of the hasher for real keys is unverified.
+- **c. Re-measure with a lookup-only timing first.** Benefit: removes the dilution from the shared sort and dedup (ticket lines 81-82). Cost: a new measurement. Risk: changing the measure after seeing the result looks like moving the goal posts.
+- **Evidence:** ticket lines 63-65 and 77-86. Source: `crates/opts-collision/src/grid.rs:10-12` (HashMap of cells).
+- **Recommendation:** a. Run c only if the owner wants a second look, and set the rule before measuring.
+- **If the owner defers:** the HashMap grid stays. Nothing breaks.
+- **Owner needs:** accept the no-go, or choose b or c.
+
+### Q2. Is the remove cost of the HashMap grid a concern for tile unloading?
+Not measured (ticket lines 90-91). A CSR must be rebuilt on each change (about 0.7 ms at 10 000 boxes, ticket line 88).
+- **a. Measure the remove cost (recommended before any CSR revisit).** Benefit: complete comparison. Cost: bench time.
+- **b. Skip it.** Risk: a blind spot in the comparison.
+- **Owner needs:** nothing, unless it changes the priority.

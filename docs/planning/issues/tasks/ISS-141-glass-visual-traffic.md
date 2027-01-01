@@ -60,3 +60,34 @@ The glass copies on AI traffic (ISS-138) have no visual check yet. The camera mu
 ## Research (2026-12-24)
 
 Desk note: [../research/iss141-2026-12-24.md](../../../dev/research/iss141-2026-12-24.md). Covers the coordinate frames, the recorded same-traffic pairs, the glass-copy gate and the alpha and sync gap, with four options. The owner's look and the skipped traffic panes stay open.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Priority high. Evidence: Story 1.1, 1.2, the Research section and the measurements in the ticket (read). Code pointers from the ticket (`glass_copy.rs:24-27`, `vehicle_lights/alpha.rs`, `glass/sync.rs:37-72`) were not re-read in this pass (unverified). The research option set is summarized in `docs/dev/research/iss141-2026-12-24.md` (named, not opened).
+
+Open questions: 3.
+
+### Q1. Is the traffic glass check done for now (two passing pairs), or does it need the larger change (option 1)?
+
+The ticket records two same-traffic pairs passing (ZOLL van and white Civic): no brightening or speckle with AO on. The 38 skipped glass parts (light-map and alpha parts) are not explained.
+
+- **(a) Close the traffic check on the two pairs; open a new issue for the 38 skipped parts and for the pre-existing sync gap.** Benefit: the verified result stands; the larger work is separate. Cost: one new ticket. Risk: the skipped parts stay unknown until the new ticket.
+- **(b) Do option 1 now (change the gate in `glass_copy.rs:24-27`, scale the copy in `vehicle_alpha_scale_system`, add tests).** Benefit: covers the skipped parts. Cost: the research says this is not small and causes a night-window regression risk unless both handles get a private copy. Risk: high for this milestone.
+- **(c) Keep the ticket open until more vehicles are paired.** Benefit: more evidence. Cost: time; the paired method works and is slow.
+- **Recommendation: (a).** The ticket's own probe says option 1 would not help the traffic glass it measured (the skipped traffic parts are light-map parts). **If deferred:** the ticket stays open at high priority with the two passes recorded.
+- **Owner needs to provide:** the choice (a), (b) or (c).
+
+### Q2. Look at the van and Civic pair with the owner before closing (Story 1.2 last box, and "Done when").
+
+- **Recommendation:** the owner looks at the two pairs (`m0176/pair/`, `m0176/pair2/` in the ticket) and confirms. **If deferred:** the ticket cannot close.
+- **Owner needs to provide:** the look, and the answer.
+
+### Q3. The coordinate-mapping note (Story 1.1, last box).
+
+The mapping (agent x, y is local to the 300 m tile; world equals tile times 300 plus local) is recorded only in the ticket. The box asks for a note in `docs/dev/`.
+
+- **Recommendation:** agent writes the note in `docs/dev/` next to the traffic tooling; no decision needed. **If deferred:** the mapping lives only in the ticket.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1 first: it decides whether the ticket closes or becomes the larger change.

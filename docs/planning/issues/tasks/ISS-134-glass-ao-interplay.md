@@ -48,3 +48,19 @@ The override must not change behaviour when ambient occlusion is off or the anti
 [Research note](../../../dev/research/iss134-2026-12-24.md)
 
 `ao_for` is unchanged and has tests; the override is independent of the AO setting by crate layering, but no test asserts it, and the `msaa4` byte-identical claim has no test or step.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Research section (read); `crates/opts-ambient-occlusion/src/lib.rs:70` defines `ao_for` (read). `decision-memos-2026-12-27.md` section C: "no decision needed; add two tests" (read).
+
+Open questions: 1.
+
+### Q1. Add the two interplay tests (override with AO off; no change with `msaa4`)?
+
+- **(a) Yes: add both tests.** Benefit: the two claims in the ticket are checked, not assumed. Cost: two tests. Risk: none.
+- **(b) Accept the desk note and skip the tests.** Benefit: none. Cost: the "byte-identical with MSAA" claim stays unverified.
+- **Recommendation: (a).** The `msaa4` claim is the only one the research says has no test or step. **If deferred:** the claim stays unverified; the visual result is unchanged.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1.
