@@ -61,3 +61,7 @@ Prepared by a desk-research agent from the ticket and linked notes. The decision
 The ticket says in the milestone that creates the crate or module. **Recommendation:** that rule stands. **Owner provides:** nothing.
 
 **Evidence gaps.** The content of `opts-traffic-lanes` was not reviewed file by file.
+
+## Agent brief
+
+Proposal (not a decision): [owner briefs for OPTS-181 and OPTS-184](../../../dev/research/opts-181-184-owner-briefs-2027-01-01.md).
