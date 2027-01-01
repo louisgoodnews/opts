@@ -89,3 +89,28 @@ The collision module was already moved out to `opts-collision` (per `docs/dev/cr
 [Research note](../../../dev/research/iss066-2026-12-24.md).
 
 Stages 1 to 3 are on master, and the `script` module has no code dependency on `vehicle`, so it can move before the vehicle split.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 2.**
+
+### Q1. Which split comes first: the shared vehicle types, or the script module (stages 4 and 5)?
+
+- **A. Move `script` first.** The research note (2026-12-24) says `script` has no code dependency on `vehicle`, so it can move without the vehicle types. Benefit: a stage can merge now. Cost: `script` may still reach vehicle types through another path. Risk: low if the grep confirms it.
+- **B. Move the shared vehicle types first** into their own crate. Benefit: stage 5 becomes a plain move. Cost: a type crate with a new owner, which the ticket itself flags as the dependency question. Risk: a wider change.
+- **C. Split `vehicle` first, then `script`.** Benefit: the aids and charge move early. Cost: the ticket says `script` depends on vehicle types, so this needs the types to move too.
+
+**Recommendation: A**, after a grep of `crate::` and `super::` in `script` confirms no vehicle reference. If the grep fails, B.
+
+**Evidence.** The research note `docs/dev/research/iss066-2026-12-24.md` was not re-read here (unverified). The ticket says the branch `agent/sim-split` already moves `passengers` into `opts-sim-passengers`; that crate exists in this worktree (`crates/opts-sim-passengers`), which confirms the first step landed.
+
+### Q2. Owner of the driver aids and the electric charge after the split
+
+`vehicle/aids.rs` and `vehicle/fuel/charge.rs` are already separate files (ticket).
+
+- **A. Keep them in the vehicle crate.** Benefit: no move. Cost: the vehicle crate stays large. Risk: the budget problem returns.
+- **B. Move them to their own crate** (a name such as `opts-sim-aids`, the owner chooses). Benefit: each feature grows in its own crate, as ISS-064 intends. Cost: one more crate and budget entry. Risk: the aids read vehicle state, so a shared type crate may be needed first.
+
+**Recommendation: B**, after Q1. If the owner defers, the new ABS/ASR and charge features have to fit into `vehicle`, which is already at budget.
+
+**Owner needs:** Q1 choice (A, B or C); Q2 choice and a crate name.

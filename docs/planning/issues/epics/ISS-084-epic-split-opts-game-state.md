@@ -99,3 +99,33 @@ Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-2
 ## Research (2026-12-24)
 
 Note: [iss084-2026-12-24.md](../../../dev/research/iss084-2026-12-24.md). The split has already landed (eight commits on 2026-11-26), and the budget it targets was dropped on 2026-11-27.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 3.** Two are answered by owner decisions already in the ticket; the brief lists them so they can be closed.
+
+### Q1. The Bevy exemption for the three new crates (decision 1)
+
+**Answered** by the owner's "Bevy routing" decision of 2026-11-26 in this ticket: the new crates import Bevy through `opts-bevy`, and no exemption is needed. **Recommendation: record it as answered.** Nothing is waiting on this any more.
+
+### Q2. Is the budget 504 replaced by the measured total (292), and is that the way to meet it?
+
+The ticket's research says the budget was dropped on 2026-11-27, and the owner's note says the split continues until each remaining crate has one concern. So 292 is no longer the end point.
+
+- **A. Set the budget to the measured total after the split, and stop at a single-concern crate.** Benefit: a gate that holds. Cost: the crate still has mixed concerns (`alerts`, `app_state`, `viewpoint_keys`, `body`, `rail`, `lib`). Risk: low.
+- **B. Keep splitting until each crate has one concern.** Benefit: the owner's stated aim. Cost: more crates and more churn. Risk: more consumer path changes.
+
+**Recommendation: A now, and B as a separate, owner-approved follow-up** (the split count is the owner's choice, not a gate).
+
+### Q3. Names of the settings crate and whether `look` moves with it
+
+- **A. Keep `opts-game-settings` as proposed, and move `look` with it.** Reason: `settings` reads `look` in two places (ticket), so they belong together.
+- **B. Keep `look` in `opts-game-state`.** Cost: a dependency back from settings to state.
+
+**Recommendation: A.** The ticket's evidence already names the dependency. The crate `opts-game-settings` exists (`crates/opts-game-settings/Cargo.toml:17` shows its `opts-gui` edge, which ISS-126 tracks).
+
+**Status.** The ticket is "in progress" because the owner has not closed it. The `bevy` declaration in the remaining crate is ISS-127's question, not this one.
+
+**If the owner defers:** `opts-game-state` stays above its budget; the gate stays red for this crate only if the budget is not reset to the measured value.
+
+**Owner needs:** confirm Q1 as answered; a yes to A for Q2 and Q3; a closing decision for the epic.

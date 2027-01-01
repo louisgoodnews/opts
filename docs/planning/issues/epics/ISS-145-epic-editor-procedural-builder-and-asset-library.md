@@ -63,3 +63,46 @@ Desk research note: [iss145-procedural-builder-2026-12-23](../../../dev/research
 - Regeneration (Q4): UUID v7 for new splines (decision 0063) is time-ordered, so a rerun would mint new IDs. Proposed: stable keyed IDs for generated elements plus an override layer. Houdini's docs were not retrieved (section 5).
 - Assets (Q5): Poly Haven, ambientCG and Kenney state CC0 on their pages (snippets); OSM data is ODbL. Whether OSM-derived roads are an adapted database is a legal question for the owner (section 6).
 - Still open for the owner: the native spline segment layout, the mesh format, terrain height, and the ID rule for generated splines. Proposed generator order: vegetation, houses, streets, walkways, rails (section 7).
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 5.** The work is blocked until the editor exists (M-0051), so these answers are needed before a generator spec, not before code.
+
+### Q1. Native spline and mesh formats (what the builder writes)
+
+The research says only objects and the project manifest exist in `opts-model`; splines, terrain and rules are not yet in the native model. Vegetation fits `NativeObject` now; streets and rails need a spline record first.
+
+- **A. Vegetation first, on the existing object record.** Benefit: a generator can run with no new format. Cost: streets and rails wait. Risk: low.
+- **B. Define the spline record first.** Benefit: every generator fits. Cost: a format decision before any generator. Risk: a format that is hard to change.
+
+**Recommendation: A**, as the research's generator order already has vegetation first.
+
+### Q2. ID rule for generated splines
+
+UUID v7 (decision 0063) is time-ordered, so a rerun mints new IDs. The research proposes stable keyed IDs for generated elements plus an override layer.
+
+- **A. UUID v7 for every element.** Benefit: one rule, already in use. Cost: every rerun changes the IDs of generated content. Risk: overrides are lost.
+- **B. Stable keyed IDs for generated elements, with an override layer** (research's proposal). Benefit: reruns keep IDs, so overrides survive. Cost: one more rule. Risk: a key collision.
+
+**Recommendation: B.**
+
+### Q3. Terrain height and the mesh format
+
+Both are open in the research (section 7). **Recommendation:** decide after Q1, and keep terrain out of the first generator (vegetation does not need it, as far as the research reads; unverified).
+
+### Q4. OSM-derived roads: licence
+
+OSM data is ODbL, which has share-alike and attribution conditions. Whether roads derived from it are an "adapted database" is a legal question the research cannot settle (section 6). The project rule (CLAUDE.md section 8) forbids copying OMSI assets, not OSM; so this is a licence question only.
+
+- **A. Do not use OSM data.** Benefit: no legal question. Cost: roads are drawn by hand. Risk: low.
+- **B. Use OSM data with attribution and share-alike** after a legal read. Benefit: real road shapes. Cost: a legal read and a share-alike obligation on the output. Risk: the output may need to be published under ODbL.
+
+**Recommendation: A** until a legal read says B is safe.
+
+### Q5. Asset licence for the library
+
+The research says Poly Haven, ambientCG and Kenney state CC0 on their pages (snippets, not verified here). **Recommendation:** use only CC0 sources, and record the source and licence per asset in the library format (acceptance criterion 3).
+
+**If the owner defers:** no generator spec is written (acceptance criterion 1), and the editor work stays blocked.
+
+**Owner needs:** Q1 (A), Q2 (B), Q3 (after Q1), Q4 (a legal read if B is wanted), Q5 (CC0 only).

@@ -90,3 +90,37 @@ merged), before the pending feature branches (ISS-042 to ISS-054), which add sev
 [Research note](../../../dev/research/iss064-2026-12-24.md).
 
 Stages 1 and 2 are done (stage 2 as a facade under ISS-084) and the stage 3 modules are still in `opts-game`; the 80,000 target looks met on grep counts, but its gate was removed.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 3.** Two of the three were already answered by owner decisions recorded in ISS-084; the brief says so.
+
+### Q1. Name and boundary of the shared-types crate (stage 2)
+
+- **A. Treat the landed split as stage 2.** ISS-084 already created `opts-game-state` and its sub-crates (`opts-in-game-types`, `opts-rail-state`, `opts-game-settings`, `opts-session-vehicles`, `opts-ground-height`). Benefit: no new crate, the decision is recorded as answered. Cost: the budget may need re-measuring. Risk: stage 3 modules may still reach into the wrong crate.
+- **B. Create one more shared crate** with the name `opts-game-state` proposed here. Benefit: matches the original plan. Cost: a second crate doing what the first did. Risk: duplication.
+- **C. Keep the question open.** Benefit: none. Cost: stage 3 stays blocked.
+
+**Evidence.** `Cargo.toml:252` declares `opts-game-state`. The ISS-084 research (2026-12-24) says the planned split landed in eight commits on 2026-11-26. The research note for this epic (`docs/dev/research/iss064-2026-12-24.md`) was not re-read here (unverified).
+
+**Recommendation: A.** The boundary rule in the ticket (types and pure helpers only, no systems) is already how ISS-084 was cut.
+
+### Q2. May the shared crate depend on Bevy? (the ISS-063 rule)
+
+- **A. Yes, through the `opts-bevy` facade only.** This is what the owner decided for ISS-084 on 2026-11-26 ("Bevy routing") and for ISS-126 (facade rule, binding). Benefit: one rule for every crate. Cost: none new. Risk: none new.
+- **B. Yes, direct `bevy` dependency.** Cost: adds to the rule-4 list, which the owner has said must not grow (ISS-127 decision 1).
+
+**Recommendation: A.** The answer is already in force; the ticket should cite it instead of asking again.
+
+### Q3. The 80,000-line target: keep a gate or close it as met?
+
+The ticket's research note says the target "looks met on grep counts, but its gate was removed". The budget file was not found in this worktree, so the measured total is unverified.
+
+- **A. Close as met, with the measured number.** Benefit: clean. Cost: no gate against growth. Risk: growth again.
+- **B. Restore a gate at the measured size** (never raised, as the owner's rule says). Benefit: growth is caught. Cost: a budget entry to maintain.
+
+**Recommendation: B**, at the measured size.
+
+**If the owner defers:** stage 3 feature modules stay in `opts-game`, and the epic stays `in-progress`.
+
+**Owner needs:** confirm Q1 (A) and Q2 (A) in writing; the current `opts-game` code-line count from the audit (`scripts/structure_audit.py json`); a yes/no on B.
