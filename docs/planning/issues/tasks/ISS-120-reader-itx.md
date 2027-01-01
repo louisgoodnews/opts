@@ -57,3 +57,26 @@ the home of this reader.
 ## Review (2026-12-24)
 
 [Review note](../../../dev/research/review-120-2026-12-24.md): needs fixes first (the spec page has a wrong `BadPath` rule for an empty destination, a wrong "cut mid-entry" claim, and a file count that reads as 11).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Review section (read). `docs/dev/research/review-120-2026-12-24.md` read in part: verdict "needs fixes first", three contradictions on the spec page (line 63 empty destination, line 62 "cut off mid-entry", line 6 file count that reads as 11).
+
+Open questions: 2.
+
+### Q1. Apply the three spec corrections before the owner signs off?
+
+- **(a) Agent applies the three corrections to the spec (the reader is not changed), then owner signs off.** Benefit: the spec matches the code the review checked. Cost: one pass. Risk: none.
+- **(b) Owner signs off now and the corrections follow.** Benefit: faster. Cost: a known-wrong rule in a "final" page. Risk: medium, since the `BadPath` rule is a behaviour claim.
+- **Recommendation: (a).** **If deferred:** the spec stays wrong on an error rule (empty destination) until then.
+- **Owner needs to provide:** nothing for (a); the sign-off afterwards.
+
+### Q2. Crate-graph `placeholder` note for `opts-omsi-itx`.
+
+The ticket says `crate_graph.py --check` reports 0 differences; the Done-when item about consumers is ticked. Nothing is open here beyond Q1.
+
+- **Recommendation:** no decision needed. **If deferred:** nothing changes.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1.

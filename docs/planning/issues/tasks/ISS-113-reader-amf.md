@@ -58,3 +58,25 @@ the home of this reader.
 
 - Review note: [review-113-2026-12-24.md](../../../dev/research/review-113-2026-12-24.md)
 - Verdict: needs fixes first (the feedback rule in `[feedback]` is stricter than the spec says; see the note).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Done-when and Review (read). `docs/dev/research/review-113-2026-12-24.md` read in part: "Feedback is 'free text' in the spec, but the reader rejects some of it", at `lib.rs:71` per the review (unverified: code not opened in this pass); verdict "needs fixes first".
+
+Open questions: 2.
+
+### Q1. Which rule wins for the `[feedback]` block: the spec's "free text" or the reader's stricter check?
+
+- **(a) Change the reader to accept the spec's free text.** Benefit: the spec is the contract. Cost: reader change and tests. Risk: the looser rule may hide malformed files.
+- **(b) Change the spec to state the reader's stricter rule, after a check that the 43 installed files all pass it.** Benefit: the spec matches what is tested; no code change. Cost: a narrower spec. Risk: low if the 43-file check is real (ticket says 43 of 43 parse).
+- **Recommendation: (b)**, provided the 43-file result still holds with the stricter rule (the ticket says all 43 parse; the agent should confirm the rule is the one they ran). **If deferred:** the review verdict stays "needs fixes first"; reader and spec disagree, which the spec does not flag.
+- **Owner needs to provide:** the choice (a) or (b).
+
+### Q2. Sign off the spec page after the fix.
+
+- **(a) Owner signs off once Q1 is done.** Benefit: the page is final. Risk: low.
+- **Recommendation: (a).** **If deferred:** the draft stays.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1.

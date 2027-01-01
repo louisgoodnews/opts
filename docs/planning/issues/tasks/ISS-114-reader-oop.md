@@ -58,3 +58,24 @@ the home of this reader.
 
 - Review note: [review-114-2026-12-24.md](../../../dev/research/review-114-2026-12-24.md)
 - Verdict: needs fixes first (the spec says bare keywords are read as flags; the reader keeps them as empty values; see the note).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Done-when and Review (read). `docs/dev/research/review-114-2026-12-24.md` read in part: "Bare keywords are not read as flags. Spec line 148 says bare keywords 'are read as boolean...'" and the reader keeps them as empty values (review-114, item 1). Verdict: "needs fixes first". Code not opened in this pass (unverified).
+
+Open questions: 2.
+
+### Q1. Bare keywords: should the reader turn them into boolean flags, or should the spec say they are empty values?
+
+- **(a) Change the reader: a bare keyword becomes `true`.** Benefit: matches the spec's wording. Cost: reader change and tests; a type change in the typed output. Risk: if the game treats bare keywords differently, the reader now invents a meaning.
+- **(b) Change the spec to say bare keywords are kept as empty values, and list the meaning as ❓.** Benefit: no code change; no invented meaning. Cost: a weaker spec. Risk: low.
+- **Recommendation: (b)** until a consumer needs the flag. The spec should not state a meaning the game has not been shown to use (CLAUDE.md §8 asks for docs first). **If deferred:** reader and spec disagree; the verdict stays "needs fixes first".
+- **Owner needs to provide:** the choice. If (a) is chosen, confirm that the game reads bare keywords as flags (a game run or a file check on the install, done by the owner).
+
+### Q2. Sign off the spec page after Q1.
+
+- **Recommendation:** sign off once Q1 is applied. **If deferred:** the draft stays.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1.

@@ -46,3 +46,28 @@ R4 approved: halve the mirror refresh from ladder level 1 or 2 (option 1, Q1).
 ## Mirrors on other vehicles (2026-12-26)
 
 Answered from the code ([decision record](../../../dev/decisions/2026-12-26-open-decisions.md), section 4): from level 1 the player's mirrors refresh every 4th frame and the mirrors on other vehicles every 8th (`mirror_every` 4 times `AMBIENT_EVERY_FACTOR` 2, `crates/opts-bevy/src/mirrors/ambient/mod.rs:45`, `:129-132`). The behaviour is kept.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Priority P0. Evidence: Owner decision, Acceptance, Research and "Mirrors on other vehicles" (read). Code read in this pass: `crates/opts-bevy/src/mirrors/ambient/mod.rs:45` (`AMBIENT_EVERY_FACTOR = 2`) and the `every = mirror_every * AMBIENT_EVERY_FACTOR` line near `:129-132` (read). The 4 ms figure for rate 4 is from the desk note `docs/dev/research/iss158-2026-12-24.md` (named, not opened; unverified).
+
+Open questions: 2.
+
+### Q1. The target of "two mirrors below 5 ms of frame CPU" is not met on the existing data (about 4 ms saved at rate 4, from the desk note). What is the target now?
+
+- **(a) Measure option 1 (`render.stats`, five repetitions, same map and pose) and set the target to the measured value.** Benefit: a real target. Cost: owner machine time. Risk: low.
+- **(b) Keep the 5 ms estimate and accept it as a hope.** Benefit: none. Cost: a target that the data already says is not met.
+- **Recommendation: (a).** **If deferred:** the change is merged (per the ticket's status), and its value is an estimate.
+- **Owner needs to provide:** the Spandau measurement (five runs, same map, same pose).
+
+### Q2. Change the default ladder after measurement?
+
+Acceptance says: no change to the default ladder without the owner's approval (Q1). The owner approved option 1 (R4, 2026-12-11), but the default change itself needs a second approval.
+
+- **(a) The owner decides after the measurement.** Benefit: the decision has numbers. Cost: a later step.
+- **(b) Keep the ladder as it is and use option 1 only at level 1 or 2 for the player's own mirror.** Benefit: smaller change. Cost: less saving.
+- **Recommendation: (a)**, after Q1. **If deferred:** the change stays in its current form; the mirrors on other vehicles keep their behaviour (answered 2026-12-26).
+- **Owner needs to provide:** the approval.
+
+### Decision order for this ticket
+Q1, then Q2.

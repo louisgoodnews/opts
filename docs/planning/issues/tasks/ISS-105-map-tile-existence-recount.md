@@ -66,3 +66,30 @@ Done-when:
 - [ ] A new report closes Q-R05: not done as a new file; the answer is in the report 01 section and the Q-R05 row points there.
 - [ ] A reviewer re-runs the documented command: the command is committed (`scripts/install_counts.py`); a second run is still to be done by a reviewer.
 - [x] The 18,307 and 18,309 difference is recorded (see ISS-107).
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04) from this ticket, ISS-107 and ISS-108. Nothing here is decided; the owner takes the decisions. Figures are the 2026-11-29 re-count, as recorded in the Resolution above. Evidence pointers were read in this pass unless marked "unverified".
+
+Open questions: 2.
+
+### Q1. Does OMSI require any of the 2,064 listed tiles that are missing from their map folders?
+
+- **(a) Keep the question open in `global-cfg.md` Q-G04 and test it in the game.** Benefit: the spec keeps the real unknown. Cost: a game run per map, and the tile list must be checked route by route. Risk: low; the spec already says "❓".
+- **(b) Close Q-G04 as "presence figure only; requirement not determined", and move the requirement to a separate item.** Benefit: the page states only what was measured. Cost: one spec edit. Risk: a reader may take "present" as "required".
+- **(c) Drop Q-G04.** Benefit: less clutter. Cost: loses a known gap. Risk: high; a missing tile could be a real crash or visual gap that nobody looks for.
+
+- **Evidence:** `docs/src/formats/map/global-cfg.md:202` (Q-G04 row, read) states 14,459 of 16,523 present, 2,064 missing, and that no timetable, list, situation or Chrono file of the map names a missing tile. Ticket Resolution, "Requirement" bullet. Whether a route requires a tile: ❓ (as the spec itself says).
+- **Recommendation: (b).** The measured figure is sound; the requirement question is not answerable from files, and the spec should say so plainly. **If the owner defers:** Q-G04 stays as it is now, which is already marked ❓; nothing breaks.
+- **Owner needs to provide:** one in-game route check on a map with missing tiles (or a decision that the requirement question is not worth the game time).
+
+### Q2. Who closes the remaining two checkboxes: a new report for Q-R05, and a second independent run of the committed command?
+
+- **(a) Agent writes a short report closing Q-R05 and a reviewer re-runs `scripts/install_counts.py`.** Benefit: the ticket's Done-when is met. Cost: a reviewer run on an install.
+- **(b) Accept the report 01 section as the closure of Q-R05 and drop the "new report" requirement.** Benefit: no new file. Cost: the Done-when text is changed.
+- **Evidence:** ticket, Done-when lines 66-67 (unchecked); `scripts/install_counts.py` named in the Resolution.
+- **Recommendation: (a) for the re-run, (b) for the report.** A new file adds little once report 01 holds the section. **If deferred:** the ticket stays `in-progress`; no effect on any figure.
+- **Owner needs to provide:** a second run on the owner's install (the command is documented; the result should match 14,459 / 16,523).
+
+### Decision order for this ticket
+Q1 first, because it decides whether the spec's "required tiles" question belongs in the game test plan.

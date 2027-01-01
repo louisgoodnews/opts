@@ -39,3 +39,24 @@ R5 approved: go ahead with static merging, behind a user setting (Q4).
 - Instancing bench on an idle machine, five repetitions, three scenes.
 - Setting and default as decided in Q4 (ISS-183).
 - Culling granularity and memory risks recorded in the setting's docs.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Priority P1. Evidence: Acceptance and Summary (read). `docs/src/architecture/instancing-research.md:16` (read): layer (c) static merging gives about 16 to 18 % less process CPU per frame in two of three scenes, with culling and memory risks. The setting `graphics.static_merging` exists (`crates/opts-world-load/src/job/options.rs:12-15`, read). Memo section B (read): "Standard erst nach Bench", no threshold in the ticket.
+
+Open questions: 2.
+
+### Q1. Default value of `graphics.static_merging`: off or on, after the bench?
+
+- **(a) Default off until the bench on three scenes shows the gain, five repetitions on an idle machine.** Benefit: no risk for players on the default path. Cost: players must opt in. Risk: low.
+- **(b) Default on now.** Benefit: gain for everyone. Cost: culling granularity and memory risk (recorded by the research) reach all players. Risk: medium.
+- **Recommendation: (a).** **If deferred:** the setting exists and stays off by default (the current state, as far as the ticket says).
+- **Owner needs to provide:** the choice after the bench.
+
+### Q2. Run the instancing bench on an idle machine (five repetitions, three scenes).
+
+- **Recommendation:** owner runs it, or the agent runs it on a machine the owner names as idle; the bench plan is the first step in the memo. **If deferred:** no number for the 16 to 18 % claim on this build.
+- **Owner needs to provide:** an idle machine and the run.
+
+### Decision order for this ticket
+Q2 (the bench) first, then Q1.

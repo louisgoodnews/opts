@@ -64,3 +64,29 @@ Hook skip on `bd5ffc6e` (decided 2026-12-26): the reason was not recorded, and t
 Spec fixes 1 to 3 of the review applied on 2026-12-25. Item 4 (no reason logged for `--no-verify` on `bd5ffc6e`) was left to the owner.
 
 Item 4 decided on 2026-12-26 ([decision record](../../../dev/decisions/2026-12-26-open-decisions.md), section 2): no history rewrite. The skipped gates are covered by the full local gate on `ee0f9a45` (contains `bd5ffc6e`, crate unchanged since): 20 modules passed, 0 failed, 0 skipped, with this crate's 22 tests. The commit body says only "skipped on purpose"; no recorded reason was found, so it is still needed from the owner.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Review section (read), and `docs/dev/decisions/2026-12-26-open-decisions.md` section 2 (read in this pass): the decision there is (a), log the reason and record the skipped gates; the reason itself is still missing.
+
+Open questions: 2.
+
+### Q1. Why was the hook skipped for commit `bd5ffc6e` (and `fc32c573`, the spec commit)? Needed for the log.
+
+This is the only fact the decision record says is missing. Only the committer knows it.
+
+- **(a) Owner adds one line with the reason to ISS-116 (and the commit body is left as it is).** Benefit: the rule's "reason in the commit body or work item" is met through the item. Cost: one line. Risk: none.
+- **(b) Rewrite the commit message.** Benefit: reason in the body. Cost: history rewrite on `master`. Risk: high; not recommended by the decision record.
+- **(c) Revert or redo the commit.** Cost: high; the full gate on `ee0f9a45` already passes (20 modules, 0 failed, 0 skipped, per the decision record).
+- **Recommendation: (a).** **If deferred:** the breach stays recorded (as the decision record says); the code is already covered by the passing gate.
+- **Owner needs to provide:** the reason, in one line.
+
+### Q2. Sign off the spec page, and accept the partial coverage (1,314 of 1,318 parse).
+
+- **(a) Accept; list the 4 failing files with their reasons, as the ticket already does.** Benefit: done. Cost: none. Risk: low.
+- **(b) Fix the 2 `Malformed` cases in the reader.** Benefit: more coverage. Cost: format work on files that are likely damaged or unusual (unverified). Risk: medium.
+- **Recommendation: (a)**, and park (b) as a new ticket if a consumer needs them. **If deferred:** the draft stays.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1: one line, and it closes the process point.

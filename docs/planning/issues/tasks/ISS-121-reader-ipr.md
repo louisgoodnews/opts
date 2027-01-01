@@ -58,3 +58,19 @@ the home of this reader.
 ## Review (2026-12-24)
 
 [Review note](../../../dev/research/review-121-2026-12-24.md): ready for the human review.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Done-when and Review (read). `review-121-2026-12-24.md` named, not opened (unverified); the ticket says "ready for the human review".
+
+Open questions: 1.
+
+### Q1. Sign off the `.ipr` spec page.
+
+- **(a) Owner signs off.** Benefit: page final. Cost: reading. Risk: low; the review found no blocking point.
+- **Recommendation: (a).** Two of the ten installed files are empty (Done-when line 52); accept that as a recorded fact.
+- **If deferred:** draft stays; reader stays on `master`.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1.
