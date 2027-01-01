@@ -64,3 +64,30 @@ Acceptance A8 is open. The problems-list check is open.
 - Run and Stop (feature 6): after ISS-224.
 - Keyboard layout mapping and pointer selection: view work.
 - Acceptance A8 and the problems-list check: after the view and actions exist.
+
+## Decision brief (2026-12-31)
+
+Three open questions.
+
+### Q1. Keep the current view on `bevy_text::EditableText` (Option A), or switch?
+- **A. Keep Option A (recommended).** Benefit: the verdict is already written. Cost: undo is not built into the widget, so the L2 buffer has to supply it (already done in `54ba48d4`). Risk: keyboard layout and pointer selection are not tested until the view exists.
+- **C. Switch to a custom text view.** Benefit: full control of caret, scroll and undo. Cost: new rendering work before the eight features can start. Risk: delays milestone M-0202.
+- **Evidence:** `docs/planning/issues/tasks/ISS-225-editor-spike-500-line-multi-line-buffer-on-bevy-editabletext-written-v.md:25` (verdict: keep Option A; undo fails in the widget); ticket lines 63-65; `docs/dev/research/iss226-editor-mvp-handback.md` (L2 buffer built, view open).
+- **If the owner defers:** view work continues on Option A; nothing is blocked.
+- **Owner needs:** confirm the ISS-225 verdict. No data needed.
+
+### Q2. Should feature 6 (Run and Stop with output panel) wait for ISS-224, or ship without it?
+- **a. Wait (status quo).** Benefit: the MVP is complete as written. Cost: the MVP waits for ISS-224, which is in backlog. Risk: M-0202 stalls behind ISS-223 and ISS-224.
+- **b. Ship the MVP without feature 6 and add Run later (recommended).** Benefit: the editor becomes usable sooner. Cost: the MVP is incomplete. Risk: acceptance A8 may need feature 6; this is unverified because the strategy's section 5 acceptance text was not checked in full.
+- **c. Show a disabled Run button with a message.** Benefit: the gap is visible. Cost: throwaway UI.
+- **Evidence:** ticket lines 55, 64 and 66; `docs/dev/research/opts-scripting/219-strategy.md:129-141` (T5 before T7).
+- **Recommendation:** b, if A8 does not depend on feature 6 (check first). Otherwise a.
+- **If the owner defers:** the ticket stays in-progress and Run stays blocked on ISS-224.
+- **Owner needs:** choose a, b or c. If b, confirm whether acceptance A8 needs feature 6.
+
+### Q3. Who runs the desktop checklist from ISS-225?
+Headless tests cannot show caret, pointer or scroll behaviour. The ISS-225 verdict lists a desktop checklist as open (ISS-225 line 25).
+- **a. Owner runs the checklist once, after the view exists (recommended).** Benefit: a real verdict. Cost: owner time. Risk: the checklist finds problems late.
+- **b. Rely on headless tests only.** Benefit: no owner time. Cost: the UI is unverified. Risk: high.
+- **Recommendation:** a, combined with the feature 3 check.
+- **Owner needs:** a desktop session of unknown length (unverified; the checklist content was not read).

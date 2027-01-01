@@ -27,3 +27,12 @@ To be split into slices before it starts.
 
 - [ ] Every rule with a code, except ownership, has a conformance file.
 - [ ] `opts-anima` passes Clippy, the structure limits and the documentation check; `scripts/local_ci.py --changed --strict` exits 0.
+
+## Decision brief (2026-12-31)
+
+One open question: how is the type checker split into slices before it starts (the ticket says so at line 24)?
+
+- **a. Three slices: names and types; units, traits and implementations; results and errors (recommended).** Benefit: smaller reviews and earlier tests. Cost: more tickets. Risk: slices depend on each other.
+- **b. One slice.** Benefit: one ticket. Cost: large. Risk: the 150-line file limit in `CLAUDE.md` section 9 forces a split anyway.
+- **Scope note:** ownership (codes A190 to A198) is excluded. The ownership check was answered by the project lead (`docs/src/adr/0061-anima-language.md`, "Answered by the project lead", Ownership check), so it is not an open question.
+- **Owner needs:** approve the slicing or delegate it. No other decision.

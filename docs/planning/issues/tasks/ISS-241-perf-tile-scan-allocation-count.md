@@ -38,3 +38,21 @@ The ISS-169 research spike answered that an offset sidecar cannot skip records: 
 ## Clean-room note
 
 Only a tile of the owner's installation is parsed, in a bench or test, and its values are not copied into the repository (ADR-0002, CLAUDE.md section 8).
+
+## Decision brief (2026-12-31)
+
+Two open questions.
+
+### Q1. Should the scanner allocation measurement run at all?
+The sidecar it would justify is already a no-go as specified (ticket line 30; `docs/dev/research/iss163-175-file-read-and-derived-store-2026-12-23.md:30`). The expected result of the measurement is also a no-go (ticket line 36).
+- **a. Run it on one tile of the owner's installation.** Benefit: closes the question with data. Cost: owner machine, a loaded tile, an idle machine. Risk: values must not be copied into the repository (`CLAUDE.md` section 8).
+- **b. Close it as not needed, since no sidecar is planned (recommended).** Benefit: no work. Cost: the scanner's allocation count stays unknown. Risk: a later sidecar idea starts without data.
+- **c. Run it on a synthetic tile.** Benefit: the agent can run it. Cost: it does not answer the question about real tiles.
+- **Evidence:** `crates/opts-omsi-map/src/formats/map/tile/scan.rs:70` (`scan_tile_blocks`, verified).
+- **Recommendation:** b. Take a only if someone proposes a sidecar that needs the number.
+- **Defer:** nothing changes; the note stays.
+- **Owner needs:** choose a, b or c.
+
+### Q2. Does the owner confirm that a local bench may parse one tile of their installation (ADR-0002)?
+- Needed only if Q1 = a. The ticket says this is allowed if values are not copied (line 40). Owner needs: a yes, and the choice of tile.
+- **Note:** the blocker ISS-240 is effectively resolved by decision 0075 (see the ISS-240 brief).

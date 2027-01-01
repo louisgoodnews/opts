@@ -32,3 +32,21 @@ Clarify before the first rebuild, not after it:
 
 - [ ] A report names the rules with sources, separately for private use and for publishing.
 - [ ] It proposes the check that ISS-265 needs.
+
+## Decision brief (2026-12-31)
+
+Two open questions. The ticket says the report is not legal advice and that open points go to the owner (line 29).
+
+### Q1. What may the project publish from pictures of real buses, and with real names or liveries?
+- **a. Private use only until a legal review (recommended).** Benefit: no publishing risk. Cost: nothing shareable. Risk: low.
+- **b. Publish packs without logos, liveries or names, with a recorded origin.** Benefit: shareable. Cost: a weaker product. Risk: rights in the bus shape remain unresolved.
+- **c. Publish freely with disclaimers.** Benefit: fast. Cost: legal exposure. Risk: high.
+- **Open inside the ticket:** whether a CC BY-SA licence reaches a model measured from a picture is not answered here (unverified).
+- **Recommendation:** a until the legal review is done.
+
+### Q2. Is a lawyer consulted before any publication?
+- **a. Yes, before publishing (recommended).** Benefit: a real answer. Cost: money and time. Risk: none.
+- **b. No; rely on the research report.** Benefit: cheap. Cost: uncertainty. Risk: unknown.
+- **Owner needs:** a decision and, for a, a budget.
+
+Rule that stays: no OMSI screenshot, texture or model is a reference (ADR-0002).

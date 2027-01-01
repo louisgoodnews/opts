@@ -29,3 +29,13 @@ Two questions.
 
 - [ ] A report in `docs/dev/research/` answers both questions with sources and says what could not be checked.
 - [ ] The report names for each approach the cheapest experiment.
+
+## Decision brief (2026-12-31)
+
+One open question: how is the owner's earlier project made accessible?
+
+- **a. Owner supplies the findings (files or a summary) where this session can read them.** Benefit: takes over real findings, as the ticket asks. Cost: owner time. Risk: the files need a licence and secrets check before they enter the repository.
+- **b. Do the state-of-the-art part now, and keep part 1 pending (recommended).** Benefit: progress now. Cost: part 1 stays unknown. Risk: duplicate effort.
+- **c. Drop part 1.** Benefit: simpler. Cost: prior work is lost.
+- **Evidence:** ticket line 25 (not online; do not guess its content). The starting survey is `docs/dev/research/blender-toolkit/205-novel-approaches.md` (its summary was read in part only).
+- **Owner needs:** access to the earlier project, when it is available.

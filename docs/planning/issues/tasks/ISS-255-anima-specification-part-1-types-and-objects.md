@@ -34,3 +34,25 @@ types, `struct`, `trait`, `impl`, functions and ownership. The first draft exist
 - [ ] A separate reader has looked for contradictions, and the points in section 1.15 are decided.
   *Not done:* the author has checked the contradictions in section 1.3 (unit table), 1.2 (fault bullet, money, generics), 1.5 (names) and 1.6 (index) and fixed them; a second reader has not looked yet. O4, O5 and O6 stay open.
   *Review 2026-12-31:* the second reader's review is in [anima-spec-review-2026-12-31.md](../../../dev/research/anima-spec-review-2026-12-31.md) (42 findings, two notes). The box stays open: O4 and O6 are open.
+
+## Decision brief (2026-12-31)
+
+Three open questions. Source for all: the review `docs/dev/research/anima-spec-review-2026-12-31.md` and the open tables in the specification.
+
+### Q1. Lists begin at 1, or 0? (open point O6, `docs/src/anima/01-types-and-objects.md:475`)
+- **a. Keep 1 and test with authors (recommended).** Benefit: matches "door 1" and OMSI authors. Cost: programmers may be surprised. Risk: off-by-one errors in ported code. The test with authors is not yet in any milestone (row O6).
+- **b. Change to 0 now.** Benefit: matches common programming practice. Cost: every example changes. Risk: confusion for OMSI authors.
+- **c. Allow both, chosen per list.** Benefit: covers both. Cost: a larger language. Risk: two conventions in one language.
+- **Recommendation:** a. Defer until the first domain step, then run the test.
+- **If the owner defers:** the text stays 1-based; no harm.
+- **Owner needs:** a test with authors (time and people), or a choice now.
+
+### Q2. Unit list for weather and heating (open point O4, line 473).
+- **Recommendation:** defer. The row says "not decided in advance", and the units come with the domain steps. No owner action.
+
+### Q3. Which of the review's findings are adopted?
+The review has 42 findings: 5 High, 23 Medium, 14 Low, and 2 notes (review counts). The High findings are F-01 (module name case), F-02 (a module of the same name on an instance: replace or sit beside), F-03 (connections in variants, modules and instances), F-04 (enum case in grammar and text), F-05 (`moves` mandatory in the grammar but optional in the text) (`anima-spec-review-2026-12-31.md:42-69`). The review defines High as "the text cannot be implemented as written". I read the headers only, not each proposed wording.
+- **a. Adopt all findings as proposed.** Benefit: consistent text. Cost: edits in four files and the ADR. Risk: the author's choices are overridden without a check.
+- **b. Adopt the High findings, decide each by choice, defer the Medium (recommended).** Benefit: the spec becomes implementable first. Cost: a decision per High finding. Risk: low.
+- **c. Reject the findings with reasons.** Cost: the contradictions stay.
+- **Owner needs:** a choice for each High finding (F-01 to F-05), and a decision on the Medium findings.
