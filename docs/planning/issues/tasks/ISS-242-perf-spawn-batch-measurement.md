@@ -52,3 +52,22 @@ Spandau is run from the owner's installation; no OMSI asset is copied (ADR-0002)
 - Deviation: `PartOf` is a plain component, not the `ChildOf` relationship. Relationship hooks are not measured. Parents come from `spawn_batch` as `Entity` ids; `Commands::spawn_batch` returns no ids and was not measured.
 - Not read: Bevy 0.20 release notes and migration guide. `bevy.org` does not resolve from this session (WebFetch: ENOTFOUND, 2026-12-31).
 - Open: Spandau baseline with `OPTS_SYSTEM_TIMING` (five repetitions) needs the owner's machine and game data. The agent cannot run it.
+
+## Decision brief (2026-12-31)
+
+Two open questions.
+
+### Q1. Who runs the Spandau profile baseline (five repetitions with `OPTS_SYSTEM_TIMING`)?
+- **a. Owner runs it on their machine (recommended).** Benefit: the decisive measurement, on the real pipeline. Cost: owner time and game data. Risk: none.
+- **b. Close ISS-170 on the micro bench alone.** Benefit: no further run. Cost: the decision rests on a bench that does not match production (see Q2). Risk: a wrong call in either direction.
+- **c. Keep the ticket open and do nothing.** Benefit: no decision. Cost: the ticket goes stale.
+- **Evidence:** micro bench: `spawn_per_part` 233.75 µs, `spawn_batch` 176.39 µs, a 24.5 % reduction, below the 40 % rule (ticket lines 49-51). Source: `crates/opts-benchmark/benches/spawn_batch.rs`.
+- **Recommendation:** a. The micro bench already fails the 40 % rule, so no spawn-batch code should be written until Spandau shows a gain.
+- **If the owner defers:** no batch code; ISS-170 stays open.
+- **Owner needs:** the five-repetition run and its numbers. The Bevy 0.20 release notes and migration guide were not readable (`bevy.org` did not resolve, ticket line 53). The owner can paste the relevant sections or confirm that `spawn_batch` and the hierarchy did not change.
+
+### Q2. Should the micro bench be re-run with the `ChildOf` relationship instead of the plain `PartOf` component?
+- **a. Yes (recommended).** Benefit: matches the hierarchy if production uses relationships. Cost: a small bench change. Risk: none.
+- **b. No.** Benefit: nothing. Cost: the deviation stands. Risk: the 24.5 % result may not hold for relationship hooks.
+- **Evidence:** ticket line 52 (relationship hooks not measured).
+- **Owner needs:** nothing; the agent can do this without owner input.

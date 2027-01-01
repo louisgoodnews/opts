@@ -34,3 +34,25 @@ saving and replays, `test` blocks and the host interface (ADR-0061, sections 7 a
   *Review 2026-12-31:* the second reader's review is in [anima-spec-review-2026-12-31.md](../../../dev/research/anima-spec-review-2026-12-31.md) (42 findings, two notes). The box stays open: O1 and O5 are open, and "belongs to one vehicle" is undefined (F-13).
 - [x] Every need that comes from OMSI behaviour names its source in the docs (ADR-0002).
   *Checked 2026-12-31:* the train coupling of section 3.3 is OMSI's trains, source [zug](../../../src/formats/text/zug.md). The 64 steps per second (3.2) are OPTS's own, source [performance profiling](../../../src/architecture/performance-profiling.md). The two things that do not fit saving yet (3.8: 32-bit decimal numbers, AI traffic not saved) come from [ADR-0011](../../../src/adr/0011-session-save-format.md). The shared traffic generator (3.9) comes from [determinism](../../../src/architecture/determinism-replays.md). Nothing else in part 3 is taken from OMSI.
+
+## Decision brief (2026-12-31)
+
+Three open questions. Source: `docs/src/anima/03-world.md:313-321` (open table) and ticket lines 29-34.
+
+### Q1. The numbers of all limits (O1). Open until proof 1 measures them.
+- **Recommendation:** defer. The measurement tool (`anima profile`) is named in the text; whether it exists is unverified.
+- **Owner needs:** nothing now.
+
+### Q2. Larger changes between versions than `formerly` can express (O5): is a `migrate` block needed?
+- **Recommendation:** defer until the first pack needs it (the table says so). Do not add the grammar now.
+- **Owner needs:** nothing now.
+
+### Q3. Which packs need the player's agreement? "Belongs to one vehicle" is not defined (decided point O3; review finding F-13).
+Source: `docs/src/anima/03-world.md:95` and row O3 at line 319.
+- **a. A pack declares the vehicle it belongs to in `pack.toml`.** Benefit: checkable. Cost: a format change. Risk: packs that span vehicles need a rule too.
+- **b. The player agrees to every `world.spawn` and `traffic.control`, whatever the pack (recommended).** Benefit: simplest and safest. Cost: more prompts. Risk: low.
+- **c. The player is only ever told.** Benefit: simplest. Cost: weaker consent. Risk: the decided point O3 would be reversed.
+- **Recommendation:** b. It keeps the decided point simple and removes the undefined term.
+- **Owner needs:** choose a, b or c.
+
+Notes for the author: the rules without a code (terrain writes outside `build`, `new Ticket {}` without `world.place`, host functions removed within an edition) need codes before part 3 is implemented (ticket line 29).

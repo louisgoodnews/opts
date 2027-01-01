@@ -45,3 +45,29 @@ and `docs/vbl/`; the summaries in `docs/dev/research/` cover only a part.
 - [ ] It contains a table of differences between the two compilers, each with a proposal.
 - [ ] It proposes the outline of the specification and the format of the conformance tests, with one worked test.
 - [ ] Decisions for the project lead are listed with a recommendation each.
+
+## Decision brief (2026-12-31)
+
+Three open questions. The ticket says the vehicle building project is not reachable from a cloud session (line 37).
+
+### Q1. Does the Python compiler stay a full second compiler, or later call the Rust one?
+- **a. Full second compiler, checked by one shared conformance suite (recommended).** Benefit: the specification decides and two implementations check each other. Cost: two implementations to maintain. Risk: drift between them, which is why the suite is needed.
+- **b. Python calls the Rust compiler.** Benefit: one implementation. Cost: the Python project depends on the Rust build. Risk: breakage in the vehicle project.
+- **c. Python checks only a subset.** Benefit: cheap. Cost: partial. Risk: subset gaps.
+- **Evidence:** ticket lines 23-25 and 31-34; `docs/src/adr/0061-anima-language.md:505-517` (the specification decides; both compilers follow it).
+- **Recommendation:** a now; revisit b once the suite is stable.
+- **Owner needs:** the decision.
+
+### Q2. Does the owner give access to `src/vbl/` and `docs/vbl/` of the vehicle project?
+Questions 1, 2 and 4 of the ticket need them (ticket line 39). Summaries exist only in part.
+- **a. Owner copies the two folders, or a summary, where this session can read them (recommended).** Benefit: a full answer. Cost: owner time. Risk: the files must be checked for licence and clean-room status (`CLAUDE.md` section 8) before they enter the repository.
+- **b. Research only question 3 and the existing summaries.** Benefit: no owner effort. Cost: questions 1, 2 and 4 stay open. Risk: migration rules are guessed.
+- **Owner needs:** the files, or a no.
+
+### Q3. Must existing `.vbl` files keep working, or does the format break at a new edition?
+- **a. Migration tool for existing files.** Benefit: old files keep working. Cost: tool effort. Risk: a tool that covers all cases is hard.
+- **b. Break at the new edition, as the pack edition mechanism allows (recommended).** Benefit: a clean language. Cost: old files need manual change. Risk: low if no real pack needs old syntax.
+- **c. Hard break with a short note, no tool.** Benefit: cheapest. Cost: manual work for every pack. Risk: friction.
+- **Evidence:** `docs/src/adr/0061-anima-language.md:358` (a pack names the language edition, so a later edition can change syntax without breaking it).
+- **Recommendation:** b, with a tool only if a real pack needs it.
+- **Owner needs:** the decision.

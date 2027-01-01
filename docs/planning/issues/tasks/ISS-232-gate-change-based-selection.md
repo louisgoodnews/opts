@@ -39,3 +39,15 @@ The owner asked for a gate that runs on what changed. The full workspace gate ta
 - The selection rule is tested with fixtures (`scripts/test_local_ci.py`): a change to one crate selects that crate and its dependents, a manifest change selects everything.
 - Measured on a real single-crate change: wall time against the full run, same commit.
 - The hand-back names every module that was not run and why.
+
+## Decision brief (2026-12-31)
+
+One open question: how is the "full-run timing comparison" acceptance met when the owner has ruled out full gates?
+
+- **a. One timed full run, once, on the same commit.** Benefit: a real number. Cost: machine time. The gate note estimates 1 000 to 3 000 s (`docs/dev/research/gate-optimisation-2026-12-27.md:17`). Risk: low, but it contradicts the owner's "no full gate" decision unless the owner allows this one run.
+- **b. Measure only the change-based run and take the full-run figure from the gate note, labelled as an estimate (recommended).** Benefit: no full gate. Cost: the acceptance wording is not met exactly. Risk: the speed-up is an estimate, not a measurement.
+- **c. Drop the timing criterion.** Benefit: the ticket can close. Cost: no evidence of the speed-up. Risk: the claim is unsupported.
+- **Evidence:** ticket lines 23 ("owner: no full gates") and 40 (acceptance, same commit); `CLAUDE.md` section 4 (owner decision 2026-12-27: no full gate); ticket line 13 (code in `ce3bcc24`).
+- **Recommendation:** b. Option a only if the owner wants proof once.
+- **If the owner defers:** the ticket stays in-progress. The code is already on the branch, so use of the gate is not blocked.
+- **Owner needs:** choose a, b or c.
