@@ -59,3 +59,25 @@ the home of this reader.
 [Review note](../../../dev/research/review-122-2026-12-24.md): needs fixes first.
 
 Spec fixes 1 and 2 of the review applied on 2026-12-25. The review also says a cut inside the number can parse; `record.rs` rejects it (no letter code follows), so the spec says only the letter-code case.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Done-when and Review (read). `review-122-2026-12-24.md` read in part: verdict "needs fixes first"; the two spec fixes were applied 2026-12-25 (ticket line 61). The review item on "a cut inside the number can parse" is answered in the ticket: `record.rs` rejects it.
+
+Open questions: 2.
+
+### Q1. Is the remaining review item (a NUL byte at the start of a line) fixed?
+
+The review's item 1 (spec line 45) asks the spec to say that a NUL at the start of a line is a `Record` error. The ticket does not say this item was applied; only fixes 1 and 2 are recorded.
+
+- **(a) Agent checks and applies the NUL wording, if it is still missing.** Benefit: closes the review. Cost: one spec line. Risk: none.
+- **Recommendation: (a).** **If deferred:** the spec is silent on one error case; nothing else changes.
+- **Owner needs to provide:** nothing.
+
+### Q2. Sign off the spec page.
+
+- **Recommendation:** sign off after Q1. **If deferred:** draft stays.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1, then Q2.

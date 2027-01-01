@@ -71,3 +71,37 @@ the home of this reader.
 ## Review (2026-12-24)
 
 Review note: [review-110-2026-12-24.md](../../../dev/research/review-110-2026-12-24.md). Verdict: needs fixes first.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence read in this pass: the Stage record in this ticket (lines 57-69), the review verdict in this ticket (line 73, "needs fixes first"), and `docs/dev/research/review-110-2026-12-24.md` by name only (unverified: not opened). Code pointers were not re-read (unverified).
+
+Open questions: 3.
+
+### Q1. Sign off the `.rdy` spec page so it leaves the 🟡 draft state?
+
+The spec page says 🟡 draft and awaits human review. The 2026-12-24 review verdict is "needs fixes first"; the fixes are not recorded as done in this ticket.
+
+- **(a) Owner reads the spec page after the review fixes are in, and marks it final.** Benefit: the format is then a documented contract. Cost: owner reading time. Risk: low.
+- **(b) Owner accepts the draft as it is.** Benefit: fast. Cost: the draft's open points stay open in a "final" page. Risk: medium.
+- **Recommendation: (a).** **If deferred:** the reader stays on `master`; the spec stays a draft. No code impact.
+- **Owner needs to provide:** the sign-off, or a list of the review points to ignore.
+
+### Q2. The file count: 8,198 `.rdy` files here, 5,590 in the 2026-11-27 inventory. Which number goes in the spec?
+
+Stage 1 says the difference is "not yet explained". The inventory is superseded (ISS-107), so the census value should be used.
+
+- **(a) Use the census count with its date and mark the inventory figure as superseded.** Benefit: consistent with ISS-107. Cost: none. Risk: none.
+- **(b) Explain the gap first (scope or another install).** Benefit: a full explanation. Cost: one more scan. Risk: low.
+- **Recommendation: (a)**, and list (b) as a follow-up in ISS-107. **If deferred:** the spec carries 8,198 with a date, as the stage record implies; no reader change.
+- **Owner needs to provide:** nothing.
+
+### Q3. Accept the one failing file (`UnsupportedVersion(6)`) as a listed exception?
+
+- **(a) Keep it listed as unsupported in the spec.** Benefit: honest coverage. Cost: none. Risk: low.
+- **(b) Add support for version 6 in the `.o3d` reader.** Benefit: full coverage. Cost: format work on an unknown version; needs a fixture. Risk: medium.
+- **Recommendation: (a)** until a consumer needs version 6. **If deferred:** the exception stays listed.
+- **Owner needs to provide:** nothing, unless the version 6 file matters for a map.
+
+### Decision order for this ticket
+Q1, since it decides whether the `.rdy` format is treated as settled.

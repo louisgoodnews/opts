@@ -47,3 +47,27 @@ AI traffic vehicles load through the segment path with `None` for the glass stor
 [Research note](../../../dev/research/iss138-2026-12-24.md)
 
 The glass store reaches traffic as the issue says; the traffic check at 20 to 30 m with a bus is still open, and ISS-141 measured a van and a car at 10 to 15 m only.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Story 2.1 and 2.2 and the Research section (read).
+
+Open questions: 2.
+
+### Q1. Run the visual check of a traffic bus at 20 to 30 m, AO on and off, and who runs it?
+
+- **(a) Agent runs it with the paired method used in ISS-141 (same traffic, AO on and off).** Benefit: the ISS-141 method already works for a van and a Civic. Cost: one game session with the install present. Risk: low.
+- **(b) Owner runs it.** Benefit: the owner sees the result directly. Cost: owner time.
+- **Recommendation: (a)**, then the owner look at the pair (ISS-141). **If deferred:** the ticket stays open; ISS-141's two passing pairs already cover cars and vans, not buses.
+- **Owner needs to provide:** the game session, if the install is not on the agent machine.
+
+### Q2. Which vehicles on the list of glass-named files are traffic vehicles, and which belong to the player's bus?
+
+Story 2.1 says the name list is for the whole install and the traffic split is not yet checked.
+
+- **(a) Agent checks by vehicle folder, read-only.** Benefit: closes the open note. Cost: small. Risk: none.
+- **Recommendation: (a).** **If deferred:** the traffic check may pick a player-bus model by mistake.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1 (the check itself); Q2 is a prerequisite for choosing the vehicle.

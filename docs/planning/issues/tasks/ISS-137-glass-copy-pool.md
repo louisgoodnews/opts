@@ -43,3 +43,24 @@ Each glass part currently adds a new copy to the glass store (`glass_copy_of` ha
 [Research note](../../../dev/research/iss137-2026-12-24.md)
 
 The pool exists and is per load job; it reuses copies within a job when the parts cache returns the same handles, but misses on new base ids when `OPTS_INSTANCING` is off, and no test covers the loader path.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Research section (read); the pool is described as per load job, with a gap when `OPTS_INSTANCING` is off (ticket, line 45). Not re-read in code in this pass (unverified).
+
+Open questions: 2.
+
+### Q1. Fix the pool gap for the `OPTS_INSTANCING`-off path now, or accept it for M-0176?
+
+- **(a) Fix: key the pool so it also reuses copies when the instancing switch is off, and add a loader-path test.** Benefit: no duplicate copies on respawn in that path. Cost: a small change plus test. Risk: low.
+- **(b) Accept and document the gap; close the story.** Benefit: no change. Cost: duplicate copies remain when instancing is off.
+- **Recommendation: (a)**, since the ticket's own goal (no asset accumulation on respawn) is not met on that path. **If deferred:** the accumulation stays on the instancing-off path only.
+- **Owner needs to provide:** nothing, unless the owner wants instancing off as a supported mode.
+
+### Q2. Add a test for the loader path (no test covers it).
+
+- **Recommendation:** yes, with Q1. **If deferred:** the gap has no test.
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1.

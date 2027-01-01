@@ -59,3 +59,20 @@ the home of this reader.
 [Review note](../../../dev/research/review-123-2026-12-24.md): needs fixes first.
 
 Spec fix 1 of the review applied on 2026-12-25. Fix 2 (the crate graph calling the crate a placeholder) was already made on `master`.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Done-when and Review (read). `review-123-2026-12-24.md` read in part: verdict "needs fixes first"; spec fix 1 applied 2026-12-25 (ticket line 61); fix 2 (crate graph placeholder) was already on `master`.
+
+Open questions: 1.
+
+### Q1. Sign off the spec page, with the block-shape rule from the review.
+
+The review's spec item (L41, block shape): indented lines and lines starting with `#` are comment rules that the spec should state. The ticket says fix 1 was applied, so this is likely done; the agent should confirm it before sign-off.
+
+- **(a) Agent confirms the block-shape wording, then the owner signs off.** Benefit: clean sign-off. Cost: one check. Risk: none.
+- **Recommendation: (a).** **If deferred:** draft stays.
+- **Owner needs to provide:** the sign-off.
+
+### Decision order for this ticket
+Q1.

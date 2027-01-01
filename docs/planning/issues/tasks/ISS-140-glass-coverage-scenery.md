@@ -51,3 +51,29 @@ Scenery objects (`tile/meshes.rs`) and tile vehicle models (`tile/meshes/vehicle
 [Research note](../../../dev/research/iss140-2026-12-24.md)
 
 The store is threaded through the scenery and tile-model paths, and the scenery light-map question is answered by ISS-144 (decision 0072, option 2); the four visual checks and the owner's look remain open.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence: Story 4.1 and 4.2 and the Research section (read). The stale exclusion wording is confirmed by the ISS-144 trace (ISS-144 "Finding": the light-mapped scenery glass part gets a copy at `assemble.rs:121`, read in that ticket; not re-read here, unverified).
+
+Open questions: 2.
+
+### Q1. Story 4.1's last box (scenery light maps and the copy): close it, since decision 0072 has settled it?
+
+The ticket says "scenery parts with light maps keep the standard material". ISS-144 found this is not true in the code, and the owner chose option 2 (decision 0072, the glass light-map system is in code).
+
+- **(a) Rewrite Story 4.1 to say: light-mapped scenery glass is driven through its copy (decision 0072); tick the box with the ISS-144 reference.** Benefit: the ticket matches the code. Cost: one text edit. Risk: none.
+- **(b) Leave it unticked until the night capture in ISS-144 is done.** Benefit: strict. Cost: the ticket stays open on a settled decision.
+- **Recommendation: (a)**, with the night capture tracked in ISS-144 only. **If deferred:** the ticket carries a wrong rule; nothing else changes.
+- **Owner needs to provide:** nothing.
+
+### Q2. Schedule the four visual checks and the owner's look before M-0176 closes.
+
+The checks are: cabin pose, traffic bus (ISS-138), train window (ISS-139 and ISS-142), scenery facade (ISS-143). All need a game session. The owner's look is the last box.
+
+- **(a) One game session covers the cabin pose, the facade and the night check; traffic and train follow ISS-141 and ISS-142.** Benefit: fewer sessions. Cost: one long session. Risk: low.
+- **Recommendation: (a).** **If deferred:** M-0176 cannot close, and the glass work stays at "visual check pending".
+- **Owner needs to provide:** the game session time and the final look.
+
+### Decision order for this ticket
+Q1 (cheap), then Q2 (scheduling).

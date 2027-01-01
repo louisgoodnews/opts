@@ -70,3 +70,40 @@ Done-when:
 - [x] The `.bus` and `.map` differences are explained in writing, with the commands.
 - [~] Every count for the listed extensions in the specs names a dated source: done for the specs touched; `sco-sli-audit.md` (`.sli` 13,363 / 12,382), `overview.md` and the glossary `omsi-files.md` were not re-edited.
 - [ ] Report 02 mismatch 9 is closed in a new report: not done; report 02 still states the old values.
+
+## Decision brief (2026-12-31)
+
+Prepared by the decision-prep pass (group 04). Nothing here is decided. Evidence was read in this pass unless marked "unverified". Related: ISS-105, ISS-108.
+
+Open questions: 3.
+
+### Q1. Keep the unexplained counts as "❓", or spend time on them?
+
+The Resolution lists 18 values that the 2026-11-29 re-count does not explain: `.osc` 5,821; `.wav` 42,375; `.rdy` 5,590; `.prt` 13,341 and 13,344; `.terrain` 12,273; `.hole` 147; `.zug` 245 and 208; `.org` 385; `.cti` 3,152; `.hum` 58; `.otp` 59 and 56; `.sli` 12,382; `.surf` 1,182 and 1,280; `.bus` 1,485.
+
+- **(a) Keep them as "❓" with the date and the scan command.** Benefit: honest, cheap. Cost: specs show two numbers for some extensions. Risk: low; no code depends on them (ticket Severity line).
+- **(b) Run a per-extension diff against the census for each of the 18 values.** Benefit: most may be scope or date differences. Cost: agent work per batch plus an install run. Risk: low.
+- **(c) Pick one source for all and delete the rest.** Benefit: one number everywhere. Cost: loses the history. Risk: hides a real difference.
+
+- **Evidence:** ticket Resolution, Step 4 list (read). `docs/src/formats/inventory.md` header is superseded (ticket Step 1). The census is `scripts/install_counts.py` (ticket Resolution).
+- **Recommendation: (a) now, (b) only for `.rdy` and `.surf`**, because ISS-110 depends on the `.rdy` count (ISS-110 gives 8,198 files against the inventory's 5,590). **If deferred:** the "❓" labels stay; no reader or test changes.
+- **Owner needs to provide:** nothing for (a). For (b), a run of the scan on the owner's install if the agent's path is not available.
+
+### Q2. For `.surf` and `.rpc`, which source is right for the install date?
+
+Step 4 of the ticket says to check both sources. `.rpc` is explained (77 inventory, 142 `misc-types.md`, 143 census; the Resolution gives 77 and 142 as explained). `.surf` is still 1,182 against 1,280 and is on the unexplained list.
+
+- **(a) Accept the census (2026-11-27) as the reference for both, mark the difference "❓".** Benefit: one rule. Cost: `.surf` stays uncertain.
+- **(b) Check the `.surf` definition in `misc-types.md` (count of references or of files).** Benefit: may explain the gap. Cost: small. Risk: none.
+- **Recommendation: (b), then (a).** **If deferred:** the census value stays the reference, as now.
+- **Owner needs to provide:** nothing.
+
+### Q3. Close report 02, mismatch 9, in a new report?
+
+- **(a) Write the new report closing mismatch 9 (agent work).** Benefit: Done-when item met.
+- **(b) Close it by a note in report 02 and drop the new-report requirement.** Benefit: no new file.
+- **Recommendation: (a).** **If deferred:** the ticket stays `in-progress`, and report 02 keeps the old values (as the ticket says now).
+- **Owner needs to provide:** nothing.
+
+### Decision order for this ticket
+Q1. It sets the rule the other count tickets follow.
