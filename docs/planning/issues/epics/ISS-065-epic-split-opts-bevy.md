@@ -93,3 +93,28 @@ marker moved out as well (estimated 41,700). Neither is merged.
 [Research note](../../../dev/research/iss065-2026-12-24.md).
 
 Stages 1 and 2 are on master and `opts-bevy` is about 40,600 lines; stage 3 (shared component types) is the open decision, and the 35,000 target has no gate.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 3.**
+
+### Q1. Boundary of the shared-types crate (stage 3)
+
+Same question as ISS-064 Q1. The shared crate holds the camera and vehicle component types, `ai_variables` and the script variable types. Option A: types and pure helpers only, systems stay in `opts-bevy` (the rule in ISS-064). Option B: move the whole component set, with systems (larger, harder to reverse). **Recommendation: A**, the same rule as ISS-064, so one rule covers both epics.
+
+### Q2. Bevy dependency for the shared crate (ISS-063)
+
+Answered by the owner's "Bevy routing" decision of 2026-11-26 (recorded in ISS-084 and ISS-126): a new crate imports Bevy through `opts-bevy`, with no new exemption. **Recommendation: record this as the answer.** Stage 3 is not blocked by Bevy any more.
+
+### Q3. The 35,000-line target for `opts-bevy`
+
+The ticket says `opts-bevy` is about 40,600 lines after stages 1 and 2 (the research of 2026-12-24), and the target has no gate. The current count is not re-measured here (unverified).
+
+- **A. Keep the 35,000 target and a gate at the measured size.** Benefit: growth is caught. Cost: stage 4 has to be planned to reach it.
+- **B. Re-base the target on the measured size after stage 3.** Benefit: realistic. Cost: less pressure.
+
+**Recommendation: A for the gate, B for the target's number**, re-measured after each stage as the ticket says.
+
+**If the owner defers:** stage 3 stays blocked on Q1 only if Q1 is not answered; Q2 is already answered.
+
+**Owner needs:** Q1 (A); Q3 (A or B); the current `opts-bevy` count from the audit.

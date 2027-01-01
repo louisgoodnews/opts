@@ -48,3 +48,28 @@ An AI agent creates OPTS content (scenery objects, vehicles, interiors) in Blend
 - An accepted strategy exists and names the owner decisions.
 - Implementation issues for the first slice exist and reference this epic.
 - No format, game code or asset changes under this epic until the owner accepts the strategy.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 2.** The epic itself asks no new question. Its open decisions are D1 to D7 in the strategy `docs/dev/research/blender-toolkit/206-strategy.md` §5.
+
+**Inconsistency to fix first.** The status line says the owner answered D1 to D7 on 2026-12-25. The strategy file still says "Blocked until owner decisions (§5)" and lists D1 to D7 as open, with no answers recorded. Nothing in the file shows the answers. **Owner needs to confirm the answers in writing**, and the answers should be copied into §5 so the file and the status agree.
+
+### Q1. Confirm the answers to D1 to D7 and copy them into the strategy
+
+Recommendations in the strategy (for reference):
+- D1 slice output: glTF `.glb` only. The native format is undecided.
+- D2 Blender licence: call a user-installed binary and `bpy` only, never bundle; get a legal read before any SDK ships.
+- D3 Blender pin: one pin per release, SHA-256 in the repository, a maintainer signs off each upgrade.
+- D4 Node in local CI: pinned Node with the npm `gltf-validator`; skip with a named reason; `--strict` fails.
+- D5 platform: Linux first for Blender and the sandbox.
+- D6 bounding-box convention: half-extents (as the scenery page states), with an in-game check before S2 closes.
+- D7 kit language: Blender Python in the pinned binary; build123d is the fallback.
+
+**If the owner defers:** S1 is blocked by D3, S2 by D6, S6 by D1. Nothing else moves.
+
+### Q2. Legal read on the GPL exposure (D2)
+
+Options: (a) call-only and no bundling, with a legal read before shipping; (b) bundle; (c) build123d (Apache-2.0 per the docs, not checked here) if the legal read goes against GPL-bound scripts. **Recommendation: (a)**, then (c) only if the read says so. **Owner needs:** a legal read (outside this repository); the answer on (a).
+
+**Evidence.** `docs/dev/research/blender-toolkit/206-strategy.md` lines 13, 43-55, 118-126 (read). The ISS-207 to ISS-214 children were not opened (unverified).

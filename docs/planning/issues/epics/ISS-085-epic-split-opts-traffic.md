@@ -105,3 +105,38 @@ Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-2
 ## Research (2026-12-24)
 
 Note: [iss085-2026-12-24.md](../../../dev/research/iss085-2026-12-24.md). Stages 0 and 1 have landed (Blinker went to the lanes crate, not `opts-vehicle-traits`); stage 2 is not started and the budget it served was dropped on 2026-11-27.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 3.**
+
+### Q1. Where does `Blinker` live?
+
+The ticket recommends `opts-vehicle-traits`. It was in fact placed in the lanes crate: `crates/opts-traffic-lanes/src/lib.rs:19` re-exports `blinker::Blinker`, and `crates/opts-traffic/src/lib.rs:43` uses it from there.
+
+- **A. Keep it in `opts-traffic-lanes` (as landed).** Benefit: no churn. Cost: a vehicle signal type lives in a lanes crate. Risk: low.
+- **B. Move it to `opts-vehicle-traits`** as recommended. Benefit: the type sits with other vehicle types. Cost: one more move and consumer edits. Risk: low.
+
+**Recommendation: A.** It is already done and the graph has no cycle. Record the decision in the ticket rather than re-opening it.
+
+### Q2. Is the optional stage 2 (`opts-traffic-import`, `opts-traffic-course`) wanted now?
+
+- **A. Now, for room for M-0111.** Benefit: `opts-traffic` ends near 3,500 lines. Cost: two more crates. Risk: low.
+- **B. Later, when M-0111 needs the room.** Benefit: no work before it is needed. Cost: the gate stays tight until then.
+
+The ticket says the budget it served was dropped on 2026-11-27, which lowers the urgency.
+
+**Recommendation: B**, unless M-0111 work is already blocked by the budget (unverified).
+
+### Q3. Agent tests (about 1,450 lines inside `src/agent/tests*`)
+
+The ticket says they stay in `src/` in this epic, and names decision D1 of the research as a separate owner decision. But the owner's global rule of 2026-11-26 (in this same ticket, and ISS-094) says every test inside `src/` moves to its own `tests/` directory. So the question is already answered by that rule.
+
+- **A. Move them to `tests/` as the global rule says.** Benefit: the count under `src/` drops with no split. Cost: one move. Risk: test access to private items may need a `pub(crate)` review.
+- **B. Keep them in `src/`** as the ticket says. Cost: the split has to carry them.
+
+**Recommendation: A**, then re-measure. It may close the gap without stage 2.
+
+**If the owner defers:** the gate stays red on `opts-traffic` by 281 lines (ticket figure, not re-measured here).
+
+**Owner needs:** Q1 (A); Q2 (B); Q3 (A, as the global rule says).

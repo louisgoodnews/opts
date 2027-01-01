@@ -86,3 +86,30 @@ feature modules that depend on it, so it has to be split first.
 [Research note](../../../dev/research/iss067-2026-12-24.md).
 
 The `omsi_world` code left in `opts-game` is 936 lines; the 20,000 lines moved to `opts-world-load`, so the epic needs retargeting to that crate.
+
+## Decision brief (2026-12-31)
+
+**Number of open questions: 2.**
+
+### Q1. Does `WorldLoadJob` stay in `opts-game`, or move?
+
+The ticket's own recommendation: it stays in `opts-game` (it reads the whole game), and the code it feeds moves out behind a trait.
+
+- **A. Accept the recommendation.** Benefit: no cycle; the job stays where the whole game is visible. Cost: a trait boundary to design. Risk: the trait grows into a second copy of the job.
+- **B. Move `WorldLoadJob` into `opts-world-load`.** Benefit: one loader crate. Cost: `opts-world-load` then needs the whole-game state, which is the dependency the ticket wants to avoid. Risk: a cycle.
+- **C. Keep the job and move nothing more from `omsi_world`.** Benefit: no design. Cost: the traffic, vehicle and tile stages do not happen.
+
+**Recommendation: A.**
+
+### Q2. The epic's target is already met in its own terms; retarget or close?
+
+The ticket's research note (2026-12-24) says the `omsi_world` code left in `opts-game` is 936 lines, against a target of 6,000, and that about 20,000 lines moved to `opts-world-load`. So the epic must be retargeted to `opts-world-load`, or closed and replaced by a new epic.
+
+- **A. Retarget the epic to `opts-world-load`** with new stages. Benefit: the remaining work stays tracked. Cost: a rewrite of the stages.
+- **B. Close this epic as met, and open a new epic for `opts-world-load`.** Benefit: clean records. Cost: a new ticket.
+
+**Recommendation: B.** The measured numbers show this epic's goal is reached.
+
+**If the owner defers:** the epic stays `in-progress` with a target that is already met.
+
+**Owner needs:** Q1 (A); Q2 (A or B).
