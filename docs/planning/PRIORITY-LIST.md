@@ -48,7 +48,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 40 | [ISS-159](issues/tasks/ISS-159-perf-static-merging.md) | Static merging (instancing layer c) is researched but not productised | task | high | - | backlog | M-0189 | - |
 | 41 | [ISS-161](issues/tasks/ISS-161-perf-ground-compose-frame-thread.md) | Ground composition allocates and runs per pixel on the frame path | task | high | - | backlog | M-0190 | - |
 | 42 | [ISS-162](issues/tasks/ISS-162-perf-allocation-per-step.md) | Allocation per traffic step and per bake: measure before choosing an allocator | task | high | - | in-progress | M-0191 | - |
-| 43 | [ISS-164](issues/tasks/ISS-164-perf-content-addressed-derived-data.md) | Derived products are cached ad hoc; extend the DXT chain cache to all derived products | task | high | - | backlog | M-0193 | - |
+| 43 | [ISS-164](issues/tasks/ISS-164-perf-content-addressed-derived-data.md) | Derived products are cached ad hoc; extend the DXT chain cache to all derived products | task | high | - | in-progress | M-0193 | - |
 | 44 | [ISS-168](issues/tasks/ISS-168-perf-n4-derived-store.md) | N4: content-addressed store for every derived product | task | high | - | backlog | M-0193 | - |
 | 45 | [ISS-169](issues/tasks/ISS-169-perf-n5-index-sidecar.md) | N5: index sidecar gives zero-parse record views for OMSI text files | task | high | - | backlog | M-0188 | ISS-240 |
 | 46 | [ISS-170](issues/tasks/ISS-170-perf-n6-spawn-batches.md) | N6: pre-serialised spawn batches applied on the frame thread in chunks | task | high | - | backlog | M-0189 | - |

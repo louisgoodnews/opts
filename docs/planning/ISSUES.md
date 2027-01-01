@@ -4,7 +4,7 @@
 
 290 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (85)
+## Backlog (84)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -14,7 +14,6 @@
 - [ISS-047](issues/gaps/ISS-047-career-and-progression.md) Career and progression are promised but not planned · gap · high · M-0167
 - [ISS-159](issues/tasks/ISS-159-perf-static-merging.md) Static merging (instancing layer c) is researched but not productised · task · high · M-0189
 - [ISS-161](issues/tasks/ISS-161-perf-ground-compose-frame-thread.md) Ground composition allocates and runs per pixel on the frame path · task · high · M-0190
-- [ISS-164](issues/tasks/ISS-164-perf-content-addressed-derived-data.md) Derived products are cached ad hoc; extend the DXT chain cache to all derived products · task · high · M-0193
 - [ISS-168](issues/tasks/ISS-168-perf-n4-derived-store.md) N4: content-addressed store for every derived product · task · high · M-0193
 - [ISS-169](issues/tasks/ISS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · high · M-0188 · blocked by ISS-240
 - [ISS-170](issues/tasks/ISS-170-perf-n6-spawn-batches.md) N6: pre-serialised spawn batches applied on the frame thread in chunks · task · high · M-0189
@@ -96,7 +95,7 @@
 
 _None._
 
-## In Progress (120)
+## In Progress (121)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -132,6 +131,7 @@ _None._
 - [ISS-136](issues/bugs/ISS-136-glass-brightens-with-ao.md) Window glass brightens and speckles with screen-space ambient occlusion on · bug · high · M-0175
 - [ISS-141](issues/tasks/ISS-141-glass-visual-traffic.md) Visual check: AI traffic vehicles with and without AO · task · high · M-0176
 - [ISS-162](issues/tasks/ISS-162-perf-allocation-per-step.md) Allocation per traffic step and per bake: measure before choosing an allocator · task · high · M-0191
+- [ISS-164](issues/tasks/ISS-164-perf-content-addressed-derived-data.md) Derived products are cached ad hoc; extend the DXT chain cache to all derived products · task · high · M-0193
 - [ISS-189](issues/tasks/ISS-189-perf-q10-mirror-lag.md) Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? · task · high · M-0187
 - [ISS-191](issues/tasks/ISS-191-perf-replay-format.md) Replay format for saved sessions and traffic runs · task · high · M-0184
 - [ISS-232](issues/tasks/ISS-232-gate-change-based-selection.md) Gate: run only what the change touches, with targeted tests · task · high
