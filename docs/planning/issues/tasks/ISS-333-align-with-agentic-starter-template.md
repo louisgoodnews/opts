@@ -1,0 +1,35 @@
+---
+id: ISS-333
+type: task
+title: "Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps"
+status: backlog
+resolution: null
+priority: medium
+severity: null
+milestone: M-0182
+epic: ISS-152
+blocked_by: []
+relates_to: [ISS-152, ISS-332]
+commits: []
+labels: [planning, research]
+created: 2027-01-01
+updated: 2027-01-01
+---
+
+# ISS-333: Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps
+## Description
+
+The folder layout was adopted from the template project with [decision 0093](../../../decisions/0093-template-structure-adopted.md): `docs/planning/`, `docs/rules/`, `docs/agents/`, `docs/prompts/`, `docs/templates/`, `docs/guides/`, `WORKFLOW.md`, `WELCOME.md`, `scripts/planning/` and `scripts/agents/`. ISS-152 (epic, done) aligned the standard crates.
+
+The check of 2027-01-01 could not finish this: the template copy `local/agentic-starter-for-rust-main` is not in the container (it was untracked in the repository, see ISS-152). So it is not known whether the template has changed since 0093 or which of its folders OPTS still lacks.
+
+## Done when
+
+- [ ] The owner provides the template (path or repository) to the checking agent, or the checking agent gets it from the source the owner names.
+- [ ] A table compares every template folder and rule file with the OPTS file, with one line per difference: adopted, adapted (say how), missing, or not wanted (cite a decision).
+- [ ] Each missing item that is wanted becomes its own ticket, and each not-wanted item gets a decision line in 0093 or a new decision.
+- [ ] The result is a file in `docs/dev/research/` and a short summary on this ticket.
+
+## Notes
+
+- Blocked by the missing template copy, not by code. It needs no build.

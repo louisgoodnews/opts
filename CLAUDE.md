@@ -30,9 +30,10 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   agent merges it itself. No pull request, no GitHub checks: the local gate decides.
   1. Commit on the agent branch. Commit only the files your session changed.
   2. Merge `origin/master` into the agent branch and resolve conflicts. Commit.
-  3. Run the merge check of section 4 on that exact commit: `python scripts/local_ci.py --changed --strict`
+  3. If the commit changes code, record it in the build queue (section 4, ISS-334). Until the queue
+     exists, run the merge check of section 4 on that exact commit: `python scripts/local_ci.py --changed --strict`
      (no full gate, owner decision 2026-12-27). Read the summary yourself and name every module you
-     did not run in the hand-back.
+     did not run in the hand-back. A commit without code changes skips this step (next bullet).
   4. Merge the gated commit into `master` (fast-forward or merge commit) and push `master`
      to origin: `git push origin master`.
   5. Remove your worktree (section 1), then touch the crate sources of the remaining
@@ -40,12 +41,23 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
 - The owner fast-forwards the main checkout with `git -C <path> merge --ff-only origin/master`; agents do
   not touch it. `python3 scripts/checkout_status.py --main` reports whether it is behind and names that
   command; it never runs it.
-- **A change that touches no code is pushed without the merge check** (owner decision 2026-12-31).
-  Only Markdown files count, and only those that no build or test reads: a generated page that a
-  test compares (`docs/src/reference/settings.md`) or a file behind `include_str!` counts as code.
-  `python3 scripts/local_ci.py --fast --strict` (about a minute, compiles nothing) still passes on
-  the pushed commit. A documentation commit that cites a code commit waits until that commit is on
-  `master`.
+- **A commit that changes no code is committed at once, with no check.** This holds on a worktree,
+  on an agent branch and on `master` (owner request 2027-01-01). Documents, tickets, planning files and
+  the generated views count as no code. A file that a build or test reads counts as code: a generated
+  page that a test compares (`docs/src/reference/settings.md`) or a file behind `include_str!`.
+  For such a file the fast check `python3 scripts/local_ci.py --fast --strict` (about a minute, compiles
+  nothing) must pass before the push (decision 2026-12-31). A documentation commit that cites a code
+  commit waits until that commit is on `master`.
+- **A change that touches code is recorded, not compiled at once (owner request 2027-01-01, ISS-334).**
+  The change is documented in a new Markdown entry with its commit, files, crates and ticket ID. Compiling
+  the whole program after each change is an exception: it costs far too much time. The batch run is:
+  after 250 entries, `cargo check`, `cargo test` and a debug build of the changed crates and their
+  dependents. A failing batch names, per error, the entry whose file or crate it belongs to (the `-->`
+  lines of the compiler); the other entries stay queued. Worktrees may compile and test at any time on
+  their own branch; only the batch run on `master` counts as the gate. A full workspace build runs only
+  when the owner asks or a manifest, lockfile, `build.rs`, `.cargo/` or a shared crate changed.
+  Until ISS-334 delivers the queue folder and its counter, the per-merge check of section 4 still applies
+  to code changes.
 - Never merge a commit with code that was not checked. If `master` moved after the gate, merge the
   new `master` into the agent branch and gate again. When `master` moved only by changes as in the
   point above, the fast check on the merged commit is enough.
@@ -89,8 +101,9 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   that is going to be merged: modules 10 to 50 and 70, without running tests. `60-test` only compiles
   the test binaries of the selected packages (decision 0091). It never decides a merge: the merge check
   runs every test of the selected packages.
-- **Merge check.** Before a merge, `python scripts/local_ci.py --changed --strict` must exit 0 on the
-  commit that is merged. Its logs are in `target/local-ci/`; read the summary and name every `SKIP`
+- **Merge check.** Until the build queue of ISS-334 exists, before a merge of code, `python scripts/local_ci.py --changed --strict`
+  must exit 0 on the commit that is merged. Afterwards it is the batch run of section 2 (every 250 entries,
+  or on the owner's request, or for a manifest, lockfile, `build.rs`, `.cargo/` or shared crate change). Its logs are in `target/local-ci/`; read the summary and name every `SKIP`
   line in the hand-back, because a skipped module checked nothing. `--fast` compiles nothing: use it
   while working, never as the gate. A change to a `cfg` line that names an operating system (also inside
   `any`, `all` or `not`), or to a manifest or lockfile, also runs the other systems (`--os all`; the
