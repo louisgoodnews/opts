@@ -63,3 +63,30 @@ the limit. In `opts-traffic`, 2,394 of 6,103 counted lines are tests (see the cr
 ## Research (2026-12-24)
 
 [Research note](../../../dev/research/iss094-2026-12-24.md). Three of the four named crates are already moved; the `opts-traffic` module at `src/agent.rs:242` is still in `src/`. The budget clause cannot be met because the budget file was removed, and the widening decision is still open.
+
+## Decision brief (2026-12-31)
+
+### Q1. Widening private items for moved tests: keep route A, or change the approach?
+
+The owner decided on 2026-12-22 to widen a private item to `pub` and hide it from rustdoc (route A), and to list every widening before merge (ticket line 26). The widening list has to be written in the ticket before each merge (ticket line 50).
+
+Options:
+- (a) Keep route A, with a widening list per batch. Benefit: the decided path; tests move unedited. Cost: more `pub` items to hide. Risk: the public surface grows if the hiding is missed.
+- (b) Rewrite the tests to use the public API, or keep pure unit tests in `src/`. Benefit: no new `pub`. Cost: tests change, which the epic forbids ("moved, not edited", ticket line 40). Risk: the rule is broken.
+- (c) A `test-support` feature. Benefit: one gate for test APIs. Cost: a feature flag per crate. Risk: the same surface growth, behind a flag.
+
+Recommendation: (a) as decided, with the rustdoc hiding checked per batch. The check that items are hidden from rustdoc was not run here (unverified).
+
+Owner provides: a yes to (a), or a change of the decision.
+
+### Q2. The budget clause cannot be met.
+
+The epic says each crate's budget is lowered to the measured total (ticket line 51-55). The budget file is gone (`docs/dev/crate-budget.txt` does not exist, verified). This is the same question as ISS-061 Q2.
+
+Owner provides: whether the budget file returns. If not, the budget clause is removed from the epic text.
+
+### Q3. Full workspace gate for the next batch.
+
+Batch B1 merged on the `opts-wav` test result only. The full gate did not complete because the build ran out of disk (about 69 GB needed; ticket line 61). Options: (a) run the per-crate test for each batch, and the full gate on a machine with enough disk; (b) accept per-crate results as the gate for this ticket. Recommendation: (a). Owner provides: disk space on a machine, or a decision for (b).
+
+If the owner defers: batches continue on per-crate results, and the full gate stays skipped (the ticket says so).

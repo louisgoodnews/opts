@@ -60,3 +60,38 @@ Full note: [ISS-076 pedestrians research](../../../dev/research/iss076-pedestria
 - Holidays (§6): decision 0015 covers the timetable, not walkers. Walkers read the holiday kind, but the map's passenger curve has no day field, so holidays change nothing.
 - LOD (§7): frozen pose skips only the gait; no measurement exists. Procedure proposed; the owner runs it.
 - Open for the owner: a game run that shows a walker holding at red, and the LOD measurement.
+
+## Decision brief (2026-12-31)
+
+### Q1. What does a walker do at a signal-controlled crossing?
+
+The research says the crossing registration and holds are built, and proposes a walker rule: hold on red and yellow before entry. The stop-line end is open until OMSI's path direction is read (`docs/dev/research/iss076-pedestrians-2026-12-23.md`, section 3.4). Links to the crate: `crates/opts-sim-pedestrian/src/pedestrian/mod.rs` exists (verified).
+
+Options:
+- (a) Hold on red and yellow before the crossing (the research's rule). Benefit: matches the Done-when line ("walkers wait at a signal-controlled crossing"). Cost: the stop-line end needs the path direction from OMSI (prose reading only). Risk: a wrong stop line in some maps.
+- (b) Walkers ignore the signal and cross freely. Benefit: simplest. Cost: fails the Done-when. Risk: looks wrong in a game run.
+- (c) Walkers yield to traffic only. Benefit: no signal logic. Cost: same as (b) for the walker side. Risk: low.
+
+Recommendation: (a). Owner provides: the choice, and the game run that shows a walker holding at red (Q4).
+
+### Q2. Holidays: change nothing, or add a holiday curve?
+
+Decision 0015 covers the timetable, not walkers (`docs/decisions/0015-holidays-deferred-in-day-rule.md`, verified exists). Walkers read the holiday kind, but the map's passenger curve has no day field, so holidays change nothing (research §6).
+
+Options:
+- (a) Record holidays as a no-op for walkers and close the holiday item. Benefit: honest and cheap. Cost: no holiday behaviour. Risk: low.
+- (b) Add a holiday curve key. Benefit: a real effect. Cost: a format question (the map has no day field), and the format is not in the repository. Risk: a guess at the format.
+
+Recommendation: (a). Owner provides: the choice.
+
+### Q3. LOD model.
+
+Frozen pose beyond 60 m skips only the gait (research §7). No measurement exists. Options: (a) accept the frozen-beyond-60 m rule until measured (benefit: it exists; cost: untested cost); (b) measure on a dense tile first, then choose. Recommendation: (a) now, and (b) when the owner runs the dense tile.
+
+Owner provides: a LOD measurement on a dense tile, if (b).
+
+### Q4. Should AI traffic yield to walkers?
+
+Not built (research §2). Owner decides if yielding is in M-0050 or out. Recommendation: out for now, with a note, since the Done-when does not name it.
+
+If the owner defers: walkers hold at red (if Q1 is (a)), and traffic does not yield to them.

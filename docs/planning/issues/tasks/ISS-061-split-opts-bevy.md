@@ -90,3 +90,27 @@ Modules that depend on other modules (`environment`, `weather`, `camera`, `vehic
 [Research note](../../../dev/research/iss061-2026-12-24.md).
 
 The moves in this issue are already on master and `opts-bevy` is about 40,600 lines, but the budget gate that set the target was removed on 2026-11-27; the issue can likely close as superseded by ISS-065.
+
+## Decision brief (2026-12-31)
+
+### Q1. Close ISS-061 as superseded by ISS-065, or finish its target?
+
+The ticket's target is `opts-bevy` at or below 43,000 code lines, measured against a budget of 45,830 (lines 30, 41). The ticket's own research says the moves are already on master, `opts-bevy` is about 40,600 lines, and the budget gate was removed on 2026-11-27 (line 26 and the research note, `docs/dev/research/iss061-2026-12-24.md`).
+
+Checked here: `scripts/structure_audit.py` contains no budget reference (grep for "budget" gives no match). `docs/dev/crate-budget.txt` does not exist. `scripts/test_structure_audit.py` and several docs still mention the budget file (unverified whether those mentions are stale).
+
+Options:
+- (a) Close ISS-061 as superseded by ISS-065. Benefit: the ticket matches the code. Cost: none. Risk: if the budget gate comes back, the size target is lost.
+- (b) Keep it open and re-measure. Benefit: keeps a size target. Cost: it measures nothing without a gate. Risk: a ticket that cannot close.
+
+Recommendation: (a), unless the owner wants the budget back (Q2).
+
+Owner provides: the choice.
+
+### Q2. Does the line budget come back?
+
+Owner rule: the budget may not be raised (ticket line 32). Options: (a) the budget returns and ISS-061 and ISS-062 and ISS-094 use it; (b) no budget, and the size rules (file and function limits) stay the only size gate (CLAUDE.md §9). Recommendation: (b), since the gate was removed on purpose on 2026-11-27 (ticket line 26). Owner provides: the decision. It also affects ISS-062 and ISS-094.
+
+### Q3. Order with ISS-063.
+
+The remaining splits (light quality, audio, main camera) add Bevy-facing crates. Their Bevy rule was approved in ISS-063 (owner decision 2026-11-25, option 1). No new question here, but the rule text must be amended first (ISS-063 Q2).

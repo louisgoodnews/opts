@@ -79,3 +79,35 @@ Approved: the shared game-state crate `opts-game-state` (ISS-064 stage 2) depend
 [Research note](../../../dev/research/iss063-2026-12-24.md).
 
 Option 1 is in effect: rule 4 names the exempt crates, with `opts-bevy-core` as the facade; `opts-ambient-occlusion` and `opts-anti-alias` declare `bevy` and are on no exempt list.
+
+## Decision brief (2026-12-31)
+
+### Q1. Amend rule 4 to name the exempt crates (option 1 is approved but not written).
+
+Approved: option 1, and the shared game-state crate may depend on `bevy` (owner decision 2026-11-25, ticket lines 73-75). The ticket says the amendment "is not yet made" (line 75). The research says option 1 "is in effect" (`docs/dev/research/iss063-2026-12-24.md`, as quoted in the ticket at line 81). These two statements disagree.
+
+I could not find rule 4's text by grep in `docs/src/architecture/crate-graph.md` (unverified whether the text is in another page). Owner checks: whether the amendment is written, and where.
+
+Options:
+- (a) Write the amendment now, with the exempt list. Benefit: the rule matches the crates. Cost: one docs edit. Risk: low.
+- (b) Keep the rule unwritten. Benefit: none. Cost: the graph and the rule disagree. Risk: the rule checker (`scripts/crate_graph.py --check`, which checks the table, not the rule text, per ticket line 66) passes while the rule is wrong.
+
+Recommendation: (a).
+
+### Q2. Two crates declare `bevy` and are on no list: `opts-ambient-occlusion` and `opts-anti-alias`.
+
+The crate graph says both are "Bevy render components only" (`docs/src/architecture/crate-graph.md:160-161`, verified). Neither is on an exempt list, as the research says (ticket line 81).
+
+Options:
+- (a) Add both to the exempt list (Bevy-facing types only, no engine logic). Benefit: matches the approved option 1. Cost: a list entry. Risk: two more exempt crates. Their depends include `opts-bevy` (line 161), so they would also be in the ISS-095 cycle check.
+- (b) Route them through the facade `opts-bevy-core` (ISS-127). Benefit: the rule holds literally. Cost: a code change in two crates. Risk: build work.
+
+Recommendation: (a), for the reason of option 1, and check the cycle rule of ISS-095 first.
+
+### Q3. Owner decision needed: does the amendment name the reason per crate?
+
+Recommendation: yes, as the ticket asks (line 44).
+
+If the owner defers: the ISS-061 branch cannot merge with a clean crate graph check (ticket line 66).
+
+Owner provides: yes to (a) and the reason text for each exempt crate.

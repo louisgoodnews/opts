@@ -67,3 +67,28 @@ Done when:
 - Q-R02 and Q-R09: stay open. Remaining: the runtime fixture (Q-R02, Q-R02b, Q-R09, Q-R09b) and the report 04 discrepancy (Q-R09c).
 - `model_cfg.md` and `sco.md`: `sco.md` line 36 now carries the counted folder rule. `model_cfg.md` is unchanged: no rule is confirmed for bump maps.
 - Report 04's Resolution statistics are not edited. The new note is not yet cited from `model_cfg.md`.
+
+## Decision brief (2026-12-31)
+
+### Q1. What do the 6,067 dangling bump-map names mean for OMSI?
+
+96.1 % (5,829) are one cross-vehicle copy pattern: `sd80_bump.bmp` and two other names, which exist in other vehicles' texture folders (status update 2026-11-29; `docs/dev/research/iss101-bumpmap-2026-11-29.md`). No spec rule explains them. In OPTS a missing bump map is parsed and never loaded, so it is a no-op (ticket status; not re-checked here).
+
+Options:
+- (a) Record them as dangling for OMSI too, with the count and the scan. Benefit: true and cheap. Cost: OMSI's own behaviour stays unknown. Risk: a visual gap on some vehicles.
+- (b) Find a fallback rule (cross-vehicle copy) and add it. Benefit: matches a pattern. Cost: no spec rule yet, so a guess. Risk: wrong copies.
+- (c) Run the runtime fixture (Q-R02 and Q-R02b) first. Benefit: observed. Cost: a game run.
+
+Recommendation: (a) now, and (c) if the look matters. Owner provides: a game run for (c), and a look at one vehicle with a missing bump map.
+
+### Q2. Which scenery `[matl]` count is correct: 2,863 or 5,274?
+
+The recount gives 2,863 of 29,961 (9.6 %), and report 04's 5,274 is not reproduced (status update). Options: (a) cite 2,863 with the scan, and mark report 04's figure as a discrepancy (Q-R09c); (b) re-run report 04. Recommendation: (a), since the report's body is frozen (ticket line 54).
+
+Owner provides: the choice.
+
+### Q3. Does OMSI skip a missing name, or fail the object?
+
+Open (ticket Next 4). The same question covers scenery `[mesh]` (8.2 %, 5,964 of 72,879). Needs a game run with a fixture. Owner provides: the run.
+
+If the owner defers: the dangling groups are recorded with counts only, and `model_cfg.md` stays without a rule for bump maps (as the status says).

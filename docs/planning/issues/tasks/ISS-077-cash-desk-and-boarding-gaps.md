@@ -51,3 +51,27 @@ experiment note that the status sync did not find.
 ## Research (2026-12-24)
 
 Desk research: [cash desk and open boarding items](../../../dev/research/iss077-2026-12-24.md). The cash desk model, change rule and paid and unpaid tests are on `master` (`8f548da4`); the driver-facing interaction and `GivenTicket` remain open, and the passengers page still says "not built".
+
+## Decision brief (2026-12-31)
+
+### Q1. What does the player do at the cash desk, and what do passengers pay?
+
+Open: the ticket's Next 1 asks for a spec in `docs/src/simulation/passengers.md` (the page exists, verified). The cash desk model, the change rule and the paid and unpaid tests are on master (`8f548da4`, ticket line 13 and research). The driver-facing interaction is not built.
+
+Options:
+- (a) Write the spec for the interaction, then build it on the existing fare code. Benefit: the player's part is designed once. Cost: a design session and a build. Risk: a UI that does not fit the cab.
+- (b) Close the cash desk as "model only" for now. Benefit: no new interaction. Cost: the card's "cash desk open" stays unless edited. Risk: the Done-when "works in a recorded game run" is not met.
+
+Recommendation: (a) when M-0101 is the next active work; otherwise (b), with the card saying so. Owner provides: the choice and, for (a), what the player presses.
+
+### Q2. The E6 note: write it or withdraw the claim?
+
+The callback docs claim an E6 experiment note that the status sync did not find (`docs/src/roadmap/phase-4/M-0101.md:36`, verified: the line names "experiment E6"). Options: (a) withdraw the claim from the docs (benefit: cheap, honest; cost: the index-space documentation is missing). (b) Run E6 and write the note (cost: a game run). Recommendation: (a) now, and (b) later if the callbacks need it.
+
+Owner provides: the choice.
+
+### Q3. Driver-facing ticket part (`GivenTicket`).
+
+The test for `GivenTicket` is missing (ISS-027, M-0101 acceptance 2). This is the same gap in a different ticket. Owner decides whether ISS-077 or ISS-027 owns it. Recommendation: ISS-027 owns the test, and ISS-077 owns the interaction.
+
+If the owner defers: the cash desk stays model-only, and the E6 claim stays in the docs.

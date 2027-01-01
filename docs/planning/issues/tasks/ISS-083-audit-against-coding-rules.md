@@ -45,3 +45,31 @@ The coding rules are written down ([standards](../../../src/contributing/standar
 ## Research (2026-12-24)
 
 Desk research: [audit against the coding rules](../../../dev/research/iss083-2026-12-24.md). Approximate counts show about 10 files over 150 code lines with an empty ratchet, 8 dead-code allows, and four Bevy-dependent crates, one of which conflicts with an owner note; the audit script, clippy and tests were not run.
+
+## Decision brief (2026-12-31)
+
+### Q1. Fix the violations first, or change the rules first?
+
+The ticket asks the owner to decide for each rule that is wrong or out of date (Done when, line 43). The research gives approximate counts only: about 10 files over 150 code lines with an empty ratchet, 8 dead-code allows, and four Bevy-dependent crates (`docs/dev/research/iss083-2026-12-24.md`). The audit script, clippy and the tests were not run in the research, and not in this brief.
+
+Options:
+- (a) Fix clear violations first, in small batches, and bring the rule questions to the owner after. Benefit: progress without waiting. Cost: some fixes may be undone if a rule changes. Risk: low.
+- (b) Decide every rule first. Benefit: no rework. Cost: the audit stalls until the owner answers. Risk: slow.
+
+Recommendation: (a), for violations nobody disputes (for example the file-length violations, which `scripts/structure_audit.py` checks, CLAUDE.md §9). The Bevy question waits for ISS-063.
+
+Owner provides: the choice, and the list of rules the owner thinks are out of date.
+
+### Q2. Dead-code allows (8): remove or justify?
+
+Options: (a) remove (benefit: less code; cost: a review per allow); (b) keep and record the reason (cost: a reason per allow). Recommendation: (a) for any allow without a reason; the research gave only the count, not the list.
+
+### Q3. Bevy in four crates.
+
+The owner decision of 2026-12-21 says Bevy is out of four crates (ticket line 26). ISS-063 approved option 1 (exempt crates). Owner confirms which of the two decisions governs, because they may conflict for one crate. Recommendation: ISS-063's option 1 governs, and the four-crate decision is reworded to name the exempt list.
+
+### Q4. Test temp files.
+
+The owner decision of 2026-12-21 says tests use the project's temp folder rule (CLAUDE.md §3). Status not checked in this brief (unverified). Owner provides: confirmation that it is still wanted.
+
+If the owner defers: the audit stays partly done and the ticket stays in progress.
