@@ -30,3 +30,29 @@ Open: `controls.rebind` (gamepad and wheel, M-0035; see ISS-049) and `gameplay.t
 - [ ] The `controls.rebind` row is real, for gamepad and wheel bindings (M-0035; see ISS-049).
 - [ ] The `gameplay.time_scale` row is real.
 - [ ] `docs/src/reference/settings.md` is regenerated after the change, and the settings registry tests pass.
+
+## Decision brief (2026-12-31)
+
+**Question 1.** Where does gamepad and wheel rebinding (`controls.rebind`) belong: M-0142 or M-0035? The two milestone pages contradict each other.
+
+**Options**
+1. *Move it to M-0035 and correct the M-0142 status line.* Benefit: matches the owner decision of 2026-11-22 recorded in ISS-049. Cost: one docs edit. Risk: low.
+2. *Put gamepad and wheel into M-0142's scope.* Benefit: rebinding lives in one place. Cost: M-0142 grows; the device work it names as M-0035's is duplicated. Risk: scope creep.
+3. *Leave the row as "not available yet" until the hardware work is done.* Benefit: honest. Cost: the registry keeps an open row. Risk: none beyond the open row.
+
+**Evidence**
+- `docs/planning/issues/gaps/ISS-049-gamepad-wheel-and-desk-input.md:25`: owner decision of 2026-11-22 places gamepad and wheel in M-0035.
+- `ISS-049` lines 36-37 and 46: M-0142's status and out-of-scope section disagree with each other; the analogue axes are not rebindable.
+- `docs/src/reference/settings.md:227`: `gameplay.time_scale` row reads "not available yet (M-0064)".
+
+**Recommendation: option 1.** It matches the recorded owner decision. The edit is to M-0142's status line only.
+
+**Question 2.** Should `gameplay.time_scale` become a real setting?
+**Options:** (a) implement the row on top of the existing `sim.time_scale` control method (`docs/src/reference/control-protocol.md:295`), range 0 to 60, default 1; (b) remove the row from the registry; (c) leave it as is.
+**Recommendation: (a)**, with a cap and a note on physics stability. Stability at high scales is **unverified**; a test must show the vehicle model does not diverge at, for example, 60x. Note that `settings.md:227` ties the row to M-0064, which is the HUD milestone; that link looks wrong and should be corrected with (a).
+
+**Question 3 (blocks the gamepad part).** Is `hidapi` allowed? ISS-049 line 26 names a licence review (a C library with a GPL header in `build.rs`) and a hardware wheel test (axis codes, dead zone). **Recommendation:** no dependency is added until the licence review is written down.
+
+**If the owner defers:** the two rows stay "not available yet"; the registry is otherwise complete (38/38 tests, per `M-0063.md:7`).
+
+**What the owner provides:** the option for Q1; a yes/no on `time_scale` as a user setting; a decision on `hidapi`; a physical wheel or gamepad for the hardware test.

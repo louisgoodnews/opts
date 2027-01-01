@@ -27,3 +27,20 @@ Open: the comparison with OMSI needs a person with OMSI.
 
 - [ ] A screenshot in a right-hand curve is compared with OMSI by a person who has OMSI.
 - [ ] The result is recorded in the issue: the sign is confirmed, or the decision is reopened.
+
+## Decision brief (2026-12-31)
+
+**Question 1. Does the published `articulation_<k>_alpha` sign match OMSI in a right-hand curve?**
+
+**Status of the decision.** The owner decided on 2026-11-17 that the published alpha is counter-clockwise positive, so a right-hand curve gives alpha > 0 and the bellows turn with the follower body. The OPTS side is pinned by a test (`published_alpha_is_positive_in_a_right_hand_curve_and_negative_in_a_left_hand_one`, cited in `docs/src/roadmap/phase-4/M-0053.md:46`). What OMSI does is still open.
+
+**Options**
+1. *Compare one screenshot in a right-hand curve with OMSI (and the beta sign, Q-ART-02, in the same run).* Benefit: closes both questions with one session. Cost: a person with OMSI and a running game. Risk: if OMSI differs, the decision is reopened, which is the point.
+2. *Accept the 2026-11-17 decision without an OMSI check.* Benefit: no work. Cost: Q-ART-01 stays formally open. Risk: the bellows may turn the wrong way in the real game.
+3. *Reopen the decision now.* Benefit: none without evidence. Cost: churn. Risk: high.
+
+**Recommendation: option 1**, run as one check covering alpha and beta. The articulated bus named in `docs/planning/BOARD.md:113` is a suitable vehicle.
+
+**If the owner defers:** the sign stays as decided; the bellows may be wrong in OMSI's eyes; the questions stay open.
+
+**What the owner provides:** a person with OMSI to take the screenshot in a right-hand curve (and, if possible, a left-hand one); the result is recorded in the issue.
