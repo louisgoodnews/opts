@@ -2,15 +2,15 @@
 id: ISS-337
 type: task
 title: "Move inline unit-test modules to <module>/tests/*.rs (decision 0094)"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: null
 milestone: null
 epic: ISS-152
 blocked_by: []
 relates_to: [ISS-333, ISS-334]
-commits: []
+commits: [32f3a4b3]
 labels: [structure, template, tests]
 created: 2027-01-01
 updated: 2027-01-01

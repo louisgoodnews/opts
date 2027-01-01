@@ -36,7 +36,7 @@
 - [ISS-303](issues/tasks/ISS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name · task · high · M-0054
 - [ISS-322](issues/epics/ISS-322-anima-cost-measurement.md) Epic: Anima budget and cost measurement · epic · high · docs · research
 - [ISS-326](issues/epics/ISS-326-epic-benchmark-provenance-and-replay-measurement.md) Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) · epic · high · research · performance
-- [ISS-338](issues/tasks/ISS-338-opts-book-out-of-docs-src.md) Take the template's book in docs/src; move the OPTS book to its own folder · task · high · structure · template · docs · blocked by ISS-337
+- [ISS-338](issues/tasks/ISS-338-opts-book-out-of-docs-src.md) Take the template's book in docs/src; move the OPTS book to its own folder · task · high · structure · template · docs
 - [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) Visual check: scenery facade with glass windows at street level, with and without AO · task · medium · M-0176
 - [ISS-145](issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) Epic: editor builder tool for procedural generation, and an asset library · epic · medium · M-0181
 - [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md) OMSI tiles and meshes are read whole and bone payloads are copied · task · medium · M-0192
@@ -93,7 +93,7 @@
 
 _None._
 
-## In Progress (125)
+## In Progress (124)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -138,7 +138,6 @@ _None._
 - [ISS-299](issues/bugs/ISS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · high · M-0054
 - [ISS-313](issues/tasks/ISS-313-blocking-paths-for-specific-vehicle-types.md) Blocking paths for specific vehicle types · task · high · M-0049
 - [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · high · process · tooling · decision
-- [ISS-337](issues/tasks/ISS-337-unit-tests-into-module-tests-folder.md) Move inline unit-test modules to <module>/tests/*.rs (decision 0094) · task · high · structure · template · tests
 - [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story · medium
 - [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · medium · M-0176
 - [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug · medium
@@ -243,7 +242,7 @@ _None._
 - [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by ISS-270, ISS-271
 - [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by ISS-326, ISS-331
 
-## Closed (86)
+## Closed (87)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -275,6 +274,7 @@ _None._
 - [ISS-245](issues/tasks/ISS-245-git-hook-not-installed.md) The git pre-commit hook is not installed in this clone · task · high · completed
 - [ISS-246](issues/tasks/ISS-246-owner-decisions-batch.md) Owner decisions open after the 2026-12-27 research · task · high · completed
 - [ISS-332](issues/tasks/ISS-332-board-generated-from-ticket-files.md) Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status · task · high · completed · planning · tooling
+- [ISS-337](issues/tasks/ISS-337-unit-tests-into-module-tests-folder.md) Move inline unit-test modules to <module>/tests/*.rs (decision 0094) · task · high · completed · structure · template · tests
 - [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · medium · M-0052 · completed
 - [ISS-152](issues/epics/ISS-152-epic-align-opts-to-template-project.md) Epic: align OPTS to the template project (standard crates: cli, logging, debugging) · epic · medium · M-0182 · completed
 - [ISS-154](issues/bugs/ISS-154-vehicle-menu-rebuilt-every-frame.md) The in-simulation vehicle menu is rebuilt every frame: no background, clicks do not register · bug · medium · completed
