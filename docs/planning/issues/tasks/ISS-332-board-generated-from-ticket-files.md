@@ -2,15 +2,15 @@
 id: ISS-332
 type: task
 title: "Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status"
-status: ready
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: null
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [ISS-251, ISS-333]
-commits: []
+commits: [71df3e09]
 labels: [planning, tooling]
 created: 2027-01-01
 updated: 2027-01-01
@@ -29,15 +29,18 @@ The owner asked for:
 
 ## Done when
 
-- [ ] `scripts/planning/planning.py generate` also writes `docs/planning/BOARD.md`, with one column per status and one card per ticket, from the frontmatter.
-- [ ] `BOARD.md` carries a header that says it is generated and must not be edited by hand.
-- [ ] Every ticket in `docs/planning/issues/` appears exactly once on the board. `planning.py check` fails when one is missing or in a wrong column.
-- [ ] The milestone status in `docs/src/roadmap/` and in `ROADMAP.md` is compared with the same data; a difference is a check failure, not a silent one.
-- [ ] `board_status.py` and `roadmap_audit.py` are updated or retired so that they read the generated board. Their tests in `scripts/test_board_status.py` and `scripts/test_roadmap_audit.py` pass.
-- [ ] Decision 0093 (and 0059 D4) is superseded by a new decision record that says the board is generated.
-- [ ] The rules in `docs/rules/planning.md` and CLAUDE.md §6 say the board is generated, not written by hand.
+- [x] `scripts/planning/planning.py generate` also writes `docs/planning/BOARD.md`, with one column per status and one card per ticket, from the frontmatter.
+- [x] `BOARD.md` carries a header that says it is generated and must not be edited by hand.
+- [x] Every ticket in `docs/planning/issues/` appears exactly once on the board. `planning.py check` fails when one is missing or in a wrong column.
+- [x] The milestone status in `docs/src/roadmap/` and in `ROADMAP.md` is compared with the same data; a difference is a check failure, not a silent one.
+- [x] `board_status.py` and `roadmap_audit.py` are updated or retired so that they read the generated board. Their tests in `scripts/test_board_status.py` and `scripts/test_roadmap_audit.py` pass.
+- [x] Decision 0093 (and 0059 D4) is superseded by a new decision record that says the board is generated.
+- [x] The rules in `docs/rules/planning.md` and CLAUDE.md §6 say the board is generated, not written by hand.
 
 ## Notes
+
+- Done in `71df3e09`: `planning.py` writes `BOARD.md` through `board_view.py`; `board_status.py` retired; the open-milestone list keeps the roadmap audit's B01 rule. The markdown parser is the standard library already used by `planning.py`: no pip package was needed.
+- The old board is archived at `docs/planning/archive/BOARD-2026-12-31.md`. Its non-ticket cards (milestone rows, owner-decision lines) are not on the new board, except the open milestones, which the board lists.
 
 - Related: ISS-251 (board generation, owner question, earlier) must be answered by this change or closed as superseded.
 - The commit cites the ticket ID and the placeholder milestone must be replaced by a real milestone number before merge (CLAUDE.md §7).

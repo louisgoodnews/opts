@@ -89,9 +89,8 @@
 - [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) Ego view linked to the player character is missing · story · low
 - [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) W cannot be bound in the tram layout, although the page says it is free · bug · low · M-0141
 
-## Ready (2)
+## Ready (1)
 
-- [ISS-332](issues/tasks/ISS-332-board-generated-from-ticket-files.md) Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status · task · high · planning · tooling
 - [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · high · process · tooling · decision
 
 ## In Progress (121)
@@ -240,7 +239,7 @@
 - [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by ISS-270, ISS-271
 - [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by ISS-326, ISS-331
 
-## Closed (84)
+## Closed (85)
 
 - [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -271,6 +270,7 @@
 - [ISS-244](issues/bugs/ISS-244-runner-skipped-count.md) Gate summary says 0 skipped while tests were skipped · bug · high · M-0052 · completed
 - [ISS-245](issues/tasks/ISS-245-git-hook-not-installed.md) The git pre-commit hook is not installed in this clone · task · high · completed
 - [ISS-246](issues/tasks/ISS-246-owner-decisions-batch.md) Owner decisions open after the 2026-12-27 research · task · high · completed
+- [ISS-332](issues/tasks/ISS-332-board-generated-from-ticket-files.md) Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status · task · high · completed · planning · tooling
 - [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · medium · M-0052 · completed
 - [ISS-152](issues/epics/ISS-152-epic-align-opts-to-template-project.md) Epic: align OPTS to the template project (standard crates: cli, logging, debugging) · epic · medium · M-0182 · completed
 - [ISS-154](issues/bugs/ISS-154-vehicle-menu-rebuilt-every-frame.md) The in-simulation vehicle menu is rebuilt every frame: no background, clicks do not register · bug · medium · completed

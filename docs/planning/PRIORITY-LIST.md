@@ -80,153 +80,152 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 72 | [ISS-314](issues/epics/ISS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | blocked | - | ISS-318 |
 | 73 | [ISS-322](issues/epics/ISS-322-anima-cost-measurement.md) | Epic: Anima budget and cost measurement | epic | high | - | backlog | - | - |
 | 74 | [ISS-326](issues/epics/ISS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
-| 75 | [ISS-332](issues/tasks/ISS-332-board-generated-from-ticket-files.md) | Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status | task | high | - | ready | - | - |
-| 76 | [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | ready | - | - |
-| 77 | [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
-| 78 | [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
-| 79 | [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) | Visual check: scenery facade with glass windows at street level, with and without AO | task | medium | - | backlog | M-0176 | - |
-| 80 | [ISS-145](issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) | Epic: editor builder tool for procedural generation, and an asset library | epic | medium | - | backlog | M-0181 | - |
-| 81 | [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) | The in-game Settings pane does not scroll | bug | medium | - | in-progress | - | - |
-| 82 | [ISS-148](issues/bugs/ISS-148-snow-cover-flickers-with-camera-distance.md) | Snow on splines, roads and trees appears and disappears with the camera distance | bug | medium | - | in-progress | - | - |
-| 83 | [ISS-151](issues/bugs/ISS-151-bus-creeps-in-neutral-and-on-flat-ground.md) | The MAN SD200 creeps from rest in neutral and in drive with the pedal released | bug | medium | - | in-progress | - | - |
-| 84 | [ISS-153](issues/bugs/ISS-153-rail-trains-on-normal-tracks.md) | Rail vehicles drive on the normal railroads, not on their own track | bug | medium | - | in-progress | - | - |
-| 85 | [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md) | OMSI tiles and meshes are read whole and bone payloads are copied | task | medium | - | backlog | M-0192 | - |
-| 86 | [ISS-167](issues/tasks/ISS-167-perf-n3-script-tape.md) | N3: compile vehicle scripts to a flat tape per vehicle class (research) | task | medium | - | backlog | M-0194 | - |
-| 87 | [ISS-172](issues/tasks/ISS-172-perf-n8-arc-length-tables.md) | N8: arc-length lookup tables for lane geometry (research) | task | medium | - | backlog | M-0195 | - |
-| 88 | [ISS-173](issues/tasks/ISS-173-perf-n9-class-collision-grids.md) | N9: static CSR collision grid and per-class traffic grids | task | medium | - | backlog | M-0196 | - |
-| 89 | [ISS-175](issues/tasks/ISS-175-perf-c2-opts-omsi-view.md) | C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar | task | medium | - | backlog | M-0197 | - |
-| 90 | [ISS-179](issues/tasks/ISS-179-perf-c6-opts-gpu-cull-deferred.md) | C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred | task | medium | - | backlog | - | - |
-| 91 | [ISS-197](issues/tasks/ISS-197-m0066-lead-signoff-and-size-limit-test.md) | Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) | task | medium | - | in-progress | - | - |
-| 92 | [ISS-200](issues/epics/ISS-200-blender-agent-toolkit-epic.md) | Epic: Blender agent toolkit for OPTS content | epic | medium | - | in-progress | M-0201 | - |
-| 93 | [ISS-215](issues/epics/ISS-215-epic-opts-scripting-language-and-built-in-editor.md) | Epic: OPTS scripting language and built-in editor | epic | medium | - | in-progress | M-0202 | - |
-| 94 | [ISS-223](issues/tasks/ISS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) | Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted | task | medium | - | backlog | M-0202 | - |
-| 95 | [ISS-224](issues/tasks/ISS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) | Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary | task | medium | - | blocked | M-0202 | ISS-223 |
-| 96 | [ISS-226](issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) | Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 | task | medium | - | in-progress | M-0202 | - |
-| 97 | [ISS-227](issues/tasks/ISS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | blocked | M-0202 | ISS-223, ISS-226 |
-| 98 | [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md) | cache lane sample lists and measure the obstacle pass | task | medium | - | backlog | M-0195 | - |
-| 99 | [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) | CSR collision grid bench against the HashMap grid | task | medium | - | backlog | M-0196 | - |
-| 100 | [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | ISS-240 |
-| 101 | [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
-| 102 | [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
-| 103 | [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | backlog | M-0208 | - |
-| 104 | [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
-| 105 | [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
-| 106 | [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
-| 107 | [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
-| 108 | [ISS-260](issues/tasks/ISS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
-| 109 | [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | ISS-260 |
-| 110 | [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | blocked | M-0209 | ISS-261 |
-| 111 | [ISS-263](issues/tasks/ISS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | blocked | M-0209 | ISS-262 |
-| 112 | [ISS-273](issues/bugs/ISS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) | Doors 3 and 4 do not open with Shift+/ or Shift+* | bug | medium | - | in-progress | M-0141 | - |
-| 113 | [ISS-274](issues/bugs/ISS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) | Wipers cannot be switched on except with the W key | bug | medium | - | in-progress | M-0141 | - |
-| 114 | [ISS-275](issues/bugs/ISS-275-vehicle-list-long-names-are-cut-off.md) | Vehicle list: long names are cut off | bug | medium | - | in-progress | M-0145 | - |
-| 115 | [ISS-277](issues/tasks/ISS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) | Audio spec: [volcurve] script variables and OMSI's [3d] fall-off | task | medium | - | in-progress | M-0027 | - |
-| 116 | [ISS-278](issues/tasks/ISS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) | Local CI: green run of the local-ci job on Windows and macOS | task | medium | - | in-progress | - | - |
-| 117 | [ISS-282](issues/bugs/ISS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) | Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt | bug | medium | - | backlog | - | - |
-| 118 | [ISS-283](issues/bugs/ISS-283-bremen-borchsholt-street-texture.md) | Bremen Borchsholt: street texture | bug | medium | - | backlog | - | - |
-| 119 | [ISS-284](issues/bugs/ISS-284-berlin-westerwaldstrasse-floating-cars.md) | Berlin Westerwaldstraße: floating cars | bug | medium | - | backlog | - | - |
-| 120 | [ISS-285](issues/tasks/ISS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) | Settings registry: controls.rebind and gameplay.time_scale rows | task | medium | - | in-progress | M-0063 | - |
-| 121 | [ISS-287](issues/tasks/ISS-287-hud-review-sign-off-and-glance-time-measurement.md) | HUD review sign-off and glance-time measurement | task | medium | - | backlog | M-0064 | - |
-| 122 | [ISS-289](issues/tasks/ISS-289-accessibility-audit-leftovers-screen-reader-gamepad-and-wheel-checks.md) | Accessibility audit leftovers: screen reader, gamepad and wheel checks | task | medium | - | backlog | M-0071 | - |
-| 123 | [ISS-295](issues/tasks/ISS-295-q-art-01-sign-check-screenshot-in-a-right-hand-curve.md) | Q-ART-01 sign check: screenshot in a right-hand curve | task | medium | - | backlog | M-0053 | - |
-| 124 | [ISS-296](issues/tasks/ISS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) | Implement one-shot trigger system and cockpit acoustics | task | medium | - | in-progress | M-0027 | - |
-| 125 | [ISS-297](issues/tasks/ISS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) | Read Weather fog and clouds.cfg; remove hard-coded fallback lighting | task | medium | - | in-progress | M-0025 | - |
-| 126 | [ISS-298](issues/tasks/ISS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) | Script-effect checks S0 to S5; audio recorded only | task | medium | - | in-progress | M-0054 | - |
-| 127 | [ISS-304](issues/bugs/ISS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) | MAN NLC 21: engine sound is silent inside the trailer | bug | medium | - | backlog | - | - |
-| 128 | [ISS-305](issues/bugs/ISS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) | AI vehicle sounds are all the same and too loud, especially inside the bus | bug | medium | - | backlog | - | - |
-| 129 | [ISS-311](issues/bugs/ISS-311-vehicle-assets-are-not-released-on-despawn.md) | Vehicle assets are not released on despawn | bug | medium | - | backlog | M-0108 | - |
-| 130 | [ISS-315](issues/epics/ISS-315-offline-tile-visibility.md) | Epic: offline portal and cell visibility for map tiles | epic | medium | - | blocked | - | ISS-318 |
-| 131 | [ISS-316](issues/epics/ISS-316-far-field-traffic-tiers.md) | Epic: far-field traffic tiers with exact lane-queue handoff | epic | medium | - | blocked | - | ISS-318 |
-| 132 | [ISS-317](issues/epics/ISS-317-dds-mip-loading-by-screen-size.md) | Epic: DDS mip loading sized by projected texture size | epic | medium | - | blocked | - | ISS-318 |
-| 133 | [ISS-318](issues/epics/ISS-318-replay-driven-frame-benchmark.md) | Epic: replay-driven frame benchmark from the scripted drive | epic | medium | - | backlog | - | - |
-| 134 | [ISS-320](issues/epics/ISS-320-anima-compile-speed.md) | Epic: Anima compile speed (parse, check, startup) | epic | medium | - | blocked | - | ISS-260 |
-| 135 | [ISS-321](issues/epics/ISS-321-anima-runtime-speed-and-memory.md) | Epic: Anima run speed and memory per instance | epic | medium | - | blocked | - | ISS-262, ISS-323 |
-| 136 | [ISS-323](issues/tasks/ISS-323-anima-performance-spec-decisions.md) | Anima performance: owner decisions D1 to D5 | task | medium | - | backlog | - | - |
-| 137 | [ISS-327](issues/epics/ISS-327-epic-derived-data-cache-key-fingerprint.md) | Epic: chain-cache key from a generator fingerprint instead of a constant (P1) | epic | medium | - | blocked | - | ISS-326 |
-| 138 | [ISS-328](issues/epics/ISS-328-epic-build-freshness-without-the-post-restore-touch.md) | Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) | epic | medium | - | blocked | - | ISS-331 |
-| 139 | [ISS-329](issues/epics/ISS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | blocked | - | ISS-326 |
-| 140 | [ISS-331](issues/tasks/ISS-331-owner-decisions-from-cross-runtime-proposals.md) | Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) | task | medium | - | backlog | - | - |
-| 141 | [ISS-333](issues/tasks/ISS-333-align-with-agentic-starter-template.md) | Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps | task | medium | - | backlog | M-0182 | - |
-| 142 | [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) | M-0124 marked complete with an open item | task | low | minor | in-progress | M-0124 | - |
-| 143 | [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) | Electric bus state of charge is not read | gap | low | minor | in-progress | M-0123 | - |
-| 144 | [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) | ABS and ASR driver aids are not evidenced | gap | low | minor | backlog | M-0165 | - |
-| 145 | [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) | Multiplayer and co-op dispatch have no scope note | gap | low | minor | backlog | - | - |
-| 146 | [ISS-048](issues/gaps/ISS-048-challenges-and-scoring.md) | Challenges and scoring have no plan | gap | low | minor | in-progress | M-0172 | - |
-| 147 | [ISS-049](issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) | Gamepad, wheel and driver's desk input | task | low | minor | in-progress | M-0035 | - |
-| 148 | [ISS-050](issues/gaps/ISS-050-virtual-reality.md) | Virtual reality has no decision | gap | low | minor | backlog | - | - |
-| 149 | [ISS-051](issues/tasks/ISS-051-community-content-sharing.md) | Sharing and distribution of community content | task | low | minor | backlog | - | - |
-| 150 | [ISS-053](issues/tasks/ISS-053-stop-dependent-fares.md) | Fare computation and stop-dependent prices | task | low | minor | in-progress | M-0170 | - |
-| 151 | [ISS-054](issues/tasks/ISS-054-roaming-emergency-services.md) | Roaming emergency and service vehicles depend on the map's global.cfg | task | low | minor | backlog | M-0173 | - |
-| 152 | [ISS-055](issues/bugs/ISS-055-menu-alignment.md) | Key chips of different width push the Help table's descriptions out of line | bug | low | minor | in-progress | M-0174 | - |
-| 153 | [ISS-056](issues/bugs/ISS-056-reset-label-contrast.md) | The Reset label is nearly invisible on the light theme | bug | low | minor | in-progress | M-0065 | - |
-| 154 | [ISS-058](issues/bugs/ISS-058-man-en92-roof-transparent.md) | MAN EN92 bus roof is partially transparent | bug | low | minor | in-progress | - | - |
-| 155 | [ISS-070](issues/tasks/ISS-070-tile-streaming-async-jobs.md) | Tile streaming has no async chunk jobs and no opts-bevy module | task | low | minor | in-progress | M-0024 | - |
-| 156 | [ISS-072](issues/tasks/ISS-072-ai-traffic-control-and-calibration.md) | AI traffic control methods, splines, legacy AI lists and calibration | task | low | minor | in-progress | M-0049 | - |
-| 157 | [ISS-073](issues/gaps/ISS-073-sound-events-not-wired.md) | Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps | gap | low | minor | in-progress | M-0102 | - |
-| 158 | [ISS-076](issues/tasks/ISS-076-pedestrians-crossings-holidays-lod.md) | Pedestrians: crossings and signals, holidays, separation and LOD | task | low | minor | in-progress | M-0050 | - |
-| 159 | [ISS-077](issues/tasks/ISS-077-cash-desk-and-boarding-gaps.md) | Passengers: the cash desk and open boarding items | task | low | minor | in-progress | M-0101 | - |
-| 160 | [ISS-078](issues/tasks/ISS-078-ai-scripts-near-the-player.md) | AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model | task | low | minor | in-progress | M-0103 | - |
-| 161 | [ISS-081](issues/gaps/ISS-081-script-animation-screenshot-check.md) | In-game screenshot check of script-driven animation (SD200) is not done | gap | low | minor | backlog | M-0045 | - |
-| 162 | [ISS-082](issues/gaps/ISS-082-credits-screen-missing.md) | There is no Credits screen | gap | low | minor | in-progress | - | - |
-| 163 | [ISS-090](issues/epics/ISS-090-epic-split-opts-light-quality.md) | Epic: split opts-light-quality into smaller crates | epic | low | minor | in-progress | - | - |
-| 164 | [ISS-092](issues/epics/ISS-092-epic-split-opts-spatial-zones.md) | Epic: split opts-spatial-zones into smaller crates | epic | low | minor | in-progress | - | - |
-| 165 | [ISS-096](issues/epics/ISS-096-epic-opts-debugger-toolkit.md) | Epic: opts-debugger, a development toolkit crate | epic | low | minor | in-progress | - | - |
-| 166 | [ISS-101](issues/tasks/ISS-101-dangling-bump-map-and-scenery-texture-references.md) | Explain the dangling bump-map and scenery texture references | task | low | minor | in-progress | - | - |
-| 167 | [ISS-103](issues/tasks/ISS-103-spec-metadata-opts-core-drift.md) | Correct the parser metadata of the format specs | task | low | minor | in-progress | - | - |
-| 168 | [ISS-104](issues/tasks/ISS-104-spec-only-file-types-decision.md) | Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf) | task | low | minor | in-progress | - | - |
-| 169 | [ISS-105](issues/tasks/ISS-105-map-tile-existence-recount.md) | Re-count the map tiles that exist and fix the spec figure | task | low | minor | in-progress | - | - |
-| 170 | [ISS-107](issues/tasks/ISS-107-inventory-count-reconciliation.md) | Reconcile the install counts used by the specs | task | low | minor | in-progress | - | - |
-| 171 | [ISS-108](issues/tasks/ISS-108-knowledge-hub-validation-check.md) | Build the knowledge hub validation check and make the counts re-runnable | task | low | minor | in-progress | - | - |
-| 172 | [ISS-109](issues/epics/ISS-109-epic-omsi-reader-foundation.md) | Epic: an OMSI reader foundation (file lookup and reading, text and binary branches) | epic | low | minor | in-progress | - | - |
-| 173 | [ISS-110](issues/tasks/ISS-110-reader-rdy.md) | Reader for `.rdy` files | task | low | minor | in-progress | - | - |
-| 174 | [ISS-111](issues/tasks/ISS-111-reader-rra.md) | Reader for `.rra` files | task | low | minor | in-progress | - | - |
-| 175 | [ISS-112](issues/tasks/ISS-112-reader-ocu.md) | Reader for `.ocu` files | task | low | minor | in-progress | - | - |
-| 176 | [ISS-113](issues/tasks/ISS-113-reader-amf.md) | Reader for `.amf` files | task | low | minor | in-progress | - | - |
-| 177 | [ISS-114](issues/tasks/ISS-114-reader-oop.md) | Reader for `.oop` files | task | low | minor | in-progress | - | - |
-| 178 | [ISS-115](issues/tasks/ISS-115-reader-olf.md) | Reader for `.olf` files | task | low | minor | in-progress | - | - |
-| 179 | [ISS-116](issues/tasks/ISS-116-reader-html.md) | Reader for `.html` files | task | low | minor | in-progress | - | - |
-| 180 | [ISS-117](issues/tasks/ISS-117-reader-kyb.md) | Reader for `.kyb` files | task | low | minor | in-progress | - | - |
-| 181 | [ISS-118](issues/tasks/ISS-118-reader-off.md) | Reader for `.off` files | task | low | minor | in-progress | - | - |
-| 182 | [ISS-119](issues/tasks/ISS-119-reader-xsli.md) | Reader for `.xsli` files | task | low | minor | in-progress | - | - |
-| 183 | [ISS-120](issues/tasks/ISS-120-reader-itx.md) | Reader for `.itx` files | task | low | minor | in-progress | - | - |
-| 184 | [ISS-121](issues/tasks/ISS-121-reader-ipr.md) | Reader for `.ipr` files | task | low | minor | in-progress | - | - |
-| 185 | [ISS-122](issues/tasks/ISS-122-reader-kennz.md) | Reader for `.kennz` files | task | low | minor | in-progress | - | - |
-| 186 | [ISS-123](issues/tasks/ISS-123-reader-sichtbar.md) | Reader for `.sichtbar` files | task | low | minor | in-progress | - | - |
-| 187 | [ISS-124](issues/tasks/ISS-124-reader-dat.md) | Reader for `.dat` files | task | low | minor | in-progress | - | - |
-| 188 | [ISS-130](issues/bugs/ISS-130-texchange-masters-not-resolved.md) | Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour | bug | low | minor | in-progress | M-0120 | - |
-| 189 | [ISS-132](issues/tasks/ISS-132-glass-ao-extension.md) | Glass material extension and routing | task | low | minor | in-progress | M-0175 | - |
-| 190 | [ISS-133](issues/tasks/ISS-133-glass-ao-classification.md) | Pure mapping and classification of the AO override | task | low | minor | backlog | M-0175 | - |
-| 191 | [ISS-134](issues/tasks/ISS-134-glass-ao-interplay.md) | Interplay with the ambient occlusion setting | task | low | minor | backlog | M-0175 | - |
-| 192 | [ISS-135](issues/tasks/ISS-135-glass-ao-visual-check.md) | Visual check of glass with ambient occlusion | task | low | minor | in-progress | M-0175 | - |
-| 193 | [ISS-137](issues/tasks/ISS-137-glass-copy-pool.md) | Pool the glass copies per base material | task | low | minor | in-progress | M-0176 | - |
-| 194 | [ISS-138](issues/tasks/ISS-138-glass-coverage-traffic.md) | Glass copies on traffic vehicles | task | low | minor | in-progress | M-0176 | - |
-| 195 | [ISS-140](issues/tasks/ISS-140-glass-coverage-scenery.md) | Glass copies on scenery and tile vehicle models, and the visual checks | task | low | minor | in-progress | M-0176 | - |
-| 196 | [ISS-144](issues/tasks/ISS-144-scenery-light-map-glass.md) | Scenery light maps on glass parts: check the exclusion | task | low | - | in-progress | M-0176 | - |
-| 197 | [ISS-149](issues/bugs/ISS-149-weather-rain-and-snow-flakes-in-the-cab.md) | Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain | bug | low | - | in-progress | - | - |
-| 198 | [ISS-150](issues/bugs/ISS-150-exhaust-puffs-are-plain-spheres.md) | Exhaust puffs are plain grey spheres, not smoke | bug | low | - | in-progress | M-0117 | - |
-| 199 | [ISS-195](issues/tasks/ISS-195-spurhalteassistent-lane-keeping.md) | Spurhalteassistent (lane-keeping assist) | task | low | - | in-progress | - | - |
-| 200 | [ISS-196](issues/tasks/ISS-196-m0159-greeting-game-run-and-spatial-playback.md) | Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2) | task | low | - | in-progress | - | - |
-| 201 | [ISS-208](issues/stories/ISS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) | Bench kit `sdk/kits/bench.py`: spec check and glTF export | story | low | - | in-progress | M-0201 | - |
-| 202 | [ISS-209](issues/stories/ISS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) | Module `28-assets` (fast): Khronos validator and stdlib counts and bounds | story | low | - | in-progress | M-0201 | - |
-| 203 | [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) | Committed fixtures `assets/test/bench/` and `expected.json` | story | low | - | blocked | M-0201 | ISS-208 |
-| 204 | [ISS-211](issues/stories/ISS-211-tool-wrappers-blender_run-and-asset_validate-job-folder-timeout-hash-l.md) | Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log | story | low | - | backlog | M-0201 | - |
-| 205 | [ISS-212](issues/stories/ISS-212-sdk-primer-topic-index-and-size-guard.md) | SDK primer, topic index and size guard | story | low | - | backlog | M-0201 | - |
-| 206 | [ISS-213](issues/stories/ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) | OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) | story | low | - | backlog | M-0201 | - |
-| 207 | [ISS-214](issues/stories/ISS-214-module-29-blender-export-extra-re-export-and-compare.md) | Module `29-blender-export` (extra): re-export and compare | story | low | - | backlog | M-0201 | - |
-| 208 | [ISS-264](issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md) | Epic: vehicles and complex objects from pictures | epic | low | - | backlog | M-0210 | - |
-| 209 | [ISS-265](issues/epics/ISS-265-references-and-facts-for-a-rebuild.md) | Epic: references and facts for a rebuild | epic | low | - | backlog | M-0210 | - |
-| 210 | [ISS-266](issues/epics/ISS-266-a-modular-system-of-vehicle-parts.md) | Epic: a modular system of vehicle parts | epic | low | - | backlog | M-0210 | - |
-| 211 | [ISS-267](issues/epics/ISS-267-the-rebuild-loop-from-pictures.md) | Epic: the rebuild loop from pictures | epic | low | - | backlog | M-0210 | - |
-| 212 | [ISS-268](issues/epics/ISS-268-from-a-rebuilt-shape-to-a-vehicle-for-the-game.md) | Epic: from a rebuilt shape to a vehicle for the game | epic | low | - | backlog | M-0210 | - |
-| 213 | [ISS-269](issues/epics/ISS-269-scripting-rebuilt-objects-with-anima.md) | Epic: scripting rebuilt objects with Anima | epic | low | - | backlog | M-0210 | - |
-| 214 | [ISS-270](issues/tasks/ISS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) | Research: findings of the earlier project and the state of the art | task | low | - | backlog | M-0210 | - |
-| 215 | [ISS-271](issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md) | Research: rights on pictures, designs and names | task | low | - | backlog | M-0210 | - |
-| 216 | [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) | Strategy: rebuilding vehicles from pictures, and the first slice | task | low | - | blocked | M-0210 | ISS-270, ISS-271 |
-| 217 | [ISS-286](issues/tasks/ISS-286-m-0061-leftovers-ui-scale-suggestion-light-high-contrast-loading-captu.md) | M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture | task | low | - | backlog | M-0061 | - |
-| 218 | [ISS-306](issues/bugs/ISS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) | Default bus camera is too close: the trailer is not fully visible | bug | low | - | backlog | - | - |
-| 219 | [ISS-307](issues/stories/ISS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) | Cockpit view cannot be zoomed: the mouse wheel only cycles views | story | low | - | backlog | - | - |
-| 220 | [ISS-308](issues/stories/ISS-308-camera-does-not-follow-the-steering.md) | Camera does not follow the steering | story | low | - | backlog | - | - |
-| 221 | [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) | 3D vehicle preview in the spawn menu, with repaints and modules live | task | low | - | backlog | - | - |
-| 222 | [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) | Ego view linked to the player character is missing | story | low | - | backlog | - | - |
-| 223 | [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) | W cannot be bound in the tram layout, although the page says it is free | bug | low | - | backlog | M-0141 | - |
-| 224 | [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | blocked | - | ISS-326, ISS-331 |
+| 75 | [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | ready | - | - |
+| 76 | [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
+| 77 | [ISS-142](issues/tasks/ISS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
+| 78 | [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) | Visual check: scenery facade with glass windows at street level, with and without AO | task | medium | - | backlog | M-0176 | - |
+| 79 | [ISS-145](issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) | Epic: editor builder tool for procedural generation, and an asset library | epic | medium | - | backlog | M-0181 | - |
+| 80 | [ISS-146](issues/bugs/ISS-146-settings-pane-does-not-scroll.md) | The in-game Settings pane does not scroll | bug | medium | - | in-progress | - | - |
+| 81 | [ISS-148](issues/bugs/ISS-148-snow-cover-flickers-with-camera-distance.md) | Snow on splines, roads and trees appears and disappears with the camera distance | bug | medium | - | in-progress | - | - |
+| 82 | [ISS-151](issues/bugs/ISS-151-bus-creeps-in-neutral-and-on-flat-ground.md) | The MAN SD200 creeps from rest in neutral and in drive with the pedal released | bug | medium | - | in-progress | - | - |
+| 83 | [ISS-153](issues/bugs/ISS-153-rail-trains-on-normal-tracks.md) | Rail vehicles drive on the normal railroads, not on their own track | bug | medium | - | in-progress | - | - |
+| 84 | [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md) | OMSI tiles and meshes are read whole and bone payloads are copied | task | medium | - | backlog | M-0192 | - |
+| 85 | [ISS-167](issues/tasks/ISS-167-perf-n3-script-tape.md) | N3: compile vehicle scripts to a flat tape per vehicle class (research) | task | medium | - | backlog | M-0194 | - |
+| 86 | [ISS-172](issues/tasks/ISS-172-perf-n8-arc-length-tables.md) | N8: arc-length lookup tables for lane geometry (research) | task | medium | - | backlog | M-0195 | - |
+| 87 | [ISS-173](issues/tasks/ISS-173-perf-n9-class-collision-grids.md) | N9: static CSR collision grid and per-class traffic grids | task | medium | - | backlog | M-0196 | - |
+| 88 | [ISS-175](issues/tasks/ISS-175-perf-c2-opts-omsi-view.md) | C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar | task | medium | - | backlog | M-0197 | - |
+| 89 | [ISS-179](issues/tasks/ISS-179-perf-c6-opts-gpu-cull-deferred.md) | C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred | task | medium | - | backlog | - | - |
+| 90 | [ISS-197](issues/tasks/ISS-197-m0066-lead-signoff-and-size-limit-test.md) | Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) | task | medium | - | in-progress | - | - |
+| 91 | [ISS-200](issues/epics/ISS-200-blender-agent-toolkit-epic.md) | Epic: Blender agent toolkit for OPTS content | epic | medium | - | in-progress | M-0201 | - |
+| 92 | [ISS-215](issues/epics/ISS-215-epic-opts-scripting-language-and-built-in-editor.md) | Epic: OPTS scripting language and built-in editor | epic | medium | - | in-progress | M-0202 | - |
+| 93 | [ISS-223](issues/tasks/ISS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) | Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted | task | medium | - | backlog | M-0202 | - |
+| 94 | [ISS-224](issues/tasks/ISS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) | Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary | task | medium | - | blocked | M-0202 | ISS-223 |
+| 95 | [ISS-226](issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) | Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 | task | medium | - | in-progress | M-0202 | - |
+| 96 | [ISS-227](issues/tasks/ISS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | blocked | M-0202 | ISS-223, ISS-226 |
+| 97 | [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md) | cache lane sample lists and measure the obstacle pass | task | medium | - | backlog | M-0195 | - |
+| 98 | [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) | CSR collision grid bench against the HashMap grid | task | medium | - | backlog | M-0196 | - |
+| 99 | [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | ISS-240 |
+| 100 | [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
+| 101 | [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
+| 102 | [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | backlog | M-0208 | - |
+| 103 | [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
+| 104 | [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
+| 105 | [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
+| 106 | [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
+| 107 | [ISS-260](issues/tasks/ISS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
+| 108 | [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | ISS-260 |
+| 109 | [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | blocked | M-0209 | ISS-261 |
+| 110 | [ISS-263](issues/tasks/ISS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | blocked | M-0209 | ISS-262 |
+| 111 | [ISS-273](issues/bugs/ISS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) | Doors 3 and 4 do not open with Shift+/ or Shift+* | bug | medium | - | in-progress | M-0141 | - |
+| 112 | [ISS-274](issues/bugs/ISS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) | Wipers cannot be switched on except with the W key | bug | medium | - | in-progress | M-0141 | - |
+| 113 | [ISS-275](issues/bugs/ISS-275-vehicle-list-long-names-are-cut-off.md) | Vehicle list: long names are cut off | bug | medium | - | in-progress | M-0145 | - |
+| 114 | [ISS-277](issues/tasks/ISS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) | Audio spec: [volcurve] script variables and OMSI's [3d] fall-off | task | medium | - | in-progress | M-0027 | - |
+| 115 | [ISS-278](issues/tasks/ISS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) | Local CI: green run of the local-ci job on Windows and macOS | task | medium | - | in-progress | - | - |
+| 116 | [ISS-282](issues/bugs/ISS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) | Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt | bug | medium | - | backlog | - | - |
+| 117 | [ISS-283](issues/bugs/ISS-283-bremen-borchsholt-street-texture.md) | Bremen Borchsholt: street texture | bug | medium | - | backlog | - | - |
+| 118 | [ISS-284](issues/bugs/ISS-284-berlin-westerwaldstrasse-floating-cars.md) | Berlin Westerwaldstraße: floating cars | bug | medium | - | backlog | - | - |
+| 119 | [ISS-285](issues/tasks/ISS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) | Settings registry: controls.rebind and gameplay.time_scale rows | task | medium | - | in-progress | M-0063 | - |
+| 120 | [ISS-287](issues/tasks/ISS-287-hud-review-sign-off-and-glance-time-measurement.md) | HUD review sign-off and glance-time measurement | task | medium | - | backlog | M-0064 | - |
+| 121 | [ISS-289](issues/tasks/ISS-289-accessibility-audit-leftovers-screen-reader-gamepad-and-wheel-checks.md) | Accessibility audit leftovers: screen reader, gamepad and wheel checks | task | medium | - | backlog | M-0071 | - |
+| 122 | [ISS-295](issues/tasks/ISS-295-q-art-01-sign-check-screenshot-in-a-right-hand-curve.md) | Q-ART-01 sign check: screenshot in a right-hand curve | task | medium | - | backlog | M-0053 | - |
+| 123 | [ISS-296](issues/tasks/ISS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) | Implement one-shot trigger system and cockpit acoustics | task | medium | - | in-progress | M-0027 | - |
+| 124 | [ISS-297](issues/tasks/ISS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) | Read Weather fog and clouds.cfg; remove hard-coded fallback lighting | task | medium | - | in-progress | M-0025 | - |
+| 125 | [ISS-298](issues/tasks/ISS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) | Script-effect checks S0 to S5; audio recorded only | task | medium | - | in-progress | M-0054 | - |
+| 126 | [ISS-304](issues/bugs/ISS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) | MAN NLC 21: engine sound is silent inside the trailer | bug | medium | - | backlog | - | - |
+| 127 | [ISS-305](issues/bugs/ISS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) | AI vehicle sounds are all the same and too loud, especially inside the bus | bug | medium | - | backlog | - | - |
+| 128 | [ISS-311](issues/bugs/ISS-311-vehicle-assets-are-not-released-on-despawn.md) | Vehicle assets are not released on despawn | bug | medium | - | backlog | M-0108 | - |
+| 129 | [ISS-315](issues/epics/ISS-315-offline-tile-visibility.md) | Epic: offline portal and cell visibility for map tiles | epic | medium | - | blocked | - | ISS-318 |
+| 130 | [ISS-316](issues/epics/ISS-316-far-field-traffic-tiers.md) | Epic: far-field traffic tiers with exact lane-queue handoff | epic | medium | - | blocked | - | ISS-318 |
+| 131 | [ISS-317](issues/epics/ISS-317-dds-mip-loading-by-screen-size.md) | Epic: DDS mip loading sized by projected texture size | epic | medium | - | blocked | - | ISS-318 |
+| 132 | [ISS-318](issues/epics/ISS-318-replay-driven-frame-benchmark.md) | Epic: replay-driven frame benchmark from the scripted drive | epic | medium | - | backlog | - | - |
+| 133 | [ISS-320](issues/epics/ISS-320-anima-compile-speed.md) | Epic: Anima compile speed (parse, check, startup) | epic | medium | - | blocked | - | ISS-260 |
+| 134 | [ISS-321](issues/epics/ISS-321-anima-runtime-speed-and-memory.md) | Epic: Anima run speed and memory per instance | epic | medium | - | blocked | - | ISS-262, ISS-323 |
+| 135 | [ISS-323](issues/tasks/ISS-323-anima-performance-spec-decisions.md) | Anima performance: owner decisions D1 to D5 | task | medium | - | backlog | - | - |
+| 136 | [ISS-327](issues/epics/ISS-327-epic-derived-data-cache-key-fingerprint.md) | Epic: chain-cache key from a generator fingerprint instead of a constant (P1) | epic | medium | - | blocked | - | ISS-326 |
+| 137 | [ISS-328](issues/epics/ISS-328-epic-build-freshness-without-the-post-restore-touch.md) | Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) | epic | medium | - | blocked | - | ISS-331 |
+| 138 | [ISS-329](issues/epics/ISS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | blocked | - | ISS-326 |
+| 139 | [ISS-331](issues/tasks/ISS-331-owner-decisions-from-cross-runtime-proposals.md) | Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) | task | medium | - | backlog | - | - |
+| 140 | [ISS-333](issues/tasks/ISS-333-align-with-agentic-starter-template.md) | Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps | task | medium | - | backlog | M-0182 | - |
+| 141 | [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) | M-0124 marked complete with an open item | task | low | minor | in-progress | M-0124 | - |
+| 142 | [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) | Electric bus state of charge is not read | gap | low | minor | in-progress | M-0123 | - |
+| 143 | [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) | ABS and ASR driver aids are not evidenced | gap | low | minor | backlog | M-0165 | - |
+| 144 | [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) | Multiplayer and co-op dispatch have no scope note | gap | low | minor | backlog | - | - |
+| 145 | [ISS-048](issues/gaps/ISS-048-challenges-and-scoring.md) | Challenges and scoring have no plan | gap | low | minor | in-progress | M-0172 | - |
+| 146 | [ISS-049](issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) | Gamepad, wheel and driver's desk input | task | low | minor | in-progress | M-0035 | - |
+| 147 | [ISS-050](issues/gaps/ISS-050-virtual-reality.md) | Virtual reality has no decision | gap | low | minor | backlog | - | - |
+| 148 | [ISS-051](issues/tasks/ISS-051-community-content-sharing.md) | Sharing and distribution of community content | task | low | minor | backlog | - | - |
+| 149 | [ISS-053](issues/tasks/ISS-053-stop-dependent-fares.md) | Fare computation and stop-dependent prices | task | low | minor | in-progress | M-0170 | - |
+| 150 | [ISS-054](issues/tasks/ISS-054-roaming-emergency-services.md) | Roaming emergency and service vehicles depend on the map's global.cfg | task | low | minor | backlog | M-0173 | - |
+| 151 | [ISS-055](issues/bugs/ISS-055-menu-alignment.md) | Key chips of different width push the Help table's descriptions out of line | bug | low | minor | in-progress | M-0174 | - |
+| 152 | [ISS-056](issues/bugs/ISS-056-reset-label-contrast.md) | The Reset label is nearly invisible on the light theme | bug | low | minor | in-progress | M-0065 | - |
+| 153 | [ISS-058](issues/bugs/ISS-058-man-en92-roof-transparent.md) | MAN EN92 bus roof is partially transparent | bug | low | minor | in-progress | - | - |
+| 154 | [ISS-070](issues/tasks/ISS-070-tile-streaming-async-jobs.md) | Tile streaming has no async chunk jobs and no opts-bevy module | task | low | minor | in-progress | M-0024 | - |
+| 155 | [ISS-072](issues/tasks/ISS-072-ai-traffic-control-and-calibration.md) | AI traffic control methods, splines, legacy AI lists and calibration | task | low | minor | in-progress | M-0049 | - |
+| 156 | [ISS-073](issues/gaps/ISS-073-sound-events-not-wired.md) | Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps | gap | low | minor | in-progress | M-0102 | - |
+| 157 | [ISS-076](issues/tasks/ISS-076-pedestrians-crossings-holidays-lod.md) | Pedestrians: crossings and signals, holidays, separation and LOD | task | low | minor | in-progress | M-0050 | - |
+| 158 | [ISS-077](issues/tasks/ISS-077-cash-desk-and-boarding-gaps.md) | Passengers: the cash desk and open boarding items | task | low | minor | in-progress | M-0101 | - |
+| 159 | [ISS-078](issues/tasks/ISS-078-ai-scripts-near-the-player.md) | AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model | task | low | minor | in-progress | M-0103 | - |
+| 160 | [ISS-081](issues/gaps/ISS-081-script-animation-screenshot-check.md) | In-game screenshot check of script-driven animation (SD200) is not done | gap | low | minor | backlog | M-0045 | - |
+| 161 | [ISS-082](issues/gaps/ISS-082-credits-screen-missing.md) | There is no Credits screen | gap | low | minor | in-progress | - | - |
+| 162 | [ISS-090](issues/epics/ISS-090-epic-split-opts-light-quality.md) | Epic: split opts-light-quality into smaller crates | epic | low | minor | in-progress | - | - |
+| 163 | [ISS-092](issues/epics/ISS-092-epic-split-opts-spatial-zones.md) | Epic: split opts-spatial-zones into smaller crates | epic | low | minor | in-progress | - | - |
+| 164 | [ISS-096](issues/epics/ISS-096-epic-opts-debugger-toolkit.md) | Epic: opts-debugger, a development toolkit crate | epic | low | minor | in-progress | - | - |
+| 165 | [ISS-101](issues/tasks/ISS-101-dangling-bump-map-and-scenery-texture-references.md) | Explain the dangling bump-map and scenery texture references | task | low | minor | in-progress | - | - |
+| 166 | [ISS-103](issues/tasks/ISS-103-spec-metadata-opts-core-drift.md) | Correct the parser metadata of the format specs | task | low | minor | in-progress | - | - |
+| 167 | [ISS-104](issues/tasks/ISS-104-spec-only-file-types-decision.md) | Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf) | task | low | minor | in-progress | - | - |
+| 168 | [ISS-105](issues/tasks/ISS-105-map-tile-existence-recount.md) | Re-count the map tiles that exist and fix the spec figure | task | low | minor | in-progress | - | - |
+| 169 | [ISS-107](issues/tasks/ISS-107-inventory-count-reconciliation.md) | Reconcile the install counts used by the specs | task | low | minor | in-progress | - | - |
+| 170 | [ISS-108](issues/tasks/ISS-108-knowledge-hub-validation-check.md) | Build the knowledge hub validation check and make the counts re-runnable | task | low | minor | in-progress | - | - |
+| 171 | [ISS-109](issues/epics/ISS-109-epic-omsi-reader-foundation.md) | Epic: an OMSI reader foundation (file lookup and reading, text and binary branches) | epic | low | minor | in-progress | - | - |
+| 172 | [ISS-110](issues/tasks/ISS-110-reader-rdy.md) | Reader for `.rdy` files | task | low | minor | in-progress | - | - |
+| 173 | [ISS-111](issues/tasks/ISS-111-reader-rra.md) | Reader for `.rra` files | task | low | minor | in-progress | - | - |
+| 174 | [ISS-112](issues/tasks/ISS-112-reader-ocu.md) | Reader for `.ocu` files | task | low | minor | in-progress | - | - |
+| 175 | [ISS-113](issues/tasks/ISS-113-reader-amf.md) | Reader for `.amf` files | task | low | minor | in-progress | - | - |
+| 176 | [ISS-114](issues/tasks/ISS-114-reader-oop.md) | Reader for `.oop` files | task | low | minor | in-progress | - | - |
+| 177 | [ISS-115](issues/tasks/ISS-115-reader-olf.md) | Reader for `.olf` files | task | low | minor | in-progress | - | - |
+| 178 | [ISS-116](issues/tasks/ISS-116-reader-html.md) | Reader for `.html` files | task | low | minor | in-progress | - | - |
+| 179 | [ISS-117](issues/tasks/ISS-117-reader-kyb.md) | Reader for `.kyb` files | task | low | minor | in-progress | - | - |
+| 180 | [ISS-118](issues/tasks/ISS-118-reader-off.md) | Reader for `.off` files | task | low | minor | in-progress | - | - |
+| 181 | [ISS-119](issues/tasks/ISS-119-reader-xsli.md) | Reader for `.xsli` files | task | low | minor | in-progress | - | - |
+| 182 | [ISS-120](issues/tasks/ISS-120-reader-itx.md) | Reader for `.itx` files | task | low | minor | in-progress | - | - |
+| 183 | [ISS-121](issues/tasks/ISS-121-reader-ipr.md) | Reader for `.ipr` files | task | low | minor | in-progress | - | - |
+| 184 | [ISS-122](issues/tasks/ISS-122-reader-kennz.md) | Reader for `.kennz` files | task | low | minor | in-progress | - | - |
+| 185 | [ISS-123](issues/tasks/ISS-123-reader-sichtbar.md) | Reader for `.sichtbar` files | task | low | minor | in-progress | - | - |
+| 186 | [ISS-124](issues/tasks/ISS-124-reader-dat.md) | Reader for `.dat` files | task | low | minor | in-progress | - | - |
+| 187 | [ISS-130](issues/bugs/ISS-130-texchange-masters-not-resolved.md) | Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour | bug | low | minor | in-progress | M-0120 | - |
+| 188 | [ISS-132](issues/tasks/ISS-132-glass-ao-extension.md) | Glass material extension and routing | task | low | minor | in-progress | M-0175 | - |
+| 189 | [ISS-133](issues/tasks/ISS-133-glass-ao-classification.md) | Pure mapping and classification of the AO override | task | low | minor | backlog | M-0175 | - |
+| 190 | [ISS-134](issues/tasks/ISS-134-glass-ao-interplay.md) | Interplay with the ambient occlusion setting | task | low | minor | backlog | M-0175 | - |
+| 191 | [ISS-135](issues/tasks/ISS-135-glass-ao-visual-check.md) | Visual check of glass with ambient occlusion | task | low | minor | in-progress | M-0175 | - |
+| 192 | [ISS-137](issues/tasks/ISS-137-glass-copy-pool.md) | Pool the glass copies per base material | task | low | minor | in-progress | M-0176 | - |
+| 193 | [ISS-138](issues/tasks/ISS-138-glass-coverage-traffic.md) | Glass copies on traffic vehicles | task | low | minor | in-progress | M-0176 | - |
+| 194 | [ISS-140](issues/tasks/ISS-140-glass-coverage-scenery.md) | Glass copies on scenery and tile vehicle models, and the visual checks | task | low | minor | in-progress | M-0176 | - |
+| 195 | [ISS-144](issues/tasks/ISS-144-scenery-light-map-glass.md) | Scenery light maps on glass parts: check the exclusion | task | low | - | in-progress | M-0176 | - |
+| 196 | [ISS-149](issues/bugs/ISS-149-weather-rain-and-snow-flakes-in-the-cab.md) | Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain | bug | low | - | in-progress | - | - |
+| 197 | [ISS-150](issues/bugs/ISS-150-exhaust-puffs-are-plain-spheres.md) | Exhaust puffs are plain grey spheres, not smoke | bug | low | - | in-progress | M-0117 | - |
+| 198 | [ISS-195](issues/tasks/ISS-195-spurhalteassistent-lane-keeping.md) | Spurhalteassistent (lane-keeping assist) | task | low | - | in-progress | - | - |
+| 199 | [ISS-196](issues/tasks/ISS-196-m0159-greeting-game-run-and-spatial-playback.md) | Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2) | task | low | - | in-progress | - | - |
+| 200 | [ISS-208](issues/stories/ISS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) | Bench kit `sdk/kits/bench.py`: spec check and glTF export | story | low | - | in-progress | M-0201 | - |
+| 201 | [ISS-209](issues/stories/ISS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) | Module `28-assets` (fast): Khronos validator and stdlib counts and bounds | story | low | - | in-progress | M-0201 | - |
+| 202 | [ISS-210](issues/stories/ISS-210-committed-fixtures-assets-test-bench-and-expected.json.md) | Committed fixtures `assets/test/bench/` and `expected.json` | story | low | - | blocked | M-0201 | ISS-208 |
+| 203 | [ISS-211](issues/stories/ISS-211-tool-wrappers-blender_run-and-asset_validate-job-folder-timeout-hash-l.md) | Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log | story | low | - | backlog | M-0201 | - |
+| 204 | [ISS-212](issues/stories/ISS-212-sdk-primer-topic-index-and-size-guard.md) | SDK primer, topic index and size guard | story | low | - | backlog | M-0201 | - |
+| 205 | [ISS-213](issues/stories/ISS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) | OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) | story | low | - | backlog | M-0201 | - |
+| 206 | [ISS-214](issues/stories/ISS-214-module-29-blender-export-extra-re-export-and-compare.md) | Module `29-blender-export` (extra): re-export and compare | story | low | - | backlog | M-0201 | - |
+| 207 | [ISS-264](issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md) | Epic: vehicles and complex objects from pictures | epic | low | - | backlog | M-0210 | - |
+| 208 | [ISS-265](issues/epics/ISS-265-references-and-facts-for-a-rebuild.md) | Epic: references and facts for a rebuild | epic | low | - | backlog | M-0210 | - |
+| 209 | [ISS-266](issues/epics/ISS-266-a-modular-system-of-vehicle-parts.md) | Epic: a modular system of vehicle parts | epic | low | - | backlog | M-0210 | - |
+| 210 | [ISS-267](issues/epics/ISS-267-the-rebuild-loop-from-pictures.md) | Epic: the rebuild loop from pictures | epic | low | - | backlog | M-0210 | - |
+| 211 | [ISS-268](issues/epics/ISS-268-from-a-rebuilt-shape-to-a-vehicle-for-the-game.md) | Epic: from a rebuilt shape to a vehicle for the game | epic | low | - | backlog | M-0210 | - |
+| 212 | [ISS-269](issues/epics/ISS-269-scripting-rebuilt-objects-with-anima.md) | Epic: scripting rebuilt objects with Anima | epic | low | - | backlog | M-0210 | - |
+| 213 | [ISS-270](issues/tasks/ISS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) | Research: findings of the earlier project and the state of the art | task | low | - | backlog | M-0210 | - |
+| 214 | [ISS-271](issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md) | Research: rights on pictures, designs and names | task | low | - | backlog | M-0210 | - |
+| 215 | [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) | Strategy: rebuilding vehicles from pictures, and the first slice | task | low | - | blocked | M-0210 | ISS-270, ISS-271 |
+| 216 | [ISS-286](issues/tasks/ISS-286-m-0061-leftovers-ui-scale-suggestion-light-high-contrast-loading-captu.md) | M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture | task | low | - | backlog | M-0061 | - |
+| 217 | [ISS-306](issues/bugs/ISS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) | Default bus camera is too close: the trailer is not fully visible | bug | low | - | backlog | - | - |
+| 218 | [ISS-307](issues/stories/ISS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) | Cockpit view cannot be zoomed: the mouse wheel only cycles views | story | low | - | backlog | - | - |
+| 219 | [ISS-308](issues/stories/ISS-308-camera-does-not-follow-the-steering.md) | Camera does not follow the steering | story | low | - | backlog | - | - |
+| 220 | [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) | 3D vehicle preview in the spawn menu, with repaints and modules live | task | low | - | backlog | - | - |
+| 221 | [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) | Ego view linked to the player character is missing | story | low | - | backlog | - | - |
+| 222 | [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) | W cannot be bound in the tram layout, although the page says it is free | bug | low | - | backlog | M-0141 | - |
+| 223 | [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | blocked | - | ISS-326, ISS-331 |

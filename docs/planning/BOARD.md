@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 121 | 2 | 82 | 19 | 84 |
+| 121 | 1 | 82 | 19 | 85 |
 
 ## ✅ Definitions
 
@@ -179,9 +179,8 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-208](issues/stories/ISS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · M-0201
 - 🟢 [ISS-209](issues/stories/ISS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · M-0201
 
-## Ready (2)
+## Ready (1)
 
-- 🟠 [ISS-332](issues/tasks/ISS-332-board-generated-from-ticket-files.md) Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status · task · planning · tooling
 - 🟠 [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
 
 ## Backlog (82)
@@ -291,7 +290,7 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by ISS-270, ISS-271
 - 🟢 [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by ISS-326, ISS-331
 
-## Closed (84)
+## Closed (85)
 
 - 🔴 [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
@@ -322,6 +321,7 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [ISS-244](issues/bugs/ISS-244-runner-skipped-count.md) Gate summary says 0 skipped while tests were skipped · bug · M-0052 · completed
 - 🟠 [ISS-245](issues/tasks/ISS-245-git-hook-not-installed.md) The git pre-commit hook is not installed in this clone · task · completed
 - 🟠 [ISS-246](issues/tasks/ISS-246-owner-decisions-batch.md) Owner decisions open after the 2026-12-27 research · task · completed
+- 🟠 [ISS-332](issues/tasks/ISS-332-board-generated-from-ticket-files.md) Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status · task · completed · planning · tooling
 - 🟡 [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · M-0052 · completed
 - 🟡 [ISS-152](issues/epics/ISS-152-epic-align-opts-to-template-project.md) Epic: align OPTS to the template project (standard crates: cli, logging, debugging) · epic · M-0182 · completed
 - 🟡 [ISS-154](issues/bugs/ISS-154-vehicle-menu-rebuilt-every-frame.md) The in-simulation vehicle menu is rebuilt every frame: no background, clicks do not register · bug · completed
