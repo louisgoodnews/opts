@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 121 | 1 | 82 | 19 | 85 |
+| 121 | 1 | 83 | 19 | 86 |
 
 ## ✅ Definitions
 
@@ -183,7 +183,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 - 🟠 [ISS-334](issues/tasks/ISS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
 
-## Backlog (82)
+## Backlog (83)
 
 - 🔴 [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · M-0186
 - 🔴 [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · M-0199 · deferred
@@ -239,7 +239,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [ISS-318](issues/epics/ISS-318-replay-driven-frame-benchmark.md) Epic: replay-driven frame benchmark from the scripted drive · epic
 - 🟡 [ISS-323](issues/tasks/ISS-323-anima-performance-spec-decisions.md) Anima performance: owner decisions D1 to D5 · task · docs · decision
 - 🟡 [ISS-331](issues/tasks/ISS-331-owner-decisions-from-cross-runtime-proposals.md) Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) · task · decision · research
-- 🟡 [ISS-333](issues/tasks/ISS-333-align-with-agentic-starter-template.md) Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps · task · M-0182 · planning · research
 - 🟢 [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · M-0165
 - 🟢 [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · deferred
 - 🟢 [ISS-050](issues/gaps/ISS-050-virtual-reality.md) Virtual reality has no decision · gap · deferred
@@ -267,6 +266,8 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) 3D vehicle preview in the spawn menu, with repaints and modules live · task
 - 🟢 [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) Ego view linked to the player character is missing · story
 - 🟢 [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) W cannot be bound in the tram layout, although the page says it is free · bug · M-0141
+- 🟢 [ISS-335](issues/tasks/ISS-335-rustfmt-toml-from-template.md) Add rustfmt.toml with width 100 and Unix newlines; the edition stays 2021 until the owner decides · task · tooling · template
+- 🟢 [ISS-336](issues/tasks/ISS-336-template-prompt-and-item-doc.md) Adopt the template's standard-crates prompt and item-doc template, or record why not · task · docs · template
 
 ## Blocked (19)
 
@@ -290,7 +291,7 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by ISS-270, ISS-271
 - 🟢 [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by ISS-326, ISS-331
 
-## Closed (85)
+## Closed (86)
 
 - 🔴 [ISS-001](issues/bugs/ISS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [ISS-155](issues/gaps/ISS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
@@ -353,6 +354,7 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [ISS-247](issues/tasks/ISS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · M-0052 · completed
 - 🟡 [ISS-248](issues/bugs/ISS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · M-0052 · completed
 - 🟡 [ISS-250](issues/tasks/ISS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · M-0182 · completed
+- 🟡 [ISS-333](issues/tasks/ISS-333-align-with-agentic-starter-template.md) Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps · task · M-0182 · completed · planning · research
 - 🟢 [ISS-004](issues/bugs/ISS-004-control-token-argv.md) Control token on command line and in shell history · bug · M-0043 · completed
 - 🟢 [ISS-018](issues/bugs/ISS-018-bloom-hdr-docs.md) Bloom needs HDR (undocumented); intensities unmeasured; one test · bug · M-0122 · completed
 - 🟢 [ISS-030](issues/bugs/ISS-030-settings-frame-time-test.md) Settings-screen frame-time test is load-sensitive · bug · M-0063 · completed

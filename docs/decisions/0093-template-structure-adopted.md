@@ -56,3 +56,18 @@ Not adopted:
 - **Copy the template as it is.** Rejected: it contradicts OPTS decisions and would break links and citations.
 - **Only move the files.** Rejected: without a check, folder, type and status would drift apart again.
 - **Generate the board now.** Rejected: 225 of its 373 checklist lines have no issue number.
+
+## Addendum 2027-01-01, ISS-333: items of the template that are not adopted
+
+Checked against the template at `e422ec3` (version 0.2.0 plus unreleased changes). The full comparison is in
+[the ISS-333 report](../dev/research/iss333-template-comparison-2027-01-01.md). Not adopted, with the reason:
+
+- `.githooks/pre-push` (full check on push): superseded by CLAUDE.md §2 and the build queue (ISS-334).
+- `project.toml` and `scripts/project/`: the template's own project-name tooling; OPTS has no rename task.
+- `TEMPLATE_VERSION`, `TEMPLATE_CHANGELOG.md`: version the template, not a project.
+- `examples/`, `benches/`, `tests/` at the top level: sample code of the template; OPTS keeps tests next to its crates (0059 D3).
+- `docs/guides/start-a-new-project.md`, `scripts/generate/`, `scripts/template/`: for building or versioning the template.
+- `docs/planning/milestones/` and subtask folders: milestones are in `docs/src/roadmap/` (see `docs/planning/README.md`).
+
+Adopted later, as tickets (the rustfmt edition stays 2021, the crates' edition): `rustfmt.toml` ([ISS-335](../planning/issues/tasks/ISS-335-rustfmt-toml-from-template.md)),
+`docs/prompts/standard-crates.md` and `docs/templates/item-doc.md` ([ISS-336](../planning/issues/tasks/ISS-336-template-prompt-and-item-doc.md)).

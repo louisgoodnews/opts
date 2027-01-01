@@ -2,8 +2,8 @@
 id: ISS-333
 type: task
 title: "Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0182
@@ -25,11 +25,14 @@ The check of 2027-01-01 could not finish this: the template copy `local/agentic-
 
 ## Done when
 
-- [ ] The owner provides the template (path or repository) to the checking agent, or the checking agent gets it from the source the owner names.
-- [ ] A table compares every template folder and rule file with the OPTS file, with one line per difference: adopted, adapted (say how), missing, or not wanted (cite a decision).
-- [ ] Each missing item that is wanted becomes its own ticket, and each not-wanted item gets a decision line in 0093 or a new decision.
-- [ ] The result is a file in `docs/dev/research/` and a short summary on this ticket.
+- [x] The owner provides the template (path or repository) to the checking agent, or the checking agent gets it from the source the owner names.
+- [x] A table compares every template folder and rule file with the OPTS file, with one line per difference: adopted, adapted (say how), missing, or not wanted (cite a decision).
+- [x] Each missing item that is wanted becomes its own ticket, and each not-wanted item gets a decision line in 0093 or a new decision.
+- [x] The result is a file in `docs/dev/research/` and a short summary on this ticket.
 
 ## Notes
+
+- Result: the report is `docs/dev/research/iss333-template-comparison-2027-01-01.md`. Wanted gaps are [ISS-335](ISS-335-rustfmt-toml-from-template.md) and [ISS-336](ISS-336-template-prompt-and-item-doc.md); not-wanted items are in the 0093 addendum.
+- The template copy was found at `local/agentic-starter-for-rust` after the clone of this session (`e422ec3`).
 
 - Blocked by the missing template copy, not by code. It needs no build.
