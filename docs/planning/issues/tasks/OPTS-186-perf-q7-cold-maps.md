@@ -61,3 +61,7 @@ Prepared by a desk-research agent from the ticket and linked notes. The decision
 The ticket says "before any load-time decision". The decisions that wait are OPTS-163 (margin), OPTS-164 and OPTS-168 (first product). **Owner provides:** confirmation that these three are the load-time decisions in scope.
 
 **Evidence gaps.** The protocol §8 text was not read by me.
+
+## Agent brief
+
+Proposal for the owner, not a decision: [owner briefs for OPTS-185 and OPTS-186](../../../dev/research/opts-185-186-owner-briefs-2027-01-01.md).
