@@ -228,5 +228,4 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 220 | [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) | Ego view linked to the player character is missing | story | low | - | backlog | - | - |
 | 221 | [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) | W cannot be bound in the tram layout, although the page says it is free | bug | low | - | backlog | M-0141 | - |
 | 222 | [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | blocked | - | ISS-326, ISS-331 |
-| 223 | [ISS-335](issues/tasks/ISS-335-rustfmt-toml-from-template.md) | Add rustfmt.toml with width 100 and Unix newlines; the edition stays 2021 until the owner decides | task | low | - | backlog | - | - |
-| 224 | [ISS-336](issues/tasks/ISS-336-template-prompt-and-item-doc.md) | Adopt the template's standard-crates prompt and item-doc template, or record why not | task | low | - | backlog | - | - |
+| 223 | [ISS-336](issues/tasks/ISS-336-template-prompt-and-item-doc.md) | Adopt the template's standard-crates prompt and item-doc template, or record why not | task | low | - | backlog | - | - |
