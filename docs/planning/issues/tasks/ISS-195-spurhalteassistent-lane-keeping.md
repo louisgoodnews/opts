@@ -61,3 +61,31 @@ Desk research note: [Driver assists research](../../../dev/research/iss194-195-d
 ## Research (2026-12-24)
 
 Desk research note: [lane-keeping code and open questions](../../../dev/research/iss195-2026-12-24.md). The `[path]` width is parsed and copied into lanes but traffic does not read it; no lane-keeping code exists.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket, decision 0087 and the desk notes. The activation speed, the steering rule and the centre-line target are decided (0087). What is open is the width check, the HUD and the in-game check.
+
+**Stale premise.** The 2026-12-24 desk note says "no lane-keeping code exists". That is out of date: `LaneAssist` exists at `crates/opts-sim/src/lane_assist.rs` with `MIN_SPEED_KMH = 20.0` at line 11 (verified), and it is wired into the vehicle controller at `crates/opts-bevy/src/vehicle_sim/controller.rs` (verified). The ticket's three unit tests are in that file (`lane_assist.rs:94`, `:109`, `:120`, verified).
+
+**Width evidence.** The `[path]` width is parsed (`crates/opts-omsi-scenery/src/formats/scenery/sli/parse/profile.rs:57`, per the note) and copied into traffic segments (`crates/opts-traffic/src/source/segments.rs:45`, per the note; the centre-line offset is at `segments.rs:40`, verified). The docs do not say whether the field is the full lane width (`docs/src/formats/text/sli.md:195`, per the note).
+
+### Question 1. Is the `[path]` width the full lane width?
+
+- **(A) Assume it is, and use it for the clearance threshold** (current code path). Benefit: no extra check. Cost: none now. Risk: the threshold is wrong if the field means something else; the assist reports drift too early or too late.
+- **(B) Check a corpus of installed scenery files** (read the field and compare with published German lane widths of 2.75 to 3.75 m, from secondary sources only). Benefit: the threshold is based on data. Cost: an OMSI installation; the check must record numbers and never copy script or scenery text (CLAUDE.md §8). Risk: none.
+- **(C) Use a fixed default lane width** for the clearance and ignore the field. Benefit: independent of the field. Cost: less accurate on wide or narrow lanes. Risk: low.
+
+**Recommendation: (B), and until it is done, (C) as the fallback** (the lane graph uses a 2.5 m default when no width is given, per the note, `crates/opts-traffic-lanes/src/graph/segment.rs:45`, not verified by me). **If the owner defers:** the hint works with the fixed fallback; the acceptance checkbox stays open.
+
+**Owner provides:** the OMSI installation for the corpus check, or a decision to accept (C).
+
+### Question 2. HUD indicator
+
+The acceptance needs a HUD that shows the active `LaneHint`. **Options:** (A) a small text or icon in the existing HUD; (B) a tone only. **Recommendation:** (A), with a localisation key for each state. **Owner provides:** the look.
+
+### Question 3. In-game check
+
+The ticket's "in-game check" needs a driving session on the owner's machine with the assist on. **Owner provides:** that session and the result.
+
+**Evidence gaps.** Public lane widths and the R79 and R130 texts were not read by me (desk note §5).

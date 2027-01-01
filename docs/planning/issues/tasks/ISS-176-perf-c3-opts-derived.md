@@ -41,3 +41,24 @@ C3 decided 2026-12-11: follows once the N4 design (ISS-168) is signed off, then 
 ## Research (2026-12-24)
 
 [Desk research note](../../../dev/research/iss176-2026-12-24.md): the model caches are unbounded maps with no eviction beyond hot reload. An L1 crate would need `sha2` and `directories` unless the file store stays in `opts-bevy`, and the N4 design is not yet signed off.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. The ticket is deferred until the N4 design is signed off (ISS-168). Nothing here is decided.
+
+**Premise check (verified).** The chain cache lives in `crates/opts-bevy/src/texture/chain_cache/`, with a 4 GiB cap (ISS-187 decided to keep it, per the state note). The model caches the ticket names (`opts-bevy/src/model/cache.rs:30-45`) were not re-read by me.
+
+### Question 1. Build the crate now, or keep it deferred until N4 is signed off?
+
+- **(A) Keep deferred** (recommended). Benefit: no crate before the design. Cost: none now. Risk: none.
+- **(B) Create `opts-derived` (L1) now.** Cost: it would pull `sha2` and `directories` into an L1 crate (state note), and the design is not signed off. Risk: a crate shaped before its first product exists.
+
+**Recommendation: (A), and keep the file store in `opts-bevy` until two products use it.** **If the owner defers:** no effect on the product.
+
+**Owner provides:** the N4 sign-off (ISS-168) first.
+
+### Question 2. Cache size and clean-room rule
+
+The ticket asks for a cache size and a clean-room rule in the crate docs. The size is already 4 GiB for the chain cache. For the clean-room rule, the question is whether a local cache of OMSI-derived products, kept outside the repository, is allowed under ADR-0002 (`docs/src/adr/0002-clean-room-policy.md`, exists). **Recommendation:** allow it if it is never committed and never shipped or shared; the repository rule stays. **Owner provides:** confirmation of that reading, and the cache size for the new store (4 GiB, the current value, is the proposal).
+
+**Evidence gaps.** The unbounded model caches are second-hand from the 2026-12-24 note.

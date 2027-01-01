@@ -56,3 +56,36 @@ Report: [iss164-derived-store-design-2026-12-31](../../../dev/research/iss164-de
 - Decisions proposed: key composition and generator fingerprint, SHA-256 kept, one store module beside the chain cache, 4 GiB cap with periodic pruning, `OPTS_DERIVED_STORE=off` for measurement.
 - Change of first product proposed: the merged instancing mesh is not shareable across maps (placement is baked in); the local part mesh is. Owner must confirm.
 - Measurement not run: needs the owner's machine, installed maps and the build and game locks.
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. Nothing here is decided; the cold cost per product is not measured, so the first product cannot yet be chosen on evidence.
+
+**Premise check (verified).** Only the DXT chain cache exists. The key uses `GENERATOR_VERSION: u32 = 1` (`crates/opts-bevy/src/texture/bc_mips.rs:25`, used at `:124`). It does not include the decoder or `texpresso` version, which is the main gap the ticket's "generator version in every key" acceptance targets. No other content-hash cache exists (state note §2.4, `ProjectDirs` grep).
+
+### Question 1. Which product is the first one in the store?
+
+- **(A) Instancing meshes (owner R10, M-0189), as approved.** Benefit: the owner's approved start. Cost: merged meshes are keyed by placement, so they are not shareable across maps (state note §2.4), and merging is off by default (`crates/opts-game/src/settings_registry/static_merging.rs`, verified). Risk: a store that helps only one map and only when the setting is on.
+- **(B) Parsed O3D records.** Benefit: in memory only today (`ContentCache::parts`); a store could share them across maps. Cost: the key must cover the parser version. Risk: the cold cost is not measured, so the gain may be small.
+- **(C) Mask arrays for ground material.** Benefit: a real per-tile cost on the main thread (`terrain.material`, see ISS-161). Cost: the split of decode and resample is not measured. Risk: same as (B).
+
+**Recommendation: do not choose yet.** Run the cold-cost trace first (shared with ISS-163). If the owner must choose now, choose the product with the largest measured cold cost; the evidence already argues against (A) as the only first product, because its key depends on placement.
+
+**If the owner defers:** no store is built; the chain cache keeps covering the Köln warm case (0.2 s against about 4 s cold, `docs/planning/BOARD.md:320`, verified).
+
+**Owner provides:** the choice (R10 as is, or "first product chosen by the trace"), and the trace run.
+
+### Question 2. What is the falsifier's baseline?
+
+The ticket asks for "warm at least 2× faster on two of three maps, store on and off". The state note points out that the chain cache is already on in both arms if the comparison is made today, so the store's gain can come only from products the chain cache does not cover. Options: (A) chain cache on in both arms, store on versus off (recommended); (B) chain cache off in both arms, which mixes in the chain cache gain and makes 2× too easy.
+
+**Recommendation: (A).** **If the owner defers:** the falsifier stays as written and may be passed or failed for the wrong reason.
+
+**Owner provides:** confirmation of (A).
+
+### Question 3. What goes into the key?
+
+The ticket requires the generator version in every key. Options: (A) bump a hand-written constant (today's approach; easy to forget, as the gap shows); (B) a fingerprint of the decoder and `texpresso` versions from `Cargo.lock` (state note §4.2); (C) both. **Recommendation: (B).** Risk: any lockfile change invalidates every entry, which is acceptable for a cache.
+
+**Owner provides:** confirmation that the cache can be invalidated on dependency updates.
+
+**Clean-room note.** Local cache files are outside the repository (`ProjectDirs`). The ticket says "nothing OMSI-derived in the repository"; that holds if the cache is not committed. Owner confirms this reading under ADR-0002 (`docs/src/adr/0002-clean-room-policy.md`, exists).

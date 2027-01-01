@@ -46,3 +46,27 @@ Desk research note: [iss162-178-sim-data-structures-2026-12-23](../../../dev/res
 - Only static, tile-keyed users exist. No traffic box grid exists in the repo, so the per-class traffic grid has no consumer (section 5.1).
 - CSR design sketched; literature found as snippets only (section 5.2).
 - Open for measurement: CSR query speed-up at 10k boxes (criterion 1.5×) and rebuild cost. Bench proposed: `collision_grid.rs` (section 5.4).
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. Nothing is decided. A bench file already exists, which the ticket did not have when it was written.
+
+**Premise check (verified).** The current layout is a `HashMap` of `Vec` per cell (`crates/opts-collision/src/grid.rs:10-12`, verified). The state note reports 16 m cells and an O(all entries) `remove` (second-hand). No traffic box grid exists, so the per-class traffic grid has no consumer (state note §5.1).
+
+The bench exists: `crates/opts-benchmark/benches/collision_grid.rs` compares the `HashMap` grid with a bench-local CSR grid and times the build (verified by its header). The ISS-239 ticket (status open, not ready) still needs the result on an idle machine.
+
+### Question 1. Build the static CSR grid now, run the 1.5× bench first, or close?
+
+- **(A) Run the bench first** (recommended). Benefit: the 1.5× criterion decides with a number. Cost: an idle machine window. Risk: none.
+- **(B) Build the CSR grid now.** Benefit: a faster query if the gain is real. Cost: a second grid in the product. Risk: the gain is below 1.5× and the grid is wasted.
+- **(C) Close N9 as no-go.** Reasonable if the bench shows less than 1.5× at 10k boxes.
+
+**Recommendation: (A).** **If the owner defers:** the `HashMap` grid stays; no harm.
+
+**Owner provides:** the bench run on an idle machine (ISS-239).
+
+### Question 2. Drop the per-class traffic grid?
+
+No consumer exists (verified by the note's search). **Recommendation: drop it from N9 and keep only the static question.** **Owner provides:** confirmation.
+
+**Evidence gaps.** The 16 m cell size and the `remove` cost are second-hand.

@@ -41,3 +41,26 @@ C4 decided 2026-12-11: follows once the N1 design (ISS-165) is signed off, then 
 ## Research (2026-12-24)
 
 [Desk research note](../../../dev/research/iss177-2026-12-24.md): the only budget is `FrameBudget` (8 ms, one tile per frame at zero). Crate or extension depends on which systems call the ledger, and the N1 design it depends on is still missing.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. Deferred until the N1 design (ISS-165) is signed off. Nothing is decided.
+
+**Premise check (verified).** The only budget is `FrameBudget` in `crates/opts-stream-budget/src/frame.rs`, with the entity cap `TILE_SPAWN_ENTITY_CAP = 500` at line 7. Its consumers include `opts-world-load` (`tile_build.rs`, `load_job.rs`, `tile/streaming.rs`), `opts-tile-loading` and `opts-game` (`in_game/mod.rs`), verified by grep for the crate name.
+
+### Question 1. New crate `opts-frame-ledger`, or an extension of `opts-stream-budget`?
+
+- **(A) Extend `opts-stream-budget`** (recommended). Benefit: the budget type, its consumers and its tests already live there; no new ADR (ADR 0068 is then not needed). Cost: the crate grows across systems. Risk: moderate, because the ledger will call more systems than streaming.
+- **(B) New L2 crate `opts-frame-ledger`.** Benefit: a clear boundary for several cost classes. Cost: a new crate, ADR 0068, and a move of the consumers. Risk: an early boundary before the N1 design exists.
+
+**Recommendation: (A)**, revisited only if the N1 design needs a boundary the existing crate cannot hold. **If the owner defers:** no change.
+
+**Owner provides:** the choice, after the N1 design.
+
+### Question 2. What p99 target applies during streaming?
+
+The ticket's estimate is p99 below 25 ms during streaming. The current worst Spandau frame is 36.9 ms after step 2 (`docs/src/architecture/streaming-performance.md` §9, second-hand from the state note). **Recommendation:** set the number from the ISS-165 baseline, not now. **If the owner defers:** the 25 ms remains an estimate.
+
+**Owner provides:** the target number after the baseline run.
+
+**Evidence gaps.** The consumers list is from grep; I did not read each call site.

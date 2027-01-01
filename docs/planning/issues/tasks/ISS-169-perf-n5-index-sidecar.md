@@ -46,3 +46,27 @@ Full note: [iss163-175 file read and derived store](../../../dev/research/iss163
 - A loaded tile spawns every object (`tile_build/steps/objects.rs:15-40`), so there are no unused records to skip at tile level.
 - Proposed: no-go for the offset sidecar as specified. Measure the allocation cost of the tile scanner first (note §8).
 - Still open for the owner: the allocation count and the scanner timing on one tile, using the procedure in note §8.
+
+## Decision brief (2026-12-31)
+
+Prepared by a desk-research agent from the ticket and linked notes. Nothing is decided.
+
+**Premise check.** The sidecar idea needs records that can be skipped by offset. The research note says they cannot: record length depends on count fields and on the version, and some records bind to earlier ones (`docs/dev/research/iss163-175-file-read-and-derived-store-2026-12-23.md` §7; second-hand). A loaded tile also spawns every object (`tile_build/steps/objects.rs:15-40`, cited by the note, not re-read by me), so there are no unused records to skip at tile level.
+
+### Question 1. Build the offset sidecar, or measure first?
+
+- **(A) No-go for the offset sidecar as specified** (the note's proposal). Benefit: no format to maintain. Cost: the 2× to 5× estimate is not reached by this route. Risk: none for the current product.
+- **(B) Measure the tile scanner's allocation count and timing first** (ISS-241, which is what the note proposes). Benefit: a number before any format. Cost: one loaded tile on an idle owner machine, plus the counting allocator. Risk: none.
+- **(C) Build a sidecar anyway.** Not recommended: the note says no unused records exist to skip.
+
+**Recommendation: (A) and (B).** **If the owner defers:** the ticket stays in backlog; the 2× falsifier is unmet by default.
+
+**Owner provides:** one loaded tile for ISS-241 and an idle machine window.
+
+### Question 2. Unblock the measurement?
+
+The frontmatter says `blocked_by: [ISS-240]`. ISS-240 was decided by the agent on 2026-12-27 (option (a), `stats_alloc`, record 0075), and its supply-chain check is recorded (2026-12-31). `stats_alloc` is already a dev-dependency of `opts-bevy-instancing` (`crates/opts-bevy-instancing/Cargo.toml`, verified), so no choice is outstanding in code; the frontmatter still lists the block. **Recommendation: the owner confirms ISS-240 so that ISS-241 can start.** **If the owner defers:** ISS-241 cannot run.
+
+**Owner provides:** confirmation of ISS-240.
+
+**Evidence gaps.** The tile-build claims are from the note; I did not re-read `objects.rs`.
