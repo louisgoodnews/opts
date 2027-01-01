@@ -10,7 +10,7 @@ milestone: M-0201
 epic: null
 blocked_by: []
 relates_to: [OPTS-206]
-commits: []
+commits: [8ed65508]
 labels: []
 created: 2026-12-25
 updated: 2027-01-01
@@ -46,4 +46,4 @@ Findings about OMSI content come from the docs in `docs/src/formats/`, the reade
 
 ## Verification
 
-- 2027-01-01: the report R-203 (`docs/dev/research/blender-toolkit/203-export-and-validation.md`, commit 255e72ea) compares five export paths and proposes a validation plan for Linux, macOS and Windows. Its section "Validation per export path" now has a `Validation:` statement for each path A to E. Path A names the existing glTF checker (V1 to V3, module `28-assets`). Path B names a proposed OBJ rule set (P-B, not yet built; open item OI-2). Path C names no validator: no free FBX checker exists, so it stays unvalidated (open item OI-1). Path D names round trip R3, and path E is not applicable. Acceptance criteria 1 and 3 are met. Criterion 2 is met because the remaining gap (OI-1) is recorded as an open item in the report. Status set to done.
+- 2027-01-01: the report R-203 (`docs/dev/research/blender-toolkit/203-export-and-validation.md`, commit 255e72ea) compares five export paths and proposes a validation plan for Linux, macOS and Windows. Its section "Validation per export path" now has a `Validation:` statement for each path A to E. Path A names the existing glTF checker (V1 to V3, module `28-assets`). Path B names a proposed OBJ rule set (P-B, not yet built; open item OI-2). Path C names no validator: no free FBX checker exists, so it stays unvalidated (open item OI-1). Path D names round trip R3, and path E is not applicable. Acceptance criteria 1 and 3 are met. Criterion 2 is met because the remaining gap (OI-1) is recorded as an open item in the report. Status set to done in commit 8ed65508.
