@@ -124,3 +124,30 @@ the parent. Limit of this check: the Python scan mirrors the Rust rule, it does 
 
 - The Schwebebahn's own physics and sound.
 - The rail signalling of scheduled trains.
+
+## Decision brief (2026-12-31)
+
+Decision 0061 (owner yes, 2026-12-09) is in. Open: the test's parent-commit evidence and the unscheduled rail AI question.
+
+### Q1. Is a compile failure on the parent commit acceptable evidence for the placement test?
+
+- The ticket says the test `schwebebahn_spec_is_never_placed_on_an_ordinary_rail_lane` does not compile on the parent commit (a missing function), so the failure is a missing symbol, not an assertion (Story 3).
+- **Options**
+  - A. Accept it and record the reason in the commit body. Benefit: no rework. Cost: BOARD DoD 10 asks for a failing assertion. Risk: a weak regression signal.
+  - B. Rewrite the test to fail on an assertion on the parent commit (for example by calling the old spawn path). Cost: a small test change. Risk: none.
+- **Recommendation: B.** DoD 10 asks for it.
+- **Owner provides:** a choice, or accept A explicitly.
+
+### Q2. Does unscheduled rail AI also keep to its group's track?
+
+- The decision covers scheduled trips only; the ticket says no file states the unscheduled case (`unsched_*` files absent).
+- **Options:** A. Accept the scheduled-only scope (current). B. Check one game log for an unscheduled Schwebebahn spawn. C. Extend the rule to unscheduled rail AI now.
+- **Recommendation: B, then A.** C would change behaviour without evidence.
+- **If the owner defers:** the fix stands for scheduled trips; the unscheduled case stays unverified.
+
+### Q3. Wuppertal2 game check
+
+- Needed: one log or screenshot in Wuppertal2 with no Schwebebahn on the ordinary tracks.
+- **Owner provides:** the game run, and the choice in Q2.
+
+**Index hand-off:** Q1 (test evidence) and the Wuppertal2 game check.

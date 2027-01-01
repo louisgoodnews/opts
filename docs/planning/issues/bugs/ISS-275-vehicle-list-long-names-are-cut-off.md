@@ -31,3 +31,19 @@ The list width follows the longest name in the list, not a fixed width.
 
 - [ ] A vehicle with the longest name in the list is shown in full.
 - [ ] A test fails on the parent commit of the fix, with its assertion text in the commit body (BOARD DoD 10).
+
+## Decision brief (2026-12-31)
+
+The status is in progress, and the ticket has no commit. Another agent works on it now (ticket line 24), so a second change is a duplicate risk.
+
+### Q1. How should the list width handle long names?
+
+- **Options**
+  - A. Size the list to the longest name, with a cap. Benefit: full names for most vehicles. Cost: the panel widens at 1920x1080. Risk: overflow if the cap is too small.
+  - B. Fixed width with an ellipsis and a tooltip with the full name. Benefit: stable layout. Cost: names are still cut. Risk: the owner's complaint stays.
+  - C. Wrap names onto two lines. Benefit: full names, no width change. Cost: taller rows. Risk: fewer rows visible.
+- **Recommendation: A with a cap, and B beyond the cap.** It meets the ticket's expected behaviour (the list width follows the longest name).
+- **If the owner defers:** the other agent's work decides the behaviour.
+- **Owner provides:** the cap value (a width in pixels or a maximum character count) and confirmation of A.
+
+**Index hand-off:** Q1 (A with a cap) and a check with the agent that holds the ticket.

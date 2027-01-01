@@ -143,3 +143,38 @@ on-screen overlay check, and the `sync_tile_zones` feed test (done 2026-11-23, b
 ## Decision (2026-11-24)
 
 Decision 2026-11-24 (owner decision, taken by the lead on the owner's instruction): keep the 15 m minimum length (constant unchanged). Recall on the labelled set is 58 % by count and 91 % by length (criterion 95 %), so the criterion stays open and is not waived. The known misses are covered sections of 10 m, which the rule does not detect. Precision is not measured (no roofed non-tunnel placement is labelled). Reopen when a labelled map with bridges, canopies or station roofs exists, or if a threshold change is proposed; the change then needs a new labelled comparison.
+
+## Decision brief (2026-12-31)
+
+Prepared from the ticket, `docs/dev/research/iss012-berlin-spandau-labels.md`, and the code paths below. The open work is a threshold question and two game checks.
+
+### Q1. Should the 15 m minimum length be lowered to 10 m?
+
+- **Options**
+  - A. Keep 15 m (the 2026-11-24 owner decision). Benefit: no new false zones on untested roofs. Cost: 10 m covered pieces stay undetected (5 of 12 roofed placements missed, about 9 % of roofed length lost). Risk: low; the gap is known and recorded.
+  - B. Lower to 10 m now. Benefit: recall rises to cover the known misses on the labelled set. Cost: precision is unmeasured; no roofed non-tunnel placement is labelled. Risk: bridges, canopies and station roofs may become zones.
+  - C. Keep 15 m and add a third labelled map with bridges, canopies or station roofs, then decide. Benefit: the only way to measure precision. Cost: labelling effort and a game install of that map. Risk: none beyond time.
+- **Evidence**
+  - Ticket lines 137-145 and 143-145 (labelled set, recall 58 % by count, 91 % by length against a 95 % criterion; the decision).
+  - Zone feed at `crates/opts-world-load/src/tile/zones.rs:65` (`tile_zones`) and `:89` (call to `detect_tile_zones`). The ticket cites an older path (`crates/opts-game/.../tile/zones.rs`), which no longer exists; verified 2026-12-31.
+  - Thresholds at `crates/opts-bevy/src/spatial_zones/ceiling.rs:16-20`: cited by the ticket, **unverified** in this pass.
+- **Recommendation: C, with A in force meanwhile.** The evidence does not support a lower threshold without precision data. Keep 15 m.
+- **If the owner defers:** the current state stands: zones on the S-Bahn track of Berlin-Spandau (2 zones), 10 m pieces undetected. Nothing gets worse.
+- **Owner provides:** a decision to keep 15 m (already taken; confirm it), and, if C is chosen, a third map with bridges, canopies or station roofs on the owner's install.
+
+### Q2. Which tunnel is the reference label?
+
+- **Options**
+  - A. Accept the Berlin-Spandau S-Bahn covered track (`rail_wood_S49_tunnel.sli`, ceiling 6.00 m, half-width 2.60 m) as the label. Benefit: it exists and was measured against the thresholds. Cost: it is not the U-Bahn the board names.
+  - B. Name another tunnel the owner knows (with a tile reference). Cost: a new research pass.
+  - C. Drop the labelled-tunnel step and keep the thresholds on the existing labels.
+- **Recommendation: A.** The census finds no U-Bahn tunnel on the map; the S-Bahn track is the only roofed profile. Record the correction on the board.
+- **If the owner defers:** the board keeps a wrong label.
+- **Owner provides:** confirmation of A or B.
+
+### Q3. In-game checks still open
+
+- Does `zones.query` return the S-Bahn zones in play, and do the 10 m pieces look roofed in the game? Recommended: one cab or external capture at tile 2405_11277 with `sim.get` output.
+- **Owner provides:** one game session at Berlin-Spandau.
+
+**Index hand-off:** the three most important items are Q1 (keep 15 m, confirmed), Q2 (label choice) and Q3 (one game check).

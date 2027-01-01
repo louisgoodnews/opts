@@ -49,3 +49,35 @@ Observed 2026-12-08 on the MAN SD200 in the cockpit and external views.
 ## Research (2026-12-24)
 
 Desk note: [../research/iss150-2026-12-24.md](../../../dev/research/iss150-2026-12-24.md). Decision 0064 (option A) is accepted but not built. The note lists the code at emit.rs and the open frame-time and capture steps.
+
+## Decision brief (2026-12-31)
+
+Decision 0064 (option A) is accepted (2026-12-21). What stays open is the list of seven points in `docs/decisions/0064-iss150-exhaust-smoke-look.md` ("What the owner must decide").
+
+### Q1. Which look target: realistic or stylised?
+
+- **Options**
+  - A. Realistic: grey-white, soft, slow expansion. Benefit: matches the reported expectation. Cost: subtler puffs, harder to see in captures. Risk: the owner still calls it "balls".
+  - B. Stylised: clearly readable puffs at a distance. Benefit: reads as exhaust from far. Cost: less realistic. Risk: low.
+- **Recommendation: A**, the realistic soft look, because the report is about looking like smoke at idle and at speed.
+- **If the owner defers:** no code change; the sphere stays.
+
+### Q2. Frame-time budget and the texture source
+
+- **Budget options:** (A) keep 0.3 ms per frame at ten vehicles, measured at cap 12 and cap 48 (M-0117 criterion 5, decision 0064 point 4); (B) another target.
+- **Texture options:** (A) generated in code (no asset file, deterministic test); (B) a self-authored PNG committed with licence notes.
+- **Recommendation:** A for both (0.3 ms target; generated texture). Both keep the clean-room rule.
+- **Owner provides:** confirm the target and the texture source.
+
+### Q3. Custom shader, and who signs off the captures
+
+- A `StandardMaterial` with a texture may not give the soft edge; a custom WGSL material is a second step (decision 0064, option A risk 4).
+- **Recommendation:** start with `StandardMaterial`; allow a custom shader only if the captures show the edge is the problem; the owner signs the captures off (ISS-150 Done-when).
+- **Owner provides:** permission for a custom shader if needed; the sign-off.
+
+### Q4. Should the OMSI `[smoke]` fields drive the look?
+
+- **Recommendation: no, not now.** Their meaning is open (`docs/src/formats/text/vehicles/model_cfg.md`, Q-008, cited in the decision). Revisit after Q-008 is answered.
+- **Owner provides:** confirmation.
+
+**Index hand-off:** Q1 (realistic or stylised) and Q2 (0.3 ms target, generated texture).

@@ -60,3 +60,32 @@ so those references pointed nowhere; this issue replaces them.
 ## Research (2026-12-24)
 
 Desk research: [trailer-front seam, pitch and roll, and unsupported trailers](../../../dev/research/iss075-2026-12-24.md). The sweep already covers pitch and roll, so the gap is recorded numbers and a stated tolerance; `[couple_front]` is parsed into the model but read by no runtime crate.
+
+## Decision brief (2026-12-31)
+
+### Q1. What tolerance applies to the pitch and roll seam, and are the numbers recorded?
+
+- **Options**
+  - A. State the tolerance in the articulation spec, run the existing 48-case sweep, and record the pitch and roll numbers on M-0053. Benefit: closes the first Done-when item with data. Cost: a spec line and a run. Risk: the sweep may fail at some speeds.
+  - B. Extend the sweep with new pitch and roll cases. Cost: more test time. Risk: same as A.
+  - C. Keep the seam open until a game check. Cost: slow. Risk: low.
+- **Evidence:** ticket lines 33-34 and 45-46 (the sweep on `master` at `6ab7ff80`, pitch and roll open on the board). The sweep and the research note `docs/dev/research/iss075-2026-12-24.md` (70 lines) were **not re-run or re-read** in this pass; the research says the sweep already covers pitch and roll.
+- **Recommendation: A.** The gap is recorded numbers and a tolerance, not code.
+- **If the owner defers:** the seam stays "verified on yaw, open on pitch and roll" on the board.
+- **Owner provides:** the tolerance value (the spec's figure, or a choice).
+
+### Q2. Keep `[couple_front]` and parked trailers closed on evidence?
+
+- **Options**
+  - A. Close them on the recorded evidence (no data path in the installation; decision 2026-10-31) and write the search down. Benefit: honest, no work. Cost: a trailer type stays unsupported. Risk: low.
+  - B. Keep them open until new data appears. Cost: the board shows an open item with no owner. Risk: none.
+  - C. Parse and use `[couple_front]` now. Cost: no data to test against; the research says it is parsed into the model but read by no runtime crate. Risk: untested behaviour.
+- **Evidence:** `M-0053.md:93` (cited, unverified); the ticket's claim that ISS-011 and ISS-037 do not exist is a separate fact (not checked here).
+- **Recommendation: A.**
+- **Owner provides:** a confirmation of A.
+
+### Q3. In-game check at two speeds on a trailer bus
+
+- **Owner provides:** one game run at two speeds on a trailer bus, with the numbers recorded in M-0053.
+
+**Index hand-off:** Q1 (tolerance) and Q2 (close on evidence, recommended).

@@ -120,3 +120,20 @@ The first checkbox stays open. The list covers the code path (rows 1 to 30) with
 ## Research (2026-12-24)
 
 Desk note: [../research/iss148-2026-12-24.md](../../../dev/research/iss148-2026-12-24.md). Re-checks the code trace (no road or ground distance rule) and sets out the options. The three distance captures stay open and come first.
+
+## Decision brief (2026-12-31)
+
+The owner decided on 2026-12-21 that this is a defect to fix. The open question is which mechanism causes it.
+
+### Q1. Which mechanism makes the snow appear and disappear with distance?
+
+- **Options**
+  - A. LOD band switch on trees (trace row 23): a band mesh without a `WinterSnow` texture variant. Benefit: explains tree snow only. Cost: needs a read-only check of texture file names. Risk: low.
+  - B. Script-tick delay on a snow-driven `[visible]` rule (rows 25-27): up to 2 s late for far scripted objects; maybe never for unscripted ones. Benefit: a code fix is small if confirmed. Cost: needs a test. Risk: changes timing of all scripts.
+  - C. Fog or puddles (rows 29-30), which are distance rules but not snow cover. Benefit: explains what looks like snow. Cost: none to fix. Risk: none.
+- **Evidence:** the trace table (ticket lines 53-110) cites `crates/opts-bevy/src/scenery_runtime/lod.rs` and `tick.rs`, among others. **The trace was not re-verified in this pass.** The road and ground path has no distance term, per the trace (and the research note `docs/dev/research/iss148-2026-12-24.md`, 57 lines, not read).
+- **Recommendation: first the three captures (Story 3.1, second box), then B or A depending on what the capture shows.** Without the capture, no fix is safe.
+- **If the owner defers:** the flicker stays; the cause is unknown.
+- **Owner provides:** permission for a game run at three camera distances with the same weather and time, and the `sim.get` output.
+
+**Index hand-off:** Q1 (capture first, then choose the mechanism).

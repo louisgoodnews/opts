@@ -35,3 +35,19 @@ The platforms at the taxi and track side of the stop are not below the asphalt p
 ## Research
 
 Code trace of the height chain, rated causes, synthetic test and game checks: [iss276-280-282-ground-heights-2026-12-31](../../../dev/research/iss276-280-282-ground-heights-2026-12-31.md).
+
+## Decision brief (2026-12-31)
+
+The defect is not reproduced. The research note `docs/dev/research/iss276-280-282-ground-heights-2026-12-31.md` (section 3) ranks the causes: a chained `[spline_h]` (likely), the edge fit raising terrain beside the road (only possible), and the rest (not supported). Nothing settles which one without the position.
+
+### Q1. Reproduce first, or act on a likely cause?
+
+- **Options**
+  - A. Wait for the project lead's position, then run the terrain and map probes at that point. Benefit: decides the cause. Cost: a reply. Risk: none.
+  - B. Apply the ISS-276 chain fix now. Benefit: may fix it. Cost: a global change without a reproduction. Risk: other maps move.
+  - C. Raise the platforms by 0.15 m in the data. Cost: a content hack. Risk: hides the cause.
+- **Recommendation: A.**
+- **If the owner defers:** the ticket stays in backlog; nothing changes.
+- **Owner provides:** the position of the platform on the taxi or track side, and a screenshot.
+
+**Index hand-off:** Q1 (the position).
