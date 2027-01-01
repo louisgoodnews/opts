@@ -18,3 +18,6 @@ fuzz/corpus/
 fuzz/artifacts/
 # Native content packs (large drop-in packs; commit only small fixtures under tests/fixtures/)
 /assets/packs/
+
+# Agent worktrees created by the harness (separate checkouts, not project files)
+.claude/worktrees/
