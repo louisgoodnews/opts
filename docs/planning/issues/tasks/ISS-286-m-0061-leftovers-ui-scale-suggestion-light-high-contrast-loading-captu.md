@@ -34,3 +34,25 @@ Colour-blind simulation in the contrast test is done in M-0065.
 - [ ] The light high-contrast variant exists, or is dropped with a reason.
 - [ ] The interim `MinTextSize` clamp is removed when the screens have migrated.
 - [ ] Loading-screen capture works through the control protocol.
+
+## Decision brief (2026-12-31)
+
+Four open items from M-0061 part A. Each needs a build-or-drop decision.
+
+**Q1. First-run UI scale suggestion from the display.**
+- *Build it:* benefit, a better first start on high-DPI screens; cost, per-OS display-scale reads (not checked here, **unverified** which platform APIs the crates already use); risk, wrong suggestion on multi-monitor setups.
+- *Drop with a written reason:* benefit, no new platform code; cost, one first-run weakness stays; risk, low.
+- **Recommendation:** drop with a reason unless the display scale is already readable on all three systems. The item lets the ticket close either way (its done-when accepts "dropped with a reason").
+
+**Q2. Light high-contrast variant.**
+- *Build it:* the accessibility audit finds 72 of 4,050 colour pairs below the text threshold, mostly on the Light surfaces (`docs/src/roadmap/phase-9/accessibility-audit.md:83`, finding A9, "accepted for now"). A light high-contrast variant is the direct remedy.
+- *Drop:* accepts the A9 gaps; the reason would have to be recorded.
+- **Recommendation:** build it; it addresses an open finding, not a wish.
+
+**Q3. Remove the interim `MinTextSize` clamp.** Not a choice now: the clamp (`clamp_text_size`) is removed when the screens migrate (`docs/src/architecture/gui-design-system.md:187`). **Recommendation:** leave it until the screen migration milestones are done; record that in the ticket.
+
+**Q4. Loading-screen capture through the control protocol.** **Recommendation:** build it. The visual A/B harness `scripts/visual-ab.sh` (ISS-292) already drives screenshots through the protocol; a loading-screen capture needs the same route. Black output on the baseline (noted in the ticket) is a known issue that the capture would help to diagnose.
+
+**If the owner defers:** the clamp stays (harmless, 12 px floor); A9 stays accepted; no loading-screen capture for visual review.
+
+**What the owner provides:** a build/drop choice for Q1 and Q2; confirmation that A9 remains accepted if Q2 is dropped.
