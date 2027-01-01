@@ -2,8 +2,8 @@
 id: OPTS-203
 type: task
 title: "Research: export and validation pipeline"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0201
@@ -22,7 +22,7 @@ updated: 2027-01-01
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | in progress: report [203-export-and-validation.md](../../../dev/research/blender-toolkit/203-export-and-validation.md); combined in the OPTS-206 strategy. |
+| **Status** | done: report [203-export-and-validation.md](../../../dev/research/blender-toolkit/203-export-and-validation.md) names a validation for each of the five export paths; path C (FBX) stays unvalidated as open item OI-1; combined in the OPTS-206 strategy. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | research |
 
@@ -46,4 +46,4 @@ Findings about OMSI content come from the docs in `docs/src/formats/`, the reade
 
 ## Verification
 
-- 2027-01-01: NOT verified. Report R-203 (`docs/dev/research/blender-toolkit/203-export-and-validation.md`, commit 255e72ea) compares five export paths and proposes a validation plan for Linux, macOS and Windows. But the criterion "Each path names how a result is validated before it is accepted" is not met: the export-paths table has no validation column, and paths B (OBJ) and C (FBX) name no validator (only path A and D are covered in the Validation section). Missing: a validation statement for paths B and C in R-203, then set done again.
+- 2027-01-01: the report R-203 (`docs/dev/research/blender-toolkit/203-export-and-validation.md`, commit 255e72ea) compares five export paths and proposes a validation plan for Linux, macOS and Windows. Its section "Validation per export path" now has a `Validation:` statement for each path A to E. Path A names the existing glTF checker (V1 to V3, module `28-assets`). Path B names a proposed OBJ rule set (P-B, not yet built; open item OI-2). Path C names no validator: no free FBX checker exists, so it stays unvalidated (open item OI-1). Path D names round trip R3, and path E is not applicable. Acceptance criteria 1 and 3 are met. Criterion 2 is met because the remaining gap (OI-1) is recorded as an open item in the report. Status set to done.

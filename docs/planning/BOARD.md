@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 125 | 0 | 80 | 19 | 88 |
+| 124 | 0 | 80 | 19 | 89 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (125)
+## In Progress (124)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -109,7 +109,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [OPTS-197](issues/tasks/OPTS-197-m0066-lead-signoff-and-size-limit-test.md) Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) · task
 - 🟡 [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · M-0201
 - 🟡 [OPTS-202](issues/tasks/OPTS-202-opts-content-formats-an-agent-must-know.md) Research: OPTS content formats an agent must know · task · M-0201
-- 🟡 [OPTS-203](issues/tasks/OPTS-203-export-and-validation-pipeline.md) Research: export and validation pipeline · task · M-0201
 - 🟡 [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · M-0202
 - 🟡 [OPTS-226](issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · M-0202
 - 🟡 [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · M-0182
@@ -292,7 +291,7 @@ _None._
 - 🟢 [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by OPTS-270, OPTS-271
 - 🟢 [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by OPTS-326, OPTS-331
 
-## Closed (88)
+## Closed (89)
 
 - 🔴 [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
@@ -333,6 +332,7 @@ _None._
 - 🟡 [OPTS-198](issues/gaps/OPTS-198-macos-gaps-in-local-ci-and-bench-scripts.md) macOS gaps in the local CI and the benchmark scripts · gap · completed
 - 🟡 [OPTS-199](issues/tasks/OPTS-199-first-run-of-the-extra-checks.md) findings of the first run of the advisories, unused-dependency and secrets checks · task · completed
 - 🟡 [OPTS-201](issues/tasks/OPTS-201-how-an-agent-drives-blender.md) Research: how an agent drives Blender · task · M-0201 · completed
+- 🟡 [OPTS-203](issues/tasks/OPTS-203-export-and-validation-pipeline.md) Research: export and validation pipeline · task · M-0201 · completed
 - 🟡 [OPTS-204](issues/tasks/OPTS-204-sdk-packaging-agent-context-and-safety.md) Research: SDK packaging, agent context and safety · task · M-0201 · completed
 - 🟡 [OPTS-205](issues/tasks/OPTS-205-novel-approaches.md) Research: novel approaches · task · M-0201 · completed
 - 🟡 [OPTS-206](issues/tasks/OPTS-206-implementation-options-and-the-first-slice.md) Strategy: implementation options and the first slice · task · M-0201 · completed

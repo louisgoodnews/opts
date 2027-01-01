@@ -28,7 +28,8 @@
 | `opts-tools convert --output <gltf>` | none | Open in [ROADMAP.md](../../../../ROADMAP.md) (M-0030). |
 | Round-trip rules R1 to R4 | [files-and-fidelity.md §5](../../../src/editor/files-and-fidelity.md) | Specified. R3 (native binary) and R4 (import equivalence against OMSI) are not implemented. R4 needs an installed game. |
 | Golden or fixture assets | none | No `.o3d`, `.gltf`, `.glb` or `.blend` file is tracked in the repository. |
-| Local CI | `scripts/local_ci.py`, `scripts/ci/checks/` | 20 modules in groups `fast`, `build`, `os`, `extra`. None reads asset content. |
+| Local CI | `scripts/local_ci.py`, `scripts/ci/checks/` | 21 modules in groups `fast`, `build`, `os`, `extra`. Only `28-assets` (fast, OPTS-209) reads asset content, and only glTF fixtures. |
+| Asset checker for glTF | `scripts/asset_check.py` (rules V1 to V3), `sdk/asset_validate.py` (`glb` only) | Exists. See "Validation per export path" below. |
 
 ## Export paths
 
@@ -44,6 +45,35 @@
 
 ## Validation
 
+### Validation per export path
+
+Each path states the check that must pass before its result is accepted. Choices marked **Proposal** are made by this report and are not yet confirmed by the owner.
+
+**A. Blender glTF → `.glb` → OPTS importer.**
+Validation: V1 validity (Khronos glTF-Validator, npm `gltf-validator`, version pinned in `scripts/asset_check.py`), V2 counts and V3 units and pivot (`scripts/asset_check.py counts`). Module `28-assets` runs them in the `fast` group (OPTS-209). V1 needs Node.js; without it the module skips with a named reason, and `--strict` fails. The OPTS importer rules (V4: triangle budget, degenerate triangles, units, pivot at ground contact) are not built yet and are deferred to strategy S7. Until V4 exists, a result is accepted when V1 to V3 pass.
+
+**B. Blender OBJ (+ MTL) → OPTS OBJ importer.**
+Validation: none exists. `sdk/asset_validate.py` accepts only `glb`, and no OBJ checker is in the repository. **Proposal (P-B):** a standard-library OBJ rule set added to `scripts/asset_check.py` and module `28-assets`, so it runs the same on Linux, macOS and Windows:
+- O1 syntax: every line is blank, a comment, or one of `v`, `vt`, `vn`, `f`, `o`, `g`, `s`, `usemtl`, `mtllib`. Any other keyword fails and names the line number.
+- O2 numbers: every coordinate is a finite number.
+- O3 indices: every face index resolves to an existing `v`, `vt` or `vn` (a negative index counts back from the end), and every face has at least three vertices.
+- O4 materials: each `mtllib` file exists, and each `usemtl` name is defined in one of them.
+- O5 counts and bounds: vertices, triangles (after fan triangulation) and material slots equal `expected.json`, and the bounds follow V3.
+Negative fixtures: a face index one past the last vertex must fail O3, and an undefined `usemtl` must fail O4. The checker is not written. Until it is, a path B result is not accepted. Open item OI-2.
+
+**C. Blender FBX → FBX → OPTS FBX importer.**
+Validation: none. This report names no free FBX validator. The reference FBX checker is Autodesk's FBX SDK, which is proprietary, and this report says it must not be added. No open-source FBX validator was found in the repository, and none was verified outside it. Path C stays **unvalidated**, so a path C result is not accepted. Open item OI-1.
+
+**D. Native OPTS mesh writer.**
+Validation: round trip R3, `parse(write(parse(b))) == parse(b)` ([files-and-fidelity.md §5](../../../src/editor/files-and-fidelity.md)). It is not written yet. It becomes a `build` module once the owner fixes the native layout (owner decision 1). Until then no path D result exists, so none is accepted.
+
+**E. OMSI `.o3d` writer.**
+Validation: not applicable. ADR-0059 forbids the path, no writer is built, and so no result is produced or accepted. R4 (import equivalence) is not a check for this path.
+
+**Open items from this section.**
+- **OI-1 (path C, FBX): no free validator.** Needed: either the owner approves a checker after its licence is read, with any SDK installed by the user and never bundled, or the owner drops path C from the plan. Until one of these is decided, path C is unvalidated.
+- **OI-2 (path B, OBJ): rule set not built.** Needed: the owner confirms rules O1 to O5 (Proposal P-B), and a `28-assets` change adds them with negative fixtures.
+
 ### What each validator proves
 
 | Check | What it proves | What it cannot prove |
@@ -58,9 +88,11 @@
 
 ### Gap
 
-No module reads an asset file. A broken glTF, an asset 100 times too large, or a flipped pivot would pass all 20 modules today. The round-trip rules exist only as text in files-and-fidelity.md, and R4 needs a game install that CI does not have.
+Only glTF fixtures are read (V1 to V3, module `28-assets`). Nothing reads an OBJ or FBX file, and the OPTS importer rules (V4) are not built. A broken OBJ, an asset 100 times too large in an OBJ file, or a flipped pivot in an FBX file would pass every module. The round-trip rules R3 and R4 exist only as text in files-and-fidelity.md, and R4 needs a game install that CI does not have.
 
 ### Proposed validation plan (runs under `scripts/local_ci.py`)
+
+Status: item 1 exists on master as `scripts/ci/checks/28-assets.py` (OPTS-209). The text below is the plan as first written, kept for the record.
 
 1. **New module `scripts/ci/checks/28-assets.py`** with `# group: fast` (no compile). It is Python standard library only, so it runs the same on Linux, macOS and Windows.
    - Finds the asset fixtures under `crates/<asset-fixtures>/` (new, committed). They are generated in the repo from Blender scripts and contain no OMSI content.
@@ -113,6 +145,7 @@ Repository:
 - [ADR-0002](../../../src/adr/0002-clean-room-policy.md) (clean-room policy)
 - `crates/opts-omsi-binary/src/formats/o3d/mod.rs`, `crates/opts-bevy/src/model/o3d_loading/validate.rs`, `crates/opts-tools/src/inspect.rs`, `crates/opts-core/src/lib.rs`
 - `scripts/local_ci.py`, `scripts/ci/README.md`, `scripts/ci/checks/65-other-os.py`
+- `scripts/asset_check.py` (V1 to V3), `scripts/ci/checks/28-assets.py`, `sdk/asset_validate.py`, `sdk/topics/validation-rules.md`
 - [ROADMAP.md](../../../../ROADMAP.md) (M-0030 glTF export, open)
 
 External (searched in this session; licence claims partly from memory, see "What I could not verify"):
