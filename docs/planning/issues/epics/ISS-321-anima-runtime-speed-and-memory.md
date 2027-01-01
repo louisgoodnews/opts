@@ -2,7 +2,7 @@
 id: ISS-321
 type: epic
 title: "Epic: Anima run speed and memory per instance"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

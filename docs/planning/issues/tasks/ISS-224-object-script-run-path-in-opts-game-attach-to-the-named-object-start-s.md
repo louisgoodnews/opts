@@ -2,7 +2,7 @@
 id: ISS-224
 type: task
 title: "Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -22,7 +22,7 @@ updated: 2026-12-25
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | open: no branch or commit yet; owner accepted the strategy 2026-12-25; depends on ISS-223. |
+| **Status** | blocked: no branch or commit yet; owner accepted the strategy 2026-12-25; depends on ISS-223. |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T5 in [219-strategy.md](../../../dev/research/opts-scripting/219-strategy.md), section 5 |
 

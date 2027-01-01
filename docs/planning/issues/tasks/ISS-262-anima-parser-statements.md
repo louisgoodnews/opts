@@ -2,7 +2,7 @@
 id: ISS-262
 type: task
 title: "Anima parser: statements and expressions"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

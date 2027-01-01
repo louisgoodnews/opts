@@ -2,7 +2,7 @@
 id: ISS-316
 type: epic
 title: "Epic: far-field traffic tiers with exact lane-queue handoff"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

@@ -2,7 +2,7 @@
 id: ISS-261
 type: task
 title: "Anima parser: declarations and types"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

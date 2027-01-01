@@ -2,7 +2,7 @@
 id: ISS-328
 type: epic
 title: "Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2)"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

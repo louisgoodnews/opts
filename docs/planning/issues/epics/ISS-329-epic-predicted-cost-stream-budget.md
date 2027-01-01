@@ -2,7 +2,7 @@
 id: ISS-329
 type: epic
 title: "Epic: stream budget spends predicted milliseconds with an AIMD correction (P4)"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

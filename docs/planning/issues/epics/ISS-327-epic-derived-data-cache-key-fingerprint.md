@@ -2,7 +2,7 @@
 id: ISS-327
 type: epic
 title: "Epic: chain-cache key from a generator fingerprint instead of a constant (P1)"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

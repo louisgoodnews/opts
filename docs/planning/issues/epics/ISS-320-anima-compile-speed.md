@@ -2,7 +2,7 @@
 id: ISS-320
 type: epic
 title: "Epic: Anima compile speed (parse, check, startup)"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

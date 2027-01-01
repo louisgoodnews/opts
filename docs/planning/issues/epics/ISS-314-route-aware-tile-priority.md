@@ -2,7 +2,7 @@
 id: ISS-314
 type: epic
 title: "Epic: route-aware tile streaming priority (time to arrival)"
-status: backlog
+status: blocked
 resolution: null
 priority: high
 severity: null

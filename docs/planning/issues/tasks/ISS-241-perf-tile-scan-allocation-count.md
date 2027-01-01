@@ -2,7 +2,7 @@
 id: ISS-241
 type: task
 title: "allocation count and timing of the OMSI tile scanner"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -22,7 +22,7 @@ updated: 2026-12-27
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none (measurement for [ISS-169](ISS-169-perf-n5-index-sidecar.md), research spike 2026-12-27) |
-| **Status** | open: blocked by [ISS-240](ISS-240-owner-decision-unsafe-counting-allocator.md) (the allocator choice). Needs one loaded tile and an idle machine |
+| **Status** | blocked: blocked by [ISS-240](ISS-240-owner-decision-unsafe-counting-allocator.md) (the allocator choice). Needs one loaded tile and an idle machine |
 | **Area** | performance, OMSI map tile parsing |
 
 ## Summary

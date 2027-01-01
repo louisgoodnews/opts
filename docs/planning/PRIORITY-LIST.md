@@ -50,7 +50,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 42 | [ISS-162](issues/tasks/ISS-162-perf-allocation-per-step.md) | Allocation per traffic step and per bake: measure before choosing an allocator | task | high | - | in-progress | M-0191 | - |
 | 43 | [ISS-164](issues/tasks/ISS-164-perf-content-addressed-derived-data.md) | Derived products are cached ad hoc; extend the DXT chain cache to all derived products | task | high | - | in-progress | M-0193 | - |
 | 44 | [ISS-168](issues/tasks/ISS-168-perf-n4-derived-store.md) | N4: content-addressed store for every derived product | task | high | - | backlog | M-0193 | - |
-| 45 | [ISS-169](issues/tasks/ISS-169-perf-n5-index-sidecar.md) | N5: index sidecar gives zero-parse record views for OMSI text files | task | high | - | backlog | M-0188 | ISS-240 |
+| 45 | [ISS-169](issues/tasks/ISS-169-perf-n5-index-sidecar.md) | N5: index sidecar gives zero-parse record views for OMSI text files | task | high | - | blocked | M-0188 | ISS-240 |
 | 46 | [ISS-170](issues/tasks/ISS-170-perf-n6-spawn-batches.md) | N6: pre-serialised spawn batches applied on the frame thread in chunks | task | high | - | backlog | M-0189 | - |
 | 47 | [ISS-171](issues/tasks/ISS-171-perf-n7-mirror-reprojection.md) | N7: mirror image reprojection (render at low rate, reproject in between) | task | high | - | backlog | M-0187 | - |
 | 48 | [ISS-174](issues/tasks/ISS-174-perf-c1-opts-spatial-lanes.md) | C1: new crate `opts-spatial-lanes` (L2) for lane grids, arc-length tables and CSR collision | task | high | - | backlog | M-0196 | - |
@@ -77,7 +77,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 69 | [ISS-302](issues/tasks/ISS-302-f-mesh-protected-1-644-keyed-meshes-without-twin-that-the-decoder-reje.md) | F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects | task | high | - | backlog | M-0054 | - |
 | 70 | [ISS-303](issues/tasks/ISS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) | F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name | task | high | - | backlog | M-0054 | - |
 | 71 | [ISS-313](issues/tasks/ISS-313-blocking-paths-for-specific-vehicle-types.md) | Blocking paths for specific vehicle types | task | high | - | in-progress | M-0049 | - |
-| 72 | [ISS-314](issues/epics/ISS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | backlog | - | ISS-318 |
+| 72 | [ISS-314](issues/epics/ISS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | blocked | - | ISS-318 |
 | 73 | [ISS-322](issues/epics/ISS-322-anima-cost-measurement.md) | Epic: Anima budget and cost measurement | epic | high | - | backlog | - | - |
 | 74 | [ISS-326](issues/epics/ISS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
 | 75 | [ISS-128](issues/stories/ISS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
@@ -98,12 +98,12 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 90 | [ISS-200](issues/epics/ISS-200-blender-agent-toolkit-epic.md) | Epic: Blender agent toolkit for OPTS content | epic | medium | - | in-progress | M-0201 | - |
 | 91 | [ISS-215](issues/epics/ISS-215-epic-opts-scripting-language-and-built-in-editor.md) | Epic: OPTS scripting language and built-in editor | epic | medium | - | in-progress | M-0202 | - |
 | 92 | [ISS-223](issues/tasks/ISS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) | Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted | task | medium | - | backlog | M-0202 | - |
-| 93 | [ISS-224](issues/tasks/ISS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) | Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary | task | medium | - | backlog | M-0202 | ISS-223 |
+| 93 | [ISS-224](issues/tasks/ISS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) | Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary | task | medium | - | blocked | M-0202 | ISS-223 |
 | 94 | [ISS-226](issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) | Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 | task | medium | - | in-progress | M-0202 | - |
-| 95 | [ISS-227](issues/tasks/ISS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | backlog | M-0202 | ISS-223, ISS-226 |
+| 95 | [ISS-227](issues/tasks/ISS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | blocked | M-0202 | ISS-223, ISS-226 |
 | 96 | [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md) | cache lane sample lists and measure the obstacle pass | task | medium | - | backlog | M-0195 | - |
 | 97 | [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) | CSR collision grid bench against the HashMap grid | task | medium | - | backlog | M-0196 | - |
-| 98 | [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | backlog | - | ISS-240 |
+| 98 | [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | ISS-240 |
 | 99 | [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
 | 100 | [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
 | 101 | [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | backlog | M-0208 | - |
@@ -112,9 +112,9 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 104 | [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
 | 105 | [ISS-258](issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
 | 106 | [ISS-260](issues/tasks/ISS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
-| 107 | [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | backlog | M-0209 | ISS-260 |
-| 108 | [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | backlog | M-0209 | ISS-261 |
-| 109 | [ISS-263](issues/tasks/ISS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | backlog | M-0209 | ISS-262 |
+| 107 | [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | ISS-260 |
+| 108 | [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | blocked | M-0209 | ISS-261 |
+| 109 | [ISS-263](issues/tasks/ISS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | blocked | M-0209 | ISS-262 |
 | 110 | [ISS-273](issues/bugs/ISS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) | Doors 3 and 4 do not open with Shift+/ or Shift+* | bug | medium | - | in-progress | M-0141 | - |
 | 111 | [ISS-274](issues/bugs/ISS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) | Wipers cannot be switched on except with the W key | bug | medium | - | in-progress | M-0141 | - |
 | 112 | [ISS-275](issues/bugs/ISS-275-vehicle-list-long-names-are-cut-off.md) | Vehicle list: long names are cut off | bug | medium | - | in-progress | M-0145 | - |
@@ -133,16 +133,16 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 125 | [ISS-304](issues/bugs/ISS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) | MAN NLC 21: engine sound is silent inside the trailer | bug | medium | - | backlog | - | - |
 | 126 | [ISS-305](issues/bugs/ISS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) | AI vehicle sounds are all the same and too loud, especially inside the bus | bug | medium | - | backlog | - | - |
 | 127 | [ISS-311](issues/bugs/ISS-311-vehicle-assets-are-not-released-on-despawn.md) | Vehicle assets are not released on despawn | bug | medium | - | backlog | M-0108 | - |
-| 128 | [ISS-315](issues/epics/ISS-315-offline-tile-visibility.md) | Epic: offline portal and cell visibility for map tiles | epic | medium | - | backlog | - | ISS-318 |
-| 129 | [ISS-316](issues/epics/ISS-316-far-field-traffic-tiers.md) | Epic: far-field traffic tiers with exact lane-queue handoff | epic | medium | - | backlog | - | ISS-318 |
-| 130 | [ISS-317](issues/epics/ISS-317-dds-mip-loading-by-screen-size.md) | Epic: DDS mip loading sized by projected texture size | epic | medium | - | backlog | - | ISS-318 |
+| 128 | [ISS-315](issues/epics/ISS-315-offline-tile-visibility.md) | Epic: offline portal and cell visibility for map tiles | epic | medium | - | blocked | - | ISS-318 |
+| 129 | [ISS-316](issues/epics/ISS-316-far-field-traffic-tiers.md) | Epic: far-field traffic tiers with exact lane-queue handoff | epic | medium | - | blocked | - | ISS-318 |
+| 130 | [ISS-317](issues/epics/ISS-317-dds-mip-loading-by-screen-size.md) | Epic: DDS mip loading sized by projected texture size | epic | medium | - | blocked | - | ISS-318 |
 | 131 | [ISS-318](issues/epics/ISS-318-replay-driven-frame-benchmark.md) | Epic: replay-driven frame benchmark from the scripted drive | epic | medium | - | backlog | - | - |
-| 132 | [ISS-320](issues/epics/ISS-320-anima-compile-speed.md) | Epic: Anima compile speed (parse, check, startup) | epic | medium | - | backlog | - | ISS-260 |
-| 133 | [ISS-321](issues/epics/ISS-321-anima-runtime-speed-and-memory.md) | Epic: Anima run speed and memory per instance | epic | medium | - | backlog | - | ISS-262, ISS-323 |
+| 132 | [ISS-320](issues/epics/ISS-320-anima-compile-speed.md) | Epic: Anima compile speed (parse, check, startup) | epic | medium | - | blocked | - | ISS-260 |
+| 133 | [ISS-321](issues/epics/ISS-321-anima-runtime-speed-and-memory.md) | Epic: Anima run speed and memory per instance | epic | medium | - | blocked | - | ISS-262, ISS-323 |
 | 134 | [ISS-323](issues/tasks/ISS-323-anima-performance-spec-decisions.md) | Anima performance: owner decisions D1 to D5 | task | medium | - | backlog | - | - |
-| 135 | [ISS-327](issues/epics/ISS-327-epic-derived-data-cache-key-fingerprint.md) | Epic: chain-cache key from a generator fingerprint instead of a constant (P1) | epic | medium | - | backlog | - | ISS-326 |
-| 136 | [ISS-328](issues/epics/ISS-328-epic-build-freshness-without-the-post-restore-touch.md) | Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) | epic | medium | - | backlog | - | ISS-331 |
-| 137 | [ISS-329](issues/epics/ISS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | backlog | - | ISS-326 |
+| 135 | [ISS-327](issues/epics/ISS-327-epic-derived-data-cache-key-fingerprint.md) | Epic: chain-cache key from a generator fingerprint instead of a constant (P1) | epic | medium | - | blocked | - | ISS-326 |
+| 136 | [ISS-328](issues/epics/ISS-328-epic-build-freshness-without-the-post-restore-touch.md) | Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) | epic | medium | - | blocked | - | ISS-331 |
+| 137 | [ISS-329](issues/epics/ISS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | blocked | - | ISS-326 |
 | 138 | [ISS-331](issues/tasks/ISS-331-owner-decisions-from-cross-runtime-proposals.md) | Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) | task | medium | - | backlog | - | - |
 | 139 | [ISS-027](issues/tasks/ISS-027-m0124-evidence.md) | M-0124 marked complete with an open item | task | low | minor | in-progress | M-0124 | - |
 | 140 | [ISS-042](issues/gaps/ISS-042-electric-state-of-charge.md) | Electric bus state of charge is not read | gap | low | minor | in-progress | M-0123 | - |
@@ -218,7 +218,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 210 | [ISS-269](issues/epics/ISS-269-scripting-rebuilt-objects-with-anima.md) | Epic: scripting rebuilt objects with Anima | epic | low | - | backlog | M-0210 | - |
 | 211 | [ISS-270](issues/tasks/ISS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) | Research: findings of the earlier project and the state of the art | task | low | - | backlog | M-0210 | - |
 | 212 | [ISS-271](issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md) | Research: rights on pictures, designs and names | task | low | - | backlog | M-0210 | - |
-| 213 | [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) | Strategy: rebuilding vehicles from pictures, and the first slice | task | low | - | backlog | M-0210 | ISS-270, ISS-271 |
+| 213 | [ISS-272](issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) | Strategy: rebuilding vehicles from pictures, and the first slice | task | low | - | blocked | M-0210 | ISS-270, ISS-271 |
 | 214 | [ISS-286](issues/tasks/ISS-286-m-0061-leftovers-ui-scale-suggestion-light-high-contrast-loading-captu.md) | M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture | task | low | - | backlog | M-0061 | - |
 | 215 | [ISS-306](issues/bugs/ISS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) | Default bus camera is too close: the trailer is not fully visible | bug | low | - | backlog | - | - |
 | 216 | [ISS-307](issues/stories/ISS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) | Cockpit view cannot be zoomed: the mouse wheel only cycles views | story | low | - | backlog | - | - |
@@ -226,4 +226,4 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 218 | [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) | 3D vehicle preview in the spawn menu, with repaints and modules live | task | low | - | backlog | - | - |
 | 219 | [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md) | Ego view linked to the player character is missing | story | low | - | backlog | - | - |
 | 220 | [ISS-312](issues/bugs/ISS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) | W cannot be bound in the tram layout, although the page says it is free | bug | low | - | backlog | M-0141 | - |
-| 221 | [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | backlog | - | ISS-326, ISS-331 |
+| 221 | [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | blocked | - | ISS-326, ISS-331 |

@@ -2,7 +2,7 @@
 id: ISS-317
 type: epic
 title: "Epic: DDS mip loading sized by projected texture size"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

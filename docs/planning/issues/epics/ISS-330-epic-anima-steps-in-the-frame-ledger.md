@@ -2,7 +2,7 @@
 id: ISS-330
 type: epic
 title: "Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7)"
-status: backlog
+status: blocked
 resolution: null
 priority: low
 severity: null

@@ -2,7 +2,7 @@
 id: ISS-272
 type: task
 title: "Strategy: rebuilding vehicles from pictures, and the first slice"
-status: backlog
+status: blocked
 resolution: null
 priority: low
 severity: null

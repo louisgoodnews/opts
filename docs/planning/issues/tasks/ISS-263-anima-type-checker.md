@@ -2,7 +2,7 @@
 id: ISS-263
 type: task
 title: "Anima type checker without ownership"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null

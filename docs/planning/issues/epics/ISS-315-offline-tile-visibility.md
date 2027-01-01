@@ -2,7 +2,7 @@
 id: ISS-315
 type: epic
 title: "Epic: offline portal and cell visibility for map tiles"
-status: backlog
+status: blocked
 resolution: null
 priority: medium
 severity: null
