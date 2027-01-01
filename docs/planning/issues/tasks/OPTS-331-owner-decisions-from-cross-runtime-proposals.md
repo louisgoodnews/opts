@@ -28,3 +28,7 @@ The proposals in [cross-runtime-proposals-2026-12-31.md](../../../dev/research/c
 ## Done when
 
 - [ ] Each of the three questions has a recorded answer with the date, or is marked as not decided.
+
+## Agent brief
+
+Proposal, not a decision: [owner briefs for OPTS-240, OPTS-323 and OPTS-331](../../../dev/research/opts-240-323-331-owner-briefs-2027-01-01.md) (2027-01-01).

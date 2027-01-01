@@ -32,3 +32,7 @@ Report: [anima-runtime-proposals-2026-12-31.md](../../../dev/research/anima-runt
 ## Done when
 
 - [ ] D1 to D5 are answered by the owner, and each answer is written into the part of the specification it touches.
+
+## Agent brief
+
+Proposal, not a decision: [owner briefs for OPTS-240, OPTS-323 and OPTS-331](../../../dev/research/opts-240-323-331-owner-briefs-2027-01-01.md) (2027-01-01).

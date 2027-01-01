@@ -86,3 +86,7 @@ One open question, and it is a governance point.
 - **Recommendation:** a. A short "yes" from the owner closes the ticket.
 - **If the owner defers:** the crate stays in use under 0075, which the owner has not confirmed.
 - **Owner needs:** a yes or no to decision 0075. `CLAUDE.md` section 11 asks for owner input on changes to rules, and OPTS-182 governs `unsafe`.
+
+## Agent brief
+
+Proposal, not a decision: [owner briefs for OPTS-240, OPTS-323 and OPTS-331](../../../dev/research/opts-240-323-331-owner-briefs-2027-01-01.md) (2027-01-01).
