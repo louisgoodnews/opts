@@ -498,6 +498,12 @@ _Proposed from the OMSI 2 and LOTUS Simulator feature research. Nothing here is 
 - [ ] 🟢 **Camera does not follow the steering** — found 2026-12-09 by the owner; the view should pan left or right with the steering input. · [ISS-308](issues/stories/ISS-308-camera-does-not-follow-the-steering.md)
 - [ ] 🟢 **3D vehicle preview in the spawn menu, with repaints and modules live** — requested 2026-12-09 by the owner; measure the render cost first, then decide whether it fits the spawn menu. · [ISS-309](issues/tasks/ISS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md)
 - [ ] 🟢 **Ego view linked to the player character is missing** — requested 2026-12-09 by the owner; a first-person view of the player character, not yet in the game. · [ISS-310](issues/stories/ISS-310-ego-view-linked-to-the-player-character-is-missing.md)
+- [ ] 🟠 **Epic: benchmark provenance and replay-driven measurement** (research, performance) — proposals P3, P5, P6 of the [cross-runtime proposals](../dev/research/cross-runtime-proposals-2026-12-31.md); no measurement run yet · [ISS-326](issues/epics/ISS-326-epic-benchmark-provenance-and-replay-measurement.md)
+- [ ] 🟡 **Epic: chain-cache key from a generator fingerprint instead of a constant** (research, performance) — proposal P1; blocked by ISS-326 · [ISS-327](issues/epics/ISS-327-epic-derived-data-cache-key-fingerprint.md)
+- [ ] 🟡 **Epic: fixtures at run time, so the post-restore touch is not needed** (research, build) — proposal P2; the CLAUDE.md rule change needs the owner (ISS-331) · [ISS-328](issues/epics/ISS-328-epic-build-freshness-without-the-post-restore-touch.md)
+- [ ] 🟡 **Epic: stream budget spends predicted milliseconds with an AIMD correction** (research, streaming) — proposal P4; blocked by ISS-326 · [ISS-329](issues/epics/ISS-329-epic-predicted-cost-stream-budget.md)
+- [ ] 🟢 **Epic: count Anima rule steps per tick in the frame ledger** (research, anima) — proposal P7; blocked by ISS-326 and ISS-331 · [ISS-330](issues/epics/ISS-330-epic-anima-steps-in-the-frame-ledger.md)
+- [ ] 🟡 **Owner decisions from the cross-runtime proposals** (decision) — the CLAUDE.md touch rule, the budget target, Anima metering · [ISS-331](issues/tasks/ISS-331-owner-decisions-from-cross-runtime-proposals.md)
 
 ---
 
