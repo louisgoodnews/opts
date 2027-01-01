@@ -2,9 +2,9 @@
 
 # Issues
 
-290 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+295 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (85)
+## Backlog (90)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -36,6 +36,7 @@
 - [ISS-301](issues/bugs/ISS-301-f-geom-outside-and-f-xform-scale-104-harness-false-verdicts.md) F-GEOM-OUTSIDE and F-XFORM-SCALE (104): harness false verdicts · bug · high · M-0054
 - [ISS-302](issues/tasks/ISS-302-f-mesh-protected-1-644-keyed-meshes-without-twin-that-the-decoder-reje.md) F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects · task · high · M-0054
 - [ISS-303](issues/tasks/ISS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name · task · high · M-0054
+- [ISS-314](issues/epics/ISS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · high · blocked by ISS-318
 - [ISS-143](issues/tasks/ISS-143-glass-visual-scenery.md) Visual check: scenery facade with glass windows at street level, with and without AO · task · medium · M-0176
 - [ISS-145](issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) Epic: editor builder tool for procedural generation, and an asset library · epic · medium · M-0181
 - [ISS-163](issues/tasks/ISS-163-perf-zero-copy-omsi-read.md) OMSI tiles and meshes are read whole and bone payloads are copied · task · medium · M-0192
@@ -63,6 +64,10 @@
 - [ISS-304](issues/bugs/ISS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) MAN NLC 21: engine sound is silent inside the trailer · bug · medium
 - [ISS-305](issues/bugs/ISS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) AI vehicle sounds are all the same and too loud, especially inside the bus · bug · medium
 - [ISS-311](issues/bugs/ISS-311-vehicle-assets-are-not-released-on-despawn.md) Vehicle assets are not released on despawn · bug · medium · M-0108
+- [ISS-315](issues/epics/ISS-315-offline-tile-visibility.md) Epic: offline portal and cell visibility for map tiles · epic · medium · blocked by ISS-318
+- [ISS-316](issues/epics/ISS-316-far-field-traffic-tiers.md) Epic: far-field traffic tiers with exact lane-queue handoff · epic · medium · blocked by ISS-318
+- [ISS-317](issues/epics/ISS-317-dds-mip-loading-by-screen-size.md) Epic: DDS mip loading sized by projected texture size · epic · medium · blocked by ISS-318
+- [ISS-318](issues/epics/ISS-318-replay-driven-frame-benchmark.md) Epic: replay-driven frame benchmark from the scripted drive · epic · medium
 - [ISS-043](issues/gaps/ISS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [ISS-046](issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
 - [ISS-050](issues/gaps/ISS-050-virtual-reality.md) Virtual reality has no decision · gap · low · deferred
