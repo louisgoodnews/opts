@@ -4,7 +4,7 @@
 
 312 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (82)
+## Backlog (81)
 
 - [ISS-165](issues/tasks/ISS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [ISS-177](issues/tasks/ISS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -48,7 +48,6 @@
 - [ISS-223](issues/tasks/ISS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted · task · medium · M-0202
 - [ISS-238](issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md) cache lane sample lists and measure the obstacle pass · task · medium · M-0195
 - [ISS-239](issues/tasks/ISS-239-perf-collision-grid-csr-bench.md) CSR collision grid bench against the HashMap grid · task · medium · M-0196
-- [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) Research: one definition of the content language for both compilers · task · medium · M-0208 · research
 - [ISS-282](issues/bugs/ISS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt · bug · medium
 - [ISS-283](issues/bugs/ISS-283-bremen-borchsholt-street-texture.md) Bremen Borchsholt: street texture · bug · medium
 - [ISS-284](issues/bugs/ISS-284-berlin-westerwaldstrasse-floating-cars.md) Berlin Westerwaldstraße: floating cars · bug · medium
@@ -93,7 +92,7 @@
 
 _None._
 
-## In Progress (124)
+## In Progress (125)
 
 - [ISS-157](issues/tasks/ISS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [ISS-158](issues/tasks/ISS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -152,6 +151,7 @@ _None._
 - [ISS-226](issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · medium · M-0202
 - [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · medium · M-0182
 - [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) Epic: Anima, the OPTS content language · epic · medium · M-0208
+- [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) Research: one definition of the content language for both compilers · task · medium · M-0208 · research
 - [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) Anima specification, part 1: types and objects · task · medium · M-0208 · docs
 - [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md) Anima specification, part 2: instances · task · medium · M-0208 · docs
 - [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md) Anima specification, part 3: world · task · medium · M-0208 · docs

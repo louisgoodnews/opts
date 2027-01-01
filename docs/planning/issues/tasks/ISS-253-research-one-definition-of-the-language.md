@@ -2,7 +2,7 @@
 id: ISS-253
 type: task
 title: "Research: one definition of the content language for both compilers"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 severity: null
@@ -43,8 +43,14 @@ and `docs/vbl/`; the summaries in `docs/dev/research/` cover only a part.
 - [ ] A report in `docs/dev/research/opts-scripting/` answers the four questions, with sources and with what could not
       be verified.
 - [ ] It contains a table of differences between the two compilers, each with a proposal.
-- [ ] It proposes the outline of the specification and the format of the conformance tests, with one worked test.
-- [ ] Decisions for the project lead are listed with a recommendation each.
+- [x] It proposes the outline of the specification and the format of the conformance tests, with one worked test.
+- [x] Decisions for the project lead are listed with a recommendation each.
+
+## Progress (2027-01-01)
+
+Report: `docs/dev/research/opts-scripting/253-content-language-definition.md`. Open: the first two Done-when items.
+Question 1, 2 and 4 stay open (Python side of `src/vbl/` not readable from the cloud session). Table of differences
+has the Python column still open. The ticket stays in-progress until the vehicle project is readable.
 
 ## Decision brief (2026-12-31)
 

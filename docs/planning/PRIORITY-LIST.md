@@ -110,7 +110,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 102 | [ISS-241](issues/tasks/ISS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | ISS-240 |
 | 103 | [ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
 | 104 | [ISS-252](issues/epics/ISS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
-| 105 | [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | backlog | M-0208 | - |
+| 105 | [ISS-253](issues/tasks/ISS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | in-progress | M-0208 | - |
 | 106 | [ISS-255](issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
 | 107 | [ISS-256](issues/tasks/ISS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
 | 108 | [ISS-257](issues/tasks/ISS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
