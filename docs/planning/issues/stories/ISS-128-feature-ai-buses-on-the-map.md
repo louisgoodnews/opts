@@ -253,3 +253,33 @@ Stage 6 (docs):
 - Mini map: `docs/src/architecture/minimap.md`; full-size map: its section 8
 - Scheduled traffic: `docs/src/architecture/scheduled-traffic.md`
 - Bevy rule: ISS-063 and ISS-127 (no new direct `bevy` declarations; facade rule)
+
+## Decision brief (2026-12-31)
+
+The stages built so far took defaults for most owner questions. The owner has not confirmed them (ticket, stages 2 and 3). Each default below is already in code; the decision is to confirm it or change it.
+
+**Q1: Is "map menu" the full-size map (F6)?** Stages 3 and 4 treat it so. *Recommendation:* confirm yes. *If deferred:* no change; the build stays.
+
+**Q4: Arrow shows heading only, or progress too?** Built: heading only. Options: (A) heading only; (B) heading plus progress, which needs the next-stop data. *Recommendation:* A. *If deferred:* A stays.
+
+**Q5: Dot size fixed in pixels, or scaled with the visible radius?** Built: fixed pixels, cull at the visible radius. Options: (A) fixed; (B) scaled. *Recommendation:* A. Needs a look in the game. *If deferred:* A stays.
+
+**Q6: Bus colour.** Built: the existing route green. Options: (A) keep; (B) a new colour. *Recommendation:* A; the owner checks in the game. *If deferred:* A stays.
+
+**Q7: Full-map limit.** Built: every scheduled bus in view, at most 24 (`MAX_SCHEDULED`). Options: (A) the 24 cap; (B) nearest N, for example 12; (C) no cap. The redraw budget is 3 to 4.4 ms (ticket, `docs/src/architecture/minimap.md:120`). *Recommendation:* A. *If deferred:* A stays.
+
+**Q8: How much of the course does the hover show?** Built: every stop with its time, next stop marked. Options: (A) whole course; (B) next N stops; (C) scrolling label. *Recommendation:* A, switching to B only if the in-game check shows long courses clipped at the bottom edge (ticket, stage 4). *If deferred:* A stays; long courses may clip.
+
+**Q9: Timetable text untranslated?** Built: as the map file gives it; only field names are localised. Options: (A) keep; (B) translate stop names (needs a source). *Recommendation:* A. *If deferred:* A stays.
+
+**Q10: Per-bus delay in the hover?** Not in the record; the run's arrivals are not exposed. Options: (A) no, for now; (B) yes, with new data plumbing. *Recommendation:* A; it can be added later without changing the other fields. *If deferred:* no delay shown.
+
+**Q1 to Q10 status in the ticket:** Q2 is decided; Q3 is moot. The rest are open as the ticket lists them.
+
+**Still open in the work (not a question):** stage 5 (release-build measurement and full test run) and the in-game visual check of dots and hover labels. The stage 3 run had two known test failures (ticket).
+
+**Milestone:** none assigned (ticket line 25). Owner decides.
+
+**Evidence read:** `ISS-128` stages, owner decisions table (Q1 to Q10) and "What stage 2 needs". Code paths named by the ticket were not opened here (unverified).
+
+**Owner needs:** one reply confirming or changing Q1 to Q10 defaults; a game run for the look and the redraw cost (stage 5); a milestone.

@@ -43,3 +43,23 @@ Module `28-assets` (fast): Khronos validator and stdlib counts and bounds. This 
 ## Clean-room note
 
 Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+**Question 1: What is the minimum Node.js version?** D4 (`206-strategy.md`, section 9, line 209) accepts Node at or above a stated minimum, with the value to be stated. The ticket's first guess is 18. No floor value found in `scripts/ci/checks/28-assets.py` (only its header mentions Node; verified by grep).
+- A. 18, the ticket's guess. Benefit: no change. Cost: Node 18 is, to my knowledge, past end of life (unverified; check the Node release page). Risk: an unsupported runtime in CI.
+- B. The current LTS at the time of the decision. Benefit: supported. Cost: a newer floor may exclude old machines. Risk: low.
+
+*Recommendation: B;* the owner states the number. *If deferred:* the floor stays a guess; the module checks are not reliable.
+
+**Question 2: Pin the validator package.** The validator is an npm package (`gltf-validator`), downloaded at run time and not pinned (ticket, status).
+- A. An exact version plus an integrity hash. Benefit: reproducible. Cost: an update step. Risk: low.
+- B. A floating latest version. Benefit: no upkeep. Cost: results change without notice. Risk: medium.
+
+*Recommendation: A.* *If deferred:* AT2 and the validator half of AT4 stay open.
+
+**Question 3: Does a missing Node skip or fail?** D4 and the plan (AT6, `206-strategy.md` line 101) say: skip with a named reason, and `--strict` fails. *Recommendation:* keep it as the plan says; the owner confirms. *If deferred:* the plan's rule applies.
+
+**Evidence read:** `ISS-209` Status and Depends on; `206-strategy.md` section 9 (lines 206 to 212) and the plan's AT6 line (line 101); `scripts/ci/checks/28-assets.py:2` (verified).
+
+**Owner needs:** the Node floor (Q1), approval of a pinned package (Q2).

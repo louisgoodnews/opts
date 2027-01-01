@@ -57,3 +57,23 @@ Desk research: [ABS, ASR and electric state of charge: open questions](../../../
 - Not met: the open item in `fuel-battery.md:35` is still open, and the M-0123 card records no decision (section 4.4).
 - Proposed: name both variables and units on the fuel page, and decide whether the wired family stays (section 4.5). Owner decision.
 - Plausibility: fetched sources give 170 to 288 kWh for city-bus packs (the 250 constant fits; 135 is below it). Urban consumption about 1.1 to 3.05 kWh/km is from search snippets only (section 5).
+
+## Decision brief (2026-12-31)
+
+**Question 1: Which variable and unit carry an electric vehicle's charge?** The open item is in `docs/src/simulation/fuel-battery.md` (about line 35, verified text: the variable for an electric vehicle's state of charge is not in the predefined list). The ticket's research note names two families: `electric_battery` (absolute, over a capacity of 250) and `elec_battery_load` (a fraction). Master reads only `electric_battery` (commit `8c0df16d`; `crates/opts-sim/src/vehicle/fuel/charge.rs`, present, not opened). Both are cited from the research note, which I did not re-read (unverified).
+- A. Keep `electric_battery` as the one source; document both families and their units; add a unit test. Benefit: matches the code now. Cost: small. Risk: if some vehicles use the fraction, those are read wrong.
+- B. Switch to `elec_battery_load`. Benefit: a fraction is easy to show. Cost: code change and tests. Risk: high if the scripts use the absolute family.
+- C. Read both and prefer the one the vehicle writes. Benefit: robust. Cost: more logic. Risk: ambiguity.
+
+*Recommendation: A,* then confirm the names and units on an OMSI installation. *If deferred:* the fuel page keeps its open item; the gap stays minor.
+
+**Question 2: Does this belong in M-0123 or in a new item?** The research suggests M-0123 (fuel and battery state).
+- A. In M-0123, with a decision note on its card. Benefit: one place for fuel and charge. Cost: milestone grows.
+- B. A new item. Benefit: clear scope. Cost: another card.
+- C. Out of scope, with the milestone that takes it named. Benefit: clear. Cost: a gap for later.
+
+*Recommendation: A.* *If deferred:* no card decision; the open item stays.
+
+**Question 3: Is the 250 constant plausible?** Research quotes city-bus packs of 170 to 288 kWh from web pages (unverified; snippets only). Not needed for the decision.
+
+**Owner needs:** a check on an OMSI installation of the variable name and unit, recorded in prose (clean-room rule, CLAUDE.md §8); one decision on the M-0123 card.

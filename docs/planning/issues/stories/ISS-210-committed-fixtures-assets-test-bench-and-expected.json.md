@@ -43,3 +43,18 @@ Committed fixtures `assets/test/bench/` and `expected.json`. This is one step of
 ## Clean-room note
 
 Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+**Question 1: Where do the committed fixtures come from?** AT8 says the fixtures come only from the kit's script, and the ticket says the fixtures must come from the glTF export (ISS-208 step 2), which is not on master. No Blender binary is on this machine (ticket).
+- A. Run the kit on a machine with Blender 4.x and commit its output, with `expected.json` in the same commit. Benefit: meets AT8. Cost: owner or tester time. Risk: none.
+- B. Hand-written glTF fixtures. Benefit: no Blender needed. Cost: breaks AT8 as written. Risk: high; the fixture stops testing the kit.
+- C. Install Blender in the Linux sandbox as a user-installed binary (D2). Benefit: no owner time. Cost: the download may be blocked (unverified). Risk: licence care.
+
+*Recommendation: A now, C if it is possible.* Not B. *If deferred:* ISS-210 stays blocked, and so do AT3 and AT8.
+
+D5 (Linux first) is accepted (`206-strategy.md` line 210); no question remains on the platform.
+
+**Evidence read:** `ISS-210` Status, Depends on and Acceptance; `206-strategy.md` section 9 (lines 206 to 212).
+
+**Owner needs:** a Blender 4.x run (the same as ISS-208 Q1), or a decision to allow C.

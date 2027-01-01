@@ -67,3 +67,27 @@ Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retar
 - `Snd_*` (section 3): three names documented; scripts write them, and nothing in the host reads them.
 - Still open for the owner: brake squeal's data field (section 5.1, low confidence), retarder mode 5 (Q-AU06), `[onlyone]` and `[checkloading]` (parsed, never used) and clip eviction (no code).
 - Open for an OMSI experiment: the announcement payload's missing-file and overlap behaviour (Q-EV-5, Q-EV-6).
+
+## Decision brief (2026-12-31)
+
+**Question 1: Force feedback scope.** Description item 3 says it depends on the input work in M-0035. Landed so far: vibration variables (`4f9ed6a7`).
+- A. Keep the `FF_Vib_*` outputs as read-only values now; defer the wheel output to M-0035. Benefit: matches what exists. Cost: no force feedback for the player yet. Risk: low.
+- B. Full force feedback now. Benefit: complete. Cost: depends on M-0035, which is not done. Risk: high.
+- C. Out of scope. Benefit: clear. Cost: a listed gap stays. Risk: low.
+
+*Recommendation: A.* *If deferred:* the gap stays open; no change to the player.
+
+**Question 2: Brake squeal data field and AI retarder mode 5 (Q-AU06).** The ticket rates the squeal data field as low confidence and mode 5 as open.
+- A. Take a decision in M-0140 first, then code. Benefit: no guessing. Cost: owner time. Risk: low.
+- B. Code now from the AI configuration. Benefit: faster. Cost: may be wrong. Risk: medium.
+- C. Drop squeal. Benefit: smaller. Cost: a listed feature goes. Risk: low.
+
+*Recommendation: A.* *If deferred:* no squeal or retarder sounds for AI buses.
+
+**Question 3: `[onlyone]`, `[checkloading]` and clip eviction.** Parsed but unused, and no eviction code. Options: (A) implement; (B) record as out of scope for M-0102. *Recommendation:* B for now, unless the owner knows a bus content that needs them (unverified).
+
+**Question 4: Announcement edge cases (Q-EV-5, Q-EV-6).** A missing file and overlapping payloads. The ticket says an OMSI experiment is needed. Options: (A) owner runs the experiment; (B) build a default (skip a missing file with a log line; let overlaps play together), then test against the experiment later. *Recommendation:* B now, A when the owner has the installation. *If deferred:* B is the default.
+
+**Evidence read:** `ISS-073` Evidence and Next; `crates/opts-game/src/player_sound.rs:13` (the not-built list, cited by ticket); `crates/opts-bevy/src/vehicle_script/system.rs:84` (comment, verified by grep); `crates/opts-world-load/src/traffic/ai_script/frame.rs:98` (comment, verified by grep); `raise()` in the script VM external module drops the payload (verified by reading the function).
+
+**Owner needs:** Q1 and Q2 decisions; the experiment in Q4 only if wanted.

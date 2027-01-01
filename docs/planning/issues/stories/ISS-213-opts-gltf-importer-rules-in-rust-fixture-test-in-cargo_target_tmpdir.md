@@ -43,3 +43,15 @@ OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`). This i
 ## Clean-room note
 
 Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+**Question 1: Does the importer stay in slice 1, or move to slice 2?** The ticket says it "may move to a second slice". It depends on ISS-210 (blocked) and D1 (accepted, glTF, `docs/dev/research/blender-toolkit/206-strategy.md` section 9, line 206). Its acceptance needs a good fixture and a scale-fault fixture, both from ISS-210.
+- A. Keep it in slice 1. Benefit: one complete slice with an OPTS-side check. Cost: slice 1 waits for ISS-210, which waits for the Blender run. Risk: slice 1 stays late.
+- B. Move it to slice 2. Benefit: slice 1 can close on the kit and validator alone. Cost: one more slice. Risk: the importer rules come later than the output they check.
+
+*Recommendation: B.* The Blender run is the real blocker, and moving this item does not shorten it; it only keeps slice 1 from waiting on one more item. *If deferred:* ISS-213 stays backlog; slice 1 still waits on the Blender run.
+
+**Evidence read:** `ISS-213` Depends on and Acceptance; `206-strategy.md` section 9 and section 6 (item S7, "May move to slice 2", verified by grep).
+
+**Owner needs:** the slice placement (Q1).

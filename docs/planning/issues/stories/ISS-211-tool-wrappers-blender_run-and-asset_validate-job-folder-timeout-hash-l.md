@@ -43,3 +43,15 @@ Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log.
 ## Clean-room note
 
 Blender and its add-ons are GPL: the SDK calls a user-installed binary and never bundles it (research [204](../../../dev/research/blender-toolkit/204-sdk-packaging-and-safety.md)). No OMSI binary or asset is used (ADR-0002).
+
+## Decision brief (2026-12-31)
+
+**Question 1: Where does a job folder live, and what is the timeout?** The ticket names "job folder" and "timeout" but gives neither a location nor a value. The dependency ISS-207 is `done`; ISS-208 is `in-progress`.
+- A. Job folders under the project scratch folder (CLAUDE.md §3 forbids `/tmp` for scratch). Benefit: consistent with project rules; not in the repository. Cost: the folder must exist on each machine. Risk: low.
+- B. Job folders inside the repository. Benefit: visible. Cost: clutter and accidental commits. Risk: medium.
+
+For the timeout: (A) one default value set by the owner, with a per-job override; (B) no timeout. *Recommendation:* A for both; the default value is the owner's to set. *If deferred:* the wrappers cannot be written with a fixed limit; AT5 stays open.
+
+**Evidence read:** `ISS-211` Depends on and Acceptance; `CLAUDE.md` §3 (in the repository's rules file, read at session start).
+
+**Owner needs:** the timeout value, or acceptance of a default.

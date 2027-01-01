@@ -61,3 +61,25 @@ Desk research: [ABS, ASR and electric state of charge: open questions](../../../
 - Open, for the owner with an OMSI install: which script drives ABS and ASR, and whether the stock ABS acts on OPTS's wheel speeds (work item 1; section 6).
 - Open, for the test phase: add tests for the aid (none exist), read the thresholds against a source, and run the gate (section 6).
 - Open, for the owner: UNECE R13 para 5.2.1.22 and Annex 13 text (snippet only; hosts not reachable), and the heavy-vehicle slip band (not found).
+
+## Decision brief (2026-12-31)
+
+**Question 1: Is the severity minor or major?** Major applies only if the scripts supply the aids and OPTS does not run them, or if the aids need per-wheel slip OPTS lacks.
+- A. Keep minor; fix the documentation and add tests. Benefit: matches the evidence. Cost: low. Risk: a real gap is hidden until the script check runs.
+- B. Raise to major. Benefit: forces the work. Cost: M-0097 or a new item. Risk: a false alarm.
+
+*Recommendation: A.* The ticket's research says per-wheel speeds exist only for the head's axles under script drive; trailer axles use chassis speed (research section 2.1, not re-read; unverified). *If deferred:* severity stays minor; no change.
+
+**Question 2: Which script drives ABS and ASR, and does the stock ABS act on OPTS wheel speeds?** This needs reading the vehicle scripts in prose.
+- A. The owner reads the relevant parts on an OMSI installation and records the answer in prose. Benefit: decides Question 1. Cost: owner time. Risk: clean-room care needed.
+- B. Leave open until the test phase. Cost: the gap stays unclear. Risk: low.
+
+*Recommendation: A.* *If deferred:* severity stays minor, and the catalogue stays unclear.
+
+**Question 3: Approve milestone M-0165?** It is `proposed`, not approved. Options: approve; keep proposed; fold into M-0097. *Recommendation:* keep proposed until Question 2 is answered. *If deferred:* no change.
+
+**Question 4 (status conflict, unverified).** The ticket says the ABS and ASR logic is on master (`crates/opts-sim/src/vehicle/step/forces.rs`: ASR near line 72, ABS near line 113; `aids.rs` present), off by default, with no test. The decision memo (`docs/dev/research/decision-memos-2026-12-27.md`, item 043) calls the commit "WIP without a build", while the ticket says the gate was skipped. The owner should know whether it builds before any severity decision. *Recommendation:* add tests for `aids.rs` first (memo's first step), then decide.
+
+**Evidence read:** `ISS-043` Problem and Research; `crates/opts-sim/src/vehicle/brakes.rs:8` (states "no ABS"; verified); ABS and ASR references in `crates/opts-sim/src/vehicle/step/forces.rs` (verified by grep). Unverified: the UNECE R13 text the ticket cites (snippet only, per ticket).
+
+**Owner needs:** the OMSI check (Question 2), the milestone call (Question 3).

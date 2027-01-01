@@ -29,3 +29,23 @@ The result is a **reference sheet** per vehicle. Each fact names its source, eac
 - [ ] The format of the reference sheet is specified.
 - [ ] An agent fills one for a real bus, and a person can check every number by its source.
 - [ ] A picture without a known licence is rejected by a check.
+
+## Decision brief (2026-12-31)
+
+**Question 1: What format is the reference sheet?** The ticket requires a format spec (Done-when 1), per-fact sources, per-picture licence, and estimates marked as estimates.
+- A. One structured file per vehicle (for example TOML) with value, unit, source, estimate flag and licence per picture. Benefit: a check can reject a missing licence and a person can trace each number. Cost: a small schema and its tests. Risk: schema changes later.
+- B. A Markdown page per vehicle. Benefit: easy to read. Cost: no machine check. Risk: numbers drift from their sources.
+- C. A database or JSON schema with tooling. Benefit: strongest checks. Cost: highest; more than one bus needs. Risk: over-build.
+
+*Recommendation: A,* because Done-when 3 (the licence check) needs fields a machine can read. *If deferred:* no sheet exists; the licence check cannot be written.
+
+**Question 2: Which picture licences count as known?** Done-when 3 rejects pictures without a known licence. Which licences are accepted is a legal question. ISS-271 (backlog) asks whether a CC BY-SA picture that was only measured passes its licence to the model.
+- A. Accept only licences the owner lists (for example CC BY, CC BY-SA, public domain). Benefit: clear rule. Cost: owner review. Risk: low.
+- B. Accept any licence with an author and a link. Benefit: more pictures. Cost: attribution rules for every picture. Risk: medium.
+- C. Owner's own photos only. Benefit: no licence risk. Cost: few pictures. Risk: low.
+
+*Recommendation: A,* with the list taken from the ISS-271 report. Legal reading is not part of this brief (unverified). *If deferred:* the check stays unwritten.
+
+**Evidence read:** `ISS-265` Description and Done-when; `ISS-271` Description (scope of the licence question). Not verified: the ISS-271 report, which does not yet exist as a written answer.
+
+**Owner needs:** choose the format (A, B or C); supply the accepted licence list after ISS-271.

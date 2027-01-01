@@ -49,3 +49,20 @@ Credits screen. No milestone card covers it.
 ## Research (2026-12-24)
 
 Desk research: [Credits screen](../../../dev/research/iss082-2026-12-24.md). A Credits tab already exists on the Help page (commit `c782b47b`, on `master`); the owner must decide whether that suffices or a main-menu screen is wanted, and the build state is unverified.
+
+## Decision brief (2026-12-31)
+
+**Question 1: Is the Credits tab on the Help page enough?** A Credits tab exists on the Help page (commit `c782b47b`, on master, per ticket; build state unverified). The checklist says there is no Credits screen (`docs/src/roadmap/README.md`, Phase 4 "The Game Binary").
+- A. Yes; close the item as done. Benefit: no work. Cost: no main-menu Credits. Risk: low.
+- B. Add a main-menu Credits screen in the Phase 4 menu work. Benefit: matches the checklist wording. Cost: a screen and a navigation test. Risk: low.
+- C. Add it in a later phase. Benefit: defers cost. Cost: the checklist stays unmet. Risk: low.
+
+*Recommendation: A now;* reopen as B only if the owner wants the checklist wording met literally. *If deferred:* the item stays in progress; no harm.
+
+**Question 2: Which milestone?** None is assigned. Options: attach to the Phase 4 checklist item (decided 2026-11-26), or open a new milestone. *Recommendation:* no new milestone if A is chosen.
+
+**Content rule.** The text must come from the project's own credits list, not from the game installation (ticket; ADR-0002). This is not a decision.
+
+**Evidence read:** `ISS-082` Problem, Evidence and Research; `docs/dev/research/iss082-2026-12-24.md` cited by ticket, not opened.
+
+**Owner needs:** choose A, B or C; the milestone answer (Q2).

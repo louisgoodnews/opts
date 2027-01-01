@@ -56,3 +56,17 @@ Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). Nothin
 - Answered: bevy_mod_openxr 0.6.0 targets Bevy 0.19, not OPTS's 0.20; bevy_oxr 0.3.0 targets 0.14. Platforms not verified. Section 5.2.
 - Answered: a 90 Hz headset needs 11.1 ms per frame, which the ISS-185 60 fps high target (16.7 ms) does not meet. Section 5.3.
 - Still open: a VR row in the parity matrix (docs), and a VR frame target only if VR is ever picked up (owner).
+
+## Decision brief (2026-12-31)
+
+**Question 1: Record the VR decision in the parity matrix.** The decision is already in the vision: a long-term vision item with no milestone, dated 2026-11-22 (`docs/src/vision.md:92`, verified). The ticket says the parity matrix has no VR row. I did not find the matrix in `docs/src/quality`; its location is unverified.
+- A. Add a row: "not planned; long-term vision item". Benefit: closes Done-when. Cost: one line. Risk: none.
+- B. Leave without a row. Benefit: none. Cost: Done-when stays open.
+
+*Recommendation: A.* *If deferred:* Done-when stays open; nothing else changes.
+
+**Question 2 (only if VR is ever picked up): frame target.** A 90 Hz headset needs 11.1 ms per frame, while the 60 fps high target is 16.7 ms (ticket, research section 5.3, not re-read). Options: (A) a separate VR target; (B) reuse the 60 fps target. *Recommendation:* none now; decide when VR is picked up.
+
+**Evidence read:** `ISS-050` Problem, Work and Research; `docs/src/vision.md:92`.
+
+**Owner needs:** one line of wording for the matrix row (Q1). No other decision.
