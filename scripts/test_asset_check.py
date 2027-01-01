@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for scripts/asset_check.py and the module 28-assets (ISS-209). The Khronos validator
+"""Unit tests for scripts/asset_check.py and the module 28-assets (OPTS-209). The Khronos validator
 is replaced by a fake npm package, so no download is needed; those tests need `node`.
 Run: python3 scripts/test_asset_check.py"""
 import json

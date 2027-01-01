@@ -23,11 +23,11 @@ OPTS ist bei `v0.1.0` (Workspace-Version). Die Fahrzeugsimulation, das Laden von
 1. **Entscheidungen, nicht Code, bremsen.** Die meisten offenen Tickets warten auf eine Owner-Entscheidung oder auf Daten. Der Blocker-Graph ist dünn (23 Kanten, keine Zyklen).
 2. **Fehlende Messungen.** Vier Performance-Korrekturen sind auf master, aber keine hat eine Messung danach. Die entscheidenden Zahlen brauchen einen Lauf auf deinem Rechner (Spandau, je fünf Läufe, Kaltstart dreier Karten).
 3. **Karten und Karten-Status stimmen nicht.** 77 Karten schreiben den Marker in Backticks, den die Prüfwerkzeuge nicht lesen. 22 offene Karten liegen unter „Recently Done“. 19 verwiesene Ticket-IDs haben keine Datei.
-4. **Zwei Commits ohne Build auf master.** `8c0df16d` (ISS-042) und `689d801f` (ISS-052, als erledigt markiert) sind als `wip(...): not built` mit übersprungenem Hook eingespielt. CLAUDE.md §2 und §5 verbieten das. Sie brauchen einen Gate-Lauf oder ein Revert.
+4. **Zwei Commits ohne Build auf master.** `8c0df16d` (OPTS-042) und `689d801f` (OPTS-052, als erledigt markiert) sind als `wip(...): not built` mit übersprungenem Hook eingespielt. CLAUDE.md §2 und §5 verbieten das. Sie brauchen einen Gate-Lauf oder ein Revert.
 5. **Gate ist in dieser Umgebung rot.** `scripts/test_asset_check.py::test_other_version_than_pinned_is_refused` ist nicht abgeschlossen: liegt ein echter gltf-Validator im eigenen `node_modules`, findet Node ihn zuerst. Ohne Validator wird 28-assets übersprungen, und `--strict` zählt das als Fehler. Die Validator-Version ist nicht im Repo festgelegt.
 6. **Karten-Inhalte sind blockiert.** Die sechs Kartenfehler (Ahlheim ×3, Köln, Bremen, Berlin) brauchen Screenshots oder Positionen des Projektleiters.
-7. **Gamepad und Lenkrad sind nicht gebaut.** ISS-049 und ISS-285 widersprechen sich, welcher Meilenstein das besitzt.
-8. **Blender-Kette steht.** Kein Blender-Binary hier; ISS-208 Schritt 2 und ISS-210 sind gestoppt.
+7. **Gamepad und Lenkrad sind nicht gebaut.** OPTS-049 und OPTS-285 widersprechen sich, welcher Meilenstein das besitzt.
+8. **Blender-Kette steht.** Kein Blender-Binary hier; OPTS-208 Schritt 2 und OPTS-210 sind gestoppt.
 9. **Anima-Compiler fehlt.** ADR-0061 ist angenommen, es gibt aber noch kein `opts-anima`-Crate.
 
 ## 4. Zehn-Tage-Plan bis 1.0 (Vorschlag, gewichtet)
@@ -53,8 +53,8 @@ Der Plan setzt voraus, dass die unten genannten Owner-Entscheidungen bis Tag 2 f
 - Kartenfehler: Screenshots oder Positionen vom Projektleiter einholen, dann beheben.
 
 **Tag 6 bis 7: Bedienung und Einstellungen (Gewicht mittel)**
-- Steuerung und Einstellungen: Tastenkonflikte (Tab auf dem Bus, ISS-312), Konfliktcode entfernen.
-- Eine Nutzerprüfung im Labor (ISS-288) als Abnahme.
+- Steuerung und Einstellungen: Tastenkonflikte (Tab auf dem Bus, OPTS-312), Konfliktcode entfernen.
+- Eine Nutzerprüfung im Labor (OPTS-288) als Abnahme.
 
 **Tag 8 bis 9: Dokumentation und Veröffentlichung (Gewicht mittel)**
 - Benutzerhandbuch (fehlt laut Bericht 08).

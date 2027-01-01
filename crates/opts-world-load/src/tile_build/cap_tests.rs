@@ -1,4 +1,4 @@
-//! The entity cap of a tile subtree spawn (ISS-157): a tile with more objects than the cap is
+//! The entity cap of a tile subtree spawn (OPTS-157): a tile with more objects than the cap is
 //! spawned over several frames. The objects are editor-only bus stops (one entity each), so no
 //! game data is needed.
 

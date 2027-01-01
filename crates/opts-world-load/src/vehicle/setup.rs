@@ -92,7 +92,7 @@ pub(super) fn insert_vehicle_components(
             .insert(opts_game_state::viewpoint_keys::ViewpointModel(model));
     }
     if activate {
-        // ISS-012: the player vehicle is the zone subject, so zones.query reports its membership.
+        // OPTS-012: the player vehicle is the zone subject, so zones.query reports its membership.
         commands.entity(root).insert((
             PlayerVehicle,
             opts_bevy::spatial_zones::ZoneSubject,

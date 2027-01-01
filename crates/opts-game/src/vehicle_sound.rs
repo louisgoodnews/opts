@@ -26,7 +26,7 @@ use crate::scenery_sound::SceneryVoice;
 /// Most continuous voices one AI vehicle carries.
 pub const MAX_AI_VOICES: usize = 16;
 
-/// The AI sound set is data the world load builds; its type lives in `opts-world-load` (ISS-064).
+/// The AI sound set is data the world load builds; its type lives in `opts-world-load` (OPTS-064).
 pub use opts_world_load::sound_hooks::AiSoundSet;
 
 /// Most script-driven voices a scheduled AI vehicle carries.

@@ -1,4 +1,4 @@
-//! Integration tests for `opts-cli app` (ISS-152 Story C, ISS-192).
+//! Integration tests for `opts-cli app` (OPTS-152 Story C, OPTS-192).
 
 use std::net::TcpListener;
 use std::process::{Command, Output};

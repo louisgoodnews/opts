@@ -78,7 +78,7 @@ Legend for the table columns: **now** = current paradigm; **hot** = hot path own
 | `opts-bevy-bus-stops` | bus stop entity placement (header only) | per-tile | include in spawn budget | none measured | none | P2 |
 | `opts-bevy-texture-sentinel` | benchmark-only missing-texture sentinel | none in game | none | none | none | P2 |
 | `opts-main-camera` | marker component | none | none | none | none | P2 |
-| `opts-ambient-occlusion` | `graphics.ao` setting, off by default | GPU pass | pending AO branch (ISS-132 to 135) | not measurable yet | visual | P2 |
+| `opts-ambient-occlusion` | `graphics.ao` setting, off by default | GPU pass | pending AO branch (OPTS-132 to 135) | not measurable yet | visual | P2 |
 | `opts-anti-alias` | `graphics.aa` setting (`off`, `msaa4`, ...) | GPU pass | none beyond the setting | GPU-bound effect is small (2 to 4 ms GPU total, `lod-culling.md:112-116`) | none | P2 |
 | `opts-light-quality` | governor and ladder (`ladder_preset`) for lights and mirrors | mirror cost | the mirror decision (P0 item 4); temporal reuse (N7) | 9 ms at two mirrors (measured) | visual | P0 |
 | `opts-light-quality-core` | Bevy-free ladder logic | none | none | none | none | P2 |

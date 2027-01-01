@@ -1,4 +1,4 @@
-//! Tests for the `.rdy` reader (ISS-110). Fixtures are built here, in code: no OMSI content.
+//! Tests for the `.rdy` reader (OPTS-110). Fixtures are built here, in code: no OMSI content.
 //!
 //! The fixture follows the installed `.rdy` layout as far as the census showed it: an 8-byte
 //! header (`84 19`, version `05` or `07`, flags `01` for 32-bit indices, a 4-byte stamp), then

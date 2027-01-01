@@ -1,11 +1,11 @@
-# 0042: Dirty worktrees after the ISS-024 cleanup: the clean ones are removed, the dirty ones are archived where the hook allows, and the rest stay in place
+# 0042: Dirty worktrees after the OPTS-024 cleanup: the clean ones are removed, the dirty ones are archived where the hook allows, and the rest stay in place
 
 | Field | Value |
 | :--- | :--- |
 | **Status** | decided |
 | **Date** | 2026-12-02 |
 | **Decided by** | coordinator, on research by agent |
-| **Scope** | ISS-024; the worktrees still registered after decision 0039 (`fmt-drift`, `fuzz-run`, `fuzz-tile-crash`, `iss-057-steering-too-strong`, `iss-078-gate-omsi-test`, `iss033-test-support`, `m0027-audio`, and the detached scratch detector worktree) |
+| **Scope** | OPTS-024; the worktrees still registered after decision 0039 (`fmt-drift`, `fuzz-run`, `fuzz-tile-crash`, `iss-057-steering-too-strong`, `iss-078-gate-omsi-test`, `iss033-test-support`, `m0027-audio`, and the detached scratch detector worktree) |
 
 ## Context
 Decision 0039 kept the dirty and unmerged worktrees. This decision handles them: each one is removed, archived, or kept with its reason. The rules are CLAUDE.md section 1 (no `git stash`, commit the work in progress on its own branch), section 4 (the pre-commit hook runs the gates; never bypass it) and decision 0037 (unmerged commits are never deleted).
@@ -40,4 +40,4 @@ Per worktree, option (a) commit on its own branch, (b) archive the work in progr
 ## Notes
 - All commits were made through the lock wrapper `seq-run.sh`. The hook ran `cargo fmt` and `cargo clippy` through it. No `--no-verify`, no stash, no `git commit-tree` workaround.
 - Refused attempts left no branch behind: each restored the original branch and deleted the temporary archive branch. Staged state in the iss033 tree was reset to unstaged on the refused attempt; the working tree itself was never changed.
-- ISS-024 stays open on the board until the four dirty trees are resolved. The board note cites this decision.
+- OPTS-024 stays open on the board until the four dirty trees are resolved. The board note cites this decision.

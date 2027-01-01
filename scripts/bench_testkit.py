@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared helpers for the bench kit tests (ISS-208): spec, scratch folder, in-memory .glb builders.
+"""Shared helpers for the bench kit tests (OPTS-208): spec, scratch folder, in-memory .glb builders.
 
 Not a test module (no test_ prefix). Synthetic .glb containers are built in memory; no .glb file
 is committed (AT8). Imported by scripts/test_bench_export.py and scripts/test_bench_glb.py.

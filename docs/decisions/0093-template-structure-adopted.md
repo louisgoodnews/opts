@@ -13,7 +13,7 @@
 ## Context
 
 OPTS had the template's agent contract ([0054](0054-hybrid-agent-process-on-the-existing-board.md)) and its three standard
-crates (ISS-152), but its planning files lay in `docs/dev/` and the root, and its rules only in CLAUDE.md,
+crates (OPTS-152), but its planning files lay in `docs/dev/` and the root, and its rules only in CLAUDE.md,
 CONTRIBUTING.md and the standards. The owner already names the board `docs/planning/BOARD.md`.
 
 ## Decision
@@ -48,7 +48,7 @@ Not adopted:
 - An issue with a table states its status twice. The check fails when the two differ.
 - Branches from before the move conflict in the board and must bring their lines over by hand
   ([MERGE.md](../agents/MERGE.md#conflicts)).
-- Open: [ISS-251](../planning/issues/tasks/ISS-251-board-cards-without-issue-file.md), cards without an issue file, and when
+- Open: [OPTS-251](../planning/issues/tasks/OPTS-251-board-cards-without-issue-file.md), cards without an issue file, and when
   `BOARD.md` becomes generated.
 
 ## Alternatives considered
@@ -57,17 +57,17 @@ Not adopted:
 - **Only move the files.** Rejected: without a check, folder, type and status would drift apart again.
 - **Generate the board now.** Rejected: 225 of its 373 checklist lines have no issue number.
 
-## Addendum 2027-01-01, ISS-333: items of the template that are not adopted
+## Addendum 2027-01-01, OPTS-333: items of the template that are not adopted
 
 Checked against the template at `e422ec3` (version 0.2.0 plus unreleased changes). The full comparison is in
-[the ISS-333 report](../dev/research/iss333-template-comparison-2027-01-01.md). Not adopted, with the reason:
+[the OPTS-333 report](../dev/research/iss333-template-comparison-2027-01-01.md). Not adopted, with the reason:
 
-- `.githooks/pre-push` (full check on push): superseded by CLAUDE.md §2 and the build queue (ISS-334).
+- `.githooks/pre-push` (full check on push): superseded by CLAUDE.md §2 and the build queue (OPTS-334).
 - `project.toml` and `scripts/project/`: the template's own project-name tooling; OPTS has no rename task.
 - `TEMPLATE_VERSION`, `TEMPLATE_CHANGELOG.md`: version the template, not a project.
 - `examples/`, `benches/`, `tests/` at the top level: sample code of the template; OPTS keeps tests next to its crates (0059 D3).
 - `docs/guides/start-a-new-project.md`, `scripts/generate/`, `scripts/template/`: for building or versioning the template.
 - `docs/planning/milestones/` and subtask folders: milestones are in `docs/src/roadmap/` (see `docs/planning/README.md`).
 
-Adopted later, as tickets (the rustfmt edition stays 2021, the crates' edition): `rustfmt.toml` ([ISS-335](../planning/issues/tasks/ISS-335-rustfmt-toml-from-template.md)),
-`docs/prompts/standard-crates.md` and `docs/templates/item-doc.md` ([ISS-336](../planning/issues/tasks/ISS-336-template-prompt-and-item-doc.md)).
+Adopted later, as tickets (the rustfmt edition stays 2021, the crates' edition): `rustfmt.toml` ([OPTS-335](../planning/issues/tasks/OPTS-335-rustfmt-toml-from-template.md)),
+`docs/prompts/standard-crates.md` and `docs/templates/item-doc.md` ([OPTS-336](../planning/issues/tasks/OPTS-336-template-prompt-and-item-doc.md)).

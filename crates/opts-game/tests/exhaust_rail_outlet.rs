@@ -1,4 +1,4 @@
-//! The exhaust outlet of a rail consist (ISS-038): the units behind the head are the consist's
+//! The exhaust outlet of a rail consist (OPTS-038): the units behind the head are the consist's
 //! followers, and the rear-most one with an emitter gives the outlet, as an articulated chain does.
 
 use std::collections::HashMap;

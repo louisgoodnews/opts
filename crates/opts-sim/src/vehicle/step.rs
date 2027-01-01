@@ -6,7 +6,7 @@ use super::steering::{steering_curve, trace_steering, CENTRAL_LOCK_RAD};
 use super::*;
 
 /// Throttle below which the scripts' wheel torque is cut: the same idle threshold as the engine
-/// model, so a bus at zero throttle creeps neither in drive nor in neutral (ISS-151).
+/// model, so a bus at zero throttle creeps neither in drive nor in neutral (OPTS-151).
 const THROTTLE_IDLE: f32 = 0.001;
 
 /// The net force along the vehicle (N, forward positive). Moving, the brakes and the resistances
@@ -59,7 +59,7 @@ impl VehicleSimulation {
             .map_or(0.49, |a| a.config.wheel_diameter_m * 0.5);
 
         // 1. Steering kinematics: update all steered axles
-        // ISS-057: the wheel input passes the steering curve (full lock unchanged, less at centre).
+        // OPTS-057: the wheel input passes the steering curve (full lock unchanged, less at centre).
         let central_steer_rad = steering_curve(self.inputs.steering()) * CENTRAL_LOCK_RAD;
         for axle in &mut self.axles {
             axle.apply_steering(central_steer_rad, self.wheelbase_m);

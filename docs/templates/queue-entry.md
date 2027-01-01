@@ -8,7 +8,7 @@
 - branch: <agent/topic or master>
 - recorded: <UTC time, YYYY-MM-DDTHH:MM:SSZ>
 - subject: <first line of the commit message>
-- tickets: <ISS-NNN, ... or none>
+- tickets: <OPTS-NNN, ... or none>
 - crates: <crate folder names under crates/, or none>
 - workspace: <yes when a Rust or manifest file outside every crate changed, else no>
 - files:

@@ -1,4 +1,4 @@
-//! The cockpit zoom (ISS-307): the wheel changes the field of view of the driver view only, the
+//! The cockpit zoom (OPTS-307): the wheel changes the field of view of the driver view only, the
 //! zoom is a temporary factor that never touches the stored viewpoint, it is back at its default
 //! with Shift+Space and on a mode change, and no wheel zooms while a menu or the map is open.
 

@@ -20,7 +20,7 @@ Exit codes are the same for every command, in human and JSON output. Scripts may
 The local command `version` (see [the client page](opts-cli.md)) never connects: it exits `0` with or without a
 server running.
 
-Changed in ISS-152 (2026-12): connection errors were `2` and protocol errors `3`; usage errors were `1`.
+Changed in OPTS-152 (2026-12): connection errors were `2` and protocol errors `3`; usage errors were `1`.
 Scripts that tested `== 2` for "cannot connect" must test `== 3`, and `== 3` for protocol errors `== 4`.
 
 ## Output format
@@ -49,7 +49,7 @@ A `--json` that follows the command is not the output flag: it is the object for
 
 ## Changes and aliases
 
-| Before ISS-152 | Now | Note |
+| Before OPTS-152 | Now | Note |
 | :--- | :--- | :--- |
 | `--json` | `--json` (alias of `--format json`) | Kept. |
 | (none) | `--format human` / `--format json` | New. |

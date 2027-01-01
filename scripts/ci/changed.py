@@ -1,11 +1,11 @@
-"""The `--changed` mode of local_ci.py (ISS-232, ISS-235, ISS-234).
+"""The `--changed` mode of local_ci.py (OPTS-232, OPTS-235, OPTS-234).
 
 It compares HEAD with the base (origin/master, else master, or `--base`), plans the modules with
 selection.py, and returns the modules of the tier:
 - `merge` (default): every planned module, with the cargo modules on the selected packages.
 - `commit`: the modules 10 to 50 without 55, and 70, plus 80 and 88 (always), plus 60 compiling the test
   binaries of the selected packages without running them (CI_TEST_NO_RUN=1). Not a merge check.
-ISS-234: in the merge tier a module in evidence.REUSABLE is reused from hook evidence for the same tree.
+OPTS-234: in the merge tier a module in evidence.REUSABLE is reused from hook evidence for the same tree.
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def cfg_files(files: list[str], root: Path) -> set[str]:
 
 
 def is_commit_module(name: str) -> bool:
-    """Whether a module runs in the commit tier (ISS-235)."""
+    """Whether a module runs in the commit tier (OPTS-235)."""
     number = int(name.split("-", 1)[0])
     return name in selection.ALWAYS or (number <= 50 and number != 55) or number == 70 or name == "60-test"
 
@@ -63,6 +63,6 @@ def select(modules: list, options, root: Path) -> tuple[list, dict[str, str], li
 
 
 def environment(packages: str, commit: bool) -> dict[str, str]:
-    """The environment of the cargo modules: the packages, and no test run in the commit tier (ISS-235).
+    """The environment of the cargo modules: the packages, and no test run in the commit tier (OPTS-235).
     The merge tier runs every test of the selected packages (decision 0091)."""
     return {"CI_PACKAGES": packages or "*", "CI_TEST_NO_RUN": "1" if commit else "0"}

@@ -1,7 +1,7 @@
 //! # OPTS OMSI `.sichtbar` and `.unsichtbar` files (`opts-omsi-sichtbar`)
 //!
 //! Reader for the visible and invisible spline variants (6 files in the 2026-11-27 installation:
-//! three pairs next to a plain `.sli` file). Spec: `docs/src/formats/sichtbar.md`. Reader: ISS-123.
+//! three pairs next to a plain `.sli` file). Spec: `docs/src/formats/sichtbar.md`. Reader: OPTS-123.
 //!
 //! The format is a keyword-block text file, the same shape as the `.sli` text it sits beside:
 //! `[keyword]` on its own line, values on the following lines, CRLF line ends, UTF-8, a credit

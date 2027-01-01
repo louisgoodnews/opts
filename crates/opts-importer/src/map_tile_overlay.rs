@@ -24,7 +24,7 @@ pub enum OverlayFile {
 }
 
 /// Opaque handle holding a parsed base map tile without exposing `opts-omsi` types across
-/// crate boundaries (ISS-243 option b, M-0177).
+/// crate boundaries (OPTS-243 option b, M-0177).
 #[derive(Debug, Clone)]
 pub struct PrefetchedMapTile(MapTile);
 
@@ -53,7 +53,7 @@ impl PrefetchedMapTile {
 }
 
 /// Applies `overlays` in order to an already-parsed [`MapTile`] and converts the result into a
-/// [`MapTileRecord`], avoiding a second parse of the base tile bytes (ISS-243 option b).
+/// [`MapTileRecord`], avoiding a second parse of the base tile bytes (OPTS-243 option b).
 #[must_use]
 pub fn apply_overlays_to_parsed(tile: &mut MapTile, overlays: &[OverlayFile]) -> MapTileRecord {
     for overlay in overlays {

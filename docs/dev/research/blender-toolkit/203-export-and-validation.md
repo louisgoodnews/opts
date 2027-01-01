@@ -2,14 +2,14 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Story** | [ISS-203](../../../planning/issues/tasks/ISS-203-export-and-validation-pipeline.md) |
+| **Story** | [OPTS-203](../../../planning/issues/tasks/OPTS-203-export-and-validation-pipeline.md) |
 | **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
 | **Status** | research complete; no code, no format change |
 | **Clean room** | Read only `docs/src/`, the Rust readers and the CI scripts. No OMSI binary, string dump or asset was used (ADR-0002). The community Blender add-on was not opened. |
 
 ## Summary
 
-1. OPTS has readers for `.o3d` (`crates/opts-omsi-binary/src/formats/o3d/`, `crates/opts-bevy/src/model/o3d_loading/`) and no writer. [ADR-0059](../../../src/adr/0059-native-formats-read-only-omsi.md) says OPTS never writes OMSI mesh files, so a "native `.o3d` writer" in ISS-203 must mean a native OPTS mesh format, whose layout the owner has not decided.
+1. OPTS has readers for `.o3d` (`crates/opts-omsi-binary/src/formats/o3d/`, `crates/opts-bevy/src/model/o3d_loading/`) and no writer. [ADR-0059](../../../src/adr/0059-native-formats-read-only-omsi.md) says OPTS never writes OMSI mesh files, so a "native `.o3d` writer" in OPTS-203 must mean a native OPTS mesh format, whose layout the owner has not decided.
 2. The only export path that needs no new decision is Blender → glTF 2.0 (Blender's built-in exporter) → an OPTS glTF importer. That importer is specified in [content-assets.md §1](../../../src/editor/content-assets.md) but does not exist in the crates yet.
 3. The local CI checks code. No module today checks the content of an asset file, so a passing gate says nothing about a new model.
 4. The plan adds one asset module to the `fast` group. It uses Python standard library code for orchestration, the Khronos glTF-Validator (Apache-2.0) for glTF, and the OPTS importer for everything else. The same command runs on Linux, macOS and Windows.

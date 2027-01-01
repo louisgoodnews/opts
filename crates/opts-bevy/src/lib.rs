@@ -16,11 +16,11 @@
 
 #![deny(unsafe_code)]
 
-// The Bevy engine, re-exported so that the crates split out of `opts-game-state` (ISS-084)
+// The Bevy engine, re-exported so that the crates split out of `opts-game-state` (OPTS-084)
 // import Bevy through this crate and not on their own. The lower facade `opts-bevy-core`
-// (ISS-127) holds the re-export; the leaf crates below `opts-bevy` import it from there.
+// (OPTS-127) holds the re-export; the leaf crates below `opts-bevy` import it from there.
 pub use opts_bevy_core::bevy;
-// The `IsResource` marker of hand-written resource impls (ISS-127 stage 2): the crates above
+// The `IsResource` marker of hand-written resource impls (OPTS-127 stage 2): the crates above
 // `opts-bevy` in the graph use it through this path.
 // Stage 3 uses the same helper for its resource impls.
 pub use opts_bevy_core::resource_marker;

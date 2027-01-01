@@ -42,7 +42,7 @@ impl<'a> LineCursor<'a> {
     }
 
     /// The `count` string values that follow (fewer when the record is cut short). A count whose
-    /// end offset does not fit in `usize` is an error (ISS-005: the addition used to overflow and
+    /// end offset does not fit in `usize` is an error (OPTS-005: the addition used to overflow and
     /// panic on a count such as `18446744073709551615`).
     pub(super) fn strings(
         &mut self,

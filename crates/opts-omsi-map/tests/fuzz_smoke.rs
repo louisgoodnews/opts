@@ -1,5 +1,5 @@
 //! No-panic smoke tests for the `.map` tile reader and the `.map.terrain` height grid reader
-//! (ISS-006).
+//! (OPTS-006).
 //!
 //! Mirrors `fuzz/fuzz_targets/map_tile_parse.rs` and `map_terrain_parse.rs` without needing
 //! cargo-fuzz: every prefix of a small synthetic input, then 2000 random byte strings from a

@@ -1,4 +1,4 @@
-//! `opts-cli debug crashes <dir>` lists the reports in a folder, newest first (ISS-192).
+//! `opts-cli debug crashes <dir>` lists the reports in a folder, newest first (OPTS-192).
 //! Uses `CARGO_TARGET_TMPDIR`, not the system temp folder (CLAUDE.md section 3).
 
 use std::path::PathBuf;

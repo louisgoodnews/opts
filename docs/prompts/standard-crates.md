@@ -2,7 +2,7 @@
 
 Every project built with these rules starts with three standard crates. Paste the prompt below to
 have them created. The binding rule is in [rust.md](../rules/rust.md#dependencies) (standard crates). OPTS has
-them already as `opts-cli`, `opts-logging` and `opts-debugging` ([ISS-152](../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md)),
+them already as `opts-cli`, `opts-logging` and `opts-debugging` ([OPTS-152](../planning/issues/epics/OPTS-152-epic-align-opts-to-template-project.md)),
 so this prompt is a reference for a new project or a new standard crate.
 
 ## Prompt

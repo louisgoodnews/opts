@@ -1,4 +1,4 @@
-//! The sound modules' side of the world load (ISS-064): `opts-world-load` calls the sound layer
+//! The sound modules' side of the world load (OPTS-064): `opts-world-load` calls the sound layer
 //! through its `SoundHooks` trait, and this forwards each call to the function it stands for, with
 //! the same arguments.
 

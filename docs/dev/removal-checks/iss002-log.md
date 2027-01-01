@@ -1,4 +1,4 @@
-# ISS-002 removal check: refused control requests are logged
+# OPTS-002 removal check: refused control requests are logged
 
 Feature: a control request refused for missing authentication (error 1003) is logged at DEBUG under
 target `opts_bevy::control` with the method, the peer address and the error code. The token and

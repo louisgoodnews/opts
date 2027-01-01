@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Story** | [ISS-217](../../../planning/issues/tasks/ISS-217-research-scripting-runtime-and-engine-integration.md) |
+| **Story** | [OPTS-217](../../../planning/issues/tasks/OPTS-217-research-scripting-runtime-and-engine-integration.md) |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Date** | 2026-12-25 |
 | **Scope** | Research only. No code, no build, no OMSI binary or asset (ADR-0002). |
@@ -43,7 +43,7 @@ The rules in [determinism-replays.md](../../../src/architecture/determinism-repl
 * the component values the script declares in its manifest (for example a vehicle's speed, throttle, brake), copied in fixed id order;
 * the script's own state and its seeded generator.
 
-**What a script may write.** Scripts do not touch ECS components directly. They append commands (set a declared output, raise an event, spawn or despawn a declared entity kind) to a command buffer. The host applies that buffer after all scripts in the set have run, sorted by (script id, entity id, command index). This is the snapshot-then-commit shape that N2 (ISS-166) also needs, and it makes the result independent of the order Bevy schedules scripts.
+**What a script may write.** Scripts do not touch ECS components directly. They append commands (set a declared output, raise an event, spawn or despawn a declared entity kind) to a command buffer. The host applies that buffer after all scripts in the set have run, sorted by (script id, entity id, command index). This is the snapshot-then-commit shape that N2 (OPTS-166) also needs, and it makes the result independent of the order Bevy schedules scripts.
 
 **Parallelism.** Scripts run on one thread in this design. Rayon inside `FixedUpdate` is not allowed (rule 5), and a single-threaded VM avoids that question for the first slice. If parallel scripts are wanted later, the reduction must meet section 2 of the rules and pass the bit-equality test with 1, 2, 4 and 8 workers first.
 
@@ -87,7 +87,7 @@ Reasons:
 
 ## Owner decisions
 
-1. **Own VM or third-party runtime?** Recommendation: own VM. Option: Rhai as a prototype, or Luau if the language is Lua-like (ISS-216 decides the syntax first).
+1. **Own VM or third-party runtime?** Recommendation: own VM. Option: Rhai as a prototype, or Luau if the language is Lua-like (OPTS-216 decides the syntax first).
 2. **Instruction budget per script per step.** Recommendation: set it from measurements of the first slice; no number is fixed now.
 3. **Script write set.** Which components may a script change? Recommendation: declared outputs only, in the manifest.
 4. **Parallel scripts later?** Recommendation: no, not in the first slice; revisit only with the section 2 test.
@@ -118,4 +118,4 @@ Read on 2026-12-25 unless stated.
 * Rune repository (search result): https://github.com/rune-rs/rune
 * Bevy fixed timestep (search result, older Bevy): https://bevy-cheatbook.github.io/fundamentals/fixed-timestep.html
 * Hot-lib-reloader (search result, Bevy caveats): https://github.com/rksm/hot-lib-reloader-rs
-* Repository pages read: `docs/src/architecture/determinism-replays.md`, `docs/src/architecture/hot-reload.md`, `docs/src/architecture/script-vm.md`, `docs/src/roadmap/phase-20/M-0184.md`, `docs/src/roadmap/phase-22/M-0202.md`, `docs/dev/issues/ISS-217-research-scripting-runtime-and-engine-integration.md`; code: `crates/opts-game/src/app.rs`, `Cargo.toml` (Bevy 0.20).
+* Repository pages read: `docs/src/architecture/determinism-replays.md`, `docs/src/architecture/hot-reload.md`, `docs/src/architecture/script-vm.md`, `docs/src/roadmap/phase-20/M-0184.md`, `docs/src/roadmap/phase-22/M-0202.md`, `docs/dev/issues/OPTS-217-research-scripting-runtime-and-engine-integration.md`; code: `crates/opts-game/src/app.rs`, `Cargo.toml` (Bevy 0.20).

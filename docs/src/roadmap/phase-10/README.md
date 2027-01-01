@@ -8,7 +8,7 @@ The checklist for this phase lives in the [roadmap](../README.md); this page lis
 
 ## Milestones
 
-- [M-0066 — Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns](M-0066.md) — ✅ Complete 2026-12-21 (sign-off in ISS-197), 🔴 high (R-01, R-09; discovery by the P-1014 mesh audit)
+- [M-0066 — Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns](M-0066.md) — ✅ Complete 2026-12-21 (sign-off in OPTS-197), 🔴 high (R-01, R-09; discovery by the P-1014 mesh audit)
 - [M-0079 — UV Decoder Fleet Validation and `validate-uvs`](M-0079.md) — ⏸ Deferred by the project lead 2026-10-13 (decoder done, P-1013 phases A–C); fleet validation and tool to be revisited
 - [M-0104 — UV Decoder Texture Evidence](M-0104.md) — ✅ Approved 2026-10-14 (feasibility first; from the MAN NL/NG reinvestigation)
 - [M-0106 — Train Formation Editor v1](M-0106.md) — ✅ Implemented 2026-10-15 on `feat/train-formation-editor`; merge awaiting approval
@@ -31,7 +31,7 @@ Suggested order: M-0068 (sessions) before M-0069 (save needs the registry); M-00
 
 *Goal: Turn the driving demo into a session-based simulator: water and correct content in the world, sessions with several user vehicles that can be saved and restored, and vehicles whose own mass, axles, suspension and brakes are respected by a shared world physics. Status: planned 2026-10-13 from the project lead's [field report](../../quality/field-report-2026-10-13.md); in progress (status sync 2026-10-25: M-0068/69/73/78/106 done, M-0066 complete 2026-12-21, M-0079/M-0138 deferred, M-0104 obsolete). Documents: [phase page](README.md).*
 
-- [x] **🚗 Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns** — [M-0066](M-0066.md) — ✅ complete 2026-12-21 by owner request: all tasks done and merged 2026-10-19 (`06078494`, `ccc15ae1`); project-lead sign-off in [ISS-197](../../../planning/issues/tasks/ISS-197-m0066-lead-signoff-and-size-limit-test.md) (not yet accepted)
+- [x] **🚗 Mesh Fidelity: Vehicles, Parked Cars, Buildings, Lanterns** — [M-0066](M-0066.md) — ✅ complete 2026-12-21 by owner request: all tasks done and merged 2026-10-19 (`06078494`, `ccc15ae1`); project-lead sign-off in [OPTS-197](../../../planning/issues/tasks/OPTS-197-m0066-lead-signoff-and-size-limit-test.md) (not yet accepted)
   - [ ] Parked cars: no scrambled, missing or transparent meshes (R-01); BRT Citaro UV/mesh issues (R-09); flipped or misaligned building meshes (R-17); scrambled lantern posts (R-18); fixes with regression tests, remaining content defects registered.
 - [ ] **🔬 UV Decoder Fleet Validation** — [M-0079](M-0079.md) — ⏸ deferred by the project lead 2026-10-13
   - [ ] Decode every keyed `.o3d` of an installation, coverage report with the per-mesh table and the known-broken list, `opts-cli validate-uvs`, visual spot-checks, CI item. The heuristic decoder (P-1013 phases A–C) was retired 2026-10-16 (exact decoding, o3d.md Addendum 15), so this validation has no subject; candidate for retirement.
@@ -57,5 +57,5 @@ Suggested order: M-0068 (sessions) before M-0069 (save needs the registry); M-00
   - [ ] Pedestrians, parked and driving cars (transparency, wheel animation), Hamburg partial loads, Wuppertal Schwebebahn stations and T-crossings (R-34 … R-42).
 - [~] **🧑‍🤝‍🧑 Passenger & Routing System**
   - [x] Document the passenger simulation model in `docs/src/simulation/passengers.md` (written 2026-10-21 with M-0101) — prerequisite for M-0050's stop/boarding items (critical review 2026-10-11 F-023).
-  - [~] Implement bus stop logic and passenger boarding/alighting — first slice [M-0101](../phase-4/M-0101.md) 2026-10-21: `[busstop]` objects, boarding through the scripts' doors, tickets, articulated buses and trams; cash desk open; a free drive boarded nobody until 2026-11-22 (ISS-036, [M-0152](../phase-16/M-0152.md), done on `agent/free-drive`). *Requirement from rail operation (2026-10-12): a stop evaluates the leading head's direction of travel and door side, so a tram arriving B-head first is recognised without a mirrored second stop cube ([rail-vehicles §8–9](../../simulation/rail-vehicles.md)).*
+  - [~] Implement bus stop logic and passenger boarding/alighting — first slice [M-0101](../phase-4/M-0101.md) 2026-10-21: `[busstop]` objects, boarding through the scripts' doors, tickets, articulated buses and trams; cash desk open; a free drive boarded nobody until 2026-11-22 (OPTS-036, [M-0152](../phase-16/M-0152.md), done on `agent/free-drive`). *Requirement from rail operation (2026-10-12): a stop evaluates the leading head's direction of travel and door side, so a tram arriving B-head first is recognised without a mirrored second stop cube ([rail-vehicles §8–9](../../simulation/rail-vehicles.md)).*
   - [~] Implement a basic routing algorithm (e.g., RAPTOR or Dijkstra via `petgraph`). *Vehicle routing over lanes exists (`LaneGraph::shortest_route`, used by scheduled AI and the route line on the map); passenger journey routing open.*

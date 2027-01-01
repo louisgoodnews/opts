@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Spline attachments: placements of street furniture, fences and parking bays along splines (split out of opts-game, ISS-067 stage 1)."
+description = "Spline attachments: placements of street furniture, fences and parking bays along splines (split out of opts-game, OPTS-067 stage 1)."
 repository.workspace = true
 
 [lints]

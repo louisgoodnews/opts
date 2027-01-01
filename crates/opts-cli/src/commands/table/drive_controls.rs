@@ -72,7 +72,7 @@ pub(super) const PART: &[CommandSpec] = &[
     )
     .since("1.1")
     .result("`{active, path?}`")
-    .doc("One line per frame: `frame`, `dt_s` (real frame time), `state` (the `drive.state` document), `step_m` (the distance moved since the last frame) and `jump` (true when that step is over 2 m, the ISS-040 check). Starting a log replaces a running one; stopping flushes the file. Frames are written only while a player vehicle drives."),
+    .doc("One line per frame: `frame`, `dt_s` (real frame time), `state` (the `drive.state` document), `step_m` (the distance moved since the last frame) and `jump` (true when that step is over 2 m, the OPTS-040 check). Starting a log replaces a running one; stopping flushes the file. Frames are written only while a player vehicle drives."),
     c(
         "vehicle.teleport",
         "drive",

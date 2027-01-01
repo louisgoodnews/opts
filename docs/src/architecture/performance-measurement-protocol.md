@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Status** | 📝 Proposed 2026-12-11, for owner acceptance (M-0183, ISS-155). Not yet accepted. |
+| **Status** | 📝 Proposed 2026-12-11, for owner acceptance (M-0183, OPTS-155). Not yet accepted. |
 | **Code** | `scripts/measure_gate.py` (idle gate and report line), `scripts/bench_compare.py` (comparison rule) |
 | **Source** | [performance paradigm audit](../../dev/audits/perf-paradigms-2026-12-11.md) §2.2, §7.3, §7.4 |
 
@@ -68,7 +68,7 @@ runs follow the shared-machine rules of CLAUDE.md §4 and the other session's lo
 * Use the `profile` layer (the 15-second system summary, `OPTS_SYSTEM_TIMING`) and Bevy `trace` spans
   ([performance profiling](performance-profiling.md)). Those are the sources a report may cite.
 
-## 6. Frame targets (owner decision, ISS-185)
+## 6. Frame targets (owner decision, OPTS-185)
 
 The owner decided on 2026-12-11:
 

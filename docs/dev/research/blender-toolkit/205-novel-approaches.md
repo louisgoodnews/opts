@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Story** | [ISS-205](../../../planning/issues/tasks/ISS-205-novel-approaches.md), milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
+| **Story** | [OPTS-205](../../../planning/issues/tasks/OPTS-205-novel-approaches.md), milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
 | **Date** | 2026-12-25 |
 | **Scope** | Desk research only. No build, no game run, no OMSI file read. |
 | **Clean-room** | [ADR-0002](../../../src/adr/0002-clean-room-policy.md) and CLAUDE.md section 8 apply to every row below. |
@@ -21,7 +21,7 @@ Tags: [K] project fact (file opened in this worktree); 🌐 external source, rea
 
 | # | Approach | Idea (one line) | Value | Risk | Clean-room constraint touched | Cheapest test |
 | :-- | :--- | :--- | :--- | :--- | :--- | :--- |
-| A1 | Parametric kits | A Python generator builds a bus shell, bench or shelter from named parameters (length, height, panel count) and exports glTF. | High: the agent edits numbers, not geometry; output is reproducible. | Generator code drifts from OPTS units and pivots; needs a stable-ID rule for regeneration (see [ISS-145](../iss145-procedural-builder-2026-12-23.md) Q4). | Low: dimensions come from docs, not from OMSI meshes. | Generate one bench from four parameters, export, run the validator; expect zero errors. |
+| A1 | Parametric kits | A Python generator builds a bus shell, bench or shelter from named parameters (length, height, panel count) and exports glTF. | High: the agent edits numbers, not geometry; output is reproducible. | Generator code drifts from OPTS units and pivots; needs a stable-ID rule for regeneration (see [OPTS-145](../iss145-procedural-builder-2026-12-23.md) Q4). | Low: dimensions come from docs, not from OMSI meshes. | Generate one bench from four parameters, export, run the validator; expect zero errors. |
 | A2 | Measured-dimension templates | Templates carry real sizes written in the project's own words from the docs and corpus notes, e.g. `[boundingbox]` widths and axle positions. | High for vehicles and scenery scale. | Wrong numbers propagate silently; a template built from one vehicle may fit none. | **High**: numbers must come from docs and own-words notes; no script text, no OMSI mesh copied into a template. | Build a template from the bus spec's bounding-box fields ([bus.md](../../../src/formats/text/vehicles/bus.md) line 23 lists the field; values need a source) and check that the existing unit check fires on a 2,000-unit door. |
 | A3 | Image or text to 3D, human review | A generative model (open weights) makes a draft mesh from a prompt or reference photo; a person accepts or rejects it. | Medium: fast first drafts for props. | High licence and provenance risk; output needs heavy cleanup; reference photos of real buses may carry third-party rights. | **Medium**: never feed OMSI screenshots, `.dds` textures or `.o3d` meshes as input. | Run one permissive-licence model on three reference drawings; a reviewer scores topology and scale. Needs a GPU. |
 | A4 | Agent-in-the-loop render and compare | Blender runs headless (`-b -P script.py`), renders the generated object, and an agent compares the render with a reference using pixel and SSIM checks. | High: catches wrong orientation and scale that the validator cannot see. | SSIM is not reliable alone; render noise makes thresholds fragile. | **High** if references are OMSI screenshots; **low** if references are OPTS-spec drawings. | Render a known-good object twice and calibrate the threshold on that pair before any real check. |
@@ -51,7 +51,7 @@ Reasoning for the order: A1 and A8 reuse the validator and the spec, so they add
 
 ## Recommendation
 
-**Top 1: A1 parametric kits, gated by A8 validation.** Why: it turns agent work into edits of named numbers, the output can be regenerated, and the validator already defines pass and fail. First test: one bench, four parameters, glTF export, zero validator errors. Use the existing ISS-145 finding that SplitMix64 is already in the repo for any random placement, and do not add `rand`.
+**Top 1: A1 parametric kits, gated by A8 validation.** Why: it turns agent work into edits of named numbers, the output can be regenerated, and the validator already defines pass and fail. First test: one bench, four parameters, glTF export, zero validator errors. Use the existing OPTS-145 finding that SplitMix64 is already in the repo for any random placement, and do not add `rand`.
 
 **Top 2: A4 headless render-and-compare, with references made from OPTS specs.** Why: it checks orientation and scale that the validator cannot see, and it can run on the same generator output. First test: render the same bench twice, calibrate the SSIM and pixel thresholds on that pair, then compare against one reference drawing. Keep OMSI screenshots out of the reference set (ADR-0002).
 
@@ -101,4 +101,4 @@ All URLs were read on 2026-12-25 as web search results (titles and snippets). No
 - Tencent Hunyuan 3D 2.0 community licence (scancode), https://scancode-licensedb.aboutcode.org/tencent-hunyuan-3d-2.0-cla.html (2026-12-25)
 - Hunyuan3D-2 LICENSE on Hugging Face, https://huggingface.co/tencent/Hunyuan3D-2/blob/main/LICENSE (2026-12-25)
 - Palo Alto open-source licence categories, https://docs-cortex.paloaltonetworks.com/r/Cortex-Cloud-Posture-Management/Cortex-Cloud-Application-Security/Open-source-software-license-categories (2026-12-25)
-- Project files (this worktree): [validation.md](../../../src/editor/validation.md), [content-assets.md](../../../src/editor/content-assets.md), [content-vehicles.md](../../../src/editor/content-vehicles.md), [community-crosscheck.md](../../../src/formats/community-crosscheck.md), [bus.md](../../../src/formats/text/vehicles/bus.md), [ADR-0002](../../../src/adr/0002-clean-room-policy.md), [ISS-145 research](../iss145-procedural-builder-2026-12-23.md) (all opened 2026-12-25)
+- Project files (this worktree): [validation.md](../../../src/editor/validation.md), [content-assets.md](../../../src/editor/content-assets.md), [content-vehicles.md](../../../src/editor/content-vehicles.md), [community-crosscheck.md](../../../src/formats/community-crosscheck.md), [bus.md](../../../src/formats/text/vehicles/bus.md), [ADR-0002](../../../src/adr/0002-clean-room-policy.md), [OPTS-145 research](../iss145-procedural-builder-2026-12-23.md) (all opened 2026-12-25)

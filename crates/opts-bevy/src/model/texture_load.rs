@@ -78,10 +78,10 @@ impl ContentLoader<'_> {
     /// install (`find_by_name`, which is not limited to the texture folders). Every step stays
     /// inside the install root: a `..` that climbs above it is not found.
     ///
-    /// Against `textures.md` (ISS-100): the only fallback the spec records for OMSI is `.bmp` to
+    /// Against `textures.md` (OPTS-100): the only fallback the spec records for OMSI is `.bmp` to
     /// `.dds` (T204, not re-tested). The `tga`, `png`, `jpg` steps and the name search are an OPTS
     /// superset, not verified as OMSI behaviour; they stay until the owner decides otherwise
-    /// (ISS-100 decision (c)).
+    /// (OPTS-100 decision (c)).
     fn find_texture(&self, name: &str, dirs: &[PathBuf], snow: bool) -> Option<PathBuf> {
         let search = self.search_dirs(dirs, snow);
         let stem = name.rsplit_once('.').map_or(name, |(s, _)| s);
@@ -146,7 +146,7 @@ impl ContentLoader<'_> {
             return None;
         }
         let snow = crate::season::snow_cover();
-        // ISS-130: a texchange master with no file of its own shows its default entry (decision 0046).
+        // OPTS-130: a texchange master with no file of its own shows its default entry (decision 0046).
         let entry = self.texchange_entry(name, dirs, snow);
         let file = entry.as_deref().unwrap_or(name);
         let Some(path) = self.find_texture(file, dirs, snow) else {

@@ -1,4 +1,4 @@
-//! The `config` group (ISS-192): `opts-cli config show` prints the settings this client connects
+//! The `config` group (OPTS-192): `opts-cli config show` prints the settings this client connects
 //! with. It reads nothing but the client's settings, so it works with no control server running.
 //! The token is reported only as set or not set; its value is never printed.
 

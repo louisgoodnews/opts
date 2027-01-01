@@ -1,10 +1,10 @@
 //! The head pose a tracking device reports, and how the driver's view takes it.
 
 /// Largest yaw the view follows, in degrees to either side of the centre.
-// TODO(owner): ISS-045 gives no limit; 90 degrees is a placeholder.
+// TODO(owner): OPTS-045 gives no limit; 90 degrees is a placeholder.
 pub const HEAD_YAW_LIMIT_DEG: f32 = 90.0;
 /// Largest pitch the view follows, in degrees up or down from the centre.
-// TODO(owner): ISS-045 gives no limit; 45 degrees is a placeholder.
+// TODO(owner): OPTS-045 gives no limit; 45 degrees is a placeholder.
 pub const HEAD_PITCH_LIMIT_DEG: f32 = 45.0;
 
 /// A head pose. Angles are radians, yaw positive to the right and pitch positive up. The

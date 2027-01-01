@@ -8,7 +8,7 @@ writes. A script that fails returns every problem, each with a file, line, colum
 The checker lives in the crate `opts-script-lang` (layer L2, no engine dependency), in
 `crates/opts-script-lang/src/check/`. Its entry point is `opts_script_lang::check(file, &script)`.
 Strategy item T2 and decisions D1 to D8 are in
-[ISS-219](../../dev/research/opts-scripting/219-strategy.md); this page describes what the
+[OPTS-219](../../dev/research/opts-scripting/219-strategy.md); this page describes what the
 checker does now.
 
 ## For script authors
@@ -73,7 +73,7 @@ A script declares its kind in its first line: `script object`, `script vehicle` 
 | `world` | vehicle, person | The world handle. |
 | `world.nearest(…)` | vehicle, person | Returns an untyped value. |
 
-The table is a stand-in for the per-object manifest that ISS-223 will define. Until then, the
+The table is a stand-in for the per-object manifest that OPTS-223 will define. Until then, the
 set of names and their owners is written in `crates/opts-script-lang/src/check/host.rs`.
 
 ### Declared outputs
@@ -143,6 +143,6 @@ Run them through the lock wrapper, one build at a time:
 - A typed `Option` result for `world.nearest`; it returns an untyped value for now.
 - Numeric literals in unit positions beyond `kmh`, `m`, `s` and `EUR`.
 - Runtime checks: division by zero, the instruction budget and faults belong to the bytecode
-  VM (ISS-222), not to this checker.
-- The manifest of declared outputs and inputs per object (ISS-223).
-- The editor's problems list, which reads these diagnostics (ISS-224 and the later editor issues).
+  VM (OPTS-222), not to this checker.
+- The manifest of declared outputs and inputs per object (OPTS-223).
+- The editor's problems list, which reads these diagnostics (OPTS-224 and the later editor issues).

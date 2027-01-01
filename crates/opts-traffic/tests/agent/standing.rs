@@ -1,4 +1,4 @@
-//! Standing vehicles: the clearance rules. Moved out of `src/` by ISS-094.
+//! Standing vehicles: the clearance rules. Moved out of `src/` by OPTS-094.
 
 use super::*;
 

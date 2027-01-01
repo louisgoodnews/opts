@@ -1,4 +1,4 @@
-//! The result of a finished run, and the hook a career system (ISS-047) implements to store it.
+//! The result of a finished run, and the hook a career system (OPTS-047) implements to store it.
 
 /// Whether the run met its pass criteria.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

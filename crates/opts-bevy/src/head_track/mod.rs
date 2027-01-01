@@ -1,4 +1,4 @@
-//! Head tracking (ISS-045, M-0166): a head pose from a tracking device turns the look of the
+//! Head tracking (OPTS-045, M-0166): a head pose from a tracking device turns the look of the
 //! driver's view (key 2). Off by default. The device sits behind [`HeadPoseSource`], so the build
 //! without a backend simply never reports a pose.
 //!

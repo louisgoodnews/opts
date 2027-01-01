@@ -18,7 +18,7 @@ pub type TileKey = (i32, i32);
 pub struct TileParseCoordinator {
     max_in_flight: usize,
     queued: VecDeque<(TileKey, PathBuf)>,
-    /// The keys in `queued`, so that a lookup does not scan the queue (ISS-160).
+    /// The keys in `queued`, so that a lookup does not scan the queue (OPTS-160).
     queued_keys: HashSet<TileKey>,
     running: HashMap<TileKey, Task<TileParseResult>>,
     finished: HashMap<TileKey, TileParseResult>,

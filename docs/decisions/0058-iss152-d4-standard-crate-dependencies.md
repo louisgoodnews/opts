@@ -1,11 +1,11 @@
-# 0058: ISS-152 D4: dependencies for the standard crates
+# 0058: OPTS-152 D4: dependencies for the standard crates
 
 | Field | Value |
 | :--- | :--- |
 | **Status** | Accepted (2026-12-09, see the owner decisions below) |
 | **Date** | 2026-12-09 |
 | **Decided by** | Project owner, 2026-12-09, accepting the research agent's recommended options (commit `6c9405be`) |
-| **Scope** | [ISS-152](../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md) story E0, D4; milestone [M-0182](../src/roadmap/phase-19/M-0182.md) |
+| **Scope** | [OPTS-152](../planning/issues/epics/OPTS-152-epic-align-opts-to-template-project.md) story E0, D4; milestone [M-0182](../src/roadmap/phase-19/M-0182.md) |
 | **Supersedes** | None |
 
 Research: research agent report, 2026-12-09. The comparison table and sources are in a scratch file outside the repository; the facts used here are in the Context and Options sections.
@@ -13,7 +13,7 @@ No architecture ADR is needed: this record only chooses dependencies, and the co
 
 ## Context
 
-ISS-152 aligns OPTS to the template project (`local/agentic-starter-for-rust-main`). Three standard crates are
+OPTS-152 aligns OPTS to the template project (`local/agentic-starter-for-rust-main`). Three standard crates are
 needed: `opts-cli`, `opts-logging` and `opts-debugging`. The owner decided D1 to D3 on 2026-12-09:
 extend `opts-cli`, extend `opts-logging` in place on `tracing`, and create `opts-debugging` next to
 `opts-debugger`. D4 asks which third-party dependencies each crate should use, and whether the template's
@@ -29,7 +29,7 @@ Facts found in the repository (on master, 2026-12-09):
 - OPTS licence: MIT OR Apache-2.0. MSRV: 1.97.1. `deny.toml` allows MIT, Apache-2.0 and similar licences, but not Unlicense.
 - `tracing-subscriber` 0.3.20 and later fix RUSTSEC-2025-0055 (ANSI escape injection in logged input). OPTS is on 0.3.23.
 
-Requirements the choice must meet (ISS-152 stories L and D): structured output (human and JSON), per-file,
+Requirements the choice must meet (OPTS-152 stories L and D): structured output (human and JSON), per-file,
 module, crate and application levels, spans, rolling files with size or time, a bounded queue with a
 drop policy, redaction, and a crash report from a panic hook. The template's rules add that a dependency
 must be justified because the standard library cannot do the job reasonably.
@@ -73,7 +73,7 @@ must be justified because the standard library cannot do the job reasonably.
 - Choosing flexi_logger would add about 4 to 7 crates, drop spans and reopen D2.
 - Choosing color-backtrace would add 2 to 8 crates and needs a licence check for termcolor.
 - The file limit is 150 code lines (`scripts/structure_audit.py`, standards 3.7), not raw lines. The largest `opts-logging` files (`stream_trace.rs` 130 code lines, `config.rs` 124, `layer/console.rs` 135) are under it, so this record requires no split. New code in these files (size rolling, redaction) may still force one; the structure audit will say so.
-- ISS-152 story E0 closes with this record. The board item (M-0182) and the milestone status are updated on the same branch (CLAUDE.md section 6).
+- OPTS-152 story E0 closes with this record. The board item (M-0182) and the milestone status are updated on the same branch (CLAUDE.md section 6).
 
 ## Owner decisions (2026-12-09)
 

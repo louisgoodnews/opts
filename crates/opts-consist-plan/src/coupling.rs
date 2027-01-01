@@ -1,5 +1,5 @@
 //! The coupling points that join two units of a train (moved from opts-world-load's
-//! `vehicle/trailers.rs` with the planner, ISS-093).
+//! `vehicle/trailers.rs` with the planner, OPTS-093).
 
 use opts_bevy::bevy::prelude::Vec3;
 use opts_core::formats::vehicles::BusManifest;

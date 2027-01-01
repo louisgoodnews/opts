@@ -1,9 +1,9 @@
-# 0084: ISS-054: roaming emergency and service vehicles follow the map's group lists and density, with no switch in global.cfg; the siren priority stays in M-0049
+# 0084: OPTS-054: roaming emergency and service vehicles follow the map's group lists and density, with no switch in global.cfg; the siren priority stays in M-0049
 
 - **Status:** accepted
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent, under the owner's delegation of 2026-12-27
-- **Scope:** [ISS-054](../planning/issues/tasks/ISS-054-roaming-emergency-services.md); [M-0173](../src/roadmap/phase-18/M-0173.md); [M-0049](../src/roadmap/phase-4/M-0049.md) (siren priority, Phase E); [global.cfg](../src/formats/map/global-cfg.md)
+- **Scope:** [OPTS-054](../planning/issues/tasks/OPTS-054-roaming-emergency-services.md); [M-0173](../src/roadmap/phase-18/M-0173.md); [M-0049](../src/roadmap/phase-4/M-0049.md) (siren priority, Phase E); [global.cfg](../src/formats/map/global-cfg.md)
 
 ## Context
 The owner asked for emergency and service vehicles that are active on the road, depending on a `global.cfg` setting. The format has no such key: the parser accepts 20 keywords and none of them is a roaming or service key (research note 2026-12-23). The groups already spawn from `ailists.cfg` and `unsched_vehgroups.txt` through the density rules (`crates/opts-world-load/src/traffic_variant/groups.rs:54`). `TrafficPriority` and `TrafficPriorityWarningNeeded` are not read by any system; the siren item is open in M-0049 Phase E. The code already dispatches the responders of `Polizei`, `RTW` and `Feuerwehr` to incidents (`crates/opts-world-load/src/traffic/response.rs`); the group `Emergency` has no service kind yet, with a TODO for the owner.

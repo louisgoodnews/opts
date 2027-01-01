@@ -1,14 +1,14 @@
-# 0064: ISS-150: the look of the exhaust puffs (smoke, not spheres)
+# 0064: OPTS-150: the look of the exhaust puffs (smoke, not spheres)
 
 - **Status:** accepted 2026-12-21 (owner chose option A)
 - **Date:** 2026-12-10
 - **Decided by:** research agent proposal, not yet accepted; the owner decides (see "What the owner must decide")
-- **Scope:** ISS-150 (Story 5.1), milestone M-0117; the code in `crates/opts-exhaust` (`emit.rs` `puff_assets`, the puff entity and its per-frame update in `lib.rs` and `emit.rs`)
+- **Scope:** OPTS-150 (Story 5.1), milestone M-0117; the code in `crates/opts-exhaust` (`emit.rs` `puff_assets`, the puff entity and its per-frame update in `lib.rs` and `emit.rs`)
 - **Supersedes:** none
 
 ## Context
 
-**Current look.** Each puff is a `Sphere::new(0.5)` mesh (the default UV resolution of the Bevy primitive, shared by all puffs) with one flat `StandardMaterial`: base colour (0.82, 0.82, 0.8) at alpha 0.45, `AlphaMode::Blend`, `unlit: true`, no texture (`crates/opts-exhaust/src/emit.rs:103-110`). Every puff has the same colour and alpha for its whole life. The only change over time is the scale (`PUFF_SIZE_M` 0.35 m growing to twice that over 1.5 s, `emit.rs` `age_puffs`) and the straight drift (`DRIFT_M_PER_S` = (0, 0.8, -0.6)). The result reads as small grey balls, as ISS-150 reports for the MAN SD200 in the cockpit and external views (2026-12-08).
+**Current look.** Each puff is a `Sphere::new(0.5)` mesh (the default UV resolution of the Bevy primitive, shared by all puffs) with one flat `StandardMaterial`: base colour (0.82, 0.82, 0.8) at alpha 0.45, `AlphaMode::Blend`, `unlit: true`, no texture (`crates/opts-exhaust/src/emit.rs:103-110`). Every puff has the same colour and alpha for its whole life. The only change over time is the scale (`PUFF_SIZE_M` 0.35 m growing to twice that over 1.5 s, `emit.rs` `age_puffs`) and the straight drift (`DRIFT_M_PER_S` = (0, 0.8, -0.6)). The result reads as small grey balls, as OPTS-150 reports for the MAN SD200 in the cockpit and external views (2026-12-08).
 
 **What is specified already.** M-0117 asks for "a particle effect at the exhaust position, visible by temperature and engine load", and its acceptance criterion 5 asks for a visible plume in a screenshot at 5 °C and none at 30 °C idle, with a cost of at most 0.3 ms per frame with ten vehicles. That criterion is not measured yet. No document in `docs/src` or `docs/dev` specifies the visual look of a puff: the search for exhaust, puff and smoke finds the emission rule (`opts-sim::exhaust`, `MAX_PUFFS_PER_S` = 6, `PUFF_LIFETIME_S` = 1.5), the crate plan (`docs/dev/crate-split-exhaust.md`) and the vehicle-emitter notes in `docs/src/formats/text/vehicles/model_cfg.md` (lines 381-406). The model_cfg notes list the OMSI `[smoke]` fields (size and alpha at start and end, RGB, velocity). Their meaning is still an open question (Q-008), and OPTS does not read them for the look.
 
@@ -74,5 +74,5 @@ Suggested order of work once accepted: (1) the curve and colour ramp of C in the
 3. **The frame-time budget for the look:** keep 0.3 ms per frame with ten vehicles (M-0117 criterion 5), measured at cap 12 and at cap 48, or set a different target. The default cap stays 12 unless the owner changes it.
 4. **A custom shader:** allowed if the soft edge of A needs one (a second step, with its own review), or only the `StandardMaterial` path.
 5. **The texture source:** generated in code (recommended, no asset file), or a self-authored PNG committed to the repository. OMSI textures are excluded either way.
-6. **Who checks the captures:** the owner looks at the cockpit and external captures and signs off the look (the ISS-150 Done-when). The agent does not sign it off.
+6. **Who checks the captures:** the owner looks at the cockpit and external captures and signs off the look (the OPTS-150 Done-when). The agent does not sign it off.
 7. **Whether the OMSI `[smoke]` fields (size and alpha start and end, RGB) should later drive the look.** This is not decided here: their meaning is open (model_cfg.md, Q-008), so this proposal does not use them.

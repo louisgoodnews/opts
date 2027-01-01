@@ -1,4 +1,4 @@
-//! The course's path records and their lookup in the lane graph (ISS-085 stage 1).
+//! The course's path records and their lookup in the lane graph (OPTS-085 stage 1).
 //!
 //! Moved here from `opts-traffic` so [`LaneGraph::resolve_course`] sits beside the graph it
 //! reads. `opts-traffic::course` re-exports every item, so consumer paths are unchanged.

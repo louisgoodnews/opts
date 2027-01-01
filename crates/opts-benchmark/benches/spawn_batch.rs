@@ -1,4 +1,4 @@
-//! Criterion benchmark of the World apply cost of tile spawns (ISS-242, desk note ISS-170 §4).
+//! Criterion benchmark of the World apply cost of tile spawns (OPTS-242, desk note OPTS-170 §4).
 //!
 //! 1,000 parent entities, each with three part entities (`PartOf` points at the parent). Two
 //! arms, both timed over the World apply only (the bundle values are built inside the measured
@@ -9,7 +9,7 @@
 //!   `World::spawn_batch` for the 3,000 parts, parents first.
 //!
 //! `PartOf` is a plain component, not a `ChildOf` relationship, so relationship hooks are not
-//! in the measurement (see the ISS-242 note for this deviation).
+//! in the measurement (see the OPTS-242 note for this deviation).
 //!
 //! The component fields are written, never read: the bench measures storage cost only.
 //!

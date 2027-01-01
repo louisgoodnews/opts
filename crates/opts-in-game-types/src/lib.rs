@@ -1,5 +1,5 @@
 //! ECS component, resource, and state definitions for the in-game simulation session (split out
-//! of `opts-game-state`, ISS-084, which re-exports this crate as `in_game::types`).
+//! of `opts-game-state`, OPTS-084, which re-exports this crate as `in_game::types`).
 
 use opts_bevy::bevy::prelude::*;
 

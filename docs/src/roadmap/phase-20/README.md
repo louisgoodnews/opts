@@ -2,7 +2,7 @@
 
 *Goal: turn the performance paradigm audit into measured work. First make every measurement trustworthy on an idle machine, then remove the traffic tick scans, the tile spawn spikes, the mirror cost and the coordinator scan, then the work that the measurements justify (merging, ground composition, allocation, zero-copy reads, derived data). Each change must beat its own before and after figures outside the run-to-run spread.*
 
-**Status:** 🟡 In progress. Proposed 2026-12-11 from the [performance paradigm audit](../../../dev/audits/perf-paradigms-2026-12-11.md) (read-only; no source file was edited, no build run, no game started). M-0185 is done (2026-12-13, `5cddc00a`), M-0183 and M-0184 are in progress; M-0187 is in progress (cadence in code, measurement open), M-0188 is in progress (indexed coordinator lookup merged), M-0186 is in progress (tile spawn cap on `agent/wave-157`), M-0189 is in progress (the static merging setting, ISS-183), M-0190 to M-0200 are not started. The owner answered all ten questions of section 9 of the audit on 2026-12-11; each answer is recorded in its decision issue (ISS-180 to ISS-189) and in the milestone it affects. The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 20); this page holds the details.
+**Status:** 🟡 In progress. Proposed 2026-12-11 from the [performance paradigm audit](../../../dev/audits/perf-paradigms-2026-12-11.md) (read-only; no source file was edited, no build run, no game started). M-0185 is done (2026-12-13, `5cddc00a`), M-0183 and M-0184 are in progress; M-0187 is in progress (cadence in code, measurement open), M-0188 is in progress (indexed coordinator lookup merged), M-0186 is in progress (tile spawn cap on `agent/wave-157`), M-0189 is in progress (the static merging setting, OPTS-183), M-0190 to M-0200 are not started. The owner answered all ten questions of section 9 of the audit on 2026-12-11; each answer is recorded in its decision issue (OPTS-180 to OPTS-189) and in the milestone it affects. The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 20); this page holds the details.
 
 ## Sequencing (owner, 2026-12-11)
 
@@ -15,66 +15,66 @@
 
 | Milestone | Title | Priority | Issues | Request group |
 | :--- | :--- | :--- | :--- | :--- |
-| [M-0183](M-0183.md) | Measurement trustworthiness | 🟠 High | ISS-155, ISS-185 | (a) |
-| [M-0184](M-0184.md) | Determinism rules for order and float paths | 🟠 High | ISS-188, ISS-191 | (m) |
-| [M-0185](M-0185.md) | Traffic tick data structures | ✅ Done 2026-12-13 | ISS-156, ISS-184 | (b) |
-| [M-0186](M-0186.md) | Tile spawn budget | 🟠 High | ISS-157, ISS-165, ISS-177, ISS-181 | (c) |
-| [M-0187](M-0187.md) | Mirror-camera cost | 🟠 High | ISS-158, ISS-171, ISS-180, ISS-189 | (d) |
-| [M-0188](M-0188.md) | Tile coordinator and load path | 🟠 High | ISS-160, ISS-169, ISS-186 | (f) |
-| [M-0189](M-0189.md) | Static merging and instancing | 🟡 Medium | ISS-159, ISS-170, ISS-183 | (e) |
-| [M-0190](M-0190.md) | Ground composition off the frame thread | 🟡 Medium | ISS-161, ISS-178, ISS-182 | (g) |
-| [M-0191](M-0191.md) | Allocation and scratch buffers | 🟡 Medium | ISS-162 | (h) |
-| [M-0192](M-0192.md) | Zero-copy read path for OMSI tiles and meshes | 🟢 Low | ISS-163, ISS-175, ISS-182 | (i) |
-| [M-0193](M-0193.md) | Content-addressed derived-data store | 🟡 Medium | ISS-164, ISS-168, ISS-176, ISS-187 | (j) |
-| [M-0194](M-0194.md) | Script-tape compilation (research) | 🟢 Low | ISS-167 | (k) |
-| [M-0195](M-0195.md) | Arc-length lookup tables for lanes (research) | 🟡 Medium | ISS-172, ISS-184 | (k) |
-| [M-0196](M-0196.md) | New crate C1: `opts-spatial-lanes` (ADR-gated) | 🟡 Medium | ISS-173, ISS-174, ISS-184 | (l) |
-| [M-0197](M-0197.md) | New crate C2: `opts-omsi-view` (ADR-gated) | 🟢 Low | ISS-175, ISS-182 | (l) |
-| [M-0198](M-0198.md) | New crate C3: `opts-derived` (ADR-gated) | 🟡 Medium | ISS-176, ISS-187 | (l) |
-| [M-0199](M-0199.md) | New crate C4: `opts-frame-ledger` (ADR-gated) | 🟠 High | ISS-177, ISS-181 | (l) |
-| [M-0200](M-0200.md) | New crate C5: `opts-simd-math` (ADR-gated) | 🟡 Medium | ISS-178, ISS-182, ISS-188 | (l) |
+| [M-0183](M-0183.md) | Measurement trustworthiness | 🟠 High | OPTS-155, OPTS-185 | (a) |
+| [M-0184](M-0184.md) | Determinism rules for order and float paths | 🟠 High | OPTS-188, OPTS-191 | (m) |
+| [M-0185](M-0185.md) | Traffic tick data structures | ✅ Done 2026-12-13 | OPTS-156, OPTS-184 | (b) |
+| [M-0186](M-0186.md) | Tile spawn budget | 🟠 High | OPTS-157, OPTS-165, OPTS-177, OPTS-181 | (c) |
+| [M-0187](M-0187.md) | Mirror-camera cost | 🟠 High | OPTS-158, OPTS-171, OPTS-180, OPTS-189 | (d) |
+| [M-0188](M-0188.md) | Tile coordinator and load path | 🟠 High | OPTS-160, OPTS-169, OPTS-186 | (f) |
+| [M-0189](M-0189.md) | Static merging and instancing | 🟡 Medium | OPTS-159, OPTS-170, OPTS-183 | (e) |
+| [M-0190](M-0190.md) | Ground composition off the frame thread | 🟡 Medium | OPTS-161, OPTS-178, OPTS-182 | (g) |
+| [M-0191](M-0191.md) | Allocation and scratch buffers | 🟡 Medium | OPTS-162 | (h) |
+| [M-0192](M-0192.md) | Zero-copy read path for OMSI tiles and meshes | 🟢 Low | OPTS-163, OPTS-175, OPTS-182 | (i) |
+| [M-0193](M-0193.md) | Content-addressed derived-data store | 🟡 Medium | OPTS-164, OPTS-168, OPTS-176, OPTS-187 | (j) |
+| [M-0194](M-0194.md) | Script-tape compilation (research) | 🟢 Low | OPTS-167 | (k) |
+| [M-0195](M-0195.md) | Arc-length lookup tables for lanes (research) | 🟡 Medium | OPTS-172, OPTS-184 | (k) |
+| [M-0196](M-0196.md) | New crate C1: `opts-spatial-lanes` (ADR-gated) | 🟡 Medium | OPTS-173, OPTS-174, OPTS-184 | (l) |
+| [M-0197](M-0197.md) | New crate C2: `opts-omsi-view` (ADR-gated) | 🟢 Low | OPTS-175, OPTS-182 | (l) |
+| [M-0198](M-0198.md) | New crate C3: `opts-derived` (ADR-gated) | 🟡 Medium | OPTS-176, OPTS-187 | (l) |
+| [M-0199](M-0199.md) | New crate C4: `opts-frame-ledger` (ADR-gated) | 🟠 High | OPTS-177, OPTS-181 | (l) |
+| [M-0200](M-0200.md) | New crate C5: `opts-simd-math` (ADR-gated) | 🟡 Medium | OPTS-178, OPTS-182, OPTS-188 | (l) |
 
-C6 (`opts-gpu-cull`) is deferred and has no milestone: [ISS-179](../../../planning/issues/tasks/ISS-179-perf-c6-opts-gpu-cull-deferred.md).
+C6 (`opts-gpu-cull`) is deferred and has no milestone: [OPTS-179](../../../planning/issues/tasks/OPTS-179-perf-c6-opts-gpu-cull-deferred.md).
 
 ## Where each part of the audit lands
 
 | Audit item | Milestone | Issue |
 | :--- | :--- | :--- |
-| Top 10 recommendation 1 (measurements) | M-0183 | ISS-155 |
-| Top 10 recommendation 2 (traffic tick) | M-0185 | ISS-156 |
-| Top 10 recommendation 3 (spawn budget) | M-0186 | ISS-157 |
-| Top 10 recommendation 4 (mirror cost) | M-0187 | ISS-158 |
-| Top 10 recommendation 5 (static merging) | M-0189 | ISS-159 |
-| Top 10 recommendation 6 (coordinator) | M-0188 | ISS-160 |
-| Top 10 recommendation 7 (ground composition) | M-0190 | ISS-161 |
-| Top 10 recommendation 8 (allocation) | M-0191 | ISS-162 |
-| Top 10 recommendation 9 (zero-copy read) | M-0192 | ISS-163 |
-| Top 10 recommendation 10 (derived data) | M-0193 | ISS-164 |
-| N1 frame ledger | M-0186 | ISS-165 |
-| N2 snapshot-then-commit traffic | none (research spike) | ISS-190 |
-| N3 script tape | M-0194 | ISS-167 |
-| N4 content-addressed store | M-0193 | ISS-168 |
-| N5 index sidecar | M-0188 | ISS-169 |
-| N6 spawn batches | M-0189 | ISS-170 |
-| N7 mirror reprojection | M-0187 | ISS-171 |
-| N8 arc-length tables | M-0195 | ISS-172 |
-| N9 class collision grids | M-0196 | ISS-173 |
-| C1 `opts-spatial-lanes` | M-0196 | ISS-174 |
-| C2 `opts-omsi-view` | M-0197 | ISS-175 |
-| C3 `opts-derived` | M-0198 | ISS-176 |
-| C4 `opts-frame-ledger` | M-0199 | ISS-177 |
-| C5 `opts-simd-math` | M-0200 | ISS-178 |
-| C6 `opts-gpu-cull` (deferred) | none | ISS-179 |
-| Section 7 measurement plan | M-0183 (and each milestone's acceptance) | ISS-155 |
-| Section 8 determinism | M-0184 | ISS-188 |
-| Section 8 `unsafe` policy | M-0190, M-0192, M-0197, M-0200 | ISS-182 |
-| Section 8 clean-room | M-0192, M-0193, M-0194 | ISS-168 |
+| Top 10 recommendation 1 (measurements) | M-0183 | OPTS-155 |
+| Top 10 recommendation 2 (traffic tick) | M-0185 | OPTS-156 |
+| Top 10 recommendation 3 (spawn budget) | M-0186 | OPTS-157 |
+| Top 10 recommendation 4 (mirror cost) | M-0187 | OPTS-158 |
+| Top 10 recommendation 5 (static merging) | M-0189 | OPTS-159 |
+| Top 10 recommendation 6 (coordinator) | M-0188 | OPTS-160 |
+| Top 10 recommendation 7 (ground composition) | M-0190 | OPTS-161 |
+| Top 10 recommendation 8 (allocation) | M-0191 | OPTS-162 |
+| Top 10 recommendation 9 (zero-copy read) | M-0192 | OPTS-163 |
+| Top 10 recommendation 10 (derived data) | M-0193 | OPTS-164 |
+| N1 frame ledger | M-0186 | OPTS-165 |
+| N2 snapshot-then-commit traffic | none (research spike) | OPTS-190 |
+| N3 script tape | M-0194 | OPTS-167 |
+| N4 content-addressed store | M-0193 | OPTS-168 |
+| N5 index sidecar | M-0188 | OPTS-169 |
+| N6 spawn batches | M-0189 | OPTS-170 |
+| N7 mirror reprojection | M-0187 | OPTS-171 |
+| N8 arc-length tables | M-0195 | OPTS-172 |
+| N9 class collision grids | M-0196 | OPTS-173 |
+| C1 `opts-spatial-lanes` | M-0196 | OPTS-174 |
+| C2 `opts-omsi-view` | M-0197 | OPTS-175 |
+| C3 `opts-derived` | M-0198 | OPTS-176 |
+| C4 `opts-frame-ledger` | M-0199 | OPTS-177 |
+| C5 `opts-simd-math` | M-0200 | OPTS-178 |
+| C6 `opts-gpu-cull` (deferred) | none | OPTS-179 |
+| Section 7 measurement plan | M-0183 (and each milestone's acceptance) | OPTS-155 |
+| Section 8 determinism | M-0184 | OPTS-188 |
+| Section 8 `unsafe` policy | M-0190, M-0192, M-0197, M-0200 | OPTS-182 |
+| Section 8 clean-room | M-0192, M-0193, M-0194 | OPTS-168 |
 | Section 8 file size | M-0185 and every code milestone | none (rule) |
-| Owner questions 1 to 10 | see table below | ISS-180 to ISS-189 |
+| Owner questions 1 to 10 | see table below | OPTS-180 to OPTS-189 |
 
 Owner decisions (2026-12-11): Q1 halve mirror refresh from ladder level 1 or 2; Q2 frame ledger across systems, visible spawn delay accepted; Q3 `unsafe` in one reviewed crate each, reviewed before merge; Q4 static merging productised behind a user setting; Q5 ADR 0065 approved, new crate; Q6 60 fps high, 30 fps low; Q7 cold-measure the two other maps; Q8 keep the existing 4 GiB limit (changed from raising it); Q9 determinism page first; Q10 delayed mirror accepted, checked visually.
 
-Owner questions: Q1 mirror ladder (M-0187, ISS-180); Q2 frame ledger and spawn delay (M-0186, ISS-181); Q3 `unsafe` (M-0190, ISS-182); Q4 static merging setting (M-0189, ISS-183); Q5 traffic index ADR and crate or module (M-0196, ISS-184); Q6 frame target (M-0183, ISS-185); Q7 cold load of the other maps (M-0188, ISS-186); Q8 derived-data cache size (M-0193, ISS-187); Q9 determinism page (M-0184, ISS-188); Q10 mirror lag acceptance (M-0187, ISS-189).
+Owner questions: Q1 mirror ladder (M-0187, OPTS-180); Q2 frame ledger and spawn delay (M-0186, OPTS-181); Q3 `unsafe` (M-0190, OPTS-182); Q4 static merging setting (M-0189, OPTS-183); Q5 traffic index ADR and crate or module (M-0196, OPTS-184); Q6 frame target (M-0183, OPTS-185); Q7 cold load of the other maps (M-0188, OPTS-186); Q8 derived-data cache size (M-0193, OPTS-187); Q9 determinism page (M-0184, OPTS-188); Q10 mirror lag acceptance (M-0187, OPTS-189).
 
 The audit's §4 standard paradigms are not separate work items: they are reference for the milestones above. The crate table (§3) rows marked P2 with "none" are not work items in this phase.
 

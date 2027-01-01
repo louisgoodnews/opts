@@ -1,5 +1,5 @@
 //! The live trailer-front joint of an articulated head with two trailers pivots about the hitch
-//! `H`, and the coupled trailer (unit 0) sets its yaw (M-0053, ISS-075).
+//! `H`, and the coupled trailer (unit 0) sets its yaw (M-0053, OPTS-075).
 //!
 //! This is the two-trailer case of `trailer_front_live.rs`: the same running simulation and the
 //! same ground sweep, with a second segment behind the first trailer. The joint still reads unit

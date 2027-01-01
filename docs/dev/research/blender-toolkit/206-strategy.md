@@ -1,6 +1,6 @@
 # R-206: Strategy for the Blender agent toolkit
 
-Story: [ISS-206](../../../planning/issues/tasks/ISS-206-implementation-options-and-the-first-slice.md) · Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Epic [ISS-200](../../../planning/issues/epics/ISS-200-blender-agent-toolkit-epic.md) · Date 2026-12-25 (UTC).
+Story: [OPTS-206](../../../planning/issues/tasks/OPTS-206-implementation-options-and-the-first-slice.md) · Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Epic [OPTS-200](../../../planning/issues/epics/OPTS-200-blender-agent-toolkit-epic.md) · Date 2026-12-25 (UTC).
 Inputs: R-201 to R-205 in this directory, cited as `[R201 §x]`.
 
 Tags: **[R]** = the research recommends it (owner sign-off still open where §5 says so). **[P]** = a proposal of this strategy, not verified by any run.
@@ -213,5 +213,5 @@ The owner answered D1 to D7. The answers replace the recommendations in section 
 
 ### Consequences for the implementation issues
 
-- S1 (ISS-207) becomes "detect and record the Blender version; declare the supported range", not "pin one version".
+- S1 (OPTS-207) becomes "detect and record the Blender version; declare the supported range", not "pin one version".
 - The slice's exports record the Blender version and the glTF validator version in their manifest, so a result can be reproduced.

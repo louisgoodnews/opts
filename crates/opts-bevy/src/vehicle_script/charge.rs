@@ -1,4 +1,4 @@
-//! The electric state of charge (ISS-042, M-0123): the scripts of a battery vehicle keep the charge,
+//! The electric state of charge (OPTS-042, M-0123): the scripts of a battery vehicle keep the charge,
 //! and after each script step the vehicle's fuel model follows it, so the HUD readout shows it.
 
 use super::*;

@@ -1,8 +1,8 @@
-# ISS-044 and ISS-054: collision response and roaming emergency services
+# OPTS-044 and OPTS-054: collision response and roaming emergency services
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue(s) | [ISS-044](../../planning/issues/tasks/ISS-044-collision-response-beyond-first-version.md), [ISS-054](../../planning/issues/tasks/ISS-054-roaming-emergency-services.md) |
+| Issue(s) | [OPTS-044](../../planning/issues/tasks/OPTS-044-collision-response-beyond-first-version.md), [OPTS-054](../../planning/issues/tasks/OPTS-054-roaming-emergency-services.md) |
 | Cards | [M-0171](../../src/roadmap/phase-18/M-0171.md), [M-0173](../../src/roadmap/phase-18/M-0173.md), [M-0049](../../src/roadmap/phase-4/M-0049.md), [M-0111](../../src/roadmap/phase-11/M-0111.md) |
 | Date | 2026-12-23 |
 | Base commit | `99709fa0` |
@@ -15,16 +15,16 @@ Tags: [K] code fact (file:line opened at this commit), 🌐 public literature, �
 
 | Question | Answer | Confidence | Evidence section |
 | :--- | :--- | :--- | :--- |
-| ISS-054: does `global.cfg` have a roaming or service key? | No. The parser accepts 20 keywords and none is roaming or service. Groups come from `ailists.cfg`, `unsched_vehgroups.txt` and `unsched_trafficdens.txt`. | high (for the parser; the corpus census is the 2026-10-04 count in the format page) | 2.1 |
-| ISS-054: how do groups spawn, and does density apply? | Every group listed in `unsched_vehgroups.txt` that `ailists.cfg` defines enters the pool. Density applies: group factor times curve, or the map's road curve, weighted by lane `[rule] trafficdensity`. | high (code read), spawn and drive not run | 2.2 |
-| ISS-054: how are `TrafficPriority` and `TrafficPriorityWarningNeeded` read or written? | Not read or written by any system. They are rows of the script input table with source `Traffic`, fed as a zero that the script may overwrite. | high | 2.3 |
-| ISS-054: is the siren item open, and in which card? | Open. It is unchecked in M-0049 Phase E. M-0111 has no such item. M-0173 says M-0111 holds it, which is wrong. | high | 2.4 |
-| ISS-054: what do public rules say for blue light and siren? | §35(1) StVO gives emergency services special rights. §38 requires other drivers to clear the way at once when blue light and siren are used. §11(2) requires a free lane at walking pace or standstill on roads with two or more lanes per direction. §38 and §35 texts were not retrieved from primary sources. | medium | 3 |
-| ISS-044: state of each "Not yet" entry | Chain push and AI reaction to the player are built (the page is stale). `coll_energy`, sound, protected meshes, pedestrians and `[crashmode_pole]` are not built. Trees stay ghosts. Per-wheel blocking is not built. | high | 4 |
-| ISS-044: how would a push spread along the chain? | `push_part` turns each unit about its hitch by at most its joint limit, then passes the rest to the unit ahead, down to the head, which is translated only. | high (code read), not tested | 4.8 |
+| OPTS-054: does `global.cfg` have a roaming or service key? | No. The parser accepts 20 keywords and none is roaming or service. Groups come from `ailists.cfg`, `unsched_vehgroups.txt` and `unsched_trafficdens.txt`. | high (for the parser; the corpus census is the 2026-10-04 count in the format page) | 2.1 |
+| OPTS-054: how do groups spawn, and does density apply? | Every group listed in `unsched_vehgroups.txt` that `ailists.cfg` defines enters the pool. Density applies: group factor times curve, or the map's road curve, weighted by lane `[rule] trafficdensity`. | high (code read), spawn and drive not run | 2.2 |
+| OPTS-054: how are `TrafficPriority` and `TrafficPriorityWarningNeeded` read or written? | Not read or written by any system. They are rows of the script input table with source `Traffic`, fed as a zero that the script may overwrite. | high | 2.3 |
+| OPTS-054: is the siren item open, and in which card? | Open. It is unchecked in M-0049 Phase E. M-0111 has no such item. M-0173 says M-0111 holds it, which is wrong. | high | 2.4 |
+| OPTS-054: what do public rules say for blue light and siren? | §35(1) StVO gives emergency services special rights. §38 requires other drivers to clear the way at once when blue light and siren are used. §11(2) requires a free lane at walking pace or standstill on roads with two or more lanes per direction. §38 and §35 texts were not retrieved from primary sources. | medium | 3 |
+| OPTS-044: state of each "Not yet" entry | Chain push and AI reaction to the player are built (the page is stale). `coll_energy`, sound, protected meshes, pedestrians and `[crashmode_pole]` are not built. Trees stay ghosts. Per-wheel blocking is not built. | high | 4 |
+| OPTS-044: how would a push spread along the chain? | `push_part` turns each unit about its hitch by at most its joint limit, then passes the rest to the unit ahead, down to the head, which is translated only. | high (code read), not tested | 4.8 |
 | Public literature: standing-passenger fall thresholds | Snippets give 0.9 m/s² (free-standing, one London study), 1.0 to 1.5 m/s² (comfort without handrail), 2.0 m/s² (handrail limit), and a sled result that 2.5 m/s² pulses were not recovered without stepping. Typical bus braking is 1.2 to 3.0 m/s². Sources are snippets. | low to medium | 5 |
 
-## 2. ISS-054: global.cfg, groups, density, priority
+## 2. OPTS-054: global.cfg, groups, density, priority
 
 ### 2.1 Does `global.cfg` carry a roaming or service key?
 
@@ -48,7 +48,7 @@ Answer to the issue's question: **global.cfg does not control roaming or service
 | `unsched_trafficdens.txt` | Per-group factor and day curve | [K] `groups.rs:89-100` |
 | tile `[rule] trafficdensity` | Density per lane for each group (flag = group index) | [K] `crates/opts-omsi-map/src/formats/map/tile/rules.rs:25`; [K] `crates/opts-traffic-lanes/src/graph/lane_rules.rs:12` |
 
-The 2026-10-26 change ([ai-traffic.md](../../src/architecture/ai-traffic.md), line 217) lists `Polizei`, `RTW` and `Feuerwehr` as groups that now drive. The corpus-level census in [ai-vehicle-config](../../src/meta/ai-vehicle-config-2026-10-14.md), line 135, is superseded, as ISS-054 says.
+The 2026-10-26 change ([ai-traffic.md](../../src/architecture/ai-traffic.md), line 217) lists `Polizei`, `RTW` and `Feuerwehr` as groups that now drive. The corpus-level census in [ai-vehicle-config](../../src/meta/ai-vehicle-config-2026-10-14.md), line 135, is superseded, as OPTS-054 says.
 
 ### 2.2 How groups spawn, and whether density applies
 
@@ -58,7 +58,7 @@ The 2026-10-26 change ([ai-traffic.md](../../src/architecture/ai-traffic.md), li
 - **Lane weight.** Lane metres inside the spawn disc are weighted by the group's density on each lane (`lanes.rs:19-47`, `group_lane_metres`, using `lane.rules.density.for_group`, line 46).
 - **Choice.** `density_plan` (`crates/opts-world-load/src/traffic/spawn/density.rs:27`) sets per-group deficits. `pick_slot` (`crates/opts-world-load/src/traffic/variants/slot.rs:8-15`) picks a group below target, weighted by its deficit, then a vehicle by its weight.
 
-So emergency groups use the same path as `NormalCars`. No per-group exclusion was found. This is code reading (❓ until run): spawning and driving on a map were not observed. The check in ISS-054 step 2 is still open.
+So emergency groups use the same path as `NormalCars`. No per-group exclusion was found. This is code reading (❓ until run): spawning and driving on a map were not observed. The check in OPTS-054 step 2 is still open.
 
 ### 2.3 How `TrafficPriority` and `TrafficPriorityWarningNeeded` are read and written
 
@@ -79,7 +79,7 @@ Answer: **neither variable is read or written by OPTS code. The siren logic is n
 
 Proposal (for the owner): keep the item in M-0049 Phase E, since it is the traffic planner that must set the flag. Name the flag's producer and its source group in M-0173. Reason: M-0049 is the milestone that already owns the AI emergency groups and the Phase E script work. This is a recommendation, not a decision.
 
-## 3. ISS-054: public rules for blue light and siren
+## 3. OPTS-054: public rules for blue light and siren
 
 Sources: German Wikipedia articles, fetched through `curl` (cached HTML under `target/research-scratch/iss044-054/`). The gesetze-im-internet.de host did not resolve in this session, so the StVO text itself was not read. Every rule below is marked by how it was read.
 
@@ -101,21 +101,21 @@ Proposed priority rule for AI traffic (proposal, not decided):
 4. **Junctions.** Other vehicles do not enter a conflict zone while an emergency vehicle is in it or approaching.
 5. **Measurement.** Count yields per emergency pass, and check that no AI vehicle is stopped on the siren path for more than a stated time (for example 15 s; ❓ proposed, no data).
 
-The rule is a design for the owner. It needs a test on one map (ISS-054 step 2) and a negative control.
+The rule is a design for the owner. It needs a test on one map (OPTS-054 step 2) and a negative control.
 
-## 4. ISS-044: the collisions page's "Not yet" list
+## 4. OPTS-044: the collisions page's "Not yet" list
 
 The page's "Not yet" list ([collisions.md](../../src/simulation/collisions.md), line 33 to 35) names "Everything above; pedestrians; `[crashmode_pole]`". "Everything above" is the seven steps of the strategy section. Each is checked below against the code at `99709fa0`.
 
 | # | Item | Built? | Code (file:line) | Proposal |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | AI traffic sees the player | Largely built | `publish_traffic_obstacles` (`crates/opts-world-load/src/collision/obstacles.rs:91`) builds one `Obstacle` per player box, head and followers, and calls `set_obstacles_with_parked` (line 131) → `TrafficWorld::set_obstacles` (`crates/opts-traffic/src/obstacles.rs:44`) → phantom agents (`add_phantoms`, line 84; `phantom`, line 143). Documented in [ai-traffic.md](../../src/architecture/ai-traffic.md), section "Vehicles outside the traffic (2026-10-19)". | Mark done in the collisions page. The part not built, "a hit stops the agent for a few seconds", has no code (❓ not found by search). Out of scope for ISS-044: the phantom model already covers braking and lane change. |
+| 1 | AI traffic sees the player | Largely built | `publish_traffic_obstacles` (`crates/opts-world-load/src/collision/obstacles.rs:91`) builds one `Obstacle` per player box, head and followers, and calls `set_obstacles_with_parked` (line 131) → `TrafficWorld::set_obstacles` (`crates/opts-traffic/src/obstacles.rs:44`) → phantom agents (`add_phantoms`, line 84; `phantom`, line 143). Documented in [ai-traffic.md](../../src/architecture/ai-traffic.md), section "Vehicles outside the traffic (2026-10-19)". | Mark done in the collisions page. The part not built, "a hit stops the agent for a few seconds", has no code (❓ not found by search). Out of scope for OPTS-044: the phantom model already covers braking and lane change. |
 | 2 | Contact events and `coll_energy` | Not built | `coll_energy` row, `crates/opts-sim/src/script/inputs/table/collision_mouse.rs:8-14` (source `Collision`, not live); host returns the field (`host.rs:44`); default `0.0` (`defaults.rs:40`); zero-fed (`tests.rs:41`). No `CollisionEvent` type in `crates`. `player_collisions` (`crates/opts-world-load/src/collision/player.rs:61`) emits no event. | In scope, as the first step: it is small and the prerequisite for items 3 and for any damage. The damage component is out of scope until a malfunction milestone exists. |
-| 3 | Sound | Not built | No collision sound or impact code in the audio crates (search of `crates` for impact, crash, collision with audio or sound names: no hit). | Out of scope for ISS-044. Put it in the audio milestone with item 2 as its input. |
-| 4 | Trailers pushed | Built, untested | `player.rs:135` calls `push_part(&mut controller.sim, hit, …)`; `hit` is the part that was hit (`contact.rs:19-20`, `:51`). `push_part` in `crates/opts-world-load/src/collision/player/chain.rs:12-45` spreads the rest to the unit ahead (line 42). No test calls `push_part` (search of `crates` for `push_part` and chain push: only the three source files). | In scope as a test only: the item is done in code and the page and ISS-044 are stale. See 4.8 for the test. The "pushed pose" prerequisite in the page is not needed, because `chain.rs` already moves the poses. |
+| 3 | Sound | Not built | No collision sound or impact code in the audio crates (search of `crates` for impact, crash, collision with audio or sound names: no hit). | Out of scope for OPTS-044. Put it in the audio milestone with item 2 as its input. |
+| 4 | Trailers pushed | Built, untested | `player.rs:135` calls `push_part(&mut controller.sim, hit, …)`; `hit` is the part that was hit (`contact.rs:19-20`, `:51`). `push_part` in `crates/opts-world-load/src/collision/player/chain.rs:12-45` spreads the rest to the unit ahead (line 42). No test calls `push_part` (search of `crates` for `push_part` and chain push: only the three source files). | In scope as a test only: the item is done in code and the page and OPTS-044 are stale. See 4.8 for the test. The "pushed pose" prerequisite in the page is not needed, because `chain.rs` already moves the poses. |
 | 5 | Protected collision meshes | Not built | `collision_bounds` returns `None` for unreadable or missing meshes (`crates/opts-world-load/src/collision/bounds.rs:19-20`); `register_object` skips them silently (`crates/opts-world-load/src/collision/register.rs:51-53`). No `[boundingbox]` fallback for objects (the only `[boundingbox]` in `collision` is the player's, `body.rs:9`). | In scope, with logging, if the owner wants fewer silent holes. Count first: how many protected objects are in the installed maps is not known here (❓). |
 | 6 | Trees | Ghosts, as the page's rule says | `register_object` returns early when there is no collision mesh (`register.rs:44`). | Out of scope. Keep the page's rule ("ghost unless the map marks it solid"). Settling it needs an OMSI check, see "Still open". |
-| 7 | Per-wheel kerb climbing and roll and pitch | Partly built | Pitch and roll of each unit come from four ground samples: `sample_consist_ground` (`crates/opts-game/src/in_game/omsi_world/ground_follow/sample.rs:13`, heights at line 35) → `apply_ground`. Blocking is still by footprint: `ground_step` samples 12 outline points against a 0.3 m step (`crates/opts-world-load/src/collision/player/contact.rs:62-92`). | Out of scope for ISS-044. It is suspension and ground work (M-0124 and M-0025 territory). Do not reopen it here. |
+| 7 | Per-wheel kerb climbing and roll and pitch | Partly built | Pitch and roll of each unit come from four ground samples: `sample_consist_ground` (`crates/opts-game/src/in_game/omsi_world/ground_follow/sample.rs:13`, heights at line 35) → `apply_ground`. Blocking is still by footprint: `ground_step` samples 12 outline points against a 0.3 m step (`crates/opts-world-load/src/collision/player/contact.rs:62-92`). | Out of scope for OPTS-044. It is suspension and ground work (M-0124 and M-0025 territory). Do not reopen it here. |
 | — | Pedestrians | Not built | No collision code refers to pedestrians (`crates/opts-world-load/src/collision/`); pedestrian spawning is in `crates/opts-world-load/src/pedestrians/`, scaled by `[trafficdensity_passenger]` (`pedestrians/systems/spawn.rs:106-113`). | Out of scope. A separate milestone: a walker model and a contact rule are needed. |
 | — | `[crashmode_pole]` | Parsed only | Parsed into `crashmode_pole: Option<(f32, f32)>` (`crates/opts-omsi-scenery/src/formats/scenery/sco/object/properties.rs:76-88`, `record.rs:74`); no runtime reader found in `opts-world-load`, `opts-sim` or `opts-game`. The format page says its parameters are "Open" (`docs/src/formats/text/sco.md`, Q-SCO-008, line 600). | Out of scope, with the reason "parameter semantics not known" (Q-SCO-008). |
 
@@ -142,7 +142,7 @@ What this means:
 - `SPREAD_MIN_M` (`crates/opts-world-load/src/collision/player.rs:28`, 1e-4 m) stops recursion for tiny pushes.
 - Known limit: the head does not yaw from a push on its trailers. A real hit on the side of a trailer would also turn the head. This is a modelling choice to decide, not a bug found by reading.
 
-Test to give the push its own test (ISS-044 work step 3):
+Test to give the push its own test (OPTS-044 work step 3):
 
 - Setup: a two-unit articulated chain, in the headless harness used by `crates/opts-bevy/tests/articulation/` (not run here).
 - Action: a push of 0.3 m sideways on unit 1 through `push_part`.
@@ -168,7 +168,7 @@ Conversion (inference, g = 9.81 m/s²): 0.15 g is 1.5 m/s² and 0.32 g is 3.1 m/
 Proposed trigger for "passengers want to leave" in [M-0171](../../src/roadmap/phase-18/M-0171.md) (proposal):
 
 - **Stand-up fall risk.** Standing passengers are at risk when the measured deceleration of the bus exceeds 2.0 m/s² (handrail limit, snippet), and they cannot keep balance above 2.5 m/s² (sled result, snippet). Use the physics value from `Source::Physics`, not the collision energy, which is zero-fed.
-- **Want to leave.** After a collision contact (item 2 of ISS-044, once built), or after a stop with deceleration above 2.0 m/s², passengers who are standing set a "disturbed" state for a fixed time. This is a proposal. The owner should choose the numbers. The thresholds above are from snippets and are not verified against OMSI.
+- **Want to leave.** After a collision contact (item 2 of OPTS-044, once built), or after a stop with deceleration above 2.0 m/s², passengers who are standing set a "disturbed" state for a fixed time. This is a proposal. The owner should choose the numbers. The thresholds above are from snippets and are not verified against OMSI.
 - **Measurement.** The OPTS physics already gives deceleration per step. Count the frames above each threshold in a headless run of a scripted stop, with and without passengers. Not run here.
 
 ## Still open
@@ -176,7 +176,7 @@ Proposed trigger for "passengers want to leave" in [M-0171](../../src/roadmap/ph
 | Question | Who or what can settle it | Exact next step |
 | :--- | :--- | :--- |
 | Does `global.cfg` control roaming or service vehicles in OMSI? | An OMSI test, or a full corpus re-count that includes all keys | Re-run the keyword census (`scripts/install_counts.py`-style) over the installed `global.cfg` files, and in OMSI open a map and remove or change each candidate key in a copy. Owner or a machine with OMSI. |
-| Do the emergency groups spawn and drive on one map? (ISS-054 step 2) | A run of the game on one map with `--traffic N`, and the F10 panel | Load a map with `Polizei`/`RTW` in `unsched_vehgroups.txt`; record which groups appear in traffic counts over 10 minutes. Needs the game lock and a GPU. |
+| Do the emergency groups spawn and drive on one map? (OPTS-054 step 2) | A run of the game on one map with `--traffic N`, and the F10 panel | Load a map with `Polizei`/`RTW` in `unsched_vehgroups.txt`; record which groups appear in traffic counts over 10 minutes. Needs the game lock and a GPU. |
 | Siren priority rule: which card holds it | Owner | Owner decides between M-0049 Phase E and M-0173; M-0173 text to be corrected. |
 | §38 StVO text and §35 text | gesetze-im-internet.de, once the session allows the host | Fetch §§ 35, 38 and 11 and replace the paraphrases in section 3. |
 | Standing-passenger thresholds | Full texts of Krašna et al. (2021), Karekla and Fang (2021), and the London study | Allow pmc.ncbi.nlm.nih.gov and frontiersin.org; read the threshold sections. |
@@ -189,7 +189,7 @@ Proposed trigger for "passengers want to leave" in [M-0171](../../src/roadmap/ph
 - [collisions.md](../../src/simulation/collisions.md), line 13: "the AI agent is kinematic and does not react yet" is stale. Phantom agents exist (`crates/opts-traffic/src/obstacles.rs:84`).
 - [collisions.md](../../src/simulation/collisions.md), line 28: "`player_collisions` currently pushes the head only" is stale. `push_part` spreads along the chain (`crates/opts-world-load/src/collision/player/chain.rs:12-45`). The test is missing.
 - [collisions.md](../../src/simulation/collisions.md), line 26 and the strategy items: item 1 is largely built; item 4 is built.
-- [ISS-044](../../planning/issues/tasks/ISS-044-collision-response-beyond-first-version.md), line 15: "pushes the head of a bus or trailer only" is stale for the same reason.
+- [OPTS-044](../../planning/issues/tasks/OPTS-044-collision-response-beyond-first-version.md), line 15: "pushes the head of a bus or trailer only" is stale for the same reason.
 - [ai-traffic.md](../../src/architecture/ai-traffic.md), line 235: "takes every group that `unsched_vehgroups.txt` gives a default density of 1 or more" contradicts `groups.rs:51-53`.
 - [ai-traffic.md](../../src/architecture/ai-traffic.md), line 56: "Emergency vehicles additionally read engine-provided `TrafficPriority`" is a format statement, not code. Not implemented.
 - [M-0173](../../src/roadmap/phase-18/M-0173.md), line 10: "M-0111 (traffic depth, the `TrafficPriority` item of M-0049)" is wrong: M-0111 has no such item.

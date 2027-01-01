@@ -103,7 +103,7 @@ pub struct CliArgs {
     #[arg(long, value_name = "ADDR", default_value = "127.0.0.1")]
     pub cli_bind: String,
 
-    /// Refused: the token is not read from the command line (ISS-004). Set `OPTS_CLI_TOKEN` or
+    /// Refused: the token is not read from the command line (OPTS-004). Set `OPTS_CLI_TOKEN` or
     /// pass `--cli-token-file`.
     #[arg(long = "cli-token", value_name = "TOKEN", hide = true)]
     pub cli_token_argv: Option<String>,

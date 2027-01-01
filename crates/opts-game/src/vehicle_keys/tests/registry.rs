@@ -80,7 +80,7 @@ fn a_bus_and_a_tram_have_their_own_layouts() {
     }
 }
 
-/// The owner's choice of 2026-12-31 (ISS-273, ISS-274): Shift for the doors 3 and 4, Ctrl+W for
+/// The owner's choice of 2026-12-31 (OPTS-273, OPTS-274): Shift for the doors 3 and 4, Ctrl+W for
 /// the wipers of both kinds of vehicle. W alone stays the throttle.
 #[test]
 fn rear_doors_use_shift_and_the_wipers_have_a_key() {

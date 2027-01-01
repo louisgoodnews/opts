@@ -80,7 +80,7 @@ pub fn search_field_system(
 
 /// Run condition of the pane's scroll systems: only the report modal stops them. The vehicle
 /// menu's gate (`MenuModalActive`) is up while the pause menu is open, and the Settings overlay
-/// opened from there must still scroll (ISS-146).
+/// opened from there must still scroll (OPTS-146).
 pub fn no_report_modal(modal: Option<Res<opts_bevy::reporting::ModalActive>>) -> bool {
     !modal.is_some_and(|m| m.0)
 }

@@ -1,5 +1,5 @@
 //! Admission of control connections: the cap on simultaneous connections, the refusal of the
-//! extra one (ISS-003) and the close of every open connection when the server stops (ISS-003;
+//! extra one (OPTS-003) and the close of every open connection when the server stops (OPTS-003;
 //! spec `docs/src/architecture/control-protocol.md` §1).
 
 use std::io::Write;

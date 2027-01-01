@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the spec check in sdk/kits/bench.py (ISS-208, step 1). No Blender needed.
+"""Unit tests for the spec check in sdk/kits/bench.py (OPTS-208, step 1). No Blender needed.
 Run: python3 scripts/test_bench_spec.py"""
 import copy
 import json

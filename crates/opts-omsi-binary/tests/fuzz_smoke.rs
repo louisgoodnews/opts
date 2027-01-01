@@ -1,4 +1,4 @@
-//! No-panic smoke tests for the `.x` and `.o3d` readers (ISS-005, ISS-006).
+//! No-panic smoke tests for the `.x` and `.o3d` readers (OPTS-005, OPTS-006).
 //!
 //! These mirror the libFuzzer targets in `fuzz/fuzz_targets/` without needing cargo-fuzz. For
 //! each entry point: every prefix of a small synthetic valid input, then 2000 random byte strings

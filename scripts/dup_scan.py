@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Duplication scan and unused-pub check over the workspace crates (ISS-035, measured, not enforced).
+"""Duplication scan and unused-pub check over the workspace crates (OPTS-035, measured, not enforced).
 
   dup_scan.py dup [--top N]    windows of 8 code lines (comments, blanks, `use` and attributes
                                removed) that occur at two or more places; runs of consecutive

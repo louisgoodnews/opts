@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.amf` add-on manifests: keyword-block and header reader (ISS-113)."
+description = "OMSI 2 `.amf` add-on manifests: keyword-block and header reader (OPTS-113)."
 repository.workspace = true
 
 [lints]

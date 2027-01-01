@@ -5,7 +5,7 @@
 | **Status** | Accepted |
 | **Date** | 2027-01-01 |
 | **Decided by** | Project lead |
-| **Ticket** | [ISS-337](../planning/issues/tasks/ISS-337-unit-tests-into-module-tests-folder.md) |
+| **Ticket** | [OPTS-337](../planning/issues/tasks/OPTS-337-unit-tests-into-module-tests-folder.md) |
 | **Supersedes in part** | [0059](0059-template-alignment-decisions.md) D3 (tests stay in the file they test) |
 
 ## Decision

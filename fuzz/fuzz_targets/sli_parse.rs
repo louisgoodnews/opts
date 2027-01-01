@@ -1,4 +1,4 @@
-//! libFuzzer target for the text `.sli` spline profile reader (ISS-005, ISS-006).
+//! libFuzzer target for the text `.sli` spline profile reader (OPTS-005, OPTS-006).
 //!
 //! Run with `cargo fuzz run sli_parse` from the `fuzz/` directory (needs cargo-fuzz).
 

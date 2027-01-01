@@ -1,7 +1,7 @@
 # Build queue
 
 The build queue records code changes and compiles them in batches. It implements CLAUDE.md sections 2 and 4
-(ISS-334, owner request 2027-01-01). The tool is [scripts/queue/queue.py](../../scripts/queue/queue.py); its
+(OPTS-334, owner request 2027-01-01). The tool is [scripts/queue/queue.py](../../scripts/queue/queue.py); its
 tests are [scripts/test_queue.py](../../scripts/test_queue.py).
 
 ## The rule
@@ -40,7 +40,7 @@ File name: `<UTC timestamp>-<short commit hash>.md`, for example `20270101T12000
 template is [docs/templates/queue-entry.md](../templates/queue-entry.md). Fields, one per line:
 
 - `commit`, `short`, `branch`, `recorded`, `subject`: the code commit and when it was recorded.
-- `tickets`: every `ISS-NNN` in the commit message, or `none`.
+- `tickets`: every `OPTS-NNN` in the commit message, or `none`.
 - `crates`: the crate folders under `crates/` the commit touched, or `none`.
 - `workspace`: `yes` when a Rust or manifest file outside every crate changed (the batch then runs the workspace).
 - `files`: every path of the commit, as a list.

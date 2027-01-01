@@ -1,4 +1,4 @@
-//! Steering response of the driven vehicle (ISS-057): the normalised wheel input passes a curve
+//! Steering response of the driven vehicle (OPTS-057): the normalised wheel input passes a curve
 //! before it becomes the central road wheel angle, and each steering decision is traced.
 
 use tracing::trace;
@@ -7,7 +7,7 @@ use tracing::trace;
 /// axles, the clamp of the central angle in [`super::axle::AxleConfig`].
 pub(super) const CENTRAL_LOCK_RAD: f32 = 0.82;
 
-/// Share of the cubic term in the steering curve (ISS-057). The curve is
+/// Share of the cubic term in the steering curve (OPTS-057). The curve is
 /// `f(x) = (1 - k) * x + k * x^3`: at full input it is exactly 1, so the full lock and the steady
 /// turn at lock are unchanged; near centre its slope is `1 - k`, so a small input steers less.
 pub(super) const STEER_CUBIC_SHARE: f32 = 0.5;

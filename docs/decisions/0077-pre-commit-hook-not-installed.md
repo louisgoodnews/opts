@@ -5,7 +5,7 @@
 | **Status** | accepted |
 | **Date** | 2026-12-27 |
 | **Decided by** | owner, relayed by the coordinator on 2026-12-27; recorded by the decision agent |
-| **Scope** | ISS-245; CLAUDE.md section 4; CONTRIBUTING.md (hook passage) |
+| **Scope** | OPTS-245; CLAUDE.md section 4; CONTRIBUTING.md (hook passage) |
 
 ## Context
 
@@ -30,7 +30,7 @@ The local gate (`scripts/local_ci.py`, decision 0074) is the merge check. It alr
 - No commit in this clone runs the hook. The merge gate is the check.
 - `scripts/install-hooks.sh`, `scripts/pre-commit` and `scripts/check_hook_evidence.py` stay in the repository. Nothing calls them as a rule.
 - CLAUDE.md section 2 still says merges that fast-forward skip the commit hook. That sentence is outside this change; the owner did not ask to change it.
-- ISS-233 on the board cites "decision 0075" for its CLAUDE.md rewrite. 0075 is the allocator record, so ISS-233 must cite its own number.
+- OPTS-233 on the board cites "decision 0075" for its CLAUDE.md rewrite. 0075 is the allocator record, so OPTS-233 must cite its own number.
 
 ## Alternatives considered
 

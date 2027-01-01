@@ -112,7 +112,7 @@ impl Plugin for ControlPlugin {
                     );
             }
             Err(e) => {
-                // `--cli-port` asks for a server: a failed start ends the run (spec §1, ISS-002 outcome).
+                // `--cli-port` asks for a server: a failed start ends the run (spec §1, OPTS-002 outcome).
                 tracing::error!(target: "opts_bevy::control", "opts: the control server could not start: {e}");
                 std::process::exit(2);
             }

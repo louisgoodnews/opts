@@ -13,7 +13,7 @@ pub enum TileParseError {
     Parse(String),
 }
 
-/// The outcome of one parse job: an opaque parsed base tile (ISS-243 option b, M-0177).
+/// The outcome of one parse job: an opaque parsed base tile (OPTS-243 option b, M-0177).
 pub type TileParseResult = Result<PrefetchedMapTile, TileParseError>;
 
 /// Parses the bytes of a tile file (UTF-16, UTF-8 and CP1252 are handled by the tile parser) into

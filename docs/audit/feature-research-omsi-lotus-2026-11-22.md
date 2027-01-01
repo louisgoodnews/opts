@@ -9,7 +9,7 @@
 
 This report compares OPTS with two bus and tram simulators. OMSI 2 is the reference for parity, because OPTS reads OMSI 2 content and runs its vehicle scripts. LOTUS Simulator is a second reference, used to find features that a player of a modern bus simulator might expect and that OMSI 2 does not show. The two inventories hold 97 feature entries in total. Each entry was mapped to one of five outcomes: done, open with an existing GAP or ISS id, open with no id (a new RG item), out of scope, or unresolved because the sources conflict or are silent.
 
-The main result is that the existing register already describes most of the open gaps. Of the 97 entries, 31 map to an open gap that GAP-01 to GAP-20 or ISS-001 to ISS-041 already records. 27 are done according to the evidence. 23 fall under the new RG items, and 11 are out of scope for a clean-room project or are paid add-on content. Five are unresolved. Twelve RG items are proposed, one of them major and the rest minor. Three of those twelve come from the 2026-11-18 matrix rather than from the two inventories.
+The main result is that the existing register already describes most of the open gaps. Of the 97 entries, 31 map to an open gap that GAP-01 to GAP-20 or OPTS-001 to OPTS-041 already records. 27 are done according to the evidence. 23 fall under the new RG items, and 11 are out of scope for a clean-room project or are paid add-on content. Five are unresolved. Twelve RG items are proposed, one of them major and the rest minor. Three of those twelve come from the 2026-11-18 matrix rather than from the two inventories.
 
 The five largest gaps for OPTS, in order:
 
@@ -67,14 +67,14 @@ The matrix has one row per feature area. Each cell names the feature IDs from th
 
 | Area | OMSI 2 | LOTUS | OPTS today | Gap class | Register id |
 |---|---|---|---|---|---|
-| Driving model and physics | D1 (community, praised), D3 (verified, script engine) | 1 (V) | Done with a caveat. Vehicle physics in `opts-sim`; script VM tested (matrix A). Driving feel still has open issues | Done | ISS-040, ISS-041 |
-| Articulated buses and trailers | D2 (verified) | 4 (V, content) | Partial. The trailer-front seam is unverified across angles, pitch and roll | Parity gap | GAP-02, ISS-011, ISS-037 |
+| Driving model and physics | D1 (community, praised), D3 (verified, script engine) | 1 (V) | Done with a caveat. Vehicle physics in `opts-sim`; script VM tested (matrix A). Driving feel still has open issues | Done | OPTS-040, OPTS-041 |
+| Articulated buses and trailers | D2 (verified) | 4 (V, content) | Partial. The trailer-front seam is unverified across angles, pitch and roll | Parity gap | GAP-02, OPTS-011, OPTS-037 |
 | Vehicle lineup and custom vehicles | V1, V2, V3 (verified) | 4, 5, 7, 8 (V, content) | Done for installed OMSI content. Plays the vehicles in the installed OMSI folder. LOTUS vehicles are not used (ADR-0002) | Done; LOTUS content out of scope | none |
 | Trams, trains and trolleybuses | none in OMSI inventory | 3 (V), 6 (U, Rails module contents unknown), 9 (V, train assembly) | Partial. Per-part tram consist and formation editor done (M-0098, M-0106). AI trams and trains done (M-0112). Rail lever and direction not built (GAP-09). Trolleybus and pantograph not started (GAP-10) | Parity gap | GAP-09, GAP-10 |
 | Vehicle component swaps | none | 11 (V: displays, on-board computers, ticket printers) | Not started. Vehicle profile overrides are proposed in Phase 14 (M-0135) | Differentiator | RG-11 |
-| Doors | P1 (community, per-door bindings) | 14 (U) | Partial. Door state is read from script variables; arming logic is in scripts and its tests are parse-only | Parity gap | ISS-013 |
+| Doors | P1 (community, per-door bindings) | 14 (U) | Partial. Door state is read from script variables; arming logic is in scripts and its tests are parse-only | Parity gap | OPTS-013 |
 | Stop requests and extra doors | C3 (community, third-door switch on the stop brake) | none | Not started for stop requests. Rear and stop-brake door logic runs through scripts, unverified | Parity gap | GAP-08 |
-| Boarding rule | P2 (community, timetable and route indicator) | 13 (U, passenger simulation half-finished) | Partial. Free drive now boards anyone whose destination the stop serves (`destination.rs:94-95`, tests in d834b520). In-game check open under M-0152 | Parity gap, partly closed | GAP-01, ISS-036, GAP-14 |
+| Boarding rule | P2 (community, timetable and route indicator) | 13 (U, passenger simulation half-finished) | Partial. Free drive now boards anyone whose destination the stop serves (`destination.rs:94-95`, tests in d834b520). In-game check open under M-0152 | Parity gap, partly closed | GAP-01, OPTS-036, GAP-14 |
 | Boarding voices and announcements | P4 (community, boarding announcement) | none | Not started. Passenger voices are not played (passengers doc section 4) | Parity gap | GAP-16 |
 | Passenger state and save recovery | P5, S1 (community) | none | Done. Session save and restore (M-0069) | Done | none |
 | Passenger views and cameras | P3, C4 (verified) | none | Done with a caveat. Vehicle view modes and the door camera (M-0109) | Done | none |
@@ -91,15 +91,15 @@ The matrix has one row per feature area. Each cell names the feature IDs from th
 | Map and terrain editor | M1, M2, M3 (verified), M5 (community, SDK manual unread) | 25, 26 (V, free terrain forming not implemented) | Not started for authoring. Editor mode is specified with phases E1 to E6 open (M-0051). Runtime terrain carving exists | Parity gap (deferred) | GAP-20, M-0051 |
 | Map loading and streaming | M4 (verified) | none | Done. Tile streaming (M-0089, M-0114 in progress) | Done | none |
 | Content tools, workshop and sharing | MM2 (verified, DLL hook, out of scope), MM3 (community), MM4 (unverified) | 27, 28, 44 (V) | Partial for tooling: script generator and visual script editor specified (M-0055, M-0056). No workshop. Community distribution planned in Phase 6 | Parity gap; sharing is differentiator | GAP-20, RG-10 |
-| Weather and seasons | W1 (verified) | 32, 33 (U, contested) | Done with a caveat for OMSI presets (weather doc). Snow and wetness partial (M-0121). Real weather is research only (M-0116), not an OMSI feature | Parity gap (partial) | GAP-15, ISS-016 |
-| Day, night and lighting | W2, W3 (verified) | 31, 34, 35 (V) | Done with a caveat. Sun and moon, calendar, night maps (M-0045). Lighting doc contradicts code | Done | ISS-017, ISS-018 |
+| Weather and seasons | W1 (verified) | 32, 33 (U, contested) | Done with a caveat for OMSI presets (weather doc). Snow and wetness partial (M-0121). Real weather is research only (M-0116), not an OMSI feature | Parity gap (partial) | GAP-15, OPTS-016 |
+| Day, night and lighting | W2, W3 (verified) | 31, 34, 35 (V) | Done with a caveat. Sun and moon, calendar, night maps (M-0045). Lighting doc contradicts code | Done | OPTS-017, OPTS-018 |
 | IBIS and cab displays | C1 (verified), C2 (community) | none | Done (M-0099, M-0093). Destination display partial (M-0100) | Done | none |
 | Failures, malfunctions and repair | F1 (verified), F2 (community, can be turned off) | 40 (U, damage and maintenance) | Not started. No failure injection, repair or maintenance option | Parity gap | GAP-03 |
 | Wash and tank at a depot | none in inventory (matrix H) | 40 (U) | Not started for wash. Tanking partial (F12 only) | Parity gap | GAP-19 |
-| Accidents and collision response | F3 (community) | 2 (V, collision physics not implemented) | Partial. First version covers static objects, AI vehicles and ground steps. Trailers pushed by the head only | Parity gap | RG-03 (see ISS-011) |
+| Accidents and collision response | F3 (community) | 2 (V, collision physics not implemented) | Partial. First version covers static objects, AI vehicles and ground steps. Trailers pushed by the head only | Parity gap | RG-03 (see OPTS-011) |
 | Electric and fuel | none in inventory | none | Partial. Fuel model in progress (M-0123). Electric state of charge not found | Parity gap | RG-01 |
 | Driver aids (ABS, ASR) | none in inventory | none | Not modelled. `brakes.rs:8` states there is no ABS. The scripts were not checked | Parity gap (provisional) | RG-02 |
-| Keyboard reference and key list | K1 (community) | 39 (V, keyboard and controller settings) | Partial. Help table omits live bindings; rebinding first slice done (M-0142) | Parity gap | ISS-015, GAP-18 |
+| Keyboard reference and key list | K1 (community) | 39 (V, keyboard and controller settings) | Partial. Help table omits live bindings; rebinding first slice done (M-0142) | Parity gap | OPTS-015, GAP-18 |
 | Gamepad, wheel and axis settings | K3 (community) | 39 (V) | Partial. Keyboard rebinding done. Gamepad and wheel open (M-0142, phase 7) | Parity gap | RG-08 |
 | Hardware desk interface | none | 37 (V, plugin interface for hardware) | Not started. The control protocol (ADR-0006) is a loopback JSON-RPC interface for tooling, not a device plugin API | Differentiator | RG-08 |
 | TrackIR head tracking | K2 (verified) | none | Not started. No code or docs hits | Parity gap (owner decision) | RG-04 |
@@ -120,7 +120,7 @@ The register lists each gap that neither a GAP nor an ISS entry covers. IDs are 
 
 **RG-02. ABS and ASR driver aids.** The brake model states outright that it has no ABS (`crates/opts-sim/src/vehicle/brakes.rs:8`). The wheel-slip code exists, but the grep for ABS or ASR logic found nothing. The vehicle-functions catalogue (`docs/src/simulation/vehicle-functions.md`) lists ABS and ASR as functions of the vehicle. Whether the OMSI vehicle scripts supply these aids is the open question. If they do, OPTS may already run them and the gap is documentation only. If they do not, the gap is a player-visible handling difference on slippery roads, and the severity rises to major. The scripts were not read in this pass. Severity: minor (provisional). Suggested milestone: new, proposed; or M-0097 (physics contract) if the contract takes it.
 
-**RG-03. Collision response beyond the first version.** OMSI 2 lists accident handling as community guidance (F3), and LOTUS states that its collision physics are not yet implemented. OPTS has a first version (`docs/src/simulation/collisions.md`) that covers static objects, AI vehicles and ground steps, and it pushes trailers from the head only. The trailer seam test (ISS-011) is a separate question about the joint, not about collision response. What remains open is the response to people, to the player's trailers, and to vehicles beyond the first version. Severity: minor. Suggested milestone: new, proposed.
+**RG-03. Collision response beyond the first version.** OMSI 2 lists accident handling as community guidance (F3), and LOTUS states that its collision physics are not yet implemented. OPTS has a first version (`docs/src/simulation/collisions.md`) that covers static objects, AI vehicles and ground steps, and it pushes trailers from the head only. The trailer seam test (OPTS-011) is a separate question about the joint, not about collision response. What remains open is the response to people, to the player's trailers, and to vehicles beyond the first version. Severity: minor. Suggested milestone: new, proposed.
 
 **RG-04. TrackIR head tracking.** OMSI 2 lists TrackIR 5 support as verified. OPTS has no code or docs for head tracking, and the 2026-11-18 matrix placed it under "out of scope?" without an owner decision. The gap is only a player gap for owners of the hardware. Severity: minor. Suggested milestone: none. An owner decision is needed first.
 
@@ -161,18 +161,18 @@ The following table shows which register entries the research confirms, and whic
 | GAP-14 (stop sequence) | LOTUS 13 | Passenger simulation |
 | GAP-15 (snow and wetness) | OMSI W1; LOTUS 33 | Seasons and snow |
 | GAP-16 (voices) | OMSI P4 | Boarding announcement |
-| GAP-18 (help keys) | OMSI K1 | Same finding as ISS-015 |
+| GAP-18 (help keys) | OMSI K1 | Same finding as OPTS-015 |
 | GAP-19 (wash and tank) | LOTUS 40 (partly) | Wash not started |
 | GAP-20 (editors) | OMSI TT3, M1, M2, M3; LOTUS 21, 25, 26, 27, 28 | Covers the editor family; M-0051 holds the phases |
-| ISS-011 (trailer seam test) | OMSI D2 | Live test covers one trailer and two steer values |
-| ISS-013 (door arming) | OMSI P1; LOTUS 14 | Parse-only door tests |
-| ISS-015 (help table) | OMSI K1 | Same as GAP-18 |
-| ISS-016 (snow order) | OMSI W1 | Snow flag read only at texture load |
-| ISS-036 (free drive) | OMSI P2 | Decided and on master; in-game check open |
-| ISS-037 (trailer seam) | OMSI D2 | Yaw fixed; pitch and roll open |
-| ISS-040, ISS-041 (driving feel) | OMSI D1 (praised physics) | The praise and the open feel issues describe the same model |
+| OPTS-011 (trailer seam test) | OMSI D2 | Live test covers one trailer and two steer values |
+| OPTS-013 (door arming) | OMSI P1; LOTUS 14 | Parse-only door tests |
+| OPTS-015 (help table) | OMSI K1 | Same as GAP-18 |
+| OPTS-016 (snow order) | OMSI W1 | Snow flag read only at texture load |
+| OPTS-036 (free drive) | OMSI P2 | Decided and on master; in-game check open |
+| OPTS-037 (trailer seam) | OMSI D2 | Yaw fixed; pitch and roll open |
+| OPTS-040, OPTS-041 (driving feel) | OMSI D1 (praised physics) | The praise and the open feel issues describe the same model |
 
-GAP-04 (tunnels), GAP-05 (battery), GAP-11 (signal priority) and GAP-17 (cabin climate) have no feature in either inventory. ISS-012, ISS-014, ISS-018 and ISS-020 are also outside the inventories, and so are the safety, process and architecture items.
+GAP-04 (tunnels), GAP-05 (battery), GAP-11 (signal priority) and GAP-17 (cabin climate) have no feature in either inventory. OPTS-012, OPTS-014, OPTS-018 and OPTS-020 are also outside the inventories, and so are the safety, process and architecture items.
 
 ### 5.2 Stale or conflicting entries
 
@@ -185,7 +185,7 @@ GAP-04 (tunnels), GAP-05 (battery), GAP-11 (signal priority) and GAP-17 (cabin c
 
 ### 5.3 Items found outside the two inventories
 
-The matrix covers several areas that neither inventory lists: electric state of charge (RG-01), ABS and ASR (RG-02), indicators and hazard lights (ISS-020), the heater (GAP-17), the status display (N/E in the matrix), wash and tank (GAP-19), and the bulb failures that depend on the engine-raised triggers (E7). These are not counted in the feature totals. The status display in particular needs a decision: the matrix found no code for it, and the OMSI manual section that describes it was not checked here.
+The matrix covers several areas that neither inventory lists: electric state of charge (RG-01), ABS and ASR (RG-02), indicators and hazard lights (OPTS-020), the heater (GAP-17), the status display (N/E in the matrix), wash and tank (GAP-19), and the bulb failures that depend on the engine-raised triggers (E7). These are not counted in the feature totals. The status display in particular needs a decision: the matrix found no code for it, and the OMSI manual section that describes it was not checked here.
 
 ## 6. Clean-room and legal notes
 

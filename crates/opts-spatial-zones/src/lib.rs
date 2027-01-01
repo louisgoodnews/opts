@@ -12,7 +12,7 @@
 //!   emits the messages.
 //!
 //! The detector is the spline ceiling rule in [`ceiling`]. The game's tile loader feeds it the placed
-//! splines of each resident tile (ISS-012). The thresholds are the constants in [`ceiling`].
+//! splines of each resident tile (OPTS-012). The thresholds are the constants in [`ceiling`].
 
 use opts_bevy_core::bevy::prelude::*;
 
@@ -23,7 +23,7 @@ pub mod query;
 pub mod registry;
 pub mod sampler;
 
-/// The Bevy-free tracker and sample gate, re-exported from `opts-spatial-zones-core` (ISS-092).
+/// The Bevy-free tracker and sample gate, re-exported from `opts-spatial-zones-core` (OPTS-092).
 pub use opts_spatial_zones_core::tracker;
 
 pub use model::{SpatialZone, ZoneEntered, ZoneId, ZoneKind, ZoneLeft};

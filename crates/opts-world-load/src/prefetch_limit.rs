@@ -1,4 +1,4 @@
-//! How many tile files are parsed ahead of their build (M-0024, ISS-070, ISS-160).
+//! How many tile files are parsed ahead of their build (M-0024, OPTS-070, OPTS-160).
 //!
 //! One value sets both the in-flight limit of the parse coordinator and the window of queued
 //! tiles that are requested (see `tile::streaming::prefetch_tiles`). The value follows the logical

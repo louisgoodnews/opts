@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Rail-bound vehicles of OPTS: trains on the track network, bogie poses, longitudinal dynamics (split out of opts-sim, ISS-093)."
+description = "Rail-bound vehicles of OPTS: trains on the track network, bogie poses, longitudinal dynamics (split out of opts-sim, OPTS-093)."
 repository.workspace = true
 
 [lints]

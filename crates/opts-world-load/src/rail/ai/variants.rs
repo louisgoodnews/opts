@@ -26,7 +26,7 @@ pub fn load_rail_variants(
     };
     let lists = opts_core::formats::map::AiLists::parse(&bytes);
     register_group_vehicles(&mut pool, &lists);
-    // The track elements each group runs on, from its scheduled trips (ISS-153).
+    // The track elements each group runs on, from its scheduled trips (OPTS-153).
     let tracks = job
         .timetables()
         .map(|tt| group_tracks(&tt))
@@ -112,7 +112,7 @@ fn candidates(lists: &opts_core::formats::map::AiLists) -> Vec<(bool, &str, &str
     out
 }
 
-/// Marks the map's own fleet (`own`, as before ISS-153). Decision 0061 (owner, narrowed): only
+/// Marks the map's own fleet (`own`, as before OPTS-153). Decision 0061 (owner, narrowed): only
 /// Wuppertal2 gets the new rule, where a group with scheduled track data also counts as the map's
 /// fleet. Every other map keeps the parent's marks, so its spawned set does not change. The gate is
 /// the map folder name, an explicit scope rather than a data rule; a data rule that selects

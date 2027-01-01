@@ -4,7 +4,7 @@ Branch `agent/research-runtime`. Read-only research: no source file was changed,
 
 ## 0. What is already covered (do not repeat)
 
-- Backlog and decisions: ISS-157 to ISS-189 and ISS-236 to ISS-243 on the board; `docs/planning/PRIORITY-LIST.md`.
+- Backlog and decisions: OPTS-157 to OPTS-189 and OPTS-236 to OPTS-243 on the board; `docs/planning/PRIORITY-LIST.md`.
 - Paradigm audit: `docs/dev/audits/perf-paradigms-2026-12-11.md` (N1 ledger, N2 snapshot traffic, N3 script tape, N4 derived store, N5 index sidecar, N6 spawn batches, N7 mirror reprojection, N8 arc-length tables, N9 collision grids; crates C1 to C6).
 - Backlog state and spikes: `docs/dev/research/perf-backlog-state-2026-12-31.md`, `gate-optimisation-2026-12-27.md`, `iss157-161-170-spawn-cost-2026-12-23.md`.
 - Occlusion: GPU occlusion culling is an open question (Q-LC-05) in `docs/src/architecture/lod-culling.md`. The proposals below are different: offline, portal/cell visibility.
@@ -17,7 +17,7 @@ Kind: **M** = measurement, **D** = decision, **C** = code change. Layer per CLAU
 
 ### R1. Route-aware tile priority (time to arrival, not distance)
 
-- **Cost targeted:** stalls while driving, when a tile is needed but its parse is not ready. Builds on ISS-160 (coordinator) and ISS-157 (budget).
+- **Cost targeted:** stalls while driving, when a tile is needed but its parse is not ready. Builds on OPTS-160 (coordinator) and OPTS-157 (budget).
 - **Measure:** count frames where a tile is requested and not ready, from the stream trace on a fixed 60 s drive of the Spandau route, five repetitions, idle machine.
 - **Effect:** fewer stalls on a predictable route. Uncertainty high: free driving has no route, so gain applies only to route-following play (for example the scripted drive).
 - **Risk and layer:** priority order must stay deterministic (`opts-stream-budget/src/order.rs`). L3 (`opts-bevy` map stream, `opts-world-load` jobs).
@@ -26,7 +26,7 @@ Kind: **M** = measurement, **D** = decision, **C** = code change. Layer per CLAU
 ### R2. Offline portal / cell visibility for tiles
 
 - **Cost targeted:** entities and draw submissions in dense streets (Spandau: 34,474 entities, `lod-culling.md`). Different from GPU occlusion (Q-LC-05).
-- **Method:** offline, for each road cell of a map, precompute the set of tiles that can be seen from it, conservatively. Store as a derived product in the content-addressed store (N4, ISS-164/168), keyed by the tile content hash and the generator version.
+- **Method:** offline, for each road cell of a map, precompute the set of tiles that can be seen from it, conservatively. Store as a derived product in the content-addressed store (N4, OPTS-164/168), keyed by the tile content hash and the generator version.
 - **Measure:** entities submitted and frame CPU with the set applied vs not, on one fixed pose sequence per map. A feasibility bench on one map first.
 - **Effect:** estimate 20 to 50 % fewer submitted entities in streets; no gain on open country (the set is full there). Uncertain.
 - **Risk:** conservative correctness (a wrong set pops geometry in), store size, open terrain. L2 algorithm (new crate or module, needs ADR), L3 application.
@@ -34,7 +34,7 @@ Kind: **M** = measurement, **D** = decision, **C** = code change. Layer per CLAU
 
 ### R3. Far-field traffic tiers with exact lane-queue handoff
 
-- **Cost targeted:** traffic step at 5k to 10k agents (ISS-156, N2 already cover the scans and the snapshot; this is the per-agent work for agents the player cannot see).
+- **Cost targeted:** traffic step at 5k to 10k agents (OPTS-156, N2 already cover the scans and the snapshot; this is the per-agent work for agents the player cannot see).
 - **Method:** agents beyond a radius from the player are integrated every k-th step in a coarse mode; on approach they hand back to full mode with their exact lane position and queue order. Handoff is exact, not statistical.
 - **Measure:** share of agents beyond 500 m in a recorded session; step time at 1k, 5k, 10k with tiers on and off (traffic bench).
 - **Effect:** estimate 2 to 4x on the traffic step if most agents are far. Uncertain; the handoff can cause visible jumps at approach.
@@ -52,8 +52,8 @@ Kind: **M** = measurement, **D** = decision, **C** = code change. Layer per CLAU
 
 ### R5. Replay-driven frame benchmark
 
-- **Cost targeted:** measurement noise. Not a speed-up; it makes R1 to R4 and ISS-157/158 measurable.
-- **Method:** record the inputs of a scripted drive (`crates/opts-scripted-drive`) against fixed tick numbers, with the seeded RNG from ISS-188 (determinism baseline). Replay headless and compare frame-time p50/p99 between repetitions and against a live drive.
+- **Cost targeted:** measurement noise. Not a speed-up; it makes R1 to R4 and OPTS-157/158 measurable.
+- **Method:** record the inputs of a scripted drive (`crates/opts-scripted-drive`) against fixed tick numbers, with the seeded RNG from OPTS-188 (determinism baseline). Replay headless and compare frame-time p50/p99 between repetitions and against a live drive.
 - **Measure:** spread of p50 and p99 over five replays of the same tape, on an idle machine, vs five live drives. Accept if the replay spread is smaller.
 - **Risk:** the tape format depends on ADR 0071 (replay format, proposed). Headless runs skip some frame-rate-dependent effects, so the comparison must say so.
 - **Layer:** L3 tooling (`opts-benchmark`, `opts-scripted-drive`).
@@ -92,13 +92,13 @@ Everything else in this report is a standard technique or an adaptation. Not sea
 
 ## 3. Epics
 
-- ISS-314: route-aware tile priority (R1)
-- ISS-315: offline tile visibility (R2)
-- ISS-316: far-field traffic tiers (R3)
-- ISS-317: DDS mip loading by screen size (R4)
-- ISS-318: replay-driven frame benchmark (R5)
+- OPTS-314: route-aware tile priority (R1)
+- OPTS-315: offline tile visibility (R2)
+- OPTS-316: far-field traffic tiers (R3)
+- OPTS-317: DDS mip loading by screen size (R4)
+- OPTS-318: replay-driven frame benchmark (R5)
 
-R5 is the measurement base for the others, so ISS-314 to ISS-317 are blocked by ISS-318. R6 and R7 have no epic; they are backlog candidates.
+R5 is the measurement base for the others, so OPTS-314 to OPTS-317 are blocked by OPTS-318. R6 and R7 have no epic; they are backlog candidates.
 
 ## 4. Open questions for the owner
 
@@ -106,4 +106,4 @@ R5 is the measurement base for the others, so ISS-314 to ISS-317 are blocked by 
 2. Is a replay tape format accepted for benchmarking (R5, ADR 0071)?
 3. Which map cell size should R2 use, and may the derived visibility sets take disk space in the store (R2)?
 
-These are recorded here only. No new ticket was opened, because the next free number (ISS-314) is used by the epics.
+These are recorded here only. No new ticket was opened, because the next free number (OPTS-314) is used by the epics.

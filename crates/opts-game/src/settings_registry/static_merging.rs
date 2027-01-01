@@ -1,4 +1,4 @@
-//! The static merging setting (`graphics.static_merging`, ISS-183): bakes the static scenery of a
+//! The static merging setting (`graphics.static_merging`, OPTS-183): bakes the static scenery of a
 //! tile into few meshes. Off by default; it applies at the next map load.
 
 use super::descriptor::{Apply, Category, SettingDescriptor, SettingKind};

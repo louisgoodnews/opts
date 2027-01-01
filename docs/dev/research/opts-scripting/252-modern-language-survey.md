@@ -1,6 +1,6 @@
-# ISS-252: What modern languages offer Anima
+# OPTS-252: What modern languages offer Anima
 
-**Date:** 2026-12-31. **For:** [ADR-0061](../../../src/adr/0061-anima-language.md), [ISS-252](../../../planning/issues/epics/ISS-252-epic-vbl-as-a-complete-language.md).
+**Date:** 2026-12-31. **For:** [ADR-0061](../../../src/adr/0061-anima-language.md), [OPTS-252](../../../planning/issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md).
 
 The question of the project lead: a struct-like object, a general default behaviour attached to it, instances that are specific, immutability by default, implicit getters and setters. How do modern languages handle this, and what should Anima take over?
 

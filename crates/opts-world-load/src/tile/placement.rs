@@ -15,14 +15,14 @@ use crate::{WorldLoadJob, WorldStats};
 const ON_SURFACE_LIFT_M: f32 = 0.01;
 
 /// Whether a `.sco` is a level-crossing barrier or one of its arms (`Hs64_Schranke_R.sco`,
-/// `Schranke`, `Barriere`); the orientation of these is logged (ISS-059, ISS-060).
+/// `Schranke`, `Barriere`); the orientation of these is logged (OPTS-059, OPTS-060).
 fn is_barrier(sco_file: &str) -> bool {
     let lower = sco_file.to_ascii_lowercase();
     lower.contains("schranke") || lower.contains("barriere")
 }
 
 /// Objects whose `[object]` heading the map data gets wrong, keyed by map folder and ID code, with
-/// the turn to add in OMSI degrees (clockwise). Falkensee Bahnhof (ISS-060): the two arms of the
+/// the turn to add in OMSI degrees (clockwise). Falkensee Bahnhof (OPTS-060): the two arms of the
 /// level crossing `bue_schranke1_Main.sco` are placed at headings 107 and 287, across the
 /// pedestrian way; the owner's decision is a turn of about 90 degrees.
 const HEADING_OVERRIDES: &[(&str, u64, f32)] = &[
@@ -31,7 +31,7 @@ const HEADING_OVERRIDES: &[(&str, u64, f32)] = &[
 ];
 
 /// The heading an object is drawn with: its `[object]` heading, turned by the override of its map
-/// and ID code where the map data places it wrongly (ISS-060). OMSI degrees, clockwise.
+/// and ID code where the map data places it wrongly (OPTS-060). OMSI degrees, clockwise.
 pub(super) fn heading_with_override(map: &str, id_code: u64, heading_deg: f32) -> f32 {
     HEADING_OVERRIDES
         .iter()
@@ -98,7 +98,7 @@ pub(super) fn object_transform(
         .unwrap_or_default();
     let heading_deg = heading_with_override(map, obj.id_code, obj.heading_deg);
     if is_barrier(&obj.sco_file) {
-        // The angle the barrier is turned by, and where it comes from (ISS-060).
+        // The angle the barrier is turned by, and where it comes from (OPTS-060).
         let source = match placement {
             Placement::OnParent(_) => "parent transform",
             _ if heading_deg != obj.heading_deg => "map [object] heading with a map override",

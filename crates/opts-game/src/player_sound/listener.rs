@@ -27,7 +27,7 @@ pub fn listener_in_cabin(
 /// Whether the listener is inside the vehicle made of `units` (its head and the units behind it).
 /// The cockpit and passenger views are inside and the external view is outside; the walking and
 /// the free view are inside when the listener is in the body box of any unit. A trailer's
-/// interior is therefore inside the vehicle (ISS-304); a solo bus has one unit and keeps its rule.
+/// interior is therefore inside the vehicle (OPTS-304); a solo bus has one unit and keeps its rule.
 #[must_use]
 pub fn listener_in_consist(
     mode: Option<opts_bevy::CameraMode>,

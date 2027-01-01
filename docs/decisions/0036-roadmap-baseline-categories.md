@@ -20,7 +20,7 @@ After step 2 (decision 0032), 946 checked roadmap lines have no resolvable commi
 - Id-less lines (803): per milestone page, one completion hash from the file's own id where a commit names it (703 lines in 108 files). This is a file-level proxy, labelled as such in the line. Phases 0, 1 and 13 files without a commit are reviewed by hand. Chosen.
 
 ## Consequences
-Per-line evidence is weaker for sub-items and id-less lines; the label says so. The baseline shrinks to zero only when every category above is closed; then ISS-129 closes.
+Per-line evidence is weaker for sub-items and id-less lines; the label says so. The baseline shrinks to zero only when every category above is closed; then OPTS-129 closes.
 
 ## Notes
 - Step 1 (2026-12-02, branch agent/roadmap-036): own-id and multi-id sub-items backfilled (M-0063 `7a864214`, M-0102 `4f9ed6a7`, M-0120 `55e3803c`, M-0023/M-0037 `3405f4fe`). Baseline 946 -> 940 unhashed lines.
@@ -45,5 +45,5 @@ Per-line evidence is weaker for sub-items and id-less lines; the label says so. 
 - Step 6, phase 15 (2026-12-02): id-less milestone lines of this phase cite a file-level hash (the milestone's completion commit, else the freeze or the crate-separation commit where none names the milestone; counts: phase 15 {'named': 37}). Baseline 117 -> 80.
 - Step 6, phase 999 (2026-12-02): id-less milestone lines of this phase cite a file-level hash (the milestone's completion commit, else the freeze or the crate-separation commit where none names the milestone; counts: phase 999 {'named': 17}). Baseline 80 -> 63.
 - Step 6, phase 0 and 1 index lines (2026-12-02): the 12 index items of phases 0 and 1 (ROADMAP and the book copy, phase-0 and phase-1 READMEs) have no commit by subject (keyword search of the log), so they are notes. The Milestone file, Format specification and Move OMSI rows stay checklist lines (roadmap_audit R01). Baseline 63 -> 27 (remaining: M-0032, M-0070, M-0081, M-0128 milestone rows, no completion commit; index Tutorials row, phase 3; both out of the phase 0/1 review).
-- Step 7 (2026-12-02): decision 0038 implemented on `agent/roadmap-038` (the 27 remaining lines; baseline 27 -> 0). Commit: see ISS-129.
+- Step 7 (2026-12-02): decision 0038 implemented on `agent/roadmap-038` (the 27 remaining lines; baseline 27 -> 0). Commit: see OPTS-129.
 

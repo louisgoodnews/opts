@@ -2,7 +2,7 @@
 # desc: glTF fixtures: counts, bounds and the Khronos validator (needs Node.js, gltf-validator)
 # group: fast
 # mirrors: local only
-"""Runs `scripts/asset_check.py` (ISS-209). Counts and bounds need Python only and always run;
+"""Runs `scripts/asset_check.py` (OPTS-209). Counts and bounds need Python only and always run;
 when the validator cannot run, the module skips and names the reason, and `--strict` fails."""
 import subprocess
 import sys

@@ -1,4 +1,4 @@
-//! Which track a rail AI vehicle may use (ISS-153): the track elements that the scheduled trips
+//! Which track a rail AI vehicle may use (OPTS-153): the track elements that the scheduled trips
 //! of its vehicle group run on. A group without scheduled track data keeps no restriction.
 
 use std::collections::{HashMap, HashSet};

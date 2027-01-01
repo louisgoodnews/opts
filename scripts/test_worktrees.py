@@ -18,9 +18,9 @@ sys.path.insert(0, str(ROOT / "scripts" / "agents"))
 import worktrees  # noqa: E402
 
 TEMPLATE = "# Agent forum\n\n<!-- Entries start below this line. -->\n"
-DEPLOY = ("\n## 2026-12-02T14:00:00+01:00 | COORD | main | DEPLOY ISS-001\n\n"
+DEPLOY = ("\n## 2026-12-02T14:00:00+01:00 | COORD | main | DEPLOY OPTS-001\n\n"
           "agent: AGT-001\nworktree: links\nbranch: agent/links\n")
-DONE = "\n## 2026-12-02T15:00:00+01:00 | AGT-001 | links | DONE ISS-001\n\nMerged.\n"
+DONE = "\n## 2026-12-02T15:00:00+01:00 | AGT-001 | links | DONE OPTS-001\n\nMerged.\n"
 REMOVED = "\n## 2026-12-02T15:10:00+01:00 | AGT-001 | links | REMOVED\n\nRemoved.\n"
 CREATED = "2026-12-02T14:05:00+01:00"  # between DEPLOY and DONE
 

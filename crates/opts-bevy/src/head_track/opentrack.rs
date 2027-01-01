@@ -1,4 +1,4 @@
-//! opentrack UDP head-pose receiver (ISS-045, M-0166, decision 0079).
+//! opentrack UDP head-pose receiver (OPTS-045, M-0166, decision 0079).
 //!
 //! Uses `std::net::UdpSocket` (non-blocking, zero new dependencies). Decodes the standard 48-byte
 //! opentrack datagram of six little-endian `f64` values: `[x, y, z, yaw, pitch, roll]` where

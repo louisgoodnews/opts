@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-02 |
 | **Decided by** | agent `agent/first-run-errors`, on the run log of 2026-12-02 and the install |
-| **Scope** | `opts-bevy` texture loading (`model/texture_load.rs`); `opts-omsi-vehicles` `[matl_change]`; the mesh registry row MI-0016; ISS-130 |
+| **Scope** | `opts-bevy` texture loading (`model/texture_load.rs`); `opts-omsi-vehicles` `[matl_change]`; the mesh registry row MI-0016; OPTS-130 |
 
 ## Context
 The run logged `texture not found` for `SD80_02_texchange.bmp`, `zielband2.bmp`, `zielband1.bmp`, `linienband1.bmp`, `linienband2.bmp` and `linienband3.bmp` at tile (2399, 11283), each after "searched 3 folders".
@@ -18,9 +18,9 @@ The run logged `texture not found` for `SD80_02_texchange.bmp`, `zielband2.bmp`,
 - **Which vehicle.** The player drives a Golf 2 with no `.bus` file in this run, so the textures belong to an AI vehicle on the route. That vehicle was not traced; the mapping above is from the model config.
 
 ## Classification
-- `SD80_02_texchange.bmp`, `linienband1..3`, `zielband1`: an **OPTS gap** (the install provides the swap through texchange masters; OPTS does not implement them). Tracked as ISS-130.
+- `SD80_02_texchange.bmp`, `linienband1..3`, `zielband1`: an **OPTS gap** (the install provides the swap through texchange masters; OPTS does not implement them). Tracked as OPTS-130.
 - `zielband2.bmp`: **missing install content** for this model; the error is correct.
 
 ## Decision
-1. The error stays as it is for now: the message is accurate for the lookup as implemented, and it does not affect the load. The masters need a fixed rule (which entry a variable value selects, and the default) that the docs do not record, so implementing them now would guess the semantics. Recorded as ISS-130.
+1. The error stays as it is for now: the message is accurate for the lookup as implemented, and it does not affect the load. The masters need a fixed rule (which entry a variable value selects, and the default) that the docs do not record, so implementing them now would guess the semantics. Recorded as OPTS-130.
 2. MI-0016's classification ("texture not in the install") is wrong for the texchange-master names and should be corrected by the owner of that registry; this decision does not edit it.

@@ -67,9 +67,9 @@ pub const ACTIONS: &[ActionDef] = &[
     road("drive", "parking_brake", "Period"),
     // Fills the fuel or battery of the vehicle (M-0123); F12 is not used by any other action.
     def("drive", "refuel", "F12"),
-    // Holds the current speed from 20 km/h in Drive (ISS-194, decision 0086); K is free.
+    // Holds the current speed from 20 km/h in Drive (OPTS-194, decision 0086); K is free.
     road("drive", "tempomat", "K"),
-    // Toggles the hint-only lane-keeping assistant (ISS-195, decision 0087); I is free.
+    // Toggles the hint-only lane-keeping assistant (OPTS-195, decision 0087); I is free.
     road("drive", "lane_assist", "I"),
     // The controls of rail vehicles: no pedals and no parking brake. W and S choose the
     // direction of travel, Q and Y (the key at the Z position of a QWERTY keyboard) move the
@@ -124,7 +124,7 @@ pub const ACTIONS: &[ActionDef] = &[
     def("camera", "camera_passenger", "4"),
     def("camera", "camera_free", "5"),
     def("camera", "camera_reset", "Shift+Space"),
-    // The driver views of the cockpit and passenger views (ISS-307): the wheel zooms the cockpit.
+    // The driver views of the cockpit and passenger views (OPTS-307): the wheel zooms the cockpit.
     def("camera", "camera_view_prev", "PageUp"),
     def("camera", "camera_view_next", "PageDown"),
     // The viewpoint editor of the driver's view. Ctrl+M: plain M is the bus's engine start.

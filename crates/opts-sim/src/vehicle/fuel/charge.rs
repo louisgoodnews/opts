@@ -1,4 +1,4 @@
-//! The electric charge of a battery vehicle whose scripts own it (ISS-042, M-0123).
+//! The electric charge of a battery vehicle whose scripts own it (OPTS-042, M-0123).
 //!
 //! The electric bus scripts keep the state of charge in the float variable
 //! [`ELECTRIC_CHARGE_VAR`] (in the units of the scalar constant [`ELECTRIC_CAPACITY_CONST`]) and

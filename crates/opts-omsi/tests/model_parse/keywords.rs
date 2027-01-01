@@ -72,7 +72,7 @@ fn blank_transmap_value_does_not_swallow_the_next_text() {
 }
 
 /// A `[smoke]` block with fewer than the six position and direction values is a warning on the
-/// model; it does not reject the model (the GN92 trailer's short emitter, ISS-038).
+/// model; it does not reject the model (the GN92 trailer's short emitter, OPTS-038).
 #[test]
 fn a_short_smoke_block_is_a_warning_and_the_model_still_parses() {
     let text = "[mesh]\nGN92\\x.o3d\n\n[smoke]\n-1.16\n-3.5\n0.46\n-1\n";

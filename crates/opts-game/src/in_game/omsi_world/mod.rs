@@ -4,7 +4,7 @@
 //! geometry. Assets that cannot be loaded are logged at `ERROR` and skipped.
 //!
 //! The world-load closure (the `WorldLoadJob` and the code it reaches) is in the crate
-//! `opts-world-load` (ISS-064). This module keeps the consumers (`ground_follow`, `overlay`,
+//! `opts-world-load` (OPTS-064). This module keeps the consumers (`ground_follow`, `overlay`,
 //! `overlay_info`, `spatial_zone_overlay`) and re-exports the moved items under their old paths.
 
 mod ground_follow;

@@ -1,13 +1,13 @@
-# ISS-100: the texture fallback chain OMSI and OPTS use
+# OPTS-100: the texture fallback chain OMSI and OPTS use
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-100 |
+| **Issue** | OPTS-100 |
 | **Date** | 2026-11-29 |
 | **Install** | `OMSI 2` install, read-only: names, extensions and counts only; no file content read or copied (ADR-0002) |
 | **Scripts** | `/home/louisgoodnews/nvme2n1/Dokumente/opts-scratch/work/iss100/chain.py` (replay of the code order), `chain_objonly.py` (sensitivity run); reference list from `…/work/iss101/refs.pkl` |
 | **Decision** | Option (c): the evidence is insufficient to say which chain OMSI runs. The spec keeps the T204 rule as the only recorded OMSI rule and labels OPTS's wider chain as an OPTS choice. |
-| **Status** | Q-R03 stays open. The runtime test in ISS-100 step 1 has not been run. |
+| **Status** | Q-R03 stays open. The runtime test in OPTS-100 step 1 has not been run. |
 
 ## 1. The code path
 
@@ -29,7 +29,7 @@ Other readers, which use different lists:
 | `crates/opts-catalogue/src/extract/refs.rs` (`texture_candidates`) | 25–41 | Same five extensions, but the folder is the outer loop (`texture/`, object folder, `Texture/`) and the extension the inner one. It has no name search. |
 | `crates/opts-world-load/src/road_surf_load.rs` (`beside_names`) | 15–19 | Same set in a different order (`dds, bmp, tga, jpg, png`), for the `.surf` companion only. |
 | Scenery `[matl]` folders | `crates/opts-world-load/src/tile/finish.rs:92` | `tex_dirs` = the object's `texture/` and the map's `texture/`. The pack's `texture/` is not searched. |
-| `[matl_bumpmap]` | `crates/opts-omsi-vehicles/src/formats/vehicles/model/parse/material.rs:62-69` | Parsed into `BumpMap` and never loaded, so the texture chain does not run for bump maps (ISS-101 section 1). |
+| `[matl_bumpmap]` | `crates/opts-omsi-vehicles/src/formats/vehicles/model/parse/material.rs:62-69` | Parsed into `BumpMap` and never loaded, so the texture chain does not run for bump maps (OPTS-101 section 1). |
 
 ## 2. Counts: which candidate resolves each reference
 
@@ -62,7 +62,7 @@ Sensitivity: with only the object's `texture/` folder (the pack `texture/` remov
 | Name search | 5,829 |
 | Unresolved | 100 |
 
-The bump-map total in this replay (10,553) is not the 9,574 that ISS-101 reported, and the resolved count (4,612 by listed rules) is not its 3,507. I did not reconcile the two. This is an open discrepancy in the ISS-101 figures, not a finding about the chain.
+The bump-map total in this replay (10,553) is not the 9,574 that OPTS-101 reported, and the resolved count (4,612 by listed rules) is not its 3,507. I did not reconcile the two. This is an open discrepancy in the OPTS-101 figures, not a finding about the chain.
 
 **Spec `textures.md` line 52 (the 888).** That paragraph is a sample count, tagged `[S]` in line 44 (1,500 scenery meshes, 4,864 names). The full-corpus replay gives 1,029 `.dds` substitutions across the scenery `[matl]` names. The two figures are different samples, not two readings of one rule.
 
@@ -93,7 +93,7 @@ The evidence does not settle the chain.
 - Option (b) (change the code to match OMSI) needs a confirmed OMSI rule. None is confirmed here, so this is not yet a change to make. It would also be a code change, which this review does not make.
 - Option (c) (the evidence is insufficient) is the decision. The spec keeps T204 as the recorded OMSI rule and names it as not re-tested. It labels OPTS's chain as a superset that is an OPTS choice.
 
-What a runtime test would show (ISS-100 step 1, not run here): a fixture folder with a `.tga` (and a separate `.jpg`) request and a same-stem `.dds` in the object's `texture/` folder, plus a control `.bmp` with the same arrangement. If OMSI draws the `.dds` for the `.tga` and `.jpg` requests, the spec's rule is wrong and OPTS's chain matches OMSI for those. If it logs "Did not find" for them, the spec's rule holds and the OPTS chain is wider than OMSI's. The control shows whether the test can detect a silent fallback at all. The fixture must be OPTS's own files (ADR-0002).
+What a runtime test would show (OPTS-100 step 1, not run here): a fixture folder with a `.tga` (and a separate `.jpg`) request and a same-stem `.dds` in the object's `texture/` folder, plus a control `.bmp` with the same arrangement. If OMSI draws the `.dds` for the `.tga` and `.jpg` requests, the spec's rule is wrong and OPTS's chain matches OMSI for those. If it logs "Did not find" for them, the spec's rule holds and the OPTS chain is wider than OMSI's. The control shows whether the test can detect a silent fallback at all. The fixture must be OPTS's own files (ADR-0002).
 
 ## 5. What the spec now says
 
@@ -105,5 +105,5 @@ What a runtime test would show (ISS-100 step 1, not run here): a fixture folder 
 
 - Q-R03 (report 04) stays open. The remaining case is: does OMSI try `.tga`, `.png` or `.jpg` alternates before logging a miss? The runtime test in section 4 answers it.
 - The 42 `.bmp` misses with a same-stem `.dds` elsewhere in the install need the folder of each request. Only a runtime test or a per-request log with a folder would settle them.
-- The ISS-101 bump-map totals (9,574 references, 3,507 resolved) do not match this replay (10,553, 4,612 listed-rule resolutions). Reconcile before quoting either.
-- The bump-map chain is not exercised by OPTS at all. Any fallback decision for bump maps waits on Q-R02 in ISS-101.
+- The OPTS-101 bump-map totals (9,574 references, 3,507 resolved) do not match this replay (10,553, 4,612 listed-rule resolutions). Reconcile before quoting either.
+- The bump-map chain is not exercised by OPTS at all. Any fallback decision for bump maps waits on Q-R02 in OPTS-101.

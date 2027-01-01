@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "The foliage rule of scenery trees: which texture is a leaf texture, and which tree is modelled as a mesh (split out of opts-world-load, ISS-093)."
+description = "The foliage rule of scenery trees: which texture is a leaf texture, and which tree is modelled as a mesh (split out of opts-world-load, OPTS-093)."
 repository.workspace = true
 
 [lints]

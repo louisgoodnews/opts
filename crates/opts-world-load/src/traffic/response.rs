@@ -3,7 +3,7 @@
 //!
 //! The responders are ordinary AI vehicles of the map's service groups (`Polizei`, `RTW`,
 //! `Feuerwehr`); the density rules spawn them like any other group. An incident is queued with
-//! [`IncidentQueue::report`] (the collision response of ISS-044 reports them).
+//! [`IncidentQueue::report`] (the collision response of OPTS-044 reports them).
 //! [`dispatch_responders`] gives the nearest free vehicle of the right service a route to the
 //! incident and a stop there,
 //! which the engine drives as it drives a scheduled bus to a stop. The stop has the station

@@ -2,7 +2,7 @@
 //!
 //! The template groups are `app`, `debug`, `log`, `config` and `version`. `version`,
 //! `completions`, `config`, `log` and `debug` exist as local groups; the control-protocol methods
-//! stay one group that is sent to the server (decision D1 of ISS-152; named `control`, with the
+//! stay one group that is sent to the server (decision D1 of OPTS-152; named `control`, with the
 //! `app` group's commands still to be decided). A word that names a local group is handled here
 //! before any connection is made.
 
@@ -18,9 +18,9 @@ pub enum CommandGroup {
     Version,
     /// `opts-cli completions <shell>`: a shell completion script generated from the commands.
     Completions,
-    /// `opts-cli config show`: the settings this client connects with (ISS-192).
+    /// `opts-cli config show`: the settings this client connects with (OPTS-192).
     Config,
-    /// `opts-cli log tail <file>`: the last lines of a log file, read locally (ISS-192).
+    /// `opts-cli log tail <file>`: the last lines of a log file, read locally (OPTS-192).
     Log,
     /// `opts-cli debug <crashes|dump|check>`: local crash reports, snapshots and health checks.
     Debug,

@@ -1,4 +1,4 @@
-//! Tempomat (cruise control) state machine and throttle controller (ISS-194, decision 0086).
+//! Tempomat (cruise control) state machine and throttle controller (OPTS-194, decision 0086).
 //!
 //! Pure simulation logic, decoupled from Bevy:
 //! - Engages at 20 km/h or above in [`GearPosition::Drive`].

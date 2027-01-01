@@ -1,4 +1,4 @@
-//! The hover of the full-size map (ISS-128 stage 4): the scheduled bus under the cursor shows its
+//! The hover of the full-size map (OPTS-128 stage 4): the scheduled bus under the cursor shows its
 //! line, destination and course in a label beside the cursor. Only scheduled buses are picked;
 //! the mini map has no hover.
 

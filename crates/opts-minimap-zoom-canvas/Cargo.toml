@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Pure mini map helpers: the speed-based zoom filter and the RGBA8 pixel canvas, split out of opts-game (ISS-062)."
+description = "Pure mini map helpers: the speed-based zoom filter and the RGBA8 pixel canvas, split out of opts-game (OPTS-062)."
 repository.workspace = true
 
 [lints]

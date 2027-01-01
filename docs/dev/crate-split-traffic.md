@@ -1,8 +1,8 @@
 # Crate split: opts-traffic to opts-car-following
 
-> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](../planning/issues/gaps/ISS-034-total-line-budget.md)).
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([OPTS-034](../planning/issues/gaps/OPTS-034-total-line-budget.md)).
 
-Status: done 2026-11-23 on `agent/split-traffic` (from master `192780bc`; built, clippy and tests green). Budget context: ISS-034
+Status: done 2026-11-23 on `agent/split-traffic` (from master `192780bc`; built, clippy and tests green). Budget context: OPTS-034
 (`docs/dev/crate-budget.txt`). The budget is not raised.
 
 ## Why

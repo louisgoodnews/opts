@@ -1,9 +1,9 @@
 # Crate split: opts-game to opts-steam
 
-> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](../planning/issues/gaps/ISS-034-total-line-budget.md)).
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([OPTS-034](../planning/issues/gaps/OPTS-034-total-line-budget.md)).
 
 Branch `agent/split-steam`, on `agent/split-theme`. Purpose: make room in the `opts-game` total
-line budget (`docs/dev/crate-budget.txt`, ISS-034) for the tunnel branch `agent/tunnel-3`, which
+line budget (`docs/dev/crate-budget.txt`, OPTS-034) for the tunnel branch `agent/tunnel-3`, which
 adds +84 code lines to `opts-game`. The budget is not raised.
 
 ## What moves

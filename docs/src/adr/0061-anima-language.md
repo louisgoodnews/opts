@@ -514,7 +514,7 @@ Each step becomes its own milestone.
 - **One language for authors.** `opts-script-lang` becomes the internal form. Authors learn and see only the outward language.
 - **Every new feature extends the language.** Item 12 of the Definition of Done.
 - **Mutability.** The struct is immutable, the `impl` may be `mut`, the instance decides last (section 5).
-- **The specification decides.** A written specification defines the language, and the Python compiler of the vehicle building project and the Rust compiler both follow it. The research for it is [ISS-253](../../planning/issues/tasks/ISS-253-research-one-definition-of-the-language.md).
+- **The specification decides.** A written specification defines the language, and the Python compiler of the vehicle building project and the Rust compiler both follow it. The research for it is [OPTS-253](../../planning/issues/tasks/OPTS-253-research-one-definition-of-the-language.md).
 
 ## ❓ Still open
 

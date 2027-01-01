@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests of the build queue (ISS-334, scripts/queue/queue.py): entries from a commit, the open count and
+"""Tests of the build queue (OPTS-334, scripts/queue/queue.py): entries from a commit, the open count and
 the threshold, the batch plan, and the assignment of compiler errors to entries.
 Fixture repositories live in a scratch folder under the home directory, never in the system temp dir.
 Run: python3 scripts/test_queue.py"""
@@ -81,20 +81,20 @@ class Entries(Repo):
     def test_a_code_commit_gets_an_entry_with_its_fields(self):
         self.commit({"README.md": "start\n"}, "docs: start")
         sha = self.commit({"crates/opts-a/src/lib.rs": "pub fn a() {}\n", "scripts/tool.py": "print(1)\n"},
-                          "feat(a): add a (ISS-334) (M-0000)")
+                          "feat(a): add a (OPTS-334) (M-0000)")
         path = Q.add(self.root, "HEAD", now=NOW)
         self.assertEqual(path.name, f"20270101T120000Z-{sha[:8]}.md")
         entry = Q.parse_entry(path.read_text(encoding="utf-8"))
         self.assertEqual(entry["commit"], sha)
         self.assertEqual(entry["branch"], "master")
-        self.assertEqual(entry["tickets"], ["ISS-334"])
+        self.assertEqual(entry["tickets"], ["OPTS-334"])
         self.assertEqual(entry["crates"], ["opts-a"])
         self.assertEqual(entry["files"], ["crates/opts-a/src/lib.rs", "scripts/tool.py"])
         self.assertEqual(entry["workspace"], "no")
 
     def test_a_markdown_only_commit_gets_no_entry(self):
         self.commit({"README.md": "start\n"}, "docs: start")
-        self.commit({"docs/notes.md": "text\n"}, "docs: notes (ISS-334)")
+        self.commit({"docs/notes.md": "text\n"}, "docs: notes (OPTS-334)")
         self.assertIsNone(Q.add(self.root, "HEAD", now=NOW))
         self.assertEqual(Q.load_entries(self.root), {})
 
@@ -153,7 +153,7 @@ class Plan(Repo):
         }, "chore: manifests")
 
     def test_plan_names_the_changed_crate_and_its_dependents_and_runs_no_cargo(self):
-        self.commit({"crates/opts-a/src/lib.rs": "pub fn a() {}\n"}, "feat(a): a (ISS-334) (M-0000)")
+        self.commit({"crates/opts-a/src/lib.rs": "pub fn a() {}\n"}, "feat(a): a (OPTS-334) (M-0000)")
         Q.add(self.root, "HEAD", now=NOW)
         code, out = self.main("batch")
         self.assertEqual(code, 0)
@@ -178,11 +178,11 @@ class Plan(Repo):
 
 class Explain(Repo):
     ENTRIES = {
-        "e1.md": {"short": "aaaaaaaa", "branch": "agent/x", "tickets": ["ISS-1"],
+        "e1.md": {"short": "aaaaaaaa", "branch": "agent/x", "tickets": ["OPTS-1"],
                   "crates": ["opts-a"], "files": ["crates/opts-a/src/lib.rs"]},
         "e2.md": {"short": "bbbbbbbb", "branch": "agent/y", "tickets": [],
                   "crates": ["opts-a"], "files": ["crates/opts-a/src/other.rs"]},
-        "e3.md": {"short": "cccccccc", "branch": "agent/z", "tickets": ["ISS-3"],
+        "e3.md": {"short": "cccccccc", "branch": "agent/z", "tickets": ["OPTS-3"],
                   "crates": ["opts-b"], "files": ["crates/opts-b/src/lib.rs"]},
     }
 
@@ -211,7 +211,7 @@ class Explain(Repo):
                      f"- crates: {', '.join(entry['crates'])}", "- files:", *[f"  - {f}" for f in entry["files"]]]
             (folder / f"20270101T000000Z-{name}").write_text("\n".join(lines) + "\n", encoding="utf-8")
         text = Q.explain(self.root, CARGO_OUTPUT)
-        self.assertIn("entry 20270101T000000Z-e1.md (commit aaaaaaaa, agent/x, tickets ISS-1)", text)
+        self.assertIn("entry 20270101T000000Z-e1.md (commit aaaaaaaa, agent/x, tickets OPTS-1)", text)
         self.assertIn("errors that belong to no entry: 2", text)
 
 

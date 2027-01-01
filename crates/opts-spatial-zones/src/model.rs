@@ -1,5 +1,5 @@
 //! The zone model: what a zone is, where it lies and the messages that announce its changes.
-//! The ids, kinds and the plain zone box are in `opts-spatial-zones-core` (ISS-092); the zone
+//! The ids, kinds and the plain zone box are in `opts-spatial-zones-core` (OPTS-092); the zone
 //! component here is the Bevy wrapper around the same data.
 
 use opts_bevy_core::bevy::math::Vec2;
@@ -9,7 +9,7 @@ pub use opts_spatial_zones_core::model::{ZoneBox, ZoneId, ZoneKind};
 
 /// A zone in the world: an axis-aligned box in the ground plane, built at tile load and dropped at
 /// unload. The plane is the one the sampler reads: `x` is east and `y` is the Bevy `z` axis, which
-/// is `-north` (ISS-012 corrected this comment; it said `y` north).
+/// is `-north` (OPTS-012 corrected this comment; it said `y` north).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SpatialZone {
     pub id: ZoneId,

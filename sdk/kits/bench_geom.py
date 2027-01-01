@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Geometry of one static bench for the bench kit (ISS-208, step 2). Plain Python, no Blender.
+"""Geometry of one static bench for the bench kit (OPTS-208, step 2). Plain Python, no Blender.
 
 Units are metres. The spec is Y-up; the origin is at ground contact at the centre of the
 footprint (strategy 206, section 4.3). The bench is two legs and `slats` boards, all axis-aligned

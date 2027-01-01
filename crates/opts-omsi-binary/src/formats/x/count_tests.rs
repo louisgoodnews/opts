@@ -1,4 +1,4 @@
-//! Tests that file-supplied list counts are checked against the tokens left (ISS-005).
+//! Tests that file-supplied list counts are checked against the tokens left (OPTS-005).
 
 use super::*;
 

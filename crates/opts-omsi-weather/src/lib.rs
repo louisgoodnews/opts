@@ -7,7 +7,7 @@
 //! `docs/src/architecture/weather.md`. The encoding differs per file (CP1252, UTF-8, UTF-16LE), so
 //! every file goes through [`decode_bytes`].
 //!
-//! Split out of `opts-omsi-text` (ISS-087, stage 2). `opts-omsi-text` re-exports this crate as
+//! Split out of `opts-omsi-text` (OPTS-087, stage 2). `opts-omsi-text` re-exports this crate as
 //! `formats::weather`, so the old paths keep working. The parsers work on in-memory text; the
 //! folder reader (`folder`) is the one place that reads files (no engine, no OMSI binaries,
 //! ADR-0002).

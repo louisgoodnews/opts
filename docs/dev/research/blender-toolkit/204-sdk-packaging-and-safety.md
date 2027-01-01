@@ -1,6 +1,6 @@
 # R-204: SDK packaging, agent context, safety and licensing
 
-Story: [ISS-204](../../../planning/issues/tasks/ISS-204-sdk-packaging-agent-context-and-safety.md) · Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Epic [ISS-200](../../../planning/issues/epics/ISS-200-blender-agent-toolkit-epic.md)
+Story: [OPTS-204](../../../planning/issues/tasks/OPTS-204-sdk-packaging-agent-context-and-safety.md) · Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Epic [OPTS-200](../../../planning/issues/epics/OPTS-200-blender-agent-toolkit-epic.md)
 
 ## Summary
 
@@ -22,7 +22,7 @@ Sizes are estimates unless marked "measured". Token figures use about 4 characte
 | O3D chunk reference | `docs/src/formats/binary/o3d.md` (measured 66 KB) and `o3d-chunks.md` (measured 3.7 KB) | about 70 KB | Yes, retrieved on demand |
 | Texture rules | `docs/src/formats/textures.md` (measured 18 KB) | about 18 KB | Yes, on demand |
 | Blender API cheat sheet for OPTS (own words) | new | 15–25 KB | Yes, on demand |
-| Validator error catalogue | from ISS-203 | about 10 KB | Yes, on demand |
+| Validator error catalogue | from OPTS-203 | about 10 KB | Yes, on demand |
 | Example scripts (3–5 short ones, own code) | new | 5–20 KB | Yes, on demand |
 | Full format docs (`docs/src/formats/`, measured 0.99 MB) | repo | about 250k tokens | No: too large; index only |
 | Blender binary, `bpy` wheel | Blender Foundation / PyPI | 200–380 MB per platform (PyPI release about 1.2 GB) | No: user installs; OPTS pins a version |
@@ -59,7 +59,7 @@ Scripts go in as files, not as inline strings, so the run log names what ran.
 | Subprocess (`os.system`, `subprocess`) | Sandbox has no shell and a minimal PATH; seccomp or `no_new_privs` on Linux; process limit | A script can still run Blender's own binaries inside the sandbox |
 | Auto-run of embedded Python in `.blend` files | Start Blender with factory settings and `--python-use-system-env` off; never open a user `.blend` through the tool | Low if the flag is honoured in the pinned version (verify) |
 | Resource exhaustion (CPU, memory, disk) | Wall-clock timeout, memory limit (cgroup or job object), output size cap | Denial of the local machine, bounded by limits |
-| Malicious or buggy script output corrupts content | Validator runs before any file leaves the job folder; the agent cannot promote an unvalidated file | Validator gaps (ISS-203) |
+| Malicious or buggy script output corrupts content | Validator runs before any file leaves the job folder; the agent cannot promote an unvalidated file | Validator gaps (OPTS-203) |
 | Prompt injection from docs or assets | Docs are data; tools never execute doc content | Model may still be misled into bad scripts; review by validator and human |
 | Licence contamination | Only OPTS-written scripts and docs; no add-on code; checks in section Licensing | Community legal opinion on add-on derivative works is unsettled |
 
@@ -117,7 +117,7 @@ Position for the report: an OPTS SDK may bundle its own docs and its own scripts
 
 ## Sources
 
-- Repo: `LICENSE-MIT`, `LICENSE-APACHE`; `docs/src/adr/0002-clean-room-policy.md`; `docs/src/formats/binary/o3d.md` (66 KB), `docs/src/formats/binary/o3d-chunks.md` (3.7 KB), `docs/src/formats/textures.md` (18 KB, line 207 on CC BY-SA); `docs/src/formats/` (0.99 MB total, measured); `CONTRIBUTING.md` line 157 (GPL add-ons not copied); `docs/dev/issues/ISS-200` to `ISS-204`; `docs/src/roadmap/phase-21/M-0201.md`.
+- Repo: `LICENSE-MIT`, `LICENSE-APACHE`; `docs/src/adr/0002-clean-room-policy.md`; `docs/src/formats/binary/o3d.md` (66 KB), `docs/src/formats/binary/o3d-chunks.md` (3.7 KB), `docs/src/formats/textures.md` (18 KB, line 207 on CC BY-SA); `docs/src/formats/` (0.99 MB total, measured); `CONTRIBUTING.md` line 157 (GPL add-ons not copied); `docs/dev/issues/OPTS-200` to `OPTS-204`; `docs/src/roadmap/phase-21/M-0201.md`.
 - [PyPI: bpy 5.0.0](https://pypi.org/project/bpy/5.0.0/) (licence GPL-3.0; Python 3.11; wheel sizes).
 - [Blender devtalk: About licensing, Google v. Oracle and Blender add-ons](https://devtalk.blender.org/t/about-licensing-google-v-oracle-and-blender-addons-is-this-true/18358/43) (summary of Blender FAQ position and open dispute).
 - [Blender FAQ](https://www.blender.org/support/faq/) (cited via search summary only; not fetched).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check committed glTF fixtures: Khronos validator, counts and bounds (ISS-209, strategy 206, 4.5).
+"""Check committed glTF fixtures: Khronos validator, counts and bounds (OPTS-209, strategy 206, 4.5).
 
 Rules, named in every error:
 

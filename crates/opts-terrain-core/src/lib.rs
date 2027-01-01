@@ -1,4 +1,4 @@
-//! The Bevy-free terrain core of OPTS (ISS-126 stage 1): the tile height grid and the height every
+//! The Bevy-free terrain core of OPTS (OPTS-126 stage 1): the tile height grid and the height every
 //! consumer samples, the carve under the drawn ground surfaces, the alignment of the terrain to
 //! their outer edges, the terrain shaped to aligned splines, the ground-elevation query and the
 //! centreline pose of a placed spline. The Bevy mesh builders stay in `opts-bevy` (`terrain`).

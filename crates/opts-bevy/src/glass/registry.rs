@@ -64,7 +64,7 @@ pub(super) fn insert(
     }
 }
 
-/// Records the glass copy with the occlusion override (ISS-132) that the loader built for
+/// Records the glass copy with the occlusion override (OPTS-132) that the loader built for
 /// `base`, so [`super::sync_glass`] keeps its look in step with the standard material.
 pub fn register_extension(base: AssetId<StandardMaterial>, ext: AssetId<GlassMaterial>) {
     if let Ok(mut g) = REGISTRY.lock() {

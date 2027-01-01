@@ -54,7 +54,7 @@ pub fn vehicle_light_map_system(
     }
 }
 
-/// ISS-142: the light map of a glass part, whose material is the glass copy. The copy is made
+/// OPTS-142: the light map of a glass part, whose material is the glass copy. The copy is made
 /// private on first change (as the standard material is), and the factor goes to its extension,
 /// which the glass shader adds to the pane's emission.
 pub fn glass_light_map_system(

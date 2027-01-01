@@ -1,4 +1,4 @@
-//! The notification service: the code is the crate `opts-notification` (ISS-068 remainder),
+//! The notification service: the code is the crate `opts-notification` (OPTS-068 remainder),
 //! re-exported here at the old path `shell::notify`.
 //!
 //! The tests stay in this module (`notify/tests.rs`): they build the game's `ShellPlugin`, the

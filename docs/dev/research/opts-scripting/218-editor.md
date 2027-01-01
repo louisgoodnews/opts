@@ -1,8 +1,8 @@
-# ISS-218: Built-in IDE-like editor for the OPTS scripting language
+# OPTS-218: Built-in IDE-like editor for the OPTS scripting language
 
 | Metadata | Value |
 | :--- | :--- |
-| **Story** | [ISS-218](../../../planning/issues/tasks/ISS-218-research-built-in-ide-like-editor-for-the-scripting-language.md) |
+| **Story** | [OPTS-218](../../../planning/issues/tasks/OPTS-218-research-built-in-ide-like-editor-for-the-scripting-language.md) |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Status** | Research report, proposal for owner decision |
 | **Date** | 2026-12-25 (sources read this day) |
@@ -26,7 +26,7 @@
 | D | Standalone or external editor with an LSP server | A language server (`tower-lsp-server`, or our own server on `lsp-types`) for an external editor such as VS Code or Helix | Low for the editor (none to build), medium for the server | Does not meet the owner's requirement of a built-in editor. Useful later as a bonus, not as the editor. | `tower-lsp` MIT OR Apache-2.0 (checked); `lsp-types` MIT (search only, not confirmed in Cargo.toml); `ls-types` MIT OR Apache-2.0 |
 | E | Embed an existing Rust editor | Helix (editor core) or Lapce (desktop editor) as a library | High: neither is a library designed for embedding in another engine's window; Helix is a terminal application | High: integration and maintenance cost; licence mix (Helix MPL-2.0, Lapce Apache-2.0; one informal note says Lapce reused Helix snippets, unverified) | Helix MPL-2.0; Lapce Apache-2.0 |
 
-**Shared building block (needed by A, B, C).** A language-service crate in L2: `opts-script-lang` (name to be set by ISS-216) exposing lex (tokens with spans), parse, check (diagnostics with file, line, column, severity, code), and a completion and definition query later. Syntax highlighting can use the lexer directly for the first release. A tree-sitter grammar (`tree-sitter` MIT, grammar tooling MIT) is an option for incremental highlighting in a large file; it is not needed for scripts of a few hundred lines. The text buffer can be a rope (`ropey`, MIT) if the buffer needs O(log n) edits.
+**Shared building block (needed by A, B, C).** A language-service crate in L2: `opts-script-lang` (name to be set by OPTS-216) exposing lex (tokens with spans), parse, check (diagnostics with file, line, column, severity, code), and a completion and definition query later. Syntax highlighting can use the lexer directly for the first release. A tree-sitter grammar (`tree-sitter` MIT, grammar tooling MIT) is an option for incremental highlighting in a large file; it is not needed for scripts of a few hundred lines. The text buffer can be a rope (`ropey`, MIT) if the buffer needs O(log n) edits.
 
 **Comparison verdict.** A is the only option that keeps focus, theme, accessibility tree, localisation and control protocol (`ui.*` commands) in one place, which the project's rules require (CLAUDE.md section 9, the GUI interaction layer). Its cost is the editing core. B adds a second UI stack and is blocked by the missing Bevy 0.20 release of `bevy_egui`. C is the fallback: it gives the best editing for free but moves the editor out of the test and protocol surface. D and E do not meet the built-in requirement.
 
@@ -47,13 +47,13 @@ Each item is in the first release because a script cannot be written, checked an
 
 | Feature | Why deferred |
 | :--- | :--- |
-| Completion | Needs a stable symbol table from the language design (ISS-216) and a popup widget; the first release can use the snippet list from the language reference instead. |
+| Completion | Needs a stable symbol table from the language design (OPTS-216) and a popup widget; the first release can use the snippet list from the language reference instead. |
 | Go-to-definition and find references | Needs the symbol index of the checker; after the first release the checker exists. |
 | Hover information | Depends on completion and symbol index. |
 | Multiple cursors and column selection | High editing-core cost for little gain on short scripts. |
-| Breakpoints and step debugger | Needs the script VM to pause at a line (ISS-217 runtime); the first release shows errors and output only. |
+| Breakpoints and step debugger | Needs the script VM to pause at a line (OPTS-217 runtime); the first release shows errors and output only. |
 | Live variable inspection while running | Needs a read-only snapshot API from the runtime; deferred until the run log format is settled. |
-| Formatter | Language style is not yet decided (ISS-216). |
+| Formatter | Language style is not yet decided (OPTS-216). |
 | Multi-file project tree and search across files | The first release has one open file and a folder list. |
 | Git integration, minimap, themes beyond the design tokens | Not needed for scripts; cost without benefit. |
 | Vim or Emacs key bindings | Possible through the action layer later; not needed for the first users. |

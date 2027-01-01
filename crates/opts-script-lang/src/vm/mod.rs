@@ -1,4 +1,4 @@
-//! The bytecode VM of the OPTS scripting language (ISS-222, strategy T3).
+//! The bytecode VM of the OPTS scripting language (OPTS-222, strategy T3).
 //!
 //! A checked script compiles to bytecode with [`compile`] and runs in a [`Runtime`] under the
 //! three rules of the strategy (`docs/dev/research/opts-scripting/219-strategy.md`, section 2.2):
@@ -8,7 +8,7 @@
 //!
 //! The stack machine follows the design of the `opts-sim` script VM; the code is OPTS's own.
 //! Host items exist for the object kind only, until the vehicle and person surface is decided
-//! (ISS-246).
+//! (OPTS-246).
 
 mod code;
 mod compile;

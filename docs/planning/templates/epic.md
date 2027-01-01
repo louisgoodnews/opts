@@ -1,5 +1,5 @@
 ---
-id: ISS-000                # next free number over all types
+id: OPTS-000                # next free number over all types
 type: epic
 title: "<Epic title>"
 status: backlog            # backlog | ready | in-progress | blocked | done | dropped
@@ -15,7 +15,7 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
 
-# ISS-000: <Epic title>
+# OPTS-000: <Epic title>
 
 ## Summary
 
@@ -23,7 +23,7 @@ What larger outcome this epic delivers and why it matters.
 
 ## Issues
 
-- ISS-000: one line per child issue; each child names this epic in its `epic` field.
+- OPTS-000: one line per child issue; each child names this epic in its `epic` field.
 
 ## Acceptance criteria
 

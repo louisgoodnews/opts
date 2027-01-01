@@ -1,8 +1,8 @@
-# ISS-163: proposal for the owner's margin
+# OPTS-163: proposal for the owner's margin
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue** | [ISS-163](../../planning/issues/tasks/ISS-163-perf-zero-copy-omsi-read.md), [M-0192](../../src/roadmap/phase-20/M-0192.md) |
+| **Issue** | [OPTS-163](../../planning/issues/tasks/OPTS-163-perf-zero-copy-omsi-read.md), [M-0192](../../src/roadmap/phase-20/M-0192.md) |
 | **Date** | 2026-12-25 (desk research; no build, no `cargo`, no game run, no OMSI data) |
 | **Base commit** | `cb9d6e43` |
 | **Earlier note** | [iss163-175 file read and derived store](iss163-175-file-read-and-derived-store-2026-12-23.md) |
@@ -93,7 +93,7 @@ Reasons:
 * **C.** 50 % is the audit's C2 target for parse time on Köln, quoted as an estimate in M-0192. It fits the
   cost of a new crate or borrowed records. With safe copy removals only, expect C to fail.
 
-**Recommendation: B.** Expected outcome (estimate): the ceiling or the load column fails, and ISS-163 closes as
+**Recommendation: B.** Expected outcome (estimate): the ceiling or the load column fails, and OPTS-163 closes as
 no-go with numbers, because texture and mip-chain work and mesh building dominate
 ([R-36 plan](../plans/r36-cold-load-plan-2026-12-22.md) §2, a hypothesis, also unmeasured).
 
@@ -105,7 +105,7 @@ the bone copy.
 
 **Maps.** Köln, Berlin-Spandau and Bad Hügelsdorf. This is an inference: the issue and protocol §8 say "three
 maps", the protocol names Spandau and Bad Hügelsdorf as routes, and the BOARD records Köln as the one measured
-cold (also [ISS-186 note](iss186-2026-12-24.md) §5 q.3). The owner should confirm.
+cold (also [OPTS-186 note](iss186-2026-12-24.md) §5 q.3). The owner should confirm.
 
 **Repetitions.** Five cold runs per map per build, base and changed (30 runs). Five warm runs each are optional
 and reported, not gated. Criterion: its default sample count, base and changed, on the same idle machine.

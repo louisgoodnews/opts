@@ -102,7 +102,7 @@ fn resolved_background(
 }
 
 /// WCAG contrast of every visible, enabled text against the colour behind it, of the disabled
-/// labels of Reset buttons (ISS-056: measured in the colour drawn, against the same minimum), and of every
+/// labels of Reset buttons (OPTS-056: measured in the colour drawn, against the same minimum), and of every
 /// visible control border (`BorderColor` on a focusable element) against its own surroundings.
 ///
 /// `scheme` is the colour scheme under test: its `Surface` is the window behind the whole tree

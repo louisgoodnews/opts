@@ -1,4 +1,4 @@
-//! The synthetic network and world shared by the traffic step benches (M-0183, ISS-238).
+//! The synthetic network and world shared by the traffic step benches (M-0183, OPTS-238).
 //!
 //! Parallel 2 km straight roads, 10 m apart, with an agent every 20 m on each road. The world is
 //! built once per bench; each iteration steps a clone of it.

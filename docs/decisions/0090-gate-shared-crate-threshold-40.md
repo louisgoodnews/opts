@@ -4,7 +4,7 @@
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent of `agent/gate-open-items`, under the owner's blanket acceptance of 2026-12-27
   (CLAUDE.md changes that make the build and verification faster or more modular are accepted without sign-off)
-- **Scope:** `scripts/ci/selection.py` (`SHARED_DEPENDENTS`); `CLAUDE.md` section 4; `scripts/ci/README.md`; ISS-232
+- **Scope:** `scripts/ci/selection.py` (`SHARED_DEPENDENTS`); `CLAUDE.md` section 4; `scripts/ci/README.md`; OPTS-232
 - **Supersedes:** the threshold of 30 chosen in the hand-back `docs/dev/research/gate-select-handback.md`
 
 ## Context

@@ -10,18 +10,18 @@ sys.path.insert(0, str(ROOT / "scripts" / "planning"))
 import migrate_issues as migrate  # noqa: E402
 import planning  # noqa: E402
 
-ISSUE = """# ISS-007: Label says "blend" # twice
+ISSUE = """# OPTS-007: Label says "blend" # twice
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-007 |
+| **Issue** | OPTS-007 |
 | **Severity** | major (safety) |
 | **Milestone** | [M-0043](../../src/roadmap/phase-5/M-0043.md) CLI; see [M-0044](x.md) |
-| **Status** | in progress: `0c6f1fbb` and `deadbeef`; blocked by [ISS-008](ISS-008-x.md) (it), see ISS-009, ISS-099 |
+| **Status** | in progress: `0c6f1fbb` and `deadbeef`; blocked by [OPTS-008](OPTS-008-x.md) (it), see OPTS-009, OPTS-099 |
 
 ## Problem
 """
-KNOWN = {"ISS-007", "ISS-008", "ISS-009"}
+KNOWN = {"OPTS-007", "OPTS-008", "OPTS-009"}
 
 
 def block(text=ISSUE):
@@ -34,7 +34,7 @@ class FrontmatterTests(unittest.TestCase):
         self.assertEqual(data["title"], 'Label says "blend" # twice')
         self.assertEqual((data["type"], data["status"], data["resolution"]), ("bug", "in-progress", None))
         self.assertEqual((data["priority"], data["severity"], data["milestone"]), ("high", "major", "M-0043"))
-        self.assertEqual((data["blocked_by"], data["relates_to"]), (["ISS-008"], ["ISS-009"]))
+        self.assertEqual((data["blocked_by"], data["relates_to"]), (["OPTS-008"], ["OPTS-009"]))
         self.assertEqual(data["commits"], ["0c6f1fbb"], "a token git does not resolve is not a commit")
         self.assertEqual((data["created"], data["updated"]), ("2026-11-22", "2026-12-01"))
 
@@ -43,7 +43,7 @@ class FrontmatterTests(unittest.TestCase):
         self.assertEqual(planning.body_of(block() + ISSUE).lstrip("\n"), ISSUE)
 
     def test_a_file_without_heading_or_status_is_an_error(self):
-        for text in ("# Notes\n", "# ISS-007: x\n\n| **Status** | maybe |\n"):
+        for text in ("# Notes\n", "# OPTS-007: x\n\n| **Status** | maybe |\n"):
             with self.assertRaises(ValueError):
                 block(text)
 
@@ -52,7 +52,7 @@ class RuleTests(unittest.TestCase):
     def test_types(self):
         for title, rows, want in (
                 ("Epic: x", {}, "epic"), ("x", {"Kind": "epic"}, "epic"), ("x", {"Kind": "research"}, "task"),
-                ("x", {"Severity": "feature (player)"}, "story"), ("x", {"Epic": "[ISS-200](x)"}, "story"),
+                ("x", {"Severity": "feature (player)"}, "story"), ("x", {"Epic": "[OPTS-200](x)"}, "story"),
                 ("Battery-off path untested", {"Severity": "major (correctness)"}, "gap"),
                 ("x", {"Severity": "major (player)"}, "bug"), ("The pane does not scroll", {}, "bug"),
                 ("Reader for `.rdy` files", {"Severity": "minor (format coverage)"}, "task")):

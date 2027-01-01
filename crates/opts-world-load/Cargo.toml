@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "The in-progress world load (WorldLoadJob and the code it reaches), split out of opts-game's omsi_world (ISS-064)."
+description = "The in-progress world load (WorldLoadJob and the code it reaches), split out of opts-game's omsi_world (OPTS-064)."
 repository.workspace = true
 
 [lints]

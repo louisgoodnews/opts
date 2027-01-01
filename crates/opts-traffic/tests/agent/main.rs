@@ -1,4 +1,4 @@
-//! Unit tests of `agent.rs` that use only the public API. Moved out of `src/` by ISS-094.
+//! Unit tests of `agent.rs` that use only the public API. Moved out of `src/` by OPTS-094.
 
 mod conflicts;
 mod geometry;

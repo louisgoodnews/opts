@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.off` files: disabled texture-change lists, keyword-block reader (ISS-118)."
+description = "OMSI 2 `.off` files: disabled texture-change lists, keyword-block reader (OPTS-118)."
 repository.workspace = true
 
 [lints]

@@ -1,4 +1,4 @@
-//! Crash-report listing for `opts-cli debug crashes <dir>` (ISS-192).
+//! Crash-report listing for `opts-cli debug crashes <dir>` (OPTS-192).
 //!
 //! Reads file names only, so it works with no control server running. The file name rule is the
 //! one `opts-debugging` writes (`crash::write_panic_report`):

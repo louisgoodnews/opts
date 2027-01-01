@@ -13,7 +13,7 @@ enters the project is the intake section of [CONTRIBUTING.md](../../CONTRIBUTING
 ## Issues
 
 - One Markdown file per issue, in the folder of its type, with valid frontmatter. *(script)*
-- File names are `ISS-NNN-<title>.md`. Numbers are unique over all types and never reused. *(script)*
+- File names are `OPTS-NNN-<title>.md`. Numbers are unique over all types and never reused. *(script)*
 - Issues are not deleted. Close them with `done` or `dropped` and a `resolution`. *(script)*
 - `milestone`, `epic`, `blocked_by` and `relates_to` point at things that exist. *(script)*
 - The frontmatter status agrees with the **Status** row of the table, where the issue has one. *(script)*
@@ -35,7 +35,7 @@ enters the project is the intake section of [CONTRIBUTING.md](../../CONTRIBUTING
 
 ## Board and roadmap
 
-- The board (`BOARD.md`) is generated from the ticket files (ISS-332). To move a card, change the ticket's
+- The board (`BOARD.md`) is generated from the ticket files (OPTS-332). To move a card, change the ticket's
   `status` and table Status row, then run `planning.py generate`. Update the milestone file, the phase page
   and `ROADMAP.md` on the branch of the work, at the start and at completion (CLAUDE.md section 6).
 - A done ticket's `commits` field lists the commit hashes that resolve it. *(script)*

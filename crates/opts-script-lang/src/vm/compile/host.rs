@@ -1,7 +1,7 @@
 //! The host surface of the VM: which host items each script kind can read and write.
 //!
 //! Only the object kind has items in this slice. Vehicles and persons wait for the decision in
-//! ISS-246; until then their host items are reported as unsupported, never run.
+//! OPTS-246; until then their host items are reported as unsupported, never run.
 
 use super::super::code::{HostField, LIT};
 use super::super::value::Value;

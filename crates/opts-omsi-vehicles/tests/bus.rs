@@ -1,4 +1,4 @@
-//! Tests of the `.bus` manifest reader through its public path (moved out of `src/` by ISS-094).
+//! Tests of the `.bus` manifest reader through its public path (moved out of `src/` by OPTS-094).
 
 use opts_omsi_vehicles::formats::vehicles::bus::{parse_bus, BusManifest, FriendlyName};
 

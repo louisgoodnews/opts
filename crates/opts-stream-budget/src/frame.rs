@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-/// Most entities a frame of tile streaming spawns (ISS-157): no further item of a tile subtree
+/// Most entities a frame of tile streaming spawns (OPTS-157): no further item of a tile subtree
 /// starts once the frame has spawned this many; the rest follows in later frames.
 pub const TILE_SPAWN_ENTITY_CAP: usize = 500;
 

@@ -1,4 +1,4 @@
-//! Bevy trait impls of the types of [`nav`] (ISS-127 stage 3, hand-written in place of the derives).
+//! Bevy trait impls of the types of [`nav`] (OPTS-127 stage 3, hand-written in place of the derives).
 
 use super::*;
 use opts_bevy::bevy::ecs::component::{

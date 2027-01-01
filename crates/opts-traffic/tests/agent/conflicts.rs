@@ -1,4 +1,4 @@
-//! Crossings, signals and priority: the parts that use only the public API. Moved out of `src/` by ISS-094.
+//! Crossings, signals and priority: the parts that use only the public API. Moved out of `src/` by OPTS-094.
 
 use super::*;
 

@@ -1,14 +1,14 @@
-# 0073: ISS-014: OPTS assumes the missing `{endif}` of the HH109 battery toggle
+# 0073: OPTS-014: OPTS assumes the missing `{endif}` of the HH109 battery toggle
 
 - **Status:** accepted
 - **Date:** 2026-12-21
 - **Decided by:** the project owner, who could not check the game's behaviour on a local machine and judged the unclosed `{if}` a bug of the bus's developer
-- **Scope:** ISS-014 (milestone M-0160); the script compiler `crates/opts-sim/src/script/compiler/control.rs` and the tests `crates/opts-sim/tests/script_vm/unclosed_if.rs`
+- **Scope:** OPTS-014 (milestone M-0160); the script compiler `crates/opts-sim/src/script/compiler/control.rs` and the tests `crates/opts-sim/tests/script_vm/unclosed_if.rs`
 - **Supersedes:** none
 
 ## Context
 
-The battery toggle trigger in four HH109 `cockpit.osc` files opens an `{if}` that has an `{else}` and no `{endif}` (parser lines in ISS-014). The owner does not edit the game's files: Steam's file verification would restore the original, so an edit would not last.
+The battery toggle trigger in four HH109 `cockpit.osc` files opens an `{if}` that has an `{else}` and no `{endif}` (parser lines in OPTS-014). The owner does not edit the game's files: Steam's file verification would restore the original, so an edit would not last.
 
 ## Decision
 

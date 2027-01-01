@@ -1,4 +1,4 @@
-//! `opts-spatial-zones-model`: the Bevy-free zone data of the spatial zones (ISS-092). It holds the
+//! `opts-spatial-zones-model`: the Bevy-free zone data of the spatial zones (OPTS-092). It holds the
 //! zone model as plain data ([`model`]), the covered-section rule ([`ceiling`]), the per-tile
 //! bookkeeping ([`registry`]), the debug-overlay geometry ([`overlay`]) and the `zones.query`
 //! payload ([`query`]).

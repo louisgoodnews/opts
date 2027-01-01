@@ -10,8 +10,8 @@ Code: `crates/opts-bevy/src/camera/`. Session wiring: `crates/opts-game/src/in_g
 | :--- | :--- | :--- | :--- | :--- |
 | 0 | previous | the last active mode | — | ✅ |
 | 1 | Ego | player human, head anchor | one; mouse look relative to the head (yaw ±120°, pitch ±80°) | ✅ available when a human is loaded; WARN on first press otherwise |
-| 2 | Cockpit | user vehicle | `[add_camera_driver]` list, default `[set_camera_std]`; PageUp/PageDown step through the list (wrap); wheel zooms the field of view (×0.5 to ×1.5, ISS-307); right-drag looks | ✅ |
-| 3 | External | user vehicle | left-drag orbit, middle-drag pan (`zoom × 0.005` m/px, moves the orbit centre), wheel zoom 0.5–50 m; start distance 1.3 × the length of the whole consist (ISS-306); centre = `[set_camera_outside_center]` | ✅ (vehicle target only; human target with 1) |
+| 2 | Cockpit | user vehicle | `[add_camera_driver]` list, default `[set_camera_std]`; PageUp/PageDown step through the list (wrap); wheel zooms the field of view (×0.5 to ×1.5, OPTS-307); right-drag looks | ✅ |
+| 3 | External | user vehicle | left-drag orbit, middle-drag pan (`zoom × 0.005` m/px, moves the orbit centre), wheel zoom 0.5–50 m; start distance 1.3 × the length of the whole consist (OPTS-306); centre = `[set_camera_outside_center]` | ✅ (vehicle target only; human target with 1) |
 | 4 | Passenger | user vehicle | `[add_camera_pax]`; wheel cycles, wraps; PageUp/PageDown step too; right-drag looks | ✅ for single vehicles; articulated segment flattening waits for trailer spawning |
 | 5 | Free roam | none | one | ✅ |
 
@@ -41,13 +41,13 @@ Fires on the key edge in every mode, never changes the mode or `previous_mode`, 
 
 1. **3 wheel:** zoom when one target exists, cycle when vehicle and human both exist (context-sensitive, as recommended).
 
-### Cockpit wheel and the driver views (ISS-307)
+### Cockpit wheel and the driver views (OPTS-307)
 
 The wheel in the cockpit zooms; it does not change the view. Before the wheel was taken from the driver views, the only key-free way to reach a second driver view of a cab was the wheel, so the keys were added first: **PageDown** shows the next driver view and **PageUp** the previous one (actions `camera_view_next` and `camera_view_prev` in the `camera` group, rebindable; they wrap like the wheel did). Key 2 still shows the standard view and F3 the first view of the other cab. Passenger views keep the wheel cycle as well.
 
 The cockpit zoom is `CameraState::cockpit_zoom`, a factor on the view's own horizontal field of view (the vehicle's preset, or the `camera.default_fov` setting, or the viewpoint's FOV). One wheel notch multiplies it by 0.9 (up zooms in), limited to 0.5 to 1.5, and the field of view stays within 20° to 120° unless the view's own is outside that. The factor is temporary: it is not saved and not written into the viewpoint. It returns to ×1 with Shift+Space and whenever the mode changes. The wheel does nothing while a menu or the full map is open (`not_modal_active`, as before). No cockpit switch is operated by the wheel: the mouse driving uses the wheel press, and hot spots use the left click.
 
-### External start distance (ISS-306)
+### External start distance (OPTS-306)
 
 The external view starts at `1.3 × (head length + the length of every unit behind it)`, from the `[boundingbox]` of each unit (y is longitudinal). A solo bus gets the distance it has always had. The start is limited to the player's own zoom range (up to 50 m), so the start is always reachable with the wheel. The collision and occlusion rule of the external camera (the orbit stays outside every segment within 25 m) is unchanged.
 2. **3 pan:** translate the *orbit centre* (`pan_offset`), so later orbits revolve around the panned point. Pan rate = `zoom × 0.005` m/px. Middle mouse is not bound anywhere else.

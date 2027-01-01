@@ -1,4 +1,4 @@
-//! Bevy trait impls of the streaming types (ISS-127 stage 3, hand-written in place of the derive), and
+//! Bevy trait impls of the streaming types (OPTS-127 stage 3, hand-written in place of the derive), and
 //! the `SystemParam` tuple of [`StreamViewpoint`] with its conversion.
 
 use super::*;

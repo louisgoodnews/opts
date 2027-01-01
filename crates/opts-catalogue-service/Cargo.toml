@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Background discovery and menu lists backed by the SQLite catalogue: startup, the discovery thread and selection reconciliation (split out of opts-game, ISS-064 stage 3)."
+description = "Background discovery and menu lists backed by the SQLite catalogue: startup, the discovery thread and selection reconciliation (split out of opts-game, OPTS-064 stage 3)."
 repository.workspace = true
 
 [lints]

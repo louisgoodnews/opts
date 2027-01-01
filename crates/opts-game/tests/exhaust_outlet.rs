@@ -1,5 +1,5 @@
 //! The exhaust outlet of a model: OMSI names exhaust emitters with `exhaust` or the German
-//! `auspuff`, and an articulated unit's exhaust is found among its other emitters (ISS-038).
+//! `auspuff`, and an articulated unit's exhaust is found among its other emitters (OPTS-038).
 
 use bevy::prelude::Vec3;
 use opts_bevy::vehicle::exhaust_outlet;

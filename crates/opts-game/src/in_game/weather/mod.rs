@@ -92,7 +92,7 @@ fn sync_exhaust(
 }
 
 /// The units behind a vehicle, front to rear: its articulated chain's segments, else a rail
-/// consist's followers (ISS-038). The exhaust crate takes the rear-most of them with an emitter.
+/// consist's followers (OPTS-038). The exhaust crate takes the rear-most of them with an emitter.
 #[must_use]
 pub fn behind(chain: Option<&ArticulatedChain>, rail: Option<&VehicleComposition>) -> Vec<Entity> {
     match (chain, rail) {

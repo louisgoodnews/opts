@@ -59,7 +59,7 @@ pub(super) fn menu_actions(
         .filter_map(|ButtonClicked(e)| actions.get(*e).ok().cloned())
         .collect();
     // Nothing to do: return before the mutable borrows below, which would mark the menu changed
-    // every frame and rebuild it every frame (ISS-154).
+    // every frame and rebuild it every frame (OPTS-154).
     if todo.is_empty() && remote.0.is_empty() {
         return;
     }

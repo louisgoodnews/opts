@@ -1,5 +1,5 @@
 //! The JSON payload of the `zones.query` control method, the facade over
-//! `opts-spatial-zones-core::query` (ISS-092). The handler that serves it is
+//! `opts-spatial-zones-core::query` (OPTS-092). The handler that serves it is
 //! `control::handlers::zones` in `opts-bevy`.
 
 use opts_bevy_core::bevy::math::Vec2;

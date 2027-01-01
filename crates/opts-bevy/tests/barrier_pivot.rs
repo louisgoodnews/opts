@@ -1,4 +1,4 @@
-//! Scenery `origin_from_mesh` animations (barrier arms, ISS-059 and ISS-060) use the mesh's own
+//! Scenery `origin_from_mesh` animations (barrier arms, OPTS-059 and OPTS-060) use the mesh's own
 //! pivot with its matrix rotation, as the vehicle rule does, not the bare origin.
 
 use bevy::math::Vec3;

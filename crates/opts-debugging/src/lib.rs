@@ -1,4 +1,4 @@
-//! OPTS runtime debugging toolkit (ISS-152 story D).
+//! OPTS runtime debugging toolkit (OPTS-152 story D).
 //!
 //! Story D covers the invariant macros in [`mod@invariant`], crash reports in [`mod@crash`],
 //! lightweight timing spans in [`mod@timing`], data-only introspection snapshots in

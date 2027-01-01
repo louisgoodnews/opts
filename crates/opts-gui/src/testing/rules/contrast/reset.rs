@@ -1,4 +1,4 @@
-//! Contrast of the disabled labels of Reset buttons (ISS-056, decision 0018).
+//! Contrast of the disabled labels of Reset buttons (OPTS-056, decision 0018).
 //!
 //! A disabled text button is skipped by the enabled-text check, so its label is measured here
 //! instead: the colour it is drawn in (its `TextColor`, already blended by `text_label_color`)

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Keyword-block text (the `.sli` shape: `[keyword]` lines, values below, CRLF) |
 | **File Extensions** | `.sichtbar`, `.unsichtbar` (3 + 3 files; one reader, the variant is a typed flag) |
-| **Parser Crate** | `opts-omsi-sichtbar` (ISS-123) |
+| **Parser Crate** | `opts-omsi-sichtbar` (OPTS-123) |
 | **Parser Module** | `parse(bytes, Visibility)` in `crates/opts-omsi-sichtbar/src/lib.rs`; block scan from `opts-omsi-scan` |
 | **Encoding** | UTF-8 (all 6 files; no BOM, no CP1252 bytes outside the credit line) |
 | **Line endings** | CRLF |

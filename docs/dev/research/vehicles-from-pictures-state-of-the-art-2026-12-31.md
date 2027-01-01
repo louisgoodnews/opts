@@ -3,7 +3,7 @@
 | Field | Value |
 | :--- | :--- |
 | **Milestone** | [M-0210](../../../docs/src/roadmap/phase-21/M-0210.md) (proposed 2026-12-31, planning only) |
-| **Tickets** | [ISS-264](../../planning/issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md) epic; epics [ISS-265](../../planning/issues/epics/ISS-265-references-and-facts-for-a-rebuild.md) to [ISS-267](../../planning/issues/epics/ISS-267-the-rebuild-loop-from-pictures.md); tasks [ISS-270](../../planning/issues/tasks/ISS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) and [ISS-271](../../planning/issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md) |
+| **Tickets** | [OPTS-264](../../planning/issues/epics/OPTS-264-vehicles-and-complex-objects-from-pictures.md) epic; epics [OPTS-265](../../planning/issues/epics/OPTS-265-references-and-facts-for-a-rebuild.md) to [OPTS-267](../../planning/issues/epics/OPTS-267-the-rebuild-loop-from-pictures.md); tasks [OPTS-270](../../planning/issues/tasks/OPTS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) and [OPTS-271](../../planning/issues/tasks/OPTS-271-rights-on-pictures-designs-and-names.md) |
 | **Date** | 2026-12-31 |
 | **Scope** | Desk research and reading of this repository. No build, no test, no code change, no OMSI file read. |
 | **Clean-room** | [ADR-0002](../../src/adr/0002-clean-room-policy.md) and CLAUDE.md section 8 apply throughout. No OMSI picture, texture or model is a reference below. |
@@ -15,7 +15,7 @@ Tags: **[V]** verified by me in this worktree (file and line given). **[W]** web
 
 | Question | Verdict | Next step |
 | :--- | :--- | :--- |
-| Q1. Findings of the owner's earlier project (ISS-270, part 1) | **Open.** Nothing in this repository holds them, and I could not reach them. | Owner supplies the material or confirms it is gone. Do not reconstruct it. |
+| Q1. Findings of the owner's earlier project (OPTS-270, part 1) | **Open.** Nothing in this repository holds them, and I could not reach them. | Owner supplies the material or confirms it is gone. Do not reconstruct it. |
 | Q2. Photogrammetry tools and licences | COLMAP (BSD-3-Clause per its repository), Meshroom (MPL-2.0), OpenMVS (AGPL-3.0). All run on CPU. | Use as separate programs only. Check COLMAP's `LICENSE` file, because one aggregator disagrees. |
 | Q3. Image-to-3D tools | TRELLIS / TRELLIS.2 is the best free-licence candidate (MIT) but needs an NVIDIA GPU with 16 to 24 GB. Hunyuan3D 2.0 excludes EU, UK and South Korea. Stable Fast 3D has a revenue cap. DUSt3R, MASt3R and VGGT default weights are non-commercial. | No generative model in the first prototype. |
 | Q4. Procedural modular vehicle modelling | No vehicle-specific inverse procedural modelling paper found. Nearest: building facade grammars, and vehicle keypoint fitting to CAD models (Krishna 2017, Langer 2021). | Read Langer 2021 in full before designing the loop. |
@@ -31,27 +31,27 @@ Tags: **[V]** verified by me in this worktree (file and line given). **[W]** web
 
 ### 1.1 The plan and its tickets
 
-- The epic says planning only, nothing implemented ([ISS-264](../../planning/issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md), Description). Its done-when includes "One bus that OPTS made itself, rebuilt by an agent, drives in the game."
-- ISS-265: a reference sheet where each fact names its source, each picture its licence, and estimates are marked. ISS-266: parts with named dimensions and fixed joints; a part that does not fit reports the names of both joints. ISS-267: render, compare, correct; measured points such as window corners and wheel centres count first; similarity of pixels alone is not reliable (it cites R-205 A4).
-- ISS-272 names the first slice as "the outside of a simple solo bus from three pictures and its published dimensions." **This report recommends dropping the pictures from the first slice** (section 6), because ISS-271 is open.
+- The epic says planning only, nothing implemented ([OPTS-264](../../planning/issues/epics/OPTS-264-vehicles-and-complex-objects-from-pictures.md), Description). Its done-when includes "One bus that OPTS made itself, rebuilt by an agent, drives in the game."
+- OPTS-265: a reference sheet where each fact names its source, each picture its licence, and estimates are marked. OPTS-266: parts with named dimensions and fixed joints; a part that does not fit reports the names of both joints. OPTS-267: render, compare, correct; measured points such as window corners and wheel centres count first; similarity of pixels alone is not reliable (it cites R-205 A4).
+- OPTS-272 names the first slice as "the outside of a simple solo bus from three pictures and its published dimensions." **This report recommends dropping the pictures from the first slice** (section 6), because OPTS-271 is open.
 
 ### 1.2 Earlier research in this repository
 
 - [R-205](blender-toolkit/205-novel-approaches.md) ranks A1 (parametric kits) with A8 (validator) first and A4 (render-and-compare with OPTS-spec references) second. It does not recommend generative 3D (A3) yet.
 - [R-206](blender-toolkit/206-strategy.md) §3 chooses Blender CLI, glTF export and validators. Its owner decisions D1 to D7 are not answered in the repo.
 - [R-206](blender-toolkit/206-strategy.md) §5 D6 records a **bounding-box conflict**: scenery uses half-extents, while [content-vehicles.md](../../src/editor/content-vehicles.md) §2 says `[boundingbox]` is **full** extents plus centre. The vehicle prototype touches this directly.
-- [ISS-145 research](iss145-procedural-builder-2026-12-23.md) covers the procedural builder; its Q4 is the stable-ID rule for regeneration, which ISS-266 part IDs need.
+- [OPTS-145 research](iss145-procedural-builder-2026-12-23.md) covers the procedural builder; its Q4 is the stable-ID rule for regeneration, which OPTS-266 part IDs need.
 
-### 1.3 The earlier project (ISS-270, part 1) [V][O]
+### 1.3 The earlier project (OPTS-270, part 1) [V][O]
 
 - I searched `docs/`, `scripts/` and `crates/` for "earlier project", "photogramm", "livery", "Hunyuan" and "TRELLIS". The only hits are the planning files; the `--livery` in `docs/planning/BOARD.md` line 140 is an unrelated repaint feature.
-- ISS-270 says the project "is not online at the moment" and asks not to guess its content. I did not guess it. **Open.**
+- OPTS-270 says the project "is not online at the moment" and asks not to guess its content. I did not guess it. **Open.**
 
 ---
 
 ## 2. Photogrammetry tools and their licences [W, one conflict]
 
-Structure from motion and multi-view stereo turn many photos of one object into a mesh. They suit a parametric part-based vehicle poorly. They could still give measured points (wheel centres, window corners) for ISS-267 as an independent check.
+Structure from motion and multi-view stereo turn many photos of one object into a mesh. They suit a parametric part-based vehicle poorly. They could still give measured points (wheel centres, window corners) for OPTS-267 as an independent check.
 
 | Tool | Licence | Notes | Source |
 | :--- | :--- | :--- | :--- |
@@ -65,7 +65,7 @@ Structure from motion and multi-view stereo turn many photos of one object into 
 
 ## 3. Image-to-3D tools and their licences [W]
 
-These make organic, unstructured meshes from one picture, not parts with named joints. That conflicts with ISS-266.
+These make organic, unstructured meshes from one picture, not parts with named joints. That conflicts with OPTS-266.
 
 | Tool | Licence (as read) | Hardware | Verdict for OPTS | Source |
 | :--- | :--- | :--- | :--- | :--- |
@@ -84,14 +84,14 @@ These make organic, unstructured meshes from one picture, not parts with named j
 ### 4.1 Inverse procedural modelling
 
 - **No vehicle-specific paper found** in one search: results were buildings, facades, L-systems and general shapes. This is a gap in my search, not a negative result. Next step: search ACM and Eurographics for vehicle and grammar terms.
-- Nearest: facade grammars. [Weissenberg, ETH thesis](https://varcity.ethz.ch/paper/phd2014_weissenberg_thesis.pdf) infers CGA shape grammar parameters from pictures; [Müller et al.](https://ieeexplore.ieee.org/abstract/document/5955375/) fit grammar templates to images. Same idea as ISS-266 plus ISS-267, for buildings.
+- Nearest: facade grammars. [Weissenberg, ETH thesis](https://varcity.ethz.ch/paper/phd2014_weissenberg_thesis.pdf) infers CGA shape grammar parameters from pictures; [Müller et al.](https://ieeexplore.ieee.org/abstract/document/5955375/) fit grammar templates to images. Same idea as OPTS-266 plus OPTS-267, for buildings.
 
 ### 4.2 Vehicle keypoint and CAD fitting (closest to render-and-compare)
 
 - **Krishna and Ghaffarzadeh, ICRA 2017**, [arXiv 1609.09468](https://arxiv.org/pdf/1609.09468): CNN keypoints, then a shape-aware step recovers pose and shape from one image.
-- **Langer et al., BMVC 2021**, [arXiv 2111.05615](https://arxiv.org/pdf/2111.05615): retrieves a CAD model, **renders it, matches keypoints between photo and render, and solves pose as PnP**, then stretches the CAD model toward the car. **Closest to ISS-267. Read it in full.**
+- **Langer et al., BMVC 2021**, [arXiv 2111.05615](https://arxiv.org/pdf/2111.05615): retrieves a CAD model, **renders it, matches keypoints between photo and render, and solves pose as PnP**, then stretches the CAD model toward the car. **Closest to OPTS-267. Read it in full.**
 - **GSNet, ECCV 2020**, [paper](https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123600511.pdf): learned regressor; notes that EPnP fitting is slow. Not for a no-GPU prototype.
-- **PACE#**, [arXiv 2104.08383](https://arxiv.org/pdf/2104.08383): needed **66 manually labelled 3D keypoints on 79 CAD models**. A cost signal for ISS-266: every part needs labelled measured points.
+- **PACE#**, [arXiv 2104.08383](https://arxiv.org/pdf/2104.08383): needed **66 manually labelled 3D keypoints on 79 CAD models**. A cost signal for OPTS-266: every part needs labelled measured points.
 
 ### 4.3 Agent render-and-compare loops (the loop is not new)
 
@@ -128,12 +128,12 @@ These make organic, unstructured meshes from one picture, not parts with named j
 
 No photos, no generative models, no learned estimators.
 
-1. **Inputs.** A `spec.json` of published dimensions for one solo bus (length, width, height, wheelbase, axle positions, door and window rows), each with its source. This is the simplest ISS-265 reference sheet. The owner picks the bus.
-2. **Build.** A parametric Blender Python kit (R-205 A1; R-206 D7). Body sections, window row, two doors, four wheels. Named dimensions and joints, so the first ISS-266 part spec is written in the same change.
+1. **Inputs.** A `spec.json` of published dimensions for one solo bus (length, width, height, wheelbase, axle positions, door and window rows), each with its source. This is the simplest OPTS-265 reference sheet. The owner picks the bus.
+2. **Build.** A parametric Blender Python kit (R-205 A1; R-206 D7). Body sections, window row, two doors, four wheels. Named dimensions and joints, so the first OPTS-266 part spec is written in the same change.
 3. **Render.** Cycles on CPU: orthographic side and top views of the kit, and of a deliberately wrong start (length +10 %, window row shifted 300 mm).
 4. **Compare.** Measured points (wheel centres, window corners, door edges) from the OPTS drawing matched to the render. Correct the numbers, not the mesh.
 5. **Export.** One `.glb`; Khronos validator with zero errors; counts and bounds per R-206 §4.5 V1 to V3.
-6. **Pictures later**, only after ISS-271, as one extra reference with its licence recorded.
+6. **Pictures later**, only after OPTS-271, as one extra reference with its licence recorded.
 
 ### 6.2 Acceptance test (proposed; owner sets the numbers)
 
@@ -142,14 +142,14 @@ No photos, no generative models, no learned estimators.
 - **AT-3, manual override.** A number set by hand survives a rerun.
 - **AT-4, export.** `.glb` passes the Khronos validator with zero errors; counts and bounds match `expected.json`.
 - **AT-5, reproducibility.** Two runs of one input give the same output hash on one OS (R-206 AT1).
-- **AT-6, licence gate.** A reference picture with no recorded licence is rejected (ISS-265 done-when).
+- **AT-6, licence gate.** A reference picture with no recorded licence is rejected (OPTS-265 done-when).
 - **AT-7, no GPU.** AT-1 to AT-5 pass on a machine without GPU, Cycles on CPU.
 
 ---
 
 ## 7. Legal risks of photos and real operators' liveries [W; not legal advice]
 
-1. **A model measured from a CC BY-SA photo.** Is it an adaptation of the photo? Numbers taken from a photo are safer than an outline or textures copied from it. **Open.** The sources I read do not answer ISS-271's question.
+1. **A model measured from a CC BY-SA photo.** Is it an adaptation of the photo? Numbers taken from a photo are safer than an outline or textures copied from it. **Open.** The sources I read do not answer OPTS-271's question.
 2. **Photos of a bus.** Commons says the German freedom-of-panorama rule covers only the **exterior view** of works in public places, and §62 UrhG forbids modifications beyond technical necessity. A 3D model may reproduce more than a photo does, so the position depends on jurisdiction. [Commons FOP](https://commons.wikimedia.org/wiki/Commons:FOP), [Commons 3D models](https://commons.wikimedia.org/wiki/Commons:3D_models).
 3. **Liveries and advertising.** A Commons thread cites BGH I ZR 247/15 (AIDA), which discusses advertising artwork on buses and trucks; participants disagree on its reach. Italy has no general panorama exception. [Commons village pump](https://commons.wikimedia.org/wiki/Commons:VPC). **Advice:** no real operator livery or logo in a published pack; neutral colours and generic text.
 4. **Trademarks** on names, logos and manufacturer marks: not researched in depth. Use generic names unless the owner decides otherwise.
@@ -173,7 +173,7 @@ Per idea: what is new, how it works, the nearest work known from the searches of
 - Risk: rule gaps look like passes (R-205 A8 already says so).
 - Experiment: take ten rules from the validator, plant one violation in a bench, and check the question fires and the loop corrects it.
 
-**N2. Joint-named mismatch reports.** When two parts do not fit, the report names the joints on both sides (ISS-266 done-when), and the loop uses that name as a correction target.
+**N2. Joint-named mismatch reports.** When two parts do not fit, the report names the joints on both sides (OPTS-266 done-when), and the loop uses that name as a correction target.
 - New: correction targets are named joints of parts, not mesh regions.
 - Nearest: keypoint matching with labelled points (Langer 2021; PACE# 66 labels per 79 models).
 - Search: **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
@@ -182,7 +182,7 @@ Per idea: what is new, how it works, the nearest work known from the searches of
 
 **N3. Interval fitting for conflicting sources.** The reference sheet keeps contradictory dimensions as a band (for example 11.9 to 12.1 m), and the loop fits inside the band and reports where it had to choose.
 - New: the loop solves for a feasible set, not one value, and the report states the chosen point.
-- Nearest: not searched; ISS-265 records sources and estimates as text.
+- Nearest: not searched; OPTS-265 records sources and estimates as text.
 - Search: **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - Risk: more numbers to review; a band that is too wide hides errors.
 - Experiment: one bus with two conflicting lengths; the output must sit in the band and name both sources.
@@ -196,7 +196,7 @@ Per idea: what is new, how it works, the nearest work known from the searches of
 
 **N5. Human edits as a stored ledger.** Each hand-set number is stored with who set it and why, and every agent rerun reads the ledger first (AT-3 above).
 - New: a provenance ledger for content numbers, rather than a plain diff.
-- Nearest: the repository's own version control and the reference-sheet provenance rule (ISS-265).
+- Nearest: the repository's own version control and the reference-sheet provenance rule (OPTS-265).
 - Search: **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - Risk: stale overrides after a spec change.
 - Experiment: override one number, change the spec, rerun; the override must survive and be flagged as stale if the spec moved past it.
@@ -207,7 +207,7 @@ Per idea: what is new, how it works, the nearest work known from the searches of
 
 Each with a recommendation:
 
-1. **Keep pictures out of the first slice?** Recommend **yes** until ISS-271.
+1. **Keep pictures out of the first slice?** Recommend **yes** until OPTS-271.
 2. **Photogrammetry?** Recommend **none in the first slice**; if needed, COLMAP after reading its licence file.
 3. **Generative 3D?** Recommend **no**. Hunyuan3D 2.0 and Stable Fast 3D are out.
 4. **Native mesh or glTF?** Recommend **glTF for the first slice**, with a Rust importer as a later step.
@@ -239,7 +239,7 @@ Each with a recommendation:
 
 ## 11. What I did not check
 
-- The earlier project (ISS-270 part 1): not reachable.
+- The earlier project (OPTS-270 part 1): not reachable.
 - OpenSfM, build123d, other tools beyond those named.
 - MoGe licence; vehicle datasets such as ApolloCar3D.
 - Full texts of any paper: all results were snippets.
@@ -259,4 +259,4 @@ Web (search results read on 2026-12-31; none opened in full):
 - Tools and licences: [glTF-Validator](https://github.com/KhronosGroup/glTF-Validator); [glTF-Blender-IO](https://github.com/KhronosGroup/glTF-Blender-IO); [bpy on PyPI](https://pypi.org/project/bpy/4.3.0/)
 - Rights: [Commons FOP](https://commons.wikimedia.org/wiki/Commons:FOP); [Commons 3D models](https://commons.wikimedia.org/wiki/Commons:3D_models); [Commons village pump](https://commons.wikimedia.org/wiki/Commons:VPC)
 
-Repository (this worktree): [ISS-264](../../planning/issues/epics/ISS-264-vehicles-and-complex-objects-from-pictures.md), [ISS-265](../../planning/issues/epics/ISS-265-references-and-facts-for-a-rebuild.md), [ISS-266](../../planning/issues/epics/ISS-266-a-modular-system-of-vehicle-parts.md), [ISS-267](../../planning/issues/epics/ISS-267-the-rebuild-loop-from-pictures.md), [ISS-270](../../planning/issues/tasks/ISS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md), [ISS-271](../../planning/issues/tasks/ISS-271-rights-on-pictures-designs-and-names.md), [ISS-272](../../planning/issues/tasks/ISS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md), [M-0210](../../../docs/src/roadmap/phase-21/M-0210.md), [R-205](blender-toolkit/205-novel-approaches.md), [R-206](blender-toolkit/206-strategy.md), [ADR-0002](../../src/adr/0002-clean-room-policy.md), [ADR-0059](../../src/adr/0059-native-formats-read-only-omsi.md), [ADR-0061](../../src/adr/0061-anima-language.md), [content-assets](../../src/editor/content-assets.md), [content-vehicles](../../src/editor/content-vehicles.md), `Cargo.toml`, `crates/opts-model/src/pack.rs`, `crates/opts-model/src/pack_validate.rs`.
+Repository (this worktree): [OPTS-264](../../planning/issues/epics/OPTS-264-vehicles-and-complex-objects-from-pictures.md), [OPTS-265](../../planning/issues/epics/OPTS-265-references-and-facts-for-a-rebuild.md), [OPTS-266](../../planning/issues/epics/OPTS-266-a-modular-system-of-vehicle-parts.md), [OPTS-267](../../planning/issues/epics/OPTS-267-the-rebuild-loop-from-pictures.md), [OPTS-270](../../planning/issues/tasks/OPTS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md), [OPTS-271](../../planning/issues/tasks/OPTS-271-rights-on-pictures-designs-and-names.md), [OPTS-272](../../planning/issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md), [M-0210](../../../docs/src/roadmap/phase-21/M-0210.md), [R-205](blender-toolkit/205-novel-approaches.md), [R-206](blender-toolkit/206-strategy.md), [ADR-0002](../../src/adr/0002-clean-room-policy.md), [ADR-0059](../../src/adr/0059-native-formats-read-only-omsi.md), [ADR-0061](../../src/adr/0061-anima-language.md), [content-assets](../../src/editor/content-assets.md), [content-vehicles](../../src/editor/content-vehicles.md), `Cargo.toml`, `crates/opts-model/src/pack.rs`, `crates/opts-model/src/pack_validate.rs`.

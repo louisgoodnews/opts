@@ -69,7 +69,7 @@ pub struct VehicleScripts {
     /// The input table resolved against the engine: what the host feeds, and which names the
     /// scripts own (the host leaves those alone, so a pedal the script writes stays).
     pub plan: FeedPlan,
-    /// Where the scripts keep the electric state of charge (ISS-042); `None` for a diesel vehicle.
+    /// Where the scripts keep the electric state of charge (OPTS-042); `None` for a diesel vehicle.
     pub charge: Option<ElectricCharge>,
     /// The variable the electrics fault flag is written to (M-0157); `None` for a vehicle without
     /// electrics scripts.

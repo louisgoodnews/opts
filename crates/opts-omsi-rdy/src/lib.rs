@@ -7,7 +7,7 @@
 //! [`opts_omsi_binary::formats::o3d`] and exposes the result under the `.rdy` name.
 //!
 //! Pure in-memory parser over a byte slice: no file I/O, no engine (ADR-0002). Census and header
-//! evidence: `docs/src/formats/text/misc-types.md#rdy`. Reader issue: ISS-110.
+//! evidence: `docs/src/formats/text/misc-types.md#rdy`. Reader issue: OPTS-110.
 
 #![warn(missing_docs)]
 #![deny(unsafe_code)]

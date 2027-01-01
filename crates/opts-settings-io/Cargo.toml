@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Settings file I/O: settings.toml, settings.db and the background writer (split out of opts-game, ISS-068 remainder)."
+description = "Settings file I/O: settings.toml, settings.db and the background writer (split out of opts-game, OPTS-068 remainder)."
 repository.workspace = true
 
 [lints]

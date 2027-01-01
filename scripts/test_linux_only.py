@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests of the scripts that start the game with throw-away XDG_* folders (ISS-198). With a faked
+"""Tests of the scripts that start the game with throw-away XDG_* folders (OPTS-198). With a faked
 system name other than Linux they exit with code 2, name Linux, and create no folder and start no
 program, also without arguments. `streaming-perf.py analyse` keeps working on every system.
 The system name is faked with a `uname` on the PATH (shell scripts) and with platform.system()

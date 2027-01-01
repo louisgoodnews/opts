@@ -1,5 +1,5 @@
 //! The readback of the door flags: a person boards through an entry whose `PAX_Entry0_Open` the
-//! scripts set, and not through one they leave shut (ISS-013, M-0101).
+//! scripts set, and not through one they leave shut (OPTS-013, M-0101).
 
 use bevy::ecs::system::SystemState;
 use bevy::prelude::*;

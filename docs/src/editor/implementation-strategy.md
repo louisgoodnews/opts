@@ -23,7 +23,7 @@
 | Loader extraction ([M-0046](../roadmap/phase-4/M-0046.md)) | Planned | needed for element-level rebuild; the first slice rebuilds whole tiles and does not wait for it |
 | Modding layout (M-0031), creator tooling (M-0033) | Planned; no milestone files yet | needed for the content pack manager |
 | Script editors ([M-0055](../roadmap/phase-6/M-0055.md), [M-0056](../roadmap/phase-6/M-0056.md)) | Specified | the editor's Script tab, later slices |
-| Procedural builder ([M-0181](../roadmap/phase-14/M-0181.md), ISS-145) | Proposed | after the editor shell |
+| Procedural builder ([M-0181](../roadmap/phase-14/M-0181.md), OPTS-145) | Proposed | after the editor shell |
 | Scenario editor ([M-0172](../roadmap/phase-18/M-0172.md)) | Proposed, not approved | later slices |
 | Vehicle profile ([M-0135](../roadmap/phase-14/M-0135.md), [M-0136](../roadmap/phase-14/M-0136.md)) | Proposed | one schema, see ADR-0060 |
 
@@ -73,7 +73,7 @@ Ranked by value against effort and risk. All of them fit ADR-0059: they write na
 3. **Content pack manager.** Installs, enables and orders native packages in OPTS' content directories, with dependency checks. Needs the modding milestone M-0031.
 4. **Scenario and challenge editor (M-0172).** Scenarios in TOML. Its scoring must not fork the ticket model. Needs M-0051 and M-0101.
 5. **Route and timetable editor on SQLite.** The `.hof` database of ADR-0059 §5. High effort. Needs S9.
-6. **Procedural generator (ISS-145, M-0181).** Houses, streets, walkways and trees as native files. Needs S2.
+6. **Procedural generator (OPTS-145, M-0181).** Houses, streets, walkways and trees as native files. Needs S2.
 7. **Bus-board and ticket-printer layout designer.** Built on the translated `.hof` structure. Tracked under M-0169. Needs item 5.
 
 ## 7. Open questions (not yet answered)

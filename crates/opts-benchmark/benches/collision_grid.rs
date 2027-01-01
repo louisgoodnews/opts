@@ -1,6 +1,6 @@
 //! Criterion benchmark of the collision grid: `opts_collision::ColliderGrid` (a `HashMap` with
 //! the default SipHash) against a bench-local CSR grid, and against a bench-local copy of the
-//! HashMap grid with a cheap hasher (ISS-239, ISS-173).
+//! HashMap grid with a cheap hasher (OPTS-239, OPTS-173).
 //!
 //! Setup: 10 000 synthetic boxes from a fixed seed (centres in a 1 km square, half-extents 1 to 4 m,
 //! uniform headings), 16 m cells. Queries: 10 000 points in a 1.1 km square (some hit, some fall in

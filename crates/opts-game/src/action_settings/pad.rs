@@ -1,4 +1,4 @@
-//! The gamepad and wheel bindings in the settings (ISS-049): the `controls.pad.<id>` rows and the
+//! The gamepad and wheel bindings in the settings (OPTS-049): the `controls.pad.<id>` rows and the
 //! sync that keeps [`opts_bevy::gamepad_input::PadBindings`] equal to them. A row holds an axis or
 //! a button name (see `opts_bevy::gamepad_input`), not a key chord, and is typed as free text: a
 //! name that is not understood is logged and the default stands.

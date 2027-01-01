@@ -1,5 +1,5 @@
-//! ISS-144: the light map of a scenery part that is window glass. The glass copy takes the
-//! brightness in its light input, as vehicle glass does (ISS-142); the copy-on-write rule is the
+//! OPTS-144: the light map of a scenery part that is window glass. The glass copy takes the
+//! brightness in its light input, as vehicle glass does (OPTS-142); the copy-on-write rule is the
 //! scenery one (`SceneryLightMap::in_place`).
 
 use super::*;

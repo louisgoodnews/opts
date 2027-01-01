@@ -1,4 +1,4 @@
-//! Startup open of the catalogue under a writer that holds the write lock (ISS-131).
+//! Startup open of the catalogue under a writer that holds the write lock (OPTS-131).
 //!
 //! Every open writes to the catalogue (schema prepare), so a writer holding the lock makes it
 //! wait for rusqlite's 5000 ms busy timeout. Integration test so that `CARGO_TARGET_TMPDIR` is set.

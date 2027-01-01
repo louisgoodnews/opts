@@ -1,4 +1,4 @@
-//! Ctrl+W is the wiper key (ISS-274): it must not press the throttle, which is on W alone.
+//! Ctrl+W is the wiper key (OPTS-274): it must not press the throttle, which is on W alone.
 
 use super::*;
 use bevy::input::{

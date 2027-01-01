@@ -1,4 +1,4 @@
-//! OPTS glTF importer rules (ISS-213, strategy S7 of the Blender toolkit).
+//! OPTS glTF importer rules (OPTS-213, strategy S7 of the Blender toolkit).
 //!
 //! The rules are pure functions over a [`MeshSummary`]. The glTF reader only reads the JSON chunk
 //! of a `.glb` from bytes the caller supplies; there is no Bevy, no OMSI data and no file access

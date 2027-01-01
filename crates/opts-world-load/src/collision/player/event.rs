@@ -1,4 +1,4 @@
-//! Contact event and collision energy calculation for M-0171 / ISS-044 (decision 0078).
+//! Contact event and collision energy calculation for M-0171 / OPTS-044 (decision 0078).
 
 use opts_bevy::bevy::prelude::*;
 

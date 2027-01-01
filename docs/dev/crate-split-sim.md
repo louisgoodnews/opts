@@ -1,6 +1,6 @@
-# Split plan: opts-sim to opts-collision (ISS-034 budget room)
+# Split plan: opts-sim to opts-collision (OPTS-034 budget room)
 
-> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](../planning/issues/gaps/ISS-034-total-line-budget.md)).
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([OPTS-034](../planning/issues/gaps/OPTS-034-total-line-budget.md)).
 
 | Field | Value |
 | :--- | :--- |

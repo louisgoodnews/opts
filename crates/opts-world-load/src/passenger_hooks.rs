@@ -1,4 +1,4 @@
-//! The passenger rig as the world load sees it (ISS-064): the load attaches a vehicle's rig and
+//! The passenger rig as the world load sees it (OPTS-064): the load attaches a vehicle's rig and
 //! joins the units of its chain through the hook this module defines. The rig is a Bevy component
 //! with its systems, and those stay in `opts-game`; this crate does not depend on them. The
 //! implementation is `opts-game`'s `world_passenger_hooks::GamePassengerHooks`.
@@ -24,7 +24,7 @@ pub struct RigCounts {
 
 /// The calls the world load makes into the passenger rig of `opts-game`. Each method forwards to
 /// the rig's own code with the same arguments, in the same order, as the load used to call it
-/// directly (ISS-064).
+/// directly (OPTS-064).
 pub trait PassengerHooks: Send + Sync {
     /// `PassengerRig::from_files`, then the insert of the rig on `root`. Returns `None` and inserts
     /// nothing when the cabin has no entry or the paths no pathpoint.
@@ -72,7 +72,7 @@ impl PassengerHooks for NoPassengerHooks {
 }
 
 impl WorldLoadJob {
-    /// Sets the passenger hooks of `opts-game` (ISS-064).
+    /// Sets the passenger hooks of `opts-game` (OPTS-064).
     pub fn set_passenger_hooks(&mut self, hooks: Arc<dyn PassengerHooks>) {
         self.passenger_hooks = hooks;
     }

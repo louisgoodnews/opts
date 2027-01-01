@@ -1,4 +1,4 @@
-//! Size-based rolling log file writer (ISS-152 story L).
+//! Size-based rolling log file writer (OPTS-152 story L).
 //!
 //! Writes to `<dir>/<file_name>` and rolls it to `<dir>/<file_name>.1`, `.2`, ...
 //! whenever appending a write would exceed `max_bytes`.

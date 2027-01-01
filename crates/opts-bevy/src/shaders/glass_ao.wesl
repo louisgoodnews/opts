@@ -9,7 +9,7 @@ import bevy_pbr::render::{
 };
 
 @group(constants::MATERIAL_BIND_GROUP) @binding(120) var<uniform> glass_ao: vec4<f32>;
-// ISS-142: light-map emission. `glass_light.x` is the driver's factor times its gain; the light map
+// OPTS-142: light-map emission. `glass_light.x` is the driver's factor times its gain; the light map
 // is the base material's emissive texture, which the base colour does not carry for a light-mapped part.
 @group(constants::MATERIAL_BIND_GROUP) @binding(121) var<uniform> glass_light: vec4<f32>;
 @group(constants::MATERIAL_BIND_GROUP) @binding(122) var glass_emissive: texture_2d<f32>;
@@ -18,7 +18,7 @@ import bevy_pbr::render::{
 @fragment
 fn fragment(in: VertexOutput, @builtin(front_facing) is_front: bool) -> FragmentOutput {
     var pbr_input = pbr_input_from_standard_material(in, is_front);
-    // ISS-136: with the normal prepass present (AO on), Bevy takes the shading normal from the
+    // OPTS-136: with the normal prepass present (AO on), Bevy takes the shading normal from the
     // opaque surface behind the pane, which lights the pane as if it were that surface. The pane
     // uses its own world normal. Without the prepass this equals the geometric normal already.
     pbr_input.N = normalize(in.world_normal);

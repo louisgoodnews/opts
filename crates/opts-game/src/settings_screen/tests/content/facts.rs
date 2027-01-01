@@ -5,7 +5,7 @@ use super::*;
 /// M-0088: whatever the facts cost, the page builds within a frame budget, shows "Calculating..."
 /// and fills in when the answer arrives. The provider takes 3 seconds in all.
 ///
-/// Frame cost is measured as CPU time, not wall time (ISS-030, owner decision on the load-sensitive
+/// Frame cost is measured as CPU time, not wall time (OPTS-030, owner decision on the load-sensitive
 /// wall-clock check). Each frame's cost is the CPU time the calling thread (`CLOCK_THREAD_CPUTIME_ID`)
 /// spends inside `app.update()`. The median of five idle frames while the facts are still pending is
 /// the baseline; the worst frame during fill-in must stay under ten times that baseline.

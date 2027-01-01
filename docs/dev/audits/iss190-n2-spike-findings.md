@@ -1,17 +1,17 @@
-# ISS-190 findings: N2 snapshot-then-commit, steady-state breakdown and speed-up bound
+# OPTS-190 findings: N2 snapshot-then-commit, steady-state breakdown and speed-up bound
 
 - **Date:** 2026-12-13
-- **Issue:** [ISS-190](../../planning/issues/tasks/ISS-190-perf-n2-snapshot-commit-spike.md) (supersedes [ISS-166](../../planning/issues/tasks/ISS-166-perf-n2-snapshot-commit-traffic.md))
+- **Issue:** [OPTS-190](../../planning/issues/tasks/OPTS-190-perf-n2-snapshot-commit-spike.md) (supersedes [OPTS-166](../../planning/issues/tasks/OPTS-166-perf-n2-snapshot-commit-traffic.md))
 - **Recommendation:** no-go for N2 as specified. **Proposed, not decided:** the owner decides.
 - **Base:** `8bfa439c` (master changed only docs after it). No code changed; the instrumentation used for the breakdown was reverted before this note was written.
 
 ## 1. Result in one paragraph
 
-Even if every phase except the phantom scan ran perfectly in parallel on 8 workers, the speed-up would be about 1.65 to 1.98 times, depending on the agent count. ISS-190 falsifies N2 when the speed-up at 8 workers is below 2 times. The measured bound is below 2 times at every size, so the speed-up criterion is met for falsification. The hash criterion (identical state for 1, 2, 4 and 8 workers) needs N2 code and is **not tested** here.
+Even if every phase except the phantom scan ran perfectly in parallel on 8 workers, the speed-up would be about 1.65 to 1.98 times, depending on the agent count. OPTS-190 falsifies N2 when the speed-up at 8 workers is below 2 times. The measured bound is below 2 times at every size, so the speed-up criterion is met for falsification. The hash criterion (identical state for 1, 2, 4 and 8 workers) needs N2 code and is **not tested** here.
 
 ## 2. Corrections to earlier notes
 
-- The steady-state breakdown recorded before the phantom-scan block skip (`5cddc00a`) put about 95 % in `add_phantoms` and about 2 % in accel. Both figures are **superseded**. The breakdown below, after that change, shows phantoms at 43 to 55 % and IDM accel at 19 to 23 %. The ISS-190 and M-0185 notes that said "about 2 % accel" are corrected by this note.
+- The steady-state breakdown recorded before the phantom-scan block skip (`5cddc00a`) put about 95 % in `add_phantoms` and about 2 % in accel. Both figures are **superseded**. The breakdown below, after that change, shows phantoms at 43 to 55 % and IDM accel at 19 to 23 %. The OPTS-190 and M-0185 notes that said "about 2 % accel" are corrected by this note.
 
 ## 3. Method
 
@@ -59,7 +59,7 @@ If the phantom scan were parallelised as a separate change, the bound would rise
 
 ## 7. Falsification status
 
-| Criterion (from ISS-190) | Result |
+| Criterion (from OPTS-190) | Result |
 | :--- | :--- |
 | Speed-up at 8 workers below 2 times falsifies N2 | Met by both bounds (section 6) |
 | Final-state hash identical for 1, 2, 4 and 8 workers | **Not tested**: needs N2 code |

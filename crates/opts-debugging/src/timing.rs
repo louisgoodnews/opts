@@ -1,4 +1,4 @@
-//! Lightweight named timing spans (ISS-152 story D, std-only).
+//! Lightweight named timing spans (OPTS-152 story D, std-only).
 //!
 //! Records how long a named operation took using [`std::time::Instant`]. Because `opts-debugging`
 //! stays std-only (decision 0058 / D4), callers pass a sink closure or inspect the returned

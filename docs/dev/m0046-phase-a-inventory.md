@@ -3,14 +3,14 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Milestone** | [M-0046](../src/roadmap/phase-4/M-0046.md) World Loader, Phase A (Plan) |
-| **Issue** | [ISS-069](../planning/issues/tasks/ISS-069-world-loader-home-in-opts-bevy.md) (the target crate is an open owner decision) |
+| **Issue** | [OPTS-069](../planning/issues/tasks/OPTS-069-world-loader-home-in-opts-bevy.md) (the target crate is an open owner decision) |
 | **Status** | Documents only, 2026-12-09. No code changed. Written from the tree at `master` `273dd415`. |
-| **Relates to** | [ISS-064](../planning/issues/epics/ISS-064-epic-split-opts-game.md), [editor implementation strategy](../src/editor/implementation-strategy.md) §4 (Sprint 1, item 4) |
+| **Relates to** | [OPTS-064](../planning/issues/epics/OPTS-064-epic-split-opts-game.md), [editor implementation strategy](../src/editor/implementation-strategy.md) §4 (Sprint 1, item 4) |
 
 Phase A asks for two things: the interface between `WorldLoadJob` (game session: map choice, entry
 point, vehicle) and the loader (tiles, caches, decode pool), and the list of `opts-game` types that
 still have to move. The list below is based on the current code, not on the M-0046 text, which
-predates the ISS-064 split.
+predates the OPTS-064 split.
 
 ## 1. Where the code stands
 
@@ -20,11 +20,11 @@ The loader was moved elsewhere first:
 | Piece | Home now | Evidence |
 | :--- | :--- | :--- |
 | `WorldLoadJob` and the closure it reaches (tiles, terrain, splines, scenery, sky, text textures, job, reload, traffic, pedestrians, rail, vehicle segments) | crate `opts-world-load` (about 4,060 lines of Rust, 38 `mod` or `pub mod` lines in `lib.rs`) | `crates/opts-world-load/src/lib.rs:1-8`; `crates/opts-world-load/Cargo.toml` |
-| Traffic, pedestrians, articulated-segment spawning | `opts-world-load` (`traffic.rs`, `pedestrians.rs`, `vehicle.rs`) | ISS-069, Evidence |
+| Traffic, pedestrians, articulated-segment spawning | `opts-world-load` (`traffic.rs`, `pedestrians.rs`, `vehicle.rs`) | OPTS-069, Evidence |
 | Repaint discovery | `opts-repaints` (a dependency of `opts-world-load`) | `crates/opts-world-load/Cargo.toml` line 34 |
 | Consumers that only read the job | still `opts-game`: `omsi_world/ground_follow`, `omsi_world/overlay`, `omsi_world/overlay_info`, `omsi_world/spatial_zone_overlay` | `crates/opts-game/src/in_game/omsi_world/mod.rs` |
 
-So M-0046's "move into `opts-bevy`" is not what happened. ISS-069 records that the owner has to
+So M-0046's "move into `opts-bevy`" is not what happened. OPTS-069 records that the owner has to
 choose between two targets: `opts-world-load` as the final home, or a further move into `opts-bevy`.
 This inventory does not choose.
 
@@ -88,7 +88,7 @@ text does not mention.
 
 | Item | State |
 | :--- | :--- |
-| Move `ground`, `tile_ground`, `tile`, `trees`, `job` | Moved to `opts-world-load` (under ISS-064) |
+| Move `ground`, `tile_ground`, `tile`, `trees`, `job` | Moved to `opts-world-load` (under OPTS-064) |
 | Move traffic, pedestrians, segment spawning, repaint discovery | Moved (see §1) |
 | Move the reporting modal; drop `opts-gui` from `opts-bevy` | Open (§4) |
 | Phase C: headless test on a synthetic map through the plugin | Open; not part of this inventory |

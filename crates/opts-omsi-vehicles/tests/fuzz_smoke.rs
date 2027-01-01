@@ -1,4 +1,4 @@
-//! No-panic smoke test for the `.bus` vehicle manifest reader (ISS-006).
+//! No-panic smoke test for the `.bus` vehicle manifest reader (OPTS-006).
 //!
 //! Mirrors `fuzz/fuzz_targets/bus_parse.rs` without needing cargo-fuzz: every prefix of a small
 //! synthetic manifest, then 2000 random byte strings from a fixed seed. The sample is built in

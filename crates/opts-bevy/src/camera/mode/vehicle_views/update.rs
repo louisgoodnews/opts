@@ -12,7 +12,7 @@ type UnitFrame = (&'static Transform, &'static GlobalTransform, Has<ChildOf>);
 type UnitsOnly = (Without<PlayerVehicle>, Without<crate::MainCamera>);
 type PlayerNotCamera = (With<PlayerVehicle>, Without<crate::MainCamera>);
 
-/// The head tracker's look (ISS-045), zero when the tracker or its settings are absent.
+/// The head tracker's look (OPTS-045), zero when the tracker or its settings are absent.
 #[derive(SystemParam)]
 pub struct HeadLook<'w> {
     head: Option<Res<'w, HeadTrackState>>,
@@ -41,7 +41,7 @@ pub fn update_cockpit_camera(
     if state.mode != CameraMode::Cockpit {
         return;
     }
-    // The head's look (ISS-045) adds to the mouse look; zero when head tracking is off.
+    // The head's look (OPTS-045) adds to the mouse look; zero when head tracking is off.
     let (head_yaw, head_pitch) = head.angles();
     let (Ok((vehicle_tf, bus)), Ok((mut tf, mut proj))) = (vehicle.single(), camera.single_mut())
     else {

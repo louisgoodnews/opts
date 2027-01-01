@@ -30,7 +30,7 @@ Done this session (evidence in `docs/dev/ui-checks/`):
 | M-0117 | Braking and exhaust on dry, wet and snow: feel and look |
 | M-0138, M-0104 | Screenshot recipes and visual confirmation of meshes |
 | M-0137 | In-game editor interaction feel |
-| M-0176 (ISS-141, 142, 143) | Glass on traffic, trains and scenery |
+| M-0176 (OPTS-141, 142, 143) | Glass on traffic, trains and scenery |
 | M-0053 | Sign of the articulation alpha by comparison with OMSI itself (needs someone with OMSI running) |
 | M-0124 | Passenger load: the debug panel does not exist; the check needs a way to see the mass first |
 

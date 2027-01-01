@@ -1,8 +1,8 @@
-# ISS-162, ISS-167, ISS-172, ISS-173, ISS-178: simulation data structures (desk research)
+# OPTS-162, OPTS-167, OPTS-172, OPTS-173, OPTS-178: simulation data structures (desk research)
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue(s) | [ISS-162](../../planning/issues/tasks/ISS-162-perf-allocation-per-step.md), [ISS-167](../../planning/issues/tasks/ISS-167-perf-n3-script-tape.md), [ISS-172](../../planning/issues/tasks/ISS-172-perf-n8-arc-length-tables.md), [ISS-173](../../planning/issues/tasks/ISS-173-perf-n9-class-collision-grids.md), [ISS-178](../../planning/issues/tasks/ISS-178-perf-c5-opts-simd-math.md) |
+| Issue(s) | [OPTS-162](../../planning/issues/tasks/OPTS-162-perf-allocation-per-step.md), [OPTS-167](../../planning/issues/tasks/OPTS-167-perf-n3-script-tape.md), [OPTS-172](../../planning/issues/tasks/OPTS-172-perf-n8-arc-length-tables.md), [OPTS-173](../../planning/issues/tasks/OPTS-173-perf-n9-class-collision-grids.md), [OPTS-178](../../planning/issues/tasks/OPTS-178-perf-c5-opts-simd-math.md) |
 | Milestones | M-0191, M-0194, M-0195, M-0196, M-0200 (phase 20) |
 | Date | 2026-12-23 |
 | Base commit | `99709fa0` |
@@ -11,7 +11,7 @@
 
 Tags: [K] code fact (file and line opened at this commit), 🌐 public literature, 📚 community fact, ❓ unverified.
 
-Note on the M-0185 slices: `6fd93131`, `c24257e6`, `f3fbb22c` and `816c4779` are ancestors of the ISS-190 baseline `8bfa439c`. They changed the code the audit and the issues cite, so most cited lines are stale (section 8).
+Note on the M-0185 slices: `6fd93131`, `c24257e6`, `f3fbb22c` and `816c4779` are ancestors of the OPTS-190 baseline `8bfa439c`. They changed the code the audit and the issues cite, so most cited lines are stale (section 8).
 
 ---
 
@@ -19,23 +19,23 @@ Note on the M-0185 slices: `6fd93131`, `c24257e6`, `f3fbb22c` and `816c4779` are
 
 | Question | Answer | Confidence | Evidence section |
 | :--- | :--- | :--- | :--- |
-| ISS-162: per-step allocations | About 15 fixed allocation sites per step, plus one per agent (`lookahead`). Per bake, `flush` allocates and sorts. `by_lane` is already reused, so part of the audit's rebuild cost is gone. | high (sites); low (counts, not measured) | 2.1 |
-| ISS-162: how to count, licences | `stats_alloc` (MIT) or `dhat` (MIT OR Apache-2.0). A hand-written counter needs `unsafe`; the only precedent is test-scoped (`fuzz_parsers.rs:18`). ISS-182 does not name bench code. | high | 2.3 |
-| ISS-162: proposed | Go on buffer reuse (approved as R8). Measure first on the allocator. No allocator crate without the count. | medium | 2.4 |
-| ISS-167: does the VM look names up at run time? | No, for variables, string variables, constants, curves and system values: all are `Vec` slots resolved at compile time. Run-time name or hash work remains for macro calls, events, external calls, string ops, and on the host side (AI traffic frame). The audit's premise (indexed flat tape) is already the design. | high | 3.1 |
-| ISS-167: proposed | No-go for the tape as specified. Measure first on the host by-name write path (`ai_script/frame.rs:66-68`, `inspect.rs:23-32`). | medium | 3.4 |
-| ISS-172: how `point_at` works now | Closed form for a line or an arc (`geometry.rs:59-71`). No segment search. `s` is already arc length. No cumulative table exists. | high | 4.1 |
-| ISS-172: proposed | No-go for the arc-length table as specified. The 1e-9 m criterion cannot hold with a 1 m table on curves. Measure first on the two real costs: per-step sample build and the O(obstacles × lanes) scan. | high (no-go); medium (measure) | 4.5 |
-| ISS-173: current grid and query | `HashMap<(i32,i32), Vec<(K, Obb)>>`, 16 m cells, one hash lookup per cell in the query window. Users are static and tile-keyed only. No traffic box grid exists. | high | 5.1 |
-| ISS-173: proposed | Measure first. CSR prototype lives in the bench only. Go only if ≥1.5× per query at 10k boxes with identical results. | medium | 5.4 |
-| ISS-178: `std::simd` state | Nightly-only (`portable_simd`, tracking issue #86656), per search snippets. Not usable on the pinned stable 1.97.1. | medium (snippets only; `doc.rust-lang.org` did not resolve) | 6.1 |
-| ISS-178: stable alternatives | `wide` 1.8.0: Zlib OR Apache-2.0 OR MIT, needs Rust 1.90. Also autovectorisable SoA scalar code (no crate, no `unsafe`). | high (licences); medium (fit) | 6.2 |
-| ISS-178: determinism | `powf` in IDM (`lib.rs:149`) is a libm call; a vector `pow` would not keep bits. `sqrt`, `+`, `*`, `/` in fixed order are IEEE-exact. Rust FMA rule: not confirmed by a fetched source. | medium | 6.4 |
-| ISS-178: proposed | Measure first with a scalar SoA batch and a Criterion bench. No crate and no `unsafe` unless the bench shows a gain. | medium | 6.5 |
+| OPTS-162: per-step allocations | About 15 fixed allocation sites per step, plus one per agent (`lookahead`). Per bake, `flush` allocates and sorts. `by_lane` is already reused, so part of the audit's rebuild cost is gone. | high (sites); low (counts, not measured) | 2.1 |
+| OPTS-162: how to count, licences | `stats_alloc` (MIT) or `dhat` (MIT OR Apache-2.0). A hand-written counter needs `unsafe`; the only precedent is test-scoped (`fuzz_parsers.rs:18`). OPTS-182 does not name bench code. | high | 2.3 |
+| OPTS-162: proposed | Go on buffer reuse (approved as R8). Measure first on the allocator. No allocator crate without the count. | medium | 2.4 |
+| OPTS-167: does the VM look names up at run time? | No, for variables, string variables, constants, curves and system values: all are `Vec` slots resolved at compile time. Run-time name or hash work remains for macro calls, events, external calls, string ops, and on the host side (AI traffic frame). The audit's premise (indexed flat tape) is already the design. | high | 3.1 |
+| OPTS-167: proposed | No-go for the tape as specified. Measure first on the host by-name write path (`ai_script/frame.rs:66-68`, `inspect.rs:23-32`). | medium | 3.4 |
+| OPTS-172: how `point_at` works now | Closed form for a line or an arc (`geometry.rs:59-71`). No segment search. `s` is already arc length. No cumulative table exists. | high | 4.1 |
+| OPTS-172: proposed | No-go for the arc-length table as specified. The 1e-9 m criterion cannot hold with a 1 m table on curves. Measure first on the two real costs: per-step sample build and the O(obstacles × lanes) scan. | high (no-go); medium (measure) | 4.5 |
+| OPTS-173: current grid and query | `HashMap<(i32,i32), Vec<(K, Obb)>>`, 16 m cells, one hash lookup per cell in the query window. Users are static and tile-keyed only. No traffic box grid exists. | high | 5.1 |
+| OPTS-173: proposed | Measure first. CSR prototype lives in the bench only. Go only if ≥1.5× per query at 10k boxes with identical results. | medium | 5.4 |
+| OPTS-178: `std::simd` state | Nightly-only (`portable_simd`, tracking issue #86656), per search snippets. Not usable on the pinned stable 1.97.1. | medium (snippets only; `doc.rust-lang.org` did not resolve) | 6.1 |
+| OPTS-178: stable alternatives | `wide` 1.8.0: Zlib OR Apache-2.0 OR MIT, needs Rust 1.90. Also autovectorisable SoA scalar code (no crate, no `unsafe`). | high (licences); medium (fit) | 6.2 |
+| OPTS-178: determinism | `powf` in IDM (`lib.rs:149`) is a libm call; a vector `pow` would not keep bits. `sqrt`, `+`, `*`, `/` in fixed order are IEEE-exact. Rust FMA rule: not confirmed by a fetched source. | medium | 6.4 |
+| OPTS-178: proposed | Measure first with a scalar SoA batch and a Criterion bench. No crate and no `unsafe` unless the bench shows a gain. | medium | 6.5 |
 
 ---
 
-## 2. ISS-162: allocation per step and per bake
+## 2. OPTS-162: allocation per step and per bake
 
 ### 2.1 Per-step allocation sites (current code)
 
@@ -75,9 +75,9 @@ Estimate, not measured: about 15 fixed sites plus one per agent, so about N + 15
 | `dhat` | MIT OR Apache-2.0 | 0.3.3 (2024-02-04) | No | Heap profiler with output files. Heavier; good for attribution. |
 | hand-written counter | n/a | n/a | Yes: `unsafe impl GlobalAlloc` | Precedent: `crates/opts-omsi/tests/fuzz_parsers/alloc.rs:25`, allowed by `#[allow(unsafe_code)]` at `crates/opts-omsi/tests/fuzz_parsers.rs:18`. |
 
-ISS-182 allows `unsafe` in one reviewed crate for memory mapping (M-0197) and one for SIMD (M-0200). It does not name bench or test code. The workspace lint is `unsafe_code = "deny"` (`Cargo.toml:170-171`). The only precedent is test-scoped.
+OPTS-182 allows `unsafe` in one reviewed crate for memory mapping (M-0197) and one for SIMD (M-0200). It does not name bench or test code. The workspace lint is `unsafe_code = "deny"` (`Cargo.toml:170-171`). The only precedent is test-scoped.
 
-Recommendation (proposed): use `stats_alloc` in a bench binary. Then OPTS writes no `unsafe`, and ISS-182 is not touched. M-0191 requires an ADR for any new dependency; I did not read the full CONTRIBUTING rule (section 8).
+Recommendation (proposed): use `stats_alloc` in a bench binary. Then OPTS writes no `unsafe`, and OPTS-182 is not touched. M-0191 requires an ADR for any new dependency; I did not read the full CONTRIBUTING rule (section 8).
 
 `mimalloc` is not in the lockfile (checked). crates.io: `mimalloc` 3.7.3, MIT, updated 2026-12-23. Measure first.
 
@@ -94,7 +94,7 @@ Recommendation (proposed): use `stats_alloc` in a bench binary. Then OPTS writes
 
 ---
 
-## 3. ISS-167: script VM and the tape
+## 3. OPTS-167: script VM and the tape
 
 ### 3.1 What is resolved at compile time
 
@@ -139,7 +139,7 @@ Conclusion: the common data path (variables, constants, curves, system values) d
 
 ---
 
-## 4. ISS-172: arc-length tables for lanes
+## 4. OPTS-172: arc-length tables for lanes
 
 ### 4.1 How `point_at` works now
 
@@ -159,16 +159,16 @@ Conclusion: the common data path (variables, constants, curves, system values) d
 ### 4.3 Costs that remain (code facts; sizes from the bench topology)
 
 1. Per-step sample build. `add_phantoms` builds `arc_samples(length)` for every lane on every step when any obstacle exists (`obstacles.rs:89-93`, `footprint.rs:16-24`). A 2 km lane gives 2001 values. `traffic_step.rs` has ceil(agents/100) roads of 2 km: 10, 50 and 100 lanes at 1k, 5k, 10k agents. That is about 20k, 100k and 200k pushes and 0.16, 0.8 and 1.6 MB written per step, plus reallocation. It does not depend on obstacle positions. It is the same kind of "sample table" as N8, rebuilt every step. Cache it per lane.
-2. O(obstacles × lanes) coarse test: one `point_at` and one distance per pair, per step. A spatial index over lanes is the fix (ISS-174, C1). An arc table does not change this term.
+2. O(obstacles × lanes) coarse test: one `point_at` and one distance per pair, per step. A spatial index over lanes is the fix (OPTS-174, C1). An arc table does not change this term.
 3. Block-skipping in `footprint_span` is already in place; its effect is not measured.
 
-ISS-190 phase shares (`docs/dev/audits/iss190-n2-spike-findings.md` §5; base `8bfa439c`, which includes these slices): phantoms 54.9 % (1k), 42.8 % (5k), 46.3 % (10k). These include items 1 and 2 and do not separate them.
+OPTS-190 phase shares (`docs/dev/audits/iss190-n2-spike-findings.md` §5; base `8bfa439c`, which includes these slices): phantoms 54.9 % (1k), 42.8 % (5k), 46.3 % (10k). These include items 1 and 2 and do not separate them.
 
 ### 4.4 Accuracy and the 1e-9 m criterion
 
 - Linear interpolation on a circular arc with step h has chord error of about h²/(8R) (standard circle geometry; [K]-derived, not cited). With h = 1 m: R = 5 m gives 2.5 cm; R = 10 m gives 1.25 cm; R = 50 m gives 2.5 mm. Straight lanes are exact.
 - So "outputs agree to 1e-9 m" cannot hold for a 1 m table on curved lanes. It holds only for a table with exact points, which gains nothing over the closed form.
-- Memory per lane (ISS-172 criterion): not measured. Needs the three maps, not available here.
+- Memory per lane (OPTS-172 criterion): not measured. Needs the three maps, not available here.
 
 ### 4.5 Proposal and bench definition
 
@@ -176,11 +176,11 @@ ISS-190 phase shares (`docs/dev/audits/iss190-n2-spike-findings.md` §5; base `8
 - Go (small): cache `arc_samples` per lane (4.3 item 1). Measure first with the bench below.
 - Measure first: the obstacle-pass cost split (items 1 and 2).
 - Bench (existing file, parameterised, proposed): `crates/opts-benchmark/benches/traffic_step.rs`, new group `traffic_obstacle_pass`: agents {1k, 5k, 10k} × obstacles {0, 50, 200}. The obstacle pass is the difference between 0 and N obstacles at the same agent count (`set_obstacles(vec![])` clears them, `obstacles.rs:44-46`). Same seed and 1/64 s step. Record time against lane count (10, 50, 100).
-  - Falsification (ISS-172): speed-up below 3× on the obstacle pass means no-go for the table. For the cached samples, measure as a separate variant after the change.
+  - Falsification (OPTS-172): speed-up below 3× on the obstacle pass means no-go for the table. For the cached samples, measure as a separate variant after the change.
 
 ---
 
-## 5. ISS-173: collision grids
+## 5. OPTS-173: collision grids
 
 ### 5.1 Current layout and query
 
@@ -194,7 +194,7 @@ ISS-190 phase shares (`docs/dev/audits/iss190-n2-spike-findings.md` §5; base `8
   - `opts-world-load/src/collision/player/contact.rs:30` queries for the player's contacts.
   - `opts-ground-height/src/ground_height/index.rs:19` field `plates`, queried at `query.rs:83` with radius 0.5 m per ground probe.
 - No traffic box grid exists. Traffic uses lane lists and the `by_lane` map. The audit's "per-class traffic grids rebuilt per step" (§5 N9) has no consumer in the repo.
-- Each ground probe also allocates `on_road: Vec<(f32, f32)>` (`ground_height/query.rs:65`). That is an ISS-162-type cost in the probe path, not in the grid.
+- Each ground probe also allocates `on_road: Vec<(f32, f32)>` (`ground_height/query.rs:65`). That is an OPTS-162-type cost in the probe path, not in the grid.
 - Static versus moving: the grid is generic over the key but has no notion of movement; static is the only use. A moving layer would need insert and remove each step, and `remove` is O(all entries) today.
 
 ### 5.2 CSR design
@@ -209,7 +209,7 @@ ISS-190 phase shares (`docs/dev/audits/iss190-n2-spike-findings.md` §5; base `8
 
 ### 5.4 Proposal and bench definition
 
-- Measure first. CSR is a go only if at least 1.5× faster per query at 10k static boxes, with identical results (ISS-173).
+- Measure first. CSR is a go only if at least 1.5× faster per query at 10k static boxes, with identical results (OPTS-173).
 - Bench (new file, proposed): `crates/opts-benchmark/benches/collision_grid.rs`, with a `[[bench]]` entry. The CSR prototype lives in the bench file, not in `opts-collision`.
   - Setup: 10k boxes, fixed seed, 16 m cells, half-extents 1 to 4 m, uniform headings. Build `ColliderGrid` and the bench-local CSR from the same boxes.
   - Queries: 10k points at radius 0.5 m (ground probe) and 3 m (contact). Criterion per-query time. Assert both return the same sorted, deduplicated set for each query.
@@ -218,7 +218,7 @@ ISS-190 phase shares (`docs/dev/audits/iss190-n2-spike-findings.md` §5; base `8
 
 ---
 
-## 6. ISS-178: SIMD for IDM and ground probes
+## 6. OPTS-178: SIMD for IDM and ground probes
 
 ### 6.1 `std::simd` state
 
@@ -231,7 +231,7 @@ ISS-190 phase shares (`docs/dev/audits/iss190-n2-spike-findings.md` §5; base `8
 | Crate | Version (date) | Licence | Rust version | Note |
 | :--- | :--- | :--- | :--- | :--- |
 | `wide` | 1.8.0 (2026-12-13) | Zlib OR Apache-2.0 OR MIT | 1.90 (`rust_version`) | Portable SIMD types on stable. Maintained, large download count. Not in the lockfile. |
-| `std::arch` intrinsics | n/a | n/a | n/a | Needs `unsafe` in OPTS; ISS-182 covers only a named SIMD crate. |
+| `std::arch` intrinsics | n/a | n/a | n/a | Needs `unsafe` in OPTS; OPTS-182 covers only a named SIMD crate. |
 | autovectorised SoA scalar code | n/a | n/a | n/a | No crate, no `unsafe`. Lanes of 8 in arrays, fixed loop order. |
 
 Recommendation (proposed): start with autovectorisable SoA scalar code in a bench. Add `wide` only if the scalar form cannot reach the gain. No target-CPU setting is in the repo (search of `*.toml` and `*.cargo` found none), so AVX2 and AVX-512 are not built separately; the bench must say so.
@@ -251,7 +251,7 @@ Recommendation (proposed): start with autovectorisable SoA scalar code in a benc
 
 ### 6.5 Proposal and bench definition
 
-- Measure first. No crate yet; create `opts-simd-math` only if the bench shows the gain (ISS-178).
+- Measure first. No crate yet; create `opts-simd-math` only if the bench shows the gain (OPTS-178).
 - Bench (new file, proposed): `crates/opts-benchmark/benches/idm_batch.rs`, with a `[[bench]]` entry.
   - Inputs: 1k and 10k random IDM states (fixed seed): `v`, `v_cap`, `ahead` (gap, lead speed), and the traffic `IdmParams`.
   - Variants: scalar (`acceleration` per agent); SoA batch of 8 in plain arrays; optionally `wide::f64x4` pairs (only if the first shows a gain and the crate is approved).
@@ -261,10 +261,10 @@ Recommendation (proposed): start with autovectorisable SoA scalar code in a benc
 
 ---
 
-## 7. ISS-182 and the unsafe question (Q3)
+## 7. OPTS-182 and the unsafe question (Q3)
 
-- ISS-182 allows `unsafe` in one reviewed crate per named milestone (M-0197 memory mapping, M-0200 SIMD). A counting allocator in a bench is neither. Options: (a) `stats_alloc`, no `unsafe` in OPTS (recommended); (b) an owner decision that test and bench allocators may use `#[allow(unsafe_code)]`, following `fuzz_parsers.rs:18`.
-- ISS-182 cites "ADR 0071" for the exception. `docs/decisions/0071-replay-format.md` is a different decision. No exception record was found.
+- OPTS-182 allows `unsafe` in one reviewed crate per named milestone (M-0197 memory mapping, M-0200 SIMD). A counting allocator in a bench is neither. Options: (a) `stats_alloc`, no `unsafe` in OPTS (recommended); (b) an owner decision that test and bench allocators may use `#[allow(unsafe_code)]`, following `fuzz_parsers.rs:18`.
+- OPTS-182 cites "ADR 0071" for the exception. `docs/decisions/0071-replay-format.md` is a different decision. No exception record was found.
 
 ---
 
@@ -274,7 +274,7 @@ Recommendation (proposed): start with autovectorisable SoA scalar code in a benc
 | :--- | :--- | :--- |
 | Is `std::simd` nightly-only on 1.97.1? (official text) | Anyone with a network path to `doc.rust-lang.org`, or the owner | Open `https://doc.rust-lang.org/std/simd/index.html` and the unstable-book page; record the stability note |
 | Allocation counts per step and per bake | Bench on an idle machine (load below 2) | Add `traffic_alloc.rs` (2.4); run before and after the buffer change |
-| Does a bench counter need `unsafe`, and is it covered by ISS-182? | Owner | Choose `stats_alloc` (no `unsafe`), or record a test/bench allowance in a new ADR |
+| Does a bench counter need `unsafe`, and is it covered by OPTS-182? | Owner | Choose `stats_alloc` (no `unsafe`), or record a test/bench allowance in a new ADR |
 | Allocator choice (system, mimalloc, other) | Allocation counts and the traffic bench | Decide after the counts; record in an ADR |
 | Share of `add_phantoms` in dispatch vs cached sample build vs coarse scan | Bench on an idle machine | Run `traffic_obstacle_pass` (4.5) and the cached-sample variant |
 | Whether `writes()` per AI vehicle per frame is measurable | Profile on a traffic-heavy map | Count `writes` calls; time the AI frame system; owner decides |
@@ -298,14 +298,14 @@ Stale lines and wrong claims found while reading. Not edited here (outside my wr
 | same, §1.1 item 2 and §5 N8 | `gaps.rs:38` is a linear scan | Stale. Binary search since `c24257e6` (`gaps.rs:37-44`). |
 | same, §1.1 item 2 | `add_phantoms` "collects the lane IDs into a fresh `Vec` each time" (`obstacles.rs:88-92`) | Stale. The lane list is built per step as `(LaneId, Vec<f64>)` (`obstacles.rs:89-93`); the per-lane sample `Vec` is the current cost. |
 | same, §5 N8 sketch | `point_at` does "a segment search per call" | Wrong. Closed form on one line or arc (`geometry.rs:59-71`). |
-| same, §7.2 item 1 and §6 C1 | Bench file `opts-benchmark/benches/traffic.rs` | The file is `benches/traffic_step.rs` (used by ISS-190). |
+| same, §7.2 item 1 and §6 C1 | Bench file `opts-benchmark/benches/traffic.rs` | The file is `benches/traffic_step.rs` (used by OPTS-190). |
 | same, §6 | "next free number is **0065**, the directory ends at 0064" | Stale. `docs/decisions/` ends at 0073; 0065–0069 are absent. |
-| `docs/dev/issues/ISS-182-perf-q3-unsafe-policy.md` | "ADR 0071 records the exception" | `0071-replay-format.md` is a different decision; exception record missing. |
-| `docs/dev/issues/ISS-178-perf-c5-opts-simd-math.md` | "replaces scalar paths in `opts-car-following/src/lib.rs:142`" | Stale. IDM is `lib.rs:147-155`. |
-| `docs/dev/issues/ISS-172-perf-n8-arc-length-tables.md` | "Used in `blocked_by_obstacle` and `add_phantoms` (`obstacles.rs:57-68`, `:88-112`)" | Stale. `blocked_by_obstacle` is `obstacles.rs:56-75` and spawn-only; `add_phantoms` is `:84-133`. |
-| `docs/dev/issues/ISS-167-perf-n3-script-tape.md` Summary | "The OMSI script VM looks names up at run time" | Wrong for variables, constants, curves and system values (3.1). True for `Call`, `Event`, `External`, string ops and host by-name calls (3.3). |
-| `docs/dev/issues/ISS-173-perf-n9-class-collision-grids.md` | "traffic grid rebuilt per step with a generation counter" | No traffic box grid exists (5.1). |
-| `docs/dev/issues/ISS-162-perf-allocation-per-step.md` | `agent/step.rs:19-27`, `bake.rs:92-95` | Ranges moved (`step.rs:19-37`); `agents_by_lane` is now `refill_agents_by_lane` with reuse. |
+| `docs/dev/issues/OPTS-182-perf-q3-unsafe-policy.md` | "ADR 0071 records the exception" | `0071-replay-format.md` is a different decision; exception record missing. |
+| `docs/dev/issues/OPTS-178-perf-c5-opts-simd-math.md` | "replaces scalar paths in `opts-car-following/src/lib.rs:142`" | Stale. IDM is `lib.rs:147-155`. |
+| `docs/dev/issues/OPTS-172-perf-n8-arc-length-tables.md` | "Used in `blocked_by_obstacle` and `add_phantoms` (`obstacles.rs:57-68`, `:88-112`)" | Stale. `blocked_by_obstacle` is `obstacles.rs:56-75` and spawn-only; `add_phantoms` is `:84-133`. |
+| `docs/dev/issues/OPTS-167-perf-n3-script-tape.md` Summary | "The OMSI script VM looks names up at run time" | Wrong for variables, constants, curves and system values (3.1). True for `Call`, `Event`, `External`, string ops and host by-name calls (3.3). |
+| `docs/dev/issues/OPTS-173-perf-n9-class-collision-grids.md` | "traffic grid rebuilt per step with a generation counter" | No traffic box grid exists (5.1). |
+| `docs/dev/issues/OPTS-162-perf-allocation-per-step.md` | `agent/step.rs:19-27`, `bake.rs:92-95` | Ranges moved (`step.rs:19-37`); `agents_by_lane` is now `refill_agents_by_lane` with reuse. |
 | `crates/opts-bevy-instancing/src/bake.rs:95` with `merge.rs:42` | Merged-group order | Sort key omits the material; `HashMap` drain order is random per process. Equal-cell groups can reorder between runs (2.2). Conflicts with `determinism-replays.md` §2. Needs an issue. |
 | `docs/src/architecture/determinism-replays.md` §4 | "Rust does not contract `a * b + c`" | Repo claim; no fetched source here (6.4). |
 | `docs/src/roadmap/phase-20/M-0196.md` and audit §8 | Bench "`traffic.rs`" | Same as above: `traffic_step.rs`. |
@@ -338,28 +338,28 @@ Repo sources cited by path, not in this table: `docs/src/architecture/script-vm.
 
 ---
 
-## Spike answers, 2026-12-27 (ISS-167, ISS-172, ISS-173)
+## Spike answers, 2026-12-27 (OPTS-167, OPTS-172, OPTS-173)
 
 Desk-only answers. Nothing was built or timed in this spike (no cargo, no bench). Each answer names the measurement that would settle it and the ticket that carries it.
 
-### ISS-167: script tape
+### OPTS-167: script tape
 
 - **Answer:** no-go for the tape as specified. The VM resolves variables, constants, curves and system values at compile time (3.1), so a tape would remove no name lookups. The remaining run-time work is `Call`, `External`, `Event`, string ops (3.2) and the host-side `writes()` scan (3.3).
-- **New finding (not in the audit):** `writes()` runs per AI vehicle, per name, per frame, and each call is O(program size). It is the one name-based cost on a per-frame path. Follow-up: [ISS-236](../../planning/issues/tasks/ISS-236-perf-ai-traffic-writes-per-frame.md).
-- **Still open (measurement):** dispatch share of run time. The tape is re-opened only if dispatch dominates. Carried by [ISS-237](../../planning/issues/tasks/ISS-237-perf-script-vm-dispatch-bench.md).
-- **Decision status:** recommendation accepted as the desk answer; the tape stays closed unless ISS-237 shows dispatch dominates.
+- **New finding (not in the audit):** `writes()` runs per AI vehicle, per name, per frame, and each call is O(program size). It is the one name-based cost on a per-frame path. Follow-up: [OPTS-236](../../planning/issues/tasks/OPTS-236-perf-ai-traffic-writes-per-frame.md).
+- **Still open (measurement):** dispatch share of run time. The tape is re-opened only if dispatch dominates. Carried by [OPTS-237](../../planning/issues/tasks/OPTS-237-perf-script-vm-dispatch-bench.md).
+- **Decision status:** recommendation accepted as the desk answer; the tape stays closed unless OPTS-237 shows dispatch dominates.
 
-### ISS-172: arc-length tables
+### OPTS-172: arc-length tables
 
 - **Answer:** no-go for the cumulative arc-length and 1 m sample tables as specified. `point_at(s)` is closed form (4.1), so the table would replace 2 or 3 trig calls. The 1e-9 m criterion cannot hold for a 1 m table on curved lanes (4.4): chord error is about h²/(8R), which is 2.5 cm at R = 5 m.
-- **Go (small):** cache the per-lane `arc_samples` list, which is rebuilt every step when an obstacle exists (4.3, item 1). Carried by [ISS-238](../../planning/issues/tasks/ISS-238-perf-lane-sample-cache-and-obstacle-pass.md), together with the obstacle-pass split.
+- **Go (small):** cache the per-lane `arc_samples` list, which is rebuilt every step when an obstacle exists (4.3, item 1). Carried by [OPTS-238](../../planning/issues/tasks/OPTS-238-perf-lane-sample-cache-and-obstacle-pass.md), together with the obstacle-pass split.
 - **Still open:** the obstacle-pass split and memory per lane on the three maps. The maps are not in this session; the owner runs the loader.
-- **Decision status:** no-go on the table; the cache is a go only after the ISS-238 measurement.
+- **Decision status:** no-go on the table; the cache is a go only after the OPTS-238 measurement.
 
-### ISS-173: collision grids
+### OPTS-173: collision grids
 
 - **Answer, traffic half:** no consumer. No traffic box grid exists (5.1), so the per-class traffic grid has nothing to replace. Closed as no-go for that half.
 - **Answer, static half:** the current layout (`HashMap<(i32, i32), Vec<(K, Obb)>>`) is used only by static, tile-keyed boxes and the ground plates (5.1). A CSR grid is a go only if it is at least 1.5× faster per query at 10k boxes, with identical results (5.4). Not measured.
 - **Fact found while reading:** `remove` is O(all entries) on every tile unload (`grid.rs:50-55`). A tile-local CSR drops its arrays on unload, which would remove that cost too. Counted in the same bench.
-- **Still open (measurement):** query speed-up and rebuild cost. Carried by [ISS-239](../../planning/issues/tasks/ISS-239-perf-collision-grid-csr-bench.md).
-- **Decision status:** traffic half closed as no-go; static CSR waits for the ISS-239 bench.
+- **Still open (measurement):** query speed-up and rebuild cost. Carried by [OPTS-239](../../planning/issues/tasks/OPTS-239-perf-collision-grid-csr-bench.md).
+- **Decision status:** traffic half closed as no-go; static CSR waits for the OPTS-239 bench.

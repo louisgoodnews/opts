@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OPTS build queue (ISS-334, CLAUDE.md sections 2 and 4): records code changes, counts them, starts the
+"""OPTS build queue (OPTS-334, CLAUDE.md sections 2 and 4): records code changes, counts them, starts the
 batch run at 250 entries, and assigns the errors of a failing batch to the entries.
 
   add [REV] [--force]   write an entry for commit REV (default HEAD) when it changes code
@@ -20,13 +20,13 @@ import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
-THRESHOLD = 250  # owner figure (ISS-334); change only by owner decision
+THRESHOLD = 250  # owner figure (OPTS-334); change only by owner decision
 WORKSPACE_LIMIT = 40  # a crate with this many dependents runs the whole workspace (decision 0090)
 ROOT = Path(__file__).resolve().parents[2]
 ERROR = re.compile(r"^error(\[\w+\])?: (.*)$")
 WARNING = re.compile(r"^warning(\[\w+\])?: ")
 LOCATION = re.compile(r"^\s*--> (.+?):\d+:\d+\s*$")
-TICKET = re.compile(r"ISS-\d+")
+TICKET = re.compile(r"OPTS-\d+")
 CRATE_PATH = re.compile(r"^crates/([^/]+)/")
 BATCH_ENTRY = re.compile(r"^\s+- (\S+\.md)\s*$")
 FILE_ENTRY = re.compile(r"^\s+- (.+)$")

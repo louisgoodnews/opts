@@ -1,4 +1,4 @@
-//! The steering curve (ISS-057): a small wheel input steers less than the linear law did, and
+//! The steering curve (OPTS-057): a small wheel input steers less than the linear law did, and
 //! the full lock keeps the steady turn of the linear law. Before the curve, a 0.2 input turned
 //! the bus as a 0.164 rad central angle (about 9.4 degrees) does; now it turns as 0.0853 rad.
 

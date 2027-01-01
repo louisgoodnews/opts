@@ -1,4 +1,4 @@
-//! libFuzzer target for the binary `.o3d` mesh reader (ISS-006).
+//! libFuzzer target for the binary `.o3d` mesh reader (OPTS-006).
 //!
 //! Run with `cargo fuzz run o3d_parse` from the repository root (needs cargo-fuzz).
 

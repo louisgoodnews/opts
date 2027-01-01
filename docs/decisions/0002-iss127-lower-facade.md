@@ -1,11 +1,11 @@
-# 0002: ISS-127 uses a lower facade crate, decision 1 amended once
+# 0002: OPTS-127 uses a lower facade crate, decision 1 amended once
 
 | Field | Value |
 | :--- | :--- |
 | **Status** | decided |
 | **Date** | 2026-11-30 |
 | **Decided by** | owner (chose option a in the question on the facade cycle) |
-| **Scope** | ISS-127, rule 4 of the crate graph |
+| **Scope** | OPTS-127, rule 4 of the crate graph |
 
 ## Context
 Decision 1 says the rule-4 list of crates that declare `bevy` directly does not grow. The facade rule (decision 2) says only `opts-bevy` imports Bevy. The ten leaf crates that `opts-bevy` depends on cannot import through it without a cycle.

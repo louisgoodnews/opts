@@ -4,7 +4,7 @@
 - **Date:** 2026-12-27
 - **Decided by:** the project owner (2026-12-27: options D, E and H accepted; "no full gates any more";
   CLAUDE.md changes that make the build and verification faster or more modular are accepted without sign-off)
-- **Scope:** `CLAUDE.md` sections 2 and 4; `CONTRIBUTING.md` pre-merge line; `scripts/ci/README.md`; tickets ISS-231 to ISS-235
+- **Scope:** `CLAUDE.md` sections 2 and 4; `CONTRIBUTING.md` pre-merge line; `scripts/ci/README.md`; tickets OPTS-231 to OPTS-235
 - **Supersedes:** the full merge gate (`--all --os all --strict`) of [0074](0074-worktree-merge-flow.md), section "Decision", step 3
 
 ## Context

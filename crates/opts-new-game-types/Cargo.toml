@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Plan a drive: the wizard's catalogue and choice types, the trip choice and the planner's date arithmetic (split out of opts-game, ISS-064 stage 3)."
+description = "Plan a drive: the wizard's catalogue and choice types, the trip choice and the planner's date arithmetic (split out of opts-game, OPTS-064 stage 3)."
 repository.workspace = true
 
 [lints]

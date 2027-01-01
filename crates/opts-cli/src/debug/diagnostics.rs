@@ -1,5 +1,5 @@
 //! Client-side introspection (`debug dump`) and health checks (`debug check`) built on
-//! `opts-debugging`'s registries (ISS-152 story D, ISS-192).
+//! `opts-debugging`'s registries (OPTS-152 story D, OPTS-192).
 
 use opts_debugging::health::{all_passed, HealthCheckRegistry, HealthStatus};
 use opts_debugging::introspect::{Snapshot, SnapshotRegistry, SnapshotValue};

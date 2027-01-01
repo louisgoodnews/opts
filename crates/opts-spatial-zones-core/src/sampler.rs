@@ -1,6 +1,6 @@
 //! The pure part of the 10 Hz membership sampler: one step of a subject's membership against the
 //! zones, and the [`Emitted`] transition it reports. The Bevy system that reads the world and
-//! writes the messages stays in `opts-spatial-zones` (ISS-092).
+//! writes the messages stays in `opts-spatial-zones` (OPTS-092).
 
 use glam::Vec2;
 

@@ -3,7 +3,7 @@
 //! Tiles are keyed by their OMSI tile coordinates `(x, y)`, the same key the streaming code uses.
 //! The registry remembers which entities belong to which tile, so an unload removes exactly the
 //! zones that the load spawned and nothing else. The bookkeeping is the core's [`TileBook`]
-//! (ISS-092); this resource issues the spawn and despawn commands.
+//! (OPTS-092); this resource issues the spawn and despawn commands.
 
 use opts_bevy_core::bevy::prelude::*;
 

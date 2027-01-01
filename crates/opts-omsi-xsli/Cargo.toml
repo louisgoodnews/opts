@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.xsli` spline project files: XML reader (ISS-119)."
+description = "OMSI 2 `.xsli` spline project files: XML reader (OPTS-119)."
 repository.workspace = true
 
 [lints]

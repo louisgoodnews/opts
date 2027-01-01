@@ -84,7 +84,7 @@ struct Entry {
     original: GlassOriginal,
     /// Whether the glass look is applied now.
     applied: bool,
-    /// The glass copy with the occlusion override (ISS-132), when the loader built one.
+    /// The glass copy with the occlusion override (OPTS-132), when the loader built one.
     extension: Option<AssetId<GlassMaterial>>,
 }
 

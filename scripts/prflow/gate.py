@@ -68,10 +68,10 @@ def judge(exit_code: int, summary: Summary | None, sha: str) -> bool:
 
 
 MODES = {
-    # The commit tier (ISS-235) is the gate of `advance`: modules 10 to 50 and 70, without tests, plus
+    # The commit tier (OPTS-235) is the gate of `advance`: modules 10 to 50 and 70, without tests, plus
     # the test binaries of the changed packages (60 compiles them, runs nothing). It never decides a merge.
     "commit": ["--changed", "--tier", "commit"],
-    # The merge check (ISS-232, CLAUDE.md section 2): every module the diff touches, the tests of the
+    # The merge check (OPTS-232, CLAUDE.md section 2): every module the diff touches, the tests of the
     # selected packages (the workspace when a manifest, lockfile or shared crate changed), and the other
     # systems when CLAUDE.md section 4 asks for them. --strict: a module that could not run fails the gate.
     "merge": ["--changed", "--strict"],
@@ -102,7 +102,7 @@ def run_gate(
     started = store.now()
     log = log_dir / f"{sha[:12]}-{mode}-{started.replace(':', '')}.log"
     with build_lock(lock_file), log.open("w", encoding="utf-8") as out:
-        # The runner would wait for this lock itself (ISS-229): this run already holds it.
+        # The runner would wait for this lock itself (OPTS-229): this run already holds it.
         proc = subprocess.run(
             gate_command(mode),
             cwd=str(worktree),

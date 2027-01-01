@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reports which checkouts of this repository are behind `origin/master`: the main checkout and every worktree
-listed by `git worktree list --porcelain`. Read only: no checkout is changed (ISS-248).
+listed by `git worktree list --porcelain`. Read only: no checkout is changed (OPTS-248).
 
     python3 scripts/checkout_status.py           # every checkout
     python3 scripts/checkout_status.py --fetch   # fetch origin/master first (updates the ref, no checkout)

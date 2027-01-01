@@ -1,4 +1,4 @@
-//! ISS-002: a control request refused for missing authentication is logged at DEBUG under
+//! OPTS-002: a control request refused for missing authentication is logged at DEBUG under
 //! `opts_bevy::control`, with the method, the peer address and the error code, and never the token.
 //!
 //! Its own test binary: the global tracing subscriber set here must not clash with the one that

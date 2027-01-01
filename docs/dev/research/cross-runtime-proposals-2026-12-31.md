@@ -3,14 +3,14 @@
 | Metadata | Value |
 | :--- | :--- |
 | Scope | Desk research on `origin/master` (`ecc9fc5f`): code paths named below, the perf and audit notes, the architecture pages, `crates/opts-benchmark`. No build, no game run, no new measurement. |
-| Not repeated here | The per-ticket verdicts of [perf-backlog-state-2026-12-31.md](perf-backlog-state-2026-12-31.md) (ISS-159, 161, 163, 164, 165, 168), the gate options of [gate-optimisation-2026-12-27.md](gate-optimisation-2026-12-27.md), the spawn and allocation notes. Those are cited, not restated. |
+| Not repeated here | The per-ticket verdicts of [perf-backlog-state-2026-12-31.md](perf-backlog-state-2026-12-31.md) (OPTS-159, 161, 163, 164, 165, 168), the gate options of [gate-optimisation-2026-12-27.md](gate-optimisation-2026-12-27.md), the spawn and allocation notes. Those are cited, not restated. |
 | Tags | **[V]** checked by grep or file read in this worktree. **[D]** taken from a repository doc, not re-run. **[W]** web search, snippet level. |
 
 ## 0. Summary
 
 | # | Proposal | Cost it targets | Kind | Layer (CLAUDE.md §9) |
 | :- | :--- | :--- | :--- | :--- |
-| P1 | Derive the DXT chain-cache generator version from the generator sources instead of a hand-bumped constant | Cold-load time when the cache is stale or wrongly warm | code | L2 `opts-bevy` texture (ISS-164) |
+| P1 | Derive the DXT chain-cache generator version from the generator sources instead of a hand-bumped constant | Cold-load time when the cache is stale or wrongly warm | code | L2 `opts-bevy` texture (OPTS-164) |
 | P2 | Remove the post-restore `touch` of all crate sources by making fixtures resolve at run time | Full workspace recompile after every worktree removal (gate time) | code + rule change | test support, L3 benchmarks and tests |
 | P3 | Replay recorded flights as the benchmark input for frame and stream measurements | Measurement noise (the 53 % swing of [audit §4](../../src/architecture/performance-measurement-protocol.md)) | code + measurement | L3 `opts-benchmark`, `opts-game` |
 | P4 | Predict per-step cost from history and let the stream budget spend by predicted ms, with an AIMD correction | Frame spikes and time-to-last-tile | code | L2 `opts-stream-budget` |
@@ -61,7 +61,7 @@ Order I recommend: P5 and P3 first (they make every later number checkable), the
 
 ### P5. Provenance for every performance number in the docs
 
-- **Target.** Stale premises. Four open tickets rest on numbers that predate later code: ISS-161 (the named function has no game caller), ISS-163 (the Chrono double read is gone), ISS-165 (the 40 to 80 ms spawn frames predate step 2), ISS-243 [V/D, perf-backlog §2]. The 166 ms → 36.9 ms record in streaming-performance §8–§9 is from master `547fec4`, before the entity cap [D].
+- **Target.** Stale premises. Four open tickets rest on numbers that predate later code: OPTS-161 (the named function has no game caller), OPTS-163 (the Chrono double read is gone), OPTS-165 (the 40 to 80 ms spawn frames predate step 2), OPTS-243 [V/D, perf-backlog §2]. The 166 ms → 36.9 ms record in streaming-performance §8–§9 is from master `547fec4`, before the entity cap [D].
 - **Idea.** Each performance figure in `docs/src` and `docs/dev/research` carries a small provenance line: master commit, machine and load average, repetitions, and the command. `planning.py check` (or a new check beside it) compares the commit with the newest commit that touches the files the figure describes, and lists figures older than that change as stale.
 - **Measure.** Count of figures with provenance and of stale ones, before and after a first pass over `docs/src/architecture/streaming-performance.md`, `instancing-research.md` and `performance-measurement-protocol.md`. Falsifier: if the check reports more than a third of the figures stale on the first run, the tags are too coarse.
 - **Effect.** Fewer decisions taken on old numbers; no speed effect by itself. Cost is a documentation discipline, which CLAUDE.md §10 already asks for ("a stale doc is a defect").

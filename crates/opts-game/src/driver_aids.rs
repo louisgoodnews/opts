@@ -1,4 +1,4 @@
-//! The ABS and ASR driver aids (ISS-043, M-0165): the settings `gameplay.abs` and `gameplay.asr`
+//! The ABS and ASR driver aids (OPTS-043, M-0165): the settings `gameplay.abs` and `gameplay.asr`
 //! switch them, and the player's vehicle simulation takes both switches every frame. A missing or
 //! unreadable setting is off.
 

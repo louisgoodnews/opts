@@ -1,4 +1,4 @@
-# Hand-back: open items of the gate hand-back (ISS-232, ISS-233, ISS-234, ISS-235)
+# Hand-back: open items of the gate hand-back (OPTS-232, OPTS-233, OPTS-234, OPTS-235)
 
 Date: 2026-12-27. Branch `agent/gate-open-items`, from `origin/master` (`0a9553f3`). Decision flow: decision 0074;
 merge into `master` after the local checks; no pull request, no GitHub CI. Source of the open items:
@@ -6,9 +6,9 @@ merge into `master` after the local checks; no pull request, no GitHub CI. Sourc
 
 ## Commits
 
-- `06a87d4e` feat(ci): shared threshold 40, cfg match in any/all/not, pinned test run (decisions 0090-0092) (ISS-232).
+- `06a87d4e` feat(ci): shared threshold 40, cfg match in any/all/not, pinned test run (decisions 0090-0092) (OPTS-232).
   Code, tests, `CLAUDE.md` section 4 (threshold number), `scripts/ci/README.md`, decision records.
-- `35ffcf9a` docs(board): start commits of ISS-231 and ISS-234 cited (ISS-232).
+- `35ffcf9a` docs(board): start commits of OPTS-231 and OPTS-234 cited (OPTS-232).
 - This file: its own commit (the hash is in the report to the owner, not here, because a file cannot cite its own commit).
 
 ## Item 1: shared-crate threshold
@@ -65,14 +65,14 @@ check runs every test of the selected packages. Record `docs/decisions/0091-gate
 
 **CLAUDE.md:** section 4 merge-check sentence (names any/all/not; cites 0092).
 
-## Item 4: board start lines for ISS-231 and ISS-234
+## Item 4: board start lines for OPTS-231 and OPTS-234
 
-- ISS-231 line now reads: started `2f9d0786` (`agent/gate-select`, the start commit of the gate batch with ISS-232),
+- OPTS-231 line now reads: started `2f9d0786` (`agent/gate-select`, the start commit of the gate batch with OPTS-232),
   opened in `9b51a275`. Done `ce3bcc24`.
-- ISS-234 line now reads: started `2f9d0786` (with ISS-232, which it depends on; option H approved in `ffe67d44`).
+- OPTS-234 line now reads: started `2f9d0786` (with OPTS-232, which it depends on; option H approved in `ffe67d44`).
   Done `ce3bcc24`.
-- Both lines keep `[x]`. There was no separate start commit for ISS-231 or ISS-234 in git; the batch start
-  `2f9d0786` is the one cited. The ISS-232 line itself is `[~]` and was not changed.
+- Both lines keep `[x]`. There was no separate start commit for OPTS-231 or OPTS-234 in git; the batch start
+  `2f9d0786` is the one cited. The OPTS-232 line itself is `[~]` and was not changed.
 
 ## Checks
 
@@ -102,4 +102,4 @@ check runs every test of the selected packages. Record `docs/decisions/0091-gate
 - `scripts/test_local_ci.py` (3 new tests)
 - `CLAUDE.md` (section 4)
 - `docs/decisions/0090-*.md`, `0091-*.md`, `0092-*.md`, `docs/decisions/README.md`
-- `docs/dev/BOARD.md` (ISS-231, ISS-234 lines)
+- `docs/dev/BOARD.md` (OPTS-231, OPTS-234 lines)

@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Status** | 📝 Rules written 2026-12-12 (M-0184, ISS-188); replay format not yet decided |
+| **Status** | 📝 Rules written 2026-12-12 (M-0184, OPTS-188); replay format not yet decided |
 | **Last Updated** | 2026-12-12 |
 | **Test** | `crates/opts-traffic/tests/determinism_baseline.rs` (baseline: one worker against itself) |
 
@@ -32,7 +32,7 @@ same change.
   traffic crate currently follows this (its `HashMap` values are read by key or sorted before use).
 * Spawn order is fixed for a fixed input. Any spawn budget (M-0186) keeps the order of
   `opts-stream-budget/src/order.rs`, and a visible delay is accepted only as a delay, not a reorder
-  (owner decision Q2, ISS-181).
+  (owner decision Q2, OPTS-181).
 * A parallel reduction must produce the same bits for every worker count. The partition is fixed by
   the data (not by the number of workers), and partial results are merged in a fixed index order.
 
@@ -65,7 +65,7 @@ same change.
 * Rayon must not run inside a `FixedUpdate` system or inside `TrafficWorld::step` unless the
   reduction satisfies section 2 (fixed partition, fixed merge order, same bits for every worker count)
   and the test in section 6 passes with that worker count. N2 (snapshot-then-commit traffic phases,
-  ISS-166) is the first change allowed to do this, and only after the test covers it.
+  OPTS-166) is the first change allowed to do this, and only after the test covers it.
 
 ## 6. The bit-equality test
 
@@ -106,4 +106,4 @@ a format exists, no feature may claim replay support.
 
 * [Articulation Physics](articulation-physics.md) lists known places where the code does not yet meet
   the rules.
-* ISS-188 (decision Q9), M-0184, ISS-166 (N2), ISS-178 (C5), audit `docs/dev/audits/perf-paradigms-2026-12-11.md` §8.
+* OPTS-188 (decision Q9), M-0184, OPTS-166 (N2), OPTS-178 (C5), audit `docs/dev/audits/perf-paradigms-2026-12-11.md` §8.

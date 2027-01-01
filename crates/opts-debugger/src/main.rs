@@ -1,8 +1,8 @@
 //! `opts-debugger` command-line entry point.
 //!
-//! `opts-debugger frames <file>` reads a frame-time file and prints its summary (ISS-096 stage 4).
+//! `opts-debugger frames <file>` reads a frame-time file and prints its summary (OPTS-096 stage 4).
 //! `opts-debugger escapes <logfile>` reads a game log and tallies its rejected path escapes
-//! (the `opts_omsi_reader::escape` events of ISS-109). Both binaries only read; the library parses
+//! (the `opts_omsi_reader::escape` events of OPTS-109). Both binaries only read; the library parses
 //! the text and renders the report, with no I/O.
 
 use std::path::PathBuf;

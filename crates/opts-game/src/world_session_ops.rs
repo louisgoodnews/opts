@@ -1,4 +1,4 @@
-//! The session-vehicle side of the world load (ISS-064): `opts-world-load` calls the session
+//! The session-vehicle side of the world load (OPTS-064): `opts-world-load` calls the session
 //! vehicle operations through its `SessionVehicleOps` trait, and this forwards each call to the
 //! function it stands for, with the same arguments.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Blender side of the bench kit (ISS-208, step 2): builds the bench with bpy and exports one .glb.
+"""Blender side of the bench kit (OPTS-208, step 2): builds the bench with bpy and exports one .glb.
 
 This is the only module that imports bpy. It runs inside Blender's bundled Python, started by
 bench.py (`blender -b --factory-startup --python sdk/kits/bench.py -- --spec ... --out ...`).

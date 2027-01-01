@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-02 |
 | **Decided by** | coordinator, on the research recommendation (option C) |
-| **Scope** | M-0099 (bus-stop definition); Q-T08; ISS-053 and M-0170 (stop-dependent fares) |
+| **Scope** | M-0099 (bus-stop definition); Q-T08; OPTS-053 and M-0170 (stop-dependent fares) |
 
 ## Context
 Q-T08 asks how a timetable's `<ID code>` resolves to a stop. Three candidates: a placed `[busstop]` object (18,880 unique codes over 47 maps); a station id in `Busstops.cfg` (5,506 entries, 4,599 used by trips); or both. The card's figure of 4,617 of 6,287 did not reproduce; map-wide the match is 100 % where the card counted per folder.

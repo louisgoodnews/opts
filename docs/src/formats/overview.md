@@ -13,7 +13,7 @@ This section specifies the OMSI 2 file formats OPTS needs to read. Every page fo
 | ❓ | hypothesis or unverified; also listed under the page's Open Questions |
 | **[K]** | a fact about what the OPTS code does (`crate/path.rs:line`), not about OMSI |
 | **[M]** | a result of a Mutation Kit test: a black-box test loaded and observed in OMSI 2. Accepted only with its test ID (for example `T01`, `T204`). The repository holds no record of any test ID; see below |
-| **[R]** | an item from the field report of 2026-10-13, cited by its R-number (for example `R-17`). Architecture pages also use it for "observed in a run" (see ISS-098) |
+| **[R]** | an item from the field report of 2026-10-13, cited by its R-number (for example `R-17`). Architecture pages also use it for "observed in a run" (see OPTS-098) |
 | 🌐 | external public literature (documentation, papers), with title and URL. Not the section icon of the Community Cross-Check headings |
 | 📖 | the shipped OMSI manual, paraphrased |
 | **[I]** | inferred from several scripts, with the count stated |

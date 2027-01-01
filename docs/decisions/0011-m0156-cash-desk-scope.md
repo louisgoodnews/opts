@@ -5,10 +5,10 @@
 | **Status** | decided |
 | **Date** | 2026-12-01 |
 | **Decided by** | coordinator, on the research recommendation (option 2) |
-| **Scope** | M-0156, M-0170, ISS-053, `crates/opts-sim-passengers/src/passengers/fare.rs` |
+| **Scope** | M-0156, M-0170, OPTS-053, `crates/opts-sim-passengers/src/passengers/fare.rs` |
 
 ## Context
-The board said "fare computation from the stop is proposed for this scope; owner decision" for M-0156. ISS-053 records the owner's decision of 2026-11-22 to keep stop-dependent fares separate (M-0170). The card and the board contradicted each other.
+The board said "fare computation from the stop is proposed for this scope; owner decision" for M-0156. OPTS-053 records the owner's decision of 2026-11-22 to keep stop-dependent fares separate (M-0170). The card and the board contradicted each other.
 
 ## Options
 1. Cash desk only: pick a ticket, take money, give change. Still needs a price, so no real use alone.

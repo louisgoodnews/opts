@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bench kit: spec check and glTF export for one static scenery bench (ISS-208, steps 1 and 2).
+"""Bench kit: spec check and glTF export for one static scenery bench (OPTS-208, steps 1 and 2).
 
 The spec is `spec.json`, in metres, Y-up (strategy 206, section 4.2). The spec check and the
 verification use the standard library only; the export runs in Blender's Python (bench_bpy.py):

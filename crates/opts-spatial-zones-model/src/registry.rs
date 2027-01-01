@@ -1,6 +1,6 @@
 //! The per-tile bookkeeping of the zones: which handles belong to which tile, and the next zone
 //! id. Generic over the handle type, so the core needs no engine entity type; the facade
-//! `ZoneRegistry` instantiates it with `Entity` and issues the spawn and despawn commands (ISS-092).
+//! `ZoneRegistry` instantiates it with `Entity` and issues the spawn and despawn commands (OPTS-092).
 
 use std::collections::HashMap;
 
@@ -13,7 +13,7 @@ pub type TileKey = (i32, i32);
 #[derive(Debug)]
 pub struct TileBook<E> {
     tiles: HashMap<TileKey, Vec<E>>,
-    /// The next zone id. Ids are unique across the resident tiles, not per tile (ISS-012).
+    /// The next zone id. Ids are unique across the resident tiles, not per tile (OPTS-012).
     next_id: u32,
 }
 

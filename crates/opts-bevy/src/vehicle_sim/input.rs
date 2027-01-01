@@ -79,7 +79,7 @@ pub fn vehicle_input_system(
         // 5. Gear selector (the gear actions; digits belong to the camera modes)
         apply_gear_keys(inputs, &keyboard, reg);
 
-        // 5b. Tempomat / cruise control (ISS-194, decision 0086): `K` toggles speed hold.
+        // 5b. Tempomat / cruise control (OPTS-194, decision 0086): `K` toggles speed hold.
         let brake_pressed = reg.pressed_any_modifier(&keyboard, "brake")
             || reg.pressed_any_modifier(&keyboard, "brake_alt");
         let speed_mps = controller.sim.chassis.forward_speed_m_s();
@@ -105,7 +105,7 @@ pub fn vehicle_input_system(
 }
 
 /// Whether a throttle key is held as the pedal. A press that began while Ctrl was held belongs to
-/// a key combination (Ctrl+W steps the wipers, ISS-274) and stays one until the key is pressed
+/// a key combination (Ctrl+W steps the wipers, OPTS-274) and stays one until the key is pressed
 /// again; Ctrl pressed later, for another combination, does not release the pedal. `in_chord`
 /// remembers how the last press began.
 fn throttle_held(in_chord: &mut bool, keys: &ButtonInput<KeyCode>, reg: &ActionKeys) -> bool {

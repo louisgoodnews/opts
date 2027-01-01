@@ -1,4 +1,4 @@
-//! Criterion benchmark of the script VM's dispatch cost (ISS-237, desk note 2026-12-23 §3.4).
+//! Criterion benchmark of the script VM's dispatch cost (OPTS-237, desk note 2026-12-23 §3.4).
 //!
 //! The script is synthetic and written here (no OMSI text is read or copied, ADR-0002). Each
 //! variant is one `{frame}` block with [`UNITS`] copies of one unit, run on [`ENGINES`] forked

@@ -1,8 +1,8 @@
-# ISS-164: design and measurement plan for the derived-data store
+# OPTS-164: design and measurement plan for the derived-data store
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue** | [ISS-164](../../planning/issues/tasks/ISS-164-perf-content-addressed-derived-data.md) (with ISS-168, the N4 store) |
+| **Issue** | [OPTS-164](../../planning/issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) (with OPTS-168, the N4 store) |
 | **Milestone** | [M-0193](../../src/roadmap/phase-20/M-0193.md) |
 | **Date** | 2026-12-31 |
 | **Base** | `origin/master` at the time of the branch `agent/iss164` |
@@ -28,7 +28,7 @@ Tags: [K] code fact checked at this base; [P] proposal for the owner to confirm;
 | D3 | **Hash: keep SHA-256** (no new dependency). Revisit BLAKE3 only if the measurement in §4 shows the key hash dominates a warm load. | A local cache needs no collision resistance against an attacker. The speed of SHA-256 on the owner's CPU is unknown until `sha_ni` is checked (note §5.1). |
 | D4 | **One store module** next to the chain cache: same temp-file-and-rename writes, same header (magic, kind, generator, payload length, checksum), same user cache directory. Files go to `<cache>/opts/derived/<kind>/<hash>-g<gen>.bin`. | Reuses the atomic write and corruption handling that already work. A new kind is a new folder, not a new format. |
 | D5 | **Corruption:** a short, mismatched or bad-checksum file is ignored and rebuilt. Checksum stays FNV until measured; a stronger one needs a format bump. | Same rule as today. |
-| D6 | **Eviction:** keep the 4 GiB cap (ISS-187). Prune after every N writes (N = 64 proposed) instead of once per process. | The cap then holds within a long session. |
+| D6 | **Eviction:** keep the 4 GiB cap (OPTS-187). Prune after every N writes (N = 64 proposed) instead of once per process. | The cap then holds within a long session. |
 | D7 | **Switch for measurement:** an environment variable, `OPTS_DERIVED_STORE=off`, which the measurement uses for the store-off runs. A setting comes later if the store ships. | The acceptance test needs store on and off in one build. |
 | D8 | **Clean room:** the store holds only data derived on the user's machine from files the user owns. Nothing is written into the repository; test fixtures are synthetic. | ADR-0002 and CLAUDE.md §8. |
 | D9 | **Warm-path cost:** drop the `to_vec` copy (`store.rs:44`) and read the header before the payload. These keep the file format. | Cheap wins, measured with the rest. |
@@ -50,7 +50,7 @@ This run had no game, no installed maps and no `game.lock`/`heavy.lock` rights, 
 2. **Cases:** three maps (Köln, Spandau and a third to be named), store on and off, five repetitions each, cold and warm.
 3. **Cold split:** the stream trace (`scripts/streaming-perf.py run`), with the spans `o3d.read_parse`, `tex.read`, and the instancing bake span. Log `bc_chain_stats()` (`bc_mips.rs:44`), which is not logged yet.
 4. **Key cost:** a Criterion bench of `ChainKey::new` on a 2 MiB level-0 buffer, and `grep -o sha_ni /proc/cpuinfo | head -1` on the owner's machine.
-5. **Pass rule (ISS-168 falsifier):** warm at least 2× faster than cold on two of three maps, outside the run-to-run spread (protocol §3). Otherwise the store is not built.
+5. **Pass rule (OPTS-168 falsifier):** warm at least 2× faster than cold on two of three maps, outside the run-to-run spread (protocol §3). Otherwise the store is not built.
 6. **Test:** a generator change (or a changed dependency in the fingerprint) must miss the cache. The test is written before the store, and it fails on an empty store.
 
 ## 5. Prior art and novelty

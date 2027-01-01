@@ -1,0 +1,44 @@
+---
+id: OPTS-277
+type: task
+title: "Audio spec: [volcurve] script variables and OMSI's [3d] fall-off"
+status: in-progress
+resolution: null
+priority: medium
+severity: null
+milestone: M-0027
+epic: null
+blocked_by: []
+relates_to: []
+commits: []
+labels: []
+created: 2026-12-31
+updated: 2026-12-31
+---
+
+# OPTS-277: Audio spec: [volcurve] script variables and OMSI's [3d] fall-off
+## Description
+
+The rest of the spatial audio and curve mapping is in the audio system page since 2026-10-20 (traces F-009, F-020). On 2026-12-02 the `[volcurve]` variables were specified per reader (audio system page, section 8a).
+
+OMSI's `[3d]` fall-off stays open as Q-AU01: maximum distance, curve shape and the fifth value. It needs the OMSI experiment in section 11 of the audio system page.
+
+## Done when
+
+- [ ] The OMSI experiment in section 11 of the audio system page is run.
+- [ ] Q-AU01 is answered: maximum distance, curve shape and the fifth value.
+- [ ] The board card is marked `[x]` only after the experiment is run.
+
+## Decision brief (2026-12-31)
+
+Two open questions. Source: `docs/src/architecture/audio-system.md:94` and `:116` (Q-AU01, open until the experiment runs). The ticket's done-when says the board card is marked `[x]` only after the experiment (line 30). The current stand-in is an inverse-distance law from the range to six times the range, which the page calls "a stand-in, not a finding".
+
+### Q1. Run the OMSI experiment, or accept the stand-in?
+- **a. Owner runs the experiment on their installation (recommended when time allows).** Benefit: a real fall-off curve and maximum distance. Cost: owner time and an empty map. Risk: none for the repository if no values are copied.
+- **b. The agent runs it on the owner's installation.** Benefit: no owner time. Cost: needs machine access; whether this is allowed under `CLAUDE.md` section 8 is unverified.
+- **c. Accept the stand-in for now (recommended to start).** Benefit: nothing to run. Cost: loudness of distant sounds stays a guess. Risk: the board card stays open, as its done-when requires.
+- **Recommendation:** c now, a later.
+- **Owner needs:** a or c.
+
+### Q2. Which `[sound]` definitions are used in the experiment?
+- Needed only if Q1 = a: a looping `[sound]` with a known range, with and without the fifth value. The owner chooses the definition from their installation.

@@ -1,4 +1,4 @@
-//! Career and progression, the first slice (ISS-047, M-0167).
+//! Career and progression, the first slice (OPTS-047, M-0167).
 //!
 //! The career keeps company money, the vehicles the player owns, a count of finished shifts and
 //! experience. A shift is a stretch of the drive measured in simulated seconds (the session
@@ -17,19 +17,19 @@ use crate::in_game::types::SimulationLoadState;
 use crate::pause::SessionStats;
 
 /// Simulated seconds in one shift.
-// TODO(owner): ISS-047 gives no shift length. 30 minutes is a placeholder.
+// TODO(owner): OPTS-047 gives no shift length. 30 minutes is a placeholder.
 pub const SHIFT_LENGTH_S: f32 = 1800.0;
 /// Experience for finishing a shift, whatever its distance.
-// TODO(owner): experience values are not given by ISS-047.
+// TODO(owner): experience values are not given by OPTS-047.
 pub const XP_PER_SHIFT: u32 = 50;
 /// Experience per whole kilometre driven in a shift.
-// TODO(owner): experience values are not given by ISS-047.
+// TODO(owner): experience values are not given by OPTS-047.
 pub const XP_PER_KM: u32 = 10;
 /// Pay in cents for finishing a shift. Zero until the M-0156 money model exists.
-// TODO(owner): pay is not given by ISS-047; set it with the cash desk model (M-0156).
+// TODO(owner): pay is not given by OPTS-047; set it with the cash desk model (M-0156).
 pub const SHIFT_PAY_CENTS: i64 = 0;
 /// Experience needed for level 1, 2, 3 and so on (one entry per level above 0).
-// TODO(owner): thresholds are not given by ISS-047.
+// TODO(owner): thresholds are not given by OPTS-047.
 pub const LEVEL_XP: [u32; 4] = [100, 250, 500, 1000];
 
 /// A point in the session counters: where a shift starts or the drive is now.

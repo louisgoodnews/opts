@@ -14,7 +14,7 @@ _SCRATCH.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / "scripts" / "planning"))
 import planning  # noqa: E402
 
-FIELDS = {"id": "ISS-001", "type": "task", "title": '"A title"', "status": "backlog", "resolution": "null",
+FIELDS = {"id": "OPTS-001", "type": "task", "title": '"A title"', "status": "backlog", "resolution": "null",
           "priority": "medium", "severity": "null", "milestone": "null", "blocked_by": "[]", "relates_to": "[]",
           "commits": "[]", "labels": "[]", "created": "2026-12-01", "updated": "2026-12-02"}
 TABLE = "\n| Field | Value |\n| :--- | :--- |\n| **Status** | {} |\n"
@@ -25,8 +25,8 @@ class ParseTests(unittest.TestCase):
         self.assertIsNone(planning.parse_value(" null  # or a value"))
         self.assertIsNone(planning.parse_value(" ~"))
         self.assertIsNone(planning.parse_value(""))
-        self.assertEqual(planning.parse_value(" []  # e.g. [ISS-001]"), [])
-        self.assertEqual(planning.parse_value(" [ISS-001, ISS-002]  # links"), ["ISS-001", "ISS-002"])
+        self.assertEqual(planning.parse_value(" []  # e.g. [OPTS-001]"), [])
+        self.assertEqual(planning.parse_value(" [OPTS-001, OPTS-002]  # links"), ["OPTS-001", "OPTS-002"])
         self.assertEqual(planning.parse_value(" M-0182  # or null"), "M-0182")
 
     def test_a_double_quoted_value_keeps_quotes_and_hashes(self):
@@ -42,7 +42,7 @@ class ParseTests(unittest.TestCase):
             planning.parse_value(" 'it # x")
 
     def test_the_body_is_not_data_and_a_missing_block_is_an_error(self):
-        self.assertEqual(planning.parse_frontmatter("---\nid: ISS-001\n---\n\n# Body: no\n"), {"id": "ISS-001"})
+        self.assertEqual(planning.parse_frontmatter("---\nid: OPTS-001\n---\n\n# Body: no\n"), {"id": "OPTS-001"})
         with self.assertRaises(ValueError):
             planning.parse_frontmatter("# No frontmatter\n")
 
@@ -97,15 +97,15 @@ class ValidateTests(Fixture):
     def test_each_wrong_value_is_named(self):
         self.expect("unknown type", type="chore")
         self.expect("belong in docs/planning/issues/bugs", type="bug")
-        self.expect("must look like ISS-000", id="TASK-001")
-        self.expect("file name must start with ISS-001-", name="ISS-002-x.md")
+        self.expect("must look like OPTS-000", id="TASK-001")
+        self.expect("file name must start with OPTS-001-", name="OPTS-002-x.md")
         self.expect("title is required", title="null")
         self.expect("status 'open' must be one of", status="open")
         self.expect("priority must be one of", priority="P1")
         self.expect("severity must be null or one of", severity="huge")
         self.expect("is not a hash", commits="[later]")
         self.expect("created must be a date", created="yesterday")
-        self.expect("blocked_by must be a list", blocked_by="ISS-001")
+        self.expect("blocked_by must be a list", blocked_by="OPTS-001")
         self.expect("field 'updated' is missing", updated=...)
 
     def test_a_list_in_a_single_value_field_is_named_with_its_file(self):
@@ -113,7 +113,7 @@ class ValidateTests(Fixture):
                      "priority", "severity"):
             with self.subTest(name):
                 self.expect(f"docs/planning/issues/tasks/x.md: {name} must be a single value, not a list",
-                            name="x.md", **{name: "[ISS-001]"})
+                            name="x.md", **{name: "[OPTS-001]"})
 
     def test_resolution_follows_the_status(self):
         self.expect("needs a resolution", status="done")
@@ -122,15 +122,15 @@ class ValidateTests(Fixture):
         self.assertEqual(self.problems(), "")
 
     def test_references_must_exist(self):
-        self.expect("blocked_by refers to unknown ISS-009", blocked_by="[ISS-009]")
-        self.expect("relates_to refers to unknown ISS-009", relates_to="[ISS-009]")
+        self.expect("blocked_by refers to unknown OPTS-009", blocked_by="[OPTS-009]")
+        self.expect("relates_to refers to unknown OPTS-009", relates_to="[OPTS-009]")
         self.expect("milestone M-9999 has no file", milestone="M-9999")
-        self.expect("epic must refer to an epic", epic="ISS-001")
+        self.expect("epic must refer to an epic", epic="OPTS-001")
 
     def test_an_id_is_used_once_across_all_folders(self):
         self.add()
         self.add("bugs", type="bug")
-        self.assertIn("duplicate id ISS-001", self.problems())
+        self.assertIn("duplicate id OPTS-001", self.problems())
 
     def test_frontmatter_and_table_status_must_agree(self):
         self.expect("disagrees with the table's Status 'done'", body=TABLE.format("done: `abc1234`"))
@@ -145,9 +145,9 @@ class ValidateTests(Fixture):
         (old / "README.md").write_text("# Moved\n", encoding="utf-8")
         (self.root / "docs/dev/BOARD.md").write_text("# Moved\n", encoding="utf-8")
         self.assertEqual(self.problems(), "")
-        (old / "ISS-009-x.md").write_text("# ISS-009: x\n", encoding="utf-8")
+        (old / "OPTS-009-x.md").write_text("# OPTS-009: x\n", encoding="utf-8")
         (self.root / "docs/dev/BOARD.md").write_text("# Moved\n\n- [x] a card\n", encoding="utf-8")
-        self.assertIn("docs/dev/issues/ISS-009-x.md: issues moved", self.problems())
+        self.assertIn("docs/dev/issues/OPTS-009-x.md: issues moved", self.problems())
         self.assertIn("this is a stub", self.problems())
 
 
@@ -164,18 +164,18 @@ class TemplateTests(unittest.TestCase):
 
 class ViewTests(Fixture):
     def fill(self):
-        self.add(id="ISS-001", priority="low", blocked_by="[ISS-002, ISS-004]")
-        self.add(id="ISS-002", priority="medium", title='"a | b"')
-        self.add("bugs", id="ISS-003", type="bug", priority="medium", severity="major")
-        self.add(id="ISS-004", status="done", resolution="obsolete", priority="critical")
+        self.add(id="OPTS-001", priority="low", blocked_by="[OPTS-002, OPTS-004]")
+        self.add(id="OPTS-002", priority="medium", title='"a | b"')
+        self.add("bugs", id="OPTS-003", type="bug", priority="medium", severity="major")
+        self.add(id="OPTS-004", status="done", resolution="obsolete", priority="critical")
 
     def test_open_issues_are_ranked_by_priority_severity_and_id(self):
         self.fill()
         text = planning.render_priority(planning.validate(self.root)[0])
-        rows = [line for line in text.splitlines() if line.startswith("| ") and "ISS-" in line]
-        self.assertEqual([r.split("[")[1][:7] for r in rows], ["ISS-003", "ISS-002", "ISS-001"])
+        rows = [line for line in text.splitlines() if line.startswith("| ") and "OPTS-" in line]
+        self.assertEqual([r.split("[")[1][:8] for r in rows], ["OPTS-003", "OPTS-002", "OPTS-001"])
         self.assertIn(r"a \| b", rows[1])
-        self.assertTrue(rows[2].endswith("| ISS-002 |"), "a closed blocker is not listed")
+        self.assertTrue(rows[2].endswith("| OPTS-002 |"), "a closed blocker is not listed")
 
     def test_the_kanban_view_has_every_issue_in_its_column(self):
         self.fill()
@@ -183,14 +183,14 @@ class ViewTests(Fixture):
         self.assertIn("## Backlog (3)", text)
         self.assertIn("## Ready (0)\n\n_None._", text)
         closed = text.split("## Closed (1)")[1]
-        self.assertIn("[ISS-004](issues/tasks/ISS-004-x.md) A title · task · critical · obsolete", closed)
+        self.assertIn("[OPTS-004](issues/tasks/OPTS-004-x.md) A title · task · critical · obsolete", closed)
 
     def test_check_fails_until_the_views_are_generated(self):
         self.fill()
         self.assertEqual(self.run_main("check")[0], 1)
         self.assertEqual(self.run_main("generate")[0], 0)
         self.assertEqual(self.run_main("check")[0], 0)
-        self.add(id="ISS-005")
+        self.add(id="OPTS-005")
         code, out = self.run_main("check")
         self.assertEqual(code, 1)
         self.assertIn("out of date: ISSUES.md, PRIORITY-LIST.md", out)

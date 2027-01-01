@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One-off migration of the issue files to the template's planning layout (decision 0093).
 
-    migrate_issues.py move                    git mv docs/dev/issues/ISS-*.md into docs/planning/issues/<type>/
+    migrate_issues.py move                    git mv docs/dev/issues/OPTS-*.md into docs/planning/issues/<type>/
     migrate_issues.py frontmatter [REF]       prepend YAML frontmatter to every issue file that has none
     migrate_issues.py report                  list the values that were not read from an explicit row
 
@@ -28,7 +28,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import planning  # noqa: E402
 from commit_hash import HEX_TOKEN, resolved_commits  # noqa: E402
 
-HEADING = re.compile(r"^# (ISS-\d{3,}): (.+?)\s*$", re.MULTILINE)
+HEADING = re.compile(r"^# (OPTS-\d{3,}): (.+?)\s*$", re.MULTILINE)
 PRIORITY_WORDS = {"P0": "critical", "P1": "high", "P2": "medium", "P3": "low"}
 SEVERITY_WORDS = {"blocker": "critical", "major": "major", "minor": "minor"}
 PRIORITY_OF_SEVERITY = {"critical": "critical", "major": "high", "minor": "low"}
@@ -53,7 +53,7 @@ BUG_TITLE = re.compile(
 def heading_of(text: str) -> tuple:
     match = HEADING.search(text)
     if not match:
-        raise ValueError("no '# ISS-NNN: title' heading")
+        raise ValueError("no '# OPTS-NNN: title' heading")
     return match.group(1), match.group(2)
 
 
@@ -128,7 +128,7 @@ def ids_in(text: str) -> list:
 
 def blockers_of(rows: dict) -> list:
     text = f"{rows.get('Status', '')} . {rows.get('Depends on', '')}"
-    found = re.findall(r"(?:blocked by|depends on) ((?:\[?ISS-\d{3,}\]?(?:\([^)]*\))?(?:, | and )?)+)", text)
+    found = re.findall(r"(?:blocked by|depends on) ((?:\[?OPTS-\d{3,}\]?(?:\([^)]*\))?(?:, | and )?)+)", text)
     return ids_in(" ".join(found))
 
 
@@ -178,12 +178,12 @@ def git_dates(root: pathlib.Path, ref: str) -> dict:
 
 
 def issue_files(root: pathlib.Path) -> list:
-    return sorted((root / planning.ISSUES).rglob("ISS-*.md"))
+    return sorted((root / planning.ISSUES).rglob("OPTS-*.md"))
 
 
 def move(root: pathlib.Path) -> int:
     count = 0
-    for path in sorted((root / planning.OLD_ISSUES).glob("ISS-*.md")):
+    for path in sorted((root / planning.OLD_ISSUES).glob("OPTS-*.md")):
         text = path.read_text(encoding="utf-8")
         kind = type_of(heading_of(text)[1], planning.table_rows(text))[0]
         folder = root / planning.ISSUES / planning.FOLDERS[kind]

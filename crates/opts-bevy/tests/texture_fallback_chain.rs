@@ -1,4 +1,4 @@
-//! The texture lookup of the model loader (ISS-100): the candidate order of `find_texture`, a
+//! The texture lookup of the model loader (OPTS-100): the candidate order of `find_texture`, a
 //! dangling scenery name that falls back or is reported once, and a `..` that climbs above the
 //! install root is not found. Synthetic files only, under `CARGO_TARGET_TMPDIR`.
 
@@ -40,7 +40,7 @@ fn a_dangling_bmp_falls_back_to_the_dds_of_the_same_base_name() {
 
 #[test]
 fn a_dangling_tga_falls_back_to_the_dds_as_an_opts_choice() {
-    // OPTS's wider chain (not the spec's recorded OMSI rule; ISS-100 decision (c)).
+    // OPTS's wider chain (not the spec's recorded OMSI rule; OPTS-100 decision (c)).
     let (root, tex) = install("tga_dds");
     write(&tex.join("Dach.dds"), &dds(2));
     let install = OmsiInstall::new(&root);

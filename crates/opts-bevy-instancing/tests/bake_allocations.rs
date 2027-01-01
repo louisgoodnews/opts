@@ -1,4 +1,4 @@
-//! Allocations of one bake, counted with `stats_alloc` (ISS-162, decision 0075).
+//! Allocations of one bake, counted with `stats_alloc` (OPTS-162, decision 0075).
 //!
 //! This file is its own test binary, so the counting global allocator below affects this test
 //! and no other. Setup (the synthetic parts, the commands queue) runs outside the counted

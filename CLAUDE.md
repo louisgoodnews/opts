@@ -31,7 +31,7 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   1. Commit on the agent branch. Commit only the files your session changed.
   2. Merge `origin/master` into the agent branch and resolve conflicts. Commit.
   3. If the commit changes code, record it: run `python3 scripts/queue/queue.py add` and commit the
-     entry it writes in `docs/queue/entries/` as its own commit on the branch (ISS-334). The entry is
+     entry it writes in `docs/queue/entries/` as its own commit on the branch (OPTS-334). The entry is
      Markdown and needs no check. Nothing compiles at the merge; the batch run of section 4 is the
      gate. A commit without code changes skips this step (next bullet).
   4. Merge the commit, with its entry, into `master` (fast-forward or merge commit) and push `master`
@@ -48,7 +48,7 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   For such a file the fast check `python3 scripts/local_ci.py --fast --strict` (about a minute, compiles
   nothing) must pass before the push (decision 2026-12-31). A documentation commit that cites a code
   commit waits until that commit is on `master`.
-- **A change that touches code is recorded, not compiled at once (owner request 2027-01-01, ISS-334).**
+- **A change that touches code is recorded, not compiled at once (owner request 2027-01-01, OPTS-334).**
   The change is documented in a new Markdown entry with its commit, files, crates and ticket ID. Compiling
   the whole program after each change is an exception: it costs far too much time. The batch run is:
   after 250 entries, `cargo check`, `cargo test` and a debug build of the changed crates and their
@@ -82,7 +82,7 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
 ## 4. Builds and gates
 
 - **Builds run one at a time.** Every `cargo` call holds the build lock. `scripts/local_ci.py` takes
-  it itself for the modules that build (ISS-229); a caller that already holds it sets
+  it itself for the modules that build (OPTS-229); a caller that already holds it sets
   `OPTS_BUILD_LOCK_HELD=1`. Outside the runner, run any command under the build lock with
   `python3 scripts/locked.py <command>` from your worktree, for example
   `python3 scripts/locked.py cargo test -p opts-l10n`. Never run two Rust builds in parallel.
@@ -90,18 +90,18 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
 - When another session (the rustrim project) is active, also follow its locks:
   `cargo-lowmem.sh`, `heavy.lock` for builds and `game.lock` for game runs; message
   that session before and after a build or a game run.
-- **Change-based gate (ISS-232).** `python scripts/local_ci.py --changed --strict` runs what the diff
+- **Change-based gate (OPTS-232).** `python scripts/local_ci.py --changed --strict` runs what the diff
   against `origin/master` touches: the modules of the changed paths, and `cargo ... -p <crate>` for each
   changed crate and its dependents. A manifest, lockfile, `build.rs`, `.cargo/` change, a path outside
   every crate, or a shared crate (40 or more dependents, decision 0090) runs the whole workspace. `10-hygiene`,
   `45-deny`, `80-advisories` and `88-secrets` run on every gate. The rules and their fixtures:
   [scripts/ci/README.md](scripts/ci/README.md) and `scripts/test_local_ci.py`.
   *Why:* the full workspace gate took 1 000 to 3 000 s; owner decision 2026-12-27 is no full gate.
-- **Commit tier (ISS-235).** `python scripts/local_ci.py --changed --tier commit` runs for each commit
+- **Commit tier (OPTS-235).** `python scripts/local_ci.py --changed --tier commit` runs for each commit
   that is going to be merged: modules 10 to 50 and 70, without running tests. `60-test` only compiles
   the test binaries of the selected packages (decision 0091). It never decides a merge: the batch run
   (section 4) runs every test of the selected packages.
-- **Batch run (the gate, ISS-334).** A merge of code is not checked per merge. Code changes are recorded
+- **Batch run (the gate, OPTS-334).** A merge of code is not checked per merge. Code changes are recorded
   (section 2, step 3) and `python3 scripts/queue/queue.py due` says when 250 entries are open. Then the batch
   runs, under the build lock: `python3 scripts/queue/queue.py batch` prints the crates and the commands
   (`cargo check`, `cargo test` and a debug build of the changed crates and their dependents; a full workspace
@@ -115,18 +115,18 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   `any`, `all` or `not`), or to a manifest or lockfile, also runs the other systems (`--os all`; the
   runner adds it; decision 0092).
   *Source:* owner instructions 2026-12-23 and 2026-12-27; modules in [scripts/ci/README.md](scripts/ci/README.md).
-- **Hook evidence (ISS-234).** A gate run (`--changed --strict`) reuses the result of `15-format`, `50-clippy` and
+- **Hook evidence (OPTS-234).** A gate run (`--changed --strict`) reuses the result of `15-format`, `50-clippy` and
   `70-rustdoc` from a pre-commit hook run (`target/precommit-evidence/evidence.log`), but only when the
   tree hash of the merged commit equals the tree of that run. Any other tree runs the module. The hook
   is not installed in this clone (decision 0077), so no evidence exists yet.
-- **Parallel strands (ISS-231).** Modules that do not build run beside the build chain, which holds
+- **Parallel strands (OPTS-231).** Modules that do not build run beside the build chain, which holds
   the build lock for its whole run. Each module keeps its own log. `--serial` runs them one after another.
 - A check added to `.github/workflows/` also gets a module in `scripts/ci/checks/`, in the same
   change. `scripts/test_local_ci.py` fails when a workflow command has no module.
 - A fix needs a test that fails on the parent commit of the fix; record the
-  failure and its assertion text in the commit body or work item (BOARD DoD 10, ISS-022).
+  failure and its assertion text in the commit body or work item (BOARD DoD 10, OPTS-022).
 - If a gate is skipped for a real reason, log the reason in the commit body and run
-  the skipped gates by hand (BOARD DoD 11, ISS-023).
+  the skipped gates by hand (BOARD DoD 11, OPTS-023).
 - Shared target directories hold test binaries built in another worktree, with that
   worktree's `CARGO_MANIFEST_DIR`. After removing a worktree, run
   `find crates -name '*.rs' -exec touch {} +` in the remaining ones before the test run,
@@ -148,13 +148,13 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
 
 - Update the bookkeeping on the same branch **at the start** and **at completion**:
   - the ticket's `status` and table Status row, then `python3 scripts/planning/planning.py generate`:
-    `docs/planning/BOARD.md`, `ISSUES.md` and `PRIORITY-LIST.md` are generated and are not edited by hand (ISS-332);
+    `docs/planning/BOARD.md`, `ISSUES.md` and `PRIORITY-LIST.md` are generated and are not edited by hand (OPTS-332);
   - the milestone file's `Status` line and checkboxes;
   - the phase page (`docs/src/roadmap/phase-N/README.md`);
   - `ROADMAP.md`, then `python3 scripts/gen_roadmap_copy.py` for the book copy;
   - the status column of the field report row, when the item traces to one.
 - A done ticket lists the commit hashes that resolve it in its `commits` field.
-  *Why:* drift between the board and the milestone files is a bug (2026-10-18, ISS-025).
+  *Why:* drift between the board and the milestone files is a bug (2026-10-18, OPTS-025).
 
 ## 7. Attribution
 
@@ -206,7 +206,7 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
   report into `docs/dev/research/` in the repository (never only in a scratch folder), commits
   it on its branch and merges it under section 2.
 - A question for the owner, a problem outside the current task, or a new idea: open a new
-  ticket in `docs/planning/issues/` (next free ISS number, status `open`, a line on the board). Do
+  ticket in `docs/planning/issues/` (next free OPTS number, status `open`, a line on the board). Do
   not stop to wait for an answer.
 - Reports go into `docs/`. Scratch files (logs, intermediate output) stay in the scratch folder.
 - The owner is asked only for permanent deletion of data, changes to the vision, and changes to

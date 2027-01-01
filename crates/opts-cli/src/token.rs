@@ -1,6 +1,6 @@
 //! Where the control token comes from: the `OPTS_CLI_TOKEN` environment variable or a file named by
 //! a path (`--cli-token-file` in the game, `--token-file` in `opts-cli`). Never the command line:
-//! argv is visible to other users and stays in the shell history (ISS-004).
+//! argv is visible to other users and stays in the shell history (OPTS-004).
 
 use std::ffi::OsString;
 use std::path::Path;
@@ -20,7 +20,7 @@ pub fn from_sources(file: Option<&Path>) -> Result<Option<String>, String> {
 }
 
 /// Reads the first line of a token file. On Unix a file that group or others can read
-/// (`mode & 0o077 != 0`) is refused, so other local accounts cannot take the token (ISS-004).
+/// (`mode & 0o077 != 0`) is refused, so other local accounts cannot take the token (OPTS-004).
 fn read_token_file(path: &Path) -> Result<String, String> {
     refuse_shared_file(path)?;
     std::fs::read_to_string(path)

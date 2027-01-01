@@ -1,6 +1,6 @@
 # Anima specification review, 2026-12-31
 
-Separate-reader review for ISS-255, ISS-256, ISS-257 and ISS-258 (milestone M-0208). It covers
+Separate-reader review for OPTS-255, OPTS-256, OPTS-257 and OPTS-258 (milestone M-0208). It covers
 [part 1](../../src/anima/01-types-and-objects.md), [part 2](../../src/anima/02-instances.md),
 [part 3](../../src/anima/03-world.md), [part 4](../../src/anima/04-time-and-rules.md) and
 [ADR-0061](../../src/adr/0061-anima-language.md). No specification file was edited. Each finding
@@ -15,7 +15,7 @@ The author decides which proposals to take.
 - Every `A` code in the five files was listed with its places (`grep`). Codes used for two rules are in F-19 to F-21.
 - All relative links in the five files resolve.
 - Not checked: the OMSI data behind the census figures in part 2, the Rust code, and the conformance
-  files of ISS-261.
+  files of OPTS-261.
 
 Severity: **High** = the text cannot be implemented as written, or an example the text uses is invalid.
 **Medium** = two readings are possible, or a rule that the compiler must decide is missing.
@@ -100,7 +100,7 @@ Not all are decided, so **the box stays unticked in all four tickets.**
 **F-12 (Medium) Status of O4 in part 4 contradicts itself**
 - `docs/src/anima/04-time-and-rules.md:378`: "**Decided 2026-12-31** (section 4.11, O4)."
 - `docs/src/anima/04-time-and-rules.md:434`: "**Open:** fuel, which the tendency does not name".
-- Proposed: 04:378 → "**Partly decided** (section 4.11, O4): coolant is the next medium; fuel is open." ISS-258 says "O1, O2 and O4 are decided"; that must be corrected too.
+- Proposed: 04:378 → "**Partly decided** (section 4.11, O4): coolant is the next medium; fuel is open." OPTS-258 says "O1, O2 and O4 are decided"; that must be corrected too.
 
 **F-13 (Medium) A decided point uses a term that is not defined**
 - `docs/src/anima/03-world.md:95`: "…packs that belong to one vehicle…. Whether a pack \"belongs to one vehicle\" is not yet defined in the pack file."
@@ -156,7 +156,7 @@ Not all are decided, so **the box stays unticked in all four tickets.**
 - Proposed: add rows for `repaint` and `player` with their place, or change 02:21 to refer to the table and say where repaints and the player sit.
 
 **F-24 (Medium) No register of error codes**
-- `docs/src/anima/01-types-and-objects.md:440-449` lists only `A001` to `A008`. Codes `A101` to `A470` appear only inside the text, and no table says what each means. Section 1.14 needs the names of the rules, and ISS-261 / M-0209 need the codes to have conformance files.
+- `docs/src/anima/01-types-and-objects.md:440-449` lists only `A001` to `A008`. Codes `A101` to `A470` appear only inside the text, and no table says what each means. Section 1.14 needs the names of the rules, and OPTS-261 / M-0209 need the codes to have conformance files.
 - Proposed: add a section 1.16 "Error codes" with one line per code (code, section, meaning). Then a check can compare the codes in the text with the register. The duplicate codes in F-19 to F-21 are found this way.
 
 **F-25 (Medium) Compiler rules without an error code**
@@ -172,7 +172,7 @@ The rules below are checks the compiler makes, or rules the author must follow, 
 - 04:407 / 04:298: a `moves` case that the enum does not have.
 - 02:162: the check of more than 1,024 combinations "happens while loading" (no code for a failure at load time).
 - `docs/src/adr/0061-anima-language.md:320`: `ask` on a call that cannot fail "is reported as unnecessary" (a hint, but no code).
-- Proposed: give each a code in the range of its part, or say in the text that it is a hint and name it. ISS-258 already lists several of these; add the others to its list.
+- Proposed: give each a code in the range of its part, or say in the text that it is a hint and name it. OPTS-258 already lists several of these; add the others to its list.
 
 **F-26 (Medium) An example that is not valid under the rules**
 - `docs/src/anima/04-time-and-rules.md:243`: "mut fn finish() { emit printed(Ref(self.ticket)) }" is written at the top level, outside an `impl`, but uses `self`. Under 1.10 and 1.5 `self` exists only in an `impl` or a struct, and a `mut fn` belongs to a thing.
@@ -218,7 +218,7 @@ The rules below are checks the compiler makes, or rules the author must follow, 
 - `docs/src/anima/04-time-and-rules.md:391`: "statement  += \"wait\" expression"; 04:400: "operand    += ask | \"wait\" \"until\" expression (\"within\" expression)?". Proposed: `wait = "wait" ("until" expression ("within" expression)? | expression)`.
 - `docs/src/anima/03-world.md:298`: `renamed` is not used anywhere; 03:305: `since = "since" version`, and `version` is not defined.
 - `docs/src/anima/01-types-and-objects.md:24`: `from` is reserved but no construct uses it. Proposed: remove it from the list or define its use.
-- Percent literal: `docs/src/anima/01-types-and-objects.md:432` (`literal`) has no percent form; `docs/src/anima/02-instances.md:254` adds `literal += number "%"`. ISS-255 names the same gap. Proposed: move the percent form into 1.12.
+- Percent literal: `docs/src/anima/01-types-and-objects.md:432` (`literal`) has no percent form; `docs/src/anima/02-instances.md:254` adds `literal += number "%"`. OPTS-255 names the same gap. Proposed: move the percent form into 1.12.
 
 **F-34 (Low) Methods that the text uses but never defines**
 - `docs/src/anima/04-time-and-rules.md:186-187`: "if self.phase.is_green() { accept 12 s } else if self.requests.full() { refuse BusyJunction }". Enums have no `is_green`, and lists have no `full`.
@@ -266,7 +266,7 @@ The rules below are checks the compiler makes, or rules the author must follow, 
 - A401 (only in a sequence): 04:45, 04:79, 04:213. A310 (foreign things): 03:68, 03:69. A144 (plain fn): 01:152, 03:212. A190 (writing another thing's state): 01:358, 04:381. These are one rule each, so they stay.
 
 **F-44 (Low) The statement that `%` is not a literal is out of date**
-- ISS-255 says "`%` (`30 %`) is not a literal" in section 1.12. Part 2 now adds it (`02-instances.md:254`). The ISS-255 note should say that the form lives in part 2 until 1.12 is updated (F-33).
+- OPTS-255 says "`%` (`30 %`) is not a literal" in section 1.12. Part 2 now adds it (`02-instances.md:254`). The OPTS-255 note should say that the form lives in part 2 until 1.12 is updated (F-33).
 
 ## Ticket updates
 
@@ -275,5 +275,5 @@ Each ticket links this review. Each box stays unticked, for the reasons in the t
 ## Not done
 
 - No specification file was changed; the findings are proposals for the author.
-- The grammars were read, not parsed. A parser or the conformance files (ISS-261) would find more.
+- The grammars were read, not parsed. A parser or the conformance files (OPTS-261) would find more.
 - Proposed codes (A215, A235, A454) are free today, but only the author can allocate them.

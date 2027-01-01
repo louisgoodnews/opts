@@ -1,4 +1,4 @@
-//! ISS-055: every Help key chip has one fixed width, so the descriptions share one column.
+//! OPTS-055: every Help key chip has one fixed width, so the descriptions share one column.
 
 use super::*;
 use crate::help::controls::{KeyChip, GROUPS, KEY_CHIP_WIDTH};

@@ -33,7 +33,7 @@ pub struct LoadAssets<'w> {
     pub ground_materials: Option<ResMut<'w, Assets<GroundMaterial>>>,
     /// Skin inverse bind poses.
     pub bindposes: ResMut<'w, Assets<opts_bevy::bevy::mesh::skinning::SkinnedMeshInverseBindposes>>,
-    /// Window glass with the occlusion override (ISS-132). Absent when the renderer lacks the
+    /// Window glass with the occlusion override (OPTS-132). Absent when the renderer lacks the
     /// glass material plugin; the loader then builds no glass copies.
     pub glass_materials: Option<ResMut<'w, Assets<opts_bevy::glass::ext::GlassMaterial>>>,
 }
@@ -73,7 +73,7 @@ pub struct WorldLoadJob {
     pub(super) manifest: MapManifest,
     pub(super) tile_files: HashMap<(i32, i32), String>,
     pub(super) queue: VecDeque<(i32, i32)>,
-    /// Tile files parsed off the frame thread for the first queued tiles (M-0024, ISS-070); the
+    /// Tile files parsed off the frame thread for the first queued tiles (M-0024, OPTS-070); the
     /// build takes its result from here and reads the file itself when there is none.
     pub(super) parsed: opts_bevy::map_stream::TileParseCoordinator,
     /// Tiles currently spawned, by tile coordinates (root entity of each tile).
@@ -85,7 +85,7 @@ pub struct WorldLoadJob {
     /// The tile whose build is in progress (it is already in `resident`, with its root entity).
     pub(super) building: Option<tile_build::TileBuild>,
     /// Model part entities spawned under placed objects and not yet charged to the frame's
-    /// entity cap (ISS-157).
+    /// entity cap (OPTS-157).
     pub(super) parts_spawned: usize,
     /// How long streaming may work on tiles in one frame (zero: one whole tile per frame).
     pub stream_budget: std::time::Duration,
@@ -116,12 +116,12 @@ pub struct WorldLoadJob {
     pub(super) sco_cache: HashMap<PathBuf, Option<Arc<SceneryRecord>>>,
     /// Parsed sound configurations by file (`None`: unreadable).
     pub(super) sound_cfgs: HashMap<PathBuf, Option<Arc<opts_core::formats::sound::SoundConfig>>>,
-    /// The sound layer of `opts-game` the load calls (ISS-064); set by `set_sound_hooks`.
+    /// The sound layer of `opts-game` the load calls (OPTS-064); set by `set_sound_hooks`.
     pub(super) sound_hooks: Arc<dyn crate::sound_hooks::SoundHooks>,
-    /// The passenger rig of `opts-game` the load attaches and joins (ISS-064); set by
+    /// The passenger rig of `opts-game` the load attaches and joins (OPTS-064); set by
     /// `set_passenger_hooks`.
     pub(super) passenger_hooks: Arc<dyn crate::passenger_hooks::PassengerHooks>,
-    /// The session-vehicle layer of `opts-game` the load calls (ISS-064); set by `set_session_ops`.
+    /// The session-vehicle layer of `opts-game` the load calls (OPTS-064); set by `set_session_ops`.
     pub(super) session_ops: Arc<dyn crate::session_ops::SessionVehicleOps>,
     /// `[crossing_heightdeformation]` base surfaces by file.
     pub(super) crossing_bases: HashMap<PathBuf, Option<Arc<opts_model::BaseSurfaceRecord>>>,

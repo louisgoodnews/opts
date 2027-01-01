@@ -1,4 +1,4 @@
-//! Rule tests for the OPTS glTF importer (ISS-213). Written before the rules existed.
+//! Rule tests for the OPTS glTF importer (OPTS-213). Written before the rules existed.
 
 use opts_gltf_rules::{check_all, Budget, Expectation, Fault, MeshSummary};
 

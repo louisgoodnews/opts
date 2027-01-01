@@ -115,7 +115,7 @@ pub fn attach_model_parts(
 ) -> Vec<Entity> {
     let mut spawned = Vec::with_capacity(parts.len());
     for (i, part) in parts.iter().enumerate() {
-        // Window glass (ISS-132) binds its extended material; every other part binds the standard one.
+        // Window glass (OPTS-132) binds its extended material; every other part binds the standard one.
         let child = match &part.glass_ext {
             Some(ext) => commands.spawn((Mesh3d(part.mesh.clone()), MeshMaterial3d(ext.clone()))),
             None => commands.spawn((

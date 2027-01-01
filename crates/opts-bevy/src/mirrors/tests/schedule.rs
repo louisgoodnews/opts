@@ -118,7 +118,7 @@ fn a_mirror_out_of_view_does_not_take_the_budget_from_one_in_view() {
 }
 
 /// The automatic ladder's cadence: level 0 renders one of its two mirrors every frame, every
-/// level from 1 on renders each mirror once in four frames (ISS-158).
+/// level from 1 on renders each mirror once in four frames (OPTS-158).
 #[test]
 fn the_ladder_cadence_is_honoured_by_the_schedule() {
     use crate::light_quality::ladder_preset;

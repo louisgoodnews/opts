@@ -1,4 +1,4 @@
-//! The sound layer as the world load sees it (ISS-064): the data the load hands to the sound
+//! The sound layer as the world load sees it (OPTS-064): the data the load hands to the sound
 //! modules of `opts-game` (`vehicle_sound`, `player_sound`, `scenery_sound`) and the hook through
 //! which it calls them. The sound modules stay in `opts-game`; this crate does not depend on them.
 
@@ -78,7 +78,7 @@ pub struct AiSoundInput {
 
 /// The calls the world load makes into the sound modules of `opts-game`. Each method forwards to
 /// one function there with the same arguments and in the same order as the load used to call it
-/// directly (ISS-064). The implementation is `opts-game`'s `world_sound_hooks::GameSoundHooks`.
+/// directly (OPTS-064). The implementation is `opts-game`'s `world_sound_hooks::GameSoundHooks`.
 pub trait SoundHooks: Send + Sync {
     /// `vehicle_sound::ai_sound_set`: the AI sound set of a vehicle file.
     fn ai_sound_set(

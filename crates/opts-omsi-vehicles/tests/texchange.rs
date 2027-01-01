@@ -1,4 +1,4 @@
-//! The texchange (`chtex`) parser (ISS-130): blocks, the default entry and the header skip.
+//! The texchange (`chtex`) parser (OPTS-130): blocks, the default entry and the header skip.
 //! Synthetic text only; the installed files are not read.
 
 use opts_omsi_vehicles::formats::vehicles::texchange::{parse_texchange, texchange_defaults};

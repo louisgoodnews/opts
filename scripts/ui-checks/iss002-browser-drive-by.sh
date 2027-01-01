@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ISS-002 browser drive-by check, scripted (see docs/dev/ui-checks/ISS-002-browser-drive-by.md).
+# OPTS-002 browser drive-by check, scripted (see docs/dev/ui-checks/OPTS-002-browser-drive-by.md).
 #
 # Starts the built game with the control server on loopback and a token file, serves a page
 # from another origin (localhost:8000), opens it in headless Firefox, and checks that the
@@ -71,8 +71,8 @@ PY
 cat > "$RUN/www/index.html" <<'HTML'
 <!doctype html>
 <meta charset="utf-8">
-<title>ISS-002 drive-by</title>
-<p>ISS-002 drive-by page (origin localhost:8000)</p>
+<title>OPTS-002 drive-by</title>
+<p>OPTS-002 drive-by page (origin localhost:8000)</p>
 <script>
 const TARGET = "http://127.0.0.1:44201/";
 const report = (step, result) =>

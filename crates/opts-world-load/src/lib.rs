@@ -3,7 +3,7 @@
 //! Every mesh, texture and position comes from the OMSI installation: nothing here fabricates
 //! geometry. Assets that cannot be loaded are logged at `ERROR` and skipped.
 //!
-//! This crate is the former `opts-game` `in_game::omsi_world` closure of `WorldLoadJob` (ISS-064).
+//! This crate is the former `opts-game` `in_game::omsi_world` closure of `WorldLoadJob` (OPTS-064).
 //! The modules that only consume the job (`ground_follow`, `overlay`, `overlay_info`,
 //! `spatial_zone_overlay`) stay in `opts-game` and import from here.
 

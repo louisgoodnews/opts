@@ -1,4 +1,4 @@
-//! The chips of the Help controls table against the registry (M-0164, ISS-015): a rebindable row
+//! The chips of the Help controls table against the registry (M-0164, OPTS-015): a rebindable row
 //! prints the default chord of each of its actions and nothing else, and lists the chord's key.
 
 use std::collections::HashMap;

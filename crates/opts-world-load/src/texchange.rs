@@ -1,4 +1,4 @@
-//! The texchange masters of a vehicle model (ISS-130): the `[texchanges]` files of its model
+//! The texchange masters of a vehicle model (OPTS-130): the `[texchanges]` files of its model
 //! config, read at each vehicle load. Paths are relative to the vehicle folder.
 
 use std::collections::HashMap;

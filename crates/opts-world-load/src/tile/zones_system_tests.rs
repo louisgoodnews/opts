@@ -1,4 +1,4 @@
-//! The `sync_tile_zones` system (ISS-012): a resident tile with a covered spline must give its
+//! The `sync_tile_zones` system (OPTS-012): a resident tile with a covered spline must give its
 //! zone to the registry. The job is real (`job_for_tests`); the roofed profile is read from a
 //! `.sli` file written under the test binary's folder, not /tmp.
 

@@ -1,9 +1,9 @@
-# 0061: ISS-153: a rail AI vehicle runs only on the track of its own group
+# 0061: OPTS-153: a rail AI vehicle runs only on the track of its own group
 
 - **Status:** decided
 - **Date:** 2026-12-09
 - **Decided by:** owner (relayed by the coordinator)
-- **Scope:** ISS-153 (Wuppertal2: the Schwebebahn spawned on ordinary railroads); no milestone assigned
+- **Scope:** OPTS-153 (Wuppertal2: the Schwebebahn spawned on ordinary railroads); no milestone assigned
 - **Supersedes:** none
 - **ADR:** none
 
@@ -11,13 +11,13 @@
 
 Rail AI spawning picked one random rail lane and one random rail spec, with no check between them. On Wuppertal2 the suspension railway (`SCH_front`) therefore appeared on ordinary railroads.
 
-Three options were on the table (ISS-153, Story 2):
+Three options were on the table (OPTS-153, Story 2):
 
 - (a) apply the path `[rule]` flags to rail lanes. The data has no such rule: no spline-owned `[rule]` lies on a rail path, and every `trafficdensity` flag on Wuppertal2 is `0`.
 - (b) restrict each rail spec to the lanes of its own group's track.
 - (c) leave the spawner as it is.
 
-The data behind (b), measured on Wuppertal2 (ISS-153 notes and [scheduled traffic](../src/architecture/scheduled-traffic.md#which-track-each-rail-group-uses-wuppertal2-iss-153)):
+The data behind (b), measured on Wuppertal2 (OPTS-153 notes and [scheduled traffic](../src/architecture/scheduled-traffic.md#which-track-each-rail-group-uses-wuppertal2-iss-153)):
 
 - The tour `SchwebebahnKI` (its trips `60_Vohwinkel` and `60_Oberbarmen`) has 721 track entries. All of them are splines of the profile `WUP_Schiene.sli`.
 - The ordinary groups `ICE3`, `Doppelstock`, `NWB Talent Doppelt` and `X-Wagen S6` use only `rail_wood_S49.sli`.

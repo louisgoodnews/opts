@@ -5,7 +5,7 @@
 //! (`docs/src/architecture/streaming-performance.md`). The build is now a `TileBuild` kept on the
 //! job: terrain, splines, surfaces, attachments, registries, then the scenery objects one by one,
 //! then the objects attached to other objects. `advance` runs steps until the frame's
-//! [`FrameBudget`] says stop (time, or its entity cap, ISS-157); the next frame continues. The tile root exists from the first step
+//! [`FrameBudget`] says stop (time, or its entity cap, OPTS-157); the next frame continues. The tile root exists from the first step
 //! and the children are added to it after every call, so unloading a half-built tile (the camera
 //! moved on, a hot reload) despawns everything the build spawned so far.
 

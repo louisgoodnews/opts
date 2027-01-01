@@ -9,7 +9,7 @@ use crate::OptsGamePlugin;
 use opts_bevy::OptsAssetPlugin;
 use opts_cli::CliArgs;
 
-/// Resource storing the parsed CLI arguments (defined in `opts-app-args`, ISS-064 stage 3).
+/// Resource storing the parsed CLI arguments (defined in `opts-app-args`, OPTS-064 stage 3).
 pub use opts_app_args::AppArgs;
 
 /// The engine plugins: a minimal headless set, or the default plugins with the window set up from

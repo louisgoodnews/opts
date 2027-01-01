@@ -1,5 +1,5 @@
 //! The exhaust outlet of a vehicle: the model's own emitter when it defines one, else the fallback
-//! behind and above the vehicle (M-0117, ISS-038).
+//! behind and above the vehicle (M-0117, OPTS-038).
 
 use opts_bevy::bevy::prelude::*;
 use opts_bevy::vehicle::ExhaustOutlet;

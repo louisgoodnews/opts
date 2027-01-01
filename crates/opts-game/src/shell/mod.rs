@@ -1,7 +1,7 @@
 //! Application shell: navigation rail, screen registry, back stack, Esc and dialogs.
 //!
 //! The navigation (the registry, the rail frame, the back stack, Esc and banners) is the crate
-//! `opts-shell-nav` (ISS-068 stage 2), re-exported here at the old paths. This module keeps the
+//! `opts-shell-nav` (OPTS-068 stage 2), re-exported here at the old paths. This module keeps the
 //! plugin that registers its systems, the footer (theme toggle and quit) and the notification
 //! service, which use the game's settings and modal state.
 //!
@@ -14,12 +14,12 @@ pub mod footer;
 pub use opts_shell_keys as keys;
 pub mod notify;
 
-// Leaves split out as crates (ISS-068 stage 1); the old module paths stay.
+// Leaves split out as crates (OPTS-068 stage 1); the old module paths stay.
 pub use opts_shell_calendar as calendar;
 pub use opts_shell_dialog as dialog;
 pub use opts_shell_icons as icons;
 
-// Navigation split out as crate `opts-shell-nav` (ISS-068 stage 2); the old module paths stay.
+// Navigation split out as crate `opts-shell-nav` (OPTS-068 stage 2); the old module paths stay.
 pub use opts_shell_nav::{
     banner, esc, frame, nav, registry, spawn_screen_root, ScreenRoot, ShellContent,
 };

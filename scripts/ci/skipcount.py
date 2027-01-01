@@ -1,4 +1,4 @@
-"""Counts the tests that a module skipped inside its own run (ISS-244).
+"""Counts the tests that a module skipped inside its own run (OPTS-244).
 
 A module such as `30-script-tests` runs unittest files, and unittest prints `OK (skipped=6)` or
 `FAILED (failures=1, skipped=6)` for each file. cilib writes a `STEP  <file>` line before each file,

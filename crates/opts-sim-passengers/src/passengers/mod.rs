@@ -13,7 +13,7 @@ mod fare;
 mod sim;
 mod state;
 
-// The pure data, graph and random source live in `opts-sim-passenger-model` (ISS-086).
+// The pure data, graph and random source live in `opts-sim-passenger-model` (OPTS-086).
 use opts_sim_passenger_model::{graph, rng, spec};
 
 pub use cash::{CashDesk, GiveError, Ledger, SaleError, SharedCashDesk};

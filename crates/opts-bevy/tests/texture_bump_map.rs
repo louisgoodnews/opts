@@ -1,4 +1,4 @@
-//! The bump-map binding of the model loader (ISS-101): a dangling `[matl_bumpmap]` falls back
+//! The bump-map binding of the model loader (OPTS-101): a dangling `[matl_bumpmap]` falls back
 //! like a texture and is reported once; no bump map binds nothing. Synthetic files only.
 
 use bevy::asset::Assets;

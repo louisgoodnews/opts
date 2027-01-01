@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (tab-separated table, one row per star) |
 | **File Extensions** | `.dat`. The install holds 5 `.dat` files (count 2026-11-30, see Provenance). Only one is OMSI's own; the other four are Java runtime, OMSI-Tools and installer files that share no structure with it (report 01) |
-| **Parser Crate** | `opts-omsi-dat` (ISS-124) |
+| **Parser Crate** | `opts-omsi-dat` (OPTS-124) |
 | **Parser Module** | `crates/opts-omsi-dat/src/lib.rs`, `parse_star_table(&[u8]) -> Result<StarTable, DatError>` |
 | **Encoding** | ASCII only; CRLF line ends (LF also accepted by the reader) |
 | **Status** | 🟡 Draft: structure confirmed on the one OMSI file; field meanings open. Sample: 1 file of the 1 that is OMSI's own |
@@ -67,7 +67,7 @@ The four other files are not this format. Each was identified by its first bytes
 | `OmniNavigation/jre/lib/tzdb.dat` | 105,500 | Java time-zone database (binary) | `NotText` |
 | `OmniNavigation/jre/lib/security/public_suffix_list.dat` | 125,803 | zip archive (`PK` signature) | `NotText` |
 
-Sizes total 494.1 KiB for the five files (inventory, report 01). None of the four is a text table, so they share no structure with `stars.dat` beyond the `.dat` extension. The reader does not parse them; a separate format per file type (ISS-104 policy) would cover any of them if the owner wants it.
+Sizes total 494.1 KiB for the five files (inventory, report 01). None of the four is a text table, so they share no structure with `stars.dat` beyond the `.dat` extension. The reader does not parse them; a separate format per file type (OPTS-104 policy) would cover any of them if the owner wants it.
 
 ## 📏 Counts and How They Were Made
 
@@ -110,4 +110,4 @@ Synthetic fixtures only: a valid CRLF table; an LF table without a final line br
 
 - [Inventory](inventory.md)
 - [Installation inventory (report 01)](../../knowledge/reports/01-installation-inventory.md)
-- ISS-124 (`docs/planning/issues/tasks/ISS-124-reader-dat.md`)
+- OPTS-124 (`docs/planning/issues/tasks/OPTS-124-reader-dat.md`)

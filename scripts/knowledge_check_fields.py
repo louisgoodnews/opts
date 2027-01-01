@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Entry checks for the glossary files (strategy 5.1, 5.4 and 7.1 items 2, 3 and 6; ISS-108).
+"""Entry checks for the glossary files (strategy 5.1, 5.4 and 7.1 items 2, 3 and 6; OPTS-108).
 
 Each finding starts with the name of its check, so a failure says which rule broke:
   field      an entry has no field table, or lacks a field of the strategy 5.1 template.

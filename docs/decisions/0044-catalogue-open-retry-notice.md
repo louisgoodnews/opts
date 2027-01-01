@@ -4,17 +4,17 @@
 | :--- | :--- |
 | **Status** | decided |
 | **Date** | 2026-12-02 |
-| **Decided by** | agent `agent/iss-131-retry`, for ISS-131; the coordinator reviews the choice |
+| **Decided by** | agent `agent/iss-131-retry`, for OPTS-131; the coordinator reviews the choice |
 | **Scope** | `opts-catalogue-service` startup (`open_catalogue_with_retry`, `start_catalogue_service`); `opts-catalogue` open unchanged |
 
 ## Context
-[ISS-131](../planning/issues/bugs/ISS-131-catalogue-open-failure-not-retried.md): the first-run log showed `database is locked` after the 5 s busy wait of one open (decision 0040 (on branch `agent/first-run-errors`, not yet on master), on `agent/first-run-errors`). Startup logged the error and returned. No catalogue service was inserted, so no discovery ran, the menus stayed empty, and the player saw nothing but a log line.
+[OPTS-131](../planning/issues/bugs/OPTS-131-catalogue-open-failure-not-retried.md): the first-run log showed `database is locked` after the 5 s busy wait of one open (decision 0040 (on branch `agent/first-run-errors`, not yet on master), on `agent/first-run-errors`). Startup logged the error and returned. No catalogue service was inserted, so no discovery ran, the menus stayed empty, and the player saw nothing but a log line.
 
 Every `Catalogue::open` writes (`schema::prepare` runs `INSERT ... ON CONFLICT` on `meta`), so a second connection that holds the write lock makes the open wait for the full busy timeout and then fail.
 
 ## Decision
 1. **Bounded retry, lock errors only.** `open_catalogue_with_retry` makes `CATALOGUE_OPEN_ATTEMPTS` = 2 attempts with `CATALOGUE_OPEN_RETRY_BACKOFF` = 1 s between them. A retry happens only when the error is SQLite `DatabaseBusy` or `DatabaseLocked`. Any other error (corruption, a newer schema, permissions) returns at once.
-2. **The bound is about 11 s.** Each attempt keeps rusqlite's 5000 ms busy timeout, which decision 0040 kept. Worst case: 5 s + 1 s + 5 s. Three attempts at 5 s each take 15 s before any backoff, which is at the limit set in ISS-131 and over it with the backoffs. The busy timeout is not shortened: 0040 decided to keep it, and a shorter wait would change the first-run behaviour that 0040 measured.
+2. **The bound is about 11 s.** Each attempt keeps rusqlite's 5000 ms busy timeout, which decision 0040 kept. Worst case: 5 s + 1 s + 5 s. Three attempts at 5 s each take 15 s before any backoff, which is at the limit set in OPTS-131 and over it with the backoffs. The busy timeout is not shortened: 0040 decided to keep it, and a shorter wait would change the first-run behaviour that 0040 measured.
 3. **A typed error when retries are exhausted.** The function returns the `opts_catalogue::Error` of the last attempt (`Error::Db` with the SQLite code). Its caller decides what the player sees.
 4. **One clear log line and one notice.** When the open is given up, `start_catalogue_service` logs one `ERROR` naming the catalogue path and the cause, and spawns a non-blocking toast (the `ToastBuilder` already used for the discovery result). The toast says the catalogue is in use by another process and the menus stay empty this session. The session keeps running without the catalogue, as before.
 5. **Startup still returns without the service.** Discovery and the menus stay off for the session when the retry fails. This decision makes the failure visible and handles a short lock; it does not add a later re-open on a timer. A timer would be a new behaviour with its own cost (a polling system, a second open while the game runs), and the owner has not asked for it.
@@ -28,7 +28,7 @@ Every `Catalogue::open` writes (`schema::prepare` runs `INSERT ... ON CONFLICT` 
 
 The notice itself is a bevy system branch and is not run by a test; the message text is built by a function that the review can read.
 
-## Milestone (answer to ISS-131, owner question)
+## Milestone (answer to OPTS-131, owner question)
 No open milestone covers catalogue startup. The closest is phase 9: [M-0088](../src/roadmap/phase-9/M-0088.md) moved catalogue work off the main thread for the Content page. The item stays under phase 9 as a bug, not a new milestone. No milestone page was changed.
 
 ## Consequences

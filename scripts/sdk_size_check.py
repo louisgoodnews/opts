@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Size guard for the SDK primer (ISS-212, strategy 206 section 6, research 204 section Context budget).
+"""Size guard for the SDK primer (OPTS-212, strategy 206 section 6, research 204 section Context budget).
 
 Two limits, both in KiB (1 KiB = 1024 bytes):
 

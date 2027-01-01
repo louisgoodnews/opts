@@ -1,8 +1,8 @@
-# ISS-152: Recommendations for Remaining Owner Decisions
+# OPTS-152: Recommendations for Remaining Owner Decisions
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue | [ISS-152](../../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md), [ISS-192](../../planning/issues/stories/ISS-192-opts-cli-command-groups.md) |
+| Issue | [OPTS-152](../../planning/issues/epics/OPTS-152-epic-align-opts-to-template-project.md), [OPTS-192](../../planning/issues/stories/OPTS-192-opts-cli-command-groups.md) |
 | Date | 2026-12-29 |
 | Base commit | `1d5821c5b` + working-tree Story C/D/L changes |
 | Scope | Research & recommendations aligned with `CLAUDE.md`, decisions `0058` / `0059`, and layer boundaries |
@@ -16,7 +16,7 @@ Tags: `[K]` code fact, `[D]` documented rule or decision.
 
 - **Decision 0058 (D4)** `[D]`: `opts-logging` keeps `tracing` and adds no crate; `opts-debugging` is **std-only**; `opts-cli` adds only `clap_complete`.
 - **Layer rules (`CLAUDE.md` §9)** `[D]`: `opts-logging` and `opts-debugging` are **L0** crates (never depend on internal OPTS crates). `opts-cli` is **L3** (with `default-features = false` for game crates).
-- **2026-12-20 decision (ISS-152 Story C)** `[D]`: existing control-protocol commands stay under the `control` group; `app` is a separate group whose subcommands are still undecided.
+- **2026-12-20 decision (OPTS-152 Story C)** `[D]`: existing control-protocol commands stay under the `control` group; `app` is a separate group whose subcommands are still undecided.
 
 ---
 
@@ -34,7 +34,7 @@ What belongs in `opts-cli app` now that the 185 control-protocol methods stay un
 2. **Forward `app` directly to `control` methods (`app start`, `app stop`, `app state`).**
    - Pros: Single entry point for operators.
    - Cons: Duplicates `control`/`shutdown`/`state` and blurs the 2026-12-20 decision separating `app` from `control`.
-3. **Drop `app` as a local group and record `control` as OPTS's equivalent in `ISS-152`.**
+3. **Drop `app` as a local group and record `control` as OPTS's equivalent in `OPTS-152`.**
    - Pros: Zero speculative surface area; honors the existing 185-method protocol.
    - Cons: Diverges from the template's literal group name `app`.
 
@@ -63,20 +63,20 @@ Story D asks that panics and errors from `opts-debugging` be logged through `opt
 
 ---
 
-## 4. Decision 3: Umbrella Epic (`ISS-152`) vs. Three Per-Crate Epics
+## 4. Decision 3: Umbrella Epic (`OPTS-152`) vs. Three Per-Crate Epics
 
 ### Question
-Story E0 leaves open whether to keep `ISS-152` as one umbrella epic or split it into one epic per crate.
+Story E0 leaves open whether to keep `OPTS-152` as one umbrella epic or split it into one epic per crate.
 
 ### Options
-1. **Keep `ISS-152` as a single umbrella epic** and link `ISS-192` for `opts-cli`.
+1. **Keep `OPTS-152` as a single umbrella epic** and link `OPTS-192` for `opts-cli`.
    - Pros: Low bookkeeping overhead; most Stories C, D, and L items are now implemented and tested on the branch.
-2. **Split into three new epics (`ISS-xxx` per crate) now.**
+2. **Split into three new epics (`OPTS-xxx` per crate) now.**
    - Pros: Matches the template rule literally.
    - Cons: Creates churn across `BOARD.md`, `ROADMAP.md`, and `M-0182.md` when only a handful of integration items remain.
 
 ### Recommendation
-**Option 1 (keep `ISS-152` as the umbrella epic)** and close `ISS-192` once `app` is decided and merged. Splitting now adds documentation churn with little remaining work left to schedule.
+**Option 1 (keep `OPTS-152` as the umbrella epic)** and close `OPTS-192` once `app` is decided and merged. Splitting now adds documentation churn with little remaining work left to schedule.
 
 ---
 
@@ -98,5 +98,5 @@ Implement in two small follow-up commits once Decision 2 is approved:
 | :--- | :--- | :--- |
 | `app` group subcommands | Minimal `app status` + `app paths` (keep `control` for protocol) | 2026-12-20 decision, D1, D5, D6 |
 | `opts-debugging` → `opts-logging` | Callback/sink injection in `opts-game` (keep `opts-debugging` std-only) | Decision 0058 (D4), L0 boundary |
-| Epic structure (Story E0) | Keep `ISS-152` as umbrella + `ISS-192` for `opts-cli` | Minimal `BOARD.md` / `ROADMAP.md` churn |
+| Epic structure (Story E0) | Keep `OPTS-152` as umbrella + `OPTS-192` for `opts-cli` | Minimal `BOARD.md` / `ROADMAP.md` churn |
 | `opts-game` wiring | Two small commits: panic hook + `debug.dump`/`debug.check` handlers | Incremental merge flow (`CLAUDE.md` §2) |

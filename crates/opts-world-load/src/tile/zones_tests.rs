@@ -1,4 +1,4 @@
-//! Unit tests of the tile zone feed (ISS-012). The tile and the spline are built in code, so these
+//! Unit tests of the tile zone feed (OPTS-012). The tile and the spline are built in code, so these
 //! run without an installation: a spline with a roof must reach `detect_tile_zones` through
 //! `tile_zones`, and the box must sit where the tile origin and the spline place it.
 

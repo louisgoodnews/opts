@@ -1,4 +1,4 @@
-//! Fixture test (ISS-213): a good bench and a scale-fault bench are written to `CARGO_TARGET_TMPDIR`,
+//! Fixture test (OPTS-213): a good bench and a scale-fault bench are written to `CARGO_TARGET_TMPDIR`,
 //! read back through the glTF reader, and checked by the importer rules.
 
 use std::fs;

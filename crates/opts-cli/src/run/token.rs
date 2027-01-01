@@ -1,5 +1,5 @@
 //! The client's token: from `OPTS_CLI_TOKEN` or `--token-file`, never from the command line
-//! (ISS-004), and the refusal of a token given as an argument of `auth`.
+//! (OPTS-004), and the refusal of a token given as an argument of `auth`.
 
 use super::Cli;
 use crate::token::from_sources;

@@ -82,7 +82,7 @@ fn try_spawn(
         pool.rng = rng;
         return;
     };
-    // Only the specs whose own track holds this lane may take it (ISS-153).
+    // Only the specs whose own track holds this lane may take it (OPTS-153).
     let source = net.lane(lane).map_or(0, |l| l.source);
     let fit = fitting_specs(&pool.track_ids, pool.specs.len(), source);
     if fit.is_empty() {

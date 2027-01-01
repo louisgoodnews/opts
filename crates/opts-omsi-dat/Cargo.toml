@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.dat` files: star-catalogue table reader (ISS-124)."
+description = "OMSI 2 `.dat` files: star-catalogue table reader (OPTS-124)."
 repository.workspace = true
 
 [lints]

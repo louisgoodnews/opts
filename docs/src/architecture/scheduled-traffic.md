@@ -61,7 +61,7 @@ straight connector until the bus is near. Without a followed timetable nothing i
 ## Scheduled vehicles on the maps
 
 Both maps draw each scheduled AI vehicle as a filled dot with a heading arrow (`ScheduledVehicles`,
-`hud/route_path.rs`; [ISS-128](../../planning/issues/stories/ISS-128-feature-ai-buses-on-the-map.md)), apart
+`hud/route_path.rs`; [OPTS-128](../../planning/issues/stories/OPTS-128-feature-ai-buses-on-the-map.md)), apart
 from the hollow arrows of the session vehicles. On the full-size map (F6), hovering a scheduled
 bus displays its timetable course, current line, and destination.
 
@@ -95,7 +95,7 @@ arrived at its stop 14 s after the timetable.
 
 Every unit of a scheduled train or tram that has scripts runs them the way a bus does (`step_rail_scripts`): doors by `AI_Scheduled_AtStation`, the run's line to the display. The BR 425/426 scripts have no door animation, so those trains' doors stay shut; nothing else in the installed content was seen with doors.
 
-### Which track each rail group uses (Wuppertal2, ISS-153)
+### Which track each rail group uses (Wuppertal2, OPTS-153)
 
 Measured on the map's own files of Wuppertal2 (2026-12-09; a scan of `TTData` and `Chrono`, no game code). The chain: a `[newtour]` names its vehicle group on line 2 ([timetables](../formats/map/timetables.md)); its `[addtrip]` entries name `.ttp` trips; the trip's `[trip]` block names the `.ttr` track; each `[track_entry]` ID is the ID code of a tile `[spline]`, and that spline's `.sli` profile gives its surface.
 

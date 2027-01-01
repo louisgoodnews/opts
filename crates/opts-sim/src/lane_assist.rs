@@ -1,4 +1,4 @@
-//! Hint-only lane-keeping assistant for the player's bus (ISS-195, decision 0087).
+//! Hint-only lane-keeping assistant for the player's bus (OPTS-195, decision 0087).
 //!
 //! Pure logic, decoupled from Bevy:
 //! - Default off; toggled by the driver (key `I`).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Logged repro of the straightening collapse after steer release (ISS-039).
+# Logged repro of the straightening collapse after steer release (OPTS-039).
 #
 # Start OPTS with `--cli-port <port>`, load a map and drive (the vehicle must be in gear). Then:
 #   scripts/drive_repro/straightening_repro.sh [port] [out-dir]

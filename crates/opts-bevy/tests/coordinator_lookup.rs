@@ -1,4 +1,4 @@
-//! ISS-160: the coordinator answers "is this key known" from an index. The answers for a fixed
+//! OPTS-160: the coordinator answers "is this key known" from an index. The answers for a fixed
 //! set of operations are written out by hand, and the cost of one lookup must not grow with the
 //! queue. No game data is read.
 

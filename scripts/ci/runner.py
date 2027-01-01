@@ -1,10 +1,10 @@
-"""Runs the check modules of one local CI run (ISS-231).
+"""Runs the check modules of one local CI run (OPTS-231).
 
 The modules that do not build run in a second strand beside the build chain. The build chain takes
 the build lock once for its whole run (a caller that already holds it sets OPTS_BUILD_LOCK_HELD, and
 the runner does not wait for it). Every module keeps its own log; `local_ci.py` writes the summary from
 `Context.done` after both strands end. `serial=True` runs the modules one after another, the old order,
-for measuring the gain. A module whose result is reused (ISS-234) is not run: `Context.reuse` names it.
+for measuring the gain. A module whose result is reused (OPTS-234) is not run: `Context.reuse` names it.
 """
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ class Context:
         self.stop, self.guard = threading.Event(), threading.Lock()
         self.done: dict[str, tuple[str, str]] = {}  # module name -> (result, summary row)
         self.index: dict[str, str] = {}              # module name -> "3/12" for the header line
-        self.inner: dict[str, list[tuple[str, int]]] = {}  # module -> (file, skipped tests) (ISS-244)
+        self.inner: dict[str, list[tuple[str, int]]] = {}  # module -> (file, skipped tests) (OPTS-244)
 
     @property
     def parallel(self) -> bool:
@@ -64,8 +64,8 @@ class Context:
 
 def echo(line: str, prefix: str = "") -> None:
     """Prints a line to the console, whole: `print` writes the text and the line end separately, and the other
-    strand could write in between (ISS-254). A closed or failing console only stops the echo: the logs keep
-    every line and the run goes on (ISS-229)."""
+    strand could write in between (OPTS-254). A closed or failing console only stops the echo: the logs keep
+    every line and the run goes on (OPTS-229)."""
     global _console_open
     if not _console_open:
         return
@@ -104,7 +104,7 @@ def run_one(module: Module, ctx: Context) -> None:
     reused = ctx.reuse(module) if ctx.reuse else ""
     try:
         if reused:
-            log_path.write_text(f"not run: its result is reused from hook evidence (ISS-234)\n{reused}\n",
+            log_path.write_text(f"not run: its result is reused from hook evidence (OPTS-234)\n{reused}\n",
                                 encoding="utf-8")
             echo(f"reused: {reused}")
             code = 0

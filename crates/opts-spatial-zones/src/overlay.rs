@@ -2,7 +2,7 @@
 //! marker at each tracked subject. Off by default; the game switches it with the
 //! `spatial_zone_overlay` action. The zones are read from the components the registry spawned, so
 //! only resident tiles are drawn. The geometry is pure and lives in `opts-spatial-zones-core`
-//! (ISS-092); this module keeps the Bevy resource, the colours and the draw.
+//! (OPTS-092); this module keeps the Bevy resource, the colours and the draw.
 
 use opts_bevy_core::bevy::math::{Isometry3d, Vec3};
 use opts_bevy_core::bevy::prelude::*;

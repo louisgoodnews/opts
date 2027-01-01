@@ -1,6 +1,6 @@
 //! Deterministic fuzz-style tests for the untrusted readers of `.x`, `.bus`, `.sli` and `.hof`
-//! (text), the map tile and terrain (`.map`, `.map.terrain`) and `.o3d` (binary) (ISS-006, with
-//! the count bound of ISS-005).
+//! (text), the map tile and terrain (`.map`, `.map.terrain`) and `.o3d` (binary) (OPTS-006, with
+//! the count bound of OPTS-005).
 //!
 //! No external crate: a fixed-seed xorshift64 (`fuzz_parsers/mutate.rs`) drives every mutation, so
 //! each run sees the same inputs. Each reader is fed (a) every prefix of a small valid sample,
@@ -8,7 +8,7 @@
 //! binary sample every `u32`/`u16` window replaced by an edge word (counts are fixed-width there),
 //! and (c) seeded random byte and token mutations. Every input must return `Ok` or `Err` without
 //! panicking, and no single allocation may exceed a bound derived from the input length. That
-//! bound is the ISS-005 rule in observable form: a file-supplied count must not allocate beyond
+//! bound is the OPTS-005 rule in observable form: a file-supplied count must not allocate beyond
 //! the bytes it came from.
 //!
 //! The counting allocator (`fuzz_parsers/alloc.rs`) needs `unsafe` (the workspace denies

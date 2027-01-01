@@ -16,6 +16,6 @@ opts-bevy-core = { workspace = true }
 serde_json = { workspace = true }
 
 [dev-dependencies]
-# Counting global allocator of the bake test (ISS-162, decision 0075). Its `unsafe` impl lives in
+# Counting global allocator of the bake test (OPTS-162, decision 0075). Its `unsafe` impl lives in
 # the crate; OPTS writes none.
 stats_alloc = "0.1.10"

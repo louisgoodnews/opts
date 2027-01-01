@@ -1,4 +1,4 @@
-# Help controls table: screenshot check (M-0164, ISS-015), 2026-11-24
+# Help controls table: screenshot check (M-0164, OPTS-015), 2026-11-24
 
 Build and run: master `26980ff6`, `opts-game` debug build, windowed, no map (main menu, Help opened with `ui.navigate help`), control protocol on loopback. Screenshots are kept outside the repository (scratch folder `ui-help`), not committed.
 

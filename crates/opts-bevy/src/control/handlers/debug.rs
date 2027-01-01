@@ -1,5 +1,5 @@
 //! `debug.dump` and `debug.check`: remote introspection snapshots and health checks backed by
-//! `opts-debugging` (ISS-152 Story D, protocol 1.41.0).
+//! `opts-debugging` (OPTS-152 Story D, protocol 1.41.0).
 
 use bevy::ecs::world::World;
 use bevy::prelude::Resource;

@@ -19,7 +19,7 @@ Every definition cites a spec page, a research report or a code location. Claims
 | Report 02: format coverage (spec status against code, uncovered file types) | 🟡 Research, read-only | [reports/02-format-coverage.md](reports/02-format-coverage.md) |
 | Report 03: terminology and docs audit (errors in the current glossary, conflicting terms) | 🟡 Draft, research only | [reports/03-terminology-audit.md](reports/03-terminology-audit.md) |
 | Report 04: file reference graph (which file names which, and how many resolve) | 🟡 Draft, one scan | [reports/04-reference-graph.md](reports/04-reference-graph.md) |
-| Current glossary (to be corrected and redirected to this hub; ISS-097) | 🟡 Legacy, contains known errors | [../src/glossary.md](../src/glossary.md) |
+| Current glossary (to be corrected and redirected to this hub; OPTS-097) | 🟡 Legacy, contains known errors | [../src/glossary.md](../src/glossary.md) |
 
 Status words: **complete** means reviewed and merged with every entry cited; **draft** means written but not yet reviewed or with open questions; **not started** means the file does not exist yet. The glossary files are linked once they exist.
 

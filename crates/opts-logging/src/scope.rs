@@ -1,7 +1,7 @@
 //! Scope resolution for application, crate, module (`module_path!()`), and file (`file!()`).
 //!
 //! When multiple rules match a log site, the most specific match wins:
-//! `File` > `Module` (longest prefix) > `Crate` > `Application` (ISS-152 story L).
+//! `File` > `Module` (longest prefix) > `Crate` > `Application` (OPTS-152 story L).
 
 use tracing::Level;
 

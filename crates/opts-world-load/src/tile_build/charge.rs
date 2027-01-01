@@ -1,4 +1,4 @@
-//! Charging what a tile build spawned to the frame's entity cap (ISS-157).
+//! Charging what a tile build spawned to the frame's entity cap (OPTS-157).
 
 use super::*;
 

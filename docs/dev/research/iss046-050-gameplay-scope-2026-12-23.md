@@ -1,8 +1,8 @@
-# ISS-046, ISS-047, ISS-048, ISS-050: gameplay scope (multiplayer, career, challenges, VR)
+# OPTS-046, OPTS-047, OPTS-048, OPTS-050: gameplay scope (multiplayer, career, challenges, VR)
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-046](../../planning/issues/gaps/ISS-046-multiplayer-co-op-dispatch.md) · [ISS-047](../../planning/issues/gaps/ISS-047-career-and-progression.md) · [ISS-048](../../planning/issues/gaps/ISS-048-challenges-and-scoring.md) · [ISS-050](../../planning/issues/gaps/ISS-050-virtual-reality.md) |
+| **Issue(s)** | [OPTS-046](../../planning/issues/gaps/OPTS-046-multiplayer-co-op-dispatch.md) · [OPTS-047](../../planning/issues/gaps/OPTS-047-career-and-progression.md) · [OPTS-048](../../planning/issues/gaps/OPTS-048-challenges-and-scoring.md) · [OPTS-050](../../planning/issues/gaps/OPTS-050-virtual-reality.md) |
 | **Cards** | [M-0167](../../src/roadmap/phase-18/M-0167.md) (career), [M-0172](../../src/roadmap/phase-18/M-0172.md) (challenges), [phase 18](../../src/roadmap/phase-18/README.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
@@ -17,24 +17,24 @@ Tags: [K] code fact (file:line opened at this commit) · 🌐 public literature 
 
 | Question | Answer | Confidence | Evidence section |
 | :--- | :--- | :--- | :--- |
-| ISS-048: what are `opts-challenge*` crates, who calls them? | Three crates: a rules/event/result model, a scorer, and a facade. They were added on a `wip` branch on 2026-11-25 and split under ISS-089 on 2026-11-26. **No code calls them.** The commit that added them skipped the gate; this note did not build or test them. | high (no caller) | §2.1 |
-| ISS-048: which "Done when" lines and statements are stale? | "OPTS has no challenge rules and no scoring" is stale for the code, true for play. The editor README does not name challenges or scores, but it does name scenarios. "Done when" 2 (rule set and milestone) is partly met; 1 (owner decision in vision and editor README) is open. | high | §2.4 |
-| ISS-048: smallest rule set | Five rules: on-time stop, missed stop, collision, passengers boarded (scored); comfort as a logged value only. Each has an input and an OPTS source, but two inputs have no detector yet. | medium | §2.3 |
-| ISS-048: punctuality thresholds used by agencies | Public definitions differ: a late limit of 5 minutes is common; the early limit is 0 to 2 minutes; the scorer uses a symmetric ±60 s. The VDV norm was not found. | medium (snippets) | §2.2 |
-| ISS-048: bus comfort limits | No agreed bus jerk limit (m/s³) found. Rail and bus studies give acceleration and jerk ranges, not limits. Keep comfort as a log metric. | medium | §2.3 |
-| ISS-047: state a first slice needs | Money, owned vehicles, shifts done, experience, running shift mark. The code for this is on `master` and runs in the game (`CareerPlugin`, `crates/opts-game/src/plugin.rs:66`), with placeholder values. Session end is a drive exit. | high (code), medium (design) | §3.1 |
-| ISS-047: what the session save already stores | Session, time, weather, vehicles, fuel, active vehicle, camera, counters, passenger load, simulation. Not stored: timetable progress, passengers, money. A `career` section is registered too (`sections.rs:155`), but session-save.md does not list it. | high | §3.2 |
-| ISS-047: relation to M-0156 money | Two money fields exist: the cash desk ledger in cents and `Career.money_cents` (always 0, because the pay per shift is 0). They must become one. Costs are not defined anywhere. | high | §3.3 |
-| ISS-046: what determinism allows (lockstep?) | The rules allow lockstep in principle. They claim bit equality only for the same build on the same machine. Lockstep between machines needs cross-platform bit identity, which is open. | high | §4.1 |
-| ISS-046: public Bevy networking options | bevy_replicon 0.45.11, lightyear 0.31.0, bevy_renet 6.0.0, bevy_quinnet 0.24.0 target Bevy 0.20 (OPTS's version). bevy_matchbox 0.15.0 targets Bevy 0.19. All are MIT OR Apache-2.0. | high (crates.io metadata) | §4.2 |
-| ISS-046: state a dispatcher/driver first version shares | Timetable run state (current stop, delay), the player vehicle's pose and speed, boarding counts. Stop requests do not exist yet. Network model stays open; a server-authoritative model avoids the bit-identity question. | medium | §4.3 |
-| ISS-050: is the owner's answer recorded (vision, parity matrix)? | Vision: yes, [vision.md:92](../../src/vision.md). Parity matrix: **no VR row**; the matrix is dated 2026-11-18, before the decision. | high | §5.1 |
-| ISS-050: OpenXR for Bevy | bevy_mod_openxr 0.6.0 (MIT/Apache-2.0) targets Bevy 0.19, not 0.20. bevy_oxr 0.3.0 is from 2024 and targets Bevy 0.14. Platform support not verified. | high (versions), low (platforms) | §5.2 |
-| ISS-050: VR frame needs vs ISS-185 target | A 90 Hz headset gives 11.1 ms per frame (snippet). ISS-185 targets 60 fps (16.7 ms) on high settings and 30 fps on low. The 60 fps target is not enough for a 90 Hz headset. The protocol page is not accepted. | medium | §5.3 |
+| OPTS-048: what are `opts-challenge*` crates, who calls them? | Three crates: a rules/event/result model, a scorer, and a facade. They were added on a `wip` branch on 2026-11-25 and split under OPTS-089 on 2026-11-26. **No code calls them.** The commit that added them skipped the gate; this note did not build or test them. | high (no caller) | §2.1 |
+| OPTS-048: which "Done when" lines and statements are stale? | "OPTS has no challenge rules and no scoring" is stale for the code, true for play. The editor README does not name challenges or scores, but it does name scenarios. "Done when" 2 (rule set and milestone) is partly met; 1 (owner decision in vision and editor README) is open. | high | §2.4 |
+| OPTS-048: smallest rule set | Five rules: on-time stop, missed stop, collision, passengers boarded (scored); comfort as a logged value only. Each has an input and an OPTS source, but two inputs have no detector yet. | medium | §2.3 |
+| OPTS-048: punctuality thresholds used by agencies | Public definitions differ: a late limit of 5 minutes is common; the early limit is 0 to 2 minutes; the scorer uses a symmetric ±60 s. The VDV norm was not found. | medium (snippets) | §2.2 |
+| OPTS-048: bus comfort limits | No agreed bus jerk limit (m/s³) found. Rail and bus studies give acceleration and jerk ranges, not limits. Keep comfort as a log metric. | medium | §2.3 |
+| OPTS-047: state a first slice needs | Money, owned vehicles, shifts done, experience, running shift mark. The code for this is on `master` and runs in the game (`CareerPlugin`, `crates/opts-game/src/plugin.rs:66`), with placeholder values. Session end is a drive exit. | high (code), medium (design) | §3.1 |
+| OPTS-047: what the session save already stores | Session, time, weather, vehicles, fuel, active vehicle, camera, counters, passenger load, simulation. Not stored: timetable progress, passengers, money. A `career` section is registered too (`sections.rs:155`), but session-save.md does not list it. | high | §3.2 |
+| OPTS-047: relation to M-0156 money | Two money fields exist: the cash desk ledger in cents and `Career.money_cents` (always 0, because the pay per shift is 0). They must become one. Costs are not defined anywhere. | high | §3.3 |
+| OPTS-046: what determinism allows (lockstep?) | The rules allow lockstep in principle. They claim bit equality only for the same build on the same machine. Lockstep between machines needs cross-platform bit identity, which is open. | high | §4.1 |
+| OPTS-046: public Bevy networking options | bevy_replicon 0.45.11, lightyear 0.31.0, bevy_renet 6.0.0, bevy_quinnet 0.24.0 target Bevy 0.20 (OPTS's version). bevy_matchbox 0.15.0 targets Bevy 0.19. All are MIT OR Apache-2.0. | high (crates.io metadata) | §4.2 |
+| OPTS-046: state a dispatcher/driver first version shares | Timetable run state (current stop, delay), the player vehicle's pose and speed, boarding counts. Stop requests do not exist yet. Network model stays open; a server-authoritative model avoids the bit-identity question. | medium | §4.3 |
+| OPTS-050: is the owner's answer recorded (vision, parity matrix)? | Vision: yes, [vision.md:92](../../src/vision.md). Parity matrix: **no VR row**; the matrix is dated 2026-11-18, before the decision. | high | §5.1 |
+| OPTS-050: OpenXR for Bevy | bevy_mod_openxr 0.6.0 (MIT/Apache-2.0) targets Bevy 0.19, not 0.20. bevy_oxr 0.3.0 is from 2024 and targets Bevy 0.14. Platform support not verified. | high (versions), low (platforms) | §5.2 |
+| OPTS-050: VR frame needs vs OPTS-185 target | A 90 Hz headset gives 11.1 ms per frame (snippet). OPTS-185 targets 60 fps (16.7 ms) on high settings and 30 fps on low. The 60 fps target is not enough for a 90 Hz headset. The protocol page is not accepted. | medium | §5.3 |
 
 ---
 
-## 2. ISS-048: challenges and scoring
+## 2. OPTS-048: challenges and scoring
 
 ### 2.1 What the three crates contain and who calls them
 
@@ -44,7 +44,7 @@ Tags: [K] code fact (file:line opened at this commit) · 🌐 public literature 
 | `opts-challenge-scorer` | `Scorer::new`, `apply` (`scorer.rs:41`), `tally` (`scorer.rs:55`–`:86`), `outcome` (`scorer.rs:89`), `finish` (`scorer.rs:107`). Depends on the model and `tracing` (`crates/opts-challenge-scorer/Cargo.toml`). | The facade only. |
 | `opts-challenge` | Facade: `pub use opts_challenge_model::*;` and `Scorer` (`crates/opts-challenge/src/lib.rs:4`–`:5`). | Nothing in the workspace. |
 
-Caller search: a grep of `*.rs` and `*.toml` in the worktree, outside the three crates, finds no `opts_challenge` or `opts-challenge` reference. The only workspace references are the members and dependency lines in [root Cargo.toml](../../../Cargo.toml) (lines 37–39 and 287–288). `ResultSink` says it is for "the career system (ISS-047)"; no code implements it (`crates/opts-game` has no `ResultSink` reference).
+Caller search: a grep of `*.rs` and `*.toml` in the worktree, outside the three crates, finds no `opts_challenge` or `opts-challenge` reference. The only workspace references are the members and dependency lines in [root Cargo.toml](../../../Cargo.toml) (lines 37–39 and 287–288). `ResultSink` says it is for "the career system (OPTS-047)"; no code implements it (`crates/opts-game` has no `ResultSink` reference).
 
 Data the model reads: it reads no OPTS type. The host maps its own events to `ChallengeEvent` (`event.rs:1`). That mapping does not exist yet.
 
@@ -52,12 +52,12 @@ Data the model reads: it reads no OPTS type. The host maps its own events to `Ch
 
 | Commit | Date | What |
 | :--- | :--- | :--- |
-| `bc08cc02` | 2026-11-22 | Milestone M-0172 card and ISS-048 entry created (docs only). |
+| `bc08cc02` | 2026-11-22 | Milestone M-0172 card and OPTS-048 entry created (docs only). |
 | `545bf7a3` | 2026-11-25 | `wip(agent/iss-048-challenges-and-scoring)`: adds the crate and a budget line. Commit body: pre-commit hook skipped, "not built". Ancestor of base. |
 | `3cdae859` | 2026-11-25 | Merge of that branch into `integration`, also with the gate skipped. |
-| `e34b4f9a` | 2026-11-26 | ISS-089: split into `opts-challenge-model` and `opts-challenge-scorer`, facade kept. |
+| `e34b4f9a` | 2026-11-26 | OPTS-089: split into `opts-challenge-model` and `opts-challenge-scorer`, facade kept. |
 
-So the crates came from M-0172 (through ISS-048), and were split under ISS-089. The M-0172 card says nothing is built yet, and the first commit body says the code was not built or tested when it was added (later gates ran on trees that contain it). The `crate-budget.txt` line that ISS-089 relies on was removed in `6780c232` (2026-11-27).
+So the crates came from M-0172 (through OPTS-048), and were split under OPTS-089. The M-0172 card says nothing is built yet, and the first commit body says the code was not built or tested when it was added (later gates ran on trees that contain it). The `crate-budget.txt` line that OPTS-089 relies on was removed in `6780c232` (2026-11-27).
 
 ### 2.2 Public punctuality definitions
 
@@ -103,7 +103,7 @@ Pass criteria (`challenge.rs:9`–`:17`, defaults `rules.rs:23`–`:27`): on-tim
 
 Recommendation (proposed): no pass or fail on comfort in the first slice. Log the peak acceleration and jerk per run, and let the owner set a limit after a measured baseline. No measurement exists here.
 
-### 2.4 Stale and open lines in ISS-048
+### 2.4 Stale and open lines in OPTS-048
 
 | Line | Status |
 | :--- | :--- |
@@ -115,7 +115,7 @@ Recommendation (proposed): no pass or fail on comfort in the first slice. Log th
 
 ---
 
-## 3. ISS-047: career and progression
+## 3. OPTS-047: career and progression
 
 ### 3.1 State a first slice needs, and what exists in code
 
@@ -164,7 +164,7 @@ Two money fields exist. The desk money is per drive and per sale. The career mon
 
 What is missing for one money model: costs. Fare, change and the drawer are in scope (decision 0011). Wages, fuel, depot and vehicle costs are not defined anywhere in the repo.
 
-**Proposed one-model rule:** career money is the sum of the desk's takings at the end of a shift, minus costs the owner defines. Only one field stores it. The `money_cents` field in `career.rs` should be fed from the desk ledger. This needs the owner's decision on costs and on fare (M-0156 Risk note, ISS-053 for stop fares).
+**Proposed one-model rule:** career money is the sum of the desk's takings at the end of a shift, minus costs the owner defines. Only one field stores it. The `money_cents` field in `career.rs` should be fed from the desk ledger. This needs the owner's decision on costs and on fare (M-0156 Risk note, OPTS-053 for stop fares).
 
 ### 3.4 Proposed first slice (proposed, not approved)
 
@@ -172,12 +172,12 @@ What is missing for one money model: costs. Fare, change and the drawer are in s
 * **What ends a session:** leaving the drive (`OnExit(InGame)`), and a shift end (1800 s placeholder).
 * **What counts as progress:** shifts done and XP. Levels follow from XP.
 * **Save:** the existing `career` section (version 1); no new container change (ADR-0011).
-* **Out of scope:** purchases, owned vehicles, the Bus Company Simulator economy (ISS-047 scope limit).
+* **Out of scope:** purchases, owned vehicles, the Bus Company Simulator economy (OPTS-047 scope limit).
 * **Test (M-0167 acceptance 3):** save a drive with a finished shift, reload, check XP and shift count. Not run here.
 
 ---
 
-## 4. ISS-046: multiplayer and co-op dispatch
+## 4. OPTS-046: multiplayer and co-op dispatch
 
 ### 4.1 What the determinism rules allow
 
@@ -225,7 +225,7 @@ Recommendation (proposed, inference): a first version that is server-authoritati
 
 ---
 
-## 5. ISS-050: virtual reality
+## 5. OPTS-050: virtual reality
 
 ### 5.1 Is the owner's answer recorded?
 
@@ -237,7 +237,7 @@ Recommendation (proposed, inference): a first version that is server-authoritati
 | Vision non-goals list | None exists | no matching section in vision.md. |
 | `vision-and-system.md` | Ambiguous | [docs/research/vision-and-system.md:40](../../research/vision-and-system.md) says "Out of scope as a vision item", which does not match vision.md:92 ("long-term"). |
 
-Stale in ISS-050: "The vision does not mention VR" (vision.md:92 does). "Done when": the parity matrix row is missing, so the second half is open.
+Stale in OPTS-050: "The vision does not mention VR" (vision.md:92 does). "Done when": the parity matrix row is missing, so the second half is open.
 
 ### 5.2 OpenXR for Bevy
 
@@ -248,7 +248,7 @@ Stale in ISS-050: "The vision does not mention VR" (vision.md:92 does). "Done wh
 
 Source: [crates.io JSON](https://crates.io/api/v1/crates/bevy_mod_openxr) and [README](https://raw.githubusercontent.com/awtterpip/bevy_oxr/main/README.md). No version on crates.io targets Bevy 0.20. A git revision might; not checked. Status: **no compatible release for OPTS's Bevy**. Adding VR means either a Bevy 0.19 build (a downgrade) or a port.
 
-### 5.3 VR frame needs against the ISS-185 target
+### 5.3 VR frame needs against the OPTS-185 target
 
 | Item | Value | Tag |
 | :--- | :--- | :--- |
@@ -256,13 +256,13 @@ Source: [crates.io JSON](https://crates.io/api/v1/crates/bevy_mod_openxr) and [R
 | at 90 Hz | 11.1 ms | 🌐 snippet |
 | at 120 Hz | 8.3 ms | 🌐 snippet |
 | Default app refresh | 72 Hz | 🌐 snippet |
-| ISS-185 target (owner, 2026-12-11) | 60 fps on high (16.7 ms), 30 fps on low (33.3 ms) | [ISS-185](../../planning/issues/tasks/ISS-185-perf-q6-frame-target.md); [performance protocol §6](../../src/architecture/performance-measurement-protocol.md) |
+| OPTS-185 target (owner, 2026-12-11) | 60 fps on high (16.7 ms), 30 fps on low (33.3 ms) | [OPTS-185](../../planning/issues/tasks/OPTS-185-perf-q6-frame-target.md); [performance protocol §6](../../src/architecture/performance-measurement-protocol.md) |
 | Protocol status | "Proposed … Not yet accepted" (performance-measurement-protocol.md:5); no pass or fail until accepted (§6, line 71) | [K] |
 | Simulation step | 64 Hz fixed (app.rs:88) | [K] |
 
 Reading (inference): a 90 Hz headset needs 11.1 ms per eye-pair frame, so the 60 fps high target (16.7 ms) gives about 5.6 ms too much. The 30 fps low target is far below. A VR target would be 90 Hz or 72 Hz on the headset, with its own settings. No frame time was measured here (no game run). Meta's default of 72 Hz needs 13.9 ms.
 
-Owner decision needed: the VR frame target (and whether VR is a 90 Hz or a 72 Hz target), once VR is in scope at all. The camera and rendering work is needed first (ISS-050 Work 3).
+Owner decision needed: the VR frame target (and whether VR is a 90 Hz or a 72 Hz target), once VR is in scope at all. The camera and rendering work is needed first (OPTS-050 Work 3).
 
 ---
 
@@ -270,20 +270,20 @@ Owner decision needed: the VR frame target (and whether VR is a 90 Hz or a 72 Hz
 
 | Question | Who or what can settle it | Exact next step |
 | :--- | :--- | :--- |
-| ISS-048: are the challenge crates kept, and do they compile? | Owner and a build run | Run `cargo check -p opts-challenge-model -p opts-challenge-scorer` through `cargo-seq.sh` in the test phase; record the result. Not done here. |
-| ISS-048: punctuality window (early and late) | Owner | Choose the window (§2.2 proposal: −60 s to +300 s). Check the TCRP Report 88 wording and the VDV norm. |
-| ISS-048: missed-stop detector and actual arrival record | Owner and code design | Decide where the stop-time record lives (route state). Scope it under M-0172. |
-| ISS-048: comfort limit | Owner and measurement | Log peak acceleration and jerk on a bus run; set a limit after a baseline. Read the 2021 bus-passenger study and the 2023 AV comfort study in full. |
-| ISS-048: scoring output (summary or stored) | Save-format owner (ADR-0011) | Decide whether a result is stored. A session summary needs no save change. |
-| ISS-047: owner confirms M-0167 scope | Owner | Yes or no on the §3.4 slice. |
-| ISS-047: money costs and fare rule | Owner | Define wages, fuel and depot costs; confirm the desk takings feed career money (§3.3). |
-| ISS-047: `career.rs` has no integration test, and its card says nothing has started | Engineering | Add tests for the shift end and for save and reload (M-0167 criterion 3), and correct the M-0167 status. |
-| ISS-046: the owner decided on 2026-11-22 (vision item, no milestone), but the vision line has no date | Docs | Add the decision date to `docs/src/vision.md:91`. |
-| ISS-046: lockstep or server-authoritative | Owner | Decide the network model; lockstep needs cross-platform bit identity (page §7, Q-ART-10). |
-| ISS-046: first-version roles and shared state | Owner | Confirm the one-driver, one-dispatcher, server-authoritative shape and the state in §4.3. |
-| ISS-050: the owner's answer is in the vision (`docs/src/vision.md:92`), not in the parity matrix | Docs | Add a VR row to the parity matrix (the matrix needs a re-run, not a hand edit). |
-| ISS-050: OpenXR compatible with Bevy 0.20 | Engineering | Check git revisions of bevy_mod_openxr for a Bevy 0.20 branch. Not checked. |
-| ISS-050: VR frame target | Owner and measurement | Accept the protocol page (M-0183); set a headset target. |
+| OPTS-048: are the challenge crates kept, and do they compile? | Owner and a build run | Run `cargo check -p opts-challenge-model -p opts-challenge-scorer` through `cargo-seq.sh` in the test phase; record the result. Not done here. |
+| OPTS-048: punctuality window (early and late) | Owner | Choose the window (§2.2 proposal: −60 s to +300 s). Check the TCRP Report 88 wording and the VDV norm. |
+| OPTS-048: missed-stop detector and actual arrival record | Owner and code design | Decide where the stop-time record lives (route state). Scope it under M-0172. |
+| OPTS-048: comfort limit | Owner and measurement | Log peak acceleration and jerk on a bus run; set a limit after a baseline. Read the 2021 bus-passenger study and the 2023 AV comfort study in full. |
+| OPTS-048: scoring output (summary or stored) | Save-format owner (ADR-0011) | Decide whether a result is stored. A session summary needs no save change. |
+| OPTS-047: owner confirms M-0167 scope | Owner | Yes or no on the §3.4 slice. |
+| OPTS-047: money costs and fare rule | Owner | Define wages, fuel and depot costs; confirm the desk takings feed career money (§3.3). |
+| OPTS-047: `career.rs` has no integration test, and its card says nothing has started | Engineering | Add tests for the shift end and for save and reload (M-0167 criterion 3), and correct the M-0167 status. |
+| OPTS-046: the owner decided on 2026-11-22 (vision item, no milestone), but the vision line has no date | Docs | Add the decision date to `docs/src/vision.md:91`. |
+| OPTS-046: lockstep or server-authoritative | Owner | Decide the network model; lockstep needs cross-platform bit identity (page §7, Q-ART-10). |
+| OPTS-046: first-version roles and shared state | Owner | Confirm the one-driver, one-dispatcher, server-authoritative shape and the state in §4.3. |
+| OPTS-050: the owner's answer is in the vision (`docs/src/vision.md:92`), not in the parity matrix | Docs | Add a VR row to the parity matrix (the matrix needs a re-run, not a hand edit). |
+| OPTS-050: OpenXR compatible with Bevy 0.20 | Engineering | Check git revisions of bevy_mod_openxr for a Bevy 0.20 branch. Not checked. |
+| OPTS-050: VR frame target | Owner and measurement | Accept the protocol page (M-0183); set a headset target. |
 
 ---
 
@@ -291,18 +291,18 @@ Owner decision needed: the VR frame target (and whether VR is a 90 Hz or a 72 Hz
 
 | File | Line or claim | Problem |
 | :--- | :--- | :--- |
-| [ISS-048](../../planning/issues/gaps/ISS-048-challenges-and-scoring.md) | Problem: "OPTS has no challenge rules and no scoring" | Stale: three crates exist (§2.1). |
-| [ISS-047](../../planning/issues/gaps/ISS-047-career-and-progression.md) | Problem: "No milestone or roadmap line plans it" | Stale: M-0167 exists, and a first version of the code runs on `master`. |
-| [ISS-050](../../planning/issues/gaps/ISS-050-virtual-reality.md) | Problem: "The vision does not mention VR" | Stale: vision.md:92. |
-| [ISS-050](../../planning/issues/gaps/ISS-050-virtual-reality.md) | "Done when": parity matrix row | No VR row in the matrix; the matrix predates the decision. |
-| [ISS-089](../../planning/issues/epics/ISS-089-epic-split-opts-challenge.md) | Budget in `docs/dev/crate-budget.txt` | File removed in `6780c232` (2026-11-27). Budget reference stale. |
+| [OPTS-048](../../planning/issues/gaps/OPTS-048-challenges-and-scoring.md) | Problem: "OPTS has no challenge rules and no scoring" | Stale: three crates exist (§2.1). |
+| [OPTS-047](../../planning/issues/gaps/OPTS-047-career-and-progression.md) | Problem: "No milestone or roadmap line plans it" | Stale: M-0167 exists, and a first version of the code runs on `master`. |
+| [OPTS-050](../../planning/issues/gaps/OPTS-050-virtual-reality.md) | Problem: "The vision does not mention VR" | Stale: vision.md:92. |
+| [OPTS-050](../../planning/issues/gaps/OPTS-050-virtual-reality.md) | "Done when": parity matrix row | No VR row in the matrix; the matrix predates the decision. |
+| [OPTS-089](../../planning/issues/epics/OPTS-089-epic-split-opts-challenge.md) | Budget in `docs/dev/crate-budget.txt` | File removed in `6780c232` (2026-11-27). Budget reference stale. |
 | [M-0156](../../src/roadmap/phase-16/M-0156.md) | Status line 7: "`GiveChangeCoin` is logged only" | Stale: desk built, commit `8f548da4`. |
 | [parity matrix](../../../docs/audit/omsi-parity-matrix-2026-11-18.md) | GAP-06 (line 212): "MISSING" | Stale for the desk (§3.3); also no VR row. |
 | [session-save.md](../../src/architecture/session-save.md) §4 | Section table | Omits `career` (registered at `sections.rs:155`). |
 | [ADR 0070](../../decisions/0070-determinism-rules.md) and [determinism page](../../src/architecture/determinism-replays.md) | Binding scope | Consistent. No change needed. |
 | [docs/crates/architecture.md:21](../../crates/architecture.md), [catalog.md:88](../../crates/catalog.md) | Lockstep multiplayer | Assumes lockstep, which is undecided (§4.1). |
 | [vision-and-system.md:40](../../research/vision-and-system.md) | VR "Out of scope as a vision item" | Conflicts with vision.md:92 ("long-term"). |
-| [editor README](../../src/editor/README.md) | Scope list | Names scenarios; no challenges or scores (ISS-048 "Done when" 1). |
+| [editor README](../../src/editor/README.md) | Scope list | Names scenarios; no challenges or scores (OPTS-048 "Done when" 1). |
 
 No change was made to these files; they are listed for the owner or the owning agent.
 

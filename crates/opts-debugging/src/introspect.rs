@@ -1,4 +1,4 @@
-//! Data-only introspection snapshot registry (ISS-152 story D).
+//! Data-only introspection snapshot registry (OPTS-152 story D).
 //!
 //! Components register named providers that return plain key-value [`Snapshot`] data.
 //! Calling [`SnapshotRegistry::collect`] gathers every snapshot in registration-name order

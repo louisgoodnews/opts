@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text (HTML pages, minimal markup) |
 | **File Extensions** | `.html` (1,318 files: 1,317 under `Tutorials/` and `Addons/`, plus one readme under `OmniNavigation/`) |
-| **Parser Crate** | `opts-omsi-html` (structural reader, ISS-116) |
+| **Parser Crate** | `opts-omsi-html` (structural reader, OPTS-116) |
 | **Parser Module** | `opts-omsi-html::parse` → `HtmlDocument` or `HtmlError` |
 | **Encoding** | UTF-8 without a BOM (737 files), UTF-8 with a BOM (288), UTF-16 with a BOM (291), single-byte (2); see Structure |
 | **Status** | 🟡 Draft — structure from the installation (counts below) and a structural reader; nothing tested in OMSI |
@@ -105,4 +105,4 @@ Errors: `Empty`; `Encoding { reason }` (accepted: UTF-8 with or without BOM, UTF
 ## 🔗 Related Documents
 
 - [`global-cfg`](map/global-cfg.md) (`.osn` scenarios), [inventory](inventory.md)
-- ISS-116 (`docs/planning/issues/tasks/ISS-116-reader-html.md`)
+- OPTS-116 (`docs/planning/issues/tasks/OPTS-116-reader-html.md`)

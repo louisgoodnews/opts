@@ -15,7 +15,7 @@ A single session without a deployment needs only CLAUDE.md and [WORKFLOW.md](../
 | Agent           | One AI session working on one planning item, in one worktree.                           |
 | Research agent  | An agent deployed to analyse a question. It writes a report and changes no code.        |
 | Coordinator     | The party that deploys agents, opens and closes build waves and records decisions. Default: the project owner. An agent takes the role when the owner or a prompt in [docs/prompts/](../prompts/README.md) delegates it. |
-| Item            | An issue (`ISS-NNN`) or a milestone (`M-NNNN`).                                         |
+| Item            | An issue (`OPTS-NNN`) or a milestone (`M-NNNN`).                                         |
 | Worktree        | A `git worktree` checkout `../opts-wt-<topic>` beside the main checkout.                 |
 | Wave            | One time window in which agents are allowed to build. Only one wave is open at a time.   |
 | Forum           | `docs/agents/FORUM.md` in the main checkout, the shared log that agents use to communicate. |
@@ -36,7 +36,7 @@ A single session without a deployment needs only CLAUDE.md and [WORKFLOW.md](../
 
   ```sh
   printf 'agent: AGT-007\nworktree: parse-links\nbranch: agent/parse-links\n' \
-      | python3 scripts/agents/forum.py post --agent COORD --worktree main --type DEPLOY --item ISS-251
+      | python3 scripts/agents/forum.py post --agent COORD --worktree main --type DEPLOY --item OPTS-251
   ```
 
 - One agent works in one worktree on one item. It MUST NOT take on a second item in the same worktree.
@@ -117,7 +117,7 @@ worktree would otherwise have its own copy. `forum.py` finds it from any worktre
 
 ```sh
 python3 scripts/agents/forum.py post --agent AGT-007 --worktree parse-links \
-    --type STATUS --item ISS-251 --message "Parser tests pass; starting grammar."
+    --type STATUS --item OPTS-251 --message "Parser tests pass; starting grammar."
 python3 scripts/agents/forum.py lint     # checks every header in the forum
 ```
 

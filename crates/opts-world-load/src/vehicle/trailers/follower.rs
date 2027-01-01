@@ -38,7 +38,7 @@ pub(super) struct ChainState {
     /// whether it pulls; a unit that states none adds nothing.
     pub powered_kg: f32,
     pub total_kg: f32,
-    /// Length (m) of the units behind the head, summed (the external view's start distance, ISS-306).
+    /// Length (m) of the units behind the head, summed (the external view's start distance, OPTS-306).
     pub length_m: f32,
 }
 

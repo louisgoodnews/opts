@@ -1,4 +1,4 @@
-//! The `debug` group (ISS-192): local diagnostics that run without a control server.
+//! The `debug` group (OPTS-192): local diagnostics that run without a control server.
 //!
 //! - `debug crashes <dir>`: lists crash reports in a folder, newest first.
 //! - `debug dump`: collects client-side introspection snapshots from `opts-debugging`.

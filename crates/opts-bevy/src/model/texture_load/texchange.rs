@@ -1,4 +1,4 @@
-//! Texchange masters in the texture lookup (ISS-130): a name with no file of its own that the
+//! Texchange masters in the texture lookup (OPTS-130): a name with no file of its own that the
 //! vehicle's `[newtexchangemaster]` table defines resolves to the master's default entry.
 
 use std::path::PathBuf;

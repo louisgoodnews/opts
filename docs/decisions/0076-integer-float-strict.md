@@ -4,12 +4,12 @@
 | :--- | :--- |
 | **Status** | accepted |
 | **Date** | 2026-12-27 |
-| **Decided by** | decision agent (owner delegation, 2026-12-27), on the ISS-246 item 1 options |
-| **Scope** | ISS-221 (checker, `opts-script-lang`), ISS-222 (VM), the language rule in `docs/dev/research/opts-scripting/216-language-design.md` §1 |
+| **Decided by** | decision agent (owner delegation, 2026-12-27), on the OPTS-246 item 1 options |
+| **Scope** | OPTS-221 (checker, `opts-script-lang`), OPTS-222 (VM), the language rule in `docs/dev/research/opts-scripting/216-language-design.md` §1 |
 
 ## Context
 
-The checker (ISS-221, commit `11d04e13`, in `master` through `201260ec`) widens an
+The checker (OPTS-221, commit `11d04e13`, in `master` through `201260ec`) widens an
 `int` to a `float` in arithmetic, in comparisons, in division and in `let` and
 assignment (`ops.rs:72`, `:84`, `:103`; `ty.rs:58`). The trigger is the fixture
 `tests/fixtures/good/vehicle_limit.script:8`: `-(1.5 - 2) * 3 / 4`.
@@ -42,18 +42,18 @@ assignment. The checker reports an error, and the message suggests the float lit
 
 ## Consequences
 
-- Follow-up in ISS-221 (checker): remove the `int`-`float` branch in `ops.rs`
+- Follow-up in OPTS-221 (checker): remove the `int`-`float` branch in `ops.rs`
   (`number_result`, comparison, division) and in `ty.rs` `accepts`; add the error
   message; add a test that `2` where `float` is required is rejected.
 - `tests/fixtures/good/vehicle_limit.script:8` is rewritten with float literals;
   `check_fixtures.rs:54` keeps the expected value and the fixture name.
 - `docs/src/scripting/checker.md` lines 49-50 lose the exception.
-- ISS-222 (VM): no mixed-type opcode is needed. Any opcode that was planned for
+- OPTS-222 (VM): no mixed-type opcode is needed. Any opcode that was planned for
   widening is dropped.
 - Scripts already in the repository: the `.script` fixtures under
   `crates/opts-script-lang/tests/fixtures/` (good, bad and check folders). The trigger
   named in the research note is `good/vehicle_limit.script`. The other fixtures were not
-  read for mixing on 2026-12-27; the ISS-221 follow-up runs `check_fixtures` and fixes
+  read for mixing on 2026-12-27; the OPTS-221 follow-up runs `check_fixtures` and fixes
   any new error.
 
 ## Alternatives considered

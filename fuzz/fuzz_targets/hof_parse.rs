@@ -1,4 +1,4 @@
-//! libFuzzer target for the text `.hof` depot and route reader (ISS-005, ISS-006).
+//! libFuzzer target for the text `.hof` depot and route reader (OPTS-005, OPTS-006).
 //!
 //! Run with `cargo fuzz run hof_parse` from the `fuzz/` directory (needs cargo-fuzz).
 

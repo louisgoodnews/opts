@@ -18,7 +18,7 @@ impl MeshPivot {
 
     /// The pivot of a mesh from its `.o3d` matrix chunk (rows as the file stores them): the origin
     /// in OMSI vehicle axes, the normalised rotation rows and the mean row length as the scale.
-    /// Vehicles and scenery objects share this rule (ISS-059, ISS-060).
+    /// Vehicles and scenery objects share this rule (OPTS-059, OPTS-060).
     #[must_use]
     pub fn from_o3d_transform(m: [[f32; 4]; 4]) -> Self {
         let raw = |i: usize| Vec3::new(m[i][0], m[i][1], m[i][2]);

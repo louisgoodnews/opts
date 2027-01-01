@@ -1,4 +1,4 @@
-//! libFuzzer target for the text DirectX `.x` mesh reader (ISS-005, ISS-006).
+//! libFuzzer target for the text DirectX `.x` mesh reader (OPTS-005, OPTS-006).
 //!
 //! Run with `cargo fuzz run x_parse` from the repository root (needs cargo-fuzz).
 

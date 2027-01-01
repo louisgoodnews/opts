@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Move inline unit-test modules to `<module>/tests/unit.rs` (ISS-337, decision 0094).
+"""Move inline unit-test modules to `<module>/tests/unit.rs` (OPTS-337, decision 0094).
 
 A file `src/<stem>.rs` with an inline `#[cfg(test)] mod tests { ... }` block keeps the test
 module, but its body moves to `src/<stem>/tests/unit.rs`, and the file declares it with

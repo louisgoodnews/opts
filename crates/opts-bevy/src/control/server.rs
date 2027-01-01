@@ -54,7 +54,7 @@ pub struct ServerHandle {
 impl Drop for ServerHandle {
     fn drop(&mut self) {
         self.stop.store(true, Ordering::SeqCst);
-        // Closes every open connection (ISS-003) before the listener is woken to exit.
+        // Closes every open connection (OPTS-003) before the listener is woken to exit.
         self.slots.close();
         let _ = TcpStream::connect_timeout(&self.addr, Duration::from_millis(200));
     }

@@ -1,6 +1,6 @@
 //! The 10 Hz membership sampler: for each subject, tests its ground point against the zones and
 //! feeds the result to its [`ZoneTracker`], emitting [`ZoneEntered`] / [`ZoneLeft`] on transitions.
-//! The step itself is pure and lives in `opts-spatial-zones-core` (ISS-092); this module is the
+//! The step itself is pure and lives in `opts-spatial-zones-core` (OPTS-092); this module is the
 //! Bevy wrapper that holds the components and writes the messages.
 
 use opts_bevy_core::bevy::math::Vec2;

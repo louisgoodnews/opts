@@ -1,8 +1,8 @@
-# ISS-216: OPTS scripting language design
+# OPTS-216: OPTS scripting language design
 
 | Field | Value |
 | :--- | :--- |
-| **Story** | [ISS-216](../../../planning/issues/tasks/ISS-216-research-scripting-language-design.md) |
+| **Story** | [OPTS-216](../../../planning/issues/tasks/OPTS-216-research-scripting-language-design.md) |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
 | **Status** | Research report. Every example is a PROPOSAL, not an accepted syntax. |
 | **Date** | 2026-12-25 |
@@ -23,7 +23,7 @@
 | A. Lua-like (embed existing) | Lua 5.4, Luau | Good: small, few keywords. 1-based indexing and nil-as-default trip beginners. | `pcall` and error values; nil reads fail silently unless checked. | Tables keyed by string; a typo returns nil. Needs a wrapper layer for safety. | Dynamic. Typed variant (Luau) optional. | Good: sandbox by removing libraries and by per-state instruction limits. Engine-specific details to verify. | Low to medium: a C or Rust binding, a crate dependency, an FFI boundary. Licence and binding maintenance to check. |
 | B. Python-like (embed full or subset) | CPython; Starlark-like subset | Best readability; the widest existing tutorial base. | Exceptions. Full CPython is heavy and has a global interpreter lock. | Attribute access; a typo raises at run time. | Dynamic (Starlark: frozen after load). | Weak for full CPython (time, I/O, non-determinism). Starlark is hermetic but forbids unbounded loops and recursion. | Full CPython: high (runtime size, startup, threading). Subset: medium, a second parser to maintain. |
 | C. Declarative rules (event, condition, action) | Rule tables in data files | Best for non-programmers: "when X and Y, do Z". | Validation at load time; a rule either loads or is rejected. | Names are references checked at load. | Typed fields only; no general arithmetic. | Excellent: no loops, no state beyond declared fields. | Low: a parser and a rule engine, about the size of the existing data loaders. |
-| D. Own typed block language (recommended) | OPTS language, designed here | Good if the surface is Python-like and the keywords are plain English; the editor carries the teaching load. | Checked at compile time; typed `Option` and `Result`; runtime faults become diagnostics. | Typed handles from queries and tags; the compiler rejects unknown names. | Static, with inference and unit types (`kmh`, `m`, `s`, `EUR`). | Excellent: we own the host surface; no ambient I/O; budgets are ours. | High: parser, checker, bytecode VM, diagnostics, editor services. Estimate: 3 to 6 milestones for a first slice (to be sized in ISS-217). |
+| D. Own typed block language (recommended) | OPTS language, designed here | Good if the surface is Python-like and the keywords are plain English; the editor carries the teaching load. | Checked at compile time; typed `Option` and `Result`; runtime faults become diagnostics. | Typed handles from queries and tags; the compiler rejects unknown names. | Static, with inference and unit types (`kmh`, `m`, `s`, `EUR`). | Excellent: we own the host surface; no ambient I/O; budgets are ours. | High: parser, checker, bytecode VM, diagnostics, editor services. Estimate: 3 to 6 milestones for a first slice (to be sized in OPTS-217). |
 
 Assessment. Family C alone cannot express the state machines that a vehicle or ticket machine needs. Family B brings the most tutorial material but the least control over determinism. Family A is the cheapest real language with a sandbox story. Family D is the only option that meets every requirement in the owner's brief without an external language's semantics dictating ours. Its cost is the price of that control.
 
@@ -143,7 +143,7 @@ What the design takes from these facts: scripts need named inputs and outputs pe
 
 | ID | Question | Recommendation |
 | :--- | :--- | :--- |
-| O1 | Build our own language (Family D) and accept the cost, or embed an existing one (A or B)? | Build D for the first slice. Keep A as the named fallback if ISS-217 finds the VM cost too high. |
+| O1 | Build our own language (Family D) and accept the cost, or embed an existing one (A or B)? | Build D for the first slice. Keep A as the named fallback if OPTS-217 finds the VM cost too high. |
 | O2 | Braces or indentation for blocks? | Braces: the editor and error recovery are simpler, and the examples show them. |
 | O3 | Static types required, or optional with inference? | Required, with inference, so beginners write no annotations. |
 | O4 | Is a per-step instruction budget acceptable for `while`? | Yes. Budget per script kind, shown in the editor. |
@@ -155,7 +155,7 @@ What the design takes from these facts: scripts need named inputs and outputs pe
 * Rhai: the Rust embedding notes are from memory. `rhai.rs` did not resolve from this session.
 * Crate names, licences and maintenance of Lua and Rhai bindings: not checked.
 * Starlark's full rule set: the spec was read in part (first 100 000 of about 160 000 characters). The loop and recursion rules come from the part read.
-* The Family D cost estimate (3 to 6 milestones) is an estimate; ISS-217 must size it.
+* The Family D cost estimate (3 to 6 milestones) is an estimate; OPTS-217 must size it.
 * OMSI-side behaviour: no game file was read, so F1 to F7 rest on OPTS documents and have not been checked against a game installation.
 * Learnability for non-programmers: no user test was run. The claim is a design judgement.
 

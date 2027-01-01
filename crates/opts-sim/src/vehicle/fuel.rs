@@ -92,7 +92,7 @@ pub struct FuelState {
     pub content: f32,
     /// The consumption choice of the player.
     pub mode: FuelMode,
-    /// Whether the vehicle's scripts own the charge (ISS-042): the host mirrors their state of
+    /// Whether the vehicle's scripts own the charge (OPTS-042): the host mirrors their state of
     /// charge and the model does not drain it again. A file without the field reads `false`.
     #[serde(default)]
     pub script_owned: bool,

@@ -1,2 +1,2 @@
-# Roadmap hash baseline (ISS-129, decision 0032): checked roadmap lines with no commit hash
+# Roadmap hash baseline (OPTS-129, decision 0032): checked roadmap lines with no commit hash
 # git resolves. Shrink only: `python3 scripts/roadmap_audit.py --write-roadmap-baseline`.

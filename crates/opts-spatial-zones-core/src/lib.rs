@@ -1,4 +1,4 @@
-//! `opts-spatial-zones-core`: the Bevy-free membership logic of the spatial zones (ISS-092). It
+//! `opts-spatial-zones-core`: the Bevy-free membership logic of the spatial zones (OPTS-092). It
 //! holds the hysteresis tracker and the 10 Hz sample gate ([`tracker`]) and the membership step
 //! ([`sampler`]). The zone data it reads (the model, the covered-section rule, the tile bookkeeping,
 //! the overlay geometry and the query payload) lives in `opts-spatial-zones-model` and is

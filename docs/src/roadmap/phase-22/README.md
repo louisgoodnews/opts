@@ -6,12 +6,12 @@
 
 ## Sequencing (proposed)
 
-1. M-0202 research (ISS-216 to ISS-218): language design, runtime and engine integration, editor.
-2. Strategy (ISS-219): one design built from the reports, with the owner decisions.
+1. M-0202 research (OPTS-216 to OPTS-218): language design, runtime and engine integration, editor.
+2. Strategy (OPTS-219): one design built from the reports, with the owner decisions.
 3. Implementation issues follow the accepted strategy.
 
 ## Milestones
 
 | Milestone | Title | Priority | Issues | Request group |
 | :--- | :--- | :--- | :--- | :--- |
-| [M-0202](M-0202.md) | OPTS scripting language and editor: research and strategy | 🟡 Medium | ISS-215 to ISS-219 | (script) |
+| [M-0202](M-0202.md) | OPTS scripting language and editor: research and strategy | 🟡 Medium | OPTS-215 to OPTS-219 | (script) |

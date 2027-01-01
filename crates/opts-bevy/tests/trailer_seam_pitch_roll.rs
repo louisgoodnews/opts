@@ -1,4 +1,4 @@
-//! The trailer's own body and the trailer-front joint agree under yaw, pitch and roll (ISS-075).
+//! The trailer's own body and the trailer-front joint agree under yaw, pitch and roll (OPTS-075).
 //!
 //! The body is the trailer's render placement (`segment_placement`, the function the segment
 //! system uses). The joint is `joint_model_transform(joint_transform(..))`, the bellow's trailer

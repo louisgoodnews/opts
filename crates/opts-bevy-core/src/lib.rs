@@ -1,6 +1,6 @@
 //! # OPTS Bevy core (`opts-bevy-core`)
 //!
-//! The lower Bevy facade of OPTS (ISS-127, owner's choice of option (a), 2026-11-30).
+//! The lower Bevy facade of OPTS (OPTS-127, owner's choice of option (a), 2026-11-30).
 //!
 //! `opts-bevy` re-exports this crate and depends on the Bevy leaf crates, so the leaves cannot
 //! import through `opts-bevy` (a cycle). They import Bevy through this crate instead. This crate

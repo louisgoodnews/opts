@@ -1,4 +1,4 @@
-//! The `app` group (ISS-152 Story C, ISS-192): minimal local lifecycle/status commands.
+//! The `app` group (OPTS-152 Story C, OPTS-192): minimal local lifecycle/status commands.
 //!
 //! - `app paths`: prints OPTS data, config, log, and crash-report directories (no server needed).
 //! - `app status`: checks whether the control server is reachable via `ping`.

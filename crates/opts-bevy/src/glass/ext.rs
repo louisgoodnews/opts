@@ -1,4 +1,4 @@
-//! The glass material extension (M-0175, ISS-132): window glass shades without screen-space
+//! The glass material extension (M-0175, OPTS-132): window glass shades without screen-space
 //! ambient occlusion.
 //!
 //! Bevy's SSAO is applied to every PBR fragment, and blended glass writes no depth, so the
@@ -7,7 +7,7 @@
 //! pane is lit as if no occlusion applied. Nothing about the depth buffer changes.
 //!
 //! [`GlassExtension::ao_ignore`] switches the override (1.0 on, 0.0 off). The shader is
-//! registered by [`GlassExtPlugin`]; routing the registered glass to [`GlassMaterial`] is ISS-132
+//! registered by [`GlassExtPlugin`]; routing the registered glass to [`GlassMaterial`] is OPTS-132
 //! story 1.2 and is not done here.
 
 use bevy::asset::{load_internal_asset, uuid_handle, Asset};
@@ -21,7 +21,7 @@ use bevy::shader::ShaderRef;
 const SHADER: Handle<Shader> = uuid_handle!("6f707473-676c-6173-7361-6f0000000001");
 
 /// The extension data: the occlusion switch, and the light-map emission of a pane whose light map
-/// is driven by a script variable (ISS-142 story 1.3, light-mapped glass).
+/// is driven by a script variable (OPTS-142 story 1.3, light-mapped glass).
 #[derive(Asset, AsBindGroup, TypePath, Debug, Clone)]
 pub struct GlassExtension {
     /// `x` is 1.0 when the pane ignores screen-space ambient occlusion, 0.0 to keep it.
@@ -77,7 +77,7 @@ impl Plugin for GlassExtPlugin {
     }
 }
 
-/// The glass copies already made, by the id of their standard base material (ISS-137): a base
+/// The glass copies already made, by the id of their standard base material (OPTS-137): a base
 /// that several parts share gets one copy, and a respawn reuses it.
 #[derive(Default, Debug)]
 pub struct GlassCopyPool(

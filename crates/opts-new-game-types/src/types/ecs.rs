@@ -1,4 +1,4 @@
-//! The Bevy trait impls of the wizard's types (ISS-127 stage 2): written by hand, not derived, so
+//! The Bevy trait impls of the wizard's types (OPTS-127 stage 2): written by hand, not derived, so
 //! the crate needs no direct `bevy` declaration. Resources use sparse-set storage and register
 //! `IsResource`, as `#[derive(Resource)]` does.
 

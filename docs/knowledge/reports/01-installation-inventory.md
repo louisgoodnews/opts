@@ -384,7 +384,7 @@ Files at the install root and install-wide folders that configure, log or instal
 
 ---
 
-## Re-count 2026-11-29 (ISS-105, ISS-107)
+## Re-count 2026-11-29 (OPTS-105, OPTS-107)
 
 **Command.** Read-only. Names, folder paths and the text of `global.cfg` files only; no asset is opened or copied (ADR-0002). Stdlib Python, committed as [`scripts/install_counts.py`](../../../scripts/install_counts.py) (unit tests in `scripts/test_install_counts.py`):
 
@@ -419,12 +419,12 @@ Earlier figures are from the 2026-10-04 inventory and the 2026-11-27 census (thi
 | `.surf` | 1,182 (inventory); 1,280 (`misc-types.md`); 1,631 (census) | 1,631 | `Splines/` 978; `Sceneryobjects/` 647; `Texture/` 6 | 1,631 is the whole install. 1,182 and 1,280 unexplained ❓ |
 | `.rpc` | 77 (inventory); 142 (`misc-types.md`); 143 (census) | 143 | `Vehicles/` 77; `SDK/` 65; `Sceneryobjects/` 1 | Explained: 77 is `Vehicles/`; 142 is `Vehicles/` plus `SDK/` |
 
-**Tile figures (ISS-105).** Two different questions, each with its own count. Both are re-run with `--tiles`; the per-map rows of the output give each map's listed, present, missing and named-elsewhere count.
+**Tile figures (OPTS-105).** Two different questions, each with its own count. Both are re-run with `--tiles`; the per-map rows of the output give each map's listed, present, missing and named-elsewhere count.
 
 1. **Presence: which listed tiles are on disk** (the reference scan, [report 04](04-reference-graph.md)). Listed tiles are the `[map]` records (x, y, file) of the 47 root `global.cfg` files, 16,523 in all. A listed tile is **present** when its file exists in the same map folder. Result (2026-11-29): **14,459 of 16,523 present (87.5 %), 2,064 missing.** Exact-case and case-insensitive matching agree (both 14,459). Unique listed files give 14,428 present; the 31 difference is duplicate `[map]` records. Tile files on disk: 15,118 `tile_<x>_<y>.map`, of which 690 are not listed by any `global.cfg`.
 2. **Requirement: which listed tiles OMSI requires** (the wording of spec Q-G04). A file scan cannot show that OMSI needs a tile. The closest proxy is whether a route, timetable or list of the same map names the tile: the script checks every `.ttp`, `.ttl`, `.ttr`, `.txt`, `.cfg`, `.osn`, `.dsc` and `.owt` outside `global*.cfg`. Result: **0 of the 2,064 missing tiles are named**, so no missing tile is shown to be required by a route. Whether any listed tile is required by a route is **❓ open**; it needs an in-game test (remove one missing tile's entry or add its file and see whether the route changes).
 
-**Not reproduced (ISS-105).** The spec figure "11,471 of 16,639 listed tiles present" (`global-cfg.md` Q-G04, `tiles.md` Q-M09) does not match this install on any scope tested: root `global.cfg` (16,523 entries), all `global*.cfg` at any depth (21,197 `[map]` records, most in variant folders), or all `*.cfg` (same). The 36 entries whose coordinates differ from their file name do reproduce (the spec's "36 do not match"), so the parser agrees with the spec on those; the total differs by 116 records. Cause unexplained ❓, possibly an earlier install state.
+**Not reproduced (OPTS-105).** The spec figure "11,471 of 16,639 listed tiles present" (`global-cfg.md` Q-G04, `tiles.md` Q-M09) does not match this install on any scope tested: root `global.cfg` (16,523 entries), all `global*.cfg` at any depth (21,197 `[map]` records, most in variant folders), or all `*.cfg` (same). The 36 entries whose coordinates differ from their file name do reproduce (the spec's "36 do not match"), so the parser agrees with the spec on those; the total differs by 116 records. Cause unexplained ❓, possibly an earlier install state.
 
 ---
 

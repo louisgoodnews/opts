@@ -1,4 +1,4 @@
-//! A script-driven bus at zero throttle does not creep (ISS-151): on flat ground it stays at
+//! A script-driven bus at zero throttle does not creep (OPTS-151): on flat ground it stays at
 //! rest, and a set parking brake holds it against the scripted torque.
 
 use super::*;

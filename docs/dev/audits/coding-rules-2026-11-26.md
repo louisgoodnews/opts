@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue** | [ISS-083](../../planning/issues/tasks/ISS-083-audit-against-coding-rules.md) |
+| **Issue** | [OPTS-083](../../planning/issues/tasks/OPTS-083-audit-against-coding-rules.md) |
 | **Scope** | The coding standards, the documentation standards, the setup and developer-switch pages, and the checks that `scripts/pre-commit` runs |
 | **Code basis** | Branch `agent/iss-083-audit-against-coding-rules`, based on integration `6449ee30` (82 workspace crates, 3,558 measured `.rs` files, 666 Markdown files) |
 | **Status** | First pass: measurement only. Nothing was fixed and no rule was changed. |
@@ -26,7 +26,7 @@ Counts from scans marked *approx.* come from text heuristics (no parser, no comp
 
 ## 2. Method and what was run
 
-**Read in full:** `docs/src/contributing/standards.md` (901 lines), `documentation-standards.md`, `setup.md`, `developer-switches.md`, `scripts/pre-commit`, the header and rules of `scripts/structure_audit.py`, the header of `scripts/crate_graph.py`, `docs/dev/crate-budget.txt`, and `docs/dev/issues/ISS-083-audit-against-coding-rules.md`. Relevant ADRs: `docs/src/adr/0005-crate-architecture.md`, and ADR-0014 as referenced by `omsi_uses.py`.
+**Read in full:** `docs/src/contributing/standards.md` (901 lines), `documentation-standards.md`, `setup.md`, `developer-switches.md`, `scripts/pre-commit`, the header and rules of `scripts/structure_audit.py`, the header of `scripts/crate_graph.py`, `docs/dev/crate-budget.txt`, and `docs/dev/issues/OPTS-083-audit-against-coding-rules.md`. Relevant ADRs: `docs/src/adr/0005-crate-architecture.md`, and ADR-0014 as referenced by `omsi_uses.py`.
 
 **Scripts run (pure reads, checked first):**
 

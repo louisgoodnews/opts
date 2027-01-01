@@ -70,7 +70,7 @@ impl WorldLoadJob {
         self.install.find_in(&self.config.map_dir, name)
     }
 
-    /// The tile of `key` as a prefetch job parsed it (M-0024, ISS-070, ISS-243 option b).
+    /// The tile of `key` as a prefetch job parsed it (M-0024, OPTS-070, OPTS-243 option b).
     /// Returns `None` when no finished parse is there or the parse failed (the caller then reads
     /// the file itself, which logs the error). Active Chrono overlays are applied in memory to the
     /// prefetched base tile without re-reading the base file from disk.

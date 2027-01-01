@@ -1,8 +1,8 @@
-# ISS-222 hand-back: bytecode compiler and VM (T3)
+# OPTS-222 hand-back: bytecode compiler and VM (T3)
 
 | Field | Value |
 | :--- | :--- |
-| **Ticket** | [ISS-222](../../planning/issues/tasks/ISS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md) |
+| **Ticket** | [OPTS-222](../../planning/issues/tasks/OPTS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md) |
 | **Branch** | `agent/iss222` (from `origin/master` `2ca2dacb`, merged with `origin/master` `1422c373`) |
 | **Status** | done for the object slice; the vehicle and person host surface is open (see below) |
 | **Strategy** | [219-strategy.md](opts-scripting/219-strategy.md), section 5, item T3; acceptance A2 and A3 |
@@ -11,12 +11,12 @@
 
 | Hash | What |
 | :--- | :--- |
-| `5f10ce64` | ticket and board: ISS-222 started |
+| `5f10ce64` | ticket and board: OPTS-222 started |
 | `3537f12e` | feat: bytecode compiler, VM with count budget, per-handler faults, tests, docs page |
 | `832124b7` | merge of `origin/master` (`1422c373`), which carries decision 0076 |
 | `e75d2932` | fix: VM keeps int and float apart, no widening opcode (decision 0076) |
 | `dec4b221` | merge of `origin/master` `58ce7b7c` (decision records 0078 to 0088, ROADMAP copies) |
-| (this hand-back) | ticket and board: ISS-222 done; this file |
+| (this hand-back) | ticket and board: OPTS-222 done; this file |
 
 ## What is done
 
@@ -66,19 +66,19 @@
 - `15-format` (rustfmt) and `50-clippy` in the local CI: not run; `cargo clippy -p
   opts-script-lang` was run by hand instead. Run `cargo fmt --check -p opts-script-lang` before
   the next change if the format module is wanted.
-- The git pre-commit hook: not installed in this clone (ISS-245, decision 0077); the checks above
+- The git pre-commit hook: not installed in this clone (OPTS-245, decision 0077); the checks above
   were run by hand.
 
 ## Open: owner decisions and gaps
 
 1. **Vehicle and person host surface in the VM (stop point).** The checker knows the vehicle and
    person host names, but the VM does not run them. A vehicle or person host item compiles to an
-   `Unsupported` diagnostic ("not in the VM host surface yet (ISS-246)"). The VM side needs the
-   typed handles of ISS-223 (ISS-246 item 2). Question for the owner: which vehicle and person
-   fields and calls must the VM run first, and should they wait for ISS-223?
-2. **Checker still widens (ISS-221 follow-up of decision 0076).** The checker is unchanged here, as
+   `Unsupported` diagnostic ("not in the VM host surface yet (OPTS-246)"). The VM side needs the
+   typed handles of OPTS-223 (OPTS-246 item 2). Question for the owner: which vehicle and person
+   fields and calls must the VM run first, and should they wait for OPTS-223?
+2. **Checker still widens (OPTS-221 follow-up of decision 0076).** The checker is unchanged here, as
    the ticket asks. A script the checker accepts with an `int` and `float` mix therefore passes
-   `check` and faults at run time with the mix message. The follow-up in ISS-221 removes the
+   `check` and faults at run time with the mix message. The follow-up in OPTS-221 removes the
    checker's widening; until then such scripts are caught only by the VM. `good/vehicle_limit.script`
    has this mix and is not run by the VM tests.
 3. **Budget exhaustion counts toward disabling.** The strategy says a count-based budget stops the

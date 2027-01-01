@@ -1,6 +1,6 @@
 //! The report dialog's state for the pause menu and the other screens that open it.
 //!
-//! Moved out of `opts-game`'s pause module (ISS-068 stage 1): it needs only the reporting state
+//! Moved out of `opts-game`'s pause module (OPTS-068 stage 1): it needs only the reporting state
 //! of `opts-bevy`, so the help and session-summary screens can call it through the old path.
 
 use opts_bevy::bevy::prelude::*;

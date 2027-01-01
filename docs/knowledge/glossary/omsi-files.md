@@ -15,7 +15,7 @@
 - **Reader in code** names the crate and module that reads the file. For a stub type, the reader is the crate that the spec's own header names. "None" means a grep of the extension literal in `crates/` found no reader.
 - **Census** is the count from [report 01](../reports/01-installation-inventory.md) (scan 2026-11-27, `find` over the whole install, 692,016 files). Where 01 has no count for a name, the entry says so. Counts from other reports or from a spec page are given only when they disagree with 01, and are labelled with their own date. Census counts were not recounted on 2026-12-14.
 - **Evidence tags** are those of [the strategy §3.1](../strategy.md#31-evidence-tags). A claim taken from a spec page carries the tag that the spec gives it. Where the spec gives no tag, the claim is marked ❓ with a Q-ID. Q-IDs in the `Q-KB` series are new in this page; they are listed at the end.
-- **[M: Txx]** is a mutation result as the spec cites it. Every such tag is subject to [ISS-098](../../planning/issues/tasks/ISS-098-evidence-legend-and-mutation-test-statements.md): some spec headers say no mutation test was run, and the test records are not yet traceable from the repository. Treat [M] as a citation, not a verified result.
+- **[M: Txx]** is a mutation result as the spec cites it. Every such tag is subject to [OPTS-098](../../planning/issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md): some spec headers say no mutation test was run, and the test records are not yet traceable from the repository. Treat [M] as a citation, not a verified result.
 - **Homonyms** carry a "Not to be confused with" line.
 
 ## Index
@@ -24,20 +24,20 @@
 | :--- | :--- | ---: | :--- | :--- |
 | [`.o3d`](#o3d) | binary mesh | 174,722 | 🟢 | `opts-omsi-binary` |
 | [`.x`](#x) | DirectX mesh | 11,113 | 🟢 | `opts-omsi-binary` |
-| [`.rdy`](#rdy) | cached terrain mesh | 8,198 | 🟡 (misc-types) | `opts-omsi-rdy` (ISS-110) |
+| [`.rdy`](#rdy) | cached terrain mesh | 8,198 | 🟡 (misc-types) | `opts-omsi-rdy` (OPTS-110) |
 | [`.dds`](#dds) | texture container | 117,462 | 🟡 | `opts-bevy` (texture load) |
 | [`.bmp`](#bmp) | texture and image | 55,126 | 🟡 | `opts-bevy` (texture load) |
 | [`.tga`](#tga) | texture with alpha | 21,890 | 🟡 | `opts-bevy` (texture load) |
 | [`.png`, `.jpg`, `.jpeg`](#png-jpg-jpeg) | texture containers | 16,017 / 31,067 / 15 | 🟡 | `opts-bevy` (`.png`, `.jpg` only) |
 | [`.surf`](#surf) | surface image beside a texture | 1,631 | 🟡 | `opts-road-surf` |
 | [`<texture>.cfg`](#texture-cfg) | texture property file | not in 01 | 🟡 | `opts-bevy` (3 keywords) |
-| [`.rra`](#rra) | BMP beside textures | 74 | 🟡 (misc-types) | `opts-omsi-rra` (ISS-111) |
-| [`.itx`](#itx) | remote texture list | 10 | 🟡 draft | `opts-omsi-itx` (ISS-120) |
-| [`.ipr`](#ipr) | date record for `.itx` | 10 | 🟡 draft | `opts-omsi-ipr` (ISS-121) |
+| [`.rra`](#rra) | BMP beside textures | 74 | 🟡 (misc-types) | `opts-omsi-rra` (OPTS-111) |
+| [`.itx`](#itx) | remote texture list | 10 | 🟡 draft | `opts-omsi-itx` (OPTS-120) |
+| [`.ipr`](#ipr) | date record for `.itx` | 10 | 🟡 draft | `opts-omsi-ipr` (OPTS-121) |
 | [`.sco`](#sco) | scenery object | 61,094 | 🟢 | `opts-omsi-scenery` |
 | [`.sli`](#sli) | spline profile | 16,878 | 🟢 | `opts-omsi-scenery` |
-| [`.sichtbar`, `.unsichtbar`](#sichtbar) | visibility twins of `.sli` | 3 / 3 | 🟡 draft | `opts-omsi-sichtbar` (ISS-123) |
-| [`.xsli`](#xsli) | spline-editor project | 5 | 🟡 draft | `opts-omsi-xsli` (ISS-119) |
+| [`.sichtbar`, `.unsichtbar`](#sichtbar) | visibility twins of `.sli` | 3 / 3 | 🟡 draft | `opts-omsi-sichtbar` (OPTS-123) |
+| [`.xsli`](#xsli) | spline-editor project | 5 | 🟡 draft | `opts-omsi-xsli` (OPTS-119) |
 | [Backup copies](#backup-copies) | `.bu`, `.bak` and others | 1,378 (`.bu`) and others | mention only | none |
 | [`.bus`](#bus) | vehicle definition | 1,497 | 🟢 | `opts-omsi-vehicles` |
 | [`.ovh`](#ovh) | non-player vehicle definition | 1,265 | 🟡 (misc-types) | no own parser (`opts-omsi-ailist` names it) |
@@ -50,10 +50,10 @@
 | [`.org`](#org) | fleet number and plate pools | 399 | 🟢 | `opts-omsi-text` |
 | [`.zug`](#zug) | train consist | 268 | 🟢 | `opts-omsi-scenery` |
 | [`.cti`](#cti) | repaint preset | 3,361 | 🟡 | `opts-omsi-text`, `opts-repaints` |
-| [`.off`](#off) | switched-off `.cti` | 7 | 🟡 draft | `opts-omsi-off` (ISS-118) |
+| [`.off`](#off) | switched-off `.cti` | 7 | 🟡 draft | `opts-omsi-off` (OPTS-118) |
 | [`.rpc`](#rpc) | repaint template set | 143 | 🟡 (repaints) | none |
-| [`.ocu`](#ocu) | vehicle-use rules per line | 9 | 🟡 (misc-types) | `opts-omsi-ocu` (ISS-112) |
-| [`.amf`](#amf) | add-on manifest | 43 | 🟡 (misc-types) | `opts-omsi-amf` (ISS-113) |
+| [`.ocu`](#ocu) | vehicle-use rules per line | 9 | 🟡 (misc-types) | `opts-omsi-ocu` (OPTS-112) |
+| [`.amf`](#amf) | add-on manifest | 43 | 🟡 (misc-types) | `opts-omsi-amf` (OPTS-113) |
 | [`.map`](#map) | map tile | 18,309 | 🟡 | `opts-omsi-map` |
 | [`.terrain`](#terrain) | tile height grid | 14,974 | 🟡 | `opts-omsi-map` |
 | [`.water`](#water) | tile water level | 1,971 | 🟡 | `opts-omsi-map` |
@@ -74,8 +74,8 @@
 | [`.otp`](#otp) | ticket pack | 67 | 🟡 | `opts-omsi-text` |
 | [Money system](#money) | coin and note packs | 25 folders | 🟢 | `opts-omsi-text` |
 | [`.oft`](#oft) | bitmap font definition | 1,062 | 🟡 | `opts-omsi-text` |
-| [`.olf`](#olf) | language string table | 42 | 🟡 (misc-types) | `opts-omsi-olf` (ISS-115) |
-| [`.oop`](#oop) | option preset | 75 | 🟡 (misc-types) | `opts-omsi-oop` (ISS-114) |
+| [`.olf`](#olf) | language string table | 42 | 🟡 (misc-types) | `opts-omsi-olf` (OPTS-115) |
+| [`.oop`](#oop) | option preset | 75 | 🟡 (misc-types) | `opts-omsi-oop` (OPTS-114) |
 | [`.wav`](#wav) | sound sample | 45,618 | 🟡 | `opts-wav` |
 | [`.mp3`](#mp3) | compressed sound | 18 | none | none |
 | [`.wavx`](#wavx) | odd-extension WAV | 1 | mention only | none |
@@ -87,11 +87,11 @@
 | [`.owt`](#owt) | weather preset | 86 | 🟢 (parsed and used) | `opts-omsi-weather` |
 | [`options.cfg`](#options-cfg) | engine options and last state | 1 | 🟡 | none |
 | [`keyboard.cfg`, `gamectrler.cfg`](#input-cfg) | key and controller bindings | in `Inputs/` (5 files) | 🟡 | `opts-omsi-text` (keyboard only) |
-| [`.kyb`](#kyb) | key name table | 2 | 🟡 draft | `opts-omsi-kyb` (ISS-117) |
+| [`.kyb`](#kyb) | key name table | 2 | 🟡 draft | `opts-omsi-kyb` (OPTS-117) |
 | [`.opl`](#opl) | plug-in variable declaration | 1 | 🟡 | none |
-| [`.kennz`](#kennz) | licence-plate records | 2 | 🟡 draft | `opts-omsi-kennz` (ISS-122) |
-| [`.dat`](#dat) | star table | 5 | 🟡 draft | `opts-omsi-dat` (ISS-124) |
-| [`.html`](#html) | tutorial and menu pages | 1,318 | 🟡 draft | `opts-omsi-html` (ISS-116) |
+| [`.kennz`](#kennz) | licence-plate records | 2 | 🟡 draft | `opts-omsi-kennz` (OPTS-122) |
+| [`.dat`](#dat) | star table | 5 | 🟡 draft | `opts-omsi-dat` (OPTS-124) |
+| [`.html`](#html) | tutorial and menu pages | 1,318 | 🟡 draft | `opts-omsi-html` (OPTS-116) |
 | [`.cfg` (generic)](#cfg) | hub for `.cfg` sub-types | 22,874 | 🟡 hub | per sub-type |
 
 Files outside this list (executables, archives, PDFs, editor sources, Windows metadata, `.ini`, `.vdf`, `.xml` and others) are listed in [Non-OMSI and unspecified files](#non-omsi-and-unspecified-files). They are not OMSI formats in the spec sense.
@@ -114,7 +114,7 @@ Files outside this list (executables, archives, PDFs, editor sources, Windows me
 | **Code home** | `crates/opts-omsi-binary/src/formats/o3d/` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] [M: T01] [M: T02] [M: T05] ❓ Q-007 |
 | **Status** | 🟢 Specified |
-| **Open** | Q-007 (name length byte disagrees with name in about 30 files), Q-008 (two files with a different leading signature; analysis stopped by project policy), Q-010 (bone names against `model.cfg`). ISS-098 (mutation citations). ISS-099 (mesh base). |
+| **Open** | Q-007 (name length byte disagrees with name in about 30 files), Q-008 (two files with a different leading signature; analysis stopped by project policy), Q-010 (bone names against `model.cfg`). OPTS-098 (mutation citations). OPTS-099 (mesh base). |
 | **Aliases** | - |
 | **Not to be confused with** | `.o3d_` (one file, a variant name, not parsed; 01). The mesh-space "Y-up" row in the coordinate glossary is the same fact seen from the engine side. |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -125,8 +125,8 @@ Notes:
 - **Purpose.** One file holds one mesh. [H] (spec: `binary/o3d.md`, Overview)
 - **Looks like.** Binary, little-endian. A 3, 4 or 8 byte header that depends on the version; the version bytes 1, 3, 4, 5 and 7 occur. [C] (`binary/o3d.md`, General Structure). Embedded strings are single-byte text; the encoding of texture names is open (Q-009). [H]
 - **Holds.** A vertex array, a triangle list with a per-triangle material index, a material list (colour parameters and a texture file name), an optional 4×4 matrix and optional per-vertex bone weights. [H] (`binary/o3d.md`). Axes: +X right, +Y up, +Z forward, left-handed. [M: T01] UV origin top-left. [M: T02]. Header flag bit 0 switches face indices to 32 bit. [C][M: T05] Stamp field (v4+) is ignored by the runtime loader. [M: T05]
-- **Needs.** Material texture names resolve by the texture rules in [`.dds`](#dds) and [`.bmp`](#bmp). The folder a `[mesh]` path is relative to is unsettled. [`model.cfg`](#model-cfg) says the vehicle `model\` folder; the install resolves 97.4 % of vehicle meshes from the config's own folder and 4.3 % from `model\` [C: 04 row 1, scan 2026-11-27]. Scenery `[mesh]` names resolve 91.8 % from the `model\` sub-folder [C: 04]. Open: [ISS-099](../../planning/issues/tasks/ISS-099-model-cfg-mesh-base-rule.md).
-- **Spec status and readers.** Spec header 🟢 "structure corpus-verified; field semantics and coordinate space confirmed by mutation testing in OMSI" (spec last changed 2026-11-30). The mutation claims are the cited [M] tags above, subject to ISS-098. Reader: `crates/opts-omsi-binary/src/formats/o3d/`. The spec's metadata named `opts_core::formats::o3d`; that prose was corrected under ISS-103. Consumer: `crates/opts-bevy/src/loader.rs:12` still imports `opts_core::formats::o3d` (the facade re-export) [K, checked 2026-12-14].
+- **Needs.** Material texture names resolve by the texture rules in [`.dds`](#dds) and [`.bmp`](#bmp). The folder a `[mesh]` path is relative to is unsettled. [`model.cfg`](#model-cfg) says the vehicle `model\` folder; the install resolves 97.4 % of vehicle meshes from the config's own folder and 4.3 % from `model\` [C: 04 row 1, scan 2026-11-27]. Scenery `[mesh]` names resolve 91.8 % from the `model\` sub-folder [C: 04]. Open: [OPTS-099](../../planning/issues/tasks/OPTS-099-model-cfg-mesh-base-rule.md).
+- **Spec status and readers.** Spec header 🟢 "structure corpus-verified; field semantics and coordinate space confirmed by mutation testing in OMSI" (spec last changed 2026-11-30). The mutation claims are the cited [M] tags above, subject to OPTS-098. Reader: `crates/opts-omsi-binary/src/formats/o3d/`. The spec's metadata named `opts_core::formats::o3d`; that prose was corrected under OPTS-103. Consumer: `crates/opts-bevy/src/loader.rs:12` still imports `opts_core::formats::o3d` (the facade re-export) [K, checked 2026-12-14].
 - **Census.** (census not re-run) 174,722 files, 5.9 GiB [C: 01, 2026-11-27]. The spec's own walk covers 165,750 non-empty files [C: `binary/o3d.md`, date per page]. 02 gives 165,766 from the 2026-10-04 inventory; not used here.
 - **Re-check (2026-12-14).** The reader path and the spec header were checked. The loader line moved from `:10` to `:12`. The mutation tags were read as cited, not re-run.
 
@@ -144,7 +144,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-binary/src/formats/x/` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] [M: T10] [M: T11] [M: T12] |
 | **Status** | 🟢 Specified |
-| **Open** | None blocking in the spec's own table (Q-X01 and Q-X02 closed by [M: T10–T12]). The mutation records are the open point (ISS-098). |
+| **Open** | None blocking in the spec's own table (Q-X01 and Q-X02 closed by [M: T10–T12]). The mutation records are the open point (OPTS-098). |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -156,7 +156,7 @@ Notes:
 - **Looks like.** Mostly text: a 16 byte header `xof ` then version (`0303` in 8,129 of 8,145 spec files), format (`txt ` or `bin `), and float size. [C] (`binary/x.md`, Header). CRLF line endings. Binary `.x` files are rare (26 in the spec's count). [C]
 - **Holds.** Frames, a frame transform matrix, a mesh with vertices, faces (3 or 4 vertices; quads are triangulated by OMSI [M: T10]), a material list (or a reference to a top-level `Material`) and one texture coordinate per vertex. [H] (`binary/x.md`). OMSI applies `FrameTransformMatrix`, including axis swap and scale. [M: T11]. Material references resolve by name. [M: T12].
 - **Needs.** Texture file names from the material list, resolved like the other textures. Keys that name `.x` files: `.sco` `[mesh]`, `[collisionsmesh]` (the spelling that occurs) and `[collision_mesh]`, and vehicle `[mesh]` [C: `binary/x.md`, counts 3,282, 505, 23 and 1,701].
-- **Spec status and readers.** Spec header 🟢 "DirectX text structure verified; OMSI runtime behaviours confirmed by mutation testing in OMSI" (ISS-098 applies to the [M] tags). Reader: `crates/opts-omsi-binary/src/formats/x/`. Mesh loading: `crates/opts-bevy/src/loader.rs:13` imports the `x` module from the facade [K, 2026-12-14].
+- **Spec status and readers.** Spec header 🟢 "DirectX text structure verified; OMSI runtime behaviours confirmed by mutation testing in OMSI" (OPTS-098 applies to the [M] tags). Reader: `crates/opts-omsi-binary/src/formats/x/`. Mesh loading: `crates/opts-bevy/src/loader.rs:13` imports the `x` module from the facade [K, 2026-12-14].
 - **Census.** (census not re-run) 11,113 files [C: 01, 2026-11-27; 01's extension key is lower-cased, so `.X` is included]. The spec gives 8,145 files from the 2026-10-04 inventory. The two counts disagree; 01 is used.
 
 <a id="rdy"></a>
@@ -173,7 +173,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-rdy/` (checked by `ls`, 2026-12-31) |
 | **Evidence** | [C] [K] ❓ Q-MS07 |
 | **Status** | 🟡 Draft |
-| **Open** | ISS-104 (status decision for spec-only types). Q-MS07 (is it regenerated by OMSI when missing?) ❓. |
+| **Open** | OPTS-104 (status decision for spec-only types). Q-MS07 (is it regenerated by OMSI when missing?) ❓. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-31, spec and code, glossary editor |
@@ -185,8 +185,8 @@ Notes:
 - **Looks like.** An `.o3d`-format file. Header `84 19 07 01` or `84 19 05 01`, with four more bytes in some files. 32-bit face indices. A 61 by 61 vertex grid and 7,200 triangles in the common case. [C] (misc-types). Some caches hold extra vertices where terrain is shaped to spline alignments; 103 of 292 in one map. [C] (misc-types, Correction 2026-10-26).
 - **Holds.** Terrain geometry only. Vertices are (x, height, y) in tile metres. [C] (misc-types)
 - **Needs.** The tile's `.map.terrain` file with the same base name. The spec says OPTS can rebuild the mesh from `.terrain` instead. [C] (misc-types)
-- **Spec status and readers.** Specified in `text/misc-types.md`, which is 🟡. Reader added on 2026-11-29 (ISS-110): `crates/opts-omsi-rdy` reads the `.rdy` format with `parse(bytes) -> Result<RdyMesh, RdyParseError>` [K]. The OMSI cache name `*.map.terrain_0.rdy` also appears in `crates/opts-terrain-core/src/cut.rs:5` [K].
-- **Census.** (census not re-run) 8,198 files [C: 01]. misc-types gives 5,590 for the 2026-10-04 set (not re-run, ❓); 02 uses the same 5,590. ISS-107 covers the difference.
+- **Spec status and readers.** Specified in `text/misc-types.md`, which is 🟡. Reader added on 2026-11-29 (OPTS-110): `crates/opts-omsi-rdy` reads the `.rdy` format with `parse(bytes) -> Result<RdyMesh, RdyParseError>` [K]. The OMSI cache name `*.map.terrain_0.rdy` also appears in `crates/opts-terrain-core/src/cut.rs:5` [K].
+- **Census.** (census not re-run) 8,198 files [C: 01]. misc-types gives 5,590 for the 2026-10-04 set (not re-run, ❓); 02 uses the same 5,590. OPTS-107 covers the difference.
 
 ---
 
@@ -206,7 +206,7 @@ Notes:
 | **Code home** | `crates/opts-bevy/src/model/texture_load.rs` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [C] [H] [K] [M: T204] ❓ Q-TX08 |
 | **Status** | 🟡 Draft |
-| **Open** | Q-TX07 (🔴 High, blocks UV-to-origin rules; ISS-098 for the T02 citation). Q-TX02 (does OMSI sniff content: 924 BMP-in-`.dds` files) and Q-TX04 (non-power-of-two sizes and missing mips). Q-R03 and ISS-100 (fallback chain, blocks the `.dds` fallback entry). Q-R09 and ISS-101 (scenery texture names that dangle, 5,274 of 29,961 [C: 04]). |
+| **Open** | Q-TX07 (🔴 High, blocks UV-to-origin rules; OPTS-098 for the T02 citation). Q-TX02 (does OMSI sniff content: 924 BMP-in-`.dds` files) and Q-TX04 (non-power-of-two sizes and missing mips). Q-R03 and OPTS-100 (fallback chain, blocks the `.dds` fallback entry). Q-R09 and OPTS-101 (scenery texture names that dangle, 5,274 of 29,961 [C: 04]). |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -217,8 +217,8 @@ Notes:
 - **Purpose.** DirectX texture container and the main texture format for vehicles, buildings and map ground masks. [C: `textures.md`, Where and what]
 - **Looks like.** A public DDS container, compressed, with optional mipmaps. The spec does not restate DDS. A DX10 header variant (9 files) needs a 20 byte extension that D3D9 does not load. ❓ Q-TX08. [C]
 - **Holds.** Texture pixels. Image origin is top-left for DDS block formats; bottom-up for BMP and most TGA. [H] (`textures.md`). Mapping that origin to mesh UV is blocked by Q-TX07.
-- **Needs.** Names come from material keys: `.o3d` material, `.x` `TextureFilename`, vehicle `[matl_*]`, scenery `[matl]`, spline `[matl]`. Search order in the spec: the object's or vehicle's `texture\` folder, then the global folder. 04 also tests the pack `texture\` folder (Chain B, 82.4 %). Fallback: when a `.bmp` is missing, OMSI loads a `.dds` of the same base name. [M: T204] The spec records T204 as not re-tested, and `textures.md` line 19 says the records are not in the repository; ISS-098 applies. Other extensions are not part of the fallback in the spec. The code tries `dds`, `bmp`, `tga`, `png`, `jpg` in each folder, then a name search anywhere under the install [K: `crates/opts-bevy/src/model/texture_load.rs:75-93` and the list at `:89`, checked 2026-12-14]. This differs from the spec; see ISS-100.
-- **Spec status and readers.** Spec 🟡 Draft (`textures.md`; header "container usage corpus-verified; rendering semantics unverified"). Lookup: `crates/opts-bevy/src/model/texture_load.rs` [K]. The decoders are named by 02 under `crates/opts-bevy/src/texture/` and were not re-checked here. The spec's metadata names `opts-bevy/src/texture/`, not an OMSI module [K; ISS-103].
+- **Needs.** Names come from material keys: `.o3d` material, `.x` `TextureFilename`, vehicle `[matl_*]`, scenery `[matl]`, spline `[matl]`. Search order in the spec: the object's or vehicle's `texture\` folder, then the global folder. 04 also tests the pack `texture\` folder (Chain B, 82.4 %). Fallback: when a `.bmp` is missing, OMSI loads a `.dds` of the same base name. [M: T204] The spec records T204 as not re-tested, and `textures.md` line 19 says the records are not in the repository; OPTS-098 applies. Other extensions are not part of the fallback in the spec. The code tries `dds`, `bmp`, `tga`, `png`, `jpg` in each folder, then a name search anywhere under the install [K: `crates/opts-bevy/src/model/texture_load.rs:75-93` and the list at `:89`, checked 2026-12-14]. This differs from the spec; see OPTS-100.
+- **Spec status and readers.** Spec 🟡 Draft (`textures.md`; header "container usage corpus-verified; rendering semantics unverified"). Lookup: `crates/opts-bevy/src/model/texture_load.rs` [K]. The decoders are named by 02 under `crates/opts-bevy/src/texture/` and were not re-checked here. The spec's metadata names `opts-bevy/src/texture/`, not an OMSI module [K; OPTS-103].
 - **Census.** (census not re-run) 117,462 files, 108.4 GiB [C: 01, 2026-11-27]. The spec gives 99,815 (2026-10-04); not used.
 
 <a id="bmp"></a>
@@ -356,7 +356,7 @@ Notes:
 | **Open** | The spec's own "no mutation test" note on the page (line 134) is an unrun test, not a result. ❓ Q-KB13. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
-| **Verified** | 2026-12-31, spec and code (ISS-103 recheck) |
+| **Verified** | 2026-12-31, spec and code (OPTS-103 recheck) |
 | **Related** | [`.bmp`](#bmp), [`.dds`](#dds), [`.sli`](#sli) |
 
 Notes:
@@ -365,7 +365,7 @@ Notes:
 - **Looks like.** Keyword text. A `[keyword]` on its own line, parameters on following lines. Keyword sets: `[surface]` alone in 4,623 files; `[moisture]` with `[surface]` in 2,574 files, and so on. [C] (texture-cfg.md, General Structure). Encoding UTF-8 or ASCII. [C]
 - **Holds.** `[surface]` surface-type number; `[moisture]`, `[puddles]`, `[terrainmapping]`. [C] `[terrainmapping]` has no reader in `crates/` (grep, 2026-12-31).
 - **Needs.** A name built from the texture file name plus `.cfg`, for example `str_asphdrk.bmp.cfg`. Found in the `Texture` folder and in the `texture` sub-folder of objects and splines. A few carry the `.sli` extension. [H] (texture-cfg.md; `sco-sli-audit.md`)
-- **Spec status and readers.** Spec header 🟡 Draft since 2026-12-31 (it was 🟢 "Specified"; the page gives the reason). The spec's metadata names `opts-bevy` (`src/texture/cfg_flags.rs`), not an OMSI module. The reader is `crates/opts-bevy/src/texture/cfg_flags.rs` (`TextureFlags`); it reads three keywords, `[moisture]`, `[puddles]` and `[surface]`, and ignores indented lines [K; 02 mismatch 2; ISS-103]. Spec and code now both say 🟡; the gap that remains is `[terrainmapping]`.
+- **Spec status and readers.** Spec header 🟡 Draft since 2026-12-31 (it was 🟢 "Specified"; the page gives the reason). The spec's metadata names `opts-bevy` (`src/texture/cfg_flags.rs`), not an OMSI module. The reader is `crates/opts-bevy/src/texture/cfg_flags.rs` (`TextureFlags`); it reads three keywords, `[moisture]`, `[puddles]` and `[surface]`, and ignores indented lines [K; 02 mismatch 2; OPTS-103]. Spec and code now both say 🟡; the gap that remains is `[terrainmapping]`.
 - **Census.** (census not re-run) 12,000 files: `*.bmp.cfg` 7,071, `*.dds.cfg` 4,696, others. [C: spec, date per page 2026-10-07]. Not separately counted in 01; 01's `.cfg` total is 22,874 and includes these.
 
 <a id="rra"></a>
@@ -382,7 +382,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-rra/` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [K] ❓ Q-KB13 |
 | **Status** | 🟡 Draft |
-| **Open** | ISS-104 (status decision for spec-only types). Q-MS06 (purpose; the `.surf` part is resolved). Q-KB13. |
+| **Open** | OPTS-104 (status decision for spec-only types). Q-MS06 (purpose; the `.surf` part is resolved). Q-KB13. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -394,7 +394,7 @@ Notes:
 - **Looks like.** Three families, told apart by the first bytes: 37 Windows bitmaps, 33 keyword-text files (UTF-8, CRLF) and OLE2 files (`text/misc-types.md`, Image and authoring files) [C]. Purpose ❓ (Q-MS06).
 - **Holds.** ❓ Unknown.
 - **Needs.** ❓ Unknown.
-- **Spec status and readers.** Spec: in misc-types 🟡; the header records "`.rra` 2026-11-29: three families, reader in `opts-omsi-rra`". Reader added on 2026-11-29 (ISS-111): `crates/opts-omsi-rra` with `parse(bytes) -> Result<RraFile, RraError>` [K].
+- **Spec status and readers.** Spec: in misc-types 🟡; the header records "`.rra` 2026-11-29: three families, reader in `opts-omsi-rra`". Reader added on 2026-11-29 (OPTS-111): `crates/opts-omsi-rra` with `parse(bytes) -> Result<RraFile, RraError>` [K].
 - **Census.** (census not re-run) 74 files, 8.2 MiB [C: 01]. misc-types and 02 give 36 as an earlier count (date not stated).
 
 <a id="itx"></a>
@@ -423,7 +423,7 @@ Notes:
 - **Looks like.** Entries separated by a blank line. Each entry is two lines: a URL starting with `http://`, then a local relative path in backslash form. [C] (`itx.md`, General Structure; ASCII, CRLF in every installed file).
 - **Holds.** URL and local path pairs. [H]
 - **Needs.** Companion [`.ipr`](#ipr) of the same base name (10 of 10 pairs). [C: `itx.md`, 2026-11-29]
-- **Spec status and readers.** Spec 🟡 draft (`itx.md`). Reader: `crates/opts-omsi-itx`, `parse(bytes) -> Result<ItxFile, ItxError>` (ISS-120, 2026-11-29) [K]. The reader rejects `https://` URLs (Q-03).
+- **Spec status and readers.** Spec 🟡 draft (`itx.md`). Reader: `crates/opts-omsi-itx`, `parse(bytes) -> Result<ItxFile, ItxError>` (OPTS-120, 2026-11-29) [K]. The reader rejects `https://` URLs (Q-03).
 - **Census.** (census not re-run) 10 files [C: 01] (one in `Texture/PAD-Labs/`). The spec's structure count gives 126 URL entries over the 10 files (2026-11-29), of which one file is empty.
 
 <a id="ipr"></a>
@@ -452,7 +452,7 @@ Notes:
 - **Looks like.** Blank-line-separated records; each line an RFC 1123 date, in GMT. [H] (`ipr.md`, General Structure). The weekday matches the date in all 114 records. [C: 2026-11-29 census]
 - **Holds.** Dates. [H]
 - **Needs.** The `.itx` of the same base name. Counts match for 8 of 10 pairs; `RUHR_BUS` has one date fewer than its URLs and `Palma` has no dates. [C: `ipr.md`, 2026-11-29]
-- **Spec status and readers.** Spec 🟡 draft. Reader: `crates/opts-omsi-ipr`, `parse(bytes) -> Result<IprFile, IprError>` (ISS-121, 2026-11-29) [K].
+- **Spec status and readers.** Spec 🟡 draft. Reader: `crates/opts-omsi-ipr`, `parse(bytes) -> Result<IprFile, IprError>` (OPTS-121, 2026-11-29) [K].
 - **Census.** (census not re-run) 10 files [C: 01]; 114 date records in the 2026-11-29 census of the spec.
 
 ---
@@ -473,7 +473,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-scenery/src/formats/scenery/sco.rs` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] ❓ Q-SCO-001 |
 | **Status** | 🟢 Specified |
-| **Open** | Q-SCO-001 (`[matl_alpha]` modes; wiki gives 0 to 2; behaviour untested) ❓. Q-SCO-003 (`[LOD]` direction, provisional) ❓. Q-SCO-005, 006, 008 (partly answered; `[crashmode_pole]` open) ❓. Q-KB14 (the `[mesh]` base rule is in the overview but not in the table). ISS-101 (scenery texture references dangle). |
+| **Open** | Q-SCO-001 (`[matl_alpha]` modes; wiki gives 0 to 2; behaviour untested) ❓. Q-SCO-003 (`[LOD]` direction, provisional) ❓. Q-SCO-005, 006, 008 (partly answered; `[crashmode_pole]` open) ❓. Q-KB14 (the `[mesh]` base rule is in the overview but not in the table). OPTS-101 (scenery texture references dangle). |
 | **Aliases** | - |
 | **Not to be confused with** | The map-tile `[object]` block, which places a `.sco` in a tile. A `.sco` is the object definition, not the placement. |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -490,7 +490,7 @@ Notes:
   - `[script]`: `.osc` files in the object folder, 99.6 % resolved [C: 04].
   - `[sound]`: a sound cfg in the object folder, 95.7 % resolved [C: 04].
   - `[splinehelper]` embeds a `.sli` profile [H: sco.md].
-- **Spec status and readers.** Spec 🟢 "Specified" (spec last changed 2026-11-29). The spec's metadata now names `opts_omsi_scenery::formats::scenery::sco` (ISS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-scenery/src/formats/scenery/sco.rs` [K; ISS-103].
+- **Spec status and readers.** Spec 🟢 "Specified" (spec last changed 2026-11-29). The spec's metadata now names `opts_omsi_scenery::formats::scenery::sco` (OPTS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-scenery/src/formats/scenery/sco.rs` [K; OPTS-103].
 - **Census.** (census not re-run) 61,094 files [C: 01; the spec gives the same count]. 04 counts 72,879 `[mesh]` references in the scenery pass [C: 04, 2026-11-27].
 
 <a id="sli"></a>
@@ -519,7 +519,7 @@ Notes:
 - **Looks like.** Keyword text, CP1252 with a few UTF-8. sli.md counts (the file base is not stated; 12,382 is its earlier file count) `[profilepnt]` 128,968 times, `[profile]` 55,073, `[texture]` 22,441, `[heightprofile]` 21,984, `[path]` 14,058 [C: sli.md, sample date per page]. Typos `[heightproflile]` and `[heigthprofile]` occur. [C]
 - **Holds.** Height profile (`[heightprofile]`), graphical profile (`[profile]`, `[profilepnt]`), textures (`[texture]`, `[matl]`, `[matl_alpha]`), typed paths (`[path]`), rail extras (`[rail_enh]`, `[third_rail]`), terrain-hole profile. [H] (sli.md)
 - **Needs.** Textures named by `[texture]` and `[matl]`. The spec says they resolve in the spline's own pack folder (`Splines/<Pack>/texture/`), not the global folder [H: sli.md, Gladbeck example]. Tile `[spline]` entries name `.sli` profiles from the tile root: 96.5 % resolve [C: 04].
-- **Spec status and readers.** Spec 🟢 "Specified" (spec last changed 2026-11-29). The spec's metadata now names `opts_omsi_scenery::formats::scenery::sli` (ISS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-scenery/src/formats/scenery/sli.rs` [K; ISS-103].
+- **Spec status and readers.** Spec 🟢 "Specified" (spec last changed 2026-11-29). The spec's metadata now names `opts_omsi_scenery::formats::scenery::sli` (OPTS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-scenery/src/formats/scenery/sli.rs` [K; OPTS-103].
 - **Census.** (census not re-run) 16,878 files, 18.9 MiB [C: 01]. 15,825 of them are under `Splines/` [C: 01].
 
 <a id="sichtbar"></a>
@@ -548,7 +548,7 @@ Notes:
 - **Looks like.** A full `.sli` in keyword-block form with a credit line in `°°…°°` marks, UTF-8 and CRLF. [H] (`sichtbar.md`, Structure)
 - **Holds.** Standard `.sli` keywords. [H]
 - **Needs.** The plain `<name>.sli` beside it (three pairs under `Sceneryobjects/PAD-Labs/Streets/`). [H]
-- **Spec status and readers.** Spec 🟡 draft. Reader: `crates/opts-omsi-sichtbar`, `parse(bytes, Visibility)` (ISS-123, 2026-11-29) [K]. The reader takes the variant as a `Visibility` argument; how the caller chooses it is not traced.
+- **Spec status and readers.** Spec 🟡 draft. Reader: `crates/opts-omsi-sichtbar`, `parse(bytes, Visibility)` (OPTS-123, 2026-11-29) [K]. The reader takes the variant as a `Visibility` argument; how the caller chooses it is not traced.
 - **Census.** (census not re-run) 3 `.sichtbar` and 3 `.unsichtbar` [C: 01]. Six files in the 2026-11-29 spec census, three pairs.
 
 <a id="xsli"></a>
@@ -577,7 +577,7 @@ Notes:
 - **Looks like.** XML, root element `SplineProject`, UTF-8 with CRLF, five files in the install. [H] (`xsli.md`, Structure)
 - **Holds.** Height profiles, textures, texture wraps, paths, and editor history. [H]
 - **Needs.** The `.sli` it describes, beside it. [H]
-- **Spec status and readers.** Spec 🟡 draft. Reader: `crates/opts-omsi-xsli`, `parse(bytes) -> Result<SplineProject, XsliError>` (ISS-119, 2026-11-29) [K]. The `.sli` reader is not reused.
+- **Spec status and readers.** Spec 🟡 draft. Reader: `crates/opts-omsi-xsli`, `parse(bytes) -> Result<SplineProject, XsliError>` (OPTS-119, 2026-11-29) [K]. The `.sli` reader is not reused.
 - **Census.** (census not re-run) 5 files [C: 01].
 
 <a id="backup-copies"></a>
@@ -594,7 +594,7 @@ Notes:
 | **Code home** | - |
 | **Evidence** | [C] [H] |
 | **Status** | ⚪ Not used in code |
-| **Open** | None for the engine. ISS-107 (count). |
+| **Open** | None for the engine. OPTS-107 (count). |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, spec, glossary editor |
@@ -639,8 +639,8 @@ Notes:
 - **Looks like.** Keyword text, CP1252 (Q-005 in the page). `[keyword]` on its own line; the closing `]` must be the last character. A count line precedes counted lists. [H] (bus.md)
 - **Holds.** `[model]`, `[sound]`, `[sound_ai]`, `[paths]`, `[passengercabin]`, `[script]`, `[varnamelist]`, `[constfile]`, `[number]`, `[registration_list]`, `[mass]`, `[boundingbox]`, `[couple_back]` and others. [H] (bus.md)
 - **Needs.** All keys resolve relative to the `.bus`'s folder [C: 04 table]. Resolution rates: `[model]` 99.7 %, `[sound]` 97.7 %, `[script]` 99.99 %, `[varnamelist]` 99.99 %, `[constfile]` 99.9 % [C: 04]. `.bus` does not reference `.hof` files [H: hof.md].
-- **Spec status and readers.** Spec 🟢 "Ready for Implementation". Metadata now names `opts_omsi_vehicles::formats::vehicles::bus` (ISS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-vehicles/src/formats/vehicles/bus/` [K; ISS-103].
-- **Census.** (census not re-run) 1,497 files, 11.7 MiB [C: 01 census]. 01's content table counts 1,492 files named `.bus`. The 01 figures disagree with each other (ISS-107). 02 gives 1,485 (2026-10-04).
+- **Spec status and readers.** Spec 🟢 "Ready for Implementation". Metadata now names `opts_omsi_vehicles::formats::vehicles::bus` (OPTS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-vehicles/src/formats/vehicles/bus/` [K; OPTS-103].
+- **Census.** (census not re-run) 1,497 files, 11.7 MiB [C: 01 census]. 01's content table counts 1,492 files named `.bus`. The 01 figures disagree with each other (OPTS-107). 02 gives 1,485 (2026-10-04).
 
 <a id="ovh"></a>
 
@@ -697,7 +697,7 @@ Notes:
 - **Looks like.** Keyword-based text with tab-separated tables, CP1252. [H] (hof.md, metadata row)
 - **Holds.** Destination and stop strings for destination displays, roller blinds and IBIS; `[global_strings]` slots; terminus and stop rows. [H] (hof.md). The strings land in string variables (`Matrix_Terminus`, `IBIS_busstop_name`). [H]
 - **Needs.** The `.bus` does not reference the hof. The hof declares which vehicles it applies to. [H: hof.md]. A depot line in `ailists.cfg` names a `.hof` (second line of `[aigroup_depot]`, lists.md Q-L01). Whether the game reads the `.hof` folders moved by the install's local scripts is open (01 Q-I05).
-- **Spec status and readers.** Spec 🟢. Metadata now names `opts_omsi_vehicles::formats::vehicles::hof` (ISS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-vehicles/src/formats/vehicles/hof.rs` [K; ISS-103].
+- **Spec status and readers.** Spec 🟢. Metadata now names `opts_omsi_vehicles::formats::vehicles::hof` (OPTS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-vehicles/src/formats/vehicles/hof.rs` [K; OPTS-103].
 - **Census.** (census not re-run) 626 files, 49.5 MiB [C: 01]. 02 gives 27,729 from the 2026-10-04 inventory. The two may differ in scope; no report explains the gap. Q-KB15.
 
 <a id="model-cfg"></a>
@@ -714,7 +714,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-vehicles/src/formats/vehicles/model/` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] ❓ Q-008 |
 | **Status** | 🟢 Specified |
-| **Open** | Q-R01 (🔴 High; ISS-099). Q-R02 and ISS-101 (63 % of `[matl_bumpmap]` names are absent [C: 04]). model_cfg Q-004 (`[matl_item]`), Q-005 (`[light_enh]` line count), Q-008 (`[smoke]` parameters) ❓. |
+| **Open** | Q-R01 (🔴 High; OPTS-099). Q-R02 and OPTS-101 (63 % of `[matl_bumpmap]` names are absent [C: 04]). model_cfg Q-004 (`[matl_item]`), Q-005 (`[light_enh]` line count), Q-008 (`[smoke]` parameters) ❓. |
 | **Aliases** | - |
 | **Not to be confused with** | The `Model` folder (a vehicle's folder) and the `model\` sub-folder (the path prefix in `[mesh]`). They are different things; the rule above depends on which is meant. |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -726,10 +726,10 @@ Notes:
 - **Looks like.** Keyword text, CP1252. A `[mesh]` keyword opens a mesh block; later keywords belong to it until the next `[mesh]` or a state switch. A blank parameter line is an empty value for fixed-count keywords (P-1013). [H] (model_cfg.md)
 - **Holds.** Mesh list with `[LOD]` thresholds (camera distance in metres, exclusive bands) and `[newanim]` animation blocks composed hierarchically (M-0017). Material keys `[matl_envmap]`, `[matl_lightmap]`, `[matl_nightmap]`, `[matl_freetex]`, `[matl_bumpmap]`. Lights `[light_enh]`, `[light_enh_2]` (23 lines without a bitmap, 24 with), `[interiorlight]` (8 lines). [C: sco-sli-audit.md and model_cfg Q-006, Q-007]
 - **Needs.**
-  - `[mesh]` names an `.o3d` or `.x`. The spec says the path is relative to the vehicle's `model\` folder. Install: 97.4 % resolve from the config's own folder, 4.3 % from `model\` [C: 04 row 1]. The code (`crates/opts-mesh-dir/src/lib.rs:1-8`) defaults to the config's folder and takes `model\` when that resolves more meshes [K]. The spec is behind the code. ISS-099.
+  - `[mesh]` names an `.o3d` or `.x`. The spec says the path is relative to the vehicle's `model\` folder. Install: 97.4 % resolve from the config's own folder, 4.3 % from `model\` [C: 04 row 1]. The code (`crates/opts-mesh-dir/src/lib.rs:1-8`) defaults to the config's folder and takes `model\` when that resolves more meshes [K]. The spec is behind the code. OPTS-099.
   - `[matl_*]` textures resolve in the vehicle's `Texture\` folder: 89 to 97 % except `[matl_bumpmap]` at 36.6 % [C: 04].
   - `[matl_freetex]` names a texture folder and a string variable [H: model_cfg.md].
-- **Spec status and readers.** Spec 🟢 "Ready for Implementation". Metadata now names `opts_omsi_vehicles::formats::vehicles::model` (ISS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-vehicles/src/formats/vehicles/model/` [K; ISS-103].
+- **Spec status and readers.** Spec 🟢 "Ready for Implementation". Metadata now names `opts_omsi_vehicles::formats::vehicles::model` (OPTS-103; 02 still records `opts_core`); the parser is `crates/opts-omsi-vehicles/src/formats/vehicles/model/` [K; OPTS-103].
 - **Census.** (census not re-run) Not counted separately in 01 (all `.cfg` 22,874). 04 counts 1,493 `.bus` `[model]` references, 1,488 resolve (99.7 %) [C: 04].
 
 <a id="paths-cfg"></a>
@@ -758,7 +758,7 @@ Notes:
 - **Looks like.** Keyword text. Implicit indexing is used throughout: a pathpoint is referred to by its position. [H] (paths_cfg.md)
 - **Holds.** Pathpoints, pathlinks (two-way by default; `[pathlink_oneway]` for one-way links) [C: M-0006, as cited by the page], coordinates in segment-local space. [C: M-0020, as cited]
 - **Needs.** Referenced by `.bus` `[paths]` (bus folder rule). 1,351 of 1,357 references resolve (99.6 %) [C: 04]. `passengercabin.cfg` refers to these pathpoints by index.
-- **Spec status and readers.** Spec 🟢 "Ready for Implementation". Metadata now names `opts_omsi_vehicles::formats::vehicles::paths` (ISS-103; 02 still records `opts_core`); parser `crates/opts-omsi-vehicles/src/formats/vehicles/paths.rs` [K; ISS-103].
+- **Spec status and readers.** Spec 🟢 "Ready for Implementation". Metadata now names `opts_omsi_vehicles::formats::vehicles::paths` (OPTS-103; 02 still records `opts_core`); parser `crates/opts-omsi-vehicles/src/formats/vehicles/paths.rs` [K; OPTS-103].
 - **Census.** (census not re-run) In `.cfg` total only.
 
 <a id="passengercabin-cfg"></a>
@@ -787,7 +787,7 @@ Notes:
 - **Looks like.** Keyword text. It has no geometry, textures or animation. [H]
 - **Holds.** `[passpos]` positions, `[entry]`, `[exit]`, `[stamper]`, `[ticket_sale]`, `[illumination_interior]`; the flag `{noticketsale}`. [H] (page Open Questions, closed rows)
 - **Needs.** Pathpoint indices from [`paths.cfg`](#paths-cfg); light indices from [`model.cfg`](#model-cfg) (`[illumination_interior]` takes up to four). [H]
-- **Spec status and readers.** Spec 🟢 "Ready for Implementation". Metadata now names `opts_omsi_vehicles::formats::vehicles::cabin` (ISS-103; 02 still records `opts_core`); parser `crates/opts-omsi-vehicles/src/formats/vehicles/cabin.rs` [K; ISS-103].
+- **Spec status and readers.** Spec 🟢 "Ready for Implementation". Metadata now names `opts_omsi_vehicles::formats::vehicles::cabin` (OPTS-103; 02 still records `opts_core`); parser `crates/opts-omsi-vehicles/src/formats/vehicles/cabin.rs` [K; OPTS-103].
 - **Census.** (census not re-run) In `.cfg` total only. 04: 1,357 `.bus` `[passengercabin]` references, 99.6 % resolve [C: 04].
 
 <a id="sound-cfg"></a>
@@ -961,7 +961,7 @@ Notes:
 - **Looks like.** Exactly the `.cti` grammar, with an optional banner. Seven files in the install, 2 UTF-8 and 5 CP1252; no BOM, no UTF-16. [H] (`off.md`, Installation sample, 2026-11-29)
 - **Holds.** Repaint items, as `.cti`. Each `[item]` block is three lines. [H] (`off.md`)
 - **Needs.** As `.cti`. The installed werbungen files open with one indented `[item]` block; the reader ignores an indented keyword. [H] (`off.md`, General Structure)
-- **Spec status and readers.** Spec 🟡 draft. Reader: `crates/opts-omsi-off`, `parse(bytes) -> Result<OffFile, OffError>` (ISS-118, 2026-11-29) [K].
+- **Spec status and readers.** Spec 🟡 draft. Reader: `crates/opts-omsi-off`, `parse(bytes) -> Result<OffFile, OffError>` (OPTS-118, 2026-11-29) [K].
 - **Census.** (census not re-run) 7 files [C: 01]. The stub gives 5 (earlier census, date not stated).
 
 <a id="rpc"></a>
@@ -1007,7 +1007,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-ocu/` (checked by `ls`, 2026-12-31) |
 | **Evidence** | [H] [C] [K] |
 | **Status** | 🟡 Draft |
-| **Open** | `[type_tour]` semantics ❓ (misc-types). ISS-104. |
+| **Open** | `[type_tour]` semantics ❓ (misc-types). OPTS-104. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-31, spec and code, glossary editor |
@@ -1019,7 +1019,7 @@ Notes:
 - **Looks like.** Keyword lists ending with `[end]`. Keywords `[valid]`, `[line]`, `[number_tour]`, `[type_tour]`, `[types_prefered]`, `[onlytypes]`. [H] (misc-types)
 - **Holds.** Dates, line name, tour and fleet-number rows, preference factor, type lists. [H]
 - **Needs.** Lives in `maps/<Map>/car_use/`. [C: 01, 9 files]. Named vehicle files. [H]
-- **Spec status and readers.** Spec 🟡 (misc-types). Reader: `crates/opts-omsi-ocu`, `parse(bytes) -> Result<OcuFile, OcuError>` (ISS-112, 2026-11-29) [K].
+- **Spec status and readers.** Spec 🟡 (misc-types). Reader: `crates/opts-omsi-ocu`, `parse(bytes) -> Result<OcuFile, OcuError>` (OPTS-112, 2026-11-29) [K].
 - **Census.** (census not re-run) 9 files [C: 01].
 
 <a id="amf"></a>
@@ -1036,7 +1036,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-amf/` (checked by `ls`, 2026-12-31) |
 | **Evidence** | [H] [C] [K] |
 | **Status** | 🟡 Draft |
-| **Open** | ISS-104. |
+| **Open** | OPTS-104. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-31, spec and code, glossary editor |
@@ -1048,7 +1048,7 @@ Notes:
 - **Looks like.** `KEY=value` header lines (`ID`, `MAJOR`, `MINOR`, `REVISION`, `BETA`), then `[requires]`…`[requires_end]` and `[uninstall]`…`[uninstall_end]` blocks of backslash paths. [H]
 - **Holds.** Add-on identity, required add-on IDs, installed file list. [H]
 - **Needs.** The install's file list it names. [H]
-- **Spec status and readers.** Spec 🟡 (misc-types). The spec's metadata names `opts_core::formats::amf`, which does not exist. Reader: `crates/opts-omsi-amf`, `parse(bytes) -> Result<AmfFile, AmfError>` (ISS-113, 2026-11-29) [K].
+- **Spec status and readers.** Spec 🟡 (misc-types). The spec's metadata names `opts_core::formats::amf`, which does not exist. Reader: `crates/opts-omsi-amf`, `parse(bytes) -> Result<AmfFile, AmfError>` (OPTS-113, 2026-11-29) [K].
 - **Census.** (census not re-run) 43 files [C: 01]. misc-types and 02 give 22 (2026-10-04).
 
 ---
@@ -1069,7 +1069,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-map/src/formats/map/tile.rs` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] ❓ Q-M01 |
 | **Status** | 🟡 Draft |
-| **Open** | Q-M01 (🟢 Low in the page: tile size, cell size, origin; test not cited, so ❓ until the ID is found, ISS-098). Q-M02 closed in the page; Q-M03 is still open (the page's "Not done" list). Q-M05 (versions 11 to 13; `[version]` with two lines in 655 files) 🟡. **Q-M08 is used twice in `tiles.md`** (water texture purpose and `.prt` purpose); the spec owner should renumber. Q-G04 (tile existence, in `global-cfg.md`; ISS-105). |
+| **Open** | Q-M01 (🟢 Low in the page: tile size, cell size, origin; test not cited, so ❓ until the ID is found, OPTS-098). Q-M02 closed in the page; Q-M03 is still open (the page's "Not done" list). Q-M05 (versions 11 to 13; `[version]` with two lines in 655 files) 🟡. **Q-M08 is used twice in `tiles.md`** (water texture purpose and `.prt` purpose); the spec owner should renumber. Q-G04 (tile existence, in `global-cfg.md`; OPTS-105). |
 | **Aliases** | - |
 | **Not to be confused with** | **Map** is the whole level, a folder `maps/<Map>/` with 47 instances [C: 01]. `.map` is one tile file inside it. The square is the "Tile" term in the maps glossary. |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1156,7 +1156,7 @@ Notes:
 | **Code home** | - |
 | **Evidence** | [C] [K] ❓ Q-M08 |
 | **Status** | ⚪ Not used in code |
-| **Open** | Q-M08 in `tiles.md` (purpose: cache or ignorable) 🟢 Low. ISS-102. |
+| **Open** | Q-M08 in `tiles.md` (purpose: cache or ignorable) 🟢 Low. OPTS-102. |
 | **Aliases** | - |
 | **Not to be confused with** | `timeline.prt.cfg`, the chrono path cache in each map folder [spec: chrono.md], a different file. |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1168,7 +1168,7 @@ Notes:
 - **Looks like.** Text. [C: tiles.md]
 - **Holds.** Object names and stamps. [C]
 - **Needs.** Unverified. The spec names no reader.
-- **Spec status and readers.** Spec 🟡 (`tiles.md`). **No reader**: a grep for `"prt"` in `crates/` finds nothing [K, checked 2026-12-14]. The strategy lists `.prt` as "loader not traced" (strategy §9.2). A literal search cannot show that the loader is absent; ISS-102 traced it on 2026-11-29: not read by OPTS code (verdict b).
+- **Spec status and readers.** Spec 🟡 (`tiles.md`). **No reader**: a grep for `"prt"` in `crates/` finds nothing [K, checked 2026-12-14]. The strategy lists `.prt` as "loader not traced" (strategy §9.2). A literal search cannot show that the loader is absent; OPTS-102 traced it on 2026-11-29: not read by OPTS code (verdict b).
 - **Census.** (census not re-run) 16,071 files, 54.3 MiB [C: 01]. The spec gives 16,060 `.map.prt` (2026-11-29; 13,341 earlier), 02 gives 13,344.
 
 <a id="hole"></a>
@@ -1185,7 +1185,7 @@ Notes:
 | **Code home** | - |
 | **Evidence** | [C] ❓ Q-KB13 |
 | **Status** | ⚪ Not used in code |
-| **Open** | ISS-102. Q-KB13. |
+| **Open** | OPTS-102. Q-KB13. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, spec and code (literal grep), glossary editor |
@@ -1197,7 +1197,7 @@ Notes:
 - **Looks like.** Text: a `[date]` line with a Unix timestamp, then `[hole]` with a count N and N coordinate lines (`map/tiles.md`). Whether the coordinates are x, y, z triples is ❓ (Q-KB13).
 - **Holds.** The outline of a terrain hole (❓ Q-KB13).
 - **Needs.** The `.o3d` with the same name: the spec's extension is `.o3d.hole`, not `.hole` [C: tiles.md].
-- **Spec status and readers.** Spec 🟡 (`tiles.md`). No reader (`"hole"` literal not in `crates/`, checked 2026-12-14) [K]. ISS-102.
+- **Spec status and readers.** Spec 🟡 (`tiles.md`). No reader (`"hole"` literal not in `crates/`, checked 2026-12-14) [K]. OPTS-102.
 - **Census.** (census not re-run) 260 files, 228.5 KiB [C: 01]. The key in 01 is `.hole`. `map/tiles.md` gives 259 and 147 for `*.o3d.hole` (its two passages disagree); 02 gives 147. The two extension keys may cover different sets.
 
 <a id="global-cfg"></a>
@@ -1214,7 +1214,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-map/src/formats/map/global.rs` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] ❓ Q-G01 |
 | **Status** | 🟡 Draft |
-| **Open** | Q-G01 (🔴 High; meaning of the three `[groundtex]` numbers) ❓. Q-G04 and ISS-105 (tile count). Q-G06 (UTF-8 accepted). Q-G03, Q-G05 ❓. |
+| **Open** | Q-G01 (🔴 High; meaning of the three `[groundtex]` numbers) ❓. Q-G04 and OPTS-105 (tile count). Q-G06 (UTF-8 accepted). Q-G03, Q-G05 ❓. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1388,7 +1388,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-weather/src/folder.rs` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] |
 | **Status** | 🟡 Draft |
-| **Open** | ISS-102 (2026-11-29) traced it: read for `Weather/*_<LANG>.dsc` and `Chrono_<LANG>.dsc`; not read for `global_<LANG>.dsc` or vehicle `.dsc`. The older "no reader" statements (02 mismatch 8, strategy §9 item 2) are superseded. |
+| **Open** | OPTS-102 (2026-11-29) traced it: read for `Weather/*_<LANG>.dsc` and `Chrono_<LANG>.dsc`; not read for `global_<LANG>.dsc` or vehicle `.dsc`. The older "no reader" statements (02 mismatch 8, strategy §9 item 2) are superseded. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1400,7 +1400,7 @@ Notes:
 - **Looks like.** Text, named `<Name>_<LANG>.dsc`. Language codes DEU, ENG, FRA, HUN, POL. [C: 01; 45 files in `Weather/` for 9 presets]
 - **Holds.** Name and description. [H]
 - **Needs.** A file of the same name for another language, else English, else the name in its `.owt` [K: `crates/opts-omsi-weather/src/folder.rs:72`, checked 2026-12-14].
-- **Spec status and readers.** Spec 🟡 (`global-cfg.md`, `environment.md`, `misc-types.md`). Readers (ISS-102 verdict): `crates/opts-omsi-weather/src/folder.rs:155-171` and `crates/opts-omsi-map/src/formats/chrono/entry/scan.rs:67-68` [K, checked 2026-12-14].
+- **Spec status and readers.** Spec 🟡 (`global-cfg.md`, `environment.md`, `misc-types.md`). Readers (OPTS-102 verdict): `crates/opts-omsi-weather/src/folder.rs:155-171` and `crates/opts-omsi-map/src/formats/chrono/entry/scan.rs:67-68` [K, checked 2026-12-14].
 - **Census.** (census not re-run) 943 files, 677.6 KiB [C: 01]. A 935 count attributed to 02 was not found in report 02.
 
 ---
@@ -1642,7 +1642,7 @@ Notes:
 - **Holds.** Glyph positions and sizes. [H]
 - **Needs.** The bitmap glyph sheets beside it (`.bmp`). 01 counts 1,029 `.bmp` glyph sheets in `Fonts/` (about 811 MB) [C: 01].
 - **Spec status and readers.** Spec 🟡 (`text/fonts.md`; header "registry behaviour inferred from statistics"). Parser: `crates/opts-omsi-text/src/formats/oft.rs` [K]. `crates/opts-bevy/src/text_texture/files.rs:40` also names `.oft` [K, checked 2026-12-14].
-- **Census.** (census not re-run) 1,062 files, 2.5 MiB [C: 01]. 01's `Fonts/` text gives 1,061 `.oft` in the same tree. That is a difference inside 01 (ISS-107 class).
+- **Census.** (census not re-run) 1,062 files, 2.5 MiB [C: 01]. 01's `Fonts/` text gives 1,061 `.oft` in the same tree. That is a difference inside 01 (OPTS-107 class).
 
 <a id="olf"></a>
 
@@ -1658,7 +1658,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-olf/` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] ❓ Q-I08 |
 | **Status** | 🟡 Draft |
-| **Open** | Q-I08 (RUH completeness) ❓. ISS-104. |
+| **Open** | Q-I08 (RUH completeness) ❓. OPTS-104. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1670,7 +1670,7 @@ Notes:
 - **Looks like.** Not keyword based. Line 1 is the language code (for example `DEU`). Then one entry per line: a key, a tab, and the text. [H] Encoding: UTF-16LE in 21 files, CP1252 in 14, UTF-8 in 7 [H: misc-types].
 - **Holds.** Key and text pairs. [H]
 - **Needs.** The language code. Six codes in the install: DEU, ENG, FRA, HUN, POL (8 files each) and RUH (2 files) [C: 01]. Whether the RUH pack is complete is open (Q-I08).
-- **Spec status and readers.** Spec 🟡 (misc-types). Reader: `crates/opts-omsi-olf`, `parse(bytes) -> Result<OlfFile, OlfError>` (ISS-115, 2026-11-29; text decoding in `decode.rs`) [K]. `crates/opts-catalogue/src/extract/refs.rs` classifies it by extension only [K].
+- **Spec status and readers.** Spec 🟡 (misc-types). Reader: `crates/opts-omsi-olf`, `parse(bytes) -> Result<OlfFile, OlfError>` (OPTS-115, 2026-11-29; text decoding in `decode.rs`) [K]. `crates/opts-catalogue/src/extract/refs.rs` classifies it by extension only [K].
 - **Census.** (census not re-run) 42 files, 376.8 KiB [C: 01].
 
 <a id="oop"></a>
@@ -1687,7 +1687,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-oop/` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] |
 | **Status** | 🟡 Draft |
-| **Open** | ISS-104. |
+| **Open** | OPTS-104. |
 | **Aliases** | - |
 | **Not to be confused with** | `options.cfg`, the engine's last-used state ([below](#options-cfg)). |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1699,7 +1699,7 @@ Notes:
 - **Looks like.** Keyword lines under comment banners. Keywords include `[maxFPS]`, `[texture]`, `[shadow_stencil]`. [H]
 - **Holds.** Settings. [H]
 - **Needs.** Not needed for rendering (misc-types). [H]
-- **Spec status and readers.** Spec 🟡 draft (misc-types; "structure evidence [C], counted 2026-11-29"). Reader: `crates/opts-omsi-oop`, `parse(bytes) -> Result<OopFile, OopError>` (ISS-114; all 75 installed files parse without error) [K].
+- **Spec status and readers.** Spec 🟡 draft (misc-types; "structure evidence [C], counted 2026-11-29"). Reader: `crates/opts-omsi-oop`, `parse(bytes) -> Result<OopFile, OopError>` (OPTS-114; all 75 installed files parse without error) [K].
 - **Census.** (census not re-run) 75 files, 115.0 KiB [C: 01], in `option_presets/`.
 
 ---
@@ -1733,7 +1733,7 @@ Notes:
 - **Holds.** Audio samples. Five `ibisplus_abfahrt.wav` files may contain MPEG data (Q-WAV01). [H]
 - **Needs.** A sound cfg names the sample: `[sound]` and `[loopsound]` relative to the cfg folder (98.8 % resolve; 3 need the vehicle's `Sound\`) [C: 04]. The spec's wav page lists four bases (cfg folder, its `Sound\`, the vehicle's `Sound\`, and `..\`) [H: wav.md]. The code's `find_sound_file` (`crates/opts-world-load/src/job/lookup/files.rs:68`) tries the cfg folder and then `Sounds\` with the base name only, and never the vehicle's `Sound\` [K, checked 2026-12-14; C: 04 row 3].
 - **Spec status and readers.** Spec 🟡 Draft ("container usage corpus-verified; playback semantics unverified", `wav.md`). Readers: `crates/opts-wav/` (the crate, re-exported by the facade) [K], and `find_sound_file` [K].
-- **Census.** (census not re-run) 45,618 files, 29.2 GiB [C: 01]. The spec's count is 42,375 (2026-10-04 scan). ISS-107 class.
+- **Census.** (census not re-run) 45,618 files, 29.2 GiB [C: 01]. The spec's count is 42,375 (2026-10-04 scan). OPTS-107 class.
 
 <a id="mp3"></a>
 
@@ -1749,7 +1749,7 @@ Notes:
 | **Code home** | - |
 | **Evidence** | [C: 01 extension census] ❓ Q-KB07 |
 | **Status** | 🔴 Not specified |
-| **Open** | Strategy §8.2 "`.mp3` Does OMSI read `.mp3` at all?" (blocking for an `.mp3` entry). ISS-102. |
+| **Open** | Strategy §8.2 "`.mp3` Does OMSI read `.mp3` at all?" (blocking for an `.mp3` entry). OPTS-102. |
 | **Aliases** | - |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-14, code, glossary editor |
@@ -1761,7 +1761,7 @@ Notes:
 - **Looks like.** MP3. [C: [report 01](../reports/01-installation-inventory.md), extension census]
 - **Holds.** Audio. ❓ Q-KB07.
 - **Needs.** Unknown. ❓. The ticket-pack spec notes a handful of `.mp3` files among the WAVs of some voice folders [H: `text/ticketpacks.md`, line 39]; how they are played is not established.
-- **Spec status and readers.** No spec page. No reader: `"mp3"` literal not in `crates/` (checked 2026-12-14) [K]. ISS-102. Status: 🔴 Not specified.
+- **Spec status and readers.** No spec page. No reader: `"mp3"` literal not in `crates/` (checked 2026-12-14) [K]. OPTS-102. Status: 🔴 Not specified.
 - **Census.** (census not re-run) 18 files, 627.1 KiB [C: 01].
 
 <a id="wavx"></a>
@@ -1824,7 +1824,7 @@ Notes:
 - **Holds.** Logic per vehicle subsystem. One vehicle has a set of up to a few dozen scripts, one per subsystem: the script set [H: `text/vehicles/script-sets.md`]. Script text is not reproduced here.
 - **Needs.** Listed in `.bus` `[script]` (27,640 of 27,642 resolve) and `.sco` `[script]` (2,907 of 2,919) [C: 04]. Each script usually has a `*_varlist.txt` and a `*_constfile.txt` beside it [C: gap-analysis.md, 4,783 `.osc` in 388 vehicles, vehicles only]. Engine names come from the predefined lists ([`program/*.txt`](#program-lists)).
 - **Spec status and readers.** Spec 🟢 "Specified" (`osc.md`, corrected 2026-10-16). The metadata names `opts_sim::script`; there is no `opts_core::formats::osc`. Readers: `crates/opts-sim/src/script/` (lexer, compiler, VM) [K: `callbacks.rs`, `compiler.rs`, `inputs.rs`, checked 2026-12-14].
-- **Census.** (census not re-run) 6,200 files, 89.0 MiB [C: 01]. 02 and the predefined-variables page give 5,821 (2026-10-04). The two differ (ISS-107 class).
+- **Census.** (census not re-run) 6,200 files, 89.0 MiB [C: 01]. 02 and the predefined-variables page give 5,821 (2026-10-04). The two differ (OPTS-107 class).
 
 <a id="varlist"></a>
 
@@ -1881,7 +1881,7 @@ Notes:
 - **Looks like.** Plain text. Keywords `[const]` (two parameters: a name and a value) and `[newcurve]` (a name, then `[pnt]` lines describing a piecewise-linear curve). Windows-1252, CRLF. [H]
 - **Holds.** Scalar constants and curves. [H]
 - **Needs.** Listed in `.bus` `[constfile]` (19,510 of 19,530 resolve) [C: 04]; `.sco` `[constfile]` similarly [H: sco.md].
-- **Spec status and readers.** Spec 🟢 (`const.md`). Parser: `crates/opts-omsi-text/src/formats/constfile.rs` [K]. 02 records an `opts_core` name for this page; the current page names none (ISS-103).
+- **Spec status and readers.** Spec 🟢 (`const.md`). Parser: `crates/opts-omsi-text/src/formats/constfile.rs` [K]. 02 records an `opts_core` name for this page; the current page names none (OPTS-103).
 - **Census.** (census not re-run) Part of the `.txt` total [C: 01].
 
 <a id="program-lists"></a>
@@ -2059,7 +2059,7 @@ Notes:
 - **Looks like.** 130 lines of `<index><TAB><name>`, CRLF, starting at index 0; indices 0 to 237 with 108 absent. The German file carries the non-ASCII characters (CP1252, not UTF-8). [H] (`kyb.md`, General Structure, 2026-11-29)
 - **Holds.** Key names. [H]
 - **Needs.** Next to `keyboard.cfg` in `Inputs/`. [H]
-- **Spec status and readers.** Spec 🟡 draft (structure confirmed on 2 files). Reader: `crates/opts-omsi-kyb`, `parse(bytes) -> Result<KybFile, KybError>` (ISS-117, 2026-11-29) [K].
+- **Spec status and readers.** Spec 🟡 draft (structure confirmed on 2 files). Reader: `crates/opts-omsi-kyb`, `parse(bytes) -> Result<KybFile, KybError>` (OPTS-117, 2026-11-29) [K].
 - **Census.** (census not re-run) 2 files, 2.6 KiB [C: 01] (`DEU.kyb`, `ENG.kyb`).
 
 <a id="opl"></a>
@@ -2117,7 +2117,7 @@ Notes:
 - **Looks like.** 13 records in a 206-byte file, constant line length, CR LF; each line starts with a `0x80` marker, then a code field, a brace, a number and a letter code. [H] (`kennz.md`, General Structure, 2026-11-29)
 - **Holds.** Plate records. [H]
 - **Needs.** Not traced.
-- **Spec status and readers.** Spec 🟡 draft (2-file sample, one distinct file). Reader: `crates/opts-omsi-kennz`, `parse(bytes) -> Result<KennzFile, KennzError>` (ISS-122, 2026-11-29) [K].
+- **Spec status and readers.** Spec 🟡 draft (2-file sample, one distinct file). Reader: `crates/opts-omsi-kennz`, `parse(bytes) -> Result<KennzFile, KennzError>` (OPTS-122, 2026-11-29) [K].
 - **Census.** (census not re-run) 2 files, 412 bytes [C: 01] (`Vehicles/VA_Motorrad_Wien_1` and `_2`).
 
 <a id="dat"></a>
@@ -2146,7 +2146,7 @@ Notes:
 - **Looks like.** ASCII only, CRLF line ends (LF also accepted by the reader); 5,079 rows with exactly four fields and no blank lines. [C: `dat.md`, General Structure, 2026-11-30]
 - **Holds.** Star positions and magnitudes. ❓ (not described per column in this page): column 1 and 2 read as right ascension and declination in degrees, column 3 as brightness, column 4 as spectral class ❓.
 - **Needs.** None stated.
-- **Spec status and readers.** Spec 🟡 draft (one OMSI file; field meanings open). Reader: `crates/opts-omsi-dat`, `parse_star_table(&[u8]) -> Result<StarTable, DatError>` (ISS-124, 2026-11-30) [K].
+- **Spec status and readers.** Spec 🟡 draft (one OMSI file; field meanings open). Reader: `crates/opts-omsi-dat`, `parse_star_table(&[u8]) -> Result<StarTable, DatError>` (OPTS-124, 2026-11-30) [K].
 - **Census.** (census not re-run) 5 files, 494.1 KiB [C: 01]. The stub describes only `helper/stars.dat`. The other four `.dat` files are Java runtime, OMSI-Tools and installer files that share no structure with it (report 01); the reader does not parse them. Q-KB10.
 
 <a id="html"></a>
@@ -2175,7 +2175,7 @@ Notes:
 - **Looks like.** Minimal HTML pages: a head with a content-type meta tag, a small inline style, and one or two sentences in the body. Encoding mixed: UTF-8 (737 files; 288 with a BOM), UTF-16 LE with BOM (291), single-byte (2). [H] (`html.md`, Structure, 2026-11-29 census)
 - **Holds.** Text. [H]
 - **Needs.** The tutorial number chooses the page at run time (unknown ❓; the stub says so).
-- **Spec status and readers.** Spec 🟡 draft; a structural reader (ISS-116, 2026-11-29): `crates/opts-omsi-html`, `parse(bytes) -> Result<HtmlDocument, HtmlError>` [K]. Nothing tested in OMSI.
+- **Spec status and readers.** Spec 🟡 draft; a structural reader (OPTS-116, 2026-11-29): `crates/opts-omsi-html`, `parse(bytes) -> Result<HtmlDocument, HtmlError>` [K]. Nothing tested in OMSI.
 - **Census.** (census not re-run) 1,318 files, 2.8 MiB [C: 01], of which 1,160 are in `Tutorials/`. The spec's census gives 1,318 files: 1,160 under `Tutorials/`, 157 under `Addons/`, one readme.
 
 <a id="cfg"></a>
@@ -2243,7 +2243,7 @@ These are new Q-IDs from the writing pass. They are not in the strategy's §8.2 
 | Q-KB04 | Does OMSI read `.xsli` at all? | `.xsli` | Not blocking |
 | Q-KB05 | Does OMSI skip a `.off` file in the `*.cti` search, as the in-file rule implies? | `.off` | Not blocking |
 | Q-KB06 | What is in a `.rpc` template set, and which tool reads it? | `.rpc` | Not blocking |
-| Q-KB07 | What are `.mp3` and `.wavx` used for; does OMSI load them? (see ISS-102 for `.mp3`) | `.mp3`, `.wavx` | Blocking for `.mp3` |
+| Q-KB07 | What are `.mp3` and `.wavx` used for; does OMSI load them? (see OPTS-102 for `.mp3`) | `.mp3`, `.wavx` | Blocking for `.mp3` |
 | Q-KB08 | Which code reads `humans.txt` and `drivers.txt` (`parklist_p.txt` is read by `opts-world-load`), and which groups do `unsched_*` name? | map lists | Not blocking |
 | Q-KB09 | What do the fields of `.kennz` mean? | `.kennz` | Not blocking |
 | Q-KB10 | What are the four `.dat` files other than `helper/stars.dat`? | `.dat` | Not blocking |
@@ -2260,18 +2260,18 @@ These are new Q-IDs from the writing pass. They are not in the strategy's §8.2 
 One line each. Each is recorded here, not resolved by the writer.
 
 1. `.dsc`: 02 (mismatch 8) and strategy §9.2 say there is no reader; `opts-omsi-weather/src/folder.rs:22` and `opts-omsi-map/src/formats/chrono/entry/scan.rs:68` read it.
-2. Texture fallback: spec says only `.bmp` falls back to `.dds`; code tries `dds`, `bmp`, `tga`, `png`, `jpg` (`texture_load.rs:89`) and then a name search (ISS-100).
+2. Texture fallback: spec says only `.bmp` falls back to `.dds`; code tries `dds`, `bmp`, `tga`, `png`, `jpg` (`texture_load.rs:89`) and then a name search (OPTS-100).
 3. Texture fallback list omits `.jpeg`, which the spec's census lists (15 files).
 4. `.surf`: spec says BMP image beside a texture (tiles.md, misc-types); code says grey height map (`opts-road-surf/src/lib.rs:1-2`).
 5. `.sco` `[mesh]` base: `sco.md` overview says `model\`; its `[mesh]` row gives no rule; 04 row 7 records the install's `model\` sub-folder rule (91.8 %), not a code rule.
-6. Sound base: `wav.md` lists four bases; code tries the cfg folder and `Sounds\` only (04 row 3, ISS-100 class).
-7. `model.cfg` `[mesh]` base: spec says `model\`; install says config folder for 97.4 % (ISS-099).
-8. Tile count: spec 11,471 of 16,639 (Q-G04); scan 14,459 of 16,523 (ISS-105). `tiles.md` gives 14,967 `.map.terrain` files on 2026-11-29 against 14,974 in 01.
+6. Sound base: `wav.md` lists four bases; code tries the cfg folder and `Sounds\` only (04 row 3, OPTS-100 class).
+7. `model.cfg` `[mesh]` base: spec says `model\`; install says config folder for 97.4 % (OPTS-099).
+8. Tile count: spec 11,471 of 16,639 (Q-G04); scan 14,459 of 16,523 (OPTS-105). `tiles.md` gives 14,967 `.map.terrain` files on 2026-11-29 against 14,974 in 01.
 9. `.hof`: 626 (01) against 27,729 (02). No report explains the gap (Q-KB15).
-10. `.bus`: 1,497 (01 census) against 1,492 (01 content table) (ISS-107).
+10. `.bus`: 1,497 (01 census) against 1,492 (01 content table) (OPTS-107).
 11. `.osc`: 6,200 (01) against 5,821 (02, `predefined-variables.md`). Dates differ.
 12. `.wav`: 45,618 (01) against 42,375 (wav.md). Dates differ.
-13. `.rdy`: 8,198 (01) against 5,590 (misc-types, 02) (ISS-107).
+13. `.rdy`: 8,198 (01) against 5,590 (misc-types, 02) (OPTS-107).
 14. `.prt`: 16,071 (01) against 13,341 `.map.prt` (tiles.md) and 13,344 (02).
 15. `.terrain`: 14,974 (01) against 14,967 `.map.terrain` (tiles.md, 2026-11-29) and 12,273 (tiles.md, earlier count).
 16. `.hole`: spec key `.o3d.hole` (147), census key `.hole` (260).
@@ -2283,7 +2283,7 @@ One line each. Each is recorded here, not resolved by the writer.
 22. `.cti`: 3,361 (01) against 3,152 (misc-types).
 23. `.hum`: 61 (01) against 58 (humans.md, "all 58 corpus files parse").
 24. `.sli`: 16,878 (01 census), 15,825 (01 under `Splines/`), 12,382 (sli.md sample).
-25. Texture mutation citation: `textures.md` line 19 now says the records are not in the repository (ISS-098), and T204 (line 52) is marked not re-tested.
+25. Texture mutation citation: `textures.md` line 19 now says the records are not in the repository (OPTS-098), and T204 (line 52) is marked not re-tested.
 26. Mutation Q-ID in `tiles.md`: Q-M01 is tile size there, but the strategy (§8.2) gives Q-M01 as world-space handedness; `Q-M08` is used twice in `tiles.md`.
-27. Spec-status overstatement: `text/texture-cfg.md` is 🟢 but its reader uses three keywords (02 mismatch 2; ISS-103). OPTS holds the entry at 🟡.
-28. Module names: 02 still records `opts_core` names that the current pages no longer carry (ISS-103). The names below are the real ones found by grep on 2026-12-14: `opts-omsi-binary` (`o3d`, `x`), `opts-omsi-map` (`tile`, `terrain`, `water`, `global`, `lists`, `chrono`, `osn`), `opts-omsi-vehicles` (`bus`, `hof`, `model`, `paths`, `cabin`), `opts-omsi-scenery` (`sco`, `sli`, `trains::zug`), `opts-omsi-text` (`humans`, `org`, `ticketpack`, `money`, `oft`, `cti`, `constfile`, `varlist`, `envir`, `engine_config`), `opts-omsi-timetable`, `opts-omsi-sound`, `opts-omsi-weather`, `opts-wav`, `opts-road-surf`, `opts-sim` (`script`), `opts-bevy` (`texture`), `opts-repaints`, and the stub readers `opts-omsi-rdy`, `-rra`, `-itx`, `-ipr`, `-sichtbar`, `-xsli`, `-kyb`, `-off`, `-html`, `-ocu`, `-amf`, `-olf`, `-oop`, `-kennz`, `-dat`.
+27. Spec-status overstatement: `text/texture-cfg.md` is 🟢 but its reader uses three keywords (02 mismatch 2; OPTS-103). OPTS holds the entry at 🟡.
+28. Module names: 02 still records `opts_core` names that the current pages no longer carry (OPTS-103). The names below are the real ones found by grep on 2026-12-14: `opts-omsi-binary` (`o3d`, `x`), `opts-omsi-map` (`tile`, `terrain`, `water`, `global`, `lists`, `chrono`, `osn`), `opts-omsi-vehicles` (`bus`, `hof`, `model`, `paths`, `cabin`), `opts-omsi-scenery` (`sco`, `sli`, `trains::zug`), `opts-omsi-text` (`humans`, `org`, `ticketpack`, `money`, `oft`, `cti`, `constfile`, `varlist`, `envir`, `engine_config`), `opts-omsi-timetable`, `opts-omsi-sound`, `opts-omsi-weather`, `opts-wav`, `opts-road-surf`, `opts-sim` (`script`), `opts-bevy` (`texture`), `opts-repaints`, and the stub readers `opts-omsi-rdy`, `-rra`, `-itx`, `-ipr`, `-sichtbar`, `-xsli`, `-kyb`, `-off`, `-html`, `-ocu`, `-amf`, `-olf`, `-oop`, `-kennz`, `-dat`.

@@ -1,4 +1,4 @@
-//! The head-tracking settings (ISS-045, M-0166): whether the driver's view follows the head, and
+//! The head-tracking settings (OPTS-045, M-0166): whether the driver's view follows the head, and
 //! the gain. [`sync_head_track_settings`] copies them into `HeadTrackSettings` of `opts-bevy`.
 
 use bevy::prelude::*;

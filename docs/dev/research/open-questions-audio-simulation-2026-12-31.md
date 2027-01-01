@@ -1,11 +1,11 @@
-# Open questions: audio, vehicle simulation and ISS-043 (ABS, ASR, driver aids)
+# Open questions: audio, vehicle simulation and OPTS-043 (ABS, ASR, driver aids)
 
 | Field | Value |
 | :--- | :--- |
 | **Date** | 2026-12-31 |
-| **Scope** | Q-ids and uncertainty marks (❓) in [audio-system](../../src/architecture/audio-system.md), the Q-SND table of [sound_cfg](../../src/formats/text/vehicles/sound_cfg.md), and [docs/src/simulation](../../src/simulation/); ISS-043. ISS-304 and ISS-305 are left out (other work). |
-| **Method** | Read docs and code in this worktree (`grep`, `sed -n`, `git log`). No build, no test run. Web search for ISS-043 and for the novel-solutions check only; snippets, no full pages. |
-| **Earlier note** | [ISS-043 and ISS-042 (2026-12-23)](iss042-043-abs-asr-soc-2026-12-23.md) already answers the ABS and ASR code questions. This note does not repeat them; it adds open items and stale claims found since. |
+| **Scope** | Q-ids and uncertainty marks (❓) in [audio-system](../../src/architecture/audio-system.md), the Q-SND table of [sound_cfg](../../src/formats/text/vehicles/sound_cfg.md), and [docs/src/simulation](../../src/simulation/); OPTS-043. OPTS-304 and OPTS-305 are left out (other work). |
+| **Method** | Read docs and code in this worktree (`grep`, `sed -n`, `git log`). No build, no test run. Web search for OPTS-043 and for the novel-solutions check only; snippets, no full pages. |
+| **Earlier note** | [OPTS-043 and OPTS-042 (2026-12-23)](iss042-043-abs-asr-soc-2026-12-23.md) already answers the ABS and ASR code questions. This note does not repeat them; it adds open items and stale claims found since. |
 
 ## 0. Summary table
 
@@ -26,7 +26,7 @@
 | **Q-VP-01** (trailer hitch formula) | **Open.** No OMSI reference in the repo. | Joint-angle test (design in articulation-physics). |
 | **Q-OSC-G3** (`malfunction_gettime`) | **Open, not implemented.** No code names it. | Recorded run of the breakdown menu. |
 | **Q-VS-1** (cable copy order) | **Open.** The architecture page headlines "resolved" but lists the order as remaining. | VS1 rig run with the copy before and after the frames. |
-| **ISS-043** (ABS and ASR) | **Code exists and is wired. Missing: tests, sourced thresholds, script-side facts, a live check.** | §3.4. |
+| **OPTS-043** (ABS and ASR) | **Code exists and is wired. Missing: tests, sourced thresholds, script-side facts, a live check.** | §3.4. |
 
 **Verified** = read in this worktree (code lines, grep results, git history). **Second hand** = taken from docs or search snippets, not re-checked. Nothing was built or run.
 
@@ -127,7 +127,7 @@
 | lane-kinds.md:29 | Narrow road paths meaning bikes | Inferred. Open. |
 | rail-vehicles.md:68 | OMSI rail physics | Open; scripts only. |
 
-## 3. ISS-043: ABS, ASR and driver aids
+## 3. OPTS-043: ABS, ASR and driver aids
 
 ### 3.1 What is in the code (verified)
 
@@ -144,7 +144,7 @@
 - **Stale doc.** `docs/src/simulation/vehicle-functions.md:122` says ABS "never engages" with chassis-derived speeds. True only off script drive and below 0.01 m/s (2026-12-23 note §2.5).
 - **"ABS self-test" comments not reworded.** `crates/opts-bevy/src/vehicle_setup/runner.rs`, `vehicle_setup/tests/stepping.rs` and `crates/opts-game/tests/vehicle_start/census.rs` use the word for the script interlock `bremse_abs_selftest`, not anti-lock (M-0165 work item 4).
 - **Thresholds unsourced.** ABS: slip limit 0.15, release step 0.25, reapply 0.02, minimum speed 2 m/s. ASR: slip limit 0.10, cut 0.05, reapply 0.01, floor 0.3. All `TODO(owner)`.
-- **Script side unknown.** Which script drives ABS, and what it reads and writes, is not recorded (ISS-043 work item 1). Whether the stock script ABS on top of the aid (double ABS) misbehaves is untested.
+- **Script side unknown.** Which script drives ABS, and what it reads and writes, is not recorded (OPTS-043 work item 1). Whether the stock script ABS on top of the aid (double ABS) misbehaves is untested.
 
 ### 3.3 What is public (second hand, from search snippets)
 
@@ -152,7 +152,7 @@
 - Regulation: UN R13 Annex 13 holds the ABS test requirements; category 2 and 3 systems are exempt from some paragraphs (snippet of the MLIT copy, [UN_R013H.pdf](https://www.mlit.go.jp/jidosha/un/UN_R013H.pdf)). Para 5.2.1.22 for N2 and N3 is **not confirmed**: the search returned no text. R13-H covers passenger cars; N2 and N3 probably fall under R13 (an inference from the titles).
 - The 2026-12-23 note cites a Chalmers paper for a pre-set optimal slip of about 0.2, not a truck figure. Not re-read here.
 
-### 3.4 Verdict for ISS-043
+### 3.4 Verdict for OPTS-043
 
 | Question | Verdict |
 | :--- | :--- |
@@ -185,19 +185,19 @@ Owner requirement (2026-12-31). For each topic: what is new, how it works, what 
 - **Risk:** OMSI's own mixer gain may differ from the clip level; the A/B ratio needs the same clip and gain, or it measures the mixer and not the rolloff.
 - **Smallest experiment:** one clip, three distances (2, 10, 30 m) in both games; compare the ratios of the two recordings. Needs an OMSI install and the owner.
 
-### 4.3 ISS-043: derive the ABS slip threshold from the tyre model instead of a constant
+### 4.3 OPTS-043: derive the ABS slip threshold from the tyre model instead of a constant
 
 - **What is new (for OPTS):** replace `ABS_SLIP_LIMIT` (0.15, a constant `TODO(owner)`) with the slip at the peak of OPTS's own friction curve (`ROAD_FRICTION`, `brakes.rs`), so the threshold follows the surface. This is a published idea in general form; what is new here is that the threshold comes from the game's own tyre model and needs no truck number.
 - **Search:** "ABS slip threshold optimisation simulation tyre friction adaptive stopping distance". Nearest: adaptive slip-ratio control from friction estimates ([Chalmers thesis](https://odr.chalmers.se/bitstreams/d76b9888-82b4-4f17-8ac2-ee8ace89c806/download); [Shahed University, Automatika 2019](https://hrcak.srce.hr/file/348113); [arXiv 2306.14730, particle filter with Magic Formula](https://export.arxiv.org/pdf/2306.14730); [Politecnico di Torino NMPC-ABS](https://iris.polito.it/retrieve/handle/11583/2990438/726947)). **Prior work exists** for the general idea; **no prior work found** for deriving OPTS's constants from its own tyre model.
 - **Risk:** OPTS's tyre model is itself unvalidated (the 0.85 limit and `ROAD_FRICTION` are assumptions), so a threshold derived from it inherits that error.
 - **Smallest experiment:** a unit test (no OMSI needed) that sweeps the slip of the tyre model and checks that the derived threshold sits at the friction peak; then the stopping-distance comparison in the rig with the aid off and on.
 
-### 4.4 ISS-043: ASR from the speed difference of the driven axles (not searched)
+### 4.4 OPTS-043: ASR from the speed difference of the driven axles (not searched)
 
 - **What is new (unverified):** cut the drive torque from the speed difference between driven axles instead of wheel slip against road speed, which needs no road-speed estimate. Works also when the road speed is unreliable (a standing start on a low-friction surface).
 - **Search:** **not run** (corrected 2026-12-31: an earlier version named a search that was never executed). Whether prior work exists is unknown.
 - **Risk:** low-value if the stock script already drives the drive torque.
-- **Smallest experiment:** after the stock behaviour is known (ISS-043 work item 1); compare with the current slip-based cut in the rig.
+- **Smallest experiment:** after the stock behaviour is known (OPTS-043 work item 1); compare with the current slip-based cut in the rig.
 
 ### 4.5 Audio: golden level tests on the level model (no sound card)
 
@@ -206,7 +206,7 @@ Owner requirement (2026-12-31). For each topic: what is new, how it works, what 
 ## 5. Verification notes
 
 - Nothing was built or run. Line numbers are from `sed -n` / `grep` in this worktree at commit `bc1d05c2`.
-- The web was used for ISS-043 and the novel-solutions check only; the results were patents, product docs and paper snippets. Nothing was fetched in full. Patent summaries are not evidence for any OPTS number.
+- The web was used for OPTS-043 and the novel-solutions check only; the results were patents, product docs and paper snippets. Nothing was fetched in full. Patent summaries are not evidence for any OPTS number.
 - Not checked: the Q-AU02 code, `sound_logic/speed.rs`, `viewpoint.rs` directly, and the 749 census.
 
 ## Sources (web, snippets only)

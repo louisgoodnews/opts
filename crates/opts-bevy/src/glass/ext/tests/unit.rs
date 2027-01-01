@@ -33,7 +33,7 @@ fn the_shader_runs_the_override_after_the_standard_input() {
 
 #[test]
 fn the_shader_adds_the_light_map_when_the_driver_sets_it() {
-    // ISS-142: the light map is the extension's texture at 122, scaled by the uniform at 121.
+    // OPTS-142: the light map is the extension's texture at 122, scaled by the uniform at 121.
     assert!(SOURCE.contains("@binding(121) var<uniform> glass_light"));
     assert!(SOURCE.contains("@binding(122) var glass_emissive"));
     assert!(SOURCE.contains("@binding(123) var glass_emissive_sampler"));

@@ -1,4 +1,4 @@
-//! The battery switch's off press (ISS-014): pressing the toggle and releasing it switches the
+//! The battery switch's off press (OPTS-014): pressing the toggle and releasing it switches the
 //! busbar off, so the electrical outputs read zero. The stand-in is written for this test in the
 //! shape of the game's switch (no game script is copied): the toggle flips the switch, its off
 //! branch clears it, and the frame rule makes the busbar follow the switch.

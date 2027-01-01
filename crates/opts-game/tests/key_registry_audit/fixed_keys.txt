@@ -40,4 +40,4 @@ crates/opts-gui/src/patterns/master_detail_input/keys.rs | ControlLeft, ControlR
 crates/opts-world-load/src/traffic/lane_overlay.rs | F11, ShiftLeft, ShiftRight | the lane overlay, hard-wired on F11
 crates/opts-game/src/help/controls/menus.rs | * | help rows: the default keys the rows show (reads go through the registry)
 crates/opts-game/src/help/controls/viewpoint.rs | * | help rows: the default keys the rows show (reads go through the registry)
-crates/opts-game/src/action_settings/conflicts.rs | F3, KeyD, KeyN, KeyR | reserved keys of the vehicle layouts (ISS-312): a tram has no gear selector and a bus has no tram cab switch, so those keys are free there; the check reads the names, the actions do not
+crates/opts-game/src/action_settings/conflicts.rs | F3, KeyD, KeyN, KeyR | reserved keys of the vehicle layouts (OPTS-312): a tram has no gear selector and a bus has no tram cab switch, so those keys are free there; the check reads the names, the actions do not

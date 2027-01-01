@@ -42,7 +42,7 @@ DEFAULT_OMSI = "/home/louisgoodnews/nvme2n1/steamapps/common/OMSI 2"
 
 def require_linux():
     """Stops with exit code 2 unless the system is Linux: the game reads XDG_* on Linux only, so
-    elsewhere it would use the user's own settings and caches (ISS-198). Nothing is started."""
+    elsewhere it would use the user's own settings and caches (OPTS-198). Nothing is started."""
     system = platform.system()
     if system != "Linux":
         print(f"{Path(sys.argv[0]).name} needs Linux: the game ignores the XDG_* folders on {system} "
@@ -172,7 +172,7 @@ def run(a):
         sys.exit("set DECODER_CACHE to a directory containing a copy of opts/descramble")
     cfgd = tempfile.mkdtemp(dir=base)
     datad = tempfile.mkdtemp(dir=base)
-    os.environ.setdefault("OPTS_CLI_TOKEN", secrets.token_hex(16))  # the control server needs a token (ISS-002)
+    os.environ.setdefault("OPTS_CLI_TOKEN", secrets.token_hex(16))  # the control server needs a token (OPTS-002)
     env = dict(os.environ, XDG_CONFIG_HOME=cfgd, XDG_DATA_HOME=datad, XDG_CACHE_HOME=cache,
                OPTS_DEV_HOUR="12", OPTS_STREAM_TRACE=str(out / "trace.jsonl"))
     if a.entry:

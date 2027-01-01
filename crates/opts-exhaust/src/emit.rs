@@ -13,7 +13,7 @@ use crate::{
 
 /// The read-only inputs of the exhaust: the frame time, the settings, the session weather, the
 /// camera and the units behind each vehicle. A tuple of system parameters (not a derived
-/// `SystemParam`, ISS-127 stage 2: the derive needs a direct `bevy` dependency).
+/// `SystemParam`, OPTS-127 stage 2: the derive needs a direct `bevy` dependency).
 pub type ExhaustInputs<'w, 's> = (
     Res<'w, Time>,
     Res<'w, ExhaustSettings>,

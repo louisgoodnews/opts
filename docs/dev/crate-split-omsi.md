@@ -1,10 +1,10 @@
 # Crate split: opts-omsi into five parser crates
 
-> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](../planning/issues/gaps/ISS-034-total-line-budget.md)).
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([OPTS-034](../planning/issues/gaps/OPTS-034-total-line-budget.md)).
 
 Branch `agent/omsi-split`, from master `6fb458e7`. Purpose: bring `opts-omsi` (the legacy OMSI
 readers, ADR-0014 leaf adapter) well below its size and keep every crate under 6,000 code lines,
-without a behaviour change. The budgets in `docs/dev/crate-budget.txt` (ISS-034) are not raised:
+without a behaviour change. The budgets in `docs/dev/crate-budget.txt` (OPTS-034) are not raised:
 each new crate gets an entry at its own measured size, and `opts-omsi` is lowered to its new total.
 
 Reads: `docs/src/architecture/crate-graph.md` (opts-omsi is an L1 leaf adapter), ADR-0014 (the

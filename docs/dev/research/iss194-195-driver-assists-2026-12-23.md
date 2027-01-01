@@ -1,8 +1,8 @@
-# ISS-194 and ISS-195: Tempomat (speed hold) and Spurhalteassistent (lane keeping)
+# OPTS-194 and OPTS-195: Tempomat (speed hold) and Spurhalteassistent (lane keeping)
 
 | Item | Value |
 | :--- | :--- |
-| Issue(s) | [ISS-194](../../planning/issues/tasks/ISS-194-tempomat-hold-speed.md), [ISS-195](../../planning/issues/tasks/ISS-195-spurhalteassistent-lane-keeping.md) |
+| Issue(s) | [OPTS-194](../../planning/issues/tasks/OPTS-194-tempomat-hold-speed.md), [OPTS-195](../../planning/issues/tasks/OPTS-195-spurhalteassistent-lane-keeping.md) |
 | Date | 2026-12-23 |
 | Base commit | `99709fa0` |
 | Scope | Desk research: repository and public sources. No build, no game run, no OMSI installation. |
@@ -12,7 +12,7 @@ Tags: **[K]** code fact at the commit above (file and line opened). **[D]** a cl
 
 ## 1. Summary
 
-### ISS-194 (Tempomat)
+### OPTS-194 (Tempomat)
 
 | Question | Answer | Confidence | Evidence section |
 | :--- | :--- | :---: | :---: |
@@ -23,7 +23,7 @@ Tags: **[K]** code fact at the commit above (file and line opened). **[D]** a cl
 | HUD and saving (Q4) | No HUD or save code for a hold exists. Proposed: a small lamp; state not saved, off at each start. | medium | 3.4 |
 | Where a hold would act | `crates/opts-bevy/src/vehicle_sim/input.rs:85-108` writes the pedal values that both the scripted and the built-in drive read. Mouse, pad and remote writers run after it and would overwrite a hold. | high | 4 |
 
-### ISS-195 (Spurhalteassistent)
+### OPTS-195 (Spurhalteassistent)
 
 | Question | Answer | Confidence | Evidence section |
 | :--- | :--- | :---: | :---: |
@@ -37,7 +37,7 @@ Tags: **[K]** code fact at the commit above (file and line opened). **[D]** a cl
 
 ## 2. Repository facts that both issues depend on
 
-### 2.1 The `t` key (ISS-194 Q5)
+### 2.1 The `t` key (OPTS-194 Q5)
 
 - The key itself is a valid name: `KeyCode::KeyT` is in the letter table of the control protocol key registry (`crates/opts-bevy/src/control/keys/tables.rs:25`, [K]). The DirectInput scan row also lists it (`crates/opts-bevy/src/vehicle_triggers/bindings/rows.rs:11`, [K]); that table maps scan codes, it binds nothing.
 - The vehicle key action table binds it: `action!("ticket", "ticket_give", "T", false)` (`crates/opts-game/src/vehicle_keys/table.rs:118`, [K]). The default is OMSI's (`docs/src/simulation/vehicle-keys.md:59`, [D]; `docs/src/formats/text/engine-config.md:31`, [D], which ties `ticket_give` to `T` with modifier 0).
@@ -46,7 +46,7 @@ Tags: **[K]** code fact at the commit above (file and line opened). **[D]** a cl
 - OMSI triggers: only reserved keys are dropped from OMSI's `[vehicles]` bindings (`crates/opts-bevy/src/vehicle_triggers/keys.rs:53-60`, [K]). `KeyT` is not in `OPTS_RESERVED_KEYS` (`crates/opts-bevy/src/vehicle_triggers/bindings.rs:12-47`, [K]). So on a bus, pressing `T` still raises `ticket_give`.
 - Free letters in OPTS (not in the reserved list, not a default of a vehicle action, not in the action catalogue): A, C, I, J, K, O, U, V, Y. Checked against `crates/opts-bevy/src/action_keys/catalog.rs:67-127`, `crates/opts-game/src/vehicle_keys/table.rs:30-120` and `bindings.rs:9-11`. **Not checked:** OMSI's own `keyboard.cfg` bindings in an installation, which the repo does not contain. `vehicle_keys.rs:8-9` says the other `keyboard.cfg` vehicle bindings "stay as the installation has them", so a key free in OPTS may still be bound by OMSI.
 
-### 2.2 The width field of a path (ISS-195 Q1a)
+### 2.2 The width field of a path (OPTS-195 Q1a)
 
 The issue says no width was found. That is wrong: the field exists.
 
@@ -65,13 +65,13 @@ The issue says no width was found. That is wrong: the field exists.
 - Nothing in `crates/opts-traffic-lanes` reads `width` after the copy (grep of `.width` in that crate finds only `build.rs:31`, and the struct's own default at `segment.rs:45` is a test helper). The traffic code reads the width only for obstacle footprints of other objects, not for lanes (`crates/opts-traffic/src/obstacles.rs:22,67`, [K]).
 - The docs and the code disagree on the meaning: the `.sli` doc says "lane width", the code comment says "evading lane width". Whether the value is the full width of a drive lane is **not verified** here. Evidence for full width: the docs' counts (`docs/src/simulation/lane-kinds.md:27`, [D]) show `1.0` for a bus-only guideway (`ÖPNV_BOT.sli`) and `3.0` and `3.5` as common values, which fit full widths. These counts are from the repo's corpus census, not re-run here.
 
-### 2.3 The lane centre (ISS-195 Q1)
+### 2.3 The lane centre (OPTS-195 Q1)
 
 - A spline's lanes are the spline centre line offset sideways by `offset_x`, mirrored for mirrored splines: `let geometry = centre.offset(mirror * f64::from(p.offset_x));` (`crates/opts-traffic/src/source/segments.rs:40`, [K]).
 - The lane's direction is given by the path's direction value (`segments.rs:46-50`, [K]).
 - A `[path]` of direction `2` becomes two directed lanes on the same centre line; opposing lanes are told apart only by offset (`docs/src/architecture/ai-traffic.md:91`, [D]).
 
-## 3. ISS-194: Tempomat, proposals for the owner's questions
+## 3. OPTS-194: Tempomat, proposals for the owner's questions
 
 Public sources found: patent snippets (EP1013521, EP0656276, EP1879778, EP0656290), a Kamaz truck manual page (manualslib), a Voith retarder product page, an auto magazine article and a forum thread. All were read as search snippets only; the fetches of Voith, ZF and the magazine failed (host did not resolve). No fetched text covers city buses.
 
@@ -103,7 +103,7 @@ Public sources found: patent snippets (EP1013521, EP0656276, EP1879778, EP065629
 - The corpus identifier list names OMSI cruise triggers: `cruise_plus`, `cruise_minus`, `cruise_toggle` (`docs/src/formats/text/vehicles/event-identifiers.txt:3234-3239`, [D]), `cp_cruise_plus/minus` (`:1470-1475`), `c2_cp_bt_lenkrad_tempomat` (`:939`) and `tempomat_set_up`, `tempomat_set_down`, `tempomat_memo`, `tempomat_sw` (`:7645-7655`). The list is a name census of 2026-11-24 (`docs/src/formats/text/vehicles/events.md:196`, [D]).
 - **Not known:** which vehicles bind these names, and to which key. The repo has no `keyboard.cfg` binding for them. This is the best lead for the owner's "`t` as OMSI's hold" question, and it needs the install (an open check).
 
-## 4. ISS-194: where a hold would act
+## 4. OPTS-194: where a hold would act
 
 Two drive paths read the player's pedal values. I read "scripted drive" as a vehicle whose `.osc` scripts write `M_Wheel`, and "kinematic drive" as the built-in drivetrain with no scripted torque. The AI kinematic model (`crates/opts-kinematic/src/lib.rs:1`, [K]; `crates/opts-scripted-drive/src/lib.rs:11`, [K]) drives AI vehicles, not the player, and is not part of this path.
 
@@ -118,7 +118,7 @@ Two drive paths read the player's pedal values. I read "scripted drive" as a veh
 
 **Proposed hook:** a small hold controller (a function of set speed, actual forward speed and the cancel state) that writes `set_throttle` and `set_service_brake`, placed after step 2 so it wins, or with an explicit override rule. It would live in `crates/opts-bevy/src/vehicle_sim/` (new module), so that `input.rs` stays under 150 code lines. Read the speed from `VehicleController::forward_speed_km_h` (`crates/opts-bevy/src/vehicle_sim/controller.rs:130`, [K]).
 
-## 5. ISS-195: public standards and regulations
+## 5. OPTS-195: public standards and regulations
 
 ### 5.1 Lane widths (Q1a)
 
@@ -149,14 +149,14 @@ Two drive paths read the player's pedal values. I read "scripted drive" as a veh
 - ❓ General knowledge, not checked: R79 Category B1 lane centring is limited to a speed band; the exact band is in the regulation.
 - **Proposed:** activation not below 60 km/h for coaches (the R130 threshold quoted above, used as a reading, not as a rule), and no speed limit for city buses, which are slower. Reason: a city bus rarely drives 60 km/h, so the owner's use case needs the owner's choice. Override: steering input above a threshold hands control back and disables the assist until re-enabled by the driver; brake cancels.
 
-## 6. ISS-195: how AI and the player match lanes today
+## 6. OPTS-195: how AI and the player match lanes today
 
 ### 6.1 AI traffic: no lateral measure
 
 - An agent is spawned at `lateral: 0.0` (`crates/opts-traffic/src/agent/world/spawn.rs:44`, [K]). The field `lateral` is "non-zero while a lane change is still being driven" (`crates/opts-traffic/src/agent.rs:92-94`, [K]).
 - A lane change sets it to the start offset and glides it to zero with a smoothstep (`agent.rs:201-221`, [K]). The pose adds it to the axle (`crates/opts-traffic/src/agent/axles.rs:27`, [K]).
 - So AI driving is centre-line by construction. There is no error signal to steer against. A steering assist for the player would need its own cross-track measurement.
-- The docs say AI uses lanes for "Reset on road" (`docs/dev/issues/ISS-195-spurhalteassistent-lane-keeping.md:16`). That is wrong: Reset on road is a player feature that uses `session_vehicles/road_reset.rs` and the nearest road lane within 60 m (`docs/src/architecture/session-vehicles.md:62`, [D]; `docs/src/reference/control-protocol.md:503`, [D]).
+- The docs say AI uses lanes for "Reset on road" (`docs/dev/issues/OPTS-195-spurhalteassistent-lane-keeping.md:16`). That is wrong: Reset on road is a player feature that uses `session_vehicles/road_reset.rs` and the nearest road lane within 60 m (`docs/src/architecture/session-vehicles.md:62`, [D]; `docs/src/reference/control-protocol.md:503`, [D]).
 
 ### 6.2 Player-side matching and junctions
 
@@ -168,7 +168,7 @@ Two drive paths read the player's pedal values. I read "scripted drive" as a veh
 
 ## 7. Draft acceptance criteria (proposed, not owner-confirmed)
 
-### ISS-194
+### OPTS-194
 
 1. On a level road, `t` at a speed inside the range holds it within 0.5 km/h after 10 s of simulated time (existing draft; the 0.5 km/h figure is the owner's, not sourced).
 2. The service brake, a second `t`, and gear to neutral each cancel. Throttle overrides and the hold resumes at the set speed on release.
@@ -177,7 +177,7 @@ Two drive paths read the player's pedal values. I read "scripted drive" as a veh
 5. `t` is refused while `ticket_give` holds it (`conflict()` already does this), unless the owner moves the ticket action first.
 6. Structure audit passes (`scripts/structure_audit.py`).
 
-### ISS-195
+### OPTS-195
 
 1. The lane for the assist is the lane matched by `LaneMatcher`, with a signed cross-track error from the lane centre computed per tick (new code; the existing distance is unsigned).
 2. The assist is off by default and at each start; it is active only above the owner's activation speed.
@@ -205,11 +205,11 @@ Two drive paths read the player's pedal values. I read "scripted drive" as a veh
 
 ## Follow-ups for other files
 
-- `docs/dev/issues/ISS-194-tempomat-hold-speed.md`, question 5: the answer is "not free". `T` is the default of `ticket` (`crates/opts-game/src/vehicle_keys/table.rs:118`).
-- `docs/dev/issues/ISS-195-spurhalteassistent-lane-keeping.md`, question 1a: the width exists on `[path]` (`docs/src/formats/text/sli.md:195`, `sco.md:439`). The "not established" statement is wrong.
-- `docs/dev/issues/ISS-195-spurhalteassistent-lane-keeping.md`, question 1: "Reset on road" is a player feature, not an AI one (see 6.1).
+- `docs/dev/issues/OPTS-194-tempomat-hold-speed.md`, question 5: the answer is "not free". `T` is the default of `ticket` (`crates/opts-game/src/vehicle_keys/table.rs:118`).
+- `docs/dev/issues/OPTS-195-spurhalteassistent-lane-keeping.md`, question 1a: the width exists on `[path]` (`docs/src/formats/text/sli.md:195`, `sco.md:439`). The "not established" statement is wrong.
+- `docs/dev/issues/OPTS-195-spurhalteassistent-lane-keeping.md`, question 1: "Reset on road" is a player feature, not an AI one (see 6.1).
 - `docs/src/formats/text/sli.md:195` says "Lane width"; `crates/opts-omsi-scenery/src/formats/scenery/sli.rs:68` says "Evading lane width". The two should agree on meaning.
-- `docs/dev/BOARD.md:197` lists ISS-194 as "not Ready". No change proposed here.
+- `docs/dev/BOARD.md:197` lists OPTS-194 as "not Ready". No change proposed here.
 
 ## Sources
 

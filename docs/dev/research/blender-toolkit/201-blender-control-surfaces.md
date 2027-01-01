@@ -1,6 +1,6 @@
 # R-201: Blender control surfaces for an agent
 
-Story: [ISS-201](../../../planning/issues/tasks/ISS-201-how-an-agent-drives-blender.md) · Milestone: [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Read on 2026-12-25 (UTC).
+Story: [OPTS-201](../../../planning/issues/tasks/OPTS-201-how-an-agent-drives-blender.md) · Milestone: [M-0201](../../../src/roadmap/phase-21/M-0201.md) · Read on 2026-12-25 (UTC).
 
 ## Summary
 

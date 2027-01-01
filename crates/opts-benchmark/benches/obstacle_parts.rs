@@ -1,4 +1,4 @@
-//! The obstacle pass split into its parts (ISS-238): sample build, coarse lane scan and footprint
+//! The obstacle pass split into its parts (OPTS-238): sample build, coarse lane scan and footprint
 //! work, at 200 obstacles and 1k, 5k and 10k agents.
 //!
 //! The three parts are replicas of the private functions in `opts_traffic::obstacles` and

@@ -21,7 +21,7 @@ Tags follow [strategy section 3.1](../strategy.md). The tags used in this file:
 | **[C]** | A grep or count over the repository, with the command and the date given in the entry. |
 | **[H]** | A file read in full or in part. The file name and line are given. For Bevy 0.20 this means the upstream source in the local cargo registry (`bevy_*-0.20.1`), which is not an OPTS file. |
 | **[K]** | A fact about what OPTS code or manifests do, with `crate/path:line`. |
-| **[M]** | A Mutation Kit result with its test ID. ISS-098 is open, so each `[M]` here is a claim the spec makes, not a verified result (see [Mutation Kit](#mutation-kit)). |
+| **[M]** | A Mutation Kit result with its test ID. OPTS-098 is open, so each `[M]` here is a claim the spec makes, not a verified result (see [Mutation Kit](#mutation-kit)). |
 | **❓** | Unverified, with a Q-ID that would settle it. Where no Q-ID exists, the entry says so. |
 
 Status markers are those of [strategy section 5.2](../strategy.md): 🟢 Specified, 🟡 Draft, 🔴 Not specified, ⚪ Not used in code. Bevy and Rust entries are 🟡 because their definition comes from upstream source, not from a spec page of this project.
@@ -74,7 +74,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | [Evidence tag](#evidence-tag) | Process | Project process | 🟡 |
 | [Field report item (R-NN)](#field-report-item-r-nn) | Process | Project process | 🟢 |
 | [Hook](#hook) | Process | Project process | 🟢 |
-| [ISS-NNN](#iss-nnn) | Process | Project process | 🟢 |
+| [OPTS-NNN](#iss-nnn) | Process | Project process | 🟢 |
 | [Milestone (M-NNNN)](#milestone-m-nnnn) | Process | Project process | 🟢 |
 | [Mutation Kit](#mutation-kit) | Process | Project process | 🟡 |
 | [Phase](#phase) | Process | Project process | 🟢 |
@@ -418,7 +418,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Facade crate](#facade-crate) |
 
-- **Spec disagreement.** Format pages still name `opts-core` as the parser crate (strategy section 6.1, ISS-103). The code in this entry is what the hub follows (strategy section 3.3).
+- **Spec disagreement.** Format pages still name `opts-core` as the parser crate (strategy section 6.1, OPTS-103). The code in this entry is what the hub follows (strategy section 3.3).
 
 ### opts-debugger
 
@@ -427,18 +427,18 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Kind** | OPTS concept (development toolkit) |
 | **Domain** | Engine and project |
 | **Definition** | A development toolkit crate for inspecting a run; no game crate depends on it. |
-| **Spec** | [ISS-096](../../planning/issues/epics/ISS-096-epic-opts-debugger-toolkit.md) (open) |
+| **Spec** | [OPTS-096](../../planning/issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) (open) |
 | **Report** | `docs/dev/research/opts-debugger-2026-11-26.md` (exists, checked by ls, 2026-12-31) |
 | **Code home** | `crates/opts-debugger/` (modules `frames`, `escapes`, `timing`, `bundle`, `trace`, `client`; checked by ls, 2026-12-31) |
 | **Evidence** | [K] `crates/opts-debugger/src/lib.rs` (module list); [K] root `Cargo.toml:155` (workspace member); [C] `grep -ln opts-debugger crates/*/Cargo.toml` finds only the crate's own manifest, 2026-12-31 |
 | **Status** | 🟡 Draft |
-| **Open** | ISS-096 stage 2 (owner's decision on scope and placement) |
+| **Open** | OPTS-096 stage 2 (owner's decision on scope and placement) |
 | **Aliases** | - |
-| **Not to be confused with** | `opts-cli`, the existing control-protocol client. ISS-096 decision 3 says the debugger has its own client and does not reuse `opts-cli`. |
+| **Not to be confused with** | `opts-cli`, the existing control-protocol client. OPTS-096 decision 3 says the debugger has its own client and does not reuse `opts-cli`. |
 | **Verified** | 2026-12-31, spec and code, glossary editor |
-| **Related** | [ISS-NNN](#iss-nnn) |
+| **Related** | [OPTS-NNN](#iss-nnn) |
 
-- **Doc disagreement.** ISS-096 says "research first; no code" at its stage 1. The crate exists with six modules [K] (`frames` and `escapes` are implemented; the other four are skeletons, as its module doc says), and `crate-graph.md` line 614 calls it a skeleton, with no tool yet. The entry records both and does not settle which stage the crate is in.
+- **Doc disagreement.** OPTS-096 says "research first; no code" at its stage 1. The crate exists with six modules [K] (`frames` and `escapes` are implemented; the other four are skeletons, as its module doc says), and `crate-graph.md` line 614 calls it a skeleton, with no tool yet. The entry records both and does not settle which stage the crate is in.
 
 ### opts-game
 
@@ -624,7 +624,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Layer](#layer), [opts-bevy](#opts-bevy) |
 
-- **Doc disagreement.** Invariant 4 names `opts-bevy`, `opts-gui` and `opts-game`. Its amendments add `opts-game-state` (ISS-064 stage 2) and `opts-bevy-core` (ISS-127). The grep also finds `opts-ambient-occlusion` and `opts-anti-alias`, which no amendment names. The entry does not settle whether the rule or the manifests are wrong.
+- **Doc disagreement.** Invariant 4 names `opts-bevy`, `opts-gui` and `opts-game`. Its amendments add `opts-game-state` (OPTS-064 stage 2) and `opts-bevy-core` (OPTS-127). The grep also finds `opts-ambient-occlusion` and `opts-anti-alias`, which no amendment names. The entry does not settle whether the rule or the manifests are wrong.
 
 ### Facade crate
 
@@ -767,14 +767,14 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Kind** | Project process |
 | **Domain** | Engine and project |
 | **Definition** | A per-crate ceiling on code lines, checked by the structure gate. The owner dropped it on 2026-11-27. |
-| **Spec** | [ISS-034](../../planning/issues/gaps/ISS-034-total-line-budget.md) (status row) |
+| **Spec** | [OPTS-034](../../planning/issues/gaps/OPTS-034-total-line-budget.md) (status row) |
 | **Report** | - |
-| **Code home** | - (the file named in ISS-034 was removed; checked by ls, 2026-12-31) |
-| **Evidence** | [H] ISS-034 status: "superseded: the owner dropped the per-crate total budget on 2026-11-27 (`6780c232`)"; [C] `ls docs/dev/crate-budget.txt` finds no file, 2026-12-31 |
+| **Code home** | - (the file named in OPTS-034 was removed; checked by ls, 2026-12-31) |
+| **Evidence** | [H] OPTS-034 status: "superseded: the owner dropped the per-crate total budget on 2026-11-27 (`6780c232`)"; [C] `ls docs/dev/crate-budget.txt` finds no file, 2026-12-31 |
 | **Status** | ⚪ Not used in code (removed) |
 | **Open** | - |
 | **Aliases** | Total-line budget |
-| **Not to be confused with** | [Structure gate](#structure-gate). The per-file and per-function ratchets stay (ISS-034). Budget figures in BOARD.md entries from 2026-11-22 to 2026-11-25 are history. |
+| **Not to be confused with** | [Structure gate](#structure-gate). The per-file and per-function ratchets stay (OPTS-034). Budget figures in BOARD.md entries from 2026-11-22 to 2026-11-25 are history. |
 | **Verified** | 2026-12-31, spec and code, glossary editor |
 | **Related** | [Structure gate](#structure-gate) |
 
@@ -826,9 +826,9 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Spec** | [strategy section 3.1](../strategy.md) (the hub's nine tags) |
 | **Report** | [03 §Terms this report introduces](../reports/03-terminology-audit.md) |
 | **Code home** | - |
-| **Evidence** | [H] `docs/src/formats/overview.md`, the tag legend (K, M and R are now in it, per ISS-098) |
+| **Evidence** | [H] `docs/src/formats/overview.md`, the tag legend (K, M and R are now in it, per OPTS-098) |
 | **Status** | 🟡 Draft |
-| **Open** | ISS-098 (partly resolved 2026-11-29: the legend and headers were reconciled; the mutation records are not in the repository, owner decision) |
+| **Open** | OPTS-098 (partly resolved 2026-11-29: the legend and headers were reconciled; the mutation records are not in the repository, owner decision) |
 | **Aliases** | Tag |
 | **Not to be confused with** | - |
 | **Verified** | 2026-12-31, spec, glossary editor |
@@ -872,17 +872,17 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 
 - `git commit --no-verify` skips the hook (a Git option, not a project rule).
 
-### ISS-NNN
+### OPTS-NNN
 
 | Field | Value |
 | :--- | :--- |
 | **Kind** | Project process |
 | **Domain** | Engine and project |
-| **Definition** | An issue file `ISS-NNN-<slug>.md` in `docs/planning/issues/` that records one bug, gap or epic. |
-| **Spec** | [ISS-034](../../planning/issues/gaps/ISS-034-total-line-budget.md) (example) |
+| **Definition** | An issue file `OPTS-NNN-<slug>.md` in `docs/planning/issues/` that records one bug, gap or epic. |
+| **Spec** | [OPTS-034](../../planning/issues/gaps/OPTS-034-total-line-budget.md) (example) |
 | **Report** | - |
 | **Code home** | `docs/planning/issues/` (checked by ls, 2026-12-31) |
-| **Evidence** | [H] file names and the header table (Issue, Severity, Milestone, Status) of ISS-034, ISS-096, ISS-097, ISS-098, ISS-106 |
+| **Evidence** | [H] file names and the header table (Issue, Severity, Milestone, Status) of OPTS-034, OPTS-096, OPTS-097, OPTS-098, OPTS-106 |
 | **Status** | 🟢 Specified |
 | **Open** | - |
 | **Aliases** | ISS |
@@ -924,13 +924,13 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Code home** | - (`opts-mutation-kit` is named in `coordinates.md:107` and is not a workspace crate, checked by ls and Cargo.toml, 2026-12-14) |
 | **Evidence** | [M] T01 and T02, as cited by `coordinates.md` lines 24 and 118; [M] T-results for Mutation Kit 2 as cited by `formats/map/tiles.md` line 269 |
 | **Status** | 🟡 Draft |
-| **Open** | Strategy section 8.2, "Mutation Kit location": the records cannot be located from the repository. Every `[M]` tag is blocked until then (ISS-098). |
+| **Open** | Strategy section 8.2, "Mutation Kit location": the records cannot be located from the repository. Every `[M]` tag is blocked until then (OPTS-098). |
 | **Aliases** | Mutation Kit 2 (the second kit) |
 | **Not to be confused with** | The mutation-test task prompts under `docs/dev/tasks/`. The word "mutations" also names a module in `crates/opts-game/src/control_configs/` (`mutations.rs`), which this pass did not read; the two are not assumed to be related. |
 | **Verified** | 2026-12-14, spec, glossary editor |
 | **Related** | [Evidence tag](#evidence-tag), [Coordinate frame](#coordinate-frame) |
 
-- **Claims this entry does not make.** It does not say the mutation tests have been verified. ISS-098 records that spec headers said "no mutation tests have been run" in four places, and that other pages cite Mutation Kit 2 results. Its 2026-11-29 status says the headers were reconciled; the mutation records are still outside the repository. The version of OMSI used for the tests is not stated here (ISS-106).
+- **Claims this entry does not make.** It does not say the mutation tests have been verified. OPTS-098 records that spec headers said "no mutation tests have been run" in four places, and that other pages cite Mutation Kit 2 results. Its 2026-11-29 status says the headers were reconciled; the mutation records are still outside the repository. The version of OMSI used for the tests is not stated here (OPTS-106).
 
 ### Phase
 
@@ -1004,7 +1004,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Aliases** | - |
 | **Not to be confused with** | The ISS status words and the ADR status line, which stay in their own files |
 | **Verified** | 2026-12-31, spec, glossary editor |
-| **Related** | [ISS-NNN](#iss-nnn), [ADR](#adr) |
+| **Related** | [OPTS-NNN](#iss-nnn), [ADR](#adr) |
 
 ### Structure gate
 
@@ -1013,7 +1013,7 @@ Where a homonym exists, the entry carries a "Not to be confused with" line. The 
 | **Kind** | Project process |
 | **Domain** | Engine and project |
 | **Definition** | The check that enforces the file and function size ratchets; run by the hook. |
-| **Spec** | [ISS-034](../../planning/issues/gaps/ISS-034-total-line-budget.md) (the ratchets that stay) |
+| **Spec** | [OPTS-034](../../planning/issues/gaps/OPTS-034-total-line-budget.md) (the ratchets that stay) |
 | **Report** | - |
 | **Code home** | `scripts/structure_audit.py` (`check` command), `scripts/test_structure_audit.py` (checked by ls, 2026-12-14) |
 | **Evidence** | [K] `scripts/pre-commit` lines 92 to 95 |
@@ -1059,8 +1059,8 @@ The spec for these frames is [coordinates.md](../../src/architecture/coordinates
 | **Report** | [03 §2](../reports/03-terminology-audit.md) (Z-up and Left-handed rows) |
 | **Code home** | `crates/opts-bevy/src/mesh/by_material/builder.rs` (normal Z negated, line 76) and `crates/opts-bevy/src/mesh/o3d_record.rs` (winding reversed, line 45) (checked by read, 2026-12-14) |
 | **Evidence** | [M] T01 (axes), as cited by `coordinates.md` lines 24 and 28 to 30; [K] `crates/opts-bevy/src/mesh.rs:3-4` (doc), `mesh/by_material/builder.rs:76` and `mesh/o3d_record.rs:45` (the conversion the spec describes); [H] `crates/opts-omsi-binary/src/formats/o3d/vertex.rs:20` (doc) |
-| **Status** | 🟡 Draft (ISS-098 open for the mutation records) |
-| **Open** | ISS-098 (the T01 and T02 records are not located from the repository; not a Q-ID). World-space handedness is a different frame, see Q-M01. |
+| **Status** | 🟡 Draft (OPTS-098 open for the mutation records) |
+| **Open** | OPTS-098 (the T01 and T02 records are not located from the repository; not a Q-ID). World-space handedness is a different frame, see Q-M01. |
 | **Aliases** | Mesh frame |
 | **Not to be confused with** | [Entity space](#entity-space) (Z-up), [World and tile space](#world-and-tile-space) (open) |
 | **Verified** | 2026-12-14, spec and code, glossary editor |

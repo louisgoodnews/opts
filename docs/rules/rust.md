@@ -44,4 +44,4 @@ check a change against.
 - `Cargo.lock` is committed and matches the manifests. *(script)*
 
 The three standard crates of the template exist as `opts-cli`, `opts-logging` and `opts-debugging`
-([ISS-152](../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md)).
+([OPTS-152](../planning/issues/epics/OPTS-152-epic-align-opts-to-template-project.md)).

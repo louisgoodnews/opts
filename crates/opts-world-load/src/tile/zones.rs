@@ -2,7 +2,7 @@
 //! streams in gets its zone entities and a tile that streams out, is reloaded or leaves with the
 //! world loses them.
 //!
-//! The feed (ISS-012): the tile's parsed spline instances (`WorldLoadJob::tile_splines`) and the
+//! The feed (OPTS-012): the tile's parsed spline instances (`WorldLoadJob::tile_splines`) and the
 //! parsed `.sli` profile of each one (`WorldLoadJob::sli`) become the [`SplineCandidate`]s of the
 //! covered-section rule. Positions are in the Bevy ground plane the sampler reads (x east, z = -north).
 

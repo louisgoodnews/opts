@@ -1,11 +1,11 @@
-# 0010: ISS-128 uses the default answers to owner questions Q4 to Q7
+# 0010: OPTS-128 uses the default answers to owner questions Q4 to Q7
 
 | Field | Value |
 | :--- | :--- |
 | **Status** | decided (coordinator default); owner confirmation pending |
 | **Date** | 2026-11-30 |
 | **Decided by** | coordinator, default answers from the research note |
-| **Scope** | ISS-128 stages 2 and 3 |
+| **Scope** | OPTS-128 stages 2 and 3 |
 
 ## Context
 The owner set scheduled buses only, dots with an arrow, and hover content. The research note left Q4 (heading only), Q5 (fixed-pixel dot), Q6 (existing route colour) and Q7 (how many buses on the full map) to the owner.

@@ -5,5 +5,5 @@ R02 M-0022: the umbrella entry "Vehicle Physics & Control" stays open while its 
 R02 M-0023: same umbrella entry as M-0022; it is ticked when the articulated-bus sub-task is done.
 R02 M-0028: the umbrella entry "Performance & Optimization" is shared with M-0029 (tile LOD and culling, open); its M-0028 sub-entry (the Criterion suite) is ticked, M-0028 itself is complete.
 F01 field-report-2026-10-13.md:R-19: a process item (agents keep their own worktrees) done by working practice, not by a milestone.
-# H01 (ISS-025): checked board lines written before the hash rule that cite no commit git can resolve
+# H01 (OPTS-025): checked board lines written before the hash rule that cite no commit git can resolve
 # (checked 2026-11-22). The date and branch are in the line; add its commit when it is found, then drop the entry.

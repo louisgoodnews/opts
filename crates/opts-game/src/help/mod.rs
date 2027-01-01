@@ -46,7 +46,7 @@ pub enum HelpTab {
     Report,
     /// Version and licences.
     About,
-    /// The project's credits and the third-party components (ISS-082).
+    /// The project's credits and the third-party components (OPTS-082).
     Credits,
 }
 

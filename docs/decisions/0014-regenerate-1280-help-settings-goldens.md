@@ -8,7 +8,7 @@
 | **Scope** | `crates/opts-game/tests/golden/` (help and settings-interface at 1280x720, dark and light) |
 
 ## Context
-`scenes::screens_match_their_goldens_at_1280x720` fails on four references: help-1280x720-dark and -light (64,900 pixels differ), settings-interface-1280x720-dark and -light (2,600 pixels). The help changes are intended: the Credits tab (ISS-082), the chip-width fix (M-0174, M-0164), the F10 label. The settings change is the two passenger rows added by M-0124 (0be322cb), which the interface reference was not regenerated for. The other 1280x720 scenes pass.
+`scenes::screens_match_their_goldens_at_1280x720` fails on four references: help-1280x720-dark and -light (64,900 pixels differ), settings-interface-1280x720-dark and -light (2,600 pixels). The help changes are intended: the Credits tab (OPTS-082), the chip-width fix (M-0174, M-0164), the F10 label. The settings change is the two passenger rows added by M-0124 (0be322cb), which the interface reference was not regenerated for. The other 1280x720 scenes pass.
 
 ## Options
 1. Regenerate the four references after reviewing the diff images. Chosen.

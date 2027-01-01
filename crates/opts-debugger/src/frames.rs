@@ -1,4 +1,4 @@
-//! Frame-time reader (ISS-096 stage 4, the `frames` tool).
+//! Frame-time reader (OPTS-096 stage 4, the `frames` tool).
 //!
 //! Reads a frame-time file of a run and prints its summary: the frame count, mean, median, p95,
 //! p99, the 1 % low, the frames over 45 ms and 100 ms, the worst frames, and one row per window of

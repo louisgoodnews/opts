@@ -47,7 +47,7 @@ script object "calc" {
 #[test]
 fn an_int_written_over_a_float_is_a_fault_and_keeps_the_state() {
     let script = parse("test.script", INT_INTO_FLOAT).unwrap_or_else(|found| panic!("{found:?}"));
-    // Strict checker rejects it at check time (decision 0076, ISS-221).
+    // Strict checker rejects it at check time (decision 0076, OPTS-221).
     assert!(check("test.script", &script).is_err());
     // Compiling directly still exercises the VM runtime guard.
     let program = compile("test.script", &script).unwrap_or_else(|found| panic!("{found:?}"));

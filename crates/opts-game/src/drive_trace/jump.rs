@@ -1,7 +1,7 @@
 //! The jump watch: finds frames where the player vehicle moves further than a plausible step.
 //!
 //! A bus at 90 km/h covers about 0.4 m in a 60 Hz frame, so a step of a few metres in one frame
-//! is a jump (ISS-040 saw about 70 m in 0.3 s). The watch keeps the last position and reports the
+//! is a jump (OPTS-040 saw about 70 m in 0.3 s). The watch keeps the last position and reports the
 //! step when it is over the threshold.
 
 /// Remembers the last absolute position and reports the steps longer than `threshold_m`.

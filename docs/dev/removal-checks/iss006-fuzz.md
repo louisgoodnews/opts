@@ -1,4 +1,4 @@
-# ISS-006 fuzz-style tests: removal check
+# OPTS-006 fuzz-style tests: removal check
 
 Date: 2026-11-24. Branch `agent/iss006-fuzz` (base `master` at `3a482e9d`). Test:
 `crates/opts-omsi/tests/fuzz_parsers.rs` (helpers in `crates/opts-omsi/tests/fuzz_parsers/`: allocator, mutations, samples, reader table). Re-run on that final layout. Readers: `.x` (`parse_x`), `.bus`
@@ -6,7 +6,7 @@ Date: 2026-11-24. Branch `agent/iss006-fuzz` (base `master` at `3a482e9d`). Test
 
 ## What is removed
 
-The ISS-005 bound in `TokenReader::parse_count` (`crates/opts-omsi/src/formats/x/parse/reader.rs`):
+The OPTS-005 bound in `TokenReader::parse_count` (`crates/opts-omsi/src/formats/x/parse/reader.rs`):
 the `if count > left` check was changed to `if false && count > left`. That is the only edit
 in the check. Every list count in `parse/mesh.rs` and `parse/material.rs` goes through this call.
 
@@ -37,7 +37,7 @@ from the file's declared value is not.
   (`hof` counts drive loops that stop at the end of the lines), so their tests pass with or
   without the bound; they guard against panics and allocation blow-up only.
 - The removal shows that the bound is observable through the allocation counter. It does not
-  show that the other ISS-005 count tests (`count_tests` in `src/formats/x/count_tests.rs`) fail
+  show that the other OPTS-005 count tests (`count_tests` in `src/formats/x/count_tests.rs`) fail
   without the bound: those are unit tests, not run here.
 
 # Extension: map tile, map terrain and o3d readers (branch `agent/iss006-port`)
@@ -54,7 +54,7 @@ Before the first extension run, the `o3d` window test failed on the master code:
 `parse_material_chunk` called `Vec::with_capacity(material_count)` from the file's `u16` count
 before reading any record. Input: a 245-byte `.o3d` (version 3, one material) with its material
 count replaced by `0xFFFF`. Requested allocation: 4,718,520 bytes, against a bound of 19,776 bytes
-(`64 × len + 4096`). Not a panic, and capped by the `u16` count, but it is the ISS-005 rule the
+(`64 × len + 4096`). Not a panic, and capped by the `u16` count, but it is the OPTS-005 rule the
 test enforces. Fix (capacity only, no change to parsed results): capacity capped by the bytes
 that remain, `material_count.min(remaining / MATERIAL_FIXED_BYTES)`.
 

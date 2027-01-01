@@ -7,7 +7,7 @@ use super::*;
 /// `[LOD] 0` holding a bare file name without `[mesh]`.
 const PARKED: &str = "[LOD]\r\n0.025\r\n\r\n[mesh]\r\nbody.o3d\r\n\r\n[mesh]\r\nwheels.o3d\r\n\r\n[LOD]\r\n0\r\n\r\n..\\..\\other\\model\\far.o3d\r\n";
 
-/// ISS-060: the Falkensee Bahnhof level-crossing arms (`bue_schranke1_Main.sco`, object IDs
+/// OPTS-060: the Falkensee Bahnhof level-crossing arms (`bue_schranke1_Main.sco`, object IDs
 /// 128680 and 128681, `[object]` headings 107 and 287) are drawn turned by 90 degrees, so that
 /// their arms run along the track axis of the crossing (heading 17) and cross the road.
 #[test]

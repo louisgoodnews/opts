@@ -461,7 +461,7 @@ struct Timer {
 }
 ```
 
-A compiler passes when it reports exactly the named errors in exactly these lines, and none elsewhere. Tests that must run use `test` blocks (part 3). Both compilers use the same files ([ISS-253](../../planning/issues/tasks/ISS-253-research-one-definition-of-the-language.md)).
+A compiler passes when it reports exactly the named errors in exactly these lines, and none elsewhere. Tests that must run use `test` blocks (part 3). Both compilers use the same files ([OPTS-253](../../planning/issues/tasks/OPTS-253-research-one-definition-of-the-language.md)).
 
 ## 1.15 Open
 

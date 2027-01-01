@@ -24,7 +24,7 @@ pub fn step_sub_camera(state: &mut CameraState, bus: &BusVehicle, steps: i32) {
 }
 
 /// Wheel handling for the vehicle views: zooms the cockpit field of view (it never changes the
-/// driver view, ISS-307), cycles the passenger views (wrapping) and zooms the external view.
+/// driver view, OPTS-307), cycles the passenger views (wrapping) and zooms the external view.
 pub fn handle_vehicle_view_wheel(
     mut wheel: MessageReader<MouseWheel>,
     keys: Res<ButtonInput<KeyCode>>,

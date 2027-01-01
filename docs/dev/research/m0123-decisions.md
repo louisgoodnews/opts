@@ -12,7 +12,7 @@
 | # | Decision | Recommended option |
 | :--- | :--- | :--- |
 | 1 | Authority for `tank_percent` | B: the script owns the level in the four stock families and the families that write it; the host mirrors it. The feed scale changes from 0 to 100 to the stock 0 to 1 fraction. |
-| 2 | ISS-042, the electric variable | Record both variable families on the card and the fuel page; move the electric state of charge to a follow-up item. |
+| 2 | OPTS-042, the electric variable | Record both variable families on the card and the fuel page; move the electric state of charge to a follow-up item. |
 | 3 | Full-tank default for saves without `fuel` | C: take the level from the script's saved tank content when the vehicle has one; otherwise a full tank. |
 | 4 | `[petrolstation]` | A for M-0123: F12 when stopped stays the only refuel. Stations go to a follow-up milestone. |
 
@@ -58,7 +58,7 @@
 
 ---
 
-## 2. ISS-042: the electric variable
+## 2. OPTS-042: the electric variable
 
 ### Facts
 
@@ -81,7 +81,7 @@
 | Option | What it means | Player impact | Save impact |
 | :--- | :--- | :--- | :--- |
 | A. Add the state of charge to M-0123 now | Host inputs for both families, with a table that maps the vehicle to its variable and rule. | The HUD shows the charge of electric buses. | A read-only input; no new section needed. |
-| B. Record and defer | Write both names and the rules on the M-0123 card and `fuel-battery.md`; close the ISS-042 open item by moving the electric display to a follow-up item. The electric branch of the model stays unused for stock electric buses. | No change for the player. | None. |
+| B. Record and defer | Write both names and the rules on the M-0123 card and `fuel-battery.md`; close the OPTS-042 open item by moving the electric display to a follow-up item. The electric branch of the model stays unused for stock electric buses. | No change for the player. | None. |
 | C. Use the script's own battery values | Drop the OPTS electric constants (2 and 120 units per hour, the 20 % limp fraction). Let the script's battery be the authority, as in item 1. | The stock battery behaviour applies; Accelerated would change the script's drain. | None. |
 
 ### Recommendation: B, with C as the follow-up design
@@ -90,7 +90,7 @@
 - The stock electric scripts already run their own battery. A player's electric bus works without OPTS.
 - The model's electric constants (`ELECTRIC_IDLE_UNITS_PER_H` and the limp fraction) are OPTS assumptions. Showing them as a charge would show a number the stock model does not use.
 - The limp fraction would be a second, non-stock torque cut, so item 1's rule should apply to electric families as well.
-- Close ISS-042 with the two names and the two rules, and file the follow-up (display and any authority decision) under a new item.
+- Close OPTS-042 with the two names and the two rules, and file the follow-up (display and any authority decision) under a new item.
 
 ---
 
@@ -156,5 +156,5 @@
 - **Acceptance criterion 3:** change "level × 100" to the stock fraction (item 1).
 - **Acceptance criterion 5:** name the source of the level (item 3).
 - **`fuel-battery.md` §5:** the "stopped" rule status and the feed scale (items 1 and 4).
-- **ISS-042:** close with the two variable families (item 2).
+- **OPTS-042:** close with the two variable families (item 2).
 - **Not verified here:** the unit of `engine_tank_content`; who raises `veh_tank`; what the electric engine branches at the 0.01 threshold do; the behaviour of `HC_EBus2019` and `HH20_EBus2019`; the effect of `[petrolstation]` in the game; any add-on family beyond the counts above.

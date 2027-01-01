@@ -1,4 +1,4 @@
-//! ISS-070: the tile parse coordinator hands out each job's result once, runs no more than its
+//! OPTS-070: the tile parse coordinator hands out each job's result once, runs no more than its
 //! in-flight limit and drops a cancelled tile. Missing files and empty bytes have hand-computed
 //! outcomes; no game data is read.
 

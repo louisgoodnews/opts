@@ -2,7 +2,7 @@
 """Reads a binary glTF 2.0 file (.glb) with the standard library: header, JSON chunk, counts, bounds.
 
 This is the counts and bounds reader of strategy 206, section 4.5 (V2, V3). It checks the container
-layout only. The Khronos validator (V1) is a separate module (ISS-209). No Blender needed.
+layout only. The Khronos validator (V1) is a separate module (OPTS-209). No Blender needed.
 """
 import json
 import struct

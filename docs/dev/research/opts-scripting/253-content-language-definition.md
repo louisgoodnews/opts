@@ -1,6 +1,6 @@
-# ISS-253: One definition of the content language for both compilers
+# OPTS-253: One definition of the content language for both compilers
 
-**Date:** 2027-01-01. **For:** [ISS-253](../../../planning/issues/tasks/ISS-253-research-one-definition-of-the-language.md), [ISS-252](../../../planning/issues/epics/ISS-252-epic-vbl-as-a-complete-language.md), [ADR-0061](../../../src/adr/0061-anima-language.md).
+**Date:** 2027-01-01. **For:** [OPTS-253](../../../planning/issues/tasks/OPTS-253-research-one-definition-of-the-language.md), [OPTS-252](../../../planning/issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md), [ADR-0061](../../../src/adr/0061-anima-language.md).
 
 **Status of this report:** partial. The Python compiler of the vehicle building project is not readable from this session (ticket line 37). Every statement about it below comes from the 2026-12-29 summary and is marked as such. Answers to questions 1, 2 and 4 are complete only for the Rust side.
 
@@ -79,7 +79,7 @@ Rows marked *Rust* are verified by reading the code. Rows marked *Python* come f
 | 2 | Behaviour | No handlers. Unknown `on` blocks are skipped without a message (`parser.rs`, block handling at depth 2) and the physics is fixed in `lower.rs` | Python: `on spawn`, `on tick(ctx)` (summary line 18). Spec: `sequence`, `rules`, budget (parts 3, 4) | Author-written behaviour in spec form. Fixed physics stays a test fixture, not a language feature. |
 | 3 | Unit spellings | `to_si` accepts `t`, `tonne`, `kW`, `MW`, `kPa`, `bar`, `kmh`, `km/h` (`lower.rs` 37 to 42) | `opts-script-lang` has `t`, `kW`, `kPa`, `kmh`, but no `tonne`, `MW`, `km/h`, `kg`, `min`, `h`, `ms` (`expr.rs` 40 to 58). Spec: `kg`, `km/h`, `MW`, `Pa`, `degC`, `ms`, `min`, `h` (`01-types-and-objects.md` 91 to 113) | One unit table: the spec table (rule 1.3). Spelling `kmh` and `t` are migrated. |
 | 4 | Unknown unit word | `to_si` returns the value unchanged (`lower.rs` 43). `mass: 18 lb` is read as 18 kg without a message | Spec: A008 (1.13) | Reject with A008. **Defect.** |
-| 5 | Unknown parameter name | Ignored (`lower.rs` 60, `_ => {}`) | Spec and ADR section 12: unknown names and unused parameters are reported | Report with a code. The epic note (ISS-252) already names this. **Defect.** |
+| 5 | Unknown parameter name | Ignored (`lower.rs` 60, `_ => {}`) | Spec and ADR section 12: unknown names and unused parameters are reported | Report with a code. The epic note (OPTS-252) already names this. **Defect.** |
 | 6 | Trailing words on a param line | Only the second word is kept as the unit; the rest is dropped (`acoustics.rs` 45 to 55). `mass: 1 kg, power: 2 kW` loses `power` silently | Spec: one item per line or after a comma (1.12) | Reject extra words. **Defect.** |
 | 7 | Unknown word in a room line | Skipped (`acoustics.rs` 104, `_ => i += 1`). `lowpass` without `Hz` is accepted (85 to 90) | Spec: A001 to A008 | Reject; require the unit. **Defect.** |
 | 8 | Non-finite numbers | Rust's `f64` parser accepts `inf` and `NaN` (`acoustics.rs` 49 to 51) | Spec: A003 for a number that does not fit its type | Reject non-finite numbers. |

@@ -1,4 +1,4 @@
-//! Integration tests for `opts-cli log tail` (ISS-192).
+//! Integration tests for `opts-cli log tail` (OPTS-192).
 //! Uses `CARGO_TARGET_TMPDIR`, not the system temp folder (CLAUDE.md section 3).
 
 use std::path::PathBuf;

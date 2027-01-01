@@ -52,7 +52,7 @@ def output(command) -> str:
 
 def scope() -> list[str]:
     """Cargo package arguments of this run: `--workspace`, or `-p NAME` for each package that
-    `local_ci.py --changed` selected (CI_PACKAGES). Unset or `*` means the whole workspace (ISS-232)."""
+    `local_ci.py --changed` selected (CI_PACKAGES). Unset or `*` means the whole workspace (OPTS-232)."""
     packages = [p for p in os.environ.get("CI_PACKAGES", "*").split(",") if p]
     if not packages or packages == ["*"]:
         return ["--workspace"]

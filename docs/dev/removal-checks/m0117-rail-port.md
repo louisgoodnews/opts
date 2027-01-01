@@ -1,7 +1,7 @@
-# M-0117 removal check: the ISS-038 rail rule ported to opts-exhaust
+# M-0117 removal check: the OPTS-038 rail rule ported to opts-exhaust
 
 Feature: the exhaust plume of a rail consist anchors at its rear-most unit with an emitter
-(master `6fb458e7`, ISS-038 rail part), ported onto the nearest-N crate `opts-exhaust`. The crate
+(master `6fb458e7`, OPTS-038 rail part), ported onto the nearest-N crate `opts-exhaust`. The crate
 cannot read `VehicleComposition` (it lives in opts-game), so the units behind each vehicle come in
 through the `RearUnits` resource, filled each frame by `sync_exhaust` in
 `crates/opts-game/src/in_game/weather/mod.rs`.

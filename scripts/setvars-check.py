@@ -37,7 +37,7 @@ DEFAULT_OMSI = "/home/louisgoodnews/nvme2n1/steamapps/common/OMSI 2"
 
 def require_linux():
     """Stops with exit code 2 unless the system is Linux: the game reads XDG_* on Linux only, so
-    elsewhere it would use the user's own settings and caches (ISS-198). Nothing is started."""
+    elsewhere it would use the user's own settings and caches (OPTS-198). Nothing is started."""
     system = platform.system()
     if system != "Linux":
         print(f"{Path(sys.argv[0]).name} needs Linux: the game ignores the XDG_* folders on {system} "
@@ -104,7 +104,7 @@ def main():
     out = Path(a.out) if a.out else base / time.strftime("%Y%m%dT%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
     cfgd, datad = tempfile.mkdtemp(dir=base), tempfile.mkdtemp(dir=base)
-    os.environ.setdefault("OPTS_CLI_TOKEN", secrets.token_hex(16))  # the control server needs a token (ISS-002)
+    os.environ.setdefault("OPTS_CLI_TOKEN", secrets.token_hex(16))  # the control server needs a token (OPTS-002)
     env = dict(os.environ, XDG_CONFIG_HOME=cfgd, XDG_DATA_HOME=datad, OPTS_DEV_HOUR="12")
     cmd = [binp, "--omsi-path", omsi, "--map-path", f"{omsi}/maps/{a.map}",
            "--vehicle-path", f"{omsi}/Vehicles/{a.bus}", "--autostart", "--windowed",

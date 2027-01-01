@@ -5,11 +5,11 @@
 | **Status** | decided |
 | **Date** | 2026-12-03 |
 | **Decided by** | the coordinating session, on a read-only research report (agent `a8f9e258`) |
-| **Scope** | `crates/opts-bevy/src/model/texture_load.rs` (`find_texture`), [ISS-100](../planning/issues/tasks/ISS-100-texture-fallback-chain.md), `docs/src/formats/textures.md` |
+| **Scope** | `crates/opts-bevy/src/model/texture_load.rs` (`find_texture`), [OPTS-100](../planning/issues/tasks/OPTS-100-texture-fallback-chain.md), `docs/src/formats/textures.md` |
 
 ## Context
 
-ISS-100 asked whether OPTS should try more texture extensions (`tga`, `png`, `jpg`) and a name search anywhere in the install, or only what the spec records (`.bmp` to `.dds`, rule T204). The current code tries exact, then `dds`, `bmp`, `tga`, `png`, `jpg` per folder, then a same-named file anywhere in the install. The name search rescued about 4 % of scenery references in an earlier replay (1,262 of 29,845). Those counts are not re-run, and the ISS-101 bump-map totals do not reconcile with the replay.
+OPTS-100 asked whether OPTS should try more texture extensions (`tga`, `png`, `jpg`) and a name search anywhere in the install, or only what the spec records (`.bmp` to `.dds`, rule T204). The current code tries exact, then `dds`, `bmp`, `tga`, `png`, `jpg` per folder, then a same-named file anywhere in the install. The name search rescued about 4 % of scenery references in an earlier replay (1,262 of 29,845). Those counts are not re-run, and the OPTS-101 bump-map totals do not reconcile with the replay.
 
 ## Decision
 
@@ -22,4 +22,4 @@ ISS-100 asked whether OPTS should try more texture extensions (`tga`, `png`, `jp
 
 - Runtime behaviour of OMSI on alternates (not tested).
 - The 42 `.bmp` misses with a `.dds` elsewhere need a per-request folder log.
-- The ISS-101 bump-map totals need reconciling.
+- The OPTS-101 bump-map totals need reconciling.

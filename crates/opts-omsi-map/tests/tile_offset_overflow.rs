@@ -1,5 +1,5 @@
 //! Regression test for the `.map` tile reader panic found by the `map_tile_parse` fuzz target
-//! (ISS-005). A string-value count of `usize::MAX` after a record field overflowed the end
+//! (OPTS-005). A string-value count of `usize::MAX` after a record field overflowed the end
 //! offset (`pos + count`), which panicked. The reader must return an error instead.
 //!
 //! The input is a synthetic 66-byte spline-attachment record (no OMSI content).

@@ -4,7 +4,7 @@
 - **Date:** 2026-12-27
 - **Decided by:** the decision agent of `agent/gate-open-items`, under the owner's blanket acceptance of 2026-12-27
 - **Scope:** `CLAUDE.md` section 4 (merge check); `scripts/ci/selection.py` (`CFG_OS`); `scripts/ci/README.md`;
-  `scripts/test_local_ci.py`; ISS-232
+  `scripts/test_local_ci.py`; OPTS-232
 
 ## Context
 CLAUDE.md section 4 says a change to `cfg(windows)`, `cfg(target_os = ...)` or `cfg(unix)` code, or to a manifest or

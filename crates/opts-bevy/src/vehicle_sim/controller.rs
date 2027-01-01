@@ -37,9 +37,9 @@ pub struct VehicleController {
     /// one by the fraction of the next step that has elapsed ([`VehicleController::render_pose`]),
     /// so motion is smooth at any frame rate (the simulation steps at a fixed rate).
     pub render_prev: Option<RenderPose>,
-    /// Cruise-control (Tempomat) state for this vehicle (ISS-194, decision 0086).
+    /// Cruise-control (Tempomat) state for this vehicle (OPTS-194, decision 0086).
     pub tempomat: opts_sim::Tempomat,
-    /// Hint-only lane-keeping assistant state (ISS-195, decision 0087).
+    /// Hint-only lane-keeping assistant state (OPTS-195, decision 0087).
     pub lane_assist: opts_sim::LaneAssist,
 }
 

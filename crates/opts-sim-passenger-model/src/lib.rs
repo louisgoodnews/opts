@@ -1,6 +1,6 @@
 //! # `opts-sim-passenger-model`: the passenger model's data and graph
 //!
-//! Split out of `opts-sim-passengers` (ISS-086, stage 1): the plain data the passenger
+//! Split out of `opts-sim-passengers` (OPTS-086, stage 1): the plain data the passenger
 //! simulation works on (`spec`), the path graph of a cabin (`graph`) and the random source
 //! (`rng`). `opts-sim-passengers` re-exports them, so `opts_sim::passengers::*` paths do not
 //! change.

@@ -47,7 +47,7 @@ pub struct TrainAssets<'w> {
     pub(super) meshes: ResMut<'w, Assets<Mesh>>,
     pub(super) materials: ResMut<'w, Assets<StandardMaterial>>,
     pub(super) images: ResMut<'w, Assets<Image>>,
-    /// Glass copies of the trains' window glass (ISS-132); absent without the glass plugin.
+    /// Glass copies of the trains' window glass (OPTS-132); absent without the glass plugin.
     pub(super) glass_materials: Option<ResMut<'w, Assets<opts_bevy::glass::ext::GlassMaterial>>>,
 }
 

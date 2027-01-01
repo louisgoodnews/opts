@@ -1,4 +1,4 @@
-//! The disabled look of a text button (ISS-056, decision 0018). The label stays `Primary` in its
+//! The disabled look of a text button (OPTS-056, decision 0018). The label stays `Primary` in its
 //! role, but a disabled text label is drawn as `Primary` blended toward the surface by the largest
 //! amount that still meets the theme's text minimum: it reads as disabled by a measured contrast
 //! step, and never falls below the text minimum. The disabled scrim is not drawn over a text button,

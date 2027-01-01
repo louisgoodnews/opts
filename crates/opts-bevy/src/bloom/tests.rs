@@ -41,7 +41,7 @@ fn the_strength_levels_rise_and_off_is_zero() {
 }
 
 /// The documented strengths. Only Natural (0.06) is a design value; Low (0.03) and High (0.10)
-/// are not measured on screen yet (ISS-018), so this pins them as written, not as proven.
+/// are not measured on screen yet (OPTS-018), so this pins them as written, not as proven.
 #[test]
 fn the_documented_strengths_are_pinned() {
     assert_eq!(intensity_of(BloomLevel::Off), 0.0);

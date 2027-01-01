@@ -17,8 +17,8 @@ no source, Cargo, test or budget file was changed. No build or test was run.
 - `crate::` and `super::` references were grepped per module group. Cut lines and cycles are
   listed per crate.
 - Rules: the crate graph rule (only `opts-bevy`, `opts-gui` and `opts-game` may depend on Bevy,
-  with the exemptions in [ISS-063](../../planning/issues/tasks/ISS-063-bevy-dependency-rule.md)) applies to every new
-  crate. The exemption list is not yet written into rule 4 (ISS-063 says "still to be written"), so
+  with the exemptions in [OPTS-063](../../planning/issues/tasks/OPTS-063-bevy-dependency-rule.md)) applies to every new
+  crate. The exemption list is not yet written into rule 4 (OPTS-063 says "still to be written"), so
   each new crate that depends on `bevy` is a blocker until that amendment lands.
 
 ## Two findings that apply to all nine crates
@@ -48,7 +48,7 @@ changes, and that needs a decision (D4).
 
 ## 1. opts-game-state (1,554 measured, budget 504)
 
-Over by 1,050. The budget of 504 was an ESTIMATE; the crate is the shared-state crate of ISS-064
+Over by 1,050. The budget of 504 was an ESTIMATE; the crate is the shared-state crate of OPTS-064
 stage 2, and it grew with the settings and session-vehicle types.
 
 Module groups (code): `in_game` 677 (`omsi_world/ground_height*` 424, `omsi_world/plate_surf` 43,
@@ -66,23 +66,23 @@ Cross-references:
 
 Proposed split (in this order):
 - **A. `opts-ground-height`** (467): `in_game/omsi_world/ground_height` (with its tests, 424) and
-  `plate_surf` (43). Bevy-facing (Bevy `Resource` and `opts_bevy` types); needs the ISS-063
-  exemption. Overlaps ISS-067 (the `omsi_world` split in `opts-game`), which must not move the same
+  `plate_surf` (43). Bevy-facing (Bevy `Resource` and `opts_bevy` types); needs the OPTS-063
+  exemption. Overlaps OPTS-067 (the `omsi_world` split in `opts-game`), which must not move the same
   files twice.
 - **B. `opts-session-vehicles`** (394): `session_vehicles/*`. Bevy-facing (Resource, serde types).
-  Needs the ISS-063 exemption.
+  Needs the OPTS-063 exemption.
 - **C. `opts-game-settings`** (401): `settings/*` (338) and `look` (63). Uses `opts_gui` theme
-  types and Bevy (`Tonemapping`). Needs the ISS-063 exemption. The `settings` types are read by
+  types and Bevy (`Tonemapping`). Needs the OPTS-063 exemption. The `settings` types are read by
   `opts-settings-io`, so the facade must keep `opts_game_state::settings::GameSettings`.
 
 After A to C, `opts-game-state` keeps `alerts`, `app_state`, `viewpoint_keys`, `in_game` types,
 `body`, `rail` and `lib`: 292 lines, under 504. The budget then drops to 292 at the measured size.
 
 Blockers and decisions:
-- ISS-063: rule 4 must list the exempt crates before A to C merge (decision D2).
+- OPTS-063: rule 4 must list the exempt crates before A to C merge (decision D2).
 - The 504 budget: after the split the crate is 292, so no raise is needed, but the owner should
   confirm that the estimated 504 is the target (it was a guess, D3).
-- `in_game/omsi_world` is also the subject of ISS-067 in `opts-game`; coordinate the move of
+- `in_game/omsi_world` is also the subject of OPTS-067 in `opts-game`; coordinate the move of
   `ground_height` (it is in `opts-game-state` today, not `opts-game`).
 
 ## 2. opts-traffic (6,103 measured, budget 5,822)
@@ -129,7 +129,7 @@ Blockers and decisions:
 - The agent tests (about 1,450 of `agent`) are not moved in this plan. Moving them to `tests/` is
   D1, not a split.
 - `graph/locate.rs` is 222 lines, over the 150 file limit (a structure-gate failure). It moves with
-  `graph` into the lanes crate. ISS-093 owns its split. It must not grow when it moves.
+  `graph` into the lanes crate. OPTS-093 owns its split. It must not grow when it moves.
 - No Bevy dependency in any new traffic crate.
 
 ## 3. opts-sim-passengers (1,973 measured, budget 1,897)
@@ -209,7 +209,7 @@ Blockers and decisions:
 ## 6. opts-challenge (236 measured, budget 230)
 
 Over by 6. Groups (code): `scorer` 112, `challenge` 39, `outcome` 24, `rules` 34, `event` 15, `lib` 12.
-This crate is the M-0172 challenge model (ISS-048, milestone in progress).
+This crate is the M-0172 challenge model (OPTS-048, milestone in progress).
 
 Cross-references: `scorer` -> `challenge`, `event`, `outcome`, `rules`; `challenge` -> `rules`.
 Nothing points back at `scorer`.
@@ -222,7 +222,7 @@ Proposed split:
   the measured 12.
 
 Blockers and decisions:
-- D6: M-0172 is in progress (ISS-048). Splitting now changes the crates that M-0172 is writing
+- D6: M-0172 is in progress (OPTS-048). Splitting now changes the crates that M-0172 is writing
   into. Either split after M-0172 merges, or split now with an agreement that the scorer work
   continues in `opts-challenge-scorer`.
 
@@ -238,13 +238,13 @@ ladder, levels, resolve) has no reverse edge to `governor`.
 Proposed split:
 - **A. `opts-light-quality-core`** (236 non-test lines in `lib`, `ladder`, `levels`, `resolve`; plus
   the tests that exercise them, which bring it up to about 721). Bevy-facing (`Resource`, bevy
-  prelude), so it needs the ISS-063 exemption.
+  prelude), so it needs the OPTS-063 exemption.
 - The `opts-light-quality` facade keeps `governor` (311) and `pub use opts_light_quality_core::*;`.
   Remaining at most 311 plus tests that stay; always under 1,030.
 - Measure the exact split by running the audit after the move; the test split decides the size.
 
 Blockers and decisions:
-- ISS-063 exemption (D2). The core is a Bevy-facing type crate.
+- OPTS-063 exemption (D2). The core is a Bevy-facing type crate.
 - The governor depends on the core and the facade depends on both, so the core must not depend on
   the facade (facade rule).
 - Overrun is 2 lines; the owner may prefer a 2-line cut to the split.
@@ -287,7 +287,7 @@ Blockers and decisions:
 - `opts-bevy` depends on `opts-spatial-zones` and uses the overlay and ceiling. If the view is a
   separate crate, `opts-bevy` must depend on it too (a consumer change). Decision D4 (facade or
   consumer path change).
-- The view is Bevy-facing; it needs the ISS-063 exemption (D2).
+- The view is Bevy-facing; it needs the OPTS-063 exemption (D2).
 - To check before the move: whether `overlay` and `ceiling` reach only `model` and `registry`, or
   also `tracker` and `sampler` (the grep found `super::tracker` and `super::sampler` uses in test
   files; the non-test uses were not traced).
@@ -300,12 +300,12 @@ merge, then the gate and crate-graph check.
 1. `opts-shell-keys` (5 over): pure key tables; needs the `keys!` macro decision (section 8).
 2. `opts-audio` (3 over): `opts-audio-curves`, pure.
 3. `opts-challenge` (6 over): after M-0172 or with agreement (D6).
-4. `opts-light-quality` (2 over): needs ISS-063 (D2).
+4. `opts-light-quality` (2 over): needs OPTS-063 (D2).
 5. `opts-spatial-zones` (6 over): needs D2 and D4.
 6. `opts-sim-passengers` (76 over): pure base crate.
 7. `opts-omsi-text` (12 over): scanner first, then the timetable crate.
 8. `opts-traffic` (281 over): `Blinker` (D5) first, then the lanes crate.
-9. `opts-game-state` (1,050 over): needs D2 and D3; overlaps ISS-067 and ISS-064 stage 2.
+9. `opts-game-state` (1,050 over): needs D2 and D3; overlaps OPTS-067 and OPTS-064 stage 2.
 
 ## Tables
 
@@ -344,7 +344,7 @@ Facades keep their existing rows.
 - **D1.** Do test modules in `src/` count against the budget? The gate counts them; moving them to
   `tests/` would lower the number without a split. Recommendation: do not use it to meet a budget;
   keep the split as the way to meet it. Owner decides.
-- **D2.** ISS-063: amend rule 4 to list the exempt Bevy crates (`opts-ground-height`,
+- **D2.** OPTS-063: amend rule 4 to list the exempt Bevy crates (`opts-ground-height`,
   `opts-session-vehicles`, `opts-game-settings`, `opts-light-quality-core`, `opts-spatial-zones-view`,
   and the existing ones). Needed before any of those merge.
 - **D3.** `opts-game-state` budget of 504 was an estimate. Confirm that the target is the measured
@@ -353,10 +353,10 @@ Facades keep their existing rows.
   (`opts-spatial-zones-view`, `opts-challenge-scorer`). Recommendation: keep the facade where the
   base does not depend on the view, and change the consumer where it must.
 - **D5.** Where `Blinker` lives (`opts-vehicle-traits` recommended).
-- **D6.** Split `opts-challenge` now, or after M-0172 (ISS-048) merges.
+- **D6.** Split `opts-challenge` now, or after M-0172 (OPTS-048) merges.
 
 ### Monitoring
 
 The crates at or above 90 percent of their budget (81 of 82 budget entries) are listed in
-[ISS-093](../../planning/issues/epics/ISS-093-epic-code-audit-and-monitoring.md). Seventy of them sit exactly at
+[OPTS-093](../../planning/issues/epics/OPTS-093-epic-code-audit-and-monitoring.md). Seventy of them sit exactly at
 their budget, so any growth fails the gate. The list is regenerated after each split.

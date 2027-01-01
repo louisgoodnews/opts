@@ -124,7 +124,7 @@ pub struct CameraState {
     /// Look pitch offset in cockpit and passenger views, radians.
     pub view_pitch: f32,
     /// Zoom factor of the cockpit view on its field of view (1 is the view's own), set by the
-    /// wheel (ISS-307). Temporary: not saved; back to 1 on a mode change and with Shift+Space.
+    /// wheel (OPTS-307). Temporary: not saved; back to 1 on a mode change and with Shift+Space.
     pub cockpit_zoom: f32,
     /// Ego-view look yaw relative to the head, radians.
     pub ego_yaw: f32,

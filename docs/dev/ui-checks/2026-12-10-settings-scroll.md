@@ -2,7 +2,7 @@
 
 Build: `opts-game` debug binary from `master` (`7740cf5a`), before the paging fix. Berlin-Spandau, MAN SD200 - SD77, `--autostart --windowed --camera ego --traffic 0 --pedestrians 0 --no-hot-reload`, windowed 1920 x 1080, control port 44201, driven through the control protocol on loopback with a token file. Shut down by `shutdown` at the end; no panics in the run log. Run under `game.lock`.
 
-Question: ISS-146, *the Settings pane does not scroll*: can the lower rows of the Graphics page be reached with the wheel and with the keys?
+Question: OPTS-146, *the Settings pane does not scroll*: can the lower rows of the Graphics page be reached with the wheel and with the keys?
 
 ## Steps and results
 

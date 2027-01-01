@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-02 |
 | **Decided by** | coordinator, on the research recommendation (option A) |
-| **Scope** | M-0170; ISS-053; `crates/opts-sim-passengers/src/passengers/fare.rs` |
+| **Scope** | M-0170; OPTS-053; `crates/opts-sim-passengers/src/passengers/fare.rs` |
 
 ## Context
 ByZones has no data source: no ticket pack, Busstops.cfg entry or map carries a zone field. The zone table in fare.rs is a placeholder (`ZONE_TICKET_INDEX = [0,1,2]`) and is live code, not dormant. Price changes come from chrono folders switching packs. The Urbino fare script counts stops.

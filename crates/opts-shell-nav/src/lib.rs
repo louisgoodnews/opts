@@ -1,6 +1,6 @@
 //! Shell navigation: the screen registry, the navigation rail frame, the back stack, Esc and banners.
 //!
-//! Split out of `opts-game` (ISS-068 stage 2). The shell (`docs/src/roadmap/phase-9/flow.md`,
+//! Split out of `opts-game` (OPTS-068 stage 2). The shell (`docs/src/roadmap/phase-9/flow.md`,
 //! `screens.md`) owns one *content area*. Every screen builds its content with [`spawn_screen_root`],
 //! which places it inside that area when the shell is active and falls back to a full-window root
 //! otherwise (during a drive, headless tests). Screens therefore never care whether the rail is

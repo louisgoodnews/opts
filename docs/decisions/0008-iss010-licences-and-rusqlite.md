@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-01 |
 | **Decided by** | owner (both answers) |
-| **Scope** | ISS-010 |
+| **Scope** | OPTS-010 |
 
 ## Context
 `cargo deny check advisories` fails on ten advisories. Two have a semver-compatible fix (`url` 2.5.9, `bevy_image` 0.20.1 for `ruzstd` 0.9.1). RUSTSEC-2026-0459 (libsqlite3-sys via rusqlite 0.31) has no compatible fix. The bundled fonts (OFL 1.1, Bitstream Vera) are named in Help > About, but their full licence texts are not shipped with the binary, which OFL 1.1 requires.

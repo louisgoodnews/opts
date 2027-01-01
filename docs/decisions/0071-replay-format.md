@@ -3,12 +3,12 @@
 - **Status:** proposed (not accepted; the owner or a delegated reviewer decides)
 - **Date:** 2026-12-13
 - **Decided by:** pending. The owner decided on 2026-12-13 that a replay format is wanted now (ADR 0070, answer 5). The format in this record is a proposal and has not been accepted.
-- **Scope:** ISS-191; M-0184 (phase 20); [determinism-replays.md](../src/architecture/determinism-replays.md) §8 and §9. The first feature is the traffic step only (see "First scope").
+- **Scope:** OPTS-191; M-0184 (phase 20); [determinism-replays.md](../src/architecture/determinism-replays.md) §8 and §9. The first feature is the traffic step only (see "First scope").
 - **Supersedes:** none
 
 ## Context
 
-ADR 0070 is accepted (option A, 2026-12-13). Its rules bind the simulation steps: a fixed step (§1), a fixed reduction order (§2), seeded random numbers only (§3), the scalar `f64` reference (§4), and the bit-equality gate (§6). The page (§8) says that replays are not decided, and that "no feature may claim replay support" until a format exists. ISS-191 asks for the format, a check against §6, and a decision record. This record answers those questions. It does not write replay code.
+ADR 0070 is accepted (option A, 2026-12-13). Its rules bind the simulation steps: a fixed step (§1), a fixed reduction order (§2), seeded random numbers only (§3), the scalar `f64` reference (§4), and the bit-equality gate (§6). The page (§8) says that replays are not decided, and that "no feature may claim replay support" until a format exists. OPTS-191 asks for the format, a check against §6, and a decision record. This record answers those questions. It does not write replay code.
 
 What the code does today, as read on 2026-12-13 (no build or test was run; line numbers are from the worktree at `64c0bbdd`):
 
@@ -98,7 +98,7 @@ The file is the input log of option A, with a full-state keyframe every `K` step
 
 **Where.** The current machine, as ADR 0070 answer 4 says. The page's §7 says bit equality holds for the same build on the same machine. A log records the build id. A log recorded on another machine or build is reported as "not verifiable here", not as a pass or a fail.
 
-**Worker counts.** The traffic step is single-threaded today (no rayon in `opts-traffic/src`), so the only count to test now is one worker. When N2 (ISS-166) lands, the replay check runs at 1, 2, 4 and 8 workers, and every count must give the same keyframe hashes (page §6). The same applies to the scalar and SIMD paths when C5 (ISS-178) lands.
+**Worker counts.** The traffic step is single-threaded today (no rayon in `opts-traffic/src`), so the only count to test now is one worker. When N2 (OPTS-166) lands, the replay check runs at 1, 2, 4 and 8 workers, and every count must give the same keyframe hashes (page §6). The same applies to the scalar and SIMD paths when C5 (OPTS-178) lands.
 
 **Pass rule.** A replay passes when every keyframe and the final hash are equal to the recorded ones. A missing keyframe or a step-count mismatch is a failure.
 
@@ -136,11 +136,11 @@ A file has two version numbers.
 3. per-fixed-step input capture, because the input system runs in `Update` and reads the frame delta (see Context);
 4. the articulation and passenger code, whose randomness and state were not examined here, and the open question Q-ART-10 (cross-platform identity, not claimed).
 
-**Saved sessions** (the title of ISS-191) are not in the first scope. A session holds vehicle, passenger and traffic state together. A replay of a session can be claimed only when all of its parts pass. A traffic replay is a traffic run, not a session replay, and the feature text must say so.
+**Saved sessions** (the title of OPTS-191) are not in the first scope. A session holds vehicle, passenger and traffic state together. A replay of a session can be claimed only when all of its parts pass. A traffic replay is a traffic run, not a session replay, and the feature text must say so.
 
 ## Consequences
 
-- If accepted: page §8 points to this record; no feature may claim replay support until the format is implemented and its check passes (ISS-191 acceptance).
+- If accepted: page §8 points to this record; no feature may claim replay support until the format is implemented and its check passes (OPTS-191 acceptance).
 - The §6 hash moves from the test file to a non-test module, with its field list in code. This is a code change for the implementation milestone, not this record.
 - The step version constant is added with the implementation.
 - The conflict between the `GOLDEN` comment and ADR 0070 item 2 needs one rule, which the owner picks (question 4).

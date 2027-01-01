@@ -44,7 +44,7 @@ The corpus counts are the parity matrix's (uses over the installed scripts).
 
 | Class | Variable (corpus uses) | Where the flag is read | Trigger it needs today | Verdict |
 | :--- | :--- | :--- | :--- | :--- |
-| **Electrics** | `elec_failure_general` (1,584) | `elec.osc`: the main busbar stays off while the flag is set (ISS-014 notes, read in prose) | none for the flag itself; the scripts raise it through their own malfunction logic, which needs E7 | **Chosen** |
+| **Electrics** | `elec_failure_general` (1,584) | `elec.osc`: the main busbar stays off while the flag is set (OPTS-014 notes, read in prose) | none for the flag itself; the scripts raise it through their own malfunction logic, which needs E7 | **Chosen** |
 | Drivetrain | `antrieb_failure_general` (1,095) | drive and gears | as electrics | Rejected for the first slice: a stopped drivetrain reshapes the driving loop (the card's own risk) |
 | Engine | `engine_failure_general` (563) | engine start and torque | as electrics | Rejected: it overlaps the starter path, which has its own test set |
 | Doors | `door_back_failure` (219) | `door-3.osc` family | as electrics | Rejected: fewer uses, and the door logic has several interlocks to check first |
@@ -54,7 +54,7 @@ The corpus counts are the parity matrix's (uses over the installed scripts).
 **Choice: electrics.** The reasons:
 
 1. It is the largest failure variable that a flag alone can drive. The corpus scripts already read the flag, so OPTS sets a variable and does not have to emulate a script's malfunction logic.
-2. The flag gates the busbar, which feeds the lights, the EFAD, the doors and the starter. A breakdown is therefore visible to the player at once, and the effect can be checked in a rig: the battery-off path already has a rig test (ISS-014, `vehicle_setup::tests::battery_off`).
+2. The flag gates the busbar, which feeds the lights, the EFAD, the doors and the starter. A breakdown is therefore visible to the player at once, and the effect can be checked in a rig: the battery-off path already has a rig test (OPTS-014, `vehicle_setup::tests::battery_off`).
 3. It does not need the E7 triggers, which the card forbids for the first slice.
 
 **Caveat (must be checked in the game).** Which busbar consumers stop when the flag is set, and whether the engine keeps running, is read from the scripts in prose and has not been run. The in-game check (card acceptance 3) is open.

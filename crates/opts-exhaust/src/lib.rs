@@ -105,7 +105,7 @@ impl Default for ExhaustSettings {
 }
 
 /// The units behind each vehicle, front to rear, by its entity (its articulated chain's segments,
-/// else a rail consist's followers; ISS-038). The game fills it each frame; the outlet is the
+/// else a rail consist's followers; OPTS-038). The game fills it each frame; the outlet is the
 /// rear-most of them that has an emitter.
 #[derive(Default)]
 pub struct RearUnits(pub HashMap<Entity, Vec<Entity>>);

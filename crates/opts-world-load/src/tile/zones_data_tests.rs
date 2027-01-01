@@ -1,4 +1,4 @@
-//! The tile zone feed on the installed map data (ISS-012): Berlin-Spandau's covered S-Bahn track
+//! The tile zone feed on the installed map data (OPTS-012): Berlin-Spandau's covered S-Bahn track
 //! (`rail_wood_S49_tunnel.sli`, ceiling at 6 m) must yield zones from its real tile files. Needs
 //! `OMSI_PATH`; without it, or without that map, the test skips. No map file is committed.
 

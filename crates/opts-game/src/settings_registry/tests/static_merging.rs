@@ -1,4 +1,4 @@
-//! `graphics.static_merging` (ISS-183): off by default and kept in the settings file.
+//! `graphics.static_merging` (OPTS-183): off by default and kept in the settings file.
 
 use super::*;
 

@@ -18,7 +18,7 @@
 | **[S]** | Statistics over a sample. |
 | **[H]** | Seen in individual files. Names only, never content. |
 | **[K]** | A fact about what OPTS code does, as `crates/<crate>/path.rs:line` at commit `b77ad4d7`. Checked on 2026-12-14 by grep or read. |
-| **[M]** | A Mutation Kit result. None is accepted in this file: the spec pages that cite Mutation Kit 2 give no test ID, so those claims are marked ❓ (ISS-098). |
+| **[M]** | A Mutation Kit result. None is accepted in this file: the spec pages that cite Mutation Kit 2 give no test ID, so those claims are marked ❓ (OPTS-098). |
 | 📚 | Community wiki fact, restated in our own words. Source named in the [community cross-check](../../src/formats/community-crosscheck.md). |
 | 🌐 | Public literature. Title and URL are given in the entry. |
 | ❓ | Unverified or a hypothesis. The Q-ID that would settle it is named. |
@@ -171,7 +171,7 @@ Notes:
 | **Report** | [01](../reports/01-installation-inventory.md) (151 files, 2026-11-27); [04 Chain A](../reports/04-reference-graph.md) (fixed-name companion) |
 | **Code home** | `crates/opts-omsi-map/src/formats/map/lists.rs:20` (`AiLists`); legacy syntax in `crates/opts-omsi-ailist/src/lib.rs` [K] |
 | **Evidence** | [C] (151 files, 2026-11-27, report 01; 04 resolution 1,600 of 1,679, 2026-11-27); [K] |
-| **Status** | 🟢 Specified (lists spec). The lists spec now names the parser as `opts_omsi_map::formats::map::lists` (ISS-103, 2026-11-29) |
+| **Status** | 🟢 Specified (lists spec). The lists spec now names the parser as `opts_omsi_map::formats::map::lists` (OPTS-103, 2026-11-29) |
 | **Open** | Q-L02 (variant selection), Q-R06 (stale lines) |
 | **Aliases** | `ailists.cfg`; `ailists_#low.cfg`, `ailists_#upd.cfg` (variants) |
 | **Not to be confused with** | [AI group](#ai-group) (one block inside the file) |
@@ -475,7 +475,7 @@ Notes:
 
 Notes:
 
-- The count of `.hof` files is not settled: 626 in report 01 (2026-11-27), 27,729 in report 02 (2026-10-04 inventory), 27,779 in the hof spec. The first and the last differ in scope and method. This is an open count question, not in the ISS-107 list (see the disagreements list).
+- The count of `.hof` files is not settled: 626 in report 01 (2026-11-27), 27,729 in report 02 (2026-10-04 inventory), 27,779 in the hof spec. The first and the last differ in scope and method. This is an open count question, not in the OPTS-107 list (see the disagreements list).
 - The file has one block pair per route, for the IBIS system [C] (spec).
 
 ---
@@ -672,7 +672,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-map/src/formats/map/global.rs:116` (`MapManifest::parse`) [K] |
 | **Evidence** | [C] (keyword census, 2026-10-04); [C] (04, 2026-11-27) |
 | **Status** | 🟡 Draft. Structure is verified; value meanings are partly ❓ |
-| **Open** | Q-G01 (`[groundtex]` numbers, high priority), Q-G04 and ISS-105 (tile count), Q-G05 (`[worldcoordinates]`, `[realrail]`), Q-G08 (start time) |
+| **Open** | Q-G01 (`[groundtex]` numbers, high priority), Q-G04 and OPTS-105 (tile count), Q-G05 (`[worldcoordinates]`, `[realrail]`), Q-G08 (start time) |
 | **Aliases** | `global.cfg`, `[map]` (tile list) |
 | **Not to be confused with** | [Saved situation](#saved-situation) (the `.osn` file) |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -681,7 +681,7 @@ Notes:
 Notes:
 
 - The file is UTF-16LE with BOM in most cases, and the encoding must be detected per file [C] (spec, 42 of 46 files).
-- Listed tiles: the spec states 11,471 of 16,639 listed tiles exist (2026-10-04) [C]. Report 04 counts 14,459 of 16,523 across the 47 folders (2026-11-27) [C]. **Both are reported. The count is under re-count (ISS-105); neither is adopted here.**
+- Listed tiles: the spec states 11,471 of 16,639 listed tiles exist (2026-10-04) [C]. Report 04 counts 14,459 of 16,523 across the 47 folders (2026-11-27) [C]. **Both are reported. The count is under re-count (OPTS-105); neither is adopted here.**
 - The `[entrypoints]` block holds spawn points; its records are 12 lines each [C] (spec, 43 of 43 files). The meaning of several fields is ❓ (Q-G03).
 - `[worldcoordinates]` marks tiles that use Web-Mercator coordinates [C] (spec, 8 files, 2026-10-04). It does not decide whether object heights are absolute [C] (tiles spec, 2026-10-17). This conflicts with the 300 m tile size on [Tile](#tile).
 
@@ -774,7 +774,7 @@ Notes:
 | **Code home** | `-` (no reader for `.map.prt`: grep of `crates/**/*.rs` finds no such extension, checked 2026-12-14; `timeline.prt.cfg` is referenced only by tests) |
 | **Evidence** | [H] (record layout in the spec); [C] (counts, three dates) |
 | **Status** | 🔴 Not specified as a read file, and no reader by grep. The tiles spec gives a layout; the purpose is ❓ |
-| **Open** | Q-M08 (`.prt` and `.surf`); ISS-102 (trace the tile loader) |
+| **Open** | Q-M08 (`.prt` and `.surf`); OPTS-102 (trace the tile loader) |
 | **Aliases** | `.prt` (the spec also calls it a cache index ❓) |
 | **Not to be confused with** | [Timeline cache](#chrono) (`timeline.prt.cfg`) |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -951,7 +951,7 @@ Notes:
 | **Report** | [03 §5](../reports/03-terminology-audit.md) (conflict 12) |
 | **Code home** | `crates/opts-omsi-map/src/formats/map/tile.rs:39` (`MapTile`, including its splines) [K] |
 | **Evidence** | [C] (spline census in the tiles spec, 2026-10-04: 672,827 `[spline]` uses in 8,576 files); [K] |
-| **Status** | 🟡 Draft. The axis order of the fields is marked by the spec as Mutation Kit 2 verified; no test ID is given, so it is ❓ (ISS-098) |
+| **Status** | 🟡 Draft. The axis order of the fields is marked by the spec as Mutation Kit 2 verified; no test ID is given, so it is ❓ (OPTS-098) |
 | **Open** | Q-M02 (axis order, ❓ until a test ID is found), Q-M10 |
 | **Aliases** | `[spline]`, `[spline_h]` (with a height profile ❓) |
 | **Not to be confused with** | [Profile](#profile) (the cross-section a spline is extruded with); [Path](#path) |
@@ -960,7 +960,7 @@ Notes:
 
 Notes:
 
-- Spline fields 5 to 7 are in the order horizontal X, vertical Z, horizontal Y. The object fields are in the order X, Y, Z [C] (spec census of 26,118 records, 2026-10-04); the spec says this was verified by a mutation test, with no test ID ❓ (ISS-098).
+- Spline fields 5 to 7 are in the order horizontal X, vertical Z, horizontal Y. The object fields are in the order X, Y, Z [C] (spec census of 26,118 records, 2026-10-04); the spec says this was verified by a mutation test, with no test ID ❓ (OPTS-098).
 
 ---
 
@@ -996,7 +996,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-map/src/formats/map/terrain.rs` [K] |
 | **Evidence** | [C] (file size, tiles spec, 2026-11-29); [H] (layout); [K] |
 | **Status** | 🟡 Draft. Layout verified in the spec; the cell size is ❓ (Q-M01) |
-| **Open** | Q-M01 (cell size and origin), ISS-098 |
+| **Open** | Q-M01 (cell size and origin), OPTS-098 |
 | **Aliases** | Height grid, `.terrain` |
 | **Not to be confused with** | [Light map](#light-map); [Water](#water) (surface level, not ground) |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1020,7 +1020,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-map/src/formats/map/tile.rs:39` (`MapTile`), `crates/opts-omsi-map/src/formats/map/tile/rules.rs:43` (`MapTrafficRule`) [K] |
 | **Evidence** | [C]; [K]; the tile size claim is ❓ (below) |
 | **Status** | 🟡 Draft. Structure verified in the corpus; many field meanings unverified (11 open rows, [02](../reports/02-format-coverage.md)) |
-| **Open** | Q-M01 (tile size and origin; ❓ ISS-098), Q-M03, Q-M05, Q-M09, ISS-105 (count), ISS-107 (`.map` 18,309 against 18,307) |
+| **Open** | Q-M01 (tile size and origin; ❓ OPTS-098), Q-M03, Q-M05, Q-M09, OPTS-105 (count), OPTS-107 (`.map` 18,309 against 18,307) |
 | **Aliases** | `.map`, tile file, map tile |
 | **Not to be confused with** | [Chrono](#chrono) overlay tiles, which are diffs of a base tile; the generic word "tile" in code, which does not always mean this |
 | **Verified** | 2026-12-14, spec and code, glossary editor |
@@ -1028,8 +1028,8 @@ Notes:
 
 Notes:
 
-- **Tile size.** The spec states that tile size is 300 m square with the origin at the south-west corner, and labels it ✅ "confirmed by Mutation Kit 2" (`tiles.md`, Q-M01). No test ID is given, so this is ❓ (ISS-098). The same spec measures about 300 m on maps without the `[worldcoordinates]` flag, about 372 m on Berlin-Spandau and 382.8 m on Wuppertal 639, and ties the flagged maps to Web-Mercator tiles [C] (tiles spec, 2026-10-11, with the 2026-10-17 note). The 300 m figure is therefore not a universal definition.
-- **Tile count, under re-count (ISS-105).** The spec says 11,471 of 16,639 listed tiles exist (2026-10-04) [C]. Report 04 says 14,459 of 16,523 (2026-11-27) [C]. The 18,309 `.map` files on disk (report 01) include chrono overlay tiles; the spec counts 2,626 overlay tiles in 494 entries [C] (2026-10-17). A count that separates base from overlay tiles is needed. **Neither figure is adopted here.**
+- **Tile size.** The spec states that tile size is 300 m square with the origin at the south-west corner, and labels it ✅ "confirmed by Mutation Kit 2" (`tiles.md`, Q-M01). No test ID is given, so this is ❓ (OPTS-098). The same spec measures about 300 m on maps without the `[worldcoordinates]` flag, about 372 m on Berlin-Spandau and 382.8 m on Wuppertal 639, and ties the flagged maps to Web-Mercator tiles [C] (tiles spec, 2026-10-11, with the 2026-10-17 note). The 300 m figure is therefore not a universal definition.
+- **Tile count, under re-count (OPTS-105).** The spec says 11,471 of 16,639 listed tiles exist (2026-10-04) [C]. Report 04 says 14,459 of 16,523 (2026-11-27) [C]. The 18,309 `.map` files on disk (report 01) include chrono overlay tiles; the spec counts 2,626 overlay tiles in 494 entries [C] (2026-10-17). A count that separates base from overlay tiles is needed. **Neither figure is adopted here.**
 - Object records in version 14 hold a path, an ID, a position, a rotation, pitch, roll and a list of string variables [C] (tiles spec, 3,002,917 `[object]` uses).
 - The file's `[spline]` records are placed on the tile where they start. The tiles spec says OPTS carves terrain under a spline from the tile and its eight neighbours (Q-M10, 2026-10-16). Not re-checked in code ❓.
 - `.o3d.hole` (147 in the spec, 2026-10-04; 260 in report 01, 2026-11-27) and `.surf` (1,280 in the spec, 2026-10-04) are companion files. Not mapped to a reader.
@@ -1076,7 +1076,7 @@ Notes:
 
 Notes:
 
-- Counts differ by source and date, and are not reconciled. **All three are reported.** Report 01 (2026-11-27): 12,144 `.ttp`, 1,620 `.ttl`, 7,232 `.ttr` in the whole install [C]. Text spec (2026-10-19): 970 line files, 10,401 trip files, 6,855 track files in 47 `TTData` folders, 291,253 runs [C]. Map timetable spec (2026-10-04): 8,293 `.ttp`, 1,321 `.ttl`, 3,588 `.ttr` [C]. The ISS-107 list does not cover these, so they are an open count question.
+- Counts differ by source and date, and are not reconciled. **All three are reported.** Report 01 (2026-11-27): 12,144 `.ttp`, 1,620 `.ttl`, 7,232 `.ttr` in the whole install [C]. Text spec (2026-10-19): 970 line files, 10,401 trip files, 6,855 track files in 47 `TTData` folders, 291,253 runs [C]. Map timetable spec (2026-10-04): 8,293 `.ttp`, 1,321 `.ttl`, 3,588 `.ttr` [C]. The OPTS-107 list does not cover these, so they are an open count question.
 
 ---
 
@@ -1286,20 +1286,20 @@ Notes:
 
 One line each. These are for the owner and the spec and code owners. Nothing here was resolved by the glossary editor.
 
-1. Tile size: `tiles.md` gives 300 m as the universal size, labelled "confirmed by Mutation Kit 2" with no test ID (❓, ISS-098). The same page measures 372 m and 382.8 m on flagged maps, and `global-cfg.md` plus `streaming-coordinates.md` say flagged maps use Web-Mercator tiles.
+1. Tile size: `tiles.md` gives 300 m as the universal size, labelled "confirmed by Mutation Kit 2" with no test ID (❓, OPTS-098). The same page measures 372 m and 382.8 m on flagged maps, and `global-cfg.md` plus `streaming-coordinates.md` say flagged maps use Web-Mercator tiles.
 2. Scheduled AI: `ai-traffic.md` §8 lists scheduled AI as a later extension and says `Agent` needs a `route` field. Code has `Agent::route` and `stops` (`crates/opts-traffic/src/agent.rs:83,85`), `opts-world-load/src/traffic/scheduled/`, and a test. The design page is stale.
 3. Dynamic mode: report 03 says "not built"; `ai-vehicle-config.md` says the dynamic mode is open; `opts-scripted-drive` is referenced from `opts-world-load`. Which of these is the live state is ❓.
 4. Path types: `sco.md` and `sli.md` give types `0` to `2`. `lane-kinds.md` gives `0` to `3` (aircraft). The traffic lane kind enum has three kinds (`ids.rs:9`).
 5. Stop-list keyword: report 03 says `sco.md` has `[busstop]` objects. The spec text names bus stops as an object category, with no `[busstop]` keyword. The keyword is in `Busstops.cfg` only.
 6. Map count: `global-cfg.md` (2026-10-04) counts 46 `global.cfg` including the template; report 01 (2026-11-27) counts 47 map folders.
-7. Tile count: spec 11,471 of 16,639 against report 04 14,459 of 16,523 (ISS-105, under re-count).
-8. `.map` count: spec 15,118 (2026-11-29; 13,938 on 2026-10-04, not reproduced) against report 01 18,309 (2026-11-27). Not in ISS-107.
-9. Timetable file counts: three sources, three numbers (see [Timetable](#timetable)). Not in ISS-107.
-10. `.hof` count: 626 (report 01), 27,729 (report 02), 27,779 (hof spec). Not in ISS-107.
-11. `.prt` count: 16,071 (report 01, explained by 16,060 tile files plus 11 other names) against 13,344 (report 02) and 16,060 (tiles spec, 2026-11-29). ISS-107 names the `.prt` pair; report 02's older figure is not reconciled.
+7. Tile count: spec 11,471 of 16,639 against report 04 14,459 of 16,523 (OPTS-105, under re-count).
+8. `.map` count: spec 15,118 (2026-11-29; 13,938 on 2026-10-04, not reproduced) against report 01 18,309 (2026-11-27). Not in OPTS-107.
+9. Timetable file counts: three sources, three numbers (see [Timetable](#timetable)). Not in OPTS-107.
+10. `.hof` count: 626 (report 01), 27,729 (report 02), 27,779 (hof spec). Not in OPTS-107.
+11. `.prt` count: 16,071 (report 01, explained by 16,060 tile files plus 11 other names) against 13,344 (report 02) and 16,060 (tiles spec, 2026-11-29). OPTS-107 names the `.prt` pair; report 02's older figure is not reconciled.
 12. `Q-M01` is used for two different questions: the tile size and origin (`tiles.md`), and the world-space axis signs (strategy §8.2). This file uses the tile-size meaning and marks the axis question as open.
 13. Lists parser: the module doc of `crates/opts-omsi-map/src/formats/map/lists.rs:7` says the legacy syntax is read into its `groups`; the `opts-omsi-ailist` crate doc says that crate holds the legacy syntax. The design page's `formats/map/lists/legacy.rs` does not exist (checked 2026-12-14). Code documentation is inconsistent.
-14. `ai-traffic.md` §2 and §7 place parsing in `opts-core`. The parsers are in `opts-omsi-*` (ISS-103).
+14. `ai-traffic.md` §2 and §7 place parsing in `opts-core`. The parsers are in `opts-omsi-*` (OPTS-103).
 15. `Course`: no spec defines it; report 03 calls the route code's second part a course; the code calls it a route number (`crates/opts-omsi-vehicles/src/formats/vehicles/hof.rs:74`).
 16. Join tolerance: the lists of AI road traffic §3.1 give 0.25 m; the code default `position_tolerance` is 0.75 m (`crates/opts-traffic-lanes/src/graph/lane.rs:72`). Which one the join uses is ❓.
 17. Conflict module: the design page names `opts_traffic::conflict`; the code is `crates/opts-traffic-lanes/src/conflict.rs`.

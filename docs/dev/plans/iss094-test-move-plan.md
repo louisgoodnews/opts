@@ -1,6 +1,6 @@
-# ISS-094 test move plan
+# OPTS-094 test move plan
 
-Status: planning only. No file has been moved. Owner decisions: [ISS-094](../../planning/issues/tasks/ISS-094-move-in-source-tests-to-tests-dirs.md)
+Status: planning only. No file has been moved. Owner decisions: [OPTS-094](../../planning/issues/tasks/OPTS-094-move-in-source-tests-to-tests-dirs.md)
 (2026-12-21). Measured at commit `23ee0091` (base of `agent/iss094-plan`).
 
 ## 1. Inventory
@@ -18,15 +18,15 @@ Grep used (run from the repository root, `crates/*/src` only):
 | :--- | ---: | :--- |
 | Crates with a cfg(test) gate in `src/` | 61 of 131 | 70 crates have none |
 | Source files with a cfg(test) gate | 546 | |
-| Sibling `tests.rs` files | 355 | ISS-094 says 362; the tree now has 355 |
+| Sibling `tests.rs` files | 355 | OPTS-094 says 362; the tree now has 355 |
 | Test `mod x;` declarations | 408 | includes 13 `#[path]` test files |
 | Inline test modules | 162 | |
 
-Four crates named in ISS-094 are already done, not pending: `opts-light-quality`,
+Four crates named in OPTS-094 are already done, not pending: `opts-light-quality`,
 `opts-spatial-zones`, `opts-sim-passengers` have no cfg(test) gate left in `src/`, and their tests sit in
 `tests/` (commits `667ee978`, `cd98f622`, `79e6c4b2`). `opts-traffic` and `opts-traffic-lanes`
 are partly done (commits `48eb812d`, `8fd653b4`); `opts-traffic` still has `src/agent.rs:242 mod tests;`.
-The ISS-094 figures (2,394 of 6,103 lines in `opts-traffic`) predate the splits and are stale.
+The OPTS-094 figures (2,394 of 6,103 lines in `opts-traffic`) predate the splits and are stale.
 
 ## 2. Batch order
 
@@ -75,19 +75,19 @@ batches, and see section 4.
 ## 4. Risks
 
 1. **pub(crate) does not reach integration tests (decision needed).** A file under `tests/` is a
-   separate crate. It can only see `pub` items. Widening to `pub(crate)`, as ISS-094 says, will not
+   separate crate. It can only see `pub` items. Widening to `pub(crate)`, as OPTS-094 says, will not
    compile for any test that moves to `tests/`. The real choices are: (a) `pub` items, which add public
    API that needs rustdoc (CLAUDE.md section 10) and a semver commitment; (b) a `#[doc(hidden)] pub`
    test-support module behind a cargo feature, enabled by a dev-dependency on the crate itself; or
    (c) keep those few tests unit-level under `src/`. Owner decision needed before any batch with a
-   private-item use. Each widening must be listed in ISS-094 before merge.
+   private-item use. Each widening must be listed in OPTS-094 before merge.
 2. **Relative `include_str!` paths.** Six `include_str!` calls in `opts-game` tests use paths relative
    to the file (`crates/opts-game/src/settings_screen/info/tests.rs:10,14`,
    `.../scan_status/tests/text_tests.rs:11,15`, `crates/opts-game/src/shell/tests.rs:37,38`). Moving a
    file changes its depth, so these must be rewritten. The 19 files with `include_str!`/`include_bytes!`
    in `src/` need the same check.
 3. **Path rewrites conflict with "moved, not edited".** 346 of the 355 sibling files use `super::`, and
-   116 use `super::super` or `crate::`. These must become crate paths. ISS-094 allows `use` rewrites; state it
+   116 use `super::super` or `crate::`. These must become crate paths. OPTS-094 allows `use` rewrites; state it
    in the issue. Earlier commits already changed test bodies (`48eb812d` edited `roads.rs` and
    `geometry.rs`), against the rule.
 4. **Environment-dependent tests.** 11 `src/` files use `CARGO_MANIFEST_DIR` and 10 use
@@ -98,12 +98,12 @@ batches, and see section 4.
    150-line rule. About 37 `tests/` files already exceed 150 lines and are not reported, so test files
    look exempt. Confirm after B1 rather than assume.
 6. **Budget clause is obsolete.** The crate budget was dropped on 2026-11-27
-   (`6780c232`, `docs/dev/crate-budget.txt` removed). The ISS-094 "budget re-measured and lowered"
-   step cannot be done. Update ISS-094 in the same change (CLAUDE.md section 10).
+   (`6780c232`, `docs/dev/crate-budget.txt` removed). The OPTS-094 "budget re-measured and lowered"
+   step cannot be done. Update OPTS-094 in the same change (CLAUDE.md section 10).
 7. **Baseline audit failure.** `python3 scripts/structure_audit.py check` fails on master before any
    move: `crates/opts-world-load/src/load_job.rs` is 151 lines and not in `structure-known.txt`. Fix or
    record it first, or every batch will report it.
-8. **Unverified earlier moves.** Eight ISS-094 commits (`48eb812d` to `00890c8a`) say
+8. **Unverified earlier moves.** Eight OPTS-094 commits (`48eb812d` to `00890c8a`) say
    "Hook skipped: no-build phase, the code is not compiled or tested yet." Run the full gate on them
    before B2.
 9. **Build and disk.** The root disk has 1.6 GB free (98% used). The full gate cannot run here. Each
@@ -115,4 +115,4 @@ batches, and see section 4.
 1. Owner decides the widening route (risk 1).
 2. Fix the baseline audit failure (risk 7) and verify the 8 earlier commits (risk 8).
 3. Run B1 (opts-wav) in a worktree with room; run the gate; record the exit code.
-4. Batch by batch, B2 to B5, each crate separately, with its widening list in ISS-094 before merge.
+4. Batch by batch, B2 to B5, each crate separately, with its widening list in OPTS-094 before merge.

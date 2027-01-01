@@ -1,4 +1,4 @@
-//! Texchange masters (ISS-130): a material that names a `[newtexchangemaster]` name with no file
+//! Texchange masters (OPTS-130): a material that names a `[newtexchangemaster]` name with no file
 //! of its own resolves to the master's default entry (the first one). Synthetic `chtex` text and
 //! pictures only, under `CARGO_TARGET_TMPDIR`; the installed game is not read.
 

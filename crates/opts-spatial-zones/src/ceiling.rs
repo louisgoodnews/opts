@@ -1,4 +1,4 @@
-//! The covered-section rule, the facade over `opts-spatial-zones-core::ceiling` (ISS-092). The
+//! The covered-section rule, the facade over `opts-spatial-zones-core::ceiling` (OPTS-092). The
 //! rule and its constants are pure and live in the core; this module returns the Bevy zone
 //! component so the tile loader can spawn it.
 

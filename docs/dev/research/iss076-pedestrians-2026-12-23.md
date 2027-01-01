@@ -1,8 +1,8 @@
-# ISS-076: Pedestrians: crossings and signals, holidays, separation and LOD
+# OPTS-076: Pedestrians: crossings and signals, holidays, separation and LOD
 
 | Field | Value |
 | :--- | :--- |
-| Issue(s) | [ISS-076](../../planning/issues/tasks/ISS-076-pedestrians-crossings-holidays-lod.md); milestone [M-0050](../../src/roadmap/phase-4/M-0050.md); related [M-0049](../../src/roadmap/phase-4/M-0049.md), [M-0113](../../src/roadmap/phase-11/M-0113.md); design [Pedestrians](../../src/simulation/pedestrians.md); decision [0015](../../decisions/0015-holidays-deferred-in-day-rule.md) |
+| Issue(s) | [OPTS-076](../../planning/issues/tasks/OPTS-076-pedestrians-crossings-holidays-lod.md); milestone [M-0050](../../src/roadmap/phase-4/M-0050.md); related [M-0049](../../src/roadmap/phase-4/M-0049.md), [M-0113](../../src/roadmap/phase-11/M-0113.md); design [Pedestrians](../../src/simulation/pedestrians.md); decision [0015](../../decisions/0015-holidays-deferred-in-day-rule.md) |
 | Date | 2026-12-23 |
 | Base commit | `99709fa0` |
 | Scope | Desk research: repository and public sources. No build, no game run, no OMSI installation. |
@@ -87,7 +87,7 @@ Signalled crossing (path with a light):
 4. Fallback when the light is unknown (no program, or attached crossing with no program): open, as now, and log it once per crossing.
 
 Unsignalled crossing (no light on the path):
-5. Walkers do not hold. Vehicles should yield (see StVO §26 in §4). This is an AI-traffic change, not a walker change. It needs a conflict model: a walker on a crossing lane makes it occupied; a vehicle that would enter a crossing lane with walkers within its stopping distance waits. Cost: one more conflict zone type in `opts_traffic`. Not part of ISS-076's close.
+5. Walkers do not hold. Vehicles should yield (see StVO §26 in §4). This is an AI-traffic change, not a walker change. It needs a conflict model: a walker on a crossing lane makes it occupied; a vehicle that would enter a crossing lane with walkers within its stopping distance waits. Cost: one more conflict zone type in `opts_traffic`. Not part of OPTS-076's close.
 
 Acceptance test proposal: a walker arrives at a crossing governed by a program that is `Stop` for 10 s, then `Go`. Expected: it waits until `Go`, then enters. Test already exists for the closed case (`7b936683`); add the yellow case and the attached-crossing case.
 
@@ -165,7 +165,7 @@ Walkers that overlap when they share a band and offset (design page §4) are sti
 | Decision | Option B: holidays are not applied to the timetable day rule yet; keep the rule and record the open question "does OMSI run Mo–Fr tours on a public holiday, or only Sunday tours?" | same, Decision section |
 | Walkers | Not mentioned in the decision | same |
 
-Decision 0015 does not decide anything for walkers. The ISS-076 card's "holidays open" line predates the code for walkers and does not refer to 0015.
+Decision 0015 does not decide anything for walkers. The OPTS-076 card's "holidays open" line predates the code for walkers and does not refer to 0015.
 
 ### 6.2 What the code does for walkers ([K])
 
@@ -217,7 +217,7 @@ Acceptance: a table with the numbers, the hardware, and the commit hash. The run
 
 | Question | Who or what can settle it | Exact next step |
 | :--- | :--- | :--- |
-| Does a walker see a red light at a footpath crossing in a game run? (ISS-076 done-when) | Owner, with a map that has a `[use_traffic_light]` crossing (for example a junction on Berlin-Spandau or Gladbeck) | Start the game with `--pedestrians 40`, find a crossing with a red light on the traffic clock, record a short screen capture or a log line from `set_crossing_aspects` |
+| Does a walker see a red light at a footpath crossing in a game run? (OPTS-076 done-when) | Owner, with a map that has a `[use_traffic_light]` crossing (for example a junction on Berlin-Spandau or Gladbeck) | Start the game with `--pedestrians 40`, find a crossing with a red light on the traffic clock, record a short screen capture or a log line from `set_crossing_aspects` |
 | Does OMSI hold pedestrians on a red light, and what does yellow mean for them? | OMSI behaviour in a game run; OMSI docs | Watch a walker at a red crossing in OMSI itself on the owner's install (not available here); record the result in `sco.md` or `pedestrians.md` |
 | Which end of a crossing path is the stop line for walkers? | `sco.md` `[path]` parameters (which field gives the direction is not confirmed ❓) and an OMSI observation | Read the `[path]` parameter table (`sco.md`, `[path]` parameters, around line 426–445) for the field that gives a crossing's direction (not confirmed ❓), record it, then pick the entry end |
 | Do attached objects' crossings get a program? | Code read | Check whether `tile.objects` (`crates/opts-world-load/src/traffic/graph/source.rs:85`) contains attached objects; add a test with an attached crossing |
@@ -230,7 +230,7 @@ Acceptance: a table with the numbers, the hardware, and the commit hash. The run
 
 ## Follow-ups for other files
 
-Stale or wrong lines found. I did not edit these files (write scope is the note and ISS-076 only).
+Stale or wrong lines found. I did not edit these files (write scope is the note and OPTS-076 only).
 
 | File:line | Claim | Actual |
 | :--- | :--- | :--- |
@@ -240,8 +240,8 @@ Stale or wrong lines found. I did not edit these files (write scope is the note 
 | `docs/src/simulation/pedestrians.md:44` | "LOD ... a billboard or frozen pose would be cheaper" | Frozen pose built (`lod.rs:23-28`, `walker.rs:118`); no measurement |
 | `docs/src/roadmap/phase-4/M-0050.md:7` | "crossings/signals, holidays, separation and LOD open" | Crossings, holds, separation rule and frozen LOD are built (§2) |
 | `docs/src/roadmap/phase-4/M-0050.md:18` | Cites `crates/opts-game/src/in_game/omsi_world/pedestrians.rs` | File does not exist; the function is `crates/opts-world-load/src/pedestrians/systems/spawn.rs:13` |
-| `docs/dev/issues/ISS-076-pedestrians-crossings-holidays-lod.md` "Next" 1 | "Specify crossings and signals against the traffic signal programs in M-0049." | Done in code (§2, §3.2) |
-| `docs/dev/issues/ISS-076-…md` "Next" 2 | "Add holidays from the settings the card names" | Holidays read since 2026-11-27 but no effect (§6.2) |
+| `docs/dev/issues/OPTS-076-pedestrians-crossings-holidays-lod.md` "Next" 1 | "Specify crossings and signals against the traffic signal programs in M-0049." | Done in code (§2, §3.2) |
+| `docs/dev/issues/OPTS-076-…md` "Next" 2 | "Add holidays from the settings the card names" | Holidays read since 2026-11-27 but no effect (§6.2) |
 | `docs/src/formats/text/sco.md` Q-SCO-009 | answered, fine | — |
 | `crates/opts-pedestrian-rules/src/lod.rs:3-6` | "The design names a billboard or a frozen pose" | Fine; the design page wording differs (see above) |
 | `crates/opts-holidays/src/calendar.rs:62-66` | "the density profiles treat holidays as Sundays too (`lists/density.rs`), but the file does not say it" | The density profile has no holiday rule at all (`density.rs:56-58`): the holiday kind only reaches `covers`, which is always true for `days == 0`. Wording overstates |

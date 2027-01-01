@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.oop` option presets: keyword-block reader (ISS-114)."
+description = "OMSI 2 `.oop` option presets: keyword-block reader (OPTS-114)."
 repository.workspace = true
 
 [lints]

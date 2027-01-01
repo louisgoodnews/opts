@@ -1,4 +1,4 @@
-//! The `log` group (ISS-192): `opts-cli log tail <file> [lines]` prints the last lines of a log
+//! The `log` group (OPTS-192): `opts-cli log tail <file> [lines]` prints the last lines of a log
 //! file. It reads only that file, so it works with no control server running. Changing log levels
 //! is not local: the game holds the logger, so that stays the server method `log.filter`.
 

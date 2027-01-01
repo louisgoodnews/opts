@@ -1,4 +1,4 @@
-//! Tile streaming off the frame thread (ISS-070, M-0024 phase B): reading and parsing a tile file
+//! Tile streaming off the frame thread (OPTS-070, M-0024 phase B): reading and parsing a tile file
 //! as an async chunk job, and the coordinator that queues, runs and collects those jobs.
 //!
 //! The tile build itself (entities, meshes, textures) stays on the frame thread, because it needs

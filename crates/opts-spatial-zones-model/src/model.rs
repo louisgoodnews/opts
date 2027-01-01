@@ -1,5 +1,5 @@
 //! The pure zone model: ids, kinds, the zone box as plain data and the shape the sampler and the
-//! query read. The Bevy component wraps [`ZoneBox`] in `opts-spatial-zones` (ISS-092).
+//! query read. The Bevy component wraps [`ZoneBox`] in `opts-spatial-zones` (OPTS-092).
 
 use glam::Vec2;
 

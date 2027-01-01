@@ -1,4 +1,4 @@
-//! Redaction helpers for sensitive keys in log events and text (ISS-152 story L).
+//! Redaction helpers for sensitive keys in log events and text (OPTS-152 story L).
 //!
 //! Matches key names case-insensitively against [`DEFAULT_SENSITIVE_KEYS`] plus any
 //! caller-supplied extra key fragments, replacing values with [`REDACTED`].

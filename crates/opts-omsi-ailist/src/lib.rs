@@ -2,7 +2,7 @@
 //!
 //! The AI group types (`AiEntry`, `AiGroup`) and the legacy `[ailist]`/`[aigroup]` syntax that
 //! fills them (`docs/src/formats/map/lists.md`, "Legacy syntax"). Split out of `opts-omsi-map`
-//! (ISS-072) so the legacy reader has its own budget. `opts-omsi-map` re-exports both types, so
+//! (OPTS-072) so the legacy reader has its own budget. `opts-omsi-map` re-exports both types, so
 //! `formats::map::lists::AiEntry` and `formats::map::lists::AiGroup` keep their paths.
 //!
 //! Pure in-memory parsing over keyword-block parameters: no file I/O, no engine, no OMSI binaries.

@@ -1,4 +1,4 @@
-//! The passenger rig's side of the world load (ISS-064): `opts-world-load` attaches a vehicle's rig
+//! The passenger rig's side of the world load (OPTS-064): `opts-world-load` attaches a vehicle's rig
 //! and joins the units of its chain through `PassengerHooks`, and this forwards each call to
 //! `PassengerRig` with the same arguments.
 

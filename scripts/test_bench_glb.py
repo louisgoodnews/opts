@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the bench .glb reader and the V2/V3 checks (ISS-208, step 2). No Blender needed.
+"""Unit tests for the bench .glb reader and the V2/V3 checks (OPTS-208, step 2). No Blender needed.
 Run: python3 scripts/test_bench_glb.py"""
 import hashlib
 import json

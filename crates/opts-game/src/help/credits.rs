@@ -1,4 +1,4 @@
-//! *Help -> Credits* (ISS-082): the project's credits and the third-party components. The
+//! *Help -> Credits* (OPTS-082): the project's credits and the third-party components. The
 //! project text is the copyright line of `LICENSE-MIT` and the licence wording of
 //! `docs/src/contributing/legal-licensing.md`; the component list is the one of the About tab
 //! ([`super::about::COMPONENTS`]), so the two cannot drift apart.

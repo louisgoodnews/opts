@@ -432,7 +432,7 @@ If `unsafe` is truly necessary, it must include:
 
 `unsafe` is not banned. It is gated.
 
-**Owner exception (decided 2026-12-11, wording confirmed 2026-12-12, ISS-182).**
+**Owner exception (decided 2026-12-11, wording confirmed 2026-12-12, OPTS-182).**
 `unsafe` is allowed in one reviewed crate per milestone, and each such crate is
 reviewed before merge:
 

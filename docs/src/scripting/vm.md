@@ -2,8 +2,8 @@
 
 The VM runs a script that the checker accepted. It lives in the crate `opts-script-lang`
 (layer L2, no engine dependency), in `crates/opts-script-lang/src/vm/`. Strategy item T3 and its
-acceptance tests A2 and A3 are in [ISS-219](../../dev/research/opts-scripting/219-strategy.md)
-and [ISS-222](../../planning/issues/tasks/ISS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md).
+acceptance tests A2 and A3 are in [OPTS-219](../../dev/research/opts-scripting/219-strategy.md)
+and [OPTS-222](../../planning/issues/tasks/OPTS-222-bytecode-compiler-and-vm-derived-from-opts-sim-count-based-budget-per.md).
 
 ## Pipeline
 
@@ -34,5 +34,5 @@ and [ISS-222](../../planning/issues/tasks/ISS-222-bytecode-compiler-and-vm-deriv
 
 Only the object kind has host items in this slice: `ctx.step`, `ctx.dt`, `self.name`, `self.lit`
 (writable), and `print`. A vehicle or person host item compiles to an `Unsupported` diagnostic
-until the owners decide the surface (ISS-246). The checker still runs before the VM, so host items
+until the owners decide the surface (OPTS-246). The checker still runs before the VM, so host items
 of another kind never reach the compiler.

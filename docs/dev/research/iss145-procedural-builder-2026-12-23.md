@@ -1,8 +1,8 @@
-# ISS-145: procedural builder and asset library: open questions
+# OPTS-145: procedural builder and asset library: open questions
 
 | Field | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-145](../../planning/issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md); cards [M-0181](../../src/roadmap/phase-14/M-0181.md), [M-0051](../../src/roadmap/phase-6/M-0051.md), [M-0137](../../src/roadmap/phase-14/M-0137.md); decisions [0062](../../decisions/0062-editor-s1-start-and-loader-home.md), [0063](../../decisions/0063-editor-element-ids.md) |
+| **Issue(s)** | [OPTS-145](../../planning/issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md); cards [M-0181](../../src/roadmap/phase-14/M-0181.md), [M-0051](../../src/roadmap/phase-6/M-0051.md), [M-0137](../../src/roadmap/phase-14/M-0137.md); decisions [0062](../../decisions/0062-editor-s1-start-and-loader-home.md), [0063](../../decisions/0063-editor-element-ids.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
 | **Scope** | Desk research: repository and public sources. No build, no game run, no OMSI installation. |
@@ -265,13 +265,13 @@ Grass is not in the native model at all; it should follow vegetation once a gras
 
 | File | Line | Issue |
 | :--- | :--- | :--- |
-| [architecture.md](../../src/editor/architecture.md) | 137 | Puts generators in `opts-edit::generate`. ISS-145 and M-0181 say a new L2 crate with no Bevy. The two must agree before code. |
+| [architecture.md](../../src/editor/architecture.md) | 137 | Puts generators in `opts-edit::generate`. OPTS-145 and M-0181 say a new L2 crate with no Bevy. The two must agree before code. |
 | [content-maps.md](../../src/editor/content-maps.md) | 79 | Refers to "the map-generator research track (M-0038)". M-0038 is "Scrambled-Mesh Completion" (Phase 4, complete). The reference is stale. |
 | [architecture.md](../../src/editor/architecture.md) | 137 | Same M-0038 reference as above; stale. |
-| [implementation-strategy.md](../../src/editor/implementation-strategy.md) | 76 | Lists "houses, streets, walkways and trees". Rails and grass are missing from the list that ISS-145 and M-0181 name. |
+| [implementation-strategy.md](../../src/editor/implementation-strategy.md) | 76 | Lists "houses, streets, walkways and trees". Rails and grass are missing from the list that OPTS-145 and M-0181 name. |
 | [decision 0063](../../decisions/0063-editor-element-ids.md) | Decision 2 | Fixes UUID v7 for new splines. Generated splines need a stable ID on rerun; amendment needed (section 5.3). |
 | [CONTRIBUTING.md](../../../CONTRIBUTING.md) | 55 | Lists `opts-model` as L1. Consistent with the code, but a shared RNG cannot live there without a layer decision (section 4). |
-| [ISS-145](../../planning/issues/epics/ISS-145-epic-editor-procedural-builder-and-asset-library.md) | Scope | Says "a new L2 crate for generation rules". No crate exists yet; the name and layer are open. |
+| [OPTS-145](../../planning/issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md) | Scope | Says "a new L2 crate for generation rules". No crate exists yet; the name and layer are open. |
 | [M-0181](../../src/roadmap/phase-14/M-0181.md) | Phase A | "Decision on the owning crates" is still open; this note's section 4 and 7 supply the inputs. |
 
 ## 10. Sources

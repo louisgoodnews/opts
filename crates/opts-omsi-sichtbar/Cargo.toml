@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.sichtbar` and `.unsichtbar` files: keyword-block reader (ISS-123)."
+description = "OMSI 2 `.sichtbar` and `.unsichtbar` files: keyword-block reader (OPTS-123)."
 repository.workspace = true
 
 [lints]

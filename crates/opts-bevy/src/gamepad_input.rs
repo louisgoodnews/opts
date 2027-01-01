@@ -1,4 +1,4 @@
-//! Gamepad and steering wheel input for the player's vehicle (ISS-049, M-0035).
+//! Gamepad and steering wheel input for the player's vehicle (OPTS-049, M-0035).
 //!
 //! A wheel is a gamepad to Bevy, so one path serves both. The bindings are the settings
 //! `controls.pad.<id>` (see [`PAD_SETTINGS`]), read through the settings registry like the key

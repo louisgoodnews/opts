@@ -17,7 +17,7 @@ the gate never compile it. Fuzz targets are not part of the gate.
 
 Each target feeds arbitrary bytes to one reader and discards the result. A panic,
 an abort (including an allocation failure) or a timeout is a finding. The count
-bound of ISS-005 means a huge file-supplied count must fail cleanly without a large
+bound of OPTS-005 means a huge file-supplied count must fail cleanly without a large
 allocation.
 
 ## Seeds

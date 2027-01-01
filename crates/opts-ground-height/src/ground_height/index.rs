@@ -17,7 +17,7 @@ pub struct GroundIndex {
     /// The drivable surfaces of `[surface]` objects (junction and street plates): boxes whose top
     /// is the ground, per tile.
     pub(super) plates: ColliderGrid<(i32, i32)>,
-    /// The terrain of the resident tiles: the one height service the game samples (ISS-071).
+    /// The terrain of the resident tiles: the one height service the game samples (OPTS-071).
     pub(super) terrain: GroundElevationQuery,
     pub(super) cells: HashMap<(i32, i32), Vec<TileSample>>,
     pub start_tile: (i32, i32),

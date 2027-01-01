@@ -1,8 +1,8 @@
 # Anima: proposals for run and compile speed (research, 2026-12-31)
 
-Scope: make Anima fast to compile and fast to run, as a research input for [ISS-320](../../planning/issues/epics/ISS-320-anima-compile-speed.md) to [ISS-322](../../planning/issues/epics/ISS-322-anima-cost-measurement.md). Decided points are cited, not repeated: the VM, count budget, determinism and bytecode per pack ([ADR-0061 section 12](../../src/adr/0061-anima-language.md)); instances share one program (ADR section 12; proof A8); no cross-instance state writes within a tick (ADR section 2, "the order in which scripts run cannot change the result"); checks never look beyond one function ([ADR line 304](../../src/adr/0061-anima-language.md)); recursion banned in `tick` (part 1, functions, `A142`).
+Scope: make Anima fast to compile and fast to run, as a research input for [OPTS-320](../../planning/issues/epics/OPTS-320-anima-compile-speed.md) to [OPTS-322](../../planning/issues/epics/OPTS-322-anima-cost-measurement.md). Decided points are cited, not repeated: the VM, count budget, determinism and bytecode per pack ([ADR-0061 section 12](../../src/adr/0061-anima-language.md)); instances share one program (ADR section 12; proof A8); no cross-instance state writes within a tick (ADR section 2, "the order in which scripts run cannot change the result"); checks never look beyond one function ([ADR line 304](../../src/adr/0061-anima-language.md)); recursion banned in `tick` (part 1, functions, `A142`).
 
-**Source gap.** The `opts-anima` crate is not on `origin/master` yet. Its lexer, parser and statements are on `agent/anima-parser` ([ISS-260](../../planning/issues/tasks/ISS-260-anima-lexer.md), [ISS-261](../../planning/issues/tasks/ISS-261-anima-parser-declarations.md), [ISS-262](../../planning/issues/tasks/ISS-262-anima-parser-statements.md)). So the proposals below are from the specification and ADR only. No source line is cited for the crate. Every number is a target to measure, not a result.
+**Source gap.** The `opts-anima` crate is not on `origin/master` yet. Its lexer, parser and statements are on `agent/anima-parser` ([OPTS-260](../../planning/issues/tasks/OPTS-260-anima-lexer.md), [OPTS-261](../../planning/issues/tasks/OPTS-261-anima-parser-declarations.md), [OPTS-262](../../planning/issues/tasks/OPTS-262-anima-parser-statements.md)). So the proposals below are from the specification and ADR only. No source line is cited for the crate. Every number is a target to measure, not a result.
 
 ## Cost targets and how to measure them
 
@@ -20,11 +20,11 @@ Scope: make Anima fast to compile and fast to run, as a research input for [ISS-
 Each proposal gives (a) the cost, (b) the expected effect and uncertainty, (c) risk and spec part, (d) its kind.
 
 **P1. Intern names at lexing (parse, check).** Map every name to a `u32` symbol once per pack; spans as byte offsets.
-(a) parse, check. (b) Fewer string allocations and faster name lookup in the checker. Effect is likely modest; uncertain until measured. (c) No spec change; section 1.13 lexical rules only. (d) code, in ISS-260 before it merges. Prior art: standard (rustc `Symbol`); not novel.
+(a) parse, check. (b) Fewer string allocations and faster name lookup in the checker. Effect is likely modest; uncertain until measured. (c) No spec change; section 1.13 lexical rules only. (d) code, in OPTS-260 before it merges. Prior art: standard (rustc `Symbol`); not novel.
 
 **P2. Recheck by signature hash (check, compile).** Since inference never crosses a function, a body edit that keeps the signature needs only that function rechecked; callers are relinked. (a) check, compile after edit. (b) Edit latency falls from whole-pack to one function. Uncertainty: which types a signature names must be in the hash. (c) Depends on ADR section 12 "never looks beyond one function"; no spec change. (d) code. Prior art found: typed_python issue 433 (signature hash, relink callers), Rust RFC 1298 (external signature per function), sbt API hash. Not novel.
 
-**P3. Check everything, generate code only for reached types (startup, compile).** Checking stays complete; bytecode is generated only for types reached by placed instances or the `uses` list. (a) startup, compile. (b) Loading a pack with 200 types and 5 in use should skip most codegen. Uncertainty: errors in unused types still must surface, which conflicts with lazy codegen only if codegen finds errors. (c) Touches part 3 packs (3.1) and the load rules. Spec decision: [ISS-323](../../planning/issues/tasks/ISS-323-anima-performance-spec-decisions.md), point D1. (d) code, after D1. Prior art: lazy compilation in JITs; not novel.
+**P3. Check everything, generate code only for reached types (startup, compile).** Checking stays complete; bytecode is generated only for types reached by placed instances or the `uses` list. (a) startup, compile. (b) Loading a pack with 200 types and 5 in use should skip most codegen. Uncertainty: errors in unused types still must surface, which conflicts with lazy codegen only if codegen finds errors. (c) Touches part 3 packs (3.1) and the load rules. Spec decision: [OPTS-323](../../planning/issues/tasks/OPTS-323-anima-performance-spec-decisions.md), point D1. (d) code, after D1. Prior art: lazy compilation in JITs; not novel.
 
 **P4. Block-level budget charging (run).** The compiler sums the cost of each basic block and charges the budget once at block entry, instead of per instruction. (a) run. (b) Fewer budget checks in the VM loop. Uncertainty: the fault fires at block entry, not at the faulting instruction, so the reported position changes. (c) Touches the fault rules of part 4 (`A` fault, "a used-up budget") and part 3 budget. Spec decision D2. (d) code plus spec decision. Prior art: EVM and WebAssembly gas metering, DTVM (arXiv 2504.16552, block costs at compile time). A search for fault positions under block charging gave no answer; the position question is open. Not novel.
 
@@ -55,7 +55,7 @@ Per the owner's requirement, each novelty claim is checked against a search. Sea
 
 Everything else in this report is known practice. It is not claimed as novel.
 
-## Decisions for the owner (ISS-323)
+## Decisions for the owner (OPTS-323)
 
 - **D1.** Must errors in types that no instance uses fail the pack load? (P3)
 - **D2.** Where is the budget fault reported: at the block, or at the instruction? (P4)

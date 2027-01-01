@@ -1,8 +1,8 @@
-# ISS-070 and ISS-071: height service, normals, water, Rheinhausen, tile streaming threads: research
+# OPTS-070 and OPTS-071: height service, normals, water, Rheinhausen, tile streaming threads: research
 
 | Field | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-070](../../planning/issues/tasks/ISS-070-tile-streaming-async-jobs.md), [ISS-071](../../planning/issues/bugs/ISS-071-terrain-height-service-and-water.md) |
+| **Issue(s)** | [OPTS-070](../../planning/issues/tasks/OPTS-070-tile-streaming-async-jobs.md), [OPTS-071](../../planning/issues/bugs/OPTS-071-terrain-height-service-and-water.md) |
 | **Cards** | [M-0024](../../src/roadmap/phase-4/M-0024.md), [M-0025](../../src/roadmap/phase-4/M-0025.md), [M-0053](../../src/roadmap/phase-4/M-0053.md), [M-0186](../../src/roadmap/phase-20/M-0186.md), [M-0190](../../src/roadmap/phase-20/M-0190.md), [M-0089](../../src/roadmap/phase-4/M-0089.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
@@ -15,15 +15,15 @@ Line numbers are of the worktree at `99709fa0`, opened for this note. Tags: [K] 
 
 | Question | Answer | Confidence | Evidence section |
 | :--- | :--- | :--- | :--- |
-| ISS-071.1: how many height sources, and which should be the single service | Three query paths over two stores: `GroundElevationQuery` (terrain only), `GroundIndex::height_at` (terrain plus roads, plates and bridges), and `TileTerrain::height` used directly by the tile build. The issue's "two sources" is stale: `GroundIndex` already owns a `GroundElevationQuery`. Proposed single service: `GroundIndex`, with its terrain layer shared, not copied. | high (code), medium (proposal) | §2 |
-| ISS-071.2: how are normals computed, and are borders shared? | Normals are central differences over the grid (`opts-terrain-core/src/normals.rs`). Border normals are stitched when the second tile of a pair is built (`tile_ground/border_normals.rs:41-57`). Border heights are shared in about 74 to 91 % of pairs; the rest step by up to 13.7 m (`terrain-rendering.md` §1). Final state does not depend on build order; the transient state does. | high | §3 |
-| ISS-071.3: is there a wave surface? | Yes, since commits `d5b24fbf` and `5b7d039e`: two sine trains of 6 cm and 4 cm, scaled by depth (`water/waves.rs`). The docs and the issue are stale. Vertex displacement on a 5 to 6.5 m grid is under-sampled for the 6.5 m wavelength. Recommendation: fragment-shader or normal-map waves, no vertex displacement at this resolution. | medium (code read, not seen in a run) | §4 |
-| ISS-071.4: Rheinhausen floating object | Not reproduced; cause unknown. Audit F-007 has no camera position. Two audit probes ruled out terrain triangulation and absolute-height bridges. A 2026-10-17 height-reference rule (crossings with `[splinehelper]` are absolute) is implemented in code and may explain it; that is an inference, not verified. Needs the entry point "Juliansberg" and one camera position, then a screenshot compared with OMSI. | high (status), low (cause) | §5 |
-| ISS-070: what runs off the frame thread today? | Only the file read and parse of a tile's base `.map` file, for the first two queued tiles (`tile/streaming.rs:19-34`, `map_stream/coordinator.rs:118-123`, `map_stream/parse.rs:27-31`). Everything else of a tile load runs on the frame thread, in steps of the budgeted build. Other threads exist (entry-point resolver, mip-cache prune, control server) and are not on the tile path. | high | §6.1 |
-| ISS-070: do the measurements support doing more? | For driving: no. Step 2 (M-0089, Spandau, one flight) gives a worst frame of 36.9 ms and zero frames above 50 ms. For the loading screen: the cost is cold model and texture loads, not the tile parse (parse is 1.3 % of a build). The async prefetch was delivered without a measured frame-time effect (M-0024). | medium (one map, one machine) | §6.3 |
-| ISS-070: can the "Done when" measurement clause be met? | Literally, yes: M-0089 records a measurement. But it covers one dense map, no traffic (Q-SP03 open), no repetitions, and not the prefetch that the issue's first clause is about. Later docs (M-0186, perf audit 2026-12-11) still cite 40 to 80 ms spawn spikes from an older Bad Hügelsdorf profile. Verdict: partly met; the owner should decide whether Spandau-only evidence is enough. | medium | §6.5 |
+| OPTS-071.1: how many height sources, and which should be the single service | Three query paths over two stores: `GroundElevationQuery` (terrain only), `GroundIndex::height_at` (terrain plus roads, plates and bridges), and `TileTerrain::height` used directly by the tile build. The issue's "two sources" is stale: `GroundIndex` already owns a `GroundElevationQuery`. Proposed single service: `GroundIndex`, with its terrain layer shared, not copied. | high (code), medium (proposal) | §2 |
+| OPTS-071.2: how are normals computed, and are borders shared? | Normals are central differences over the grid (`opts-terrain-core/src/normals.rs`). Border normals are stitched when the second tile of a pair is built (`tile_ground/border_normals.rs:41-57`). Border heights are shared in about 74 to 91 % of pairs; the rest step by up to 13.7 m (`terrain-rendering.md` §1). Final state does not depend on build order; the transient state does. | high | §3 |
+| OPTS-071.3: is there a wave surface? | Yes, since commits `d5b24fbf` and `5b7d039e`: two sine trains of 6 cm and 4 cm, scaled by depth (`water/waves.rs`). The docs and the issue are stale. Vertex displacement on a 5 to 6.5 m grid is under-sampled for the 6.5 m wavelength. Recommendation: fragment-shader or normal-map waves, no vertex displacement at this resolution. | medium (code read, not seen in a run) | §4 |
+| OPTS-071.4: Rheinhausen floating object | Not reproduced; cause unknown. Audit F-007 has no camera position. Two audit probes ruled out terrain triangulation and absolute-height bridges. A 2026-10-17 height-reference rule (crossings with `[splinehelper]` are absolute) is implemented in code and may explain it; that is an inference, not verified. Needs the entry point "Juliansberg" and one camera position, then a screenshot compared with OMSI. | high (status), low (cause) | §5 |
+| OPTS-070: what runs off the frame thread today? | Only the file read and parse of a tile's base `.map` file, for the first two queued tiles (`tile/streaming.rs:19-34`, `map_stream/coordinator.rs:118-123`, `map_stream/parse.rs:27-31`). Everything else of a tile load runs on the frame thread, in steps of the budgeted build. Other threads exist (entry-point resolver, mip-cache prune, control server) and are not on the tile path. | high | §6.1 |
+| OPTS-070: do the measurements support doing more? | For driving: no. Step 2 (M-0089, Spandau, one flight) gives a worst frame of 36.9 ms and zero frames above 50 ms. For the loading screen: the cost is cold model and texture loads, not the tile parse (parse is 1.3 % of a build). The async prefetch was delivered without a measured frame-time effect (M-0024). | medium (one map, one machine) | §6.3 |
+| OPTS-070: can the "Done when" measurement clause be met? | Literally, yes: M-0089 records a measurement. But it covers one dense map, no traffic (Q-SP03 open), no repetitions, and not the prefetch that the issue's first clause is about. Later docs (M-0186, perf audit 2026-12-11) still cite 40 to 80 ms spawn spikes from an older Bad Hügelsdorf profile. Verdict: partly met; the owner should decide whether Spandau-only evidence is enough. | medium | §6.5 |
 
-## 2. ISS-071 item 1: ground height sources
+## 2. OPTS-071 item 1: ground height sources
 
 ### 2.1 Inventory at this commit
 
@@ -48,9 +48,9 @@ Line numbers are of the worktree at `99709fa0`, opened for this note. Tags: [K] 
 
 | Claim | Where | Status at 99709fa0 |
 | :--- | :--- | :--- |
-| `GroundElevationQuery` (`opts-bevy`) is used only by `terrain_query.rs` and its test | ISS-071 Evidence | Stale. The type moved to `opts-terrain-core/src/query.rs:21`; `GroundIndex` holds it (`index.rs:21`) and every game height read goes through it. M-0025 notes this (2026-11-30 status). |
-| "the game samples its own `GroundIndex`" | ISS-071 Problem 1 | Half true: the game reads `GroundIndex`, which wraps the query. The real gap is the road and plate layer, which the query lacks. |
-| "9 files under `opts-game/src` still use `GroundIndex`" | ISS-071 Evidence | Recount: 10 files (`control_terrain.rs`, `ground_follow.rs`, `ground_follow/sample.rs`, `ground_follow/wheels.rs`, `omsi_world/mod.rs`, `resources.rs`, `weather/fog.rs`, `weather/puddles/spawn.rs`, `weather/puddles/update.rs`, and `weather/puddles.rs`, which names it in docs only). |
+| `GroundElevationQuery` (`opts-bevy`) is used only by `terrain_query.rs` and its test | OPTS-071 Evidence | Stale. The type moved to `opts-terrain-core/src/query.rs:21`; `GroundIndex` holds it (`index.rs:21`) and every game height read goes through it. M-0025 notes this (2026-11-30 status). |
+| "the game samples its own `GroundIndex`" | OPTS-071 Problem 1 | Half true: the game reads `GroundIndex`, which wraps the query. The real gap is the road and plate layer, which the query lacks. |
+| "9 files under `opts-game/src` still use `GroundIndex`" | OPTS-071 Evidence | Recount: 10 files (`control_terrain.rs`, `ground_follow.rs`, `ground_follow/sample.rs`, `ground_follow/wheels.rs`, `omsi_world/mod.rs`, `resources.rs`, `weather/fog.rs`, `weather/puddles/spawn.rs`, `weather/puddles/update.rs`, and `weather/puddles.rs`, which names it in docs only). |
 | "the game still uses its own `GroundIndex`" | M-0025 line 52 | Stale in the sense of "own copy": the index is shared with world-load. |
 | `docs/src/architecture/terrain-rendering.md` §5 names `opts-game::ground_height` | terrain-rendering §5 | Stale path. The code is `opts-ground-height/src/ground_height/query.rs`. |
 | "one copy of the terrain" is the open point (per-tile clone) | terrain-rendering §5; M-0025 line 58 | Still true, but there are two clones per tile build: one into the per-tile index (`tile_build/steps/surfaces.rs:41-45`) and one into the resident index (`surfaces.rs:51-58`). Each grid is 3,721 `f32` (about 15 KB, `tiles.md` `.map.terrain` table), so the cost is memory, not frame time. |
@@ -63,7 +63,7 @@ Make `GroundIndex::height_at` the single service, because it is the only one tha
 2. Remove the TEMPORARY sampler (`sample.rs:11-12`) by making `sample_consist_ground` the only articulation path. The issue's "temporary sampler named in M-0053" is this one.
 3. The "same height from both paths" test exists in `crates/opts-ground-height/tests/height_service.rs`. M-0025 reports 4 passed on 2026-11-30. This note did not run it; re-run it under the owner's gate before the path is removed.
 
-## 3. ISS-071 item 2: normals at tile borders
+## 3. OPTS-071 item 2: normals at tile borders
 
 ### 3.1 How normals are computed now
 
@@ -103,7 +103,7 @@ Caveat (inference, not measured): the beyond values use the carved grid, while t
 - Q-TR-01 (is the seam visible?) needs a screenshot of a sloped border, after both tiles are built and during streaming. No game run was done here.
 - The existing test `crates/opts-bevy/tests/terrain_normals.rs` (`the_two_tiles_of_a_border_agree_on_its_normals_once_stitched`) covers the agreement. Not run here.
 
-## 4. ISS-071 item 3: water waves
+## 4. OPTS-071 item 3: water waves
 
 ### 4.1 How water is rendered now
 
@@ -114,7 +114,7 @@ Caveat (inference, not measured): the beyond values use the carved grid, while t
 - Animation: `animate_water_waves` (`waves.rs:68`) rewrites the positions of every water mesh each frame. `WaterWavesPlugin` (`waves.rs:83`) is added by `crates/opts-bevy/src/plugin.rs:136`. Each water surface gets a `WaterWaves` component at `crates/opts-world-load/src/tile_ground/water_splines.rs:60`, built by `build_water_surface` at `water_splines.rs:48`.
 - Commits `d5b24fbf` (depth-scaled waves), `5b7d039e` (move the surfaces) and `bdb23f45` (mutable binding) are in this worktree's history. Only the code above was read, not the diffs.
 
-Stale statements: `terrain-rendering.md` §7 ("No waves"), §8 row "WaterMeshBuilder ... no wave displacement", the M-0025 Phase B line for `build_water_mesh` ("no wave displacement"), and ISS-071 item 3 all predate these commits.
+Stale statements: `terrain-rendering.md` §7 ("No waves"), §8 row "WaterMeshBuilder ... no wave displacement", the M-0025 Phase B line for `build_water_mesh` ("no wave displacement"), and OPTS-071 item 3 all predate these commits.
 
 ### 4.2 Is vertex displacement worth it at this resolution?
 
@@ -123,7 +123,7 @@ Facts:
 - Grid spacing equals the terrain cell (5 to 6.44 m). A sampled sine needs at least two samples per wavelength. At 5 m cells the 6.5 m train has 1.3 samples per wavelength; at 6.2 m (Spandau) about 1.05; the 9 m train has 1.4 to 1.8. That is below the Nyquist rate. Inference: the vertices will show aliasing or a slow shimmer of the grid rather than the wave shape. Not seen in a run.
 - Cost: `animate_water_waves` calls `get_mut` on every water mesh every frame, so each surface's position buffer is re-uploaded each frame. The cost scales with water vertices. Not measured here.
 
-Public literature (ISS-071 asks about Gerstner and sum-of-sines):
+Public literature (OPTS-071 asks about Gerstner and sum-of-sines):
 
 - 🌐 Gerstner (trochoidal) waves are an exact solution for periodic surface waves on deep water. The free surface is an inverted trochoid, with sharper crests and flat troughs. In computer graphics a multi-component, multi-directional extension is used, often with FFT for real-time use (S3, fetched). The same article cites Tessendorf (2001) for the FFT approach (S3, fetched; the Tessendorf notes were not reached, see §7).
 - 🌐 GPU Gems chapter 1 (Finch) argues that a sum of sines is not as ad hoc as often presented; plain sines give too much roll, so Gerstner waves are used for rough seas. It cites a four-sine vertex shader (Isidoro, 2002) and three Gerstner waves (Laeuchli, 2002) (S4, snippet only).
@@ -140,7 +140,7 @@ Normal-based shading, not vertex displacement, at this grid:
 
 This is a proposal. Whether OMSI draws waves at all is open (Q-TR-03, Q-TR-05).
 
-## 5. ISS-071 item 4: Rheinhausen floating object
+## 5. OPTS-071 item 4: Rheinhausen floating object
 
 ### 5.1 What the docs say
 
@@ -162,7 +162,7 @@ This is a proposal. Whether OMSI draws waves at all is open (Q-TR-03, Q-TR-05).
 3. An OMSI reference shot at the same position, from the owner's own installation (ADR-0002 forbids reading OMSI binaries; a screenshot is not that).
 4. Trace the object's `.sco` flags and its placement path (`[object]`, `[splineAttachement]`, `[surface]`). Then decide.
 
-## 6. ISS-070: tile streaming and the frame thread
+## 6. OPTS-070: tile streaming and the frame thread
 
 ### 6.1 What runs off the frame thread on the tile path
 
@@ -220,7 +220,7 @@ Limits (stated in the doc or here): one machine (16 cores), one dense map (Spand
 
 ### 6.5 Is the "Done when" clause met?
 
-ISS-070 "Done when":
+OPTS-070 "Done when":
 1. "The tile build for a new tile runs off the frame thread, or the card records the measurement that makes it unnecessary."
 2. "The integration test named in M-0024 exists and passes, or the card names its replacement."
 
@@ -258,12 +258,12 @@ Stale lines and wrong claims found while reading. Not edited here (outside the o
 
 | File | Line or section | Problem |
 | :--- | :--- | :--- |
-| `docs/dev/issues/ISS-070-tile-streaming-async-jobs.md` | Evidence bullet 1 | Stale: `streaming.rs` has `prefetch_tiles` at `:19-34`, which uses the pool through `TileParseCoordinator`. "No `AsyncComputeTaskPool` in the tile path" is stale. |
-| `docs/dev/issues/ISS-070-tile-streaming-async-jobs.md` | Evidence bullet 2 | Stale: `crates/opts-bevy/tests/map_stream_sync.rs` exists (coordinator tests). |
-| `docs/dev/issues/ISS-070-tile-streaming-async-jobs.md` | Problem | Partly stale: `crates/opts-bevy/src/map_stream.rs` exists. `TileGridManager` and `TileChunk` remain absent. |
-| `docs/dev/issues/ISS-071-terrain-height-service-and-water.md` | Evidence bullet 1; Problem 1 | Stale: see §2.2. |
-| `docs/dev/issues/ISS-071-terrain-height-service-and-water.md` | Problem 2; Next 2 | Stale: normals are stitched (`border_normals.rs:41-57`; test `terrain_normals.rs`). |
-| `docs/dev/issues/ISS-071-terrain-height-service-and-water.md` | Problem 3; Evidence bullet 3 | Stale: waves exist (`water/waves.rs`, `plugin.rs:136`, `water_splines.rs:60`). |
+| `docs/dev/issues/OPTS-070-tile-streaming-async-jobs.md` | Evidence bullet 1 | Stale: `streaming.rs` has `prefetch_tiles` at `:19-34`, which uses the pool through `TileParseCoordinator`. "No `AsyncComputeTaskPool` in the tile path" is stale. |
+| `docs/dev/issues/OPTS-070-tile-streaming-async-jobs.md` | Evidence bullet 2 | Stale: `crates/opts-bevy/tests/map_stream_sync.rs` exists (coordinator tests). |
+| `docs/dev/issues/OPTS-070-tile-streaming-async-jobs.md` | Problem | Partly stale: `crates/opts-bevy/src/map_stream.rs` exists. `TileGridManager` and `TileChunk` remain absent. |
+| `docs/dev/issues/OPTS-071-terrain-height-service-and-water.md` | Evidence bullet 1; Problem 1 | Stale: see §2.2. |
+| `docs/dev/issues/OPTS-071-terrain-height-service-and-water.md` | Problem 2; Next 2 | Stale: normals are stitched (`border_normals.rs:41-57`; test `terrain_normals.rs`). |
+| `docs/dev/issues/OPTS-071-terrain-height-service-and-water.md` | Problem 3; Evidence bullet 3 | Stale: waves exist (`water/waves.rs`, `plugin.rs:136`, `water_splines.rs:60`). |
 | `docs/src/roadmap/phase-4/M-0025.md` | Status line; lines 51, 52 | Stale: "no wave displacement", "the game still uses its own `GroundIndex`", and normal stitching listed as open (the same status line says it is done). |
 | `docs/src/roadmap/phase-4/M-0024.md` | Phase B; "Verified as already satisfied" | Stale: "`AsyncComputeTaskPool` is not used for tiles" (now used for the prefetch). |
 | `docs/src/architecture/terrain-rendering.md` | §7; §8 | Stale: "No waves"; "no wave displacement". |

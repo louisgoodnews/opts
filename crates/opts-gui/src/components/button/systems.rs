@@ -26,7 +26,7 @@ pub fn button_click_system(
     }
 }
 
-/// Keeps the label of every text button in its state colour (ISS-056, decision 0018): a disabled
+/// Keeps the label of every text button in its state colour (OPTS-056, decision 0018): a disabled
 /// Reset draws its label at the lowest text contrast that still meets the minimum, so it reads as
 /// disabled. Runs after the foreground sync, so the state colour is set every frame.
 pub fn sync_text_button_labels(

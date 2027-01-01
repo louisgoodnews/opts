@@ -6,13 +6,13 @@
 
 ## Sequencing (proposed)
 
-1. M-0201 research (ISS-201 to ISS-205): six reports in [docs/dev/research/blender-toolkit/](../../../dev/research/blender-toolkit/).
-2. Strategy (ISS-206): one implementation strategy built from the reports, with the options the owner must decide.
+1. M-0201 research (OPTS-201 to OPTS-205): six reports in [docs/dev/research/blender-toolkit/](../../../dev/research/blender-toolkit/).
+2. Strategy (OPTS-206): one implementation strategy built from the reports, with the options the owner must decide.
 3. Implementation issues follow the strategy; none is started before the owner accepts it.
 
 ## Milestones
 
 | Milestone | Title | Priority | Issues | Request group |
 | :--- | :--- | :--- | :--- | :--- |
-| [M-0201](M-0201.md) | Blender agent toolkit: research and strategy | 🟡 Medium | ISS-200 to ISS-206 | (blender) |
-| [M-0210](M-0210.md) | Vehicles and complex objects from pictures: research and strategy | 🟢 Low | ISS-264 to ISS-272 | (blender) |
+| [M-0201](M-0201.md) | Blender agent toolkit: research and strategy | 🟡 Medium | OPTS-200 to OPTS-206 | (blender) |
+| [M-0210](M-0210.md) | Vehicles and complex objects from pictures: research and strategy | 🟢 Low | OPTS-264 to OPTS-272 | (blender) |

@@ -39,7 +39,7 @@ pub struct Cli {
     /// Port of the control server.
     #[arg(long, default_value_t = DEFAULT_PORT)]
     pub port: u16,
-    /// Refused: the token is not read from the command line (ISS-004). Set `OPTS_CLI_TOKEN` or
+    /// Refused: the token is not read from the command line (OPTS-004). Set `OPTS_CLI_TOKEN` or
     /// pass `--token-file`.
     #[arg(long = "token", value_name = "TOKEN", hide = true)]
     pub token_argv: Option<String>,

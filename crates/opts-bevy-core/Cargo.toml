@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Lower Bevy facade of OPTS: the Bevy re-export the leaf crates import through (ISS-127, option a)."
+description = "Lower Bevy facade of OPTS: the Bevy re-export the leaf crates import through (OPTS-127, option a)."
 repository.workspace = true
 
 [lints]

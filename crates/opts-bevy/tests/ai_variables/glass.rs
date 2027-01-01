@@ -70,7 +70,7 @@ fn glass_follows_its_alpha_scale_variable() {
     assert!((shared - 0.5).abs() < 1e-6);
 }
 
-/// ISS-142: a light-mapped window pane glows with AI light through its glass copy. The copy is made
+/// OPTS-142: a light-mapped window pane glows with AI light through its glass copy. The copy is made
 /// private on first change; the shared copy keeps no light.
 #[test]
 fn light_mapped_glass_glows_through_its_copy() {

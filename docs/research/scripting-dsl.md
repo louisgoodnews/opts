@@ -48,7 +48,7 @@ The part of the Lua 5.4 manual that was read describes an environment for a load
 
 Wasmtime is built for untrusted code. Its security page states that running untrusted code safely inside a sandbox is a main goal, and that filesystem access follows WASI's capability model, so a module reaches only the directories it is granted (S-05). Its deterministic-execution page recommends fuel-based interruption and memory limits (S-06).
 
-**Relevance to OPTS.** The control server is already the weakest point: its blocker ISS-001 is an empty or weak token accepted for `auth`, and ISS-002 and ISS-003 cover loopback without a token and missing timeouts ([issues register](../audit/issues-2026-11-18.md)). Any option that lets a script load another script or a file through `reload.asset` must come after those fixes. The vehicle VM already has no loops and limited nesting, which is a sandbox by construction ([script VM](../src/architecture/script-vm.md)).
+**Relevance to OPTS.** The control server is already the weakest point: its blocker OPTS-001 is an empty or weak token accepted for `auth`, and OPTS-002 and OPTS-003 cover loopback without a token and missing timeouts ([issues register](../audit/issues-2026-11-18.md)). Any option that lets a script load another script or a file through `reload.asset` must come after those fixes. The vehicle VM already has no loops and limited nesting, which is a sandbox by construction ([script VM](../src/architecture/script-vm.md)).
 
 ### 4.2 Determinism and saves
 
@@ -69,7 +69,7 @@ Community summaries of OMSI's map editor manual exist (for example a 2011 manual
 [M-0172](../src/roadmap/phase-18/M-0172.md) needs:
 
 * A **scenario file** with the map, the start time and position, the vehicle, the timetable reference and the goal. Declarative.
-* A **rule set** for challenges: punctuality against the timetable and passengers carried ([ISS-048](../planning/issues/gaps/ISS-048-challenges-and-scoring.md)). These rules read data OPTS already models: timetable arrival times and passenger counts ([M-0101](../src/roadmap/phase-4/M-0101.md)). A declarative rule language is enough.
+* A **rule set** for challenges: punctuality against the timetable and passengers carried ([OPTS-048](../planning/issues/gaps/OPTS-048-challenges-and-scoring.md)). These rules read data OPTS already models: timetable arrival times and passenger counts ([M-0101](../src/roadmap/phase-4/M-0101.md)). A declarative rule language is enough.
 * A **scoring output**: a session summary or a stored result (owner decision 2 in the [README](README.md)).
 * An **event hook** for scenario steps (a stop reached, a time passed). Simple triggers are enough for a first version.
 
@@ -89,7 +89,7 @@ Reasoning:
 1. The scenario and roaming needs are declarative (section 5). A language with loops is more than they need, and it adds the sandbox, determinism and documentation costs of section 3 without a use case.
 2. A declarative format can be validated completely before it runs. The editor's validation engine ([validation](../src/editor/validation.md)) can check every rule, which is what creators need.
 3. It does not close the door on (c). If the format needs a new expression, the expression grammar can grow into a small language; the choice of (c) then becomes a question about one feature.
-4. It avoids a new attack surface while ISS-001 to ISS-003 are open.
+4. It avoids a new attack surface while OPTS-001 to OPTS-003 are open.
 
 **Cost of the recommendation.** It adds a parser and a schema, and a second file kind that creators must learn. These are estimated but not sized in this pass.
 
@@ -100,7 +100,7 @@ Reasoning:
 | A scenario needs branching logic that the rule set cannot express, after two real scenarios are written | Move to option (c) for scenarios, starting with the smallest embeddable language that meets the sandbox rules in section 4.1 |
 | Community authors ask for vehicle logic outside the OMSI stack language | Option (c) for new vehicles, with `.osc` kept for OMSI content |
 | The OMSI script language is shown to be unnecessary for OPTS content, and OPTS content is written only in OPTS | Option (b) becomes the main format, and the OMSI VM serves only imported content |
-| ISS-001 to ISS-003 remain open at the time a scripting host is built | Do not add option (c) until they close, since a script host widens what a loaded file can do |
+| OPTS-001 to OPTS-003 remain open at the time a scripting host is built | Do not add option (c) until they close, since a script host widens what a loaded file can do |
 | The owner decides that scenarios are a play-only feature with no community authoring | Option (d) for now; option (b) can wait |
 
 ## 8. Open questions

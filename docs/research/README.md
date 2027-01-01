@@ -44,7 +44,7 @@ These files answer those questions as proposals for the owner.
 | Hot reload does not cover `.osc` files | [ADR-0007](../src/adr/0007-hot-reload.md) scope; no `osc` hit in `crates/opts-bevy/src/hot_reload` |
 | No scenario, challenge, career or multiplayer code | grep of `crates/` for "challenge", "career", "multiplayer" (the only "scenario" hits are benchmark and probe names) |
 | The control protocol has no `editor.*` group | [control protocol](../src/architecture/control-protocol.md); grep of `crates/` |
-| The control server has an open blocker | ISS-001 in [issues register](../audit/issues-2026-11-18.md); [BOARD](../planning/BOARD.md) |
+| The control server has an open blocker | OPTS-001 in [issues register](../audit/issues-2026-11-18.md); [BOARD](../planning/BOARD.md) |
 
 ## Open questions
 
@@ -53,17 +53,17 @@ Open questions are marked in each file (Q-SD, Q-VS, or a table row). The owner d
 ## Owner decisions needed
 
 1. **Scripting option for new content.** Choose (a), (b), (c) or (d) from [scripting-dsl.md](scripting-dsl.md). The recommendation is (b), limited to declarative scenario rules, with (c) deferred.
-2. **Scenario format and scoring output.** Decide whether a scenario is a declarative file, a section of a save ([ADR-0011](../src/adr/0011-session-save-format.md)), or both. Decide whether a run ends with a session summary or a stored result (the open part of [ISS-048](../planning/issues/gaps/ISS-048-challenges-and-scoring.md) and [M-0172](../src/roadmap/phase-18/M-0172.md)).
+2. **Scenario format and scoring output.** Decide whether a scenario is a declarative file, a section of a save ([ADR-0011](../src/adr/0011-session-save-format.md)), or both. Decide whether a run ends with a session summary or a stored result (the open part of [OPTS-048](../planning/issues/gaps/OPTS-048-challenges-and-scoring.md) and [M-0172](../src/roadmap/phase-18/M-0172.md)).
 3. **Timetable writer scope.** Decide whether timetable writing waits until the field meanings of `.ttl`, `.ttp` and `.ttr` are verified, with preserve-only writers in the meantime (the E0 spec gap in the [editor roadmap](../src/editor/roadmap.md)).
 4. **Export target for timetables.** Decide whether exports must load in OMSI 2 or whether an OPTS-native format is acceptable for new content.
 5. **OMSI compatibility for new scripts.** Decide whether generated and hand-written new vehicle scripts must also load in OMSI (open question Q-SG-1 in [script-generator](../src/architecture/script-generator.md)).
 6. **Hot reload for `.osc`.** Decide whether `.osc` files join the hot-reload scope, which [ADR-0007](../src/adr/0007-hot-reload.md) does not list.
-7. **Control server before editor control.** Confirm that the `editor.*` control methods wait until ISS-001 to ISS-003 are closed, since an editor that writes files through the control protocol widens the attack surface.
+7. **Control server before editor control.** Confirm that the `editor.*` control methods wait until OPTS-001 to OPTS-003 are closed, since an editor that writes files through the control protocol widens the attack surface.
 8. **Visual script editor.** Decide whether the subsystem graph in [M-0056](../src/roadmap/phase-6/M-0056.md) stays in scope, or whether forms and generated text are enough.
 9. **Editor order.** Decide whether maps (E2) or timetables (E5) come first when the editor starts, since scenarios depend on both.
 10. **Scenario editor timing.** Decide whether [M-0172](../src/roadmap/phase-18/M-0172.md) waits for E5, or starts with a read-only scenario format.
 11. **Career and scenarios.** Decide whether career progression (RG-06 in the [feature research](../audit/feature-research-omsi-lotus-2026-11-22.md)) uses scenario rules, or is a separate system.
-12. **Multiplayer.** Decide whether multiplayer stays a vision item without milestone ([ISS-046](../planning/issues/gaps/ISS-046-multiplayer-co-op-dispatch.md)), since the answer changes whether the scripting layer needs a network-safe API.
+12. **Multiplayer.** Decide whether multiplayer stays a vision item without milestone ([OPTS-046](../planning/issues/gaps/OPTS-046-multiplayer-co-op-dispatch.md)), since the answer changes whether the scripting layer needs a network-safe API.
 13. **Community OMSI SDK material.** Decide whether community translations and summaries of the OMSI map editor manual may be used as reference under [ADR-0002](../src/adr/0002-clean-room-policy.md), or only the project's own measurements.
 
 **Total: 13 owner decisions.**

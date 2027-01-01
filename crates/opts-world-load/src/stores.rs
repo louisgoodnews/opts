@@ -1,8 +1,8 @@
-//! The asset-store tuples the vehicle loading passes down (ISS-132 glass store included).
+//! The asset-store tuples the vehicle loading passes down (OPTS-132 glass store included).
 
 use opts_bevy::bevy::prelude::*;
 
-/// The glass store of a loading pass (ISS-132): `None` where the renderer has no glass plugin.
+/// The glass store of a loading pass (OPTS-132): `None` where the renderer has no glass plugin.
 pub(crate) type GlassStore<'a> = Option<&'a mut Assets<opts_bevy::glass::ext::GlassMaterial>>;
 
 /// The stores a vehicle segment builds its meshes into: meshes, standard materials, images and

@@ -17,14 +17,14 @@ Each claim carries one tag from the strategy (section 3.1). The tags used here:
 | **[C]** | A count. The entry gives the scan date and the command or script, or says that the command is not recorded and so the count is ❓. |
 | **[H]** | A file layout or a file name seen in the corpus. Layout facts are taken from the spec page, which records the sample files it used. This writer did not reopen the sample files, so the entry's `Verified` line says what was checked. |
 | **[K]** | A fact about what OPTS code does. The path and line are at commit `b137f417`, checked by `grep` or `ls` on 2026-11-27. |
-| **[M]** | Not used. No spec page in this scope cites a Mutation Kit test ID for a behaviour, so no `[M]` tag is accepted here (ISS-098). |
+| **[M]** | Not used. No spec page in this scope cites a Mutation Kit test ID for a behaviour, so no `[M]` tag is accepted here (OPTS-098). |
 | **[R]** | Not used in this file. |
 | **📚** | A community wiki fact that the spec page restates. Facts only. |
 | **❓** | Unverified. Always followed by a Q-ID. |
 
 Two rules applied to the spec pages in this scope:
 
-- A spec header or section that says a behaviour is "verified" without a test ID is treated as an unverified claim (ISS-098). The entry marks it ❓.
+- A spec header or section that says a behaviour is "verified" without a test ID is treated as an unverified claim (OPTS-098). The entry marks it ❓.
 - A count quoted from a spec page with no command recorded is marked ❓ in the entry. The strategy has no Q-ID for "count not re-run", so the `Open` field says so and the gap is listed in the writer's report.
 
 Spec-page statuses (🟢, 🟡, 🔴) are not copied. The status column below describes the term as OPTS sees it (strategy section 5.2).
@@ -93,8 +93,8 @@ Notes:
 - `[scriptshare]` makes a trailer use the script system of the previous vehicle [H] (`osc.md`, Relationship; `bus.md`, Script System).
 - Mirror cameras: each `[add_camera_reflexion]` or `[add_camera_reflexion_2]` tag feeds one mirror texture by its order in the file [H] (`bus.md`, Cameras). The parser is at `crates/opts-omsi-vehicles/src/formats/vehicles/bus/parse/cameras.rs:19` [K].
 - The driver camera sign of `x` is open in the spec (last paragraph of `bus.md`). The conversion is `camera_preset_to_bevy_transform` at `crates/opts-bevy/src/coords.rs:67` [K]. The sign is not settled here.
-- Counts: 1,497 `.bus` files install-wide and 1,492 under `Vehicles/` [C] (01, scan 2026-11-27, `find` over the whole install). 02's matrix gives 1,485 [C] (inventory of 2026-10-04). ISS-107 covers the difference.
-- The spec's parser metadata was corrected under ISS-103. `bus.md` now names `opts_omsi_vehicles::formats::vehicles::bus` (re-checked 2026-12-14); the old `opts_core::formats::bus` path is gone from the spec. The real module is `opts-omsi-vehicles` [K].
+- Counts: 1,497 `.bus` files install-wide and 1,492 under `Vehicles/` [C] (01, scan 2026-11-27, `find` over the whole install). 02's matrix gives 1,485 [C] (inventory of 2026-10-04). OPTS-107 covers the difference.
+- The spec's parser metadata was corrected under OPTS-103. `bus.md` now names `opts_omsi_vehicles::formats::vehicles::bus` (re-checked 2026-12-14); the old `opts_core::formats::bus` path is gone from the spec. The real module is `opts-omsi-vehicles` [K].
 
 ---
 
@@ -120,7 +120,7 @@ Notes:
 
 - The install's `program/` lists name 25 vehicle callbacks, 3 scenery-object callbacks and 17 script-texture callbacks [H] (`predefined-variables.md`, Source files). The lists give no argument lists. The table in `opts-sim` has 45 rows [K], which matches the 45 names.
 - The arity and type of each callback are inferred from call sites [H] (`callbacks.md`, Method). The method's analysis scripts are not in the repository, so the counts it gives (64,792 call sites, 39 names used) are ❓ Q-PV01. The arities in `callbacks/table.rs` are not checked against the spec here.
-- `predefined-variables.md` has a table headed "Verified Argument & Calling Conventions (M-0094)". It cites no test ID. Under ISS-098 it is not accepted as a mutation result, so it is ❓ Q-PV01.
+- `predefined-variables.md` has a table headed "Verified Argument & Calling Conventions (M-0094)". It cites no test ID. Under OPTS-098 it is not accepted as a mutation result, so it is ❓ Q-PV01.
 - `callbacks.md` says an unimplemented callback that leaves its arguments on the stack misaligns every later operation of the script [H]. The VM ignores an unknown external name and logs it once [K] (`vm/external.rs`). Whether the stack is left unchanged for the ignored call is not traced here: ❓ Q-PV01.
 - Script texture (`ST*`) callbacks draw into canvases declared by `[scripttexture]` in a [Model config](#model-config) [H] (`callbacks.md`, Script-texture API). `GetFontIndex` and `TextLength` resolve `.oft` fonts by their `[newfont]` name [H]. The spec's claim that `STLoadTex` takes a path relative to the vehicle's texture folder is ❓ Q-PV01.
 - The timetable and `.hof` callbacks read the active timetable and the `.hof` tables [H] (`callbacks.md`, `.hof` group). The timetable data belongs to the maps-and-traffic glossary, which is not merged here.
@@ -334,7 +334,7 @@ Notes:
 Notes:
 
 - A hof is not referenced by any `.bus` [H] (`hof.md`, Relationship). One bus model can serve many cities by swapping the hof [H] (`hof.md`, Overview).
-- The `.hof` count differs by a factor of about forty between 01 (626, scan 2026-11-27) and 02 (27,729, inventory 2026-10-04). Neither is re-counted here. The difference is not in ISS-107 and is recorded in the writer's report.
+- The `.hof` count differs by a factor of about forty between 01 (626, scan 2026-11-27) and 02 (27,729, inventory 2026-10-04). Neither is re-counted here. The difference is not in OPTS-107 and is recorded in the writer's report.
 - Route codes (`line × 100 + course`) and the stop and terminus tables are used by callbacks [H] (`callbacks.md`, `.hof` group). Lines, courses and stops are defined in the maps-and-traffic glossary, which is not merged here; this entry does not define them.
 
 ---
@@ -360,7 +360,7 @@ Notes:
 Notes:
 
 - The string variables that IBIS writes include the terminus name and the current bus-stop name [H] (`varnamelist.md`, sample corpus; `callbacks.md`, notes). The names are not defined further here.
-- `callbacks.md` describes the key sequence that selects line, course and destination on IBIS, and says it was verified on two MAN buses and one Hamburg display (M-0099). The entry cites no test ID, so the claim is ❓ (ISS-098).
+- `callbacks.md` describes the key sequence that selects line, course and destination on IBIS, and says it was verified on two MAN buses and one Hamburg display (M-0099). The entry cites no test ID, so the claim is ❓ (OPTS-098).
 - The old glossary's expansion is not used. The IBIS data is said to live in `.hof` files; the spec says it also reads timetable data and writes string variables [H] (`hof.md`; `callbacks.md`).
 
 ---
@@ -402,7 +402,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-vehicles/src/formats/vehicles/model/mod.rs:34` (`parse`); `crates/opts-mesh-dir/src/lib.rs:18` (`model_mesh_dir`, the base folder for `[mesh]`) and `:34` (`mesh_base_dir`, the rule). Checked by `grep`, 2026-12-14. |
 | **Evidence** | [K] [H] [C] (04, scan 2026-11-27) ❓ Q-R01 |
 | **Status** | 🟡 Draft |
-| **Open** | Q-R01 (the in-game check: whether OMSI finds a mesh moved out of its config's folder, and whether OMSI prefers the config folder on a tie). Blocks the in-game confirmation of the `[mesh]` rule. ISS-099 settled the counted rule. Q-004 (the role of `[matl_item]`). Q-005 (the parameter count of `[light_enh]`). |
+| **Open** | Q-R01 (the in-game check: whether OMSI finds a mesh moved out of its config's folder, and whether OMSI prefers the config folder on a tie). Blocks the in-game confirmation of the `[mesh]` rule. OPTS-099 settled the counted rule. Q-004 (the role of `[matl_item]`). Q-005 (the parameter count of `[light_enh]`). |
 | **Aliases** | `model.cfg`, `model_*.cfg` (the file name varies by vehicle) |
 | **Not to be confused with** | [Paths config](#paths-config) and [Passenger cabin config](#passenger-cabin-config), the other two configs a `.bus` names. [Sound config](#sound-config) is a third. |
 | **Verified** | 2026-12-14, spec and code (`parse` and the base-folder function), glossary editor |
@@ -410,9 +410,9 @@ Notes:
 
 Notes:
 
-- The base folder for `[mesh]` is settled by counts (ISS-099, research note `docs/dev/research/iss099-mesh-base-2026-11-29.md`, quoted in the spec's `[mesh]` row, re-checked 2026-12-14). The base is the config's own folder when it resolves every mesh of the config; otherwise the vehicle's `model\` folder when it resolves strictly more meshes; ties go to the config folder. The spec's counts (352,723 references in 2,401 configs) give 94.5 % from the config folder, 98.5 % from `model\` and 98.8 % from the better of the two per config. These counts are the spec's and were not re-run here. The code implements the rule in `mesh_base_dir` (`opts-mesh-dir/src/lib.rs:34`) [K]. The in-game check (Q-R01) is still open. The earlier 04 shares (97.4 % and 4.3 %, scratch scan of 2026-11-27) are superseded by this count.
+- The base folder for `[mesh]` is settled by counts (OPTS-099, research note `docs/dev/research/iss099-mesh-base-2026-11-29.md`, quoted in the spec's `[mesh]` row, re-checked 2026-12-14). The base is the config's own folder when it resolves every mesh of the config; otherwise the vehicle's `model\` folder when it resolves strictly more meshes; ties go to the config folder. The spec's counts (352,723 references in 2,401 configs) give 94.5 % from the config folder, 98.5 % from `model\` and 98.8 % from the better of the two per config. These counts are the spec's and were not re-run here. The code implements the rule in `mesh_base_dir` (`opts-mesh-dir/src/lib.rs:34`) [K]. The in-game check (Q-R01) is still open. The earlier 04 shares (97.4 % and 4.3 %, scratch scan of 2026-11-27) are superseded by this count.
 - `model_cfg.md` still names `opts-game` `omsi_world::mesh_dir` as the code home (re-checked 2026-12-14). That path is out of date: `opts_world_load::mesh_dir` is a re-export of the `opts-mesh-dir` crate (`crates/opts-world-load/src/lib.rs:28`), and the function is `model_mesh_dir` in `opts-mesh-dir` (`lib.rs:18`) [K].
-- The texture extension chain for `[matl_*]` names is also open. The code tries `dds`, `bmp`, `tga`, `png` and `jpg` in each folder [K] (`crates/opts-bevy/src/model/texture_load.rs:85`, `find_texture`; the order is documented at lines 75-79), and then a same-named file anywhere under the install [K] (`crates/opts-bevy/src/install.rs:109`, `find_by_name`, not traced to the texture path). The spec says only a missing `.bmp` falls back to `.dds`. That is ISS-100; the chain is not stated as a rule here.
+- The texture extension chain for `[matl_*]` names is also open. The code tries `dds`, `bmp`, `tga`, `png` and `jpg` in each folder [K] (`crates/opts-bevy/src/model/texture_load.rs:85`, `find_texture`; the order is documented at lines 75-79), and then a same-named file anywhere under the install [K] (`crates/opts-bevy/src/install.rs:109`, `find_by_name`, not traced to the texture path). The spec says only a missing `.bmp` falls back to `.dds`. That is OPTS-100; the chain is not stated as a rule here.
 - The `[viewpoint]` bit rule is "any bit matches", recorded as resolved in the spec (2026-10-18). The implementation is cited to `opts_bevy::view_scope`, which is not checked here.
 - Level-of-detail bands are "exclusive visibility bands" (spec, Q-010). The spec cites a milestone (M-0017) for that, not a test; the rule is ❓.
 - Corpus count: 1,853 `model*.cfg` files in `Vehicles/` and `Addons/` [C] (`scripts/omsi_event_census.py`, run 2026-11-24, as recorded in `events.md`).
@@ -440,7 +440,7 @@ Notes:
 
 Notes:
 
-- The install holds 1,265 `.ovh` files [C] (01, scan 2026-11-27). `misc-types.md` gives 1,061 files [C] with no command recorded (❓). 02's inventory gives 1,255. ISS-107 covers this kind of difference.
+- The install holds 1,265 `.ovh` files [C] (01, scan 2026-11-27). `misc-types.md` gives 1,061 files [C] with no command recorded (❓). 02's inventory gives 1,255. OPTS-107 covers this kind of difference.
 - The `[type]` keyword selects the simulation domain: road when omitted, 2 for rail and 3 for aircraft [H] (`bus.md`; `misc-types.md`). The spec says the same keyword grammar is used for both file kinds.
 
 ---
@@ -492,7 +492,7 @@ Notes:
 Notes:
 
 - The spec says pathpoint 16 of the articulated front segment sits at the coupling joint, because its y-coordinate matches the `[coupling_back]` of the `.bus` [H] (`paths_cfg.md`, key observations). That is a file-level observation from three sample files, not a corpus count.
-- The spec no longer names the facade path `opts_core::formats::paths_cfg` (re-checked 2026-12-14, after ISS-103). The module is `opts-omsi-vehicles` [K].
+- The spec no longer names the facade path `opts_core::formats::paths_cfg` (re-checked 2026-12-14, after OPTS-103). The module is `opts-omsi-vehicles` [K].
 
 ---
 
@@ -546,7 +546,7 @@ Notes:
 
 - The spec says there are eight registers [H] (`osc.md`). The compiler accepts names up to `s31` and `l31` (`REGISTERS = 32`) [K] (`compiler.rs:98`), because add-ons use `s8` and `s9` (osc-guide, Execution model).
 - The spec says registers are local to a block run. The code gives one register file to each top-level run, shared by the macros that run calls [K] (`run.rs:104`; `strings.rs:17`). A top-level run is an `{init}`, one `{frame}`, or one trigger. This is a spec-code disagreement; the code is taken as the fact about OPTS (strategy section 3.3).
-- The spec's statement that a store keeps its value on the stack, and its "verified 2026-10-12" underflow counts, have no recorded command and no test ID: ❓ (ISS-098 class).
+- The spec's statement that a store keeps its value on the stack, and its "verified 2026-10-12" underflow counts, have no recorded command and no test ID: ❓ (OPTS-098 class).
 
 ---
 
@@ -572,7 +572,7 @@ Notes:
 
 - The chain is `[CTC]` in the model config, then a texture folder, then `.cti` files with `[item]` blocks that fill the `[CTCTexture]` slots [H] (`repaints.md`, The chain).
 - The spec says that a repaint's name is the third line of the `.bus` `[friendlyname]` for the default paint [H] (`repaints.md`, selection implementation note, 2026-10-11). The code path is not checked here.
-- The folder lookup that ignores case and merges every match is at `crates/opts-repaints/src/folders.rs:9` [K]. The spec no longer names the old `opts_game::new_game_screen::repaints` path (re-checked 2026-12-31, after ISS-103).
+- The folder lookup that ignores case and merges every match is at `crates/opts-repaints/src/folders.rs:9` [K]. The spec no longer names the old `opts_game::new_game_screen::repaints` path (re-checked 2026-12-31, after OPTS-103).
 - A runtime swap now exists: `swap_base_textures` at `crates/opts-bevy/src/model/repaint_swap.rs:16` replaces the base-colour texture of a loaded vehicle's materials in place (M-0032, commit `1d7224ba`, 2026-12-05) [K]. Which repaint selections call it is not traced here.
 - The spec says no `.bus` or `.ovh` keyword names a repaint [C] (a keyword search, 2026-10-04, no command recorded: ❓).
 
@@ -590,7 +590,7 @@ Notes:
 | **Code home** | `crates/opts-omsi-text/src/formats/cti.rs:11` (`CtiItem`), `:22` (`CtiSetvar`), `:33` (`CtiFile`), `:43` (`parse`). Checked by `grep`, 2026-12-31. |
 | **Evidence** | [K] [H] [C] (01) |
 | **Status** | 🟡 Draft |
-| **Open** | Q-RP03, Q-RP04 (see [Repaint](#repaint)). The file count conflicts with the repaints page (3,152, 2026-10-04); ISS-107. |
+| **Open** | Q-RP03, Q-RP04 (see [Repaint](#repaint)). The file count conflicts with the repaints page (3,152, 2026-10-04); OPTS-107. |
 | **Aliases** | "Texturchange items" (the spec's expansion of the name, with no source given: ❓) |
 | **Not to be confused with** | [Repaint template file](#repaint-template-file): an authoring template for the RepaintTool, not a preset. |
 | **Verified** | 2026-12-31, code, glossary editor |
@@ -616,7 +616,7 @@ Notes:
 | **Code home** | - (no reader found; 02 found none by extension literal, 2026-10-04) |
 | **Evidence** | [H] [C] (01) |
 | **Status** | 🟡 Draft |
-| **Open** | ISS-107 (the count: 143 in 01, 142 in `repaints.md`, 77 in the inventory). |
+| **Open** | OPTS-107 (the count: 143 in 01, 142 in `repaints.md`, 77 in the inventory). |
 | **Aliases** | `.rpc` |
 | **Not to be confused with** | [Repaint preset file](#repaint-preset-file): the `.cti` that the game reads. |
 | **Verified** | 2026-12-14, spec, glossary editor |
@@ -787,7 +787,7 @@ Notes:
 Notes:
 
 - There are no keywords, no header and no comments [H] (`zug.md`, Syntax). A line is a vehicle file path or a group name; the next line is `0` or `1` [H].
-- The spec's corpus count is 223 files in `Trains/` (2026-10-15, no recorded command: ❓). 01 gives 246 (2026-11-27). ISS-107 covers this kind of difference.
+- The spec's corpus count is 223 files in `Trains/` (2026-10-15, no recorded command: ❓). 01 gives 246 (2026-11-27). OPTS-107 covers this kind of difference.
 - The spec says the `.zug` is the vehicle in `ailists.cfg` of 53 maps [H] (`zug.md`, Overview). That count has no recorded command: ❓.
 
 ---
@@ -840,6 +840,6 @@ Notes:
 Notes:
 
 - The list's position is the variable's index, and blank lines are not indexed [H] (`varnamelist.md`, Index assignment).
-- `varnamelist.md` says a simulator-bound name (`AI_*`, `Axle_*`, `Wheel_*`) is declared like any other, and that a name used without declaration is a script error (re-checked 2026-12-14). An earlier reading that `predefined-variables.md` says a script may use any predefined name without declaring it was not found on re-check, so that disagreement is not stated as fact here. Whether predefined names need declaring is unverified (ISS-098 class; no Q-ID).
+- `varnamelist.md` says a simulator-bound name (`AI_*`, `Axle_*`, `Wheel_*`) is declared like any other, and that a name used without declaration is a script error (re-checked 2026-12-14). An earlier reading that `predefined-variables.md` says a script may use any predefined name without declaring it was not found on re-check, so that disagreement is not stated as fact here. Whether predefined names need declaring is unverified (OPTS-098 class; no Q-ID).
 - The spec says the lookup is expected to be case-insensitive (Q-VNL-003). The code's lookup rule is not traced.
 

@@ -1,4 +1,4 @@
-//! Tests of the button actions: an idle pass must leave the menu unchanged (ISS-154). A pass that
+//! Tests of the button actions: an idle pass must leave the menu unchanged (OPTS-154). A pass that
 //! takes a mutable borrow of the menu every frame counts as a change, and the menu rebuilds
 //! every frame, which drops the hover and click state of its buttons.
 
@@ -18,7 +18,7 @@ fn record_changed(menu: Res<VehicleMenu>, mut seen: ResMut<Seen>) {
 #[test]
 fn an_idle_action_pass_does_not_mark_the_menu_changed() {
     // `menu_actions` runs every frame; with no click and no remote command it must not take a
-    // mutable borrow of the menu, or every frame counts as a change and rebuilds the menu (ISS-154).
+    // mutable borrow of the menu, or every frame counts as a change and rebuilds the menu (OPTS-154).
     let mut app = App::new();
     app.insert_resource(SessionVehicles::default())
         .insert_resource(MenuCommands::default())

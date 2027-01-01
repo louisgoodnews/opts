@@ -33,7 +33,7 @@ The research also asked which format OPTS' own files should use, how to convert 
    - *SQLite for everything*: good for queries, poor for reviewing a change in Git. Content files stay TOML; SQLite holds only the bulk data.
 5. **`.hof` files.** OPTS builds a new crate that reads all `.hof` files and produces a SQLite database with the routes and their stops and times. The database supports in-application editing and the editor, and a translation of the `.hof` structure that the ticket printers and bus boards read. The crate name and layer are decided with its first milestone.
 6. **Overlays.** A project overlay holds OPTS-native files only. The game loads the native files of an overlay, and the installation is read as before. The overlay no longer mirrors the OMSI layout.
-7. **Content the editor creates is OPTS' own.** Houses, streets, walkways, trees and the other procedural content of the builder (ISS-145, M-0181), and any content a user authors, are native OPTS files in OPTS' content directories. They need not be OMSI-format files and need not be loadable by OMSI. The asset library and the generators use the same native formats.
+7. **Content the editor creates is OPTS' own.** Houses, streets, walkways, trees and the other procedural content of the builder (OPTS-145, M-0181), and any content a user authors, are native OPTS files in OPTS' content directories. They need not be OMSI-format files and need not be loadable by OMSI. The asset library and the generators use the same native formats.
 
 ## 🔁 Consequences
 

@@ -6,8 +6,8 @@ Runs on Linux, macOS and Windows with Python 3.11 or newer. `scripts/local-ci.sh
 scripts/ci/README.md.
 
 Without options the `fast` and `build` groups run, on and for the system of this machine.
-`--changed` runs only what the diff against origin/master touches (ISS-232); `--tier commit` is the
-commit tier without tests (ISS-235). Non-building modules run beside the build chain (ISS-231).
+`--changed` runs only what the diff against origin/master touches (OPTS-232); `--tier commit` is the
+commit tier without tests (OPTS-235). Non-building modules run beside the build chain (OPTS-231).
 Exit code: 0 passed, 1 a module failed (or was skipped with --strict), 2 wrong usage.
 Logs: target/local-ci/<time>/<module>.log and summary.txt; target/local-ci/latest names the run.
 """
@@ -45,16 +45,16 @@ def arguments(argv: list[str]) -> tuple[argparse.ArgumentParser, argparse.Namesp
     pick.add_argument("--fast", action="store_true", help="only the `fast` group (nothing is compiled)")
     pick.add_argument("--all", action="store_true", help="also the `os` and `extra` groups")
     pick.add_argument("--only", type=names, metavar="A,B", help="only these modules, from any group")
-    pick.add_argument("--changed", action="store_true", help="only what the diff against the base touches (ISS-232)")
+    pick.add_argument("--changed", action="store_true", help="only what the diff against the base touches (OPTS-232)")
     parser.add_argument("--base", metavar="REF", help="the base for --changed (default origin/master, else master)")
     parser.add_argument("--tier", choices=("merge", "commit"), default="merge",
-                        help="with --changed: merge (default) or commit, the commit tier without tests (ISS-235)")
+                        help="with --changed: merge (default) or commit, the commit tier without tests (OPTS-235)")
     parser.add_argument("--os", type=names, metavar="A,B", help="also check the workspace for these systems: "
                         f"{', '.join(crosstools.OS_TARGETS)}, all, or any Rust target name")
     parser.add_argument("--skip", type=names, default=[], metavar="A,B", help="leave these modules out")
     parser.add_argument("--fail-fast", action="store_true", help="stop after the first failing module")
     parser.add_argument("--strict", action="store_true", help="a skipped module fails the run")
-    parser.add_argument("--serial", action="store_true", help="one module after another (for measuring, ISS-231)")
+    parser.add_argument("--serial", action="store_true", help="one module after another (for measuring, OPTS-231)")
     parser.add_argument("--list", action="store_true", help="print the modules and exit")
     options = parser.parse_args(argv)
     if (options.base or options.tier != "merge") and not options.changed:
@@ -100,7 +100,7 @@ def select(modules: list[Module], options: argparse.Namespace) -> list[Module]:
 def summarize(report, chosen: list[Module], done: dict, options, commit: str, begin: float,
               inner: dict) -> int:
     """Writes the summary. An interrupted run (modules without a result) is a failure, never a pass.
-    `inner` names the tests a module skipped inside its run (ISS-244); they fail nothing."""
+    `inner` names the tests a module skipped inside its run (OPTS-244); they fail nothing."""
     results = [done[m.name][0] for m in chosen if m.name in done]
     rows = [done[m.name][1] for m in chosen if m.name in done]
     not_run = [m for m in chosen if m.name not in done]
@@ -150,7 +150,7 @@ def run_all(chosen: list[Module], options: argparse.Namespace, targets: list[str
     env.pop("CI_OS_TARGETS", None)
     if targets:
         env["CI_OS_TARGETS"] = ",".join(targets)
-    # ISS-234: the merge tier of a clean commit may reuse the hook's evidence for the same tree.
+    # OPTS-234: the merge tier of a clean commit may reuse the hook's evidence for the same tree.
     reuse = None
     if options.changed and options.tier == "merge" and changes == 0:
         tree = evidence.tree_of()
@@ -161,7 +161,7 @@ def run_all(chosen: list[Module], options: argparse.Namespace, targets: list[str
     try:
         runner.run_modules(chosen, ctx)
     finally:
-        # The summary is written even when the run is interrupted (ISS-229): finally, not after the loop.
+        # The summary is written even when the run is interrupted (OPTS-229): finally, not after the loop.
         code = summarize(report, chosen, ctx.done, options, commit, begin, ctx.inner)
     return code
 

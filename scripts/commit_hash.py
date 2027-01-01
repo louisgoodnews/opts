@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The commit-hash rule shared by the board check (H01 of `roadmap_audit.py`, ISS-025) and the
-roadmap ratchet (`roadmap_hash_ratchet.py`, ISS-129, decision 0032): a hex token counts only when
+"""The commit-hash rule shared by the board check (H01 of `roadmap_audit.py`, OPTS-025) and the
+roadmap ratchet (`roadmap_hash_ratchet.py`, OPTS-129, decision 0032): a hex token counts only when
 `git cat-file --batch-check` resolves it to a commit, so a tree, a blob or an invented hash fails.
 """
 import re

@@ -1,5 +1,5 @@
 //! The geometry of the zone overlay (M-0115): the corners and the twelve edges of a zone box, as
-//! plain vectors. The gizmo draw and the colours stay in `opts-spatial-zones` (ISS-092).
+//! plain vectors. The gizmo draw and the colours stay in `opts-spatial-zones` (OPTS-092).
 
 use glam::{Vec2, Vec3};
 

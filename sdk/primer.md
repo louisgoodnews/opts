@@ -27,7 +27,7 @@ decision D1).
 
 | Tool | Purpose | State |
 | :--- | :--- | :--- |
-| `doc_read` | Read one topic, or one section of it | Planned (ISS-208 S5) |
+| `doc_read` | Read one topic, or one section of it | Planned (OPTS-208 S5) |
 | `doc_search` | Find topics by a word or phrase | Planned |
 | `blender_run` | Run a script in Blender's background mode, in a job folder | Planned (S5) |
 | `asset_validate` | Check a `.glb`: validity, counts, bounds | Planned (S3, S5) |

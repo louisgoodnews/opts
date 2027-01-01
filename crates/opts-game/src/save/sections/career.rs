@@ -1,4 +1,4 @@
-//! The `career` save section (ISS-047, M-0167): money, owned vehicles, finished shifts, experience
+//! The `career` save section (OPTS-047, M-0167): money, owned vehicles, finished shifts, experience
 //! and the running shift's mark. A file without it starts a fresh career. The section is applied
 //! after `counters`, so the shift mark and the restored counters come from the same drive.
 

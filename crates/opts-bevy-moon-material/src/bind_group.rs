@@ -1,4 +1,4 @@
-//! The `AsBindGroup` of [`MoonMaterial`](crate::MoonMaterial), written by hand (ISS-127 stage 1).
+//! The `AsBindGroup` of [`MoonMaterial`](crate::MoonMaterial), written by hand (OPTS-127 stage 1).
 //!
 //! It is what `#[derive(AsBindGroup)]` generated for the same fields, so the layout and the bind
 //! group are unchanged: binding 0 the `params` uniform (visible to the vertex and fragment stages,

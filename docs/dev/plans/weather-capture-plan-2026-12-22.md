@@ -1,10 +1,10 @@
-# Capture plans for ISS-148 and ISS-149 (2026-12-22)
+# Capture plans for OPTS-148 and OPTS-149 (2026-12-22)
 
 Planning only. No game run, no build, no code change was made for this plan. Each capture
 below runs in a later game session. The code pointers were checked against the worktree at
 `23ee0091` (branch `agent/weather-capture-plan`) on 2026-12-22. The traces in the issue files
-(`docs/dev/issues/ISS-148-*.md`, `docs/dev/issues/ISS-149-*.md`) are the source of the
-candidate list. Several line numbers in the ISS-149 trace are stale; the corrected pointers
+(`docs/dev/issues/OPTS-148-*.md`, `docs/dev/issues/OPTS-149-*.md`) are the source of the
+candidate list. Several line numbers in the OPTS-149 trace are stale; the corrected pointers
 are given below.
 
 Names used: map `Berlin-Spandau`; presets `Starker Schneefall` (the installed preset for
@@ -17,7 +17,7 @@ Commands are the control-protocol calls the game exposes: `scene.load_map`, `sim
 
 ---
 
-## ISS-148: snow on roads, footpaths and trees changes with camera distance
+## OPTS-148: snow on roads, footpaths and trees changes with camera distance
 
 ### 1. Hypothesis
 
@@ -143,7 +143,7 @@ trace found no distance term there.
 
 ---
 
-## ISS-149: precipitation inside the bus cab, and falling snow reads as rain
+## OPTS-149: precipitation inside the bus cab, and falling snow reads as rain
 
 ### 1. Hypothesis
 
@@ -170,7 +170,7 @@ trace found no distance term there.
   same as the fall speed, so a moving flake draws a slanted line. Check a still frame against a
   short clip.
 
-Pointer correction: the ISS-149 trace cites `layer.rs:253-264`, `system.rs:122-190` and
+Pointer correction: the OPTS-149 trace cites `layer.rs:253-264`, `system.rs:122-190` and
 `system.rs:160-165`. Those ranges do not exist in the current files (`layer.rs` is 83 lines,
 `system.rs` is 82 lines). The correct pointers are the ones above.
 
@@ -240,13 +240,13 @@ was seen.
   that fails first: a test in `crates/opts-world-load/` (or `opts-bevy/src/view_scope.rs`
   tests) that builds an overlay mesh with the flag and asserts it is hidden in the cockpit.
 - **If H3 (streaks):** only if the clip shows a rain-style streak from the snow material, a
-  dedicated flake material is needed. Write a decision in `docs/decisions/` first, as ISS-149
+  dedicated flake material is needed. Write a decision in `docs/decisions/` first, as OPTS-149
   asks. The test that fails first: a unit test in `precip/tests.rs` that checks the snow
   material's texture is the dot texture, not the streak texture. If the still frame is already
   a dot and the streak is motion, no code change is needed; the decision file says so.
 - **Snow setting:** if the capture G/H shows the expected result, the change is a message, not a
   code change: a short line in the settings text that says the snow setting has no effect in
-  clear or rainy weather (the text is in ISS-149 trace point 3). The test is a settings-text
+  clear or rainy weather (the text is in OPTS-149 trace point 3). The test is a settings-text
   check in `crates/opts-game/src/settings_registry/` that fails if the text is missing.
 
 ---
@@ -256,5 +256,5 @@ was seen.
 - Run one build and one game session at a time (CLAUDE.md section 4); the game needs the
   `game.lock` and `heavy.lock` locks if the rustrim session is active.
 - Scratch files go under `/home/user/opts-scratch/weather`, not `/tmp` (CLAUDE.md section 3).
-- The owner decides for ISS-149 whether the cab must be clear. The capture decides the cause,
+- The owner decides for OPTS-149 whether the cab must be clear. The capture decides the cause,
   not the outcome.

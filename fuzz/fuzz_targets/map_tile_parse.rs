@@ -1,4 +1,4 @@
-//! libFuzzer target for the `.map` tile reader (ISS-006).
+//! libFuzzer target for the `.map` tile reader (OPTS-006).
 //!
 //! Run with `cargo fuzz run map_tile_parse` from the repository root (needs cargo-fuzz).
 

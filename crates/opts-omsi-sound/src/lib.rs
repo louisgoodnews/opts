@@ -9,7 +9,7 @@
 //! line; everything else is a comment; modifiers attach to the most recent definition. Blank
 //! lines are skipped. Nothing here fails: what cannot be read is a warning.
 //!
-//! Split out of `opts-omsi-text` (ISS-087, stage 2). `opts-omsi-text` re-exports this crate as
+//! Split out of `opts-omsi-text` (OPTS-087, stage 2). `opts-omsi-text` re-exports this crate as
 //! `formats::sound`, so the old paths keep working. Pure in-memory parser: no file I/O, no engine,
 //! no OMSI binaries (ADR-0002). It has its own line helpers and needs no other crate.
 

@@ -1,4 +1,4 @@
-//! The per-load switches of the pool and the merger (ISS-183).
+//! The per-load switches of the pool and the merger (OPTS-183).
 
 use super::*;
 

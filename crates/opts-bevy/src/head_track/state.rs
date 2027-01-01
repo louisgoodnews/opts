@@ -6,10 +6,10 @@ use super::device::HeadPoseSource;
 use super::pose::HeadPose;
 
 /// The gain when the setting is missing: one degree of head turn is one degree of view.
-// TODO(owner): ISS-045 gives no gain; 1.0 is a placeholder.
+// TODO(owner): OPTS-045 gives no gain; 1.0 is a placeholder.
 pub const DEFAULT_GAIN: f32 = 1.0;
 /// The largest gain the setting allows.
-// TODO(owner): ISS-045 gives no range; 2.0 is a placeholder.
+// TODO(owner): OPTS-045 gives no range; 2.0 is a placeholder.
 pub const MAX_GAIN: f32 = 2.0;
 
 /// The settings of head tracking, copied from the game's settings each frame.

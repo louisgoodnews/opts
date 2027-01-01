@@ -11,7 +11,7 @@ use opts_traffic::PathGeometry;
 
 use super::raster::MapLine;
 
-// The trait, the road record and the circle test live in `opts-world-load` (ISS-064 boundary).
+// The trait, the road record and the circle test live in `opts-world-load` (OPTS-064 boundary).
 pub use opts_world_load::map_source::{may_touch, MapRoad, MapSource};
 
 /// A fixed set of roads (tests and the golden screenshot; no map data).

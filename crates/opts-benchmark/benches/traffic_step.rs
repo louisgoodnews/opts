@@ -1,4 +1,4 @@
-//! Criterion benchmarks of one `TrafficWorld::step` (M-0183, audit §7.2 item 1; ISS-238).
+//! Criterion benchmarks of one `TrafficWorld::step` (M-0183, audit §7.2 item 1; OPTS-238).
 //!
 //! The network and world come from `traffic_support` (synthetic, no map file). Every iteration
 //! steps a fresh clone of the world by one 1/64 s tick (the game's fixed step); the clone is

@@ -5,7 +5,7 @@
 #
 # `cargo fmt --all` passes every source file to one rustfmt call, which exceeds the Windows
 # command-line limit (os error 206), and one `cargo fmt -p` per package starts cargo once per
-# package (ISS-230). This module lists the target source files of the workspace members with
+# package (OPTS-230). This module lists the target source files of the workspace members with
 # cargo metadata (no build) and runs `rustfmt --check` on groups of them. Each group gets the
 # edition of its package, as cargo fmt would pass it.
 import json

@@ -1,4 +1,4 @@
-//! Integration tests for `opts-cli config` (ISS-192): runs the binary with no control server
+//! Integration tests for `opts-cli config` (OPTS-192): runs the binary with no control server
 //! and checks human/JSON output, token redaction, and usage errors.
 
 use std::net::TcpListener;

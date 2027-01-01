@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Milestone** | [M-0121](../../src/roadmap/phase-12/M-0121.md) (ISS-016 snow load order) |
+| **Milestone** | [M-0121](../../src/roadmap/phase-12/M-0121.md) (OPTS-016 snow load order) |
 | **Change under test** | `feat(opts-bevy): scenery textures follow the snow cover on a change` (6395d448) |
 | **Date** | 2026-11-24 |
 | **Branch / base** | `agent/ingame-checks` from master 95a8a588 |

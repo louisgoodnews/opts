@@ -6,10 +6,10 @@ Anima is the language for all OPTS content. The reasons and the big picture are 
 
 | Part | Content | State |
 | :--- | :--- | :--- |
-| [1. Types and objects](01-types-and-objects.md) | files, names, values, units, types, `struct`, `trait`, `impl`, functions, ownership | reviewed draft 2026-12-31, [ISS-255](../../planning/issues/tasks/ISS-255-anima-specification-part-1-types-and-objects.md) |
-| [2. Instances](02-instances.md) | `variant`, `fleet`, `instance`, options, modules, places, the order of changes, default instances | reviewed draft 2026-12-31, [ISS-256](../../planning/issues/tasks/ISS-256-anima-specification-part-2-instances.md) |
-| [3. World](03-world.md) | phases, permissions, budget, shared things, saving and replays, host interface | reviewed draft 2026-12-31, [ISS-257](../../planning/issues/tasks/ISS-257-anima-specification-part-3-world.md) |
-| [4. Time and rules](04-time-and-rules.md) | results in full, `sequence`, handshakes, state machines, `rules`, `speech`, connections | reviewed draft 2026-12-31, [ISS-258](../../planning/issues/tasks/ISS-258-anima-specification-part-4-time-and-rules.md) |
+| [1. Types and objects](01-types-and-objects.md) | files, names, values, units, types, `struct`, `trait`, `impl`, functions, ownership | reviewed draft 2026-12-31, [OPTS-255](../../planning/issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) |
+| [2. Instances](02-instances.md) | `variant`, `fleet`, `instance`, options, modules, places, the order of changes, default instances | reviewed draft 2026-12-31, [OPTS-256](../../planning/issues/tasks/OPTS-256-anima-specification-part-2-instances.md) |
+| [3. World](03-world.md) | phases, permissions, budget, shared things, saving and replays, host interface | reviewed draft 2026-12-31, [OPTS-257](../../planning/issues/tasks/OPTS-257-anima-specification-part-3-world.md) |
+| [4. Time and rules](04-time-and-rules.md) | results in full, `sequence`, handshakes, state machines, `rules`, `speech`, connections | reviewed draft 2026-12-31, [OPTS-258](../../planning/issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md) |
 
 ## How to read these pages
 

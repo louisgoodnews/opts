@@ -1,4 +1,4 @@
-"""Change-based selection for the local CI (ISS-232): which check modules and which cargo packages a diff touches.
+"""Change-based selection for the local CI (OPTS-232): which check modules and which cargo packages a diff touches.
 
 `plan` is pure: it takes the changed paths, the workspace graph and the changed files that name an
 operating system in `cfg`, and returns a `Plan`. `load_graph` reads the manifests (no cargo run).
@@ -13,7 +13,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# Security controls that run on every gate, whatever the change (ISS-232).
+# Security controls that run on every gate, whatever the change (OPTS-232).
 ALWAYS = ("10-hygiene", "45-deny", "80-advisories", "88-secrets")
 # A crate with this many transitive dependents is shared: a change to it widens the run to the workspace.
 # 40, decision 0090 (measured on the workspace graph: 30 widened 55 of 133 crates, 40 widens 19).

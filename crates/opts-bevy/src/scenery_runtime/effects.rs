@@ -161,7 +161,7 @@ pub struct EffectTargets<'w, 's> {
         ),
         Without<MeshMaterial3d<GlassMaterial>>,
     >,
-    /// Window-glass parts with a light map (ISS-144).
+    /// Window-glass parts with a light map (OPTS-144).
     glass_light_maps: Query<
         'w,
         's,

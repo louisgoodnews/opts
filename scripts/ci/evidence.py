@@ -1,4 +1,4 @@
-"""Hook evidence for the merge gate (ISS-234).
+"""Hook evidence for the merge gate (OPTS-234).
 
 The pre-commit hook (scripts/pre-commit) appends `<utc> tree=<tree> head=<HEAD> tests=<0|1> result=pass`
 to `target/precommit-evidence/evidence.log` after its checks pass. The merge gate takes the result of
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import cilib
 
-# Modules that the hook already runs on the index tree: format, Clippy and rustdoc (ISS-234).
+# Modules that the hook already runs on the index tree: format, Clippy and rustdoc (OPTS-234).
 REUSABLE = ("15-format", "50-clippy", "70-rustdoc")
 _TREE = re.compile(r"\btree=([0-9a-f]{40,64})\b")
 

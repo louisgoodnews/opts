@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the bench export geometry and CLI (ISS-208, step 2). No Blender needed.
+"""Unit tests for the bench export geometry and CLI (OPTS-208, step 2). No Blender needed.
 The bpy module is never imported here. Run: python3 scripts/test_bench_export.py"""
 import copy
 import json

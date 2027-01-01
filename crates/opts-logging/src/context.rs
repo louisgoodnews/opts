@@ -1,5 +1,5 @@
 //! Span helpers that carry request or command context IDs into every nested log event
-//! (ISS-152 story L).
+//! (OPTS-152 story L).
 
 use tracing::Span;
 

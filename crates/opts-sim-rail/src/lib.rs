@@ -1,6 +1,6 @@
 //! # `opts-sim-rail`: rail-bound vehicles
 //!
-//! Split out of `opts-sim` (ISS-093, budget split of the facade). The module keeps its path:
+//! Split out of `opts-sim` (OPTS-093, budget split of the facade). The module keeps its path:
 //! `opts_sim_rail::{dynamics, train}`, re-exported by `opts-sim` as `opts_sim::rail`.
 //!
 //! Rail-bound vehicles: trains moving along a track network with bogie-accurate poses, and a

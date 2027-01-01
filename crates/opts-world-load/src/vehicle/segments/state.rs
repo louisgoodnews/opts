@@ -12,7 +12,7 @@ pub(in super::super) struct SegmentAssets<'a> {
     pub(in super::super) meshes: &'a mut Assets<Mesh>,
     pub(in super::super) materials: &'a mut Assets<StandardMaterial>,
     pub(in super::super) images: &'a mut Assets<Image>,
-    /// Glass copies with the occlusion override (ISS-132); `None` when there is no glass store.
+    /// Glass copies with the occlusion override (OPTS-132); `None` when there is no glass store.
     pub(in super::super) glass_materials:
         Option<&'a mut Assets<opts_bevy::glass::ext::GlassMaterial>>,
 }

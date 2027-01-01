@@ -1,6 +1,6 @@
 # R-202: What an agent must know about OPTS content formats
 
-Story: [ISS-202](../../../planning/issues/tasks/ISS-202-opts-content-formats-an-agent-must-know.md). Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md).
+Story: [OPTS-202](../../../planning/issues/tasks/OPTS-202-opts-content-formats-an-agent-must-know.md). Milestone [M-0201](../../../src/roadmap/phase-21/M-0201.md).
 Method: project docs under `docs/src/formats/`, `docs/src/architecture/`, `docs/src/editor/` and `docs/dev/research/`, plus reader and importer code. No OMSI binary was opened, no `strings` was run, and no asset was copied (ADR-0002). Nothing was built or run. Paths are relative to the repository root.
 
 ## Summary

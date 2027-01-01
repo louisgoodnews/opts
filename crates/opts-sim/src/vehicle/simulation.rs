@@ -77,7 +77,7 @@ pub struct VehicleSimulation {
     /// The service brake's pressure and per-axle forces (M-0073).
     #[serde(default)]
     pub brakes: BrakeSystem,
-    /// The ABS and ASR driver aids (ISS-043): their switches and the shares they let through.
+    /// The ABS and ASR driver aids (OPTS-043): their switches and the shares they let through.
     #[serde(default)]
     pub driver_aids: DriverAids,
     /// Height of the ground under each wheel against the plane the chassis follows (m; axle by

@@ -5,7 +5,7 @@
 | **Status** | decided |
 | **Date** | 2026-12-02 |
 | **Decided by** | agent `agent/iss-130-texchange`, on the install's `chtex` files and saved map states (read-only), with the tests in `crates/opts-bevy/tests/texchange_master.rs` |
-| **Scope** | `opts-omsi-vehicles` (`formats/vehicles/texchange.rs`, `[texchanges]`), `opts-bevy` (`model/texture_load/texchange.rs`), `opts-world-load` (`vehicle/texchange.rs`), `docs/src/formats/text/texchange.md`; ISS-130; corrects the `zielband1` part of [0041](0041-missing-texture-texchange-masters.md) |
+| **Scope** | `opts-omsi-vehicles` (`formats/vehicles/texchange.rs`, `[texchanges]`), `opts-bevy` (`model/texture_load/texchange.rs`), `opts-world-load` (`vehicle/texchange.rs`), `docs/src/formats/text/texchange.md`; OPTS-130; corrects the `zielband1` part of [0041](0041-missing-texture-texchange-masters.md) |
 
 ## Context
 
@@ -22,10 +22,10 @@
 3. **Table scope.** The master table is built from the `[texchanges]` files of the vehicle being loaded and stored on the loader cache (like `texture_replacements`); it is replaced at each vehicle load.
 4. **`zielband2.bmp` stays missing content.** No `chtex` file in the install defines it, and no fallback is added.
 5. **`zielband1.bmp` is not a master either. Correction to 0041.** Decision 0041 counted `zielband1.bmp` with the `linienband` masters. A search of every `.cfg` under `Vehicles/` finds `zielband1` only in model files (`model_SD80.cfg` lines 3658 and 3663), and the chtex file that model reaches (`chtex_rollband.cfg`, named by `[texchanges]` at line 3575) does not list it. It is missing install content for this model, like `zielband2`. Its `[matl_freetex]` line (3663) is not checked here. 0041's classification of the other names (`SD80_02_texchange.bmp`, `linienband1..3`) stands. The MI-0016 row correction stays with the registry owner, as 0041 says.
-6. **Milestone.** ISS-130 is assigned to [M-0120](../src/roadmap/phase-12/M-0120.md) (Material Overlays and Light Maps, in progress). It is the closest fit: M-0120 owns vehicle `[matl_change]` texture swaps, which are open there. It is not the same mechanism: a master is a texture name resolved through a chtex file, and M-0120's open question (the index semantics of `[matl_change]`) is untouched. If the owner prefers another milestone, only the ISS file and the BOARD line change.
+6. **Milestone.** OPTS-130 is assigned to [M-0120](../src/roadmap/phase-12/M-0120.md) (Material Overlays and Light Maps, in progress). It is the closest fit: M-0120 owns vehicle `[matl_change]` texture swaps, which are open there. It is not the same mechanism: a master is a texture name resolved through a chtex file, and M-0120's open question (the index semantics of `[matl_change]`) is untouched. If the owner prefers another milestone, only the ISS file and the BOARD line change.
 
 ## Consequences
 
 - The masters that the MAN SD80/SD81 family and the band masters name now load their entry 0 picture (test `a_master_with_no_file_resolves_to_its_default_entry`).
-- Variable-driven swaps are still not applied: every master shows entry 0 at all times. That is a visual gap, and it is the open part of ISS-130.
+- Variable-driven swaps are still not applied: every master shows entry 0 at all times. That is a visual gap, and it is the open part of OPTS-130.
 - The `[texchanges]` path is resolved with the same install lookup as other vehicle paths; a missing chtex file is reported as a failure.

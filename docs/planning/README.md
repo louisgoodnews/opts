@@ -26,15 +26,15 @@ The roadmap is not here: milestones (`M-NNNN`) stay in
 
 | Template | OPTS | Why |
 | :--- | :--- | :--- |
-| An ID prefix per type (`EPIC-001`, `BUG-001`) | One number space, `ISS-NNN`, for all types | Commits, code comments and decisions cite the numbers. Renaming would break them. The folder and the `type` field name the type. |
-| `BOARD.md` is generated | `BOARD.md` is generated from the ticket files, like `ISSUES.md` (ISS-332) | The three views (board, issues, priority list) show the same status. The 2026-12-31 board with its 478 cards is kept as [archive/BOARD-2026-12-31.md](archive/BOARD-2026-12-31.md). |
+| An ID prefix per type (`EPIC-001`, `BUG-001`) | One number space, `OPTS-NNN`, for all types | Commits, code comments and decisions cite the numbers. Renaming would break them. The folder and the `type` field name the type. |
+| `BOARD.md` is generated | `BOARD.md` is generated from the ticket files, like `ISSUES.md` (OPTS-332) | The three views (board, issues, priority list) show the same status. The 2026-12-31 board with its 478 cards is kept as [archive/BOARD-2026-12-31.md](archive/BOARD-2026-12-31.md). |
 | Bugs and gaps have their own statuses (`open`, `fixed`, `planned`, ...) | One status list for all types | The table rows of the existing issues use one vocabulary. |
 | Milestones are files in `docs/planning/milestones/` (`MS-NNN`) | `milestone: M-NNNN` names a file in `docs/src/roadmap/` | The roadmap is part of the published book (decision 0059, D2 and D5). |
 
 ## Add an issue
 
 1. Copy the matching file of [templates/](templates/) into its folder under `issues/`. Name it
-   `ISS-NNN-<kebab-case-title>.md` with the next free number over all types and branches.
+   `OPTS-NNN-<kebab-case-title>.md` with the next free number over all types and branches.
 2. Fill in the frontmatter and the body. "Open" in the sense of CLAUDE.md is `status: backlog`.
 3. Run `python3 scripts/planning/planning.py generate` (it also writes the board) and commit the issue with the generated files.
 

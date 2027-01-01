@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Report** | Recheck of [report 02](02-format-coverage.md), mismatches 1, 2, 4 and 5 |
 | **Date** | 2026-12-31 |
-| **Branch** | `agent/swarm-iss103` (M-0182); ticket [ISS-103](../../planning/issues/tasks/ISS-103-spec-metadata-opts-core-drift.md) |
+| **Branch** | `agent/swarm-iss103` (M-0182); ticket [OPTS-103](../../planning/issues/tasks/OPTS-103-spec-metadata-opts-core-drift.md) |
 | **Scope** | The four mismatches named above. Mismatches 3, 6 to 11 of report 02 are not rechecked here and stay as report 02 left them. |
 | **Status** | Research and documentation. Changes in this commit: `texture-cfg.md` status, `misc-types.md` `.ovh` rows. No code changed. |
 
@@ -26,8 +26,8 @@ Report 02 is not edited. Its 2026-11-27 text and its 2026-11-30 update stay as t
 - **`[terrainmapping]` has no reader.** The page's field reference lists it (312 files [C]); `crates/` contains no `terrainmapping` (grep, 0 hits). Open until a reader or a narrower page exists.
 - **`.ovh` has no module of its own.** It is read through the `.bus` parser (section 4). Whether the `.bus` keyword set covers `.ovh` files in full is not checked here.
 - **Mismatch 3 (name drift in eight 🟢 pages)** is not rechecked. It stays open.
-- **`docs/src/formats/inventory.md:86`** still marks `.rra` with ✅. The inventory row is outside the `misc-types.md` page that ISS-104 names, and it was not changed here.
-- **Correction to ISS-103's progress note (2026-11-29).** The note said `.ovh` has no reader in code and that the `.bus` parser does not read it. That is wrong: `opts-world-load` passes `.ovh` paths to `BusManifest::parse_bytes` (section 4). The note stays in the ticket as written; this report and the `misc-types.md` row are the corrected record.
+- **`docs/src/formats/inventory.md:86`** still marks `.rra` with ✅. The inventory row is outside the `misc-types.md` page that OPTS-104 names, and it was not changed here.
+- **Correction to OPTS-103's progress note (2026-11-29).** The note said `.ovh` has no reader in code and that the `.bus` parser does not read it. That is wrong: `opts-world-load` passes `.ovh` paths to `BusManifest::parse_bytes` (section 4). The note stays in the ticket as written; this report and the `misc-types.md` row are the corrected record.
 
 ---
 
@@ -39,7 +39,7 @@ Report 02 is not edited. Its 2026-11-27 text and its 2026-11-30 update stay as t
 
 - `grep -rn "opts_core\|opts-core" docs/src/formats` gives one line: `docs/src/formats/text/vehicles/osc.md:9`, which is the historical note `(corrected 2026-10-16: there is no opts_core::formats::osc)`. Its parser row names `opts_sim::script`.
 - The row check flagged two tokens. One is the same `osc.md:9` note. The other is `docs/src/formats/textures.md:7`, where `opts-omsi-*` is a wildcard in prose, not a crate name.
-- The 2026-11-30 update of report 02 said the systemic mismatch was "not addressed". It was addressed by commit `18703f1a` (ISS-103 prose) and by the earlier ISS-103 metadata commits, so the 2026-11-30 statement is out of date.
+- The 2026-11-30 update of report 02 said the systemic mismatch was "not addressed". It was addressed by commit `18703f1a` (OPTS-103 prose) and by the earlier OPTS-103 metadata commits, so the 2026-11-30 statement is out of date.
 
 **Verdict: closed.** The heuristic has limits: it matches an identifier anywhere under the crate's `src/`, so it can pass a name that exists in the wrong module. That is why the module rows of section 4 and 5 were checked by hand.
 
@@ -53,7 +53,7 @@ Report 02 is not edited. Its 2026-11-27 text and its 2026-11-30 update stay as t
 
 **Action in this commit.** The status was changed from 🟢 Specified to 🟡 Draft, and the reason is written in the status row and in a "Keyword coverage" paragraph of the page. Last Updated is 2026-12-31.
 
-**Basis for the status.** M-0004 (`docs/src/roadmap/phase-1/M-0004.md`, acceptance 4) says a spec is 🟡 Draft until the maintainer review and the relevant mutation tests are done, and that 🟢 requires the high-priority Open Questions to be resolved. The page has no high-priority open question. But the 🟢 claim covers a keyword that no reader handles, and ISS-103 (Next 3) sets the rule that such a page is 🟡. Promotion back to 🟢 needs the maintainer, not this agent.
+**Basis for the status.** M-0004 (`docs/src/roadmap/phase-1/M-0004.md`, acceptance 4) says a spec is 🟡 Draft until the maintainer review and the relevant mutation tests are done, and that 🟢 requires the high-priority Open Questions to be resolved. The page has no high-priority open question. But the 🟢 claim covers a keyword that no reader handles, and OPTS-103 (Next 3) sets the rule that such a page is 🟡. Promotion back to 🟢 needs the maintainer, not this agent.
 
 **Verdict: closed by downgrade.** The `[terrainmapping]` gap itself is open (section "Still open").
 
@@ -70,7 +70,7 @@ Report 02 said the page named `opts_core::formats::{ovh, hum, cti, oft, otp, owt
 | `opts_omsi_text::formats::{cti, oft, ticketpack, humans}` | `crates/opts-omsi-text/src/formats/mod.rs:4, 7, 9, 11` (`cti`, `oft`, `ticketpack`, `humans`) |
 | `opts_omsi_weather` (`.owt`) | `crates/opts-omsi-weather/src/parse.rs` |
 | `opts_omsi_scenery::formats::trains::zug` | `crates/opts-omsi-scenery/src/formats/mod.rs:7` (`pub mod trains;`), `crates/opts-omsi-scenery/src/formats/trains/zug.rs` |
-| `opts_omsi_oop::parse`, `opts_omsi_olf::parse`, `opts_omsi_ocu::parse`, `opts_omsi_rra::parse`, `opts_omsi_amf::parse`, `opts_omsi_rdy::parse` | one reader crate each: `crates/opts-omsi-{oop,olf,ocu,rra,amf,rdy}/` (ISS-110 to ISS-115) |
+| `opts_omsi_oop::parse`, `opts_omsi_olf::parse`, `opts_omsi_ocu::parse`, `opts_omsi_rra::parse`, `opts_omsi_amf::parse`, `opts_omsi_rdy::parse` | one reader crate each: `crates/opts-omsi-{oop,olf,ocu,rra,amf,rdy}/` (OPTS-110 to OPTS-115) |
 
 **The `.ovh` row was wrong and is corrected in this commit.** The row said `.ovh`: "none (spec only)". The code reads `.ovh` files as vehicle manifests:
 
@@ -100,4 +100,4 @@ The corrected row names the crate `opts-omsi-vehicles` and says `.ovh` has no mo
 
 - `python3 scripts/knowledge_check.py` before the change: exit 1, `32 finding(s): fresh 32`. Result after the change is in the ticket commit message and the hand-back.
 - Row scan and grep checks: described in sections 1, 4 and 5. They are read-only scripts kept outside the repository.
-- `python3 scripts/crate_graph.py --check`: `crate graph: 134 crates, 0 differences`, exit 0 (used by ISS-104).
+- `python3 scripts/crate_graph.py --check`: `crate graph: 134 crates, 0 differences`, exit 0 (used by OPTS-104).

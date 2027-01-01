@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "The Bevy-free lighting quality vocabulary: the shafts, light mode and bloom levels with their names and parsers (split out of opts-light-quality, ISS-090)."
+description = "The Bevy-free lighting quality vocabulary: the shafts, light mode and bloom levels with their names and parsers (split out of opts-light-quality, OPTS-090)."
 repository.workspace = true
 
 [lints]

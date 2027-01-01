@@ -2,11 +2,11 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | ISS-096, stage 1 (research; no code) |
+| **Issue** | OPTS-096, stage 1 (research; no code) |
 | **Date** | 2026-11-26 |
 | **Base** | integration `74807277` |
 | **Scope** | read-only inventory of the existing development and debugging tools, the gaps, a proposed first version, its placement and rules |
-| **Decision owner** | the owner (ISS-096 "Decisions needed") |
+| **Decision owner** | the owner (OPTS-096 "Decisions needed") |
 
 Path convention: file references are repository-relative with line numbers where a specific claim was read.
 
@@ -54,7 +54,7 @@ Python (25 files; the eight `test_*.py` are the tests of their scripts):
 | `check_links.py` | Fails when a relative Markdown link points at a missing file |
 | `content_issues.py` | Builds the content issue registry from OPTS logs |
 | `crate_graph.py` | Keeps `crate-graph.md` in step with the workspace (M-0074) |
-| `dup_scan.py` | Duplication scan and unused-`pub` check (ISS-035, measured, not enforced) |
+| `dup_scan.py` | Duplication scan and unused-`pub` check (OPTS-035, measured, not enforced) |
 | `gen_roadmap_copy.py` | Regenerates the book's copies of `ROADMAP.md` |
 | `mesh_issues.py` | Builds the mesh issue registry (P-1014) from the audit output |
 | `omsi_event_census.py` | Census of the event sources in an installed OMSI data tree (M-0118) |
@@ -115,7 +115,7 @@ Other: `scripts/visual-views/m0122-reference.poses` (reference poses for the M-0
 | G5 | **Scene-trace reader offline.** The trace writes one JSONL file per session; the only reader is the live `trace.*` method set, plus a test. | `crates/opts-scene-trace/src/store/writer.rs` writes the file with a header; `crates/opts-scene-trace/src/mode.rs:21` is the only parse function found outside the tests. `control-protocol.md` §4.12b describes the live queries. | No offline query of a saved trace file. |
 | G6 | **One bundle per run.** Logs, panics, reports, the timing and frame files and the scene trace sit in different folders, and the user names some of them with environment switches. | Default log folder `sinks.rs:66-68`; reports folder `save.rs:19-21`; `panics.log` `panic.rs:24`; `scripts/visual-ab.sh` copies its own files into scratch (M-0122 method). | No collector. The log folder helper `default_log_dir` is private (`sinks.rs:66`), so a collector cannot reuse it without a change to `opts-logging`. |
 | G7 | **OMSI file checker over a whole installation.** | `opts-tools inspect` checks one file at a time; census scripts count by folder. | Small gap: a single `check` over a folder is a convenience on top of `inspect`, not a new capability. Not proposed for the first version. |
-| G8 | **Crate size check by hand.** Some budget estimates were made by awk or by hand. | `docs/dev/issues/ISS-086-epic-split-opts-sim-passengers.md:13` ("measured by an awk count"); `docs/dev/research/crate-splits-2026-11-26.md:33` (five of nine budgets were hand or awk estimates). | `structure_audit.py` already measures budgets; this is a process gap, not a debugging tool. Not proposed. |
+| G8 | **Crate size check by hand.** Some budget estimates were made by awk or by hand. | `docs/dev/issues/OPTS-086-epic-split-opts-sim-passengers.md:13` ("measured by an awk count"); `docs/dev/research/crate-splits-2026-11-26.md:33` (five of nine budgets were hand or awk estimates). | `structure_audit.py` already measures budgets; this is a process gap, not a debugging tool. Not proposed. |
 
 ### 2.3 Stale documentation found on the way
 
@@ -154,15 +154,15 @@ An alternative is to add the commands to the existing binary `opts-tools` (secti
 
 - `frames`, `timing` and `bundle` need no Bevy: they read text and files, and `opts-cli` is Bevy-free (`crates/opts-cli/Cargo.toml`, no internal dependencies; the graph lists it as "Zero Bevy", `crate-graph.md` Layer 0).
 - `trace` needs the record types of `opts-scene-trace`, which depends on `bevy` (`crates/opts-scene-trace/Cargo.toml:15`) and uses Bevy math in `src/pick.rs:4`. The record module itself (`src/types/record.rs`) has no Bevy import. Two routes:
-  - (a) Depend on `opts-bevy`, which already depends on `opts-scene-trace`. This is the route ISS-095 gives for a new crate that needs Bevy. No cycle: `opts-bevy` does not depend on `opts-debugger` (grep: no crate depends on it, and the name is free in every `Cargo.toml`).
-  - (b) Move the record and parser into a Bevy-free crate, as ISS-092 did for the zones (`docs/dev/issues/ISS-095-opts-bevy-dependency-cycle.md`, "opts-spatial-zones (ISS-092)"). This keeps the toolkit Bevy-free.
+  - (a) Depend on `opts-bevy`, which already depends on `opts-scene-trace`. This is the route OPTS-095 gives for a new crate that needs Bevy. No cycle: `opts-bevy` does not depend on `opts-debugger` (grep: no crate depends on it, and the name is free in every `Cargo.toml`).
+  - (b) Move the record and parser into a Bevy-free crate, as OPTS-092 did for the zones (`docs/dev/issues/OPTS-095-opts-bevy-dependency-cycle.md`, "opts-spatial-zones (OPTS-092)"). This keeps the toolkit Bevy-free.
 - Recommendation: first version Bevy-free. Choose (b) for `trace` when it is built, or drop `trace` if the owner does not need offline reads.
 
 ### 4.3 Position in the crate graph
 
 - Layer 3 (Application Executables & Tooling), next to `opts-tools` and `opts-benchmark`, which the graph places there (`docs/src/architecture/crate-graph.md`, Layer 3 subgraph).
 - Dependencies: `opts-cli` (client, to call the server), and `opts-logging` only if `timing` reuses its line format. No dependency on `opts-game`, `opts-bevy` or any game crate.
-- Dependents: none. Checked by grep: no `Cargo.toml` and no `.rs` file under `crates/` names `opts-debugger`; the only mentions are in `docs/dev/issues/ISS-096-epic-opts-debugger-toolkit.md`. The game's dependency graph is unchanged, because nothing in the game depends on the new node.
+- Dependents: none. Checked by grep: no `Cargo.toml` and no `.rs` file under `crates/` names `opts-debugger`; the only mentions are in `docs/dev/issues/OPTS-096-epic-opts-debugger-toolkit.md`. The game's dependency graph is unchanged, because nothing in the game depends on the new node.
 - The graph document needs a new node, a dependency edge set (none outgoing to game crates) and an inventory row. `scripts/crate_graph.py` is documented as the tool that keeps `crate-graph.md` in step with the workspace (its docstring); run it after the crate exists rather than editing the graph by hand.
 
 ### 4.4 Dependency cost
@@ -175,8 +175,8 @@ An alternative is to add the commands to the existing binary `opts-tools` (secti
 
 ### 5.1 Budget
 
-- Rule: `docs/dev/crate-budget.txt` must hold an entry for `opts-debugger`, set to its measured code-line total of `src/` once the skeleton exists (ISS-096 stage 3). `structure_audit.py` fails a crate that has no entry (`scripts/structure_audit.py:509-510`) and fails one above its entry (`:512-514`). Budgets may only shrink.
-- No value is written now. The rule for the value: measured by `structure_audit.py`, not estimated by hand or awk (the lesson of ISS-086 and of `crate-splits-2026-11-26.md:33`).
+- Rule: `docs/dev/crate-budget.txt` must hold an entry for `opts-debugger`, set to its measured code-line total of `src/` once the skeleton exists (OPTS-096 stage 3). `structure_audit.py` fails a crate that has no entry (`scripts/structure_audit.py:509-510`) and fails one above its entry (`:512-514`). Budgets may only shrink.
+- No value is written now. The rule for the value: measured by `structure_audit.py`, not estimated by hand or awk (the lesson of OPTS-086 and of `crate-splits-2026-11-26.md:33`).
 
 ### 5.2 Coding rules
 
@@ -189,7 +189,7 @@ An alternative is to add the commands to the existing binary `opts-tools` (secti
 | §3.4 parsing is pure (`standards.md:562-572`) | Yes, for the readers. Its wording names `opts-core`; the same reasoning applies to the readers here | This is what lets the readers be tested on text. |
 | §2.10 `unsafe` | Yes, unchanged | No reason to waive. |
 | §2.11 crate boundaries: "Zero File I/O" tags | **Waived for the binary and the `bundle` reader**, because reading files is the purpose. Kept for the parse modules | The tag is a design statement in `crate-graph.md`, not a compile check; the readers keep it. |
-| §2.11 "only `opts-bevy`, `opts-gui`, `opts-game` may depend on Bevy" (`standards.md:458`) | Applies if the crate depends on Bevy. Route through `opts-bevy` (ISS-095). The rule's amendment to name the exempt crates is still open (ISS-063 status row) | `opts-scene-trace` already depends on Bevy directly; that is an existing exception, not a precedent for this crate. |
+| §2.11 "only `opts-bevy`, `opts-gui`, `opts-game` may depend on Bevy" (`standards.md:458`) | Applies if the crate depends on Bevy. Route through `opts-bevy` (OPTS-095). The rule's amendment to name the exempt crates is still open (OPTS-063 status row) | `opts-scene-trace` already depends on Bevy directly; that is an existing exception, not a precedent for this crate. |
 | Test gate (the owner's full test gate: `cargo test --workspace --no-fail-fast`) | Yes, for the skeleton and each tool | Structure and clippy gates do not run tests. |
 
 ---
@@ -197,7 +197,7 @@ An alternative is to add the commands to the existing binary `opts-tools` (secti
 ## 6. Risks and open questions for the owner
 
 1. **New crate or the existing `opts-tools`?** `opts-tools` is already a Bevy-free dev binary with the same audience (`inspect`, `hardware`, `l10n`, `image-metrics`; `crates/opts-tools/src/main.rs:1-12`). Options: a new `opts-debugger` crate for the run-analysis tools (`frames`, `timing`, `bundle`, `trace`), or new subcommands of `opts-tools`. Recommendation: a new crate, because the run-analysis tools are a different audience (a player's log folder, a frame file) from the asset tools, and `opts-tools` has its own budget of 1,245 lines (`docs/dev/crate-budget.txt`).
-2. **Bevy for `trace`.** Route (a) through `opts-bevy` (the crate then depends on Bevy) or route (b) by a Bevy-free split of the record schema (ISS-092 pattern). Or drop `trace` from the first version. Decide before the `trace` tool is started.
-3. **Client ownership.** Reuse `opts-cli` (Bevy-free library, `client` feature) rather than owning a second client? Recommendation: reuse. This answers the ISS-096 question "reuse or own" for every tool that touches the control server.
-4. **Entity and resource dump (G4).** The six `entity.*`, `resource.*` and `asset.*` methods are documented but not built, and building them is server work in `opts-bevy` and `opts-game`. Decide whether that server work is in scope for ISS-096 at all, or is a separate issue, before any client tool for it is planned.
+2. **Bevy for `trace`.** Route (a) through `opts-bevy` (the crate then depends on Bevy) or route (b) by a Bevy-free split of the record schema (OPTS-092 pattern). Or drop `trace` from the first version. Decide before the `trace` tool is started.
+3. **Client ownership.** Reuse `opts-cli` (Bevy-free library, `client` feature) rather than owning a second client? Recommendation: reuse. This answers the OPTS-096 question "reuse or own" for every tool that touches the control server.
+4. **Entity and resource dump (G4).** The six `entity.*`, `resource.*` and `asset.*` methods are documented but not built, and building them is server work in `opts-bevy` and `opts-game`. Decide whether that server work is in scope for OPTS-096 at all, or is a separate issue, before any client tool for it is planned.
 5. **What a bundle may contain.** A bundle collects logs, reports and screenshots; logs can hold paths, and the reports folder holds screenshots of the player's session. Decide the default content (logs and frame files only, or screenshots too), and confirm that the control token (`OPTS_CLI_TOKEN`, `--cli-token-file`) is always excluded.

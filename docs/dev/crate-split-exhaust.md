@@ -1,10 +1,10 @@
 # Crate split: opts-exhaust (M-0117 nearest-N)
 
-> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([ISS-034](../planning/issues/gaps/ISS-034-total-line-budget.md)).
+> Historical record. The per-crate total budgets and `docs/dev/crate-budget.txt` were dropped on 2026-11-27 ([OPTS-034](../planning/issues/gaps/OPTS-034-total-line-budget.md)).
 
 Branch `agent/m0117-nearest`, based on `master` (`e6ea612f`). Purpose: the nearest-N exhaust
 (the player's vehicle and the nearest vehicles with an outlet) adds lines to the exhaust code, and
-`opts-game` is at its line budget (ISS-034, `docs/dev/crate-budget.txt`). The budget is not raised.
+`opts-game` is at its line budget (OPTS-034, `docs/dev/crate-budget.txt`). The budget is not raised.
 
 ## What moves
 
@@ -30,7 +30,7 @@ Measured: `opts-game` 90,797 before, 90,604 after the move and the bridge system
   stays in the game).
 - `opts_game::in_game::weather::exhaust` is re-exported as `pub use opts_exhaust as exhaust;`, so the
   paths used by the weather plugin keep working.
-- The rail rule (ISS-038, master `6fb458e7`) stays in opts-game, because `VehicleComposition` lives
+- The rail rule (OPTS-038, master `6fb458e7`) stays in opts-game, because `VehicleComposition` lives
   there. `sync_exhaust` (in `in_game/weather/mod.rs`) fills the `RearUnits` resource each frame with
   the units behind each vehicle that has a chain or a consist: `behind(chain, rail)` gives the chain's
   segments, else the rail followers, front to rear. `opts-exhaust` takes the rear-most unit with an

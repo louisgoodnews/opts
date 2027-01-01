@@ -24,15 +24,15 @@ fn resolve_trip(
 /// What the loading screen builds: the share of parked bays, and *Load all tiles* or the tile
 /// radius (M-0080).
 fn configure_job(env: &LoadEnv, job: &mut WorldLoadJob, no_vehicle: bool) {
-    // The sound modules serve the load's calls through the hooks (ISS-064).
+    // The sound modules serve the load's calls through the hooks (OPTS-064).
     job.set_sound_hooks(std::sync::Arc::new(
         crate::world_sound_hooks::GameSoundHooks,
     ));
-    // The passenger rig serves the load's attach and unit join through the hooks (ISS-064).
+    // The passenger rig serves the load's attach and unit join through the hooks (OPTS-064).
     job.set_passenger_hooks(std::sync::Arc::new(
         crate::world_passenger_hooks::GamePassengerHooks,
     ));
-    // The session-vehicle operations the load calls (ISS-064).
+    // The session-vehicle operations the load calls (OPTS-064).
     job.set_session_ops(std::sync::Arc::new(
         crate::world_session_ops::GameSessionVehicleOps,
     ));
@@ -44,7 +44,7 @@ fn configure_job(env: &LoadEnv, job: &mut WorldLoadJob, no_vehicle: bool) {
             .map(crate::settings_registry::lighting::material_model_of)
             .unwrap_or_default(),
     );
-    // Static merging (ISS-183), off by default; a change applies at the next load.
+    // Static merging (OPTS-183), off by default; a change applies at the next load.
     job.set_static_merging(
         env.settings
             .as_deref()

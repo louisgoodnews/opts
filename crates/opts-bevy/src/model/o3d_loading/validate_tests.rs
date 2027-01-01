@@ -1,4 +1,4 @@
-//! Regression tests of the plausible-extent limit in the O3D validation (ISS-197, from M-0066).
+//! Regression tests of the plausible-extent limit in the O3D validation (OPTS-197, from M-0066).
 
 use super::validate::decode_and_validate_o3d;
 use super::*;

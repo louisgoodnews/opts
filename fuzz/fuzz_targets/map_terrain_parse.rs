@@ -1,4 +1,4 @@
-//! libFuzzer target for the binary `.map.terrain` height grid reader (ISS-006).
+//! libFuzzer target for the binary `.map.terrain` height grid reader (OPTS-006).
 //!
 //! Run with `cargo fuzz run map_terrain_parse` from the repository root (needs cargo-fuzz).
 

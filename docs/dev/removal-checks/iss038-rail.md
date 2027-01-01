@@ -1,4 +1,4 @@
-# ISS-038 removal check: a rail consist's exhaust outlet
+# OPTS-038 removal check: a rail consist's exhaust outlet
 
 Feature: the exhaust plume of a rail vehicle anchors at the rear-most rail unit that defines an
 exhaust emitter. A rail consist has `VehicleComposition` (not `ArticulatedChain`), and each follower

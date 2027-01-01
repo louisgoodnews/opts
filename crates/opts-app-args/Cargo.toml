@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "The parsed command line as a Bevy resource (AppArgs), split out of opts-game's app module (ISS-064 stage 3)."
+description = "The parsed command line as a Bevy resource (AppArgs), split out of opts-game's app module (OPTS-064 stage 3)."
 repository.workspace = true
 
 [lints]

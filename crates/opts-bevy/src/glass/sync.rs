@@ -59,7 +59,7 @@ pub fn sync_glass(
         } else {
             restore(&mut m, &entry.original);
         }
-        // ISS-132: the glass copy that shades with the occlusion override gets the same look.
+        // OPTS-132: the glass copy that shades with the occlusion override gets the same look.
         if let (Some(ext), Some(store)) = (entry.extension, glass.as_deref_mut()) {
             if let Some(mut g) = store.get_mut(ext) {
                 if want {

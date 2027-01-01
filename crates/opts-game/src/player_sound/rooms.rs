@@ -1,4 +1,4 @@
-//! The rooms of the consists: whether the listener is inside the vehicle a voice belongs to (ISS-304).
+//! The rooms of the consists: whether the listener is inside the vehicle a voice belongs to (OPTS-304).
 //!
 //! A consist is a head and the units behind it (an articulated bus' trailers, a tram's cars). In the
 //! walking and free views the listener is inside when it is in the body box of any unit of the

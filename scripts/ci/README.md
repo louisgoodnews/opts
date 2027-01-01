@@ -18,7 +18,7 @@ scripts/local-ci.sh --os all           # the gate, and the checks for Linux, mac
 scripts/local-ci.sh --all              # everything: also the `os` and `extra` groups
 scripts/local-ci.sh --only clippy,test # single modules
 scripts/local-ci.sh --changed          # only what the diff against origin/master touches (merge tier)
-scripts/local-ci.sh --changed --tier commit   # the commit tier: no tests run (ISS-235)
+scripts/local-ci.sh --changed --tier commit   # the commit tier: no tests run (OPTS-235)
 scripts/local-ci.sh --list             # all modules, their group and the CI step they mirror
 scripts/local-ci.sh --help             # all options
 ```
@@ -28,7 +28,7 @@ directory's `prflow/build.lock`) for each module that builds: groups `build` and
 with `# builds: yes`. Two runs therefore cannot build at once, whoever starts them. A caller that
 already holds the lock sets `OPTS_BUILD_LOCK_HELD=1`; the runner then does not wait for it.
 
-## Change-based selection (`--changed`, ISS-232)
+## Change-based selection (`--changed`, OPTS-232)
 
 `--changed` compares HEAD with `origin/master` (else `master`, or `--base REF`) and runs only what the
 diff touches. The rules are in [selection.py](selection.py) and tested with fixtures in
@@ -47,12 +47,12 @@ diff touches. The rules are in [selection.py](selection.py) and tested with fixt
 - **Tier `merge`** (default) runs every selected module. **Tier `commit`** runs the modules 10 to 50
   without 55, and 70, plus `80`, `88` and `60-test` with `CI_TEST_NO_RUN=1`: the test binaries of the
   selected packages are compiled but not run. A commit tier result never decides a merge.
-- **Hook evidence (ISS-234):** in the merge tier of a clean tree, modules `15-format`, `50-clippy` and
+- **Hook evidence (OPTS-234):** in the merge tier of a clean tree, modules `15-format`, `50-clippy` and
   `70-rustdoc` are not run again when `target/precommit-evidence/evidence.log` holds a passing line for
   the same tree (`git rev-parse HEAD^{tree}`). Any other tree runs them.
 
 `--serial` runs the modules one after another. By default the modules that do not build run in a second
-strand beside the build chain, which takes the build lock once for its whole run (ISS-231); each module
+strand beside the build chain, which takes the build lock once for its whole run (OPTS-231); each module
 keeps its own log, and the console prefixes its lines with the module name.
 
 ## Checking for other operating systems

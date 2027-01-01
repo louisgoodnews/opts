@@ -1,4 +1,4 @@
-//! Rejected-escape reader (ISS-096, reads the events of ISS-109).
+//! Rejected-escape reader (OPTS-096, reads the events of OPTS-109).
 //!
 //! `opts-omsi-reader` rejects a `..` that climbs above the install root and logs each rejection as
 //! a `WARN` on the `opts_omsi_reader::escape` target, with two fields: `reference` (the reference

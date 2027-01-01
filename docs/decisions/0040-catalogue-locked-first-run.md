@@ -23,4 +23,4 @@ A headless run of the game logged `cannot open catalogue database ... database i
 ## Decision
 1. **No instance guard is added.** A second game window is not a supported workflow in the docs, and the writer that caused this one was not a game window. The fix would be a lock file for an outcome that a retry handles more cheaply. Revisit if two windows become a supported setup.
 2. **The wait is kept at the 5 s default.** A regression test (`crates/opts-catalogue/src/tests/locking.rs`) holds a write lock for 300 ms and checks that `Catalogue::open` waits. It passes on the parent commit too: the test guards existing behaviour, it does not reproduce a bug.
-3. **Open problem (ISS-131).** When the open fails, startup gives up for the whole session: no discovery starts, the menus stay empty and no notice reaches the player. That is recorded in `docs/dev/issues/ISS-131-catalogue-open-failure-not-retried.md`.
+3. **Open problem (OPTS-131).** When the open fails, startup gives up for the whole session: no discovery starts, the menus stay empty and no notice reaches the player. That is recorded in `docs/dev/issues/OPTS-131-catalogue-open-failure-not-retried.md`.

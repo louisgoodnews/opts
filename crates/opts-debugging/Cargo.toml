@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Runtime debugging toolkit for OPTS: invariant macros that check in debug builds (ISS-152 story D)."
+description = "Runtime debugging toolkit for OPTS: invariant macros that check in debug builds (OPTS-152 story D)."
 repository.workspace = true
 publish = false
 

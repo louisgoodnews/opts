@@ -12,7 +12,7 @@
 //! | `camera` | mode, sub-camera, free camera pose, orbit and look offsets | when all vehicles exist |
 //! | `counters` | driven distance, session duration and top speed | when all vehicles exist |
 //! | `passenger_load` | the test count of people the vehicle's dynamics carry, if one is set | when all vehicles exist |
-//! | `career` | money, owned vehicles, finished shifts, experience and the running shift (ISS-047) | with the counters |
+//! | `career` | money, owned vehicles, finished shifts, experience and the running shift (OPTS-047) | with the counters |
 //! | `simulation` | paused, time scale | last |
 
 use std::path::Path;

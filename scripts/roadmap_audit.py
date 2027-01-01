@@ -16,9 +16,9 @@ Checks (each finding has a code):
   B03  a board entry says its branch is "not merged" but the branch is in master
   F01  every field-report row names a milestone
   H01  every checked board line (`- [x]`) cites a commit hash that git resolves to a commit
-       (ISS-025); the target is the line's slug (its bold title, lowercased, dashes)
+       (OPTS-025); the target is the line's slug (its bold title, lowercased, dashes)
   H02  a checked roadmap line (ROADMAP.md, docs/src/roadmap/**) with no resolving hash that the
-       baseline `docs/dev/roadmap-hash-baseline.txt` does not list (ISS-129, decision 0032)
+       baseline `docs/dev/roadmap-hash-baseline.txt` does not list (OPTS-129, decision 0032)
   H03  a baseline line that now has a resolving hash, or is gone: remove it from the baseline
 
 `--check` exits 1 for any finding that is not explained in `docs/dev/roadmap-audit-known.txt`
@@ -95,7 +95,7 @@ def milestones() -> list[Milestone]:
     return [Milestone(p) for p in sorted(PHASES.glob("phase-*/M-*.md"))]
 
 
-# H01 (ISS-025): a checked board line must cite a commit. A hash counts only if git resolves it,
+# H01 (OPTS-025): a checked board line must cite a commit. A hash counts only if git resolves it,
 # so an invented or mistyped hash fails like a missing one (the rule lives in commit_hash.py).
 CHECKED = re.compile(r"^- \[x\] ")
 
@@ -233,7 +233,7 @@ def audit() -> list[tuple[str, str, str]]:
 
 
 def roadmap_ratchet_findings() -> list[tuple[str, str, str]]:
-    """H02 (a new unhashed roadmap line) and H03 (a baseline line to remove), ISS-129."""
+    """H02 (a new unhashed roadmap line) and H03 (a baseline line to remove), OPTS-129."""
     entries = checked_lines(ROOT)
     new, stale = compare(unhashed(entries, ROOT), read_baseline(ROOT / BASELINE))
     present = set(entries)

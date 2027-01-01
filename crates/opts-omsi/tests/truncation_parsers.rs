@@ -1,4 +1,4 @@
-//! Truncation tests for the untrusted text `.x`, `.bus`, `.sli` and `.hof` readers (ISS-005, ISS-006).
+//! Truncation tests for the untrusted text `.x`, `.bus`, `.sli` and `.hof` readers (OPTS-005, OPTS-006).
 //!
 //! Every prefix of a small in-code sample must return `Ok` or `Err` and must not panic. The
 //! full sample must parse. No game file is read.

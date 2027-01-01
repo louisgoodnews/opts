@@ -1,4 +1,4 @@
-# Offene Punkte vom 2026-12-27: ISS-244 bis ISS-250
+# Offene Punkte vom 2026-12-27: OPTS-244 bis OPTS-250
 
 | Feld | Wert |
 | :--- | :--- |
@@ -6,21 +6,21 @@
 | **Zweck** | Entscheidungsvorlage. Nichts ist entschieden; der Owner entscheidet. |
 | **Basis** | `origin/master` (`a26faa1e`) |
 
-**Vorbemerkungen.** ISS-244 bis ISS-250 liegen nicht auf `origin/master`, sondern auf `agent/process-worktree-merge` (`2ca2dacb`). Ich habe sie von dort übernommen und die Statuszeile auf »research note …, owner decision open« gesetzt. Die CLAUDE.md-Kopie im Auftrag ist älter als `origin/master`; ich habe die Abschnitte 2, 4 und 11 aus `origin/master` gelesen.
+**Vorbemerkungen.** OPTS-244 bis OPTS-250 liegen nicht auf `origin/master`, sondern auf `agent/process-worktree-merge` (`2ca2dacb`). Ich habe sie von dort übernommen und die Statuszeile auf »research note …, owner decision open« gesetzt. Die CLAUDE.md-Kopie im Auftrag ist älter als `origin/master`; ich habe die Abschnitte 2, 4 und 11 aus `origin/master` gelesen.
 
 ## Übersicht
 
 | Ticket | Entscheidung nötig | Empfehlung |
 | :--- | :--- | :--- |
-| ISS-244 Skips in Tests unsichtbar | nein | Test-Skips im Summary nennen (Modul, Anzahl); Exit bleibt 0 |
-| ISS-245 Commit-Hook nicht installiert | ja | Hook nicht installieren; Regel in CLAUDE.md §4 und CONTRIBUTING streichen |
-| ISS-246 Owner-Sammelfragen | ja (4 Fragen) | Siehe Abschnitt; Antworten in den Einzeltickets festhalten |
-| ISS-247 Lock-Wrapper außerhalb des Repos | ja (Regeltext §4) | Wrapper nach `scripts/prflow/` holen, cwd-basiert |
-| ISS-248 Hauptcheckout bleibt zurück | ja | Prüfskript für Rückstand; Owner benennt, wer ff-merged |
-| ISS-249 ISS-221-Status veraltet | nein | `11d04e13` ist in `master`; drei Stellen korrigieren |
-| ISS-250 Board-Drift | ja | Skript nach `scripts/`; Owner-Check-Status festlegen |
+| OPTS-244 Skips in Tests unsichtbar | nein | Test-Skips im Summary nennen (Modul, Anzahl); Exit bleibt 0 |
+| OPTS-245 Commit-Hook nicht installiert | ja | Hook nicht installieren; Regel in CLAUDE.md §4 und CONTRIBUTING streichen |
+| OPTS-246 Owner-Sammelfragen | ja (4 Fragen) | Siehe Abschnitt; Antworten in den Einzeltickets festhalten |
+| OPTS-247 Lock-Wrapper außerhalb des Repos | ja (Regeltext §4) | Wrapper nach `scripts/prflow/` holen, cwd-basiert |
+| OPTS-248 Hauptcheckout bleibt zurück | ja | Prüfskript für Rückstand; Owner benennt, wer ff-merged |
+| OPTS-249 OPTS-221-Status veraltet | nein | `11d04e13` ist in `master`; drei Stellen korrigieren |
+| OPTS-250 Board-Drift | ja | Skript nach `scripts/`; Owner-Check-Status festlegen |
 
-## ISS-244: Summary zählt Skips nicht
+## OPTS-244: Summary zählt Skips nicht
 
 **Fakten (gelesen, nicht ausgeführt).**
 - `scripts/local_ci.py:165` ordnet jedem Modul nur einen Exit-Code zu: 0 pass, 77 SKIP, sonst FAIL. `summarize` (:174–183) zählt Module, nicht Tests.
@@ -40,7 +40,7 @@
 
 **Erster Schritt ohne Entscheidung:** Testfall in `test_local_ci.py`, der ein Modul mit `skipped=1` erwartet und auf dem Elternstand fehlschlägt (BOARD DoD 10).
 
-## ISS-245: Commit-Hook nicht installiert
+## OPTS-245: Commit-Hook nicht installiert
 
 **Fakten.**
 - `git config --get core.hooksPath` ist leer; `.git/hooks` enthält nur Beispiele.
@@ -61,24 +61,24 @@
 
 **Erster Schritt ohne Entscheidung:** Den Fallback ohne Lock in `pre-commit` auf Abbruch umstellen. Das gilt für (a) und (c); bei (b) bleibt es eine offene Frage.
 
-## ISS-246: Owner-Sammelfragen
+## OPTS-246: Owner-Sammelfragen
 
 **Fakten.** Die vier Fragen stehen in `docs/dev/research/owner-questions-2026-12-27.md`. Geprüft habe ich:
-- ISS-182 nennt ADR 0071 als Entscheidung. ISS-182 selbst (Zeilen 16, 23) sagt, dass ADR 0071 das Replay-Format ist (`docs/decisions/0071-replay-format.md`). Der Verweis ist falsch.
-- ISS-221: Die Statuszeile sagt »not merged«, `11d04e13` ist aber Vorfahre von `origin/master` (über Merge `201260ec`). Siehe ISS-249.
+- OPTS-182 nennt ADR 0071 als Entscheidung. OPTS-182 selbst (Zeilen 16, 23) sagt, dass ADR 0071 das Replay-Format ist (`docs/decisions/0071-replay-format.md`). Der Verweis ist falsch.
+- OPTS-221: Die Statuszeile sagt »not merged«, `11d04e13` ist aber Vorfahre von `origin/master` (über Merge `201260ec`). Siehe OPTS-249.
 - Nicht geprüft: die Zeilennummern im Owner-Dokument, die Zahl der Overlay-Kacheln, die Lizenz von `stats_alloc`.
 
 **Optionen je Frage** (Empfehlungen aus dem Owner-Dokument übernommen):
 1. Ganzzahl zu Gleitkomma: (a) Mischung behalten, (b) strikt mit `2.0`, (c) nur Literale. **Empfehlung (b).**
-2. Host-Oberfläche Fahrzeug/Person: Slice-Namen jetzt festlegen; `nearest`/`position`-Typ wartet auf ISS-223.
+2. Host-Oberfläche Fahrzeug/Person: Slice-Namen jetzt festlegen; `nearest`/`position`-Typ wartet auf OPTS-223.
 3. Allocator für Benches: (a) `stats_alloc` als Dev-Abhängigkeit, (b) Ausnahme im Testcode. **Empfehlung (a)**, nach Lizenzprüfung.
 4. Overlay-Kacheln: erst die Zahl ermitteln, dann (a) Status quo oder (b) Basis-`MapTile` behalten.
 
 **Owner-Frage:** Je Frage eine Antwort: 1 (a/b/c), 2 (Liste ja/nein), 3 (a/b), 4 (Zahl nennen, dann a/b/c).
 
-**Erster Schritt ohne Entscheidung:** Den ISS-182-Verweis auf ADR 0071 durch einen Verweis auf `standards.md` §2.10 ersetzen.
+**Erster Schritt ohne Entscheidung:** Den OPTS-182-Verweis auf ADR 0071 durch einen Verweis auf `standards.md` §2.10 ersetzen.
 
-## ISS-247: Lock-Wrapper außerhalb des Repos
+## OPTS-247: Lock-Wrapper außerhalb des Repos
 
 **Fakten.**
 - `cargo-seq.sh`, `seq-run.sh` und `cargo-lowmem.sh` liegen nicht im Repo (CLAUDE.md:64–69). Keines ist in dieser Sitzung im Pfad.
@@ -98,7 +98,7 @@
 
 **Erster Schritt ohne Entscheidung:** Test in `test_local_ci.py`: zwei Prozesse, derselbe Lock, der zweite wartet.
 
-## ISS-248: Hauptcheckout bleibt zurück
+## OPTS-248: Hauptcheckout bleibt zurück
 
 **Fakten.**
 - CLAUDE.md §2 Schritt 4 verlangt `git push origin master`, nennt aber nicht, wer den Hauptcheckout fast-forwardet.
@@ -117,10 +117,10 @@
 
 **Erster Schritt ohne Entscheidung:** `scripts/check_main_sync.py` (nur lesen) mit Test.
 
-## ISS-249: ISS-221-Status veraltet
+## OPTS-249: OPTS-221-Status veraltet
 
 **Fakten.**
-- `docs/dev/issues/ISS-221-…md:7` sagt »not merged«.
+- `docs/dev/issues/OPTS-221-…md:7` sagt »not merged«.
 - `docs/dev/BOARD.md:194` sagt »not yet merged«.
 - `11d04e13` ist Vorfahre von `origin/master` (`merge-base --is-ancestor`, über `201260ec`, 2026-12-27).
 - `owner-questions-2026-12-27.md:9` ist bereits richtig.
@@ -132,11 +132,11 @@
 
 **Erster Schritt:** (b) in einem Commit.
 
-## ISS-250: Board-Drift
+## OPTS-250: Board-Drift
 
 **Fakten.** Das Skript `scratchpad/iss_board_diff.py` (33 Zeilen) liest nur. Ich habe es in diesem Worktree ausgeführt: 18 MISMATCH, 6 OTHER, 99 NOBOARD. Das Ticket nennt 30; die Abweichung ist nicht geklärt.
-- Bestätigt: ISS-014 (Datei »done«, Board `[~]` in den Zeilen 119, 166, 251), ISS-018 (243), ISS-183 (442), ISS-188 (436).
-- ISS-124 und ISS-151 erscheinen nicht als Mismatch.
+- Bestätigt: OPTS-014 (Datei »done«, Board `[~]` in den Zeilen 119, 166, 251), OPTS-018 (243), OPTS-183 (442), OPTS-188 (436).
+- OPTS-124 und OPTS-151 erscheinen nicht als Mismatch.
 - Das Skript nimmt nur die erste ISS-Nummer jeder Zeile und liest die Board-Zeilen 92 bis 735 fest.
 
 **Optionen.**

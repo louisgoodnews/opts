@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-counts the OMSI 2 install figures that the knowledge hub and the format specs quote (ISS-105, ISS-107).
+"""Re-counts the OMSI 2 install figures that the knowledge hub and the format specs quote (OPTS-105, OPTS-107).
 
 Read-only: it lists names and reads the `global.cfg` files of the maps (text only, to count `[map]` entries).
 No asset content is opened or copied (ADR-0002). Stdlib only.

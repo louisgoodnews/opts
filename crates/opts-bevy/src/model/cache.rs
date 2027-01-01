@@ -31,7 +31,7 @@ pub struct ContentCache {
     /// The OMSI-to-PBR mapping the materials are built with (M-0122). Set from the settings
     /// before a load; part of the parts-cache key, so a changed setting builds the parts anew.
     pub material_model: crate::material::pbr_audit::MaterialModel,
-    /// Glass copies with the occlusion override, by base material (ISS-137): one per base, reused.
+    /// Glass copies with the occlusion override, by base material (OPTS-137): one per base, reused.
     pub glass_copies: crate::glass::ext::GlassCopyPool,
     pub(crate) textures: HashMap<PathBuf, Option<Handle<Image>>>,
     /// Texture names (lower case) already reported as not found, so each is logged once.
@@ -62,7 +62,7 @@ pub struct ContentCache {
     /// Repaint: texture file name (lower case) → replacement file, applied to the meshes loaded
     /// next (see `docs/src/formats/text/repaints.md`).
     pub texture_replacements: HashMap<String, PathBuf>,
-    /// Texchange masters of the vehicle being loaded (ISS-130): master name (lower case) → the
+    /// Texchange masters of the vehicle being loaded (OPTS-130): master name (lower case) → the
     /// file of its default entry. A material that names a master with no file of its own uses it.
     pub texchange: HashMap<String, String>,
     /// `[moisture]` of each texture name (lower case) from its property file (see
@@ -93,7 +93,7 @@ pub struct ContentLoader<'a> {
     pub meshes: &'a mut Assets<Mesh>,
     /// Material store.
     pub materials: &'a mut Assets<StandardMaterial>,
-    /// Glass material store (ISS-132). `None` where no glass part can be built (the loader then
+    /// Glass material store (OPTS-132). `None` where no glass part can be built (the loader then
     /// keeps every part on the standard material, as before).
     pub glass_materials: Option<&'a mut Assets<GlassMaterial>>,
     /// Image store.

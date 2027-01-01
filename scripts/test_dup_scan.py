@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests of `dup_scan.py` on a fixture tree (ISS-035): a block of 10 code lines copied into two
+"""Tests of `dup_scan.py` on a fixture tree (OPTS-035): a block of 10 code lines copied into two
 files is one duplicated run; a comment-only difference still matches; a short block is not
 reported; a `pub fn` with no other reference is unused, and one referenced from another file is
 not. Run: python3 scripts/test_dup_scan.py"""

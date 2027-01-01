@@ -1,8 +1,8 @@
-# Glass AO classification, its interplay, and glass in scenery (ISS-133, ISS-134, ISS-143)
+# Glass AO classification, its interplay, and glass in scenery (OPTS-133, OPTS-134, OPTS-143)
 
 | Metadata | Value |
 | :--- | :--- |
-| **Tickets** | [ISS-133](../../planning/issues/tasks/ISS-133-glass-ao-classification.md), [ISS-134](../../planning/issues/tasks/ISS-134-glass-ao-interplay.md), [ISS-143](../../planning/issues/tasks/ISS-143-glass-visual-scenery.md) |
+| **Tickets** | [OPTS-133](../../planning/issues/tasks/OPTS-133-glass-ao-classification.md), [OPTS-134](../../planning/issues/tasks/OPTS-134-glass-ao-interplay.md), [OPTS-143](../../planning/issues/tasks/OPTS-143-glass-visual-scenery.md) |
 | **Date** | 2026-12-31 |
 | **Scope** | Code read at this branch (`agent/res-glass`, base `bc1d05c2`). No cargo build, no test run, no game run. Earlier desk notes: [iss133](iss133-2026-12-24.md), [iss134](iss134-2026-12-24.md), [iss143](iss143-2026-12-24.md). Line numbers re-checked today. |
 
@@ -10,11 +10,11 @@
 
 | Question | Verdict | Next step |
 | :--- | :--- | :--- |
-| Q1 (ISS-133): is there a pure "gets the override" function reading only the registry kind? | No. The decision is spread over `note_surface` (registry), `is_runtime_edited` and `glass_copy_of`. The "override" is in practice "has a glass copy". Proven. | Option A below: extract `wants_glass_copy(kind, runtime_edited, has_store)` and test it. Owner picks A or B. |
-| Q2 (ISS-133): do plain, mirror and water never get it, with tests? | Mirror and plain: correct by code (proven), no test through the loader path. Water: not registered (proven for the spline path, `glass_materials: None`); no test. | Synthetic tests in section 4. |
-| Q3 (ISS-134): is the override independent of the AO setting? | Yes by layering (proven: the copy path cannot see the mode). But the switch `ao_ignore` is hard-wired on and nothing turns it off (proven). So "with and without the override" cannot be compared in the game without a code switch. | Add a test-only or debug switch, or accept that only the AO setting is toggled. |
-| Q4 (ISS-134): does `msaa4` leave the picture unchanged? | Likely by code (no SSAO, so no prepass, so N equals Bevy's default), but the copy still uses the extended pipeline. Not proven; byte claim has no test and ISS-135 has no byte step. | Owner decides whether "byte-identical" is required (section 6). |
-| Q5 (ISS-143): glass in scenery, copy path and light maps | Store threaded (proven). Light maps on scenery glass are handled by a separate query (proven). Whether a scenery glass pane gets a copy depends on its blend state and binding, which were not traced per object. | Map check, section 6. |
+| Q1 (OPTS-133): is there a pure "gets the override" function reading only the registry kind? | No. The decision is spread over `note_surface` (registry), `is_runtime_edited` and `glass_copy_of`. The "override" is in practice "has a glass copy". Proven. | Option A below: extract `wants_glass_copy(kind, runtime_edited, has_store)` and test it. Owner picks A or B. |
+| Q2 (OPTS-133): do plain, mirror and water never get it, with tests? | Mirror and plain: correct by code (proven), no test through the loader path. Water: not registered (proven for the spline path, `glass_materials: None`); no test. | Synthetic tests in section 4. |
+| Q3 (OPTS-134): is the override independent of the AO setting? | Yes by layering (proven: the copy path cannot see the mode). But the switch `ao_ignore` is hard-wired on and nothing turns it off (proven). So "with and without the override" cannot be compared in the game without a code switch. | Add a test-only or debug switch, or accept that only the AO setting is toggled. |
+| Q4 (OPTS-134): does `msaa4` leave the picture unchanged? | Likely by code (no SSAO, so no prepass, so N equals Bevy's default), but the copy still uses the extended pipeline. Not proven; byte claim has no test and OPTS-135 has no byte step. | Owner decides whether "byte-identical" is required (section 6). |
+| Q5 (OPTS-143): glass in scenery, copy path and light maps | Store threaded (proven). Light maps on scenery glass are handled by a separate query (proven). Whether a scenery glass pane gets a copy depends on its blend state and binding, which were not traced per object. | Map check, section 6. |
 | Which cases does the classifier get wrong? | Section 3: 9 cases, most need the corpus to count. | Corpus count (names and alpha modes) from the installed game, read-only. |
 
 ## 1. Trace of the current code (file:line)
@@ -51,7 +51,7 @@
 - no store (`glass_materials: None`) gives `None` (`:31`).
 - A light-mapped part is not runtime-edited (`:105` test), so it gets a copy; its light is driven by `glass_light_map_system` (`vehicle_lights/light_map.rs:60-93`).
 
-**1g. Shader switch.** `glass/ext.rs:41-49` `Default` sets `ao_ignore.x = 1.0`. Nothing in `crates/` sets it to 0 (grep: only the default and one test, `ext.rs:123`). The shader `shaders/glass_ao.wesl:25-28` sets both occlusion terms to 1 when `> 0.5`. `:24` sets `N = normalize(world_normal)` always (the ISS-136 normal fix).
+**1g. Shader switch.** `glass/ext.rs:41-49` `Default` sets `ao_ignore.x = 1.0`. Nothing in `crates/` sets it to 0 (grep: only the default and one test, `ext.rs:123`). The shader `shaders/glass_ao.wesl:25-28` sets both occlusion terms to 1 when `> 0.5`. `:24` sets `N = normalize(world_normal)` always (the OPTS-136 normal fix).
 
 **1h. Routing.** `model.rs:119-124` `attach_model_parts` binds `GlassMaterial` when `glass_ext` is set. The doc at `glass/ext.rs:9-11` ("routing ... is not done here") is **stale**: routing exists. Defect under CLAUDE.md section 10; fix in the same change as any code change.
 
@@ -65,7 +65,7 @@
 
 **1k. Tests that exist.** `glass/tests/setting.rs:5-23` (`names_are_classified`): names and opaque windows, mirror names, housings. `glass/tests/setting.rs:25-59`: the look follows the setting. `glass/ext.rs:122-...`: shader source checks and the pool. `glass_copy.rs:53-111`: `is_runtime_edited` only. `transmap_split_tests.rs`: the split arithmetic only. **No test** covers `note_surface` with `force_glass`, `glass_copy_of`, the water path, or the loader classification of a whole material.
 
-## 2. Water and mirror, the two exclusions (ISS-133 Story 2.2)
+## 2. Water and mirror, the two exclusions (OPTS-133 Story 2.2)
 
 - Mirror: `classify` returns `Mirror` before the blend test (`names.rs:56-57`), so `glass_copy_of` returns `None` (`glass_copy.rs:25`). **Proven by code.** No test through `glass_copy_of`.
 - Water: the water splines are built with `glass_materials: None` (`opts-world-load/src/tile_ground/water_splines/splines.rs:32`), so no copy is possible there. Water materials do go through `note_part_material` only if they are built by the model loader, which the spline path does not use. **Likely, not proven**: no water texture name was checked against `is_glass_name` (the corpus is outside the repo).
@@ -78,7 +78,7 @@
 | C1 | Window texture with `[matl_alpha] 0` (opaque) but real transparent holes | Not glass, no copy, keeps the SSAO speckle | `material.rs:133`, `materials.rs:68-70` | Intended by the names test ("opaque is not glass"), but may miss real windows. Count needed. |
 | C2 | Window with `[matl_alpha] 1` (mask) | `Mask(0.5)` from `materials.rs:58-62`, not blended, not glass | `materials.rs:58-62` | Probably wrong for cut-out windows. Count needed. |
 | C3 | Window with `[matl_alpha] 2` and a trans map, and an alpha override of 1 | `split` false, `blended_by_map` but Mask, so not glass | `texture_and_material.rs:64-99`, `materials.rs:68` | Probably a gap. Count needed. |
-| C4 | Frame or wiper texture containing a glass word, blended (`fensterrahmen`, `Scheibenwischer`, `scheibenheizung`) | Gets glass look and a copy | `names.rs:8-21` | False positive; ISS-138 saw `Dialogfenster` and `scheibenheizung` and called them harmless. Blend state decides. |
+| C4 | Frame or wiper texture containing a glass word, blended (`fensterrahmen`, `Scheibenwischer`, `scheibenheizung`) | Gets glass look and a copy | `names.rs:8-21` | False positive; OPTS-138 saw `Dialogfenster` and `scheibenheizung` and called them harmless. Blend state decides. |
 | C5 | Name only on a non-first texture (window in second texture of a multi-texture material) | `primary_texture()` only, so `None` | `material.rs:32-33`, `texture_and_material.rs:27` | Likely miss. Count needed. |
 | C6 | Glass in transmap pass with a mirror-like name | Forced glass (`names.rs` not consulted, `registry.rs:29`) | `registry.rs:29-30` | Intended. |
 | C7 | Opaque texture with diffuse alpha < 0.99 named `fenster` | Blend, so glass | `material.rs:93` | Intended, but diffuse alpha is a tint, not coverage. Open. |
@@ -88,7 +88,7 @@
 
 The transmap glass pass is built only when the split applies (`texture_and_material.rs:64-99`, `split` at its line 74 area), so an unsplit window never reaches the forced path.
 
-## 4. Proposed approach and synthetic tests (ISS-133, ISS-134)
+## 4. Proposed approach and synthetic tests (OPTS-133, OPTS-134)
 
 **Approach A (recommended).** Add a pure function in `glass/ext.rs` (the copy decision belongs there, not `look.rs`, which is about the look):
 
@@ -109,11 +109,11 @@ pub fn wants_glass_copy(kind: Option<SurfaceKind>, runtime_edited: bool, has_sto
 
 **Fail-first proof (CLAUDE.md section 4):** a bug fix needs a test that fails on the parent commit. For Approach A the "bug" is the untested decision; the test fails to compile before the function exists. For C1-C3 no fix is proposed here; they need counts first.
 
-**Interplay test (ISS-134, Story 3.1 box 2):** a pure check that `wants_glass_copy` does not read AO: the function has no AO input (type-level proof), so a test is redundant. Write the sentence in the issue and point to the crate layering (option B in the desk note). For Story 3.2 (`msaa4`), no synthetic test can prove a picture; a game capture is needed.
+**Interplay test (OPTS-134, Story 3.1 box 2):** a pure check that `wants_glass_copy` does not read AO: the function has no AO input (type-level proof), so a test is redundant. Write the sentence in the issue and point to the crate layering (option B in the desk note). For Story 3.2 (`msaa4`), no synthetic test can prove a picture; a game capture is needed.
 
-## 5. ISS-143 scenery facade
+## 5. OPTS-143 scenery facade
 
-- The store reaches scenery and tile models (`tile/meshes.rs:62`, `ISS-140` Story 4.1). Proven.
+- The store reaches scenery and tile models (`tile/meshes.rs:62`, `OPTS-140` Story 4.1). Proven.
 - Scenery glass copies follow the same `glass_copy_of` rule (`glass_copy.rs:19-28`). Proven by reading; the per-object binding (`needs_runtime`, `scenery_runtime/spawn.rs:44-58`) was not traced.
 - Scenery light maps on glass have a separate query (`scenery_runtime/effects.rs:160-172`). Proven.
 - Scenery alpha parts are excluded from copies (`glass_copy.rs:50`). Proven.
@@ -123,8 +123,8 @@ pub fn wants_glass_copy(kind: Option<SurfaceKind>, runtime_edited: bool, has_sto
 
 1. Whether real windows on the bus route are blended (`[matl_alpha] 2`) or opaque/mask (C1, C2): the classifier's main blind spot. A read-only count of the installed `.o3d` material records would answer it without the game; that needs the owner's approval for reading installed game data.
 2. Whether C4 false positives (frames, wipers, dialogs) look wrong on screen when they get the glass look.
-3. Whether `msaa4` is visually identical (ISS-134 Story 3.2), and whether the owner wants a byte claim or "no visible change".
-4. Whether the AO-on speckle at a real facade is gone with the copy (ISS-136 measured cabin only). For a facade, the expected sign: with AO on the copy and the standard material should differ; with AO off they should match except for normal maps. A mismatch with AO off would mean a bug in the copy, not in the override.
+3. Whether `msaa4` is visually identical (OPTS-134 Story 3.2), and whether the owner wants a byte claim or "no visible change".
+4. Whether the AO-on speckle at a real facade is gone with the copy (OPTS-136 measured cabin only). For a facade, the expected sign: with AO on the copy and the standard material should differ; with AO off they should match except for normal maps. A mismatch with AO off would mean a bug in the copy, not in the override.
 5. Whether wetness/tyre passes touch glass copies (section 1i, not traced).
 
 ## 7. Novel solutions
@@ -135,7 +135,7 @@ Searches run on 2026-12-31 (links below). Nothing found that matches our exact s
 
 **N2. Keep the occlusion exclusion in the prepass, not in the shader.** Today the override is a shader patch on the pane and needs a copy per material. A prepass-side alternative: write "no occlusion" for blended panes into the normal prepass so SSAO reads as unoccluded at that pixel, which would remove the copy entirely for AO. What is new here is the copy is not needed; the risk is that the prepass is shared with opaque geometry, and writing alpha into the normal prepass would need Bevy support. Searched: [Bevy SSAO example source](https://www.github.com/bevyengine/bevy/blob/main/examples/3d/ssao.rs), [bevy ssao.rs 0.17.3](https://docs.rs/bevy/0.17.3/src/ssao/ssao.rs.html). Nearest: McGuire's transparency work keeps opaque rendering separate and does not modify opaque surfaces ([NVIDIA 2017, phenomenological transparency](https://research.nvidia.com/sites/default/files/pubs/2017-03_Phenomenological-Transparency/McGuire2017Transparency.pdf)). Smallest experiment: a headless check of whether the SSAO shader reads the normal prepass alpha channel in this Bevy version (read the source, no build).
 
-**N3. Turn the override into per-material data, not a copy.** One material with a per-instance uniform instead of a second asset. What is new is that it removes the copy pool (ISS-137) and the sync duplication (`sync.rs:63-70`); the risk is the instancing path. Nearest prior art: standard per-material parameters in Three.js SSAO (no exclusion, only `alphaTest` workarounds: [soft8soft topic](https://www.soft8soft.com/topic/transparent-material-cancels-ao-and-other-transparent-objects/)). Smallest experiment: none on the game; a read of whether `ExtendedMaterial` bindings can differ per entity.
+**N3. Turn the override into per-material data, not a copy.** One material with a per-instance uniform instead of a second asset. What is new is that it removes the copy pool (OPTS-137) and the sync duplication (`sync.rs:63-70`); the risk is the instancing path. Nearest prior art: standard per-material parameters in Three.js SSAO (no exclusion, only `alphaTest` workarounds: [soft8soft topic](https://www.soft8soft.com/topic/transparent-material-cancels-ao-and-other-transparent-objects/)). Smallest experiment: none on the game; a read of whether `ExtendedMaterial` bindings can differ per entity.
 
 Prior work for N1 (a loader-side classifier by alpha coverage) was **not searched**: the two searches concerned ambient occlusion on transparent surfaces (corrected 2026-12-31).
 

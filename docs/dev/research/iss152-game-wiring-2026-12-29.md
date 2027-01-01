@@ -1,8 +1,8 @@
-# ISS-152: Game-Side Wiring Plan (`opts-game` & `opts-bevy`)
+# OPTS-152: Game-Side Wiring Plan (`opts-game` & `opts-bevy`)
 
 | Metadata | Value |
 | :--- | :--- |
-| Issue | [ISS-152](../../planning/issues/epics/ISS-152-epic-align-opts-to-template-project.md), [ISS-192](../../planning/issues/stories/ISS-192-opts-cli-command-groups.md) |
+| Issue | [OPTS-152](../../planning/issues/epics/OPTS-152-epic-align-opts-to-template-project.md), [OPTS-192](../../planning/issues/stories/OPTS-192-opts-cli-command-groups.md) |
 | Date | 2026-12-29 |
 | Base | `1d5821c5b` + Story C/D/L working-tree changes |
 | Scope | Research & recommended design for `opts-game` panic-hook wiring and `opts-bevy` `debug.dump` / `debug.check` control handlers (no Bevy build run) |
@@ -70,11 +70,11 @@ Call `opts_debugging::crash::install_panic_hook(&crash_dir, ctx)` **right after*
 
 ## 3. Suggested Commit Sequence (2 Small PR-Sized Commits)
 
-1. **`feat(game): install opts-debugging panic hook with sink forwarding (ISS-152)`**
+1. **`feat(game): install opts-debugging panic hook with sink forwarding (OPTS-152)`**
    - Add `opts-debugging` to root `Cargo.toml` `[workspace.dependencies]` and `crates/opts-game/Cargo.toml`.
    - Wire `install_panic_hook` + `CrashContext` (`with_config`, `with_report_sink`) in `crates/opts-game/src/entry.rs`.
    - Test with a unit test covering the shared `CrashContext` builder (never install a global hook in unit tests).
-2. **`feat(bevy,cli): add remote debug.dump and debug.check control handlers (ISS-152)`**
+2. **`feat(bevy,cli): add remote debug.dump and debug.check control handlers (OPTS-152)`**
    - Add `opts-debugging` to `crates/opts-bevy/Cargo.toml`.
    - Add `DebugDiagnostics` resource + `crates/opts-bevy/src/control/handlers/debug.rs`, register in `handlers/mod.rs`.
    - Add `debug.dump` and `debug.check` to `crates/opts-cli/src/commands/table/reload_and_debug.rs` and bump protocol to `1.41.0`.

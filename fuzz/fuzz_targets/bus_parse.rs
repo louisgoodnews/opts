@@ -1,4 +1,4 @@
-//! libFuzzer target for the text `.bus` vehicle manifest reader (ISS-006).
+//! libFuzzer target for the text `.bus` vehicle manifest reader (OPTS-006).
 //!
 //! Run with `cargo fuzz run bus_parse` from the repository root (needs cargo-fuzz).
 

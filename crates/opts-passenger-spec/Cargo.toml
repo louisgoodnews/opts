@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Pure conversions from the parsed passenger files (cabin, paths, ticket pack) to the simulation's specs (ISS-064)."
+description = "Pure conversions from the parsed passenger files (cabin, paths, ticket pack) to the simulation's specs (OPTS-064)."
 repository.workspace = true
 
 [lints]

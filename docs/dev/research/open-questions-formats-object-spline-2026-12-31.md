@@ -57,7 +57,7 @@ Divergences between docs and code (section B) are the most actionable result: B1
   - `0` → texture alpha **ignored** (`uses_texture_alpha` is false for 0);
   - `2` → `AlphaMode::Blend`;
   - `1`, `3`, `16` and any other non-zero → `AlphaMode::Mask(0.5)`.
-  - This is the OPTS reading behind "OPTS reads `0` as opaque". OMSI's own behaviour is Q-CC02 and needs a game test. The ISS-251 card records the same change as "implemented, not corpus-verified".
+  - This is the OPTS reading behind "OPTS reads `0` as opaque". OMSI's own behaviour is Q-CC02 and needs a game test. The OPTS-251 card records the same change as "implemented, not corpus-verified".
 - **`[NightMapMode]`** (`properties.rs:28-31`): parsed into `night_map_mode`, not read in the scenery path. Matches "parsed but not read".
 - **`[light_enh_2]`** (`crates/opts-omsi-vehicles/src/formats/scenery/light.rs:94-139`), 0-based: position 0-2, direction 3-5, omni 9, colour 11-13, size 14, inner angle 15, outer angle 16, variable 17, factor 18, cone flag 21, timeconst 22, bitmap 23 (kept only if it has an image extension). Not stored: `up` 6-8, `rotating` 10, z-offset 19. Works for 23 and 24 lines. **Q-SCO-004 is settled in code**; the `sco.md` table matches.
 - **`[path]`** (`sco/traffic/geometry.rs:5-35`): needs at least 11 values, else silently **dropped** (`:10-12`). Value 12 is read as `extra`. `[path_2]` shares the arm; values 13-14 are not read.

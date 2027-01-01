@@ -3,12 +3,12 @@
 - **Status:** accepted (option A, 2026-12-13)
 - **Date:** 2026-12-13
 - **Decided by:** the owner, 2026-12-13 (answers recorded below)
-- **Scope:** M-0184 (determinism rules), and the order-changing and float-changing work it gates: N2 (ISS-166, snapshot-then-commit traffic phases), C5 (ISS-178, `opts-simd-math`); the test `crates/opts-traffic/tests/determinism_baseline.rs`
+- **Scope:** M-0184 (determinism rules), and the order-changing and float-changing work it gates: N2 (OPTS-166, snapshot-then-commit traffic phases), C5 (OPTS-178, `opts-simd-math`); the test `crates/opts-traffic/tests/determinism_baseline.rs`
 - **Supersedes:** none
 
 ## Context
 
-The performance audit (`docs/dev/audits/perf-paradigms-2026-12-11.md`, §8) found that OPTS had no written rule for what "deterministic" means. Changes that alter the order of work or the float path (N2, C5) could not be judged against anything. The owner decided on 2026-12-11 (Q9, ISS-188) that the rules page is written first, as a prerequisite for N2 and C5.
+The performance audit (`docs/dev/audits/perf-paradigms-2026-12-11.md`, §8) found that OPTS had no written rule for what "deterministic" means. Changes that alter the order of work or the float path (N2, C5) could not be judged against anything. The owner decided on 2026-12-11 (Q9, OPTS-188) that the rules page is written first, as a prerequisite for N2 and C5.
 
 The rules themselves are already written in [determinism-replays.md](../src/architecture/determinism-replays.md) (rules written 2026-12-12). They cover:
 
@@ -65,7 +65,7 @@ The owner's choice between options A, B and C sets the scope in item 1 and the b
 
 ## Consequences
 
-- N2 (ISS-166) and C5 (ISS-178) cannot merge until their test coverage in section 6 exists. This is the intended effect.
+- N2 (OPTS-166) and C5 (OPTS-178) cannot merge until their test coverage in section 6 exists. This is the intended effect.
 - M-0184's acceptance criterion "ADR 0070 accepted, or the owner records why the rules are a page only" is met by the owner's choice of A or B. Option C leaves that criterion open until the owner says so.
 - No simulation output changes in this decision or in M-0184 (docs and test only).
 - The page and this ADR must be kept in step: a rule change in one is a change in the other.
@@ -93,4 +93,4 @@ The owner's choice between options A, B and C sets the scope in item 1 and the b
 - Page: [determinism-replays.md](../src/architecture/determinism-replays.md)
 - Baseline test: `crates/opts-traffic/tests/determinism_baseline.rs`
 - Milestone: [M-0184](../src/roadmap/phase-20/M-0184.md); phase: [phase 20 README](../src/roadmap/phase-20/README.md)
-- Issue: [ISS-188](../planning/issues/tasks/ISS-188-perf-q9-determinism-page.md); audit: `docs/dev/audits/perf-paradigms-2026-12-11.md` §8
+- Issue: [OPTS-188](../planning/issues/tasks/OPTS-188-perf-q9-determinism-page.md); audit: `docs/dev/audits/perf-paradigms-2026-12-11.md` §8

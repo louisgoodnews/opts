@@ -1,7 +1,7 @@
 //! Help overlay keys: tabs, groups, key rows, and the about text.
 
 /// Declares message keys as `pub const NAME: &str = "message-id";` plus an `ALL` list of them.
-/// Exported so that `opts-shell-keys` can use it for its own key groups (ISS-091).
+/// Exported so that `opts-shell-keys` can use it for its own key groups (OPTS-091).
 #[macro_export]
 macro_rules! keys {
     ($($(#[$m:meta])* $name:ident = $text:literal),* $(,)?) => {

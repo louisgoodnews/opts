@@ -1,8 +1,8 @@
-# ISS-226 hand-back: editor MVP, first slice (L2 editing buffer)
+# OPTS-226 hand-back: editor MVP, first slice (L2 editing buffer)
 
 | Field | Value |
 | :--- | :--- |
-| **Ticket** | [ISS-226](../../planning/issues/tasks/ISS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) |
+| **Ticket** | [OPTS-226](../../planning/issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) |
 | **Branch** | `agent/iss226-editor-mvp` (merged to `master`, decision 0074) |
 | **Commits** | `54ba48d4` buffer slice in `opts-script-lang`; the ticket, board and this hand-back are in the commits that follow it |
 | **Status** | partly done: the L2 buffer is done; the `opts-gui` view and most of the eight features are open |
@@ -29,7 +29,7 @@ Limits: no keyboard layout, no pointer handling, no scroll, no rendering. Undo s
 | 3 | Line numbers, caret line and column, scrolling | partly done (L2 line/column); rendering and scrolling open |
 | 4 | Highlighting from the lexer, design tokens | open |
 | 5 | Problems list from checker diagnostics | open |
-| 6 | Run and Stop, output panel | open: depends on ISS-224 (T5), which is open |
+| 6 | Run and Stop, output panel | open: depends on OPTS-224 (T5), which is open |
 | 7 | Action ids through `ui.action` | open |
 | 8 | Localisation keys and tooltips | open |
 
@@ -60,6 +60,6 @@ Log: `C:/Users/LouisGoodnews/AppData/Local/Temp/claude/s/668761074208/scratchpad
 ## Open owner decisions and dependencies
 
 - Checker decisions (int to float widening, host surface) are unchanged. The buffer does not depend on them.
-- The view depends on the ISS-225 verdict (keep Option A). ISS-225 found that undo is not built into `EditableText`, so the L2 undo is the one to use.
-- Run and Stop depends on ISS-224 (open) and ISS-223 (open).
-- The ticket's dependency on ISS-224 is not met, so the ticket cannot close yet.
+- The view depends on the OPTS-225 verdict (keep Option A). OPTS-225 found that undo is not built into `EditableText`, so the L2 undo is the one to use.
+- Run and Stop depends on OPTS-224 (open) and OPTS-223 (open).
+- The ticket's dependency on OPTS-224 is not met, so the ticket cannot close yet.

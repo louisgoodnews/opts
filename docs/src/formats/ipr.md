@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text, line-based (one date per line; no keyword blocks) |
 | **File Extensions** | `.ipr` (10 files: 9 under `Texture/`, 1 under `Texture/PAD-Labs/`; each next to an `.itx` of the same base name) |
-| **Parser Crate** | `opts-omsi-ipr` (reader, ISS-121) |
+| **Parser Crate** | `opts-omsi-ipr` (reader, OPTS-121) |
 | **Parser Module** | `opts_omsi_ipr::parse` (`crates/opts-omsi-ipr/src/lib.rs`; dates in `src/date.rs`) |
 | **Encoding** | ASCII (all 8 non-empty installed files are ASCII; the reader also accepts UTF-8 and a UTF-8 BOM, and rejects UTF-16 and NUL bytes) |
 | **Status** | 🟡 Draft: structure observed on the installation (sample: 10 files, 114 date records); reader and tests in `opts-omsi-ipr`; meaning of the dates unverified (❓) |

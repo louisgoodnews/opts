@@ -1,4 +1,4 @@
-//! Binding a material's `[matl_bumpmap]` texture as its normal map (ISS-101).
+//! Binding a material's `[matl_bumpmap]` texture as its normal map (OPTS-101).
 
 use std::path::PathBuf;
 

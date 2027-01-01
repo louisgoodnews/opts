@@ -1,4 +1,4 @@
-//! Named runtime health checks (ISS-152 story D).
+//! Named runtime health checks (OPTS-152 story D).
 //!
 //! Each check returns [`HealthStatus::Pass`] or [`HealthStatus::Fail`] with a human-readable
 //! reason. [`HealthCheckRegistry::run_all`] runs every registered check in sorted name order

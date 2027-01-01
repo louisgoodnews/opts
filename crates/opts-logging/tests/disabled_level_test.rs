@@ -1,4 +1,4 @@
-//! Verifies that disabled log levels skip argument evaluation and formatting (ISS-152 story L),
+//! Verifies that disabled log levels skip argument evaluation and formatting (OPTS-152 story L),
 //! and that `context_span` carries `context_id` into nested structured JSON events.
 
 use std::io;

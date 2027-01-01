@@ -29,7 +29,7 @@ pub fn note(parent: &mut ChildSpawnerCommands, key: &'static str) {
 
 /// A key chip (`width` is [`KEY_CHIP_WIDTH`] in a key row, `Val::Auto` for a free-standing name).
 /// A key chip: `width` is [`super::super::controls::KEY_CHIP_WIDTH`] in a key row (one width for
-/// every row, ISS-055) and `Val::Auto` for a free-standing name. `ids` are the rebindable actions
+/// every row, OPTS-055) and `Val::Auto` for a free-standing name. `ids` are the rebindable actions
 /// behind it (empty for keys that cannot move).
 pub fn chip(
     parent: &mut ChildSpawnerCommands,

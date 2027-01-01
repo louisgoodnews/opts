@@ -62,7 +62,7 @@ build (fault after about 640 m), **never commit it**, and say so in the result. 
 **Record:** the JSON answers of steps 2, 4, 5, 6; one screenshot failed and one repaired; the distance used.
 **Write to:** the Status line of [M-0157](../../src/roadmap/phase-16/M-0157.md) (date, vehicle, result).
 
-## Item 6: ISS-128 AI buses, look and hover
+## Item 6: OPTS-128 AI buses, look and hover
 
 **Preconditions:** flags `--map-path "$OMSI/maps/Berlin-Spandau" --vehicle-path "<any bus>" --autostart --windowed`
 (**to verify:** map folder name), default traffic, `OPTS_DEV_HOUR=12`; a scheduled bus must be on the road
@@ -78,7 +78,7 @@ build (fault after about 640 m), **never commit it**, and say so in the result. 
 | 6 | With the map open: `opts-cli hud.fullmap` | `last_us`, `worst_us` near the 3 to 4.4 ms budget in [minimap.md](../../src/architecture/minimap.md). |
 
 **Record:** screenshots of mini map, full map and label at 1280x720 and 1920x1080; the step 6 answer; map and hour.
-**Write to:** the Status row of [ISS-128](../../planning/issues/stories/ISS-128-feature-ai-buses-on-the-map.md). Stages 5 and 6 stay open.
+**Write to:** the Status row of [OPTS-128](../../planning/issues/stories/OPTS-128-feature-ai-buses-on-the-map.md). Stages 5 and 6 stay open.
 
 ## Item 7: M-0152 free-drive boarding (acceptance 3)
 
@@ -96,13 +96,13 @@ the [2026-11-24 run](../../src/roadmap/phase-16/M-0152.md).
 
 **Record:** two screenshots, the `vehicle.passengers` answers before and after, the log.
 **Write to:** the Status line of [M-0152](../../src/roadmap/phase-16/M-0152.md) and of
-[ISS-036](../../planning/issues/bugs/ISS-036-free-drive-boarding.md).
+[OPTS-036](../../planning/issues/bugs/OPTS-036-free-drive-boarding.md).
 
-## Item 8: ISS-127 resources and loading pipeline
+## Item 8: OPTS-127 resources and loading pipeline
 
 **Preconditions:** flags `--windowed` only (start at the main menu), `OPTS_LOG_LEVEL=info`; map
 `Berlin-Spandau` or any large map, any bus. The repository names no list of converted resources to probe,
-so this is a smoke test of the converted crates ([ISS-127](../../planning/issues/epics/ISS-127-epic-direct-bevy-dependencies.md), stages 1 to 3).
+so this is a smoke test of the converted crates ([OPTS-127](../../planning/issues/epics/OPTS-127-epic-direct-bevy-dependencies.md), stages 1 to 3).
 
 | Step | Do | Expect |
 | :-- | :--- | :--- |
@@ -117,5 +117,5 @@ Not covered by these steps (**to verify** how to reach them): benchmark, attachm
 `contains_resource` itself cannot be queried in game.
 
 **Record:** the log folder, screenshots of steps 2 and 4, the grep output.
-**Write to:** the Status row of [ISS-127](../../planning/issues/epics/ISS-127-epic-direct-bevy-dependencies.md) (runtime checks only;
+**Write to:** the Status row of [OPTS-127](../../planning/issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) (runtime checks only;
 stage 4 and the owner sign-off stay open).

@@ -1,6 +1,6 @@
 # opts-debugging
 
-Runtime debugging toolkit for OPTS (ISS-152 story D): invariant macros and crash reports. Std-only, no other OPTS crate, no Bevy.
+Runtime debugging toolkit for OPTS (OPTS-152 story D): invariant macros and crash reports. Std-only, no other OPTS crate, no Bevy.
 
 ## What it does
 

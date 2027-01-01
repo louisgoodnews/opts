@@ -156,7 +156,7 @@ impl Compiler {
 
     /// Reports a host item the VM does not run yet.
     fn unsupported(&mut self, span: Span, what: &str) {
-        let message = format!("`{what}` is not in the VM host surface yet (ISS-246)");
+        let message = format!("`{what}` is not in the VM host surface yet (OPTS-246)");
         self.error(span, ErrorCode::Unsupported, message);
     }
 }

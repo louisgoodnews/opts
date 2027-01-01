@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Format Family** | Text, line-based (one `index⇥name` pair per line) |
 | **File Extensions** | `.kyb` (2 files: `Inputs/DEU.kyb`, `Inputs/ENG.kyb`) |
-| **Parser Crate** | `opts-omsi-kyb` (ISS-117) |
+| **Parser Crate** | `opts-omsi-kyb` (OPTS-117) |
 | **Parser Module** | `opts_omsi_kyb::parse` (`crates/opts-omsi-kyb/src/lib.rs`) |
 | **Encoding** | CP1252 (DEU: not valid UTF-8); ASCII only (ENG) |
 | **Status** | 🟡 Draft: structure confirmed on 2 files; the meaning of the indices is open (❓) |

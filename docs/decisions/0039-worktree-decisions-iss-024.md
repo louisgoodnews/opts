@@ -1,14 +1,14 @@
-# 0039: Worktree decisions for ISS-024: the merged and clean worktrees are removed, the rest are kept with their reasons
+# 0039: Worktree decisions for OPTS-024: the merged and clean worktrees are removed, the rest are kept with their reasons
 
 | Field | Value |
 | :--- | :--- |
 | **Status** | decided |
 | **Date** | 2026-12-02 |
 | **Decided by** | coordinator, on research by agent |
-| **Scope** | ISS-024; `agent/residual`, `agent/bellow`, `agent/doors`; every registered worktree at the time of the cleanup; the `git worktree prune` step |
+| **Scope** | OPTS-024; `agent/residual`, `agent/bellow`, `agent/doors`; every registered worktree at the time of the cleanup; the `git worktree prune` step |
 
 ## Context
-ISS-024 asked for three things: decide `agent/residual` (`4a353125`, recorded as not on master); commit or discard the dirty bellow and doors trees; run `git worktree prune`. Decision 0037 already fixed the rule (remove only worktrees that are merged into master and clean; delete branch references only for merged branches).
+OPTS-024 asked for three things: decide `agent/residual` (`4a353125`, recorded as not on master); commit or discard the dirty bellow and doors trees; run `git worktree prune`. Decision 0037 already fixed the rule (remove only worktrees that are merged into master and clean; delete branch references only for merged branches).
 
 The research found that the premise is out of date:
 
@@ -53,17 +53,17 @@ Each worktree was classified with `git worktree list`, `git status --short` and 
 4. *Not an agent branch. Kept.*
    - `/mnt/nvme2n1/nvme2n1p1/louisgoodnews/Dokumente/opts-scratch/detector/wt` (detached at `dc5837f9`, on master): untracked `crates/opts-omsi/examples/`. It is outside the `agent/` branch scheme, so it is left to its owner.
 
-**Not changed:** `agent/fuzz-readers`, `agent/iss006-fuzz`, `agent/iss-078-gate-wiring-test`, `agent/roadmap-decisions-2`, `agent/roadmap-fixes` and `agent/roadmap-parity` are merged into master but have no worktree. They are outside ISS-024's list and were not touched.
+**Not changed:** `agent/fuzz-readers`, `agent/iss006-fuzz`, `agent/iss-078-gate-wiring-test`, `agent/roadmap-decisions-2`, `agent/roadmap-fixes` and `agent/roadmap-parity` are merged into master but have no worktree. They are outside OPTS-024's list and were not touched.
 
 `git worktree prune` was run first. It removed no metadata because no worktree was missing its directory.
 
 ## Consequences
 - Worktrees: 15 registered before cleanup, 12 after it (the main checkout, the detector worktree, the nine kept `agent/` worktrees including `roadmap-038`, and this session's worktree).
 - Branch references: `agent/roadmap-036`, `agent/roadmap-backfill`, `agent/roadmap-ratchet`, `agent/m0170-bystops`, `agent/bellow`, `agent/doors` and `agent/residual` are gone. Their commits remain on master.
-- The dirty trees above stay until their owners decide. Each of them is a separate follow-up, and ISS-024 does not cover them.
+- The dirty trees above stay until their owners decide. Each of them is a separate follow-up, and OPTS-024 does not cover them.
 - After any test run in a remaining worktree, touch its crate sources first (CLAUDE.md section 4), because the removed worktrees changed the shared target directory.
 
 ## Notes
 - The hook for this commit runs cargo, so the commit went through the lock wrapper `seq-run.sh`. The wrapper is not on `PATH`; it was used from its scratch location `/mnt/nvme2n1/nvme2n1p1/louisgoodnews/Dokumente/opts-scratch/work/seq-run.sh`.
 - The `agent/residual` and bellow/doors commits were not built in this decision. They are already on master, where the full gate applies.
-- ISS-024 stayed open until the owner decided the `roadmap-038` tree and the other kept worktrees. Owner decision 2026-12-21: merge them into `master` and remove the worktrees. Done: the seven already-merged worktrees were removed; `agent/opts-gui-out-of-bevy` was merged (`0beb4d49`, full gate exit 0, 4014 passed) and its worktree removed. The `roadmap-038` tree was not in the worktree list on 2026-12-21, so no worktree of it remained to merge.
+- OPTS-024 stayed open until the owner decided the `roadmap-038` tree and the other kept worktrees. Owner decision 2026-12-21: merge them into `master` and remove the worktrees. Done: the seven already-merged worktrees were removed; `agent/opts-gui-out-of-bevy` was merged (`0beb4d49`, full gate exit 0, 4014 passed) and its worktree removed. The `roadmap-038` tree was not in the worktree list on 2026-12-21, so no worktree of it remained to merge.

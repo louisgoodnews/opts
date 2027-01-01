@@ -1,11 +1,11 @@
-# ISS-221 hand-back: checker for the OPTS scripting language
+# OPTS-221 hand-back: checker for the OPTS scripting language
 
 | Field | Value |
 | :--- | :--- |
-| **Issue** | [ISS-221](../../planning/issues/tasks/ISS-221-checker-static-types-with-inference-object-kind-ownership-declared-out.md) (strategy T2, [219-strategy.md](opts-scripting/219-strategy.md) section 5) |
+| **Issue** | [OPTS-221](../../planning/issues/tasks/OPTS-221-checker-static-types-with-inference-object-kind-ownership-declared-out.md) (strategy T2, [219-strategy.md](opts-scripting/219-strategy.md) section 5) |
 | **Milestone** | [M-0202](../../src/roadmap/phase-22/M-0202.md) |
-| **Branch** | `agent/iss221-checker` (from `origin/master` 950a43d7; ISS-220 `f14ab98b` is an ancestor) |
-| **Commits** | `9f3693d9` start bookkeeping; `11d04e13` the checker; plus the bookkeeping commit that marks ISS-221 done and this report |
+| **Branch** | `agent/iss221-checker` (from `origin/master` 950a43d7; OPTS-220 `f14ab98b` is an ancestor) |
+| **Commits** | `9f3693d9` start bookkeeping; `11d04e13` the checker; plus the bookkeeping commit that marks OPTS-221 done and this report |
 | **Pull request** | none. The coordinator said not to open one until the owner confirms the merge flow; `pr-lifecycle` was not run. |
 | **Fast gate** | not run (no `pr-lifecycle advance` per the coordinator). |
 | **Merged** | yes. Merged into `master` by `201260ec` (merge of `origin/agent/iss221-checker`, 2026-12-27). The strict int/float follow-up is `2bdbcae8` on `master`. |
@@ -57,22 +57,22 @@ The new test file imports `opts_script_lang::check`, which does not exist on `f1
 
 ## Decisions I made (owner may redirect)
 
-1. **int to float widening in arithmetic and comparison.** The ISS-220 fixture `vehicle_limit.script` has `1.5 - 2`, so strict typing would reject it. I allowed `int` to widen to `float`; there is no other implicit conversion. Quantities need an explicit unit (`self.speed == 0` is rejected; `== 0 kmh` is required).
+1. **int to float widening in arithmetic and comparison.** The OPTS-220 fixture `vehicle_limit.script` has `1.5 - 2`, so strict typing would reject it. I allowed `int` to widen to `float`; there is no other implicit conversion. Quantities need an explicit unit (`self.speed == 0` is rejected; `== 0 kmh` is required).
 2. **Quantity rules.** Same-unit `+`, `-`, comparison; scaling by a number; `kmh / kmh` gives a `float`. `%` on `int` only.
-3. **Host catalogue as a stand-in.** `check/catalogue.rs` lists the names and owners for the slice (lamp, vehicle, person fixtures). The real per-object manifest of declared outputs and inputs belongs to ISS-223. The names for vehicle and person (`board_next`, `walk_toward`, `world.nearest`, `position`) are placeholders taken from the fixtures, not a designed surface.
+3. **Host catalogue as a stand-in.** `check/catalogue.rs` lists the names and owners for the slice (lamp, vehicle, person fixtures). The real per-object manifest of declared outputs and inputs belongs to OPTS-223. The names for vehicle and person (`board_next`, `walk_toward`, `world.nearest`, `position`) are placeholders taken from the fixtures, not a designed surface.
 4. **Untyped host values.** `world.nearest` and `self.position` return or hold an unchecked type (`Ty::Unknown`), accepted everywhere. A typed `Option` handle is not in the slice.
 5. **Error codes C001 to C008** are new and stable from this change.
 
 ## What is left for A1 and the wider strategy
 
 - **Nothing blocks A1 as written.** Its acceptance is met by the tests above.
-- **Owner decisions needed:** whether `int` to `float` widening is acceptable (decision 1); the final host surface for vehicle and person (decision 3, depends on ISS-223).
-- **Not done, by design of this slice:** `match`, `emit`, events and extension commands (already rejected by the parser as `P003`); runtime faults, the instruction budget and determinism (ISS-222 and later); the editor problems list (ISS-224 and later); the manifest (ISS-223).
+- **Owner decisions needed:** whether `int` to `float` widening is acceptable (decision 1); the final host surface for vehicle and person (decision 3, depends on OPTS-223).
+- **Not done, by design of this slice:** `match`, `emit`, events and extension commands (already rejected by the parser as `P003`); runtime faults, the instruction budget and determinism (OPTS-222 and later); the editor problems list (OPTS-224 and later); the manifest (OPTS-223).
 - **Not verified:** the checker has not run on real OPTS game scripts; it runs on the slice fixtures only.
 
 ## Items not finished
 
 - Fast gate (`pr-lifecycle advance`): not run, per the coordinator's instruction.
-- Merge into `master`: done in `201260ec` (2026-12-27). Corrected 2026-12-31 under ISS-249; this section was stale.
+- Merge into `master`: done in `201260ec` (2026-12-27). Corrected 2026-12-31 under OPTS-249; this section was stale.
 - Local CI modules `36`, `38`, `39` (strategy section 3): not part of T2; not added.
 - Lock wrapper `cwd` fix: owner or coordinator action (see Deviation).

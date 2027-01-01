@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "OMSI 2 `.kyb` key-name tables: line-based reader (ISS-117)."
+description = "OMSI 2 `.kyb` key-name tables: line-based reader (OPTS-117)."
 repository.workspace = true
 
 [lints]

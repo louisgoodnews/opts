@@ -1,4 +1,4 @@
-//! ISS-126: a resource is registered as a resource, not as a plain component. Bevy 0.20 stores a
+//! OPTS-126: a resource is registered as a resource, not as a plain component. Bevy 0.20 stores a
 //! resource as an entity with an `IsResource` marker, and the resource component uses sparse-set
 //! storage. The derive wrote both; the manual impls must write both too.
 

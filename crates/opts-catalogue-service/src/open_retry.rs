@@ -1,4 +1,4 @@
-//! Bounded retry of the catalogue open at startup (ISS-131, decision 0042).
+//! Bounded retry of the catalogue open at startup (OPTS-131, decision 0042).
 //!
 //! Every open writes to the catalogue, so a second writer that holds the lock for longer than
 //! one busy wait makes the open fail with `database is locked`. The open is retried a bounded

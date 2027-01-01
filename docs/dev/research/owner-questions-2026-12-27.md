@@ -1,4 +1,4 @@
-# Offene Owner-Fragen: ISS-221, ISS-223, ISS-240, ISS-243
+# Offene Owner-Fragen: OPTS-221, OPTS-223, OPTS-240, OPTS-243
 
 | Feld | Wert |
 | :--- | :--- |
@@ -6,11 +6,11 @@
 | **Zweck** | Entscheidungsvorlage. Nichts ist entschieden; der Owner entscheidet. |
 | **Basis** | `origin/master` (Checker-Commit `11d04e13` ist Vorfahre von `master`) |
 
-Hinweis zu ISS-221: Das Ticket sagt »not merged«. Das ist überholt: `11d04e13` ist über `201260ec` in `master` enthalten. Das Hand-back ([iss221-checker-handback.md](iss221-checker-handback.md)) sagt ebenfalls »not merged« und sollte korrigiert werden.
+Hinweis zu OPTS-221: Das Ticket sagt »not merged«. Das ist überholt: `11d04e13` ist über `201260ec` in `master` enthalten. Das Hand-back ([iss221-checker-handback.md](iss221-checker-handback.md)) sagt ebenfalls »not merged« und sollte korrigiert werden.
 
 ---
 
-## Frage 1: `int` → `float` in Arithmetik und Vergleich (ISS-221)
+## Frage 1: `int` → `float` in Arithmetik und Vergleich (OPTS-221)
 
 **Fakten**
 
@@ -29,33 +29,33 @@ Hinweis zu ISS-221: Das Ticket sagt »not merged«. Das ist überholt: `11d04e13
 
 ---
 
-## Frage 2: Host-Oberfläche für Fahrzeug und Person (ISS-221, abhängig von ISS-223)
+## Frage 2: Host-Oberfläche für Fahrzeug und Person (OPTS-221, abhängig von OPTS-223)
 
 **Fakten**
 
 - `check/catalogue.rs` ist ein Platzhalter. Fahrzeug: `speed` (kmh, lesend, :78-86), `throttle` (float, schreibbar, :87-95), `board_next(m, s, EUR)` (:96-108). Person: `position` mit Typ `Unknown` (:109-117), `walk_toward(Unknown, string)` (:118-126). Welt: `nearest` gibt `Unknown` zurück (:33-41).
-- ISS-223 (Snapshot, Manifest, Befehlspuffer) ist offen, ohne Branch. Es hängt an ISS-222 (VM), das an ISS-221 hängt (`docs/dev/issues/ISS-223-*.md`, Strategie `219-strategy.md:136`).
+- OPTS-223 (Snapshot, Manifest, Befehlspuffer) ist offen, ohne Branch. Es hängt an OPTS-222 (VM), das an OPTS-221 hängt (`docs/dev/issues/OPTS-223-*.md`, Strategie `219-strategy.md:136`).
 - Der Owner hat D4 akzeptiert: feste Handler-Menge je Art, Schreibrecht nur für Manifest-Ausgaben (`219-strategy.md:114-115`).
 
 **Was entschieden werden muss, in dieser Reihenfolge**
 
 1. **D4-Umfang je Art:** welche Felder und Methoden Fahrzeug und Person haben, lesend oder schreibend, mit Einheiten und Parametertypen. Dies ist die Grundlage aller anderen Schritte.
 2. **Typ von `nearest` und `position`:** Ist ein typisierter `Option`-Griff im Slice nötig (Entwurf 216 #2), oder genügt `Unknown`? Ohne Entscheidung bleibt der Checker bei `Unknown`, das nicht prüft.
-3. **Aufrufkonvention der VM (ISS-222):** wie Host-Aufrufe Argumente vom Stack holen.
-4. **Manifest (ISS-223):** Das Manifest wird die einzige Quelle. `catalogue.rs` wird daraus erzeugt, statt von Hand gepflegt.
+3. **Aufrufkonvention der VM (OPTS-222):** wie Host-Aufrufe Argumente vom Stack holen.
+4. **Manifest (OPTS-223):** Das Manifest wird die einzige Quelle. `catalogue.rs` wird daraus erzeugt, statt von Hand gepflegt.
 
-**Empfehlung:** Schritt 1 jetzt entscheiden, aber nur für das Slice (Fixture-Namen). Schritt 4 erst mit ISS-223 umsetzen. Bis dahin bleiben die Platzhalter; A1 ist davon nicht blockiert. Kosten bei späterer Änderung: Anpassung von `catalogue.rs` und der Checker-Tests.
+**Empfehlung:** Schritt 1 jetzt entscheiden, aber nur für das Slice (Fixture-Namen). Schritt 4 erst mit OPTS-223 umsetzen. Bis dahin bleiben die Platzhalter; A1 ist davon nicht blockiert. Kosten bei späterer Änderung: Anpassung von `catalogue.rs` und der Checker-Tests.
 
 ---
 
-## Frage 3: Zählender Allocator für Benches und Tests (ISS-240)
+## Frage 3: Zählender Allocator für Benches und Tests (OPTS-240)
 
 **Fakten**
 
 - `standards.md:436-445` (§2.10): Die Ausnahme erlaubt `unsafe` nur in `opts-omsi-view` (M-0197) und `opts-simd-math` (M-0200). Der Absatz nennt Test- und Bench-Code ausdrücklich nicht; er »behält den testbezogenen `#[allow(unsafe_code)]`-Präzedenzfall (`fuzz_parsers.rs`)«.
 - Die Präzedenzfälle sind `crates/opts-omsi/tests/fuzz_parsers.rs:18`, `crates/opts-game/src/entry.rs:51` und `crates/opts-game/src/settings_screen/tests/content/facts.rs:98`.
-- ISS-240 setzt voraus, dass Test-Allokatoren unter ISS-182 fallen. Das stimmt nicht: ISS-182 nennt nur die zwei Milestone-Crates.
-- **Der richtige Verweis:** Die Entscheidung steht in ISS-182 (Abschnitt »Decision«, 2026-12-11/12) und in `standards.md` §2.10. Eine ADR gibt es dafür nicht. ADR 0071 ist das Replay-Format (`docs/decisions/0071-replay-format.md`, Status proposed). Es gibt keine Ausnahme-ADR in `docs/decisions/` (67 Dateien, letzte 0074) und keine in `docs/src/adr/` (19 Dateien, zweite Nummernreihe). Die nächste freie Nummer in `docs/decisions/` ist 0075 (auf `master` prüfen).
+- OPTS-240 setzt voraus, dass Test-Allokatoren unter OPTS-182 fallen. Das stimmt nicht: OPTS-182 nennt nur die zwei Milestone-Crates.
+- **Der richtige Verweis:** Die Entscheidung steht in OPTS-182 (Abschnitt »Decision«, 2026-12-11/12) und in `standards.md` §2.10. Eine ADR gibt es dafür nicht. ADR 0071 ist das Replay-Format (`docs/decisions/0071-replay-format.md`, Status proposed). Es gibt keine Ausnahme-ADR in `docs/decisions/` (67 Dateien, letzte 0074) und keine in `docs/src/adr/` (19 Dateien, zweite Nummernreihe). Die nächste freie Nummer in `docs/decisions/` ist 0075 (auf `master` prüfen).
 - `stats_alloc` (Desk-Notiz `iss162-178-sim-data-structures-2026-12-23.md`, Abschnitt 7) enthält das `unsafe` in der Fremdcrate; OPTS selbst enthält keines.
 
 **Optionen**
@@ -63,11 +63,11 @@ Hinweis zu ISS-221: Das Ticket sagt »not merged«. Das ist überholt: `11d04e13
 - **(a) `stats_alloc` als Dev-Abhängigkeit.** Kein `unsafe` in OPTS. Kosten: eine Abhängigkeit; Lizenz und Supply-Chain-Prüfung nötig (nicht geprüft). Keine ADR nötig.
 - **(b) `#[allow(unsafe_code)]` im Test- oder Bench-Allokator.** Kosten: Der Präzedenzfall existiert bereits; die Regel §2.10 wird um einen Satz ergänzt, ggf. mit ADR (nächste freie Nummer 0075).
 
-**Empfehlung: (a).** Keine eigene Unsafe-Stelle, keine neue Regel, und der Präzedenzfall bleibt unberührt. Der Owner muss außerdem entscheiden, ob ISS-182 korrigiert wird: Der Verweis »ADR 0071« ist falsch und sollte durch den Verweis auf §2.10 ersetzt werden. Das ist eine Doku-Korrektur.
+**Empfehlung: (a).** Keine eigene Unsafe-Stelle, keine neue Regel, und der Präzedenzfall bleibt unberührt. Der Owner muss außerdem entscheiden, ob OPTS-182 korrigiert wird: Der Verweis »ADR 0071« ist falsch und sollte durch den Verweis auf §2.10 ersetzt werden. Das ist eine Doku-Korrektur.
 
 ---
 
-## Frage 4: Chrono-Overlay-Kacheln und der vorab geparste Basis-Stand (ISS-243)
+## Frage 4: Chrono-Overlay-Kacheln und der vorab geparste Basis-Stand (OPTS-243)
 
 **Fakten**
 
@@ -94,5 +94,5 @@ Hinweis zu ISS-221: Das Ticket sagt »not merged«. Das ist überholt: `11d04e13
 | :- | :--- | :--- |
 | 1 | `int` → `float` | (a) behalten, (b) strikt mit `2.0`, (c) nur Literale |
 | 2 | D4-Umfang Fahrzeug/Person; `nearest`/`position` typisiert? | Liste je Art; Ja/Nein zu `Option`-Griff |
-| 3 | Allocator | (a) `stats_alloc`, (b) Test-`allow`; ISS-182-Verweis korrigieren? |
+| 3 | Allocator | (a) `stats_alloc`, (b) Test-`allow`; OPTS-182-Verweis korrigieren? |
 | 4 | Overlay-Kacheln | Zahl der Overlay-Kacheln nennen; (a), (b) oder (c) |

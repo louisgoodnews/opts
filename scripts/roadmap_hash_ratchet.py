@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Roadmap hash ratchet (ISS-129, decision 0032, step 1): a checked roadmap line (`- [x] `) in
+"""Roadmap hash ratchet (OPTS-129, decision 0032, step 1): a checked roadmap line (`- [x] `) in
 `ROADMAP.md` or `docs/src/roadmap/**/*.md` must cite a commit git resolves. Lines that do not yet
 do are recorded once in `docs/dev/roadmap-hash-baseline.txt` (one `path<TAB>line` per line). The
 baseline only shrinks: a new unhashed line fails (H02), and a baselined line that now has a hash, or
@@ -14,7 +14,7 @@ from commit_hash import HEX_TOKEN, has_commit_hash, resolved_commits
 
 CHECKED = re.compile(r"^- \[x\] ")
 BASELINE = "docs/dev/roadmap-hash-baseline.txt"
-HEADER = ("# Roadmap hash baseline (ISS-129, decision 0032): checked roadmap lines with no commit hash\n"
+HEADER = ("# Roadmap hash baseline (OPTS-129, decision 0032): checked roadmap lines with no commit hash\n"
           "# git resolves. Shrink only: `python3 scripts/roadmap_audit.py --write-roadmap-baseline`.\n")
 
 Entry = tuple[str, str]  # (path relative to the repository root, the line's text)

@@ -1,4 +1,4 @@
-//! Tests of the idle read timeout, the connection cap and the close on stop (ISS-003).
+//! Tests of the idle read timeout, the connection cap and the close on stop (OPTS-003).
 
 use std::io::{BufRead, BufReader, Read};
 use std::net::{TcpListener, TcpStream};

@@ -12,7 +12,7 @@ Geprüft wurden: die Ticketdatei (vollständig), die im Ticket zusammengefassten
 | 044 Kollision | Owner | Nur Kontaktereignis und Kettentest; Fußgänger und Crashmode-Pole ausschließen |
 | 045 TrackIR | Owner | Ja, über opentrack-UDP; nativer SDK-Backend vorerst nicht |
 | 047 Karriere | Owner | Ja, erster Schnitt nur Geld, an M-0156 gebunden |
-| 049 Eingabegeräte | Owner, Redaktion | M-0142-Statuszeile an M-0035 angleichen; Lenkpult nach ISS-045 |
+| 049 Eingabegeräte | Owner, Redaktion | M-0142-Statuszeile an M-0035 angleichen; Lenkpult nach OPTS-045 |
 | 051 Sharing | Owner | Manuelle Dateien plus statischer Git-Index; kein Hosting |
 | 052 Komponenten | Owner | In M-0135 führen; M-0169 schließen |
 | 054 Notdienste | Owner | Vorhandene Gruppenlisten nutzen; kein `global.cfg`-Schalter |
@@ -47,7 +47,7 @@ Geprüft wurden: die Ticketdatei (vollständig), die im Ticket zusammengefassten
 
 **047 Karriere.** Frage: Ist Karriere im Umfang von M-0167? Optionen: (A) Ja, erster Schnitt mit Geld, Fahrzeugen, Schicht; Kosten mittel, Risiko doppelte Geldmodelle. (B) Ja, aber erst nach M-0156. (C) Nein, Vision-Zeile ändern. Empfehlung: B, mit Geld aus dem Kassenmodell. Vorher: Kosten und Fahrpreis festlegen. Erster Schritt: Ein Geldmodell-Dokument, das M-0156 referenziert. Geprüft: `career.rs` mit Platzhalterwerten, ohne Integrationstest.
 
-**049 Eingabegeräte.** Frage: Gehört das Lenkpult in den Umfang? Die Statuszeile von M-0142 widerspricht ihrem eigenen Umfangsabschnitt; das ist eine Redaktionsfrage. Optionen: (A) Lenkrad und Gamepad bei M-0035, Pult erst nach ISS-045; geringe Kosten. (B) Pult über das Register; Risiko: Pult hat keine Testhardware. (C) Pult über das Steuerprotokoll; nur für Werkzeuge gedacht. Empfehlung: A. Erster Schritt, ohne Entscheidung: Statuszeile von M-0142 an M-0035 angleichen. Geprüft: M-0142 Zeilen 7 und 30; `force_feedback.rs`.
+**049 Eingabegeräte.** Frage: Gehört das Lenkpult in den Umfang? Die Statuszeile von M-0142 widerspricht ihrem eigenen Umfangsabschnitt; das ist eine Redaktionsfrage. Optionen: (A) Lenkrad und Gamepad bei M-0035, Pult erst nach OPTS-045; geringe Kosten. (B) Pult über das Register; Risiko: Pult hat keine Testhardware. (C) Pult über das Steuerprotokoll; nur für Werkzeuge gedacht. Empfehlung: A. Erster Schritt, ohne Entscheidung: Statuszeile von M-0142 an M-0035 angleichen. Geprüft: M-0142 Zeilen 7 und 30; `force_feedback.rs`.
 
 **051 Sharing.** Frage: Hostet die erste Version etwas? Optionen: (A) Nur manuelle Dateien; kein Konto, kein Dienst; Nutzer tauschen selbst. (B) Statischer Git-Index; geringe Kosten, Risiko Repaketierung von OMSI-Assets (ADR-0002). (C) mod.io oder Workshop; externer Dienst, Konto, Moderation. Empfehlung: B, ohne Hosting von Assets. Vorher: Workshop-Antwort für OMSI 2 bestätigen (Store-Seite nicht abgerufen). Erster Schritt: Abschnitt in M-0031 ergänzen.
 
@@ -79,7 +79,7 @@ Geprüft wurden: die Ticketdatei (vollständig), die im Ticket zusammengefassten
 
 **164 Abgeleitete Daten.** Messung: Kaltkosten je Produkt. Schwelle: warm mindestens zweimal schneller auf zwei von drei Karten. Empfehlung: ein Produkt zuerst, Instancing-Mesh. Erster Schritt: Kaltkosten-Aufteilung messen.
 
-**165 Frame-Budget.** Messung: p99 bei 60-Sekunden-Fahrt. Schwelle: p99 fällt; Zeit bis zur letzten Kachel plus 30 % (ISS-181). Fehlt: Frame-Ziel ist entschieden, aber Kostenklassen und p90-Fenster nicht. Erster Schritt: Design-Entwurf in M-0186.
+**165 Frame-Budget.** Messung: p99 bei 60-Sekunden-Fahrt. Schwelle: p99 fällt; Zeit bis zur letzten Kachel plus 30 % (OPTS-181). Fehlt: Frame-Ziel ist entschieden, aber Kostenklassen und p90-Fenster nicht. Erster Schritt: Design-Entwurf in M-0186.
 
 **168 N4-Store.** Wie 164: Warm mindestens zweimal schneller; gleiche Messung. Empfehlung: erst 164 messen. Erster Schritt: Schlüssel-Spezifikation prüfen.
 

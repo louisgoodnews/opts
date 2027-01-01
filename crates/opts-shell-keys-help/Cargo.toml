@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Help overlay message keys (key tables only), split out of opts-shell-keys (ISS-091)."
+description = "Help overlay message keys (key tables only), split out of opts-shell-keys (OPTS-091)."
 repository.workspace = true
 
 [lints]

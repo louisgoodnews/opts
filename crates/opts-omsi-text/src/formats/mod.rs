@@ -11,7 +11,7 @@ pub mod org;
 pub mod ticketpack;
 pub mod varlist;
 
-// Split out (ISS-087): the same paths, re-exported from the crates that now hold them.
+// Split out (OPTS-087): the same paths, re-exported from the crates that now hold them.
 pub use opts_omsi_scan as text;
 pub use opts_omsi_sound as sound;
 pub use opts_omsi_timetable as timetable;

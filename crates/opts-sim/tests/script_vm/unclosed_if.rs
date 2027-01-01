@@ -1,4 +1,4 @@
-//! ISS-014: a battery toggle whose `{if}` has no `{endif}` (four HH109 vehicles, which the bus
+//! OPTS-014: a battery toggle whose `{if}` has no `{endif}` (four HH109 vehicles, which the bus
 //! developer's file verification keeps). OPTS assumes the `{endif}` at the end of the block, so
 //! the `{else}` is the off branch. These tests pin that on a fixture of the same shape; no game
 //! script is copied.

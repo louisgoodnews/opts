@@ -1,4 +1,4 @@
-//! Lane changes: the strategic changes. Moved out of `src/` by ISS-094.
+//! Lane changes: the strategic changes. Moved out of `src/` by OPTS-094.
 
 use super::*;
 

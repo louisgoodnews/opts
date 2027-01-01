@@ -1,4 +1,4 @@
-//! A consist of two units (ISS-304): the listener in the trailer is inside the vehicle, so the
+//! A consist of two units (OPTS-304): the listener in the trailer is inside the vehicle, so the
 //! interior sounds of the head and of the trailer are heard there, in the walking and free views.
 
 use opts_bevy::ArticulatedChain;

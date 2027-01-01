@@ -1,4 +1,4 @@
-//! The lane-to-file table behind the spawn log (ISS-153): the first file recorded for an id wins.
+//! The lane-to-file table behind the spawn log (OPTS-153): the first file recorded for an id wins.
 
 use super::{record_source_name, source_name};
 use std::collections::HashMap;

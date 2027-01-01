@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for scripts/sdk_size_check.py (ISS-212). Temporary folders are made under the
+"""Unit tests for scripts/sdk_size_check.py (OPTS-212). Temporary folders are made under the
 benchmark scratch area in HOME, never the system temp dir. Run: python3 scripts/test_sdk_size.py"""
 import json
 import sys

@@ -50,7 +50,7 @@ The hub is not a manual. It defines terms and points to the spec pages (`docs/sr
 
 ### 3.1 Evidence tags
 
-The tags in [`docs/src/formats/overview.md`](../src/formats/overview.md) (lines 8–13) are the base. The corpus also uses four tags the legend does not define (`[K]`, `[M]`, `[R]`, `🌐`); the hub defines all nine here, and ISS-098 adds the four to the overview.
+The tags in [`docs/src/formats/overview.md`](../src/formats/overview.md) (lines 8–13) are the base. The corpus also uses four tags the legend does not define (`[K]`, `[M]`, `[R]`, `🌐`); the hub defines all nine here, and OPTS-098 adds the four to the overview.
 
 | Tag | Meaning | Required detail |
 | :---: | :--- | :--- |
@@ -67,7 +67,7 @@ The tags in [`docs/src/formats/overview.md`](../src/formats/overview.md) (lines 
 Two corrections to the reports:
 
 - 03 defines `[M]` as "measured with repository tools". The corpus uses `[M]` for Mutation Kit results (`coordinates.md`, `o3d.md`, `x.md`, roadmap README). The hub follows the corpus. Measured counts are `[C]` or `[S]`.
-- The mutation-test status of the spec corpus is inconsistent (section 8, risk R1). Until ISS-098 closes, a `[M]` tag is accepted only with a test ID, and a claim that a spec header says "no mutation tests" is treated as stale until checked.
+- The mutation-test status of the spec corpus is inconsistent (section 8, risk R1). Until OPTS-098 closes, a `[M]` tag is accepted only with a test ID, and a claim that a spec header says "no mutation tests" is treated as stale until checked.
 
 ### 3.2 Every entry cites a source
 
@@ -78,7 +78,7 @@ Two corrections to the reports:
 
 ### 3.3 Precedence when sources disagree
 
-- For **what OPTS does**: the code at the commit checked wins over the spec. The spec is then marked for update (ISS-099 to ISS-103 are examples).
+- For **what OPTS does**: the code at the commit checked wins over the spec. The spec is then marked for update (OPTS-099 to OPTS-103 are examples).
 - For **what OMSI does**: `[M]` (mutation test with ID) beats `[C]`, `[S]` and `[H]` observation, which beat 📚, which beats ❓. A spec header that contradicts a dated `[M]` resolution is a stale claim to fix, not a disagreement to keep.
 - For **how a file is laid out**: `[C]`, `[S]`, `[H]` beat a spec's narrative.
 - A disagreement that the rules above do not settle is recorded as an open question with a Q-ID, never resolved by the glossary editor alone.
@@ -87,7 +87,7 @@ Two corrections to the reports:
 
 These restate ADR-0002 for the hub's own writers:
 
-1. No OMSI binary is opened, disassembled, or read for version resources. Version questions use text evidence only (`logfile.txt`, release notes). See ISS-106.
+1. No OMSI binary is opened, disassembled, or read for version resources. Version questions use text evidence only (`logfile.txt`, release notes). See OPTS-106.
 2. No OMSI script, text, or asset content is quoted. A key name such as `[matl_bumpmap]` is fine; a line of a vehicle script is not.
 3. No asset is redistributed. Counts and file names are fine.
 4. German and OMSI spellings are given as the file's own key name, in backticks. The hub does not translate OMSI text.
@@ -110,10 +110,10 @@ docs/knowledge/
     03-terminology-audit.md       (existing; research)
     04-reference-graph.md         (existing; research)
     05-... onward                 new research, numbered in order
-docs/src/glossary.md              kept as a short redirect to the hub (ISS-097)
+docs/src/glossary.md              kept as a short redirect to the hub (OPTS-097)
 ```
 
-The link from `docs/src/glossary.md` to the hub is part of ISS-097. It is not made in this pass, because that file still holds the errors that ISS-097 corrects, and the pass is docs-only with two commits.
+The link from `docs/src/glossary.md` to the hub is part of OPTS-097. It is not made in this pass, because that file still holds the errors that OPTS-097 corrects, and the pass is docs-only with two commits.
 
 ### 4.1 Why four glossary files
 
@@ -193,24 +193,24 @@ These come from 03 "Conflicting definitions" and must be in place before the dom
 
 ### 6.1 Work order
 
-Ordered by what the evidence says is most wrong or most missing. The numbers match the issue numbers, so ISS-097 is the first thing to do. "Owner" is a role; the project lead assigns the person.
+Ordered by what the evidence says is most wrong or most missing. The numbers match the issue numbers, so OPTS-097 is the first thing to do. "Owner" is a role; the project lead assigns the person.
 
 | Order | Issue | What is wrong or missing | Evidence | Owner (role) |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | ISS-097 | The current glossary has wrong entries (`.osc` "future goal", `nom`, `binrw`, Z-up, Route, Trip, OMSI expansion) and broken links | 03 §2 (about 12 wrong rows), 03 §3 rows 3, 4, 15 | Glossary editor |
-| 2 | ISS-098 | The spec corpus says "no mutation tests have been run" in four places and cites Mutation Kit 2 results in others; the evidence legend lacks four tags in use | `overview.md` line 15; `tiles.md` lines 31 and 299; `textures.md` line 19; `tiles.md` Q-M01; `coordinates.md` lines 16–24 (this pass, not in the reports) | Spec owner |
-| 3 | ISS-099 | The `model.cfg` `[mesh]` base rule says the vehicle `model\` folder. The install resolves 97.4 % from the config folder. The spec gives two counter-examples | 04 Code-vs-spec row 1; 04 Q-R01; `model_cfg.md` line 104 | Spec owner with code owner (`opts-mesh-dir`) |
-| 4 | ISS-100 | The code tries five texture extensions and a global name search; the spec says only `.bmp` to `.dds` | 04 Code-vs-spec row 2; 04 Q-R03; `opts-bevy` `texture_load.rs` line 79 | Code owner (`opts-bevy`) with spec owner |
-| 5 | ISS-101 | Bump-map references dangle in 63 % of cases, and 17.6 % of scenery texture names dangle | 04 Resolution statistics; 04 Q-R02, Q-R09 | Spec owner |
-| 6 | ISS-102 | `.prt`, `.hole` and `.dsc` have "no reader" by grep; `.mp3` has no spec and no parser. The `.prt` count is large (16,071 files) | 02 Coverage matrix; 02 Code-vs-spec row 8; 02 Uncovered types A | Code owner |
-| 7 | ISS-103 | About 50 spec pages name `opts-core` as the parser; five draft pages name modules that do not exist; `texture-cfg.md` is 🟢 with a three-keyword reader | 02 §Structural finding; 02 mismatches 1, 2, 4, 5 | Spec owner |
-| 8 | ISS-104 | Six spec types (`.rdy`, `.rra`, `.ocu`, `.amf`, `.oop`, `.olf`) have a spec and no reader; `.rdy` is the largest | 02 mismatch 7; 02 Uncovered types B; 01 Extension census | Spec owner |
-| 9 | ISS-105 | Tile existence is 87.5 % in the reference scan and 68.9 % in the spec (Q-G04), with different denominators | 04 Code-vs-spec row 5; 04 Q-R05; `global-cfg.md` line 202 | Spec owner |
-| 10 | ISS-106 | OMSI's version is given as 2.3.004, 2.00.024 and "2.1"; the glossary's OMSI 2 entry needs one rule | 01 Q-I01; 03 open question 3 | Project lead |
-| 11 | ISS-107 | Counts for the same extension differ between 01 and 02 (`.rdy` 8,198 vs 5,590; `.prt` 16,071 vs 13,344); the `.bus` count differs inside 01 (1,492 vs 1,497) | 02 mismatch 9; 01 Content counts vs census | Spec owner |
-| 12 | ISS-108 | No check guards links, source citations or count freshness; the reference scanner is scratch, not committed | 03 Broken links method; 04 Method step 2; 02 Scope (text-level check) | Project lead with glossary editor |
+| 1 | OPTS-097 | The current glossary has wrong entries (`.osc` "future goal", `nom`, `binrw`, Z-up, Route, Trip, OMSI expansion) and broken links | 03 §2 (about 12 wrong rows), 03 §3 rows 3, 4, 15 | Glossary editor |
+| 2 | OPTS-098 | The spec corpus says "no mutation tests have been run" in four places and cites Mutation Kit 2 results in others; the evidence legend lacks four tags in use | `overview.md` line 15; `tiles.md` lines 31 and 299; `textures.md` line 19; `tiles.md` Q-M01; `coordinates.md` lines 16–24 (this pass, not in the reports) | Spec owner |
+| 3 | OPTS-099 | The `model.cfg` `[mesh]` base rule says the vehicle `model\` folder. The install resolves 97.4 % from the config folder. The spec gives two counter-examples | 04 Code-vs-spec row 1; 04 Q-R01; `model_cfg.md` line 104 | Spec owner with code owner (`opts-mesh-dir`) |
+| 4 | OPTS-100 | The code tries five texture extensions and a global name search; the spec says only `.bmp` to `.dds` | 04 Code-vs-spec row 2; 04 Q-R03; `opts-bevy` `texture_load.rs` line 79 | Code owner (`opts-bevy`) with spec owner |
+| 5 | OPTS-101 | Bump-map references dangle in 63 % of cases, and 17.6 % of scenery texture names dangle | 04 Resolution statistics; 04 Q-R02, Q-R09 | Spec owner |
+| 6 | OPTS-102 | `.prt`, `.hole` and `.dsc` have "no reader" by grep; `.mp3` has no spec and no parser. The `.prt` count is large (16,071 files) | 02 Coverage matrix; 02 Code-vs-spec row 8; 02 Uncovered types A | Code owner |
+| 7 | OPTS-103 | About 50 spec pages name `opts-core` as the parser; five draft pages name modules that do not exist; `texture-cfg.md` is 🟢 with a three-keyword reader | 02 §Structural finding; 02 mismatches 1, 2, 4, 5 | Spec owner |
+| 8 | OPTS-104 | Six spec types (`.rdy`, `.rra`, `.ocu`, `.amf`, `.oop`, `.olf`) have a spec and no reader; `.rdy` is the largest | 02 mismatch 7; 02 Uncovered types B; 01 Extension census | Spec owner |
+| 9 | OPTS-105 | Tile existence is 87.5 % in the reference scan and 68.9 % in the spec (Q-G04), with different denominators | 04 Code-vs-spec row 5; 04 Q-R05; `global-cfg.md` line 202 | Spec owner |
+| 10 | OPTS-106 | OMSI's version is given as 2.3.004, 2.00.024 and "2.1"; the glossary's OMSI 2 entry needs one rule | 01 Q-I01; 03 open question 3 | Project lead |
+| 11 | OPTS-107 | Counts for the same extension differ between 01 and 02 (`.rdy` 8,198 vs 5,590; `.prt` 16,071 vs 13,344); the `.bus` count differs inside 01 (1,492 vs 1,497) | 02 mismatch 9; 01 Content counts vs census | Spec owner |
+| 12 | OPTS-108 | No check guards links, source citations or count freshness; the reference scanner is scratch, not committed | 03 Broken links method; 04 Method step 2; 02 Scope (text-level check) | Project lead with glossary editor |
 
-ISS-108 is ranked 12 by the evidence, but it gates the glossary phase: it lands before the first domain file is merged. The owner can move it up.
+OPTS-108 is ranked 12 by the evidence, but it gates the glossary phase: it lands before the first domain file is merged. The owner can move it up.
 
 ### 6.2 Glossary work order
 
@@ -236,7 +236,7 @@ An entry is accepted when:
 6. It passes the homonym rule (section 5.4).
 7. It has a `Verified` line.
 
-Items 1–3 and 6 are checkable by a script (ISS-108). Items 4, 5 and 7 are checked by a reviewer.
+Items 1–3 and 6 are checkable by a script (OPTS-108). Items 4, 5 and 7 are checked by a reviewer.
 
 ### 7.2 Who updates what
 
@@ -249,14 +249,14 @@ Items 1–3 and 6 are checkable by a script (ISS-108). Items 4, 5 and 7 are chec
 
 A claim goes stale when its source moves or its count is re-run. The hub uses these checks, in order of cost:
 
-1. **Freshness.** Compare each entry's `Verified` date with `git log -1 --format=%cI -- <Spec or Code home path>`. If the source is newer, the entry is stale until re-checked. (ISS-108.)
-2. **Count re-run.** Every count in the hub is tagged with its scan date. A count is re-run when its source scan is re-run; the reference scanner (04 Method) must be committed or documented so that the run is repeatable (ISS-108). Known examples: Q-G04 and reports 04 row 5 (ISS-105); `.rdy` and `.prt` counts (ISS-107).
-3. **Contradiction scan.** A grep for "not run", "no mutation", "future goal" and "planned" finds claims that a later result has overtaken (the ISS-098 class of error).
+1. **Freshness.** Compare each entry's `Verified` date with `git log -1 --format=%cI -- <Spec or Code home path>`. If the source is newer, the entry is stale until re-checked. (OPTS-108.)
+2. **Count re-run.** Every count in the hub is tagged with its scan date. A count is re-run when its source scan is re-run; the reference scanner (04 Method) must be committed or documented so that the run is repeatable (OPTS-108). Known examples: Q-G04 and reports 04 row 5 (OPTS-105); `.rdy` and `.prt` counts (OPTS-107).
+3. **Contradiction scan.** A grep for "not run", "no mutation", "future goal" and "planned" finds claims that a later result has overtaken (the OPTS-098 class of error).
 4. **Release review.** At each phase close, the glossary editor re-reads the entries for the domains that changed in that phase.
 
 ### 7.4 Corrections and research
 
-- Reports are frozen once merged. A correction is an issue (ISS-xxx) that cites the report section. A new study is a new numbered report.
+- Reports are frozen once merged. A correction is an issue (OPTS-xxx) that cites the report section. A new study is a new numbered report.
 - A glossary entry never cites "the glossary" as a source. It cites the spec, the report or the code.
 
 ## 8. Risks and open questions
@@ -272,7 +272,7 @@ Every Q-ID from the four reports, plus the new ones the reports did not list. Ro
 
 | ID | Question | Source | Blocking? | What it blocks | Route |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| Q-I01 | Which OMSI version is installed? Settled in report 06: engine build 2.3.004 (the engine's log header); 2.00.x is the base release's patch notes and "2.1" is an add-on's compatibility figure. Open: the Steam build and the rail claim that cites 2.2.032 | 01, 06 | Settled | The version line of the OMSI 2 entry | ISS-106 |
+| Q-I01 | Which OMSI version is installed? Settled in report 06: engine build 2.3.004 (the engine's log header); 2.00.x is the base release's patch notes and "2.1" is an add-on's compatibility figure. Open: the Steam build and the rail claim that cites 2.2.032 | 01, 06 | Settled | The version line of the OMSI 2 entry | OPTS-106 |
 | Q-I02 | What does `laststn.osn.owt` do, compared with `Weather/*.owt`? | 01 | Not blocking | Weather entries | Behavioural test |
 | Q-I03 | Does the engine read `addons.ini`, which is zero bytes? | 01 | Not blocking | Add-on entry | Behavioural test |
 | Q-I04 | Which add-ons does each map need? | 01 | Not blocking | Add-on and map entries | Notes only; no manifest exists |
@@ -280,20 +280,20 @@ Every Q-ID from the four reports, plus the new ones the reports did not list. Ro
 | Q-I06 | What are `Karte.bmp`, `Netzplan.bmp` and `ReadMe_Waldhofen.pdf` for? | 01 | Not blocking | None | Not in scope unless needed |
 | Q-I07 | Do `Valiant_Citybus_Family` and `Valiant Citybus Family` duplicate each other? | 01 | Not blocking | None | Content comparison (names, file lists) |
 | Q-I08 | Is the `RUH` language pack complete? | 01 | Not blocking | Language note | Notes only |
-| Q-TX07 | UV V-convention against image origin (BMP and TGA bottom-up) | 02 (🔴 High) | **Blocking** for the texture coordinate definitions | Texture and UV entries | `[M]` T02 (claimed; see ISS-098) |
+| Q-TX07 | UV V-convention against image origin (BMP and TGA bottom-up) | 02 (🔴 High) | **Blocking** for the texture coordinate definitions | Texture and UV entries | `[M]` T02 (claimed; see OPTS-098) |
 | Q-TX02, Q-TX04 | Texture container and non-power-of-two handling | 02 | **Blocking** for texture container entries | `.dds`, `.bmp` definitions | Spec work |
 | Q-WAV01 | MPEG content inside `.wav` | 02 | Not blocking | `.wav` entry note | Spec work |
 | Q-CC02 | `[matl_alpha]` modes 0 to 3 and 16 | 02 | Not blocking for the key; blocking for the alpha definitions | Alpha entries | Mutation kit (roadmap M-0006) |
 | (not numbered) | Count of open Open Questions rows: about 188 of 229 | 02 | Not blocking | Nothing directly; a backlog measure | Track per page |
-| Q-R01 | Does OMSI resolve `[mesh]` against the config folder or `model\`? | 04 | **Blocking** for the `[mesh]` entry and for ISS-099 | Mesh and model entries | ISS-099 |
-| Q-R02 | Why do 63 % of `[matl_bumpmap]` names point at absent files? | 04 | Not blocking for the key; blocking for any claim that bump maps render | Bump map note | ISS-101 |
-| Q-R03 | Which texture fallbacks does OMSI run at load time? | 04 | **Blocking** for the `.dds` fallback entry | `.dds` fallback entry | ISS-100 |
+| Q-R01 | Does OMSI resolve `[mesh]` against the config folder or `model\`? | 04 | **Blocking** for the `[mesh]` entry and for OPTS-099 | Mesh and model entries | OPTS-099 |
+| Q-R02 | Why do 63 % of `[matl_bumpmap]` names point at absent files? | 04 | Not blocking for the key; blocking for any claim that bump maps render | Bump map note | OPTS-101 |
+| Q-R03 | Which texture fallbacks does OMSI run at load time? | 04 | **Blocking** for the `.dds` fallback entry | `.dds` fallback entry | OPTS-100 |
 | Q-R04 | Does `Sound\` act as a base for `[sound]` names? | 04 | Not blocking | Sound config note | Behavioural test |
-| Q-R05 | Which scope gives the tile count (11,471 of 16,639 or 14,459 of 16,523)? | 04 | Not blocking; blocks citing a number | Tile entry count | ISS-105 |
+| Q-R05 | Which scope gives the tile count (11,471 of 16,639 or 14,459 of 16,523)? | 04 | Not blocking; blocks citing a number | Tile entry count | OPTS-105 |
 | Q-R06 | Do 79 stale `ailists.cfg` lines make OMSI skip an entry or the group? | 04 | Not blocking | Ailist entry note | Behavioural test |
 | Q-R07 | Is `[couple_front]` used outside this install? | 04 | Not blocking | Coupling note | Notes only |
 | Q-R08 | Does OMSI accept the leading apostrophe in two `[script]` lines? | 04 | Not blocking | Script list note | Behavioural test |
-| Q-R09 | Do the 5,274 scenery `[matl]` names resolve through the `.dds` fallback? | 04 | Not blocking; blocks citing a number | Scenery texture note | ISS-101 |
+| Q-R09 | Do the 5,274 scenery `[matl]` names resolve through the `.dds` fallback? | 04 | Not blocking; blocks citing a number | Scenery texture note | OPTS-101 |
 | Q-M01 | World-space handedness and up axis (tile origin and axis signs) | 03 open 4; `tiles.md` | **Blocking** for the Z-up and world-space entries | Coordinate frame entries | Mutation test (not yet a ticket) |
 | IBIS | Expansion of IBIS ("Integrated Board Information System") | 03 open 1 | Not blocking; the expansion stays "not established" | IBIS entry | Public source (ADR-0002 §1) |
 | CTC | Expansion of `[CTC]` | 03 open 2 | Not blocking | `[CTC]` entry | Spec check |
@@ -302,17 +302,17 @@ Every Q-ID from the four reports, plus the new ones the reports did not list. Ro
 | Bevy API | `Mesh` and `Texture` as assets; `SpriteBundle` removed (Bevy 0.20) | 03 open 6 | Not blocking | Bevy concept entries | Check against Bevy source before publish |
 | Plugin root | Does any root plugin exist outside `opts-bevy`? | 03 open 7 | Not blocking | Plugin entry | Grep `opts-game` |
 | `.osc` coverage | Does the parser cover the whole corpus? Q-OSC-003 (string operators) is open | 03 open 9 | Not blocking; the entry says "parser and VM exist" | `.osc` entry | Corpus run |
-| Mutation Kit location | Where are Mutation Kit 2 results recorded, and are T-IDs resolvable from the repo? | new (this pass) | **Blocking** for any `[M]` tag | All `[M]` citations | ISS-098 |
-| `.mp3` | Does OMSI read `.mp3` at all? | 02 | **Blocking** for an `.mp3` entry | `.mp3` entry | ISS-102 |
-| `.prt`, `.hole`, `.dsc` | Is there a reader (grep found none)? | 02 mismatch 8 | **Blocking** for those entries | Three entries | ISS-102 |
-| `.rdy` | Is the cached terrain mesh needed, given it can be rebuilt from `.map.terrain`? | 02 | Not blocking | `.rdy` entry | ISS-104 |
+| Mutation Kit location | Where are Mutation Kit 2 results recorded, and are T-IDs resolvable from the repo? | new (this pass) | **Blocking** for any `[M]` tag | All `[M]` citations | OPTS-098 |
+| `.mp3` | Does OMSI read `.mp3` at all? | 02 | **Blocking** for an `.mp3` entry | `.mp3` entry | OPTS-102 |
+| `.prt`, `.hole`, `.dsc` | Is there a reader (grep found none)? | 02 mismatch 8 | **Blocking** for those entries | Three entries | OPTS-102 |
+| `.rdy` | Is the cached terrain mesh needed, given it can be rebuilt from `.map.terrain`? | 02 | Not blocking | `.rdy` entry | OPTS-104 |
 
 ### 8.3 Risks
 
 | # | Risk | Likelihood and effect | Control |
 | :-: | :--- | :--- | :--- |
-| R1 | Spec headers contradict `[M]` results (section 3.1). A reader cannot tell which claim is current. | High; affects every mutation-based entry. | ISS-098 |
-| R2 | Counts cannot be re-run. The reference scanner and the grep counts are not committed, and 02 counts are text-level. | High; stale counts stay in use. | ISS-108; tag every count with its scan date |
+| R1 | Spec headers contradict `[M]` results (section 3.1). A reader cannot tell which claim is current. | High; affects every mutation-based entry. | OPTS-098 |
+| R2 | Counts cannot be re-run. The reference scanner and the grep counts are not committed, and 02 counts are text-level. | High; stale counts stay in use. | OPTS-108; tag every count with its scan date |
 | R3 | The install changes (add-ons, patches). The 2026-10-04 and 2026-11-27 censuses already differ. | Medium; counts drift without a record. | Scan date on every count; 01 is the reference census |
 | R4 | Clean-room breach by quotation. A writer copies a script line or a binary value into an entry to make it concrete. | Low probability, high legal cost. | Section 3.4; owner review of any quoted OMSI text; the hub quotes key names only |
 | R5 | Scope creep into a general OMSI wiki. | Medium; the hub becomes unmaintainable. | Scope test (section 2); 📚 facts only |
@@ -323,20 +323,20 @@ Every Q-ID from the four reports, plus the new ones the reports did not list. Ro
 
 The hub follows the reports in most places. These are the points where it does not, and why:
 
-1. **04 says the code is ahead of the spec for the mesh base rule** ("fix the spec; the code's rule matches the data"). The data does not settle it yet. 97.4 % from the config folder and 4.3 % from `model\` add up to more than 100 %, so the two rules overlap, and the spec names two families (Studio Polygon Lite, MB C2 BVG) whose configs sit outside the `model\` folder. Changing either document before a per-family count is taken would repeat the error the spec has. ISS-099 asks for that count first.
-2. **02 calls `.prt`, `.hole` and `.dsc` "unverified" on an extension-literal grep.** A grep can miss a reader that builds the name from a stem, a list or a constant. The correct status is "no literal match; loader not traced". ISS-102 asks for the trace.
-3. **02 says one of two inventories is "stale"** (`.rdy` 5,590 vs 8,198; `.prt` 13,344 vs 16,071). Both are dated. The 2026-10-04 inventory and the 2026-11-27 census are both correct for their dates. The hub uses 01 as the reference census and states the date on every count. ISS-107 covers the one real discrepancy inside 01 (`.bus` 1,492 against 1,497, and `.map` 18,307 against 18,309), which is probably a case-sensitive `find -name` against a case-insensitive census. That has to be checked, not assumed.
+1. **04 says the code is ahead of the spec for the mesh base rule** ("fix the spec; the code's rule matches the data"). The data does not settle it yet. 97.4 % from the config folder and 4.3 % from `model\` add up to more than 100 %, so the two rules overlap, and the spec names two families (Studio Polygon Lite, MB C2 BVG) whose configs sit outside the `model\` folder. Changing either document before a per-family count is taken would repeat the error the spec has. OPTS-099 asks for that count first.
+2. **02 calls `.prt`, `.hole` and `.dsc` "unverified" on an extension-literal grep.** A grep can miss a reader that builds the name from a stem, a list or a constant. The correct status is "no literal match; loader not traced". OPTS-102 asks for the trace.
+3. **02 says one of two inventories is "stale"** (`.rdy` 5,590 vs 8,198; `.prt` 13,344 vs 16,071). Both are dated. The 2026-10-04 inventory and the 2026-11-27 census are both correct for their dates. The hub uses 01 as the reference census and states the date on every count. OPTS-107 covers the one real discrepancy inside 01 (`.bus` 1,492 against 1,497, and `.map` 18,307 against 18,309), which is probably a case-sensitive `find -name` against a case-insensitive census. That has to be checked, not assumed.
 4. **03 defines `[M]` as "measured with repository tools"**, but the corpus uses `[M]` for Mutation Kit results. The hub follows the corpus (section 3.1).
 5. **03 has five domains; the hub has four files.** Transit goes under maps and traffic (section 4.1). IDM and the kinematic and dynamic modes move from "engine and project" to "maps and traffic", because they describe AI traffic, not the engine.
-6. **04 treats the `.dds` fallback as a deviation to fix** in the code. Whether OMSI's rule is the spec's narrow one is itself unverified (Q-R03); the fix is a behavioural test first (ISS-100), not a code change.
-7. **03 treats mesh space as resolved** (its Z-up and Left-handed rows cite T01 and T02). The result is only checkable if the T01 and T02 records can be found from the repository, and the spec headers say no mutation test has been run (section 3.1). ISS-098 asks for that. Until then the mesh-space row is `[M]` with a citation a reader cannot yet follow.
+6. **04 treats the `.dds` fallback as a deviation to fix** in the code. Whether OMSI's rule is the spec's narrow one is itself unverified (Q-R03); the fix is a behavioural test first (OPTS-100), not a code change.
+7. **03 treats mesh space as resolved** (its Z-up and Left-handed rows cite T01 and T02). The result is only checkable if the T01 and T02 records can be found from the repository, and the spec headers say no mutation test has been run (section 3.1). OPTS-098 asks for that. Until then the mesh-space row is `[M]` with a citation a reader cannot yet follow.
 8. **Report 01's extension census and 04's references are not in the same units.** The census counts files; the reference scan counts references per line. The hub never mixes them in one sentence.
 
 ## 10. Sequence
 
-1. This pass: `strategy.md`, `README.md` (commit 1); twelve issues ISS-097 to ISS-108 (commit 2).
+1. This pass: `strategy.md`, `README.md` (commit 1); twelve issues OPTS-097 to OPTS-108 (commit 2).
 2. Owner review of this strategy and of the issue order. The owner assigns milestones and owners (the issues say "none yet").
-3. ISS-108 (validation) lands before any domain file is merged.
-4. ISS-097 and ISS-098 land next: the public corrections and the evidence legend.
+3. OPTS-108 (validation) lands before any domain file is merged.
+4. OPTS-097 and OPTS-098 land next: the public corrections and the evidence legend.
 5. The four domain files, in the order of section 6.2.
 6. Issues 099 to 107 run in parallel where their owners differ; each closes a Q-ID in section 8.2.

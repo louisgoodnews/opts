@@ -1,8 +1,8 @@
-# ISS-045 and ISS-049: head tracking, gamepad, wheel and driver's desk input
+# OPTS-045 and OPTS-049: head tracking, gamepad, wheel and driver's desk input
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-045](../../planning/issues/gaps/ISS-045-trackir-head-tracking.md) (TrackIR head tracking); [ISS-049](../../planning/issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) (gamepad, wheel, driver's desk). Related: ISS-073 (force feedback) |
+| **Issue(s)** | [OPTS-045](../../planning/issues/gaps/OPTS-045-trackir-head-tracking.md) (TrackIR head tracking); [OPTS-049](../../planning/issues/tasks/OPTS-049-gamepad-wheel-and-desk-input.md) (gamepad, wheel, driver's desk). Related: OPTS-073 (force feedback) |
 | **Cards** | [M-0166](../../src/roadmap/phase-18/M-0166.md), [M-0168](../../src/roadmap/phase-18/M-0168.md), [M-0035](../../src/roadmap/phase-7/M-0035.md), [M-0142](../../src/roadmap/phase-7/M-0142.md); [input devices](../../src/reference/input-devices.md); [ADR-0006](../../src/adr/0006-control-protocol.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
@@ -18,11 +18,11 @@ Tags: [K] code fact (file:line opened at this commit); 🌐 public literature; �
 | Q1. Head-pose interfaces | TrackIR SDK access terms were not retrieved. Its interface is proprietary and, in practice, Windows-only. The only route that can cover Linux, Windows and macOS is a UDP receiver fed by a vendor-neutral tool such as opentrack. The opentrack UDP layout is **not confirmed** from a source I could read. | Medium (coverage); low (layout) | §2 |
 | Q2. Bevy 0.20 gamepads | Bevy 0.20.0 gets gamepads from gilrs 0.11.2 (through bevy_gilrs). Axes, buttons, hotplug and rumble are present. A wheel's pedals arrive as axes, but unmapped axis codes come through as numbers. Rumble is strong and weak motors only, on Linux and Windows; macOS and the default backend do nothing. The candidate crates' licences pass `deny.toml`; hidapi's bundled C library has a GPL-3 option (a review item, §4.3). | High (versions, code); medium (wheel behaviour, untested) | §3 |
 | Q3. Driver's desk hardware | Community builds mostly use a USB HID joystick (often an ATmega32U4 board). Serial and MIDI were not found. The registry is keyboard-only. The control protocol can carry analogue values (`drive.set`), but it is not a device interface. | Medium | §4 |
-| Q4. Analogue axes today | Yes, for pad axes: throttle, brake and steering are read from a gamepad (dead zone 0.05). They are settings text rows with no capture UI. The keyboard path ramps pedals and steering. ISS-049's "not rebindable" statement is stale. | High | §5 |
+| Q4. Analogue axes today | Yes, for pad axes: throttle, brake and steering are read from a gamepad (dead zone 0.05). They are settings text rows with no capture UI. The keyboard path ramps pedals and steering. OPTS-049's "not rebindable" statement is stale. | High | §5 |
 | Q5. Force feedback | gilrs and Bevy offer rumble only (two motors). Constant-force and spring effects exist in the Linux kernel API and in SDL3's haptic API, but no crate in the tree exposes them. Their platform coverage is open. | High (gilrs); medium (SDL3) | §6 |
 | Proposed design | One device-input layer with a source per device kind (head pose, axes, buttons), each with a test source. Device buttons map to registry action ids, not to `KeyCode`. | Proposed | §7 |
 
-## 2. Q1: head-pose interfaces (ISS-045, M-0166)
+## 2. Q1: head-pose interfaces (OPTS-045, M-0166)
 
 ### 2.1 TrackIR SDK
 
@@ -48,7 +48,7 @@ Tags: [K] code fact (file:line opened at this commit); 🌐 public literature; �
 
 **Proposed:** the UDP receiver is the only route that covers all three systems on the OPTS side. The player runs the sender on the computer that has the camera. The owner decides whether a native TrackIR backend is also wanted (Windows only; needs the SDK terms).
 
-## 3. Q2: Bevy 0.20 gamepads and wheels (ISS-049, M-0035)
+## 3. Q2: Bevy 0.20 gamepads and wheels (OPTS-049, M-0035)
 
 ### 3.1 Versions and the library in use
 
@@ -120,7 +120,7 @@ Tags: [K] code fact (file:line opened at this commit); 🌐 public literature; �
 - [K] The Rust crate is MIT (`hidapi-2.6.7/Cargo.toml:63`). Its bundled C library, `etc/hidapi/LICENSE.txt:1-4`, says HIDAPI "can be used under one of three licenses": GPL-3.0, a BSD-style licence, or the original HIDAPI licence. The choice is the user's.
 - [K] The crate's `build.rs` header says the file is under the GNU GPL v3 "or any later version" (`build.rs:6-8`). `deny.toml` checks crate metadata only, so it passes this crate. Whether the GPL header is acceptable is an owner or licence-review decision. I read only the header.
 
-## 5. Q4: analogue axes today (ISS-049 work item 1)
+## 5. Q4: analogue axes today (OPTS-049 work item 1)
 
 - [K] **Gamepad analogue axes exist.** `PAD_SETTINGS` (`crates/opts-bevy/src/gamepad_input/bindings.rs:15-20`): throttle on `RightZ`, brake on `LeftZ`, steering on `LeftStickX`, parking brake on the `West` button. The code marks the defaults as guesses (`bindings.rs:12-14`).
 - [K] **Read each frame.** `pad_driving_system` (`crates/opts-bevy/src/gamepad_input/systems.rs:35-80`) turns an axis past its dead zone into pedal or steering values, and overrides the keyboard and mouse on that axis. The dead zone is 0.05 (`systems.rs:15`).
@@ -131,7 +131,7 @@ Tags: [K] code fact (file:line opened at this commit); 🌐 public literature; �
 - [K] **Mouse driving** also writes pedal and steering values (`vehicle_sim/plugin.rs:33-36`, `mouse_driving_axes`).
 - [K] **Rail vehicles** have no pedals or steering, so pad axes are skipped for them (`gamepad_input/systems.rs`, `Without<RailControls>` filter in `pad_driving_system`).
 
-So ISS-049's statement that the analogue axes "are not rebindable" is stale: they are read, and their settings exist. What is missing is a capture UI, a wheel tested on hardware, and a decision on the dead zone and gain.
+So OPTS-049's statement that the analogue axes "are not rebindable" is stale: they are read, and their settings exist. What is missing is a capture UI, a wheel tested on hardware, and a decision on the dead zone and gain.
 
 ## 6. Q5: force feedback
 
@@ -141,7 +141,7 @@ So ISS-049's statement that the analogue axes "are not rebindable" is stale: the
 - [K] So gilrs gives rumble on Linux and Windows and nothing on macOS. It gives no constant or spring effect.
 - 🌐 SDL3 defines `SDL_HAPTIC_CONSTANT` and `SDL_HAPTIC_SPRING` as haptic feature flags (`SDL_haptic.h:192`, `:270`, fetched, S4). Its header names Linux FF and Windows XInput as backends (`SDL_haptic.h:135`). SDL's simple rumble, `SDL_RumbleGamepad`, takes low and high motor strength (0 to 0xFFFF) and a duration in ms (`SDL_gamepad.h:1616-1628`). I did not find a platform matrix for constant or spring effects; macOS support is ❓.
 - ❓ Windows DirectInput constant-force support was not checked. No Rust crate in the tree offers it.
-- ISS-073 links here. It asks the owner to decide force-feedback scope. Proposed split: rumble first (Bevy `GamepadRumbleRequest`, Linux and Windows), and constant and spring as a separate decision with a platform test.
+- OPTS-073 links here. It asks the owner to decide force-feedback scope. Proposed split: rumble first (Bevy `GamepadRumbleRequest`, Linux and Windows), and constant and spring as a separate decision with a platform test.
 
 ## 7. Proposed shared device-input design (M-0166 and M-0168)
 
@@ -151,7 +151,7 @@ Status: **proposed**, not decided. Placement must be checked against the crate t
 2. **Test source first.** A scripted source implements each trait. M-0166 criterion 3 and M-0168 criterion 2 both need one. None exists: no test implements `HeadPoseSource` (search of `crates/` finds none), and `gamepad_input` has no test that feeds a `Gamepad`.
 3. **Head-tracking backend.** A UDP receiver on `127.0.0.1` implements `HeadPoseSource` with `std::net::UdpSocket` (no new crate). It should not be written until the packet layout is confirmed (§2.2). The native TrackIR backend waits for the owner's decision on SDK terms.
 4. **Desk buttons map to registry action ids.** This needs the registry to accept device-neutral button ids, not only `KeyCode` (`action_keys.rs:97-110`). Desk analogue values go through the same path as `drive.set` (`vehicle_remote.rs`), so the gates and conflict rules apply.
-5. **Rumble** as a `ForceFeedbackDevice` backend over Bevy `GamepadRumbleRequest`, after the owner decides ISS-073's scope. The mapping from amplitude and period to two motors is open. Constant and spring effects wait for a platform test.
+5. **Rumble** as a `ForceFeedbackDevice` backend over Bevy `GamepadRumbleRequest`, after the owner decides OPTS-073's scope. The mapping from amplitude and period to two motors is open. Constant and spring effects wait for a platform test.
 6. **Gamepad and wheel** remain M-0035's (M-0142 line 7 says so).
 
 ## 8. Still open
@@ -173,11 +173,11 @@ Status: **proposed**, not decided. Placement must be checked against the crate t
 
 | File | Line or claim | Problem | Proposed fix |
 | :--- | :--- | :--- | :--- |
-| [ISS-045](../../planning/issues/gaps/ISS-045-trackir-head-tracking.md) | "OPTS has no head-tracking code or documentation" | Stale. `crates/opts-bevy/src/head_track/` exists (`head_track/mod.rs:20-36`), the cockpit camera uses it (`camera/mode/vehicle_views/update.rs:23-45`), a setting exists (`crates/opts-game/src/head_track_settings.rs:13-15`), and it is documented (`docs/src/reference/settings.md:67-68`). The code came in with `448b2799` (2026-11-25), which is on master; its commit body says it was not built at that time. | Update the problem statement; record that the backend is a no-op and untested on hardware |
-| [ISS-045](../../planning/issues/gaps/ISS-045-trackir-head-tracking.md) | Search of `crates/` and `docs/src/` finds hits only in the research report | Stale (see above) | Same |
+| [OPTS-045](../../planning/issues/gaps/OPTS-045-trackir-head-tracking.md) | "OPTS has no head-tracking code or documentation" | Stale. `crates/opts-bevy/src/head_track/` exists (`head_track/mod.rs:20-36`), the cockpit camera uses it (`camera/mode/vehicle_views/update.rs:23-45`), a setting exists (`crates/opts-game/src/head_track_settings.rs:13-15`), and it is documented (`docs/src/reference/settings.md:67-68`). The code came in with `448b2799` (2026-11-25), which is on master; its commit body says it was not built at that time. | Update the problem statement; record that the backend is a no-op and untested on hardware |
+| [OPTS-045](../../planning/issues/gaps/OPTS-045-trackir-head-tracking.md) | Search of `crates/` and `docs/src/` finds hits only in the research report | Stale (see above) | Same |
 | [M-0166](../../src/roadmap/phase-18/M-0166.md) | Objective says "OPTS has no head-tracking code" | Stale | Milestone owner to update |
-| [ISS-049](../../planning/issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) | "The analogue axes for throttle and steering are not rebindable" | Partly stale: pad axis rows exist (`action_settings/pad.rs:19-30`); no capture UI | Reword |
-| [ISS-049](../../planning/issues/tasks/ISS-049-gamepad-wheel-and-desk-input.md) | "M-0142's status line says gamepad and wheel rebinding is still open" | Already fixed: M-0142 line 7 says the gamepad and wheel are M-0035's | Remove the contradiction from the Problem section |
+| [OPTS-049](../../planning/issues/tasks/OPTS-049-gamepad-wheel-and-desk-input.md) | "The analogue axes for throttle and steering are not rebindable" | Partly stale: pad axis rows exist (`action_settings/pad.rs:19-30`); no capture UI | Reword |
+| [OPTS-049](../../planning/issues/tasks/OPTS-049-gamepad-wheel-and-desk-input.md) | "M-0142's status line says gamepad and wheel rebinding is still open" | Already fixed: M-0142 line 7 says the gamepad and wheel are M-0035's | Remove the contradiction from the Problem section |
 | [input-devices.md](../../src/reference/input-devices.md) | Gamepad rebinding "not in the Settings screen yet" | Accurate, but the page does not mention the `controls.pad.*` pedal and steering rows | Add a line on them |
 | [ADR-0006](../../src/adr/0006-control-protocol.md) | "Bevy 0.14" (line 21) | Stale: the workspace is on Bevy 0.20 | ADR owner |
 

@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// The first ladder level at which the mirrors refresh less often (ISS-158).
+/// The first ladder level at which the mirrors refresh less often (OPTS-158).
 const MIRROR_SHED_LEVEL: u8 = 1;
 /// Mirror cadence from [`MIRROR_SHED_LEVEL`] on: a picture renders every 4th frame.
 const MIRROR_SHED_EVERY: u8 = 4;

@@ -3,9 +3,9 @@
 | Metadata | Value |
 | :--- | :--- |
 | **ADR ID** | 0016 |
-| **Status** | ✅ Accepted 2026-11-27 (owner decision in [ISS-109](../../planning/issues/epics/ISS-109-epic-omsi-reader-foundation.md)); recorded 2026-11-29 |
+| **Status** | ✅ Accepted 2026-11-27 (owner decision in [OPTS-109](../../planning/issues/epics/OPTS-109-epic-omsi-reader-foundation.md)); recorded 2026-11-29 |
 | **Date** | 2026-11-29 |
-| **Deciders** | Project owner (ISS-109 decision, 2026-11-27) |
+| **Deciders** | Project owner (OPTS-109 decision, 2026-11-27) |
 | **Supersedes** | None |
 | **Superseded by** | None |
 
@@ -13,11 +13,11 @@
 
 ## 📌 Context
 
-Every OMSI file reader needs the same three things, and before ISS-109 they were spread over several crates or missing:
+Every OMSI file reader needs the same three things, and before OPTS-109 they were spread over several crates or missing:
 
 1. **File lookup existed twice.** `OmsiInstall::find_file` in `opts-bevy` and `find_file` in `opts-catalogue` each resolved an install-relative path (backslashes, case, the install root). Their rules were not shared, so they could drift.
 2. **Only the text side had a shared reader.** `opts-omsi-scan` decodes text, splits keyword blocks and parses values. Binary readers (`opts-omsi-binary`, the `.o3d` and `.x` readers) each bounds-checked their own bytes.
-3. **Texture decoding sat in `opts-bevy`**, so a file-format concern depended on Bevy. That is the layering problem of ISS-095.
+3. **Texture decoding sat in `opts-bevy`**, so a file-format concern depended on Bevy. That is the layering problem of OPTS-095.
 
 The OMSI install references files with `..` path segments in many places, so lookup has to decide what a `..` that climbs above the install root means. That rule has to be fixed before the shared lookup exists, or each reader keeps its own answer.
 
@@ -45,7 +45,7 @@ The base owns:
 
 The text branch keeps its name, `opts-omsi-scan`. The binary branch keeps its name, `opts-omsi-binary`, and gains the cursor module.
 
-Current state, as of stage 3: `opts-omsi-scan` depends on `opts-omsi-reader`. `opts-omsi-binary` does **not** depend on the base, because its readers parse byte slices that the caller supplies and do no file I/O. The ISS-109 wording "`opts-omsi-binary` depends on `opts-omsi-reader`" is therefore not met, and the owner should confirm whether to keep it that way. This ADR records the crate graph as it is.
+Current state, as of stage 3: `opts-omsi-scan` depends on `opts-omsi-reader`. `opts-omsi-binary` does **not** depend on the base, because its readers parse byte slices that the caller supplies and do no file I/O. The OPTS-109 wording "`opts-omsi-binary` depends on `opts-omsi-reader`" is therefore not met, and the owner should confirm whether to keep it that way. This ADR records the crate graph as it is.
 
 ### Evidence for rejecting `..` escapes
 
@@ -63,7 +63,7 @@ Clamping would therefore resolve 45 of the 66 references to a file the author di
 | Reason | Explanation |
 | :--- | :--- |
 | **One lookup rule** | `find_file` exists in one place. The two former copies in `opts-bevy` and `opts-catalogue` delegate to it, so their public paths do not change. |
-| **No Bevy in file reading** | The base has no Bevy dependency, so the binary and text readers can be tested and used without the engine. This is the layering fix ISS-095 asked for. |
+| **No Bevy in file reading** | The base has no Bevy dependency, so the binary and text readers can be tested and used without the engine. This is the layering fix OPTS-095 asked for. |
 | **Safe `..` handling** | Rejection gives not-found for 66 references instead of 45 wrong files. The warning makes the bad references visible. |
 | **Behaviour unchanged** | Each stage moved code without changing what any parser returns. The existing text and binary tests pass unchanged. |
 | **Name churn avoided** | Keeping `opts-omsi-scan` and `opts-omsi-binary` means the consumers change only their dependency lines, and the file-type split can come later. |
@@ -100,7 +100,7 @@ Clamping would therefore resolve 45 of the 66 references to a file the author di
 
 ## 🔗 References
 
-- [ISS-109: Epic: an OMSI reader foundation](../../planning/issues/epics/ISS-109-epic-omsi-reader-foundation.md)
+- [OPTS-109: Epic: an OMSI reader foundation](../../planning/issues/epics/OPTS-109-epic-omsi-reader-foundation.md)
 - [ADR-0003: Layered, Highly Modular Crate Architecture](./0003-layered-crate-architecture.md)
 - [ADR-0005: Workspace Crate Architecture](./0005-crate-architecture.md)
 - [ADR-0014: Separate Legacy OMSI Data from the Native Model](./0014-data-model-separation.md)
@@ -111,5 +111,5 @@ Clamping would therefore resolve 45 of the 66 references to a file the author di
 
 ## 📝 Notes
 
-- **2026-11-27:** Owner decision recorded in ISS-109 (base, two branches, `..` rejected).
-- **2026-11-29:** Stage 4 of ISS-109. The ADR records the graph as built through stage 3, including the `opts-omsi-binary` gap noted above.
+- **2026-11-27:** Owner decision recorded in OPTS-109 (base, two branches, `..` rejected).
+- **2026-11-29:** Stage 4 of OPTS-109. The ADR records the graph as built through stage 3, including the `opts-omsi-binary` gap noted above.

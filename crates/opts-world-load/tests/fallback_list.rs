@@ -1,4 +1,4 @@
-//! The fallback list (ISS-078 item 4): every entry names a road `.bus` vehicle. The load-time
+//! The fallback list (OPTS-078 item 4): every entry names a road `.bus` vehicle. The load-time
 //! gate (`traffic/ai_script/fallback.rs`) ignores any other line, so a `.ovh` entry would be
 //! inert without anyone noticing. The 14 `.bus` entries are the 14 listed road vehicles of
 //! M-0103.

@@ -1,6 +1,6 @@
 //! The host surface: every name a script can use, and the script kinds that own it.
 //!
-//! This table stands in for the per-object manifest (ISS-223) until that exists. An item with
+//! This table stands in for the per-object manifest (OPTS-223) until that exists. An item with
 //! no owners is available to every kind. A host name owned by another kind is rejected with
 //! `C004`; a field outside `writable` is not a declared output and cannot be assigned (`C005`).
 

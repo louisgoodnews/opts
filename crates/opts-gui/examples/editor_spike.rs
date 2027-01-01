@@ -1,4 +1,4 @@
-//! ISS-225 spike, desktop half: a 500-line editor on Bevy's `EditableText` for the checklist in
+//! OPTS-225 spike, desktop half: a 500-line editor on Bevy's `EditableText` for the checklist in
 //! `docs/dev/research/opts-scripting/225-editor-spike.md`. Not part of the game.
 //!
 //! `cargo run -p opts-gui --example editor_spike`; add `--features bevy/system_clipboard` to

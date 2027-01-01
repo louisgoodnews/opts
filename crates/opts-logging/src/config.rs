@@ -82,7 +82,7 @@ impl LogConfig {
         Ok(())
     }
 
-    /// Loads configuration using the precedence `file -> env -> flags` (ISS-152 story L).
+    /// Loads configuration using the precedence `file -> env -> flags` (OPTS-152 story L).
     ///
     /// Starts from `path` (when provided) or [`Self::default`], overlays recognized
     /// environment variables, then applies `flag_level` (when provided), and validates.

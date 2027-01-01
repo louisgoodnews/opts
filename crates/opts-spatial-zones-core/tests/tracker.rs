@@ -1,4 +1,4 @@
-//! Unit tests of the hysteresis tracker and the sample gate (moved with the tracker, ISS-092).
+//! Unit tests of the hysteresis tracker and the sample gate (moved with the tracker, OPTS-092).
 
 use opts_spatial_zones_core::tracker::*;
 

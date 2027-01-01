@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "The HUD widget vocabulary: slots, vehicle kinds, widget descriptors and the built-in registry, split out of opts-game (ISS-062)."
+description = "The HUD widget vocabulary: slots, vehicle kinds, widget descriptors and the built-in registry, split out of opts-game (OPTS-062)."
 repository.workspace = true
 
 [lints]

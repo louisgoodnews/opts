@@ -30,7 +30,7 @@ for target in targets:
     if target in missing:
         continue
     if target == ci.host_target():
-        # This system is checked by 50-clippy with the same command: running it again only cost time (ISS-230).
+        # This system is checked by 50-clippy with the same command: running it again only cost time (OPTS-230).
         ci.log(f"{target} is this system: checked by 50-clippy, not again here")
         continue
     # C code is not compiled, so no foreign SDK is needed: see crosstools.py.

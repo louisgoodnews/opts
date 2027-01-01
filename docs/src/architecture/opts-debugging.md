@@ -4,13 +4,13 @@
 | :--- | :--- |
 | **Layer** | L0 (std-only, zero internal OPTS dependencies, like `opts-logging`) |
 | **Kind** | lib, `publish = false` |
-| **Status** | Story D, slices 1 and 2: invariant macros and crash reports (ISS-152, M-0182) |
+| **Status** | Story D, slices 1 and 2: invariant macros and crash reports (OPTS-152, M-0182) |
 | **Source** | [`crates/opts-debugging`](../../../crates/opts-debugging/) |
 
 ## Purpose
 
 The runtime side of debugging. `opts-debugger` stays the tool that reads frame, timing and trace files
-(ISS-152 decision D3). This crate holds the checks that run inside the simulator and tests.
+(OPTS-152 decision D3). This crate holds the checks that run inside the simulator and tests.
 
 ## Invariant macros
 
@@ -62,4 +62,4 @@ The crash report is not a memory dump and does not write the configuration.
 
 ## Not in this slice
 
-Redacted configuration in the report, timing spans, introspection snapshots and health checks (rest of ISS-152 story D).
+Redacted configuration in the report, timing spans, introspection snapshots and health checks (rest of OPTS-152 story D).

@@ -1,4 +1,4 @@
-//! Component swaps (ISS-052, M-0169): a vehicle's display or on-board computer is changed as one
+//! Component swaps (OPTS-052, M-0169): a vehicle's display or on-board computer is changed as one
 //! named part. A part is a vendor group of the setvar catalogue, and its module is the value of
 //! the one Choice option of that group. The swap then goes through the same validation, apply and
 //! bus-configuration path as an equipment option: all or none, kept on the session record or the

@@ -34,7 +34,7 @@ impl HeadPoseSource for NoopHeadPoseSource {
     }
 }
 
-/// The source this build opens when head tracking is enabled (ISS-045, M-0166, decision 0079):
+/// The source this build opens when head tracking is enabled (OPTS-045, M-0166, decision 0079):
 /// binds the opentrack UDP receiver on `127.0.0.1:4242` and falls back to [`NoopHeadPoseSource`]
 /// if the port cannot be bound.
 #[must_use]

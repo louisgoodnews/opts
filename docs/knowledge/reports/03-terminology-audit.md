@@ -53,7 +53,7 @@ Entries are in glossary order. "Evidence" gives the file or line that contradict
 | **`.o3d`** | Accurate. Could add `.x` (DirectX mesh, the other mesh container, loaded by `XAssetLoader`). | `formats/textures.md`; `coordinates.md` line 16; `crates/opts-bevy/src/loader.rs:71`. |
 | **Spline** | "In OMSI, roads are splines with a 2D cross-section profile." Loose. The `.sli` is the profile; the spline is what the editor lays; roads, sidewalks, rails, embankments, fences and bridges are all profiles. `[path]` types split a profile into typed sub-splines. | `formats/text/sli.md` lines 17–20; `simulation/lane-kinds.md` line 1. |
 | **Scenery Object** | "Static objects … such as … bus stops." Junctions, traffic lights and rail switches carry timing and paths, so not all are static. | `formats/text/sco.md` line 13 ("junction, bus stop, rail switch, traffic light"). |
-| **IBIS** | Expansion "Integrated Board Information System" appears only in the glossary. No spec or code source. "Data is stored in `.hof` files" is partial: IBIS also reads timetable data (`Busstops.cfg`, `.ttp`) and writes string variables. | Repository-wide search: expansion only in `docs/src/glossary.md`. `formats/text/vehicles/hof.md` (IBIS paragraph); `architecture/…` IBIS scripts `act_busstop`, `target_index_int` (ISS-079 / route docs). |
+| **IBIS** | Expansion "Integrated Board Information System" appears only in the glossary. No spec or code source. "Data is stored in `.hof` files" is partial: IBIS also reads timetable data (`Busstops.cfg`, `.ttp`) and writes string variables. | Repository-wide search: expansion only in `docs/src/glossary.md`. `formats/text/vehicles/hof.md` (IBIS paragraph); `architecture/…` IBIS scripts `act_busstop`, `target_index_int` (OPTS-079 / route docs). |
 | **RAPTOR** | "Planned for `opts-sim`." No code (`grep -rli raptor crates` empty). The only mentions are a roadmap example in phase-10 ("e.g., RAPTOR or Dijkstra via `petgraph`") and this glossary. Vehicle routing is Dijkstra by length in `opts-traffic-lanes`. `petgraph` is not referenced by any `.rs` file. | `docs/src/roadmap/phase-10/README.md` line 61; `crates/opts-traffic-lanes/src/graph/shortest.rs` line 8 (`shortest_route`); `ai-traffic.md` line 112. |
 | **Deadheading** | Defined; used in one doc line, no code. Candidate for removal or a "not used" flag. | Doc hits 1, crate hits 0. |
 | **GTFS** | "A future target." Consistent with `formats/map/gtfs.md` ("Long-term integration target", M-0004 low priority), but the entry does not link to that page. | `formats/map/gtfs.md` header. |
@@ -99,8 +99,8 @@ Anchors: none are used in the glossary, so there are no anchor failures. The fil
 
 | Term | Uses (docs / crates) | Where used (primary) | Suggested definition | Home domain |
 | :--- | :--- | :--- | :--- | :--- |
-| **Line** (OMSI `.ttl`) | timetable spec, hof, ISS-079 | `formats/text/timetable.md`, `hof.md` | A numbered bus or tram service. Its `.ttl` file holds its tours. | Transit |
-| **Course** | hof, IBIS, ISS-079 | `hof.md`, `IBIS_LinieKurs`, the IBIS route index `line × 100 + course` | A variant of a line selected for the IBIS display. Two-digit codes with the line number form the route code. | Transit |
+| **Line** (OMSI `.ttl`) | timetable spec, hof, OPTS-079 | `formats/text/timetable.md`, `hof.md` | A numbered bus or tram service. Its `.ttl` file holds its tours. | Transit |
+| **Course** | hof, IBIS, OPTS-079 | `hof.md`, `IBIS_LinieKurs`, the IBIS route index `line × 100 + course` | A variant of a line selected for the IBIS display. Two-digit codes with the line number form the route code. | Transit |
 | **Tour** / **Run** | timetable (11,168 tours, 291,253 runs) | `formats/text/timetable.md` | A tour is a list of runs in a `.ttl`. A run is one timed execution of a trip. | Transit |
 | **Trip** (`.ttp`) | timetable | `timetable.md`, `ai-traffic.md` | The station pattern and timing profile that a run follows. A template, not one journey. | Transit |
 | **Busstop** | 50 / 50 | `sco.md` (`[busstop]` objects), `Busstops.cfg`, M-0101 | A scenery object where passengers board, and the station record in `Busstops.cfg`. | Maps and traffic |
@@ -143,7 +143,7 @@ Anchors: none are used in the glossary, so there are no anchor failures. The fil
 | **`.dds` fallback** | textures.md | `formats/textures.md` | When a `.bmp` is missing OMSI loads a `.dds` of the same base name; other extensions are not in the chain. | OMSI files |
 | **`.kennz`, `.sichtbar`, `.kyb`, `.itx`, `.ipr`, `.xsli`, `.html`, `.dat`, `.wav`** | 10–53 each | `formats/*.md` (stubs; `wav.md` is complete) | Small OMSI or editor files: plate records, visibility twins of `.sli`, key names, remote textures and their dates, a spline-editor project, tutorial pages, the star table, RIFF audio. Each page is a stub unless marked otherwise. | OMSI files |
 | **Q-ID** (`Q-OSC-003`, `Q-M01`, `Q-AI01`, …) | Q-ART 82, Q-M 75, Q-AI 53, Q-SB 44, Q-TX 37, Q-OSC 25 | `formats/*`, `architecture/*` | An open question in a spec, numbered by prefix. Its status is in the spec page, not a central list. | Engine and project |
-| **ISS-NNN** | about 90 files in `docs/planning/issues/` | `docs/planning/issues/` | An issue file with severity, milestone and status. Used for bugs, gaps and epics. | Engine and project |
+| **OPTS-NNN** | about 90 files in `docs/planning/issues/` | `docs/planning/issues/` | An issue file with severity, milestone and status. Used for bugs, gaps and epics. | Engine and project |
 | **M-NNNN** | 169 milestone files | `docs/src/roadmap/phase-N/M-NNNN.md` | A milestone (four digits). The glossary already has this entry, but the link is broken (section 3). | Engine and project |
 | **R-NN** (field report) | field-report-2026-10-13 (R-01…R-43) | `docs/src/quality/field-report-2026-10-13.md` | An item from the project lead's hands-on report, traced to a milestone. | Engine and project |
 | **Evidence tags** ([C], [H], [S], [K], [M], [R], 📚, 🌐, ❓) | 35 [C], 26 [H], 8 [S], 5 [K], 5 [M] | format and architecture pages | Provenance markers: [C] counted over the corpus, [H] seen in files, [S] spec, [K] code, [M] measured with repository tools, [R] field report, 📚 community wiki (facts only), 🌐 external literature, ❓ unverified. | Engine and project |
@@ -167,7 +167,7 @@ Anchors: none are used in the glossary, so there are no anchor failures. The fil
 | 8 | **chrono** | OMSI dated overlay on a map. | Rust `chrono` crate (time stamps, 32 files, `Cargo.toml` line 283). | `formats/map/chrono.md`; `Cargo.toml`. | Homonym note on the Chrono entry. |
 | 9 | **Depot** | Glossary: a facility where vehicles are stored. | `.hof`: "Depot (Hof)", the bus's operating data. Lists: "depot groups" are AI groups. | glossary line 71; `hof.md` title and line 13; `lists.md`. | Keep **Depot** (facility), **Hof** (file, German for yard or depot), and note the homonyms. |
 | 10 | **Parser crate** | Format specs: `opts-core`, `opts_core::formats::*` (`osc` included, in `script-sets.md`). | Real code: `opts-omsi*`; `opts-core` is a facade. `osc.md` says "there is no `opts_core::formats::osc`". | `script-sets.md` header; `osc.md` line 9; `crates/opts-core/src/lib.rs`; ADR-0014. | Update the parser-crate rows of all format pages. Not a glossary entry, but the hub should cite the real crate. |
-| 11 | **Status markers** | Format pages: 🟢 Specified, 🟡 Draft. | ISS: plain words ("open"); roadmap: `[x]`, `[~]`, 🟡 In Progress; ADRs: ✅ Accepted. | section 4 rows; `ISS-073` header; roadmap README. | Define one scale for the hub (section 6). |
+| 11 | **Status markers** | Format pages: 🟢 Specified, 🟡 Draft. | ISS: plain words ("open"); roadmap: `[x]`, `[~]`, 🟡 In Progress; ADRs: ✅ Accepted. | section 4 rows; `OPTS-073` header; roadmap README. | Define one scale for the hub (section 6). |
 | 12 | **Spline** | Glossary: a curve used to define paths. | OMSI: the `.sli` profile is extruded along a spline; a path is a typed sub-spline. | glossary line 35; `sli.md`; `lane-kinds.md`. | One **Spline** entry with the editor meaning, and **Profile** and **Path** as the OMSI terms. |
 | 13 | **Lane** vs **path** | Code: lane is the traffic-graph unit (`LaneGraph`). | OMSI: `[path]` is the file unit; one path may become several lanes. | `lane-kinds.md`; `ai-traffic.md`. | Document the mapping (one path, one lane key, by tile). |
 | 14 | **IBIS expansion** | Glossary: "Integrated Board Information System". | No source in the repository. The German original is not recorded. | Search: glossary only. | Open question. |
@@ -263,7 +263,7 @@ Rules that go with the format:
 - **`.dds` fallback** — the silent replacement of a missing `.bmp` by a `.dds` of the same name.
 - **Small OMSI files** (`.kennz`, `.sichtbar`, `.kyb`, `.itx`, `.ipr`, `.xsli`, `.html`, `.dat`, `.wav`) — each a short description in its format page; most are stubs.
 - **Q-ID** — an open question in a spec, numbered by prefix (Q-OSC-003, Q-M01).
-- **ISS-NNN** — an issue file in `docs/planning/issues/`.
+- **OPTS-NNN** — an issue file in `docs/planning/issues/`.
 - **M-NNNN** — a milestone file, four digits.
 - **R-NN** — an item of the field report of 2026-10-13.
 - **Evidence tag** — the provenance marker of a fact: [C], [H], [S], [K], [M], [R], 📚, 🌐, ❓.

@@ -1,8 +1,8 @@
-# ISS-163, ISS-164, ISS-168, ISS-169, ISS-175: file reads and the derived-data store
+# OPTS-163, OPTS-164, OPTS-168, OPTS-169, OPTS-175: file reads and the derived-data store
 
 | Metadata | Value |
 | :--- | :--- |
-| **Issue(s)** | [ISS-163](../../planning/issues/tasks/ISS-163-perf-zero-copy-omsi-read.md), [ISS-164](../../planning/issues/tasks/ISS-164-perf-content-addressed-derived-data.md), [ISS-168](../../planning/issues/tasks/ISS-168-perf-n4-derived-store.md), [ISS-169](../../planning/issues/tasks/ISS-169-perf-n5-index-sidecar.md), [ISS-175](../../planning/issues/tasks/ISS-175-perf-c2-opts-omsi-view.md) |
+| **Issue(s)** | [OPTS-163](../../planning/issues/tasks/OPTS-163-perf-zero-copy-omsi-read.md), [OPTS-164](../../planning/issues/tasks/OPTS-164-perf-content-addressed-derived-data.md), [OPTS-168](../../planning/issues/tasks/OPTS-168-perf-n4-derived-store.md), [OPTS-169](../../planning/issues/tasks/OPTS-169-perf-n5-index-sidecar.md), [OPTS-175](../../planning/issues/tasks/OPTS-175-perf-c2-opts-omsi-view.md) |
 | **Date** | 2026-12-23 |
 | **Base commit** | `99709fa0` |
 | **Scope** | Desk research: repository and public sources. No build, no game run, no OMSI installation. |
@@ -15,7 +15,7 @@ Tags: [K] code fact read at this commit; 🌐 public literature; 📚 community 
 | Question | Answer | Confidence | Evidence section |
 | :--- | :--- | :--- | :--- |
 | Q1. Does `opts-omsi-reader/src/read.rs:32` sit on the map load path? | No. Its `read_file` has no production caller. The map tile read is `map_stream/parse.rs:28`, and it runs on the async pool. | high | 2.1 |
-| Q1. Which whole-file reads run on the frame thread? | O3D meshes (`model/o3d_loading/load.rs:81`), textures (`model/texture_load.rs:113`), terrain and water (`tile_ground/terrain.rs:44`, `water_splines.rs:32`), and the synchronous tile fallback (`job/lookup/tiles.rs:92`). The ISS-163 claim "the parse runs off the frame thread" holds only for tile parses. | high | 2.1 |
+| Q1. Which whole-file reads run on the frame thread? | O3D meshes (`model/o3d_loading/load.rs:81`), textures (`model/texture_load.rs:113`), terrain and water (`tile_ground/terrain.rs:44`, `water_splines.rs:32`), and the synchronous tile fallback (`job/lookup/tiles.rs:92`). The OPTS-163 claim "the parse runs off the frame thread" holds only for tile parses. | high | 2.1 |
 | Q1. Which copies can be removed safely? | About ten copies. The largest are per-line `String`s in the tile scanner, a second copy of every object on the frame thread, and a payload copy in the chain cache read. Section 2.2 lists them. | high (code), unmeasured (cost) | 2.2 |
 | Q2. How does the chain cache work? | 128-bit truncated SHA-256 key, versioned file name and header, FNV-1a payload checksum, temp file plus rename, mtime LRU prune once per process, 4 GiB cap. | high | 3 |
 | Q2. Other on-disk caches? | Thumbnail PNGs, the catalogue SQLite database (mtime keyed), and the settings database. No other content-hash cache exists. | medium | 3.4 |
@@ -24,13 +24,13 @@ Tags: [K] code fact read at this commit; 🌐 public literature; 📚 community 
 | Q4. Hash choice | Keep SHA-256 for the key, or move to BLAKE3 (CC0 or Apache-2.0). xxHash is BSD-2-Clause but is non-cryptographic. Hashing inputs is a real warm-path cost; measure it. | medium | 5 |
 | Q5. mmap safety | memmap2 docs: modification of the file in or out of the process is undefined behaviour, and truncation causes SIGBUS. Windows behaviour is only partly documented. The reused-buffer read is the safe path. | high | 6 |
 | Q6. Can an OMSI text format skip unused records? | Not by offset. Record length depends on count fields and on `[version]`, and some records bind to earlier records. A tile that is loaded uses all its objects. | high | 7 |
-| ISS-163 proposal | **Measure first.** Safe copy removals as a bundle. mmap: **no-go**. | medium | 8 |
-| ISS-164 proposal | **Measure first.** Extend the cache to one product with a measured cold cost, not to all. | medium | 8 |
-| ISS-168 proposal | **Go for the design, measure first for the build.** Owner has adopted N4; the key in section 4 needs sign-off. | medium | 8 |
-| ISS-169 proposal | **No-go** as specified (offset sidecar). Measure allocation cost in the scanner first. | high | 8 |
-| ISS-175 proposal | **No-go for a new crate now.** The safe fixes need no crate. | medium | 8 |
+| OPTS-163 proposal | **Measure first.** Safe copy removals as a bundle. mmap: **no-go**. | medium | 8 |
+| OPTS-164 proposal | **Measure first.** Extend the cache to one product with a measured cold cost, not to all. | medium | 8 |
+| OPTS-168 proposal | **Go for the design, measure first for the build.** Owner has adopted N4; the key in section 4 needs sign-off. | medium | 8 |
+| OPTS-169 proposal | **No-go** as specified (offset sidecar). Measure allocation cost in the scanner first. | high | 8 |
+| OPTS-175 proposal | **No-go for a new crate now.** The safe fixes need no crate. | medium | 8 |
 
-## 2. ISS-163: whole-file reads and copies on the load path
+## 2. OPTS-163: whole-file reads and copies on the load path
 
 ### 2.1 Premise check and threads
 
@@ -47,7 +47,7 @@ Each row states where the read runs. "Pool" is `AsyncComputeTaskPool` (`map_stre
 | Water, `std::fs::read` | `crates/opts-world-load/src/tile_ground/water_splines.rs:32` | Frame | **Missing from the ISS.** |
 | O3D bone chunk copy | `crates/opts-omsi-binary/src/formats/o3d/chunks.rs:132` | Frame (same call chain as the O3D read) | Correct, but see 2.2 for the other copies in the same function. |
 
-Consequence [K]: the audit's statement that the parse "runs off the frame thread" (`ISS-163`, `audit §1.1 item 9`) is true for map tiles only. Most of the per-object cold cost (O3D, textures) is on the frame thread. The owner should weigh frame time, not only background time, when deciding whether copies matter.
+Consequence [K]: the audit's statement that the parse "runs off the frame thread" (`OPTS-163`, `audit §1.1 item 9`) is true for map tiles only. Most of the per-object cold cost (O3D, textures) is on the frame thread. The owner should weigh frame time, not only background time, when deciding whether copies matter.
 
 ### 2.2 Copies on the map tile path, and which are safe to remove
 
@@ -73,7 +73,7 @@ Bone payload path, O3D (frame thread):
 | C11 | Chunk clone into the record | `crates/opts-importer/src/mesh_o3d.rs:37` and `chunk_from` at `:67-71` | Move from the owned `O3d` (safe) if `mesh_from_parsed_o3d` takes ownership. |
 | C12 | Bone decode from the payload, a second time | `crates/opts-importer/src/mesh_o3d.rs:91-98` (`bone_influences_from`), `decode_bone_weights` at `crates/opts-omsi-binary/src/formats/o3d/chunks.rs:174-` | Keep. Creates the `String` names and entry vectors once per use. |
 
-Verdict for ISS-163: the safe copy removals are C2, C3, C4, C6, C7, C8, C9 and C11. None needs `unsafe`. Their cost is not measured. Measure them before building anything, as the owner approved.
+Verdict for OPTS-163: the safe copy removals are C2, C3, C4, C6, C7, C8, C9 and C11. None needs `unsafe`. Their cost is not measured. Measure them before building anything, as the owner approved.
 
 ## 3. Q2: the existing chain cache
 
@@ -143,10 +143,10 @@ The current chain key covers only items 1 (format), 3 (level-0 bytes) and 2 (gen
 
 ### 4.3 Invalidation, writers, corruption, eviction
 
-- **Invalidation:** a changed input changes the key, so no invalidation is needed for inputs. Generator changes need the version bump or the fingerprint. Test: change the generator constant and assert that the old entry is not returned (the falsifier in ISS-168 asks for this).
+- **Invalidation:** a changed input changes the key, so no invalidation is needed for inputs. Generator changes need the version bump or the fingerprint. Test: change the generator constant and assert that the old entry is not returned (the falsifier in OPTS-168 asks for this).
 - **Concurrent writers:** temp file plus rename, as in `store.rs:55-79` (already in place; reuse).
 - **Corruption:** magic, header, length and checksum, as in `parse.rs:13-32`. A stronger hash than FNV (section 5) is proposed for the checksum, to catch damage across the whole payload.
-- **Eviction:** the 4 GiB mtime LRU (`store.rs:83-120`) runs once per process. Proposed: prune after every N writes or when the total is measured above the cap, so the cap holds within a session. Owner decision (ISS-187 is decided: keep 4 GiB).
+- **Eviction:** the 4 GiB mtime LRU (`store.rs:83-120`) runs once per process. Proposed: prune after every N writes or when the total is measured above the cap, so the cap holds within a session. Owner decision (OPTS-187 is decided: keep 4 GiB).
 - **Clean room:** the store lives in the user cache directory (as now). Nothing from OMSI is written into the repository. ADR-0002 and CLAUDE.md §8 apply to the cache contents too.
 
 ### 4.4 Public prior art
@@ -186,7 +186,7 @@ Notes:
 - Safety (fetched, `raw.githubusercontent.com/RazrFalcon/memmap2-rs/master/src/lib.rs`): `Mmap` docs say that if the underlying file is modified "in or out of process", the result is undefined behaviour, and the mitigations are "platform specific and limited". Truncation "will cause SIGBUS (or equivalent)". `MmapOptions::map_if_safe` is documented as verifying that the file cannot be modified or truncated; the wording is quoted from the docs, not checked against the implementation.
 - Windows: the same source says `no_probe_handle` "only has an effect on Windows". It gives no Windows warning about files changing while mapped. ❓ general knowledge: Windows usually stops other processes from truncating or deleting a mapped file, but other writers can still change bytes, so the UB rule still applies.
 - Unsafe policy [K]: `[workspace.lints.rust] unsafe_code = "deny"` (`Cargo.toml:171`). The crates `opts-omsi-reader` (`src/lib.rs:14`) and `opts-bevy` (`src/lib.rs:17`) repeat `#![deny(unsafe_code)]`. A local exception has precedent: `opts-game/src/entry.rs:50-51` (`#[allow(unsafe_code)]` with a comment), and in tests `opts-omsi/tests/fuzz_parsers.rs:18`.
-- ISS-182 says "ADR 0071 records the exception". That is wrong. `docs/decisions/0071-replay-format.md` is the replay format record. The repository has ADRs 0064 and 0070 to 0073 and no unsafe ADR. ADR 0066 for C2 does not exist yet.
+- OPTS-182 says "ADR 0071 records the exception". That is wrong. `docs/decisions/0071-replay-format.md` is the replay format record. The repository has ADRs 0064 and 0070 to 0073 and no unsafe ADR. ADR 0066 for C2 does not exist yet.
 - Safe variant [K]: a buffered read into a reused buffer. `coordinator.rs:123` spawns one closure per tile, so reuse needs a pool owned by the coordinator (for example `Mutex<Vec<Vec<u8>>>`). The gain is the allocation only. The copy into the buffer stays. A zero-copy result without `unsafe` needs a streaming parser over `Read`, which the text parser does not have.
 
 ## 7. Q6: N5, can an OMSI text format skip unused records?
@@ -206,11 +206,11 @@ Conclusion: an offset index cannot skip records. It needs a sequential scan that
 
 | Issue | Proposal | Reason | Decisive measurement (exact procedure) |
 | :--- | :--- | :--- | :--- |
-| ISS-163 | **Measure first.** Do the safe copy removals as one bundle, measured against the baseline. **mmap: no-go.** | Copies C2–C9 and C11 are safe and cheap. Cost unknown. mmap needs `unsafe` and gains little for files this small (not measured). | Run the parser bench (`opts-benchmark/benches/parsers.rs`) on a fixed set of tiles before and after. Cold load of three maps with the stream trace (`scripts/streaming-perf.py run`, `docs/src/architecture/streaming-performance.md:16`). Decision rule: proceed if read plus copy spans (`map_stream` read, `o3d.read_parse`, `tex.read`) sum to more than 10 % of the cold load wall time on at least two maps. The 10 % threshold is a proposal for the owner. |
-| ISS-164 | **Measure first.** Extend the cache to one product with a measured cold cost (parsed O3D records or the mesh build), not to all five. | The ground product named in the audit is not computed by the game. The merged mesh is not shareable across maps. | Warm versus cold on three maps, store on and off, five repetitions, as in `r36-cold-load-plan` §3 (protocol `performance-measurement-protocol.md`). Also log `bc_chain_stats()` (`bc_mips.rs:44`), which is not yet logged. |
-| ISS-168 | **Go for the design (section 4.2), measure first for the build.** Owner has adopted N4; this note only supplies the key and the invalidation rules. | Key needs a generator fingerprint, which the current chain cache lacks. | Falsifier as in ISS-168: warm at least 2 times faster on two of three maps. Add a test that a generator change misses the cache. |
-| ISS-169 | **No-go** as specified (offset sidecar). Measure the scanner's allocation cost first. | Records are not seekable (section 7), and loaded tiles use all records. | Count allocations of `scan_tile_blocks` on one tile with a counting allocator (precedent: `opts-omsi/tests/fuzz_parsers.rs:18`). Then time the scanner with and without C4. A sidecar is worth building only if a loaded tile's parse is dominated by work on records the build discards, which section 7 says does not happen for loaded tiles. |
-| ISS-175 | **No-go for a new crate now.** The safe fixes need no crate. Keep the mmap option closed until a measurement justifies `unsafe`. | Gains are unmeasured. A new L1 crate with a reader and sidecar would serve only ISS-169, which is no-go. ADR 0066 would be needed. | Same as ISS-163. A crate is reconsidered only if the bundle in ISS-163 leaves a read share above the threshold. |
+| OPTS-163 | **Measure first.** Do the safe copy removals as one bundle, measured against the baseline. **mmap: no-go.** | Copies C2–C9 and C11 are safe and cheap. Cost unknown. mmap needs `unsafe` and gains little for files this small (not measured). | Run the parser bench (`opts-benchmark/benches/parsers.rs`) on a fixed set of tiles before and after. Cold load of three maps with the stream trace (`scripts/streaming-perf.py run`, `docs/src/architecture/streaming-performance.md:16`). Decision rule: proceed if read plus copy spans (`map_stream` read, `o3d.read_parse`, `tex.read`) sum to more than 10 % of the cold load wall time on at least two maps. The 10 % threshold is a proposal for the owner. |
+| OPTS-164 | **Measure first.** Extend the cache to one product with a measured cold cost (parsed O3D records or the mesh build), not to all five. | The ground product named in the audit is not computed by the game. The merged mesh is not shareable across maps. | Warm versus cold on three maps, store on and off, five repetitions, as in `r36-cold-load-plan` §3 (protocol `performance-measurement-protocol.md`). Also log `bc_chain_stats()` (`bc_mips.rs:44`), which is not yet logged. |
+| OPTS-168 | **Go for the design (section 4.2), measure first for the build.** Owner has adopted N4; this note only supplies the key and the invalidation rules. | Key needs a generator fingerprint, which the current chain cache lacks. | Falsifier as in OPTS-168: warm at least 2 times faster on two of three maps. Add a test that a generator change misses the cache. |
+| OPTS-169 | **No-go** as specified (offset sidecar). Measure the scanner's allocation cost first. | Records are not seekable (section 7), and loaded tiles use all records. | Count allocations of `scan_tile_blocks` on one tile with a counting allocator (precedent: `opts-omsi/tests/fuzz_parsers.rs:18`). Then time the scanner with and without C4. A sidecar is worth building only if a loaded tile's parse is dominated by work on records the build discards, which section 7 says does not happen for loaded tiles. |
+| OPTS-175 | **No-go for a new crate now.** The safe fixes need no crate. Keep the mmap option closed until a measurement justifies `unsafe`. | Gains are unmeasured. A new L1 crate with a reader and sidecar would serve only OPTS-169, which is no-go. ADR 0066 would be needed. | Same as OPTS-163. A crate is reconsidered only if the bundle in OPTS-163 leaves a read share above the threshold. |
 
 Owner decisions these depend on: whether the 10 % threshold is right; whether Chrono-overlay tiles should use the prefetch (today the base parse is discarded and read again, `job/lookup/tiles.rs:74-84`, doc comment on `take_prefetched_tile`).
 
@@ -234,13 +234,13 @@ Owner decisions these depend on: whether the 10 % threshold is right; whether Ch
 | same audit §1.1 item 7 and §4 | "`compose_tile_ground` … runs from the tile build on the frame path (`tile_ground/terrain.rs:82`)" | Wrong. `terrain.rs:82` calls `compose_tile_material`, which uses the GPU mask array (`ground.rs:78`). `compose_tile_ground` has no production caller. |
 | same audit §1.1 item 9 | "The parse already runs off the frame thread" | True for map tiles only. O3D and texture reads run on the frame thread (section 2.1). |
 | same audit §6 | "next free ADR number is 0065, the directory ends at 0064" | Out of date. The directory has 0064 and 0070 to 0073. 0065 to 0069 are free. |
-| `docs/dev/issues/ISS-182-perf-q3-unsafe-policy.md` | "ADR 0071 records the exception" | Wrong. `docs/decisions/0071-replay-format.md` is the replay format. No ADR records the unsafe exception yet. |
+| `docs/dev/issues/OPTS-182-perf-q3-unsafe-policy.md` | "ADR 0071 records the exception" | Wrong. `docs/decisions/0071-replay-format.md` is the replay format. No ADR records the unsafe exception yet. |
 | `docs/src/roadmap/phase-20/M-0192.md:43` | "any unsafe mmap needs Q3 and ADR 0071" | Same error as above. |
-| `docs/dev/issues/ISS-164-perf-content-addressed-derived-data.md` | "`docs/dev/BOARD.md:135`" for the 4 GiB LRU | The line is `BOARD.md:136`. Line 135 is an unrelated repaint item. |
-| `docs/dev/issues/ISS-163-perf-zero-copy-omsi-read.md` | "The parse runs off the frame thread" | True for map tiles only (section 2.1). |
+| `docs/dev/issues/OPTS-164-perf-content-addressed-derived-data.md` | "`docs/dev/BOARD.md:135`" for the 4 GiB LRU | The line is `BOARD.md:136`. Line 135 is an unrelated repaint item. |
+| `docs/dev/issues/OPTS-163-perf-zero-copy-omsi-read.md` | "The parse runs off the frame thread" | True for map tiles only (section 2.1). |
 | `crates/opts-bevy/src/texture/bc_mips.rs:23-25` | Generator doc says "bump on any change of its output" | The key does not cover the decoder or `texpresso` version (section 3.3). The rule depends on humans remembering to bump. |
 | `crates/opts-omsi-scan/src/read.rs:16-17` | `read_text_resolved` | No production caller. Dead code except tests. |
-| `docs/dev/BOARD.md` line for M-0188 / ISS-160 | M-0188 names "`is_known` scans the queue" | Not checked in this note (outside scope). |
+| `docs/dev/BOARD.md` line for M-0188 / OPTS-160 | M-0188 names "`is_known` scans the queue" | Not checked in this note (outside scope). |
 
 ## Sources
 
@@ -263,12 +263,12 @@ Hosts that did not resolve in this session: `bazel.build`, `docs.rs`, `doc.rust-
 
 ---
 
-## Spike answer, 2026-12-27 (ISS-169)
+## Spike answer, 2026-12-27 (OPTS-169)
 
 Desk-only answer. Nothing was built or timed in this spike.
 
-- **Question (ISS-169):** can an offset index give zero-parse record views of OMSI text files with at least 2× speed-up for used records, and is the index build cheaper than what it saves on the first load?
+- **Question (OPTS-169):** can an offset index give zero-parse record views of OMSI text files with at least 2× speed-up for used records, and is the index build cheaper than what it saves on the first load?
 - **Answer:** no-go for the offset sidecar as specified. Section 7 holds: records are not seekable (record length depends on count fields and on `[version]`, and some records bind to earlier ones), and a loaded tile uses every object (`tile_build/steps/objects.rs:15-40`). For loaded tiles there is no unused record to skip, so the 2× falsifier cannot be met by construction. The sidecar could only help tiles that the streamer never parses, and it does not parse those.
-- **Open, measurement:** whether the per-line allocations of the tile scanner (`crates/opts-omsi-map/src/formats/map/tile/scan.rs:70`, `scan_tile_blocks`) dominate the parse. Procedure: section 8, ISS-169 row. Allocation counting needs an allocator policy first. Carried by [ISS-241](../../planning/issues/tasks/ISS-241-perf-tile-scan-allocation-count.md), blocked by [ISS-240](../../planning/issues/tasks/ISS-240-owner-decision-unsafe-counting-allocator.md).
-- **Open, owner:** whether Chrono-overlay tiles should reuse the prefetched base parse instead of reading it again (`job/lookup/tiles.rs:74-84`). Carried by [ISS-243](../../planning/issues/tasks/ISS-243-owner-decision-chrono-overlay-tile-prefetch.md). It bears on the read cost, not on the sidecar answer.
+- **Open, measurement:** whether the per-line allocations of the tile scanner (`crates/opts-omsi-map/src/formats/map/tile/scan.rs:70`, `scan_tile_blocks`) dominate the parse. Procedure: section 8, OPTS-169 row. Allocation counting needs an allocator policy first. Carried by [OPTS-241](../../planning/issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md), blocked by [OPTS-240](../../planning/issues/tasks/OPTS-240-owner-decision-unsafe-counting-allocator.md).
+- **Open, owner:** whether Chrono-overlay tiles should reuse the prefetched base parse instead of reading it again (`job/lookup/tiles.rs:74-84`). Carried by [OPTS-243](../../planning/issues/tasks/OPTS-243-owner-decision-chrono-overlay-tile-prefetch.md). It bears on the read cost, not on the sidecar answer.
 - **Decision status:** the sidecar is closed as no-go. The scanner allocation count is still required before any tile-scanner change; it is not required for the sidecar answer.

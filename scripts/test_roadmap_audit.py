@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests of the H01 rule of `roadmap_audit.py` (ISS-025): a checked board line must cite a commit
+"""Tests of the H01 rule of `roadmap_audit.py` (OPTS-025): a checked board line must cite a commit
 hash that git resolves. Run: python3 scripts/test_roadmap_audit.py"""
 import subprocess
 import sys
@@ -52,7 +52,7 @@ ROADMAP_LINE = "- [x] **Roadmap item** — done 2026-11-22 on agent/x."
 
 
 class RoadmapRatchet(unittest.TestCase):
-    """ISS-129 step 1 (decision 0032): a new unhashed roadmap `- [x] ` line fails, a baselined one
+    """OPTS-129 step 1 (decision 0032): a new unhashed roadmap `- [x] ` line fails, a baselined one
     passes, a baselined line that now resolves a hash must leave the baseline."""
 
     def test_a_new_unhashed_line_is_new(self):

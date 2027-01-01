@@ -147,7 +147,7 @@ class Runner(Fixture):
         self.assertIn("Local CI PASSED", (run / "summary.txt").read_text(encoding="utf-8"))
 
     def test_tests_skipped_inside_a_module_are_named_and_change_no_exit_code(self):
-        # ISS-244: a unittest file that skips tests passes, but the summary must show the skips.
+        # OPTS-244: a unittest file that skips tests passes, but the summary must show the skips.
         child = self.checks.parent / "test_fake.py"
         child.write_text("import unittest\n"
                          "class T(unittest.TestCase):\n"
@@ -178,7 +178,7 @@ with build_lock(pathlib.Path(sys.argv[1])):
 
 
 class BuildLock(Fixture):
-    """The runner takes the build lock for the modules that build, whoever started it (ISS-229)."""
+    """The runner takes the build lock for the modules that build, whoever started it (OPTS-229)."""
 
     def start_holder(self):
         marker = Path(self.logs.parent) / "released"
@@ -233,7 +233,7 @@ class CrossTools(unittest.TestCase):
 
 class OtherOsWithoutTools(unittest.TestCase):
     """The real module 65-other-os.py with an empty PATH (no cargo, no rustup): a system named with
-    `--os` fails the module, without `--os` the module still skips (ISS-198)."""
+    `--os` fails the module, without `--os` the module still skips (OPTS-198)."""
 
     def run_module(self, asked):
         with tempfile.TemporaryDirectory(dir=_SCRATCH) as tmp:
@@ -287,7 +287,7 @@ class RealModules(unittest.TestCase):
 
 
 class Selection(unittest.TestCase):
-    """The rule of `--changed` (ISS-232) on an in-memory workspace: a crate, its dependents, widening."""
+    """The rule of `--changed` (OPTS-232) on an in-memory workspace: a crate, its dependents, widening."""
 
     def setUp(self):
         self.graph = selection.Graph(
@@ -329,7 +329,7 @@ class Selection(unittest.TestCase):
         self.assertFalse(set(selection.CARGO_MODULES) & found.modules)
 
     def test_planning_files_and_their_script_select_the_planning_check(self):
-        for path in ("docs/planning/issues/tasks/ISS-001-x.md", "docs/planning/ISSUES.md", "scripts/planning/planning.py"):
+        for path in ("docs/planning/issues/tasks/OPTS-001-x.md", "docs/planning/ISSUES.md", "scripts/planning/planning.py"):
             self.assertIn("20-docs", self.plan(path).modules, path)
         self.assertIn("30-script-tests", self.plan("scripts/planning/planning.py").modules)
         self.assertNotIn("20-docs", self.plan("scripts/local_ci.py").modules)
@@ -376,7 +376,7 @@ class Selection(unittest.TestCase):
 
 
 class Evidence(unittest.TestCase):
-    """Hook evidence is reused only for the same tree (ISS-234)."""
+    """Hook evidence is reused only for the same tree (OPTS-234)."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(dir=_SCRATCH)
@@ -426,7 +426,7 @@ class Evidence(unittest.TestCase):
 
 
 class Strands(Fixture):
-    """Non-building modules run beside the build chain (ISS-231): the build module sees the quick one run."""
+    """Non-building modules run beside the build chain (OPTS-231): the build module sees the quick one run."""
 
     def test_a_quick_module_runs_while_a_build_module_waits_for_it(self):
         marker = Path(self.logs.parent) / "quick-ran"
@@ -450,7 +450,7 @@ class Strands(Fixture):
 
 
 class Console(unittest.TestCase):
-    """`runner.echo` is called by both strands at once (ISS-254)."""
+    """`runner.echo` is called by both strands at once (OPTS-254)."""
 
     class SlowStream:
         """Gives the other thread its turn between two writes."""

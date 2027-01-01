@@ -1,4 +1,4 @@
-//! The ABS and ASR driver aids (ISS-043, M-0165): anti-lock braking and traction control of the
+//! The ABS and ASR driver aids (OPTS-043, M-0165): anti-lock braking and traction control of the
 //! wheels the scripts drive.
 //!
 //! Both work on the per-wheel slip. Under script drive the wheel speeds come from the wheel model

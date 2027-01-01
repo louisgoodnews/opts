@@ -1,5 +1,5 @@
 //! The per-frame drive log: one JSON line per frame with the drive state, for finding jumps and
-//! the straightening collapse (ISS-039, ISS-040).
+//! the straightening collapse (OPTS-039, OPTS-040).
 //!
 //! Started and stopped by the control method `drive.log` (a path starts it, no argument stops it).
 //! While it runs, [`record_drive_frame`] writes the state of the player vehicle every frame, with

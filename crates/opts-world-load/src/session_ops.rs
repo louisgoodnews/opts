@@ -1,4 +1,4 @@
-//! The session-vehicle layer as the world load sees it (ISS-064): the operations on the
+//! The session-vehicle layer as the world load sees it (OPTS-064): the operations on the
 //! `SessionVehicles` resource that the load reaches, and the hook through which it calls them. The
 //! registry resource and its operations stay in `opts-game`; this crate does not depend on them.
 
@@ -11,7 +11,7 @@ use crate::load_job::WorldLoadJob;
 
 /// The calls the world load makes into the session-vehicle operations of `opts-game`. Each method
 /// forwards to one function there with the same arguments and in the same order as the load used to
-/// call it directly (ISS-064). The implementation is `opts-game`'s `world_session_ops`.
+/// call it directly (OPTS-064). The implementation is `opts-game`'s `world_session_ops`.
 pub trait SessionVehicleOps: Send + Sync {
     /// `session_vehicles::ops::switch_to`: makes vehicle `id` the active one. The error is the text
     /// of the operation's error.

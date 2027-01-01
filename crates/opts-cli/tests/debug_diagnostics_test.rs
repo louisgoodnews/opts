@@ -1,4 +1,4 @@
-//! Integration tests for `opts-cli debug dump` and `opts-cli debug check` (ISS-192).
+//! Integration tests for `opts-cli debug dump` and `opts-cli debug check` (OPTS-192).
 
 use std::process::{Command, Output};
 

@@ -1,4 +1,4 @@
-//! One height service (ISS-071): the game's ground index and the M-0025 ground query answer the
+//! One height service (OPTS-071): the game's ground index and the M-0025 ground query answer the
 //! same terrain heights, in the same session frame, by construction and by hand-computed values.
 
 use opts_bevy::{GroundElevationQuery, TileTerrain};
