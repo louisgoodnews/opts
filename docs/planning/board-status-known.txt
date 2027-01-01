@@ -1,8 +1,0 @@
-# Explained contradictions of scripts/planning/board_status.py (ISS-250). Format: ISS-NNN reason, one per line.
-# A listed issue is a deliberate state until its board line or its file is corrected; `check` fails for a
-# contradiction that is not listed here, and for a line that no longer matches one (remove it then).
-ISS-048 file in-progress, card [ ]: challenge crates exist without a caller; whether that is "started" is the owner's call.
-ISS-159 file backlog, card [~]: the card is a milestone umbrella (M-0189) whose first issue link is ISS-159; other work of the milestone has begun.
-ISS-188 file done, card [~]: the card is the milestone M-0184, whose replay format (ISS-191) is open.
-ISS-196 file in-progress, card [x]: the owner closed the milestone card M-0159 on 2026-12-21; the open rest is ISS-196.
-ISS-197 file in-progress, card [x]: the owner closed the milestone card M-0066 on 2026-12-21; the open rest is ISS-197.

@@ -139,13 +139,13 @@ Short rule pages by area are in [docs/rules/](docs/rules/README.md), the git ste
 ## 6. Board and roadmap
 
 - Update the bookkeeping on the same branch **at the start** and **at completion**:
-  - [docs/planning/BOARD.md](docs/planning/BOARD.md): the item's `[ ]` / `[~]` / `[x]` line and a short note;
+  - the ticket's `status` and table Status row, then `python3 scripts/planning/planning.py generate`:
+    `docs/planning/BOARD.md`, `ISSUES.md` and `PRIORITY-LIST.md` are generated and are not edited by hand (ISS-332);
   - the milestone file's `Status` line and checkboxes;
   - the phase page (`docs/src/roadmap/phase-N/README.md`);
   - `ROADMAP.md`, then `python3 scripts/gen_roadmap_copy.py` for the book copy;
   - the status column of the field report row, when the item traces to one.
-- A `[x]` board line cites a commit hash that `git` resolves.
-  `scripts/roadmap_audit.py --check` fails a `[x]` line without one.
+- A done ticket lists the commit hashes that resolve it in its `commits` field.
   *Why:* drift between the board and the milestone files is a bug (2026-10-18, ISS-025).
 
 ## 7. Attribution

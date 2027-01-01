@@ -2,8 +2,10 @@
 """Planning tracker for docs/planning (decision 0093, adapted from the template project).
 
 Validates the frontmatter of every issue file, then writes the generated views `ISSUES.md` (kanban)
-and `PRIORITY-LIST.md` (open issues, ranked). Those two files are never edited by hand.
-`BOARD.md` is hand-written and is not touched: scripts/roadmap_audit.py checks it.
+and `PRIORITY-LIST.md` (open issues, ranked), and the board `BOARD.md` (ISS-332). These files are never edited by hand.
+`BOARD.md` is generated too, from the same ticket files (board_view.py, ISS-332), so the three views agree.
+The text above its columns is the hand-written `board-intro.md`. `scripts/roadmap_audit.py` checks the
+hand-written roadmap.
 
 Usage:
     python3 scripts/planning/planning.py generate   validate, then rewrite the generated files
@@ -366,7 +368,13 @@ def main(argv: list, root: pathlib.Path = ROOT) -> int:
         for problem in problems:
             print(f"  - {problem}", file=sys.stderr)
         return 1
-    outputs = {"ISSUES.md": render_issues(items), "PRIORITY-LIST.md": render_priority(items)}
+    import board_view  # imported here: board_view imports this module (ISS-332)
+    sys.path.insert(0, str(ROOT / "scripts"))  # roadmap_audit lives one folder up
+    import roadmap_audit  # the open-milestone rule of the roadmap audit (B01)
+    milestones = [m for m in roadmap_audit.milestones() if m.state == "open"]
+    outputs = {"ISSUES.md": render_issues(items), "PRIORITY-LIST.md": render_priority(items),
+               "BOARD.md": board_view.render_board(items, board_view.read_intro(root / PLANNING),
+                                                   milestones, root / PLANNING)}
     if argv[1] == "generate":
         for name, text in outputs.items():
             (root / PLANNING / name).write_text(text, encoding="utf-8", newline="\n")

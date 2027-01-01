@@ -6,7 +6,7 @@ Every issue is one Markdown file, versioned with the code. The rules are in
 
 ```text
 planning/
-├── BOARD.md           HAND-WRITTEN: the board of current work, Definition of Ready and of Done
+├── BOARD.md           GENERATED: the board of current work (columns by status); the Definitions come from board-intro.md
 ├── ISSUES.md          GENERATED: kanban view of all issue files
 ├── PRIORITY-LIST.md   GENERATED: open issues in the order of their priority
 ├── issues/
@@ -27,7 +27,7 @@ The roadmap is not here: milestones (`M-NNNN`) stay in
 | Template | OPTS | Why |
 | :--- | :--- | :--- |
 | An ID prefix per type (`EPIC-001`, `BUG-001`) | One number space, `ISS-NNN`, for all types | Commits, code comments and decisions cite the numbers. Renaming would break them. The folder and the `type` field name the type. |
-| `BOARD.md` is generated | `BOARD.md` is hand-written, `ISSUES.md` is generated | Most board cards have no issue file, so a generated board would lose their text ([ISS-251](issues/tasks/ISS-251-board-cards-without-issue-file.md)). |
+| `BOARD.md` is generated | `BOARD.md` is generated from the ticket files, like `ISSUES.md` (ISS-332) | The three views (board, issues, priority list) show the same status. The 2026-12-31 board with its 478 cards is kept as [archive/BOARD-2026-12-31.md](archive/BOARD-2026-12-31.md). |
 | Bugs and gaps have their own statuses (`open`, `fixed`, `planned`, ...) | One status list for all types | The table rows of the existing issues use one vocabulary. |
 | Milestones are files in `docs/planning/milestones/` (`MS-NNN`) | `milestone: M-NNNN` names a file in `docs/src/roadmap/` | The roadmap is part of the published book (decision 0059, D2 and D5). |
 
@@ -36,8 +36,7 @@ The roadmap is not here: milestones (`M-NNNN`) stay in
 1. Copy the matching file of [templates/](templates/) into its folder under `issues/`. Name it
    `ISS-NNN-<kebab-case-title>.md` with the next free number over all types and branches.
 2. Fill in the frontmatter and the body. "Open" in the sense of CLAUDE.md is `status: backlog`.
-3. Add a line to [BOARD.md](BOARD.md).
-4. Run `python3 scripts/planning/planning.py generate` and commit the issue with the generated files.
+3. Run `python3 scripts/planning/planning.py generate` (it also writes the board) and commit the issue with the generated files.
 
 ## Change an issue
 
@@ -60,11 +59,10 @@ The roadmap is not here: milestones (`M-NNNN`) stay in
 ```sh
 python3 scripts/planning/planning.py check       # valid, and the generated files are current
 python3 scripts/planning/planning.py generate    # rewrite ISSUES.md and PRIORITY-LIST.md
-python3 scripts/roadmap_audit.py --check         # board, milestones and roadmap agree
-python3 scripts/planning/board_status.py check   # each card's marker matches its issue's status
+python3 scripts/roadmap_audit.py --check         # milestones and roadmap agree
 ```
 
-All three checks run in the module `20-docs` of the local CI. `board_status.py` compares the marker of each issue's own card in `BOARD.md` with its frontmatter status; contradictions that are not explained in `board-status-known.txt` fail the check, and that list can only shrink.
+These checks run in the module `20-docs` of the local CI. The board cannot disagree with the tickets: `planning.py check` fails when `BOARD.md` is not the text it generates.
 
 A merge conflict in a generated file is solved by running `generate`, never by hand.
 

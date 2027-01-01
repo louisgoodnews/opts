@@ -35,7 +35,8 @@ enters the project is the intake section of [CONTRIBUTING.md](../../CONTRIBUTING
 
 ## Board and roadmap
 
-- The board is hand-written. Update it, the milestone file, the phase page and `ROADMAP.md` on the branch of
-  the work, at the start and at completion (CLAUDE.md section 6).
-- A `[x]` line on the board or the roadmap cites a commit hash that git resolves. *(script)*
+- The board (`BOARD.md`) is generated from the ticket files (ISS-332). To move a card, change the ticket's
+  `status` and table Status row, then run `planning.py generate`. Update the milestone file, the phase page
+  and `ROADMAP.md` on the branch of the work, at the start and at completion (CLAUDE.md section 6).
+- A done ticket's `commits` field lists the commit hashes that resolve it. *(script)*
 - `scripts/roadmap_audit.py --check` compares the board, the milestones and the roadmap. *(script)*
