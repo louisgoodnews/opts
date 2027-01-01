@@ -599,6 +599,10 @@ _Small items discovered during implementation that don't warrant a milestone._
 - [ ] 🟡 **ISS-261: Anima parser: declarations and types (M-0209)** — waits for ISS-260 · [ISS-261](issues/tasks/ISS-261-anima-parser-declarations.md), [M-0209](../src/roadmap/phase-23/M-0209.md)
 - [ ] 🟡 **ISS-262: Anima parser: statements and expressions (M-0209)** — waits for ISS-261 · [ISS-262](issues/tasks/ISS-262-anima-parser-statements.md), [M-0209](../src/roadmap/phase-23/M-0209.md)
 - [ ] 🟡 **ISS-263: Anima type checker without ownership (M-0209)** — waits for ISS-262 · [ISS-263](issues/tasks/ISS-263-anima-type-checker.md), [M-0209](../src/roadmap/phase-23/M-0209.md)
+- [ ] 🟡 **Epic: Anima compile speed (parse, check, startup)** — research 2026-12-31, proposals P1, P2, P3, P10 · [ISS-320](issues/epics/ISS-320-anima-compile-speed.md), [report](../dev/research/anima-runtime-proposals-2026-12-31.md)
+- [ ] 🟡 **Epic: Anima run speed and memory per instance** — research 2026-12-31, proposals P4 to P8 and P11 · [ISS-321](issues/epics/ISS-321-anima-runtime-speed-and-memory.md), [report](../dev/research/anima-runtime-proposals-2026-12-31.md)
+- [ ] 🟠 **Epic: Anima budget and cost measurement** — research 2026-12-31, baseline before any native code; proposals P9, P12 · [ISS-322](issues/epics/ISS-322-anima-cost-measurement.md), [report](../dev/research/anima-runtime-proposals-2026-12-31.md)
+- [ ] 🟡 **ISS-323: Anima performance: owner decisions D1 to D5** — open questions of the research report 2026-12-31 · [ISS-323](issues/tasks/ISS-323-anima-performance-spec-decisions.md)
 - [x] 🟡 **ISS-254: local_ci prints lines of two parallel modules into one line (M-0052)** — fixed 2026-12-31 in `803a6204` with a test that fails without the fix · [ISS-254](issues/bugs/ISS-254-local-ci-lines-of-two-strands-mix.md)
 - [x] 🟠 **ISS-259: The Windows check fails because NativePackError is too large (M-0207)** — fixed 2026-12-31 in `384821bd` with a test that fails without the fix · [ISS-259](issues/bugs/ISS-259-native-pack-error-too-large-on-windows.md)
 
