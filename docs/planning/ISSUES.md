@@ -108,7 +108,7 @@
 
 _None._
 
-## In Progress (80)
+## In Progress (79)
 
 - [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -143,7 +143,6 @@ _None._
 - [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · medium · M-0201
 - [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · medium · M-0202
 - [OPTS-226](issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · medium · M-0202
-- [OPTS-274](issues/bugs/OPTS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) Wipers cannot be switched on except with the W key · bug · medium · M-0141
 - [OPTS-275](issues/bugs/OPTS-275-vehicle-list-long-names-are-cut-off.md) Vehicle list: long names are cut off · bug · medium · M-0145
 - [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) Audio spec: [volcurve] script variables and OMSI's [3d] fall-off · task · medium · M-0027
 - [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) Local CI: green run of the local-ci job on Windows and macOS · task · medium
@@ -191,7 +190,7 @@ _None._
 - [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · low · M-0201
 - [OPTS-209](issues/stories/OPTS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · low · M-0201
 
-## Blocked (45)
+## Blocked (46)
 
 - [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task · high
 - [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic · high
@@ -220,6 +219,7 @@ _None._
 - [OPTS-262](issues/tasks/OPTS-262-anima-parser-statements.md) Anima parser: statements and expressions · task · medium · M-0209 · blocked by OPTS-261
 - [OPTS-263](issues/tasks/OPTS-263-anima-type-checker.md) Anima type checker without ownership · task · medium · M-0209 · blocked by OPTS-262
 - [OPTS-273](issues/bugs/OPTS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) Doors 3 and 4 do not open with Shift+/ or Shift+* · bug · medium · M-0141
+- [OPTS-274](issues/bugs/OPTS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) Wipers cannot be switched on except with the W key · bug · medium · M-0141
 - [OPTS-315](issues/epics/OPTS-315-offline-tile-visibility.md) Epic: offline portal and cell visibility for map tiles · epic · medium · blocked by OPTS-318
 - [OPTS-316](issues/epics/OPTS-316-far-field-traffic-tiers.md) Epic: far-field traffic tiers with exact lane-queue handoff · epic · medium · blocked by OPTS-318
 - [OPTS-317](issues/epics/OPTS-317-dds-mip-loading-by-screen-size.md) Epic: DDS mip loading sized by projected texture size · epic · medium · blocked by OPTS-318
