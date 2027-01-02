@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 81 | 0 | 97 | 44 | 111 |
+| 80 | 0 | 97 | 45 | 111 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (81)
+## In Progress (80)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -66,7 +66,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [OPTS-012](issues/bugs/OPTS-012-tunnel-zones-empty-splines.md) Tunnel and spatial-zone detection never runs in play · bug · M-0115
 - 🟠 [OPTS-036](issues/bugs/OPTS-036-free-drive-boarding.md) Free drive boards no passenger · bug · M-0152
 - 🟠 [OPTS-060](issues/bugs/OPTS-060-falkensee-barriers-orientation.md) Barriers at Falkensee Bahnhof are turned wrongly · bug
-- 🟠 [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) Epic: direct Bevy dependencies outside the exempt crates (rule 4) · epic
 - 🟠 [OPTS-136](issues/bugs/OPTS-136-glass-brightens-with-ao.md) Window glass brightens and speckles with screen-space ambient occlusion on · bug · M-0175
 - 🟠 [OPTS-141](issues/tasks/OPTS-141-glass-visual-traffic.md) Visual check: AI traffic vehicles with and without AO · task · M-0176
 - 🟠 [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) Allocation per traffic step and per bake: measure before choosing an allocator · task · M-0191
@@ -243,7 +242,7 @@ _None._
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
 
-## Blocked (44)
+## Blocked (45)
 
 - 🟠 [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task
 - 🟠 [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic
@@ -256,6 +255,7 @@ _None._
 - 🟠 [OPTS-100](issues/tasks/OPTS-100-texture-fallback-chain.md) Settle the texture fallback chain against the spec and the code · task
 - 🟠 [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) Trace the readers of .prt, .hole, .dsc and .mp3 · task
 - 🟠 [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) Epic: decouple the five crates from Bevy through the opts-bevy facade · epic
+- 🟠 [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) Epic: direct Bevy dependencies outside the exempt crates (rule 4) · epic
 - 🟠 [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · M-0188
 - 🟠 [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · blocked by OPTS-318
 - 🟡 [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · M-0202 · blocked by OPTS-223

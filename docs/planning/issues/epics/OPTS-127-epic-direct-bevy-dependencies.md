@@ -2,7 +2,7 @@
 id: OPTS-127
 type: epic
 title: "Epic: direct Bevy dependencies outside the exempt crates (rule 4)"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-127 (follow-up of OPTS-126; owner decisions of 2026-11-27 and the facade decisions recorded below). OPTS-126 is not changed by this issue |
 | **Severity** | major (architecture: 25 crates declare `bevy` directly against rule 4 of the crate graph) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: stages 0 to 3 on `master` (`3a0de5ab`, `41b5cab6`, `c6e6abe4`, merge `a09b6364`); 2026-12-29 regressions in `opts-ambient-occlusion` and `opts-anti-alias` fixed (back to 5 direct `bevy` crates); stage 4 (rule 4 text), runtime checks and owner sign-off open |
+| **Status** | blocked: the open runtime checks need a game run (resource registration and one world load) |
 
 ## State at `master` (fixed 2026-12-29)
 
@@ -218,3 +218,7 @@ Taken by the decision agent under the owner's advance authorisation.
 Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
 
 - **Q3.** Decision 2027-01-02: None. What remains is the rule text and one game run. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, the open runtime checks need a game run (resource registration and one world load). Checked: on `origin/master`, exactly `opts-bevy`, `opts-bevy-core`, `opts-game`, `opts-game-state` and `opts-gui` declare `bevy`; rule 4 in `crate-graph.md` (with its two amendments) names them and says the list does not grow; `crate_graph.py --check` reports 0 differences. What remains (decision 0100, Q3) is one game run with a world load that shows the converted resources present (`contains_resource`) and the `LoadAssetsParams` tuple working.
