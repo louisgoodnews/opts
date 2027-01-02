@@ -2,7 +2,7 @@
 id: OPTS-060
 type: bug
 title: "Barriers at Falkensee Bahnhof are turned wrongly"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-060 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (player) |
 | **Milestone** | to be triaged |
-| **Status** | in progress: Falkensee crossing arms turned 90 degrees (`89c0025f`, test in `tile/tests.rs`); the fails-on-parent result is not recorded and one game check is open (triage 2026-12-21). |
+| **Status** | blocked: needs one game check of the crossing arms at Falkensee Bahnhof (decision 0099). |
 
 ## Problem
 
@@ -65,3 +65,7 @@ the repo.
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Accept the fix in `89c0025f` after one game check at Falkensee Bahnhof, and record the parent-commit test failure; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b01: blocked, needs a game run. Done when: the object and orientation values are named in `89c0025f` (arms 128680 and 128681, headings 107 to 17 and 287 to 197); the fix and its test are on `master`. Fails-without-fix, recorded 2027-01-02 with the two overrides removed from `crates/opts-world-load/src/tile/placement.rs`: `the_falkensee_crossing_arms_are_turned_ninety_degrees_on_berlin_spandau ... FAILED`, `panicked at crates/opts-world-load/src/tile/tests.rs:17:5: 107`. Open: the game check of decision 0099.

@@ -2,7 +2,7 @@
 id: OPTS-058
 type: bug
 title: "MAN EN92 bus roof is partially transparent"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-058 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (player) |
 | **Milestone** | to be triaged |
-| **Status** | in progress: fixed in code (`82079af5`, test `a_diffuse_alpha_of_099_is_opaque_and_clearly_translucent_blends`); the in-game visual check is not recorded (triage 2026-12-21). |
+| **Status** | blocked: needs a game run that reproduces the MAN EN92 roof view and records the camera position (decision 0099). |
 
 ## Problem
 
@@ -100,3 +100,7 @@ transparency therefore cannot be confirmed or excluded from the text files.
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Reproduce in the game first and record camera position and material; no binary read for now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b01: blocked, needs a game run and an installation. `82079af5` is on `master` (threshold 0.99 in `crates/opts-bevy`, with a material test); its commit body reports a run in the game with the roof slot opaque, but no camera position or screenshot is recorded in the repository, so the check decision 0099 asks for is open. The older "no code change" investigation section above predates `82079af5`.

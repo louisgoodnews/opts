@@ -103,7 +103,7 @@
 
 _None._
 
-## In Progress (122)
+## In Progress (111)
 
 - [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -111,9 +111,6 @@ _None._
 - [OPTS-180](issues/tasks/OPTS-180-perf-q1-mirror-ladder.md) Owner decision Q1: approve a mirror-refresh change on the ladder? · task · critical · M-0187
 - [OPTS-290](issues/tasks/OPTS-290-water-per-map-water-textures-and-the-water-marker-rule.md) Water: per-map water textures and the [water] marker rule · task · critical · M-0067
 - [OPTS-291](issues/epics/OPTS-291-content-fidelity-pass-pedestrians-parked-and-driving-cars-hamburg-wupp.md) Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings · epic · critical · M-0090
-- [OPTS-012](issues/bugs/OPTS-012-tunnel-zones-empty-splines.md) Tunnel and spatial-zone detection never runs in play · bug · high · M-0115
-- [OPTS-036](issues/bugs/OPTS-036-free-drive-boarding.md) Free drive boards no passenger · bug · high · M-0152
-- [OPTS-060](issues/bugs/OPTS-060-falkensee-barriers-orientation.md) Barriers at Falkensee Bahnhof are turned wrongly · bug · high
 - [OPTS-061](issues/tasks/OPTS-061-split-opts-bevy.md) Split opts-bevy to make room under its line budget · task · high
 - [OPTS-062](issues/tasks/OPTS-062-split-opts-game.md) Split opts-game to make room under its line budget · task · high
 - [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task · high
@@ -175,14 +172,6 @@ _None._
 - [OPTS-296](issues/tasks/OPTS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) Implement one-shot trigger system and cockpit acoustics · task · medium · M-0027
 - [OPTS-297](issues/tasks/OPTS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) Read Weather fog and clouds.cfg; remove hard-coded fallback lighting · task · medium · M-0025
 - [OPTS-298](issues/tasks/OPTS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) Script-effect checks S0 to S5; audio recorded only · task · medium · M-0054
-- [OPTS-027](issues/tasks/OPTS-027-m0124-evidence.md) M-0124 marked complete with an open item · task · low · M-0124
-- [OPTS-042](issues/gaps/OPTS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · low · M-0123
-- [OPTS-048](issues/gaps/OPTS-048-challenges-and-scoring.md) Challenges and scoring have no plan · gap · low · M-0172
-- [OPTS-049](issues/tasks/OPTS-049-gamepad-wheel-and-desk-input.md) Gamepad, wheel and driver's desk input · task · low · M-0035
-- [OPTS-053](issues/tasks/OPTS-053-stop-dependent-fares.md) Fare computation and stop-dependent prices · task · low · M-0170
-- [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) Key chips of different width push the Help table's descriptions out of line · bug · low · M-0174
-- [OPTS-056](issues/bugs/OPTS-056-reset-label-contrast.md) The Reset label is nearly invisible on the light theme · bug · low · M-0065
-- [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) MAN EN92 bus roof is partially transparent · bug · low
 - [OPTS-070](issues/tasks/OPTS-070-tile-streaming-async-jobs.md) Tile streaming has no async chunk jobs and no opts-bevy module · task · low · M-0024
 - [OPTS-072](issues/tasks/OPTS-072-ai-traffic-control-and-calibration.md) AI traffic control methods, splines, legacy AI lists and calibration · task · low · M-0049
 - [OPTS-073](issues/gaps/OPTS-073-sound-events-not-wired.md) Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps · gap · low · M-0102
@@ -228,8 +217,11 @@ _None._
 - [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · low · M-0201
 - [OPTS-209](issues/stories/OPTS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · low · M-0201
 
-## Blocked (19)
+## Blocked (25)
 
+- [OPTS-012](issues/bugs/OPTS-012-tunnel-zones-empty-splines.md) Tunnel and spatial-zone detection never runs in play · bug · high · M-0115
+- [OPTS-036](issues/bugs/OPTS-036-free-drive-boarding.md) Free drive boards no passenger · bug · high · M-0152
+- [OPTS-060](issues/bugs/OPTS-060-falkensee-barriers-orientation.md) Barriers at Falkensee Bahnhof are turned wrongly · bug · high
 - [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · high · M-0188
 - [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · high · blocked by OPTS-318
 - [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · medium · M-0202 · blocked by OPTS-223
@@ -246,11 +238,14 @@ _None._
 - [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) Epic: chain-cache key from a generator fingerprint instead of a constant (P1) · epic · medium · research · performance · textures · blocked by OPTS-326
 - [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · medium · research · build · tests
 - [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · medium · research · performance · streaming · blocked by OPTS-326
+- [OPTS-048](issues/gaps/OPTS-048-challenges-and-scoring.md) Challenges and scoring have no plan · gap · low · M-0172
+- [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) Key chips of different width push the Help table's descriptions out of line · bug · low · M-0174
+- [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) MAN EN92 bus roof is partially transparent · bug · low
 - [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by OPTS-208
 - [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by OPTS-270, OPTS-271
 - [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326
 
-## Closed (95)
+## Closed (100)
 
 - [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -320,13 +315,18 @@ _None._
 - [OPTS-333](issues/tasks/OPTS-333-align-with-agentic-starter-template.md) Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps · task · medium · M-0182 · completed · planning · research
 - [OPTS-004](issues/bugs/OPTS-004-control-token-argv.md) Control token on command line and in shell history · bug · low · M-0043 · completed
 - [OPTS-018](issues/bugs/OPTS-018-bloom-hdr-docs.md) Bloom needs HDR (undocumented); intensities unmeasured; one test · bug · low · M-0122 · completed
+- [OPTS-027](issues/tasks/OPTS-027-m0124-evidence.md) M-0124 marked complete with an open item · task · low · M-0124 · completed
 - [OPTS-030](issues/bugs/OPTS-030-settings-frame-time-test.md) Settings-screen frame-time test is load-sensitive · bug · low · M-0063 · completed
 - [OPTS-033](issues/tasks/OPTS-033-test-support-in-production.md) Test support in the production library and dead-code allows · task · low · M-0040 · completed
 - [OPTS-034](issues/gaps/OPTS-034-total-line-budget.md) Structure ratchet has no total-line budget · gap · low · M-0147 · obsolete
 - [OPTS-035](issues/gaps/OPTS-035-duplication-and-unused-pub.md) Duplicated code and unused pub items not measured · gap · low · M-0040 · completed
+- [OPTS-042](issues/gaps/OPTS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · low · M-0123 · completed
 - [OPTS-044](issues/tasks/OPTS-044-collision-response-beyond-first-version.md) Collision response beyond the first version · task · low · M-0171 · completed
 - [OPTS-045](issues/gaps/OPTS-045-trackir-head-tracking.md) TrackIR head tracking has no owner decision · gap · low · M-0166 · completed
+- [OPTS-049](issues/tasks/OPTS-049-gamepad-wheel-and-desk-input.md) Gamepad, wheel and driver's desk input · task · low · M-0035 · completed
 - [OPTS-052](issues/tasks/OPTS-052-vehicle-component-swaps.md) Vehicle component swaps (displays, on-board computer, ticket printer) · task · low · M-0169 · completed
+- [OPTS-053](issues/tasks/OPTS-053-stop-dependent-fares.md) Fare computation and stop-dependent prices · task · low · M-0170 · completed
+- [OPTS-056](issues/bugs/OPTS-056-reset-label-contrast.md) The Reset label is nearly invisible on the light theme · bug · low · M-0065 · completed
 - [OPTS-069](issues/tasks/OPTS-069-world-loader-home-in-opts-bevy.md) The world loader is not in opts-bevy as M-0046 planned · task · low · M-0046 · completed
 - [OPTS-079](issues/tasks/OPTS-079-course-geometry-research-approval.md) Course geometry and path recognition: research waiting for approval · task · low · M-0105 · completed
 - [OPTS-082](issues/gaps/OPTS-082-credits-screen-missing.md) There is no Credits screen · gap · low · completed

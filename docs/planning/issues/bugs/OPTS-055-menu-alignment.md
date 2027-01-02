@@ -2,7 +2,7 @@
 id: OPTS-055
 type: bug
 title: "Key chips of different width push the Help table's descriptions out of line"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-055. Owner report 2026-11-22, with screenshots (dark theme, Hilfe > Steuerung). Category QoL |
 | **Severity** | minor |
 | **Milestone** | [M-0174](../../../src/roadmap/phase-18/M-0174.md) UI alignment and spacing consistency (Help and Settings). Placed in the Phase 18 research backlog as a QoL item until the owner names a better phase |
-| **Status** | in progress: Help key chips fixed (`21aeec92`); on-screen check and the Settings key rows are open (see Status of the checks). M-0174 is still proposed. |
+| **Status** | blocked: needs a dated 1920x1080 screenshot of the Help table and the Settings key rows. |
 
 ## Problem
 
@@ -84,3 +84,7 @@ See the [research note](../../../dev/research/iss055-2026-12-24.md). The fixed 2
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The Settings rows use the Help key-column width, after a dated 1920x1080 screenshot; if a rebound key is wider than 240 px, use the fallback option C; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b01: blocked, needs a game run. The 240 px key chip and its tests are on `master` (`21aeec92`, `help::tests::chip_column`). Open: Done when point 2 (screenshot), and point 3, since decision 0099 applies the Help column width to Settings only after that screenshot (option C if a rebound key is wider than 240 px).

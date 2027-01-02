@@ -2,7 +2,7 @@
 id: OPTS-048
 type: gap
 title: "Challenges and scoring have no plan"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-048. Research item RG-07 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0172](../../../src/roadmap/phase-18/M-0172.md) Scenario Editor: Scenarios, Challenges and Scoring (proposed 2026-11-22) |
-| **Status** | in progress: the challenge model and scorer crates exist (`e34b4f9a`) but have no caller; milestone M-0172 is proposed and the scope is not in the vision or editor README; desk research 2026-12-23, see Research below. |
+| **Status** | blocked: needs the owner's decision whether challenges are in scope and its record in the vision (decision 0099 Q1 is open). |
 
 ## Problem
 
@@ -85,3 +85,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: In scope, as part of the scenario editor (M-0172); see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: The first output is a session summary; nothing is stored; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: On time means -60 s to +300 s, labelled as an OPTS rule, not as a public standard; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b01: blocked, needs an owner decision. Decision 0099 leaves Q1 (scope and home of challenges) open, and Done when point 1 asks for it in `docs/src/vision.md` and the editor README; a vision change is the owner's. Q2 (session summary) and Q3 (-60 s to +300 s) are decided and wait for that answer before a rule set is written.
