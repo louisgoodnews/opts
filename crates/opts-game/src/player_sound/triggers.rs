@@ -2,12 +2,12 @@
 
 use bevy::prelude::*;
 use opts_bevy::audio::{SoundBus, SoundEmitter};
-use opts_bevy::{MainCamera, VehicleScripts};
+use opts_bevy::VehicleScripts;
 
 use crate::audio_content::{ClipLoader, ClipState};
-use crate::sound_logic::{conditions_hold, level, viewpoint_allows, Playback};
+use crate::sound_logic::{conditions_hold, level, viewpoint_allows, Cabin, CabinFilter, Playback};
 
-use super::listener::listener_in_cabin;
+use super::listener::{listener_in_cabin, PlayerListener};
 use super::steps::variable;
 use super::stream::stream_player_voices;
 use super::types::{PlayerAudioStats, PlayerVoice};
@@ -85,15 +85,19 @@ pub(super) fn fire(
 
 /// Plays the one-shots whose `[trigger]` the vehicle's scripts raised this frame.
 pub fn fire_player_triggers(
-    camera: Option<Res<opts_bevy::CameraState>>,
-    listener: Query<&GlobalTransform, With<MainCamera>>,
+    ears: PlayerListener,
+    cabin: Cabin,
     mut vehicles: Query<(Entity, &mut VehicleScripts, &GlobalTransform)>,
     voices: Query<(Entity, &PlayerVoice, &ChildOf)>,
     mut loader: ResMut<ClipLoader>,
     mut stats: ResMut<PlayerAudioStats>,
     mut commands: Commands,
 ) {
-    let listener = listener.iter().next().map(GlobalTransform::translation);
+    let listener = ears
+        .listener
+        .iter()
+        .next()
+        .map(GlobalTransform::translation);
     for (vehicle, mut scripts, vehicle_tf) in &mut vehicles {
         let raised = {
             let s = scripts.bypass_change_detection();
@@ -102,8 +106,8 @@ pub fn fire_player_triggers(
             }
             s.take_raised()
         };
-        let inside = listener
-            .is_some_and(|l| listener_in_cabin(camera.as_ref().map(|c| c.mode), vehicle_tf, l));
+        let inside =
+            listener.is_some_and(|l| listener_in_cabin(cabin.view_of(vehicle), vehicle_tf, l));
         for name in raised {
             let mut started = 0;
             // The voices of the vehicle: on its root, and on the units behind it that share its
@@ -126,7 +130,7 @@ pub fn fire_player_triggers(
                 if conditions_hold(&voice.def.conditions, read) != Some(true) {
                     continue;
                 }
-                let lvl = level(&voice.def, read);
+                let lvl = level(&voice.def, read) * cabin.level_for(vehicle);
                 fire(&mut commands, &mut loader, &mut stats, child, voice, lvl);
                 started += 1;
             }
@@ -147,6 +151,7 @@ impl Plugin for PlayerAudioPlugin {
         app.init_resource::<ClipLoader>()
             .init_resource::<PlayerAudioStats>()
             .init_resource::<super::Rooms>()
+            .init_resource::<CabinFilter>()
             .add_systems(
                 Update,
                 super::collect_rooms

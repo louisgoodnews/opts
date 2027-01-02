@@ -16,6 +16,7 @@ use opts_sim::script::ScriptEngine;
 
 mod cabin;
 mod consist;
+mod filter;
 mod loops;
 mod rig;
 use rig::*;
