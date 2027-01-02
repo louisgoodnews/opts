@@ -183,7 +183,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 175 | [OPTS-140](issues/tasks/OPTS-140-glass-coverage-scenery.md) | Glass copies on scenery and tile vehicle models, and the visual checks | task | low | minor | in-progress | M-0176 | - |
 | 176 | [OPTS-144](issues/tasks/OPTS-144-scenery-light-map-glass.md) | Scenery light maps on glass parts: check the exclusion | task | low | - | in-progress | M-0176 | - |
 | 177 | [OPTS-149](issues/bugs/OPTS-149-weather-rain-and-snow-flakes-in-the-cab.md) | Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain | bug | low | - | blocked | - | - |
-| 178 | [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) | Exhaust puffs are plain grey spheres, not smoke | bug | low | - | in-progress | M-0117 | - |
+| 178 | [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) | Exhaust puffs are plain grey spheres, not smoke | bug | low | - | blocked | M-0117 | - |
 | 179 | [OPTS-195](issues/tasks/OPTS-195-spurhalteassistent-lane-keeping.md) | Spurhalteassistent (lane-keeping assist) | task | low | - | in-progress | - | - |
 | 180 | [OPTS-196](issues/tasks/OPTS-196-m0159-greeting-game-run-and-spatial-playback.md) | Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2) | task | low | - | in-progress | - | - |
 | 181 | [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) | Bench kit `sdk/kits/bench.py`: spec check and glTF export | story | low | - | in-progress | M-0201 | - |

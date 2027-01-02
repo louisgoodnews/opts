@@ -108,7 +108,7 @@
 
 _None._
 
-## In Progress (88)
+## In Progress (87)
 
 - [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -193,13 +193,12 @@ _None._
 - [OPTS-138](issues/tasks/OPTS-138-glass-coverage-traffic.md) Glass copies on traffic vehicles · task · low · M-0176
 - [OPTS-140](issues/tasks/OPTS-140-glass-coverage-scenery.md) Glass copies on scenery and tile vehicle models, and the visual checks · task · low · M-0176
 - [OPTS-144](issues/tasks/OPTS-144-scenery-light-map-glass.md) Scenery light maps on glass parts: check the exclusion · task · low · M-0176
-- [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) Exhaust puffs are plain grey spheres, not smoke · bug · low · M-0117
 - [OPTS-195](issues/tasks/OPTS-195-spurhalteassistent-lane-keeping.md) Spurhalteassistent (lane-keeping assist) · task · low
 - [OPTS-196](issues/tasks/OPTS-196-m0159-greeting-game-run-and-spatial-playback.md) Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2) · task · low
 - [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · low · M-0201
 - [OPTS-209](issues/stories/OPTS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · low · M-0201
 
-## Blocked (37)
+## Blocked (38)
 
 - [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task · high
 - [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic · high
@@ -235,6 +234,7 @@ _None._
 - [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) Epic: opts-debugger, a development toolkit crate · epic · low · M-0182
 - [OPTS-105](issues/tasks/OPTS-105-map-tile-existence-recount.md) Re-count the map tiles that exist and fix the spec figure · task · low
 - [OPTS-149](issues/bugs/OPTS-149-weather-rain-and-snow-flakes-in-the-cab.md) Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain · bug · low
+- [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) Exhaust puffs are plain grey spheres, not smoke · bug · low · M-0117
 - [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by OPTS-208
 - [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by OPTS-270, OPTS-271
 - [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326
