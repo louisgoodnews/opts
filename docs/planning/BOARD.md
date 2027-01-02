@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 8 | 0 | 103 | 99 | 132 |
+| 8 | 0 | 104 | 99 | 132 |
 
 ## ✅ Definitions
 
@@ -70,7 +70,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _None._
 
-## Backlog (103)
+## Backlog (104)
 
 - 🔴 [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · M-0186
 - 🔴 [OPTS-177](issues/tasks/OPTS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · M-0199 · deferred
@@ -126,6 +126,7 @@ _None._
 - 🟡 [OPTS-323](issues/tasks/OPTS-323-anima-performance-spec-decisions.md) Anima performance: owner decisions D1 to D5 · task · docs · decision
 - 🟡 [OPTS-357](issues/epics/OPTS-357-epic-split-opts-world-load.md) Epic: split opts-world-load into smaller crates · epic
 - 🟡 [OPTS-364](issues/bugs/OPTS-364-zero-throttle-cut-removes-script-braking-torque.md) The zero-throttle cut also removes a braking wheel torque of the scripts · bug
+- 🟡 [OPTS-369](issues/tasks/OPTS-369-platform-services-and-modules-inventory.md) Inventory service provider and module lifecycle contracts · task · M-0211
 - 🟢 [OPTS-047](issues/gaps/OPTS-047-career-and-progression.md) Career and progression are promised but not planned · gap · M-0167
 - 🟢 [OPTS-043](issues/gaps/OPTS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · M-0165
 - 🟢 [OPTS-046](issues/gaps/OPTS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · deferred

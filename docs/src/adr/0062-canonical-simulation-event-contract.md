@@ -3,9 +3,9 @@
 | Metadata | Value |
 | :--- | :--- |
 | **ADR ID** | 0062 |
-| **Status** | 🟡 Proposed (P-003 review: GO WITH CHANGES, changes applied 2027-01-02; owner acceptance pending) |
+| **Status** | ✅ Accepted 2027-01-02 by the owner, with the conditions below (P-003 review: GO WITH CHANGES, applied) |
 | **Date** | 2027-01-02 |
-| **Deciders** | Owner (pending) |
+| **Deciders** | Owner |
 | **Supersedes** | None |
 | **Superseded by** | None |
 
@@ -25,7 +25,9 @@ Evidence: `crates/opts-traffic/src/agent/{events,stops,step}.rs`, `crates/opts-t
 2. **One publication owner, one log.** The traffic world owns one append-only log of records. Each reader holds its own cursor. A reader never removes records for another reader. The log is read-only to readers.
 3. **Bounded retention (proposal, owner to confirm).** The log has a fixed capacity of N records per world. Proposed N = 1024, because one traffic batch produces a few dozen arrivals at most, so a reader that polls every batch never falls behind. When a reader falls behind, it receives `Gap { first_missing, next_available }` and continues from `next_available`. Late readers start at the tail. Records are freed when the ring wraps. Authoritative facts are never dropped silently: a gap is always reported.
 4. **Typed envelope and identity.** Each record carries:
-   - `schema`: a constant name and version of the payload type, set by the producer;
+   - `event_type`: the typed kind of fact (first slice: `traffic.arrived_at_stop`);
+   - `schema_version`: version of the payload schema, set by the producer;
+   - `sim_time`: simulation-time reference in seconds, the sum of the applied substep `dt` since the epoch started. It is never wall-clock or civil time;
    - `session_id: u64`: assigned by the host when a session's traffic is configured;
    - `world_id: u64`: assigned by the host when a `TrafficWorld` is created; a clone of a world receives a new `world_id`;
    - `epoch: u32`: incremented by every reset, `configure_traffic` and `replace_graph`, so a reset world never repeats an identity;
@@ -38,6 +40,12 @@ Evidence: `crates/opts-traffic/src/agent/{events,stops,step}.rs`, `crates/opts-t
 8. **First slice scope.** Exactly one fact is published: `ArrivedAtStop`. The other five `TrafficEvent` variants keep their current drain and consumers. The existing consumers (scheduled traffic, incident queue, stuck warning, last-stop retirement) keep their timing and behaviour.
 9. **Placement (traffic-local for this slice).** The record type and the log live in `opts-traffic`, which is L2, Bevy-free, and already a dependency of the host adapter (`opts-world-load`, `opts-bevy`). `opts-sim` does not depend on `opts-traffic`, so the slice cannot use it. A second domain that needs the same contract triggers a new boundary ADR (widen `opts-types`, or add a crate). No crate is added by this record. The Bevy adapter is downstream; the public contract has no graphics dependency. [ADR-0005](0005-crate-architecture.md) rules are re-checked before code lands.
 10. **Relation to the existing design.** This record supersedes the log-ownership and ordering points of `event-system.md` for the traffic slice only: the log is owned by the pure crate, not `opts-bevy`, and ordering is the session sequence, not `(frame, seq)`. It keeps the per-world fan-out and the diagnostics of that page. Migration steps 1 to 4 of that page are re-checked in the follow-up ADR.
+
+## 📋 Owner conditions (2027-01-02)
+
+1. Capacity N = 1024 is the initial default and is configurable. The log exposes utilisation and overflow diagnostics. No event is lost silently. The ring buffer is not the persistent event history.
+2. Placement in `opts-traffic` applies to the first implementation slice only. Long-term platform infrastructure must not depend on the traffic domain. When a second domain integrates, the placement is re-checked by a new ADR.
+3. Identity fields `session_id`, `world_id`, `epoch`, `seq` and `source` are accepted. The event type, schema version and simulation-time reference are mandatory parts of the event contract.
 
 ## 🧭 Alternatives considered
 
@@ -66,11 +74,9 @@ Order: P-003 review (done, GO WITH CHANGES) → owner accepts this ADR → OPTS-
 - Scheduled, incident (sentinel destination), foreign-agent and early-return behaviour unchanged.
 - The regression test fails on the parent commit.
 
-## 🔓 Open points for the owner
+## 🔓 Open points
 
-- Accept or amend capacity N = 1024 and the gap policy (point 3).
-- Accept the placement in `opts-traffic` for the first slice (point 9).
-- Accept the identity fields and their reset behaviour (point 4).
+- None for the owner. Follow-up: the Services and Modules contract inventory is tracked in OPTS-369.
 
 ## 📎 Related
 
