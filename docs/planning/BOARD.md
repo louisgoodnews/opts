@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 66 | 0 | 97 | 58 | 112 |
+| 55 | 0 | 97 | 69 | 112 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (66)
+## In Progress (55)
 
 - 🔴 [OPTS-290](issues/tasks/OPTS-290-water-per-map-water-textures-and-the-water-marker-rule.md) Water: per-map water textures and the [water] marker rule · task · M-0067
 - 🔴 [OPTS-291](issues/epics/OPTS-291-content-fidelity-pass-pedestrians-parked-and-driving-cars-hamburg-wupp.md) Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings · epic · M-0090
@@ -217,7 +217,7 @@ _None._
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
 
-## Blocked (58)
+## Blocked (69)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
