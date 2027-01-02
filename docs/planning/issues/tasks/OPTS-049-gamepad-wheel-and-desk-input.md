@@ -2,15 +2,15 @@
 id: OPTS-049
 type: task
 title: "Gamepad, wheel and driver's desk input"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: M-0035
 epic: null
 blocked_by: []
 relates_to: []
-commits: [a63a5730]
+commits: [a63a5730, 54a66460]
 labels: []
 created: 2026-11-22
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-049. Research item RG-08 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0035](../../../src/roadmap/phase-7/M-0035.md) for gamepad and wheel (owner decision 2026-11-22; [M-0142](../../../src/roadmap/phase-7/M-0142.md) status line now agrees); [M-0168](../../../src/roadmap/phase-18/M-0168.md) Driver's Desk Hardware Interface (proposed 2026-11-22) for the desk |
-| **Status** | in progress: `a63a5730` (2026-12-29) put the analogue axes (`throttle`, `brake`, `steering`) in M-0035 per decision 0081 and proposed M-0168 for the desk interface. **Open:** (1) gamepad and wheel bindings are not built (board line "Gamepad and wheel rebinding", M-0035); (2) Done when point 1, that M-0142's status and out-of-scope section say the same about gamepad and wheel, is not confirmed; (3) the hardware wheel test (wheel axis codes, dead zone); (4) the `hidapi` licence review (C library, `build.rs` GPL header); (5) the owner's decision whether desk input goes through the registry or the control protocol. |
+| **Status** | done: M-0142 and M-0035 agree and the desk interface is M-0168, proposed (`54a66460`). |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 
 ## Problem
@@ -111,3 +111,10 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Desk input goes through the action registry, planned together with OPTS-045; M-0168 stays proposed; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Add no `hidapi` dependency until its licence has been read; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q4.** Open on 2027-01-02, not decided. Recommendation: One wheel is tested on Linux and Windows and its axis values are recorded; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Close-out (2027-01-02, swarm b01)
+
+- [x] M-0142's status and out-of-scope section say the same about gamepad and wheel: both give them to M-0035, decision 0081 (`54a66460`).
+- [x] The desk interface has a proposed milestone, [M-0168](../../../src/roadmap/phase-18/M-0168.md), with the 2027-01-02 registry decision.
+
+Not part of this ticket and still not done: the gamepad and wheel bindings and the wheel test (M-0035), and the `hidapi` licence read before such a dependency is added (M-0168).

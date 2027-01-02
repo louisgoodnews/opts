@@ -9,6 +9,7 @@ use std::sync::Arc;
 
 use super::AiAudioStats;
 use crate::audio_content::{ClipLoader, ClipState};
+use crate::sound_logic::Cabin;
 use opts_core::formats::sound::SoundDef;
 
 /// The event component is data the world load raises; its type lives in `opts-world-load`.
@@ -25,6 +26,7 @@ pub struct AiEventVoice {
 
 /// Plays the one-shots whose event the traffic model raised for an AI vehicle.
 pub fn fire_ai_events(
+    cabin: Cabin,
     listener: Query<&GlobalTransform, With<MainCamera>>,
     mut vehicles: Query<(Entity, &mut AiEvents, &AiVariables)>,
     voices: Query<(&AiEventVoice, &GlobalTransform, &ChildOf)>,
@@ -65,7 +67,7 @@ pub fn fire_ai_events(
                             SoundEmitter::new(clip, SoundBus::Vehicles)
                                 .spatial(curve)
                                 .with_speed(voice.def.pitch.clamp(0.3, 3.5))
-                                .with_gain(level.max(0.05)),
+                                .with_gain(level.max(0.05) * cabin.outside_level()),
                             Transform::IDENTITY,
                             Name::new("ai one-shot"),
                         ));

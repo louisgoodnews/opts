@@ -2,7 +2,7 @@
 id: OPTS-036
 type: bug
 title: "Free drive boards no passenger"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -24,7 +24,7 @@ updated: 2027-01-02
 | **Severity** | major (player) |
 | **Milestone** | [M-0152](../../../src/roadmap/phase-16/M-0152.md) Free-drive boarding rule; builds on [M-0101](../../../src/roadmap/phase-4/M-0101.md) |
 | **Feature audit** | FEAT-05 in [feature-audit-2026-11-18](../../../audit/feature-audit-2026-11-18.md) |
-| **Status** | in progress: rule and tests on master (`7e465ce7`, `d834b520`, `7960b323`); `vehicle.passengers` now exposes `dest: {line, title}` (2026-12-30) to unblock the negative half of the in-game check at a timetabled stop. |
+| **Status** | blocked: needs one in-game check of a free drive at a timetabled stop (decision 0099). |
 
 ## Problem
 
@@ -79,3 +79,7 @@ A free drive (no trip) boards any waiting person whose destination the stop serv
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: One in-game check at a timetabled stop comes before closing; add the rule to `passengers.md` if it is missing; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b01: blocked, needs a game run. The rule and its three tests are on `master` (`7e465ce7`, `d834b520`, `7960b323`) and the rule is in `docs/src/simulation/passengers.md` (Destinations), so decision 0099's documentation point is met. Open: M-0152 acceptance 3, a free drive at a timetabled stop.

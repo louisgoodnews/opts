@@ -2,7 +2,7 @@
 id: OPTS-012
 type: bug
 title: "Tunnel and spatial-zone detection never runs in play"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -24,7 +24,7 @@ updated: 2027-01-02
 | **Severity** | major (correctness) |
 | **Milestone** | [M-0115](../../../src/roadmap/phase-11/M-0115.md) Tunnel Detection and Spatial Zones |
 | **Feature audit** | FEAT-06 in [feature-audit-2026-11-18](../../../audit/feature-audit-2026-11-18.md) |
-| **Status** | in progress: feed fixed (`cd2ccceb`) and real-data run done (`4bcfe9e4`); `zones.query` in play, thresholds, precision and recall and the on-screen check are open (see Outcome). |
+| **Status** | blocked: needs a game run: `zones.query` returning the Spandau sections in play and the on-screen overlay check. |
 
 ## Problem
 
@@ -186,3 +186,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Keep 15 m; label a third map with bridges, canopies or station roofs before any change; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: The covered S-Bahn track of Berlin-Spandau is the reference label; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: One capture at tile 2405_11277 with `zones.query` output; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b01: blocked, needs a game run. Checked on `master` (`f061d33e`): the feed and its loader-call-site tests are there (`cd2ccceb`, `4bcfe9e4`, `crates/opts-world-load/src/tile/zones.rs`), and the threshold comparison against one labelled tunnel is on M-0115. Open: Done when point 1 (`zones.query` for a real tunnel in play, one capture at tile 2405_11277, decision 0099 Q3). The third labelled map (Q1) is only needed before a threshold change.

@@ -1,5 +1,7 @@
 //! Unit tests of `graph.rs`: segment joins, rules, elevation and keys.
 
+mod readers;
+
 use glam::DVec2;
 use opts_traffic_lanes::graph::{
     ConnectParams, Direction, Elevation, LaneGraph, LaneId, LaneKind, LaneRules, LaneSegment,

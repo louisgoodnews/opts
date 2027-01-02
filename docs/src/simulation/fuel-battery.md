@@ -32,11 +32,11 @@ The OMSI files of the corpus do not state these numbers in a form the model read
 | `LOW_LEVEL` | 0.10 | low-level warning threshold |
 | `EMPTY_ELECTRIC_TORQUE_FRACTION` | 0.2 | torque an empty battery keeps |
 
-The milestone's ❓ items stay open: the unit of the scripts' `engine_tank_content` and the tank constant, the variable that carries an electric vehicle's state of charge (none is in the predefined-variable list), and whether `veh_tank` is raised by the vehicle or expected from the host. Until they are settled, the host model is the authority for the torque cut and the scripts keep their own `engine_tank_content`.
+The milestone's ❓ items stay open: the unit of the scripts' `engine_tank_content` and the tank constant, and whether `veh_tank` is raised by the vehicle or expected from the host. Until they are settled, the host model is the authority for the torque cut and the scripts keep their own `engine_tank_content`.
 
 ## 2. Setting, start and the player's vehicle
 
-`vehicle.fuel_mode` (*Fuel and battery*: `off`, `realistic`, `accelerated`, default `realistic`, a proposal for the project lead to confirm). Every frame `sync_fuel_mode` gives each session vehicle a model when it has none, at the start share of the *Fuel* setting (`vehicle.fuel`, default 0.6), and sets the mode. The model is diesel with `DEFAULT_CAPACITY`; electric vehicles are not told apart yet.
+`vehicle.fuel_mode` (*Fuel and battery*: `off`, `realistic`, `accelerated`, default `realistic`, a proposal for the project lead to confirm). Every frame `sync_fuel_mode` gives each session vehicle a model when it has none, at the start share of the *Fuel* setting (`vehicle.fuel`, default 0.6), and sets the mode. The model is diesel with `DEFAULT_CAPACITY`. A vehicle whose scripts store `electric_battery` is turned into an electric model after each script step (see *Electric state of charge* below).
 
 ## 3. Control protocol
 
@@ -46,7 +46,18 @@ The milestone's ❓ items stay open: the unit of the scripts' `engine_tank_conte
 
 The `fuel` section (version 1, `Vehicles` stage, after the vehicles exist) holds the model of each live session vehicle. Restore keeps the saved content, capacity and kind, and the mode of the live setting. A file without the section never reaches the apply: its vehicles keep the fresh models at the start share instead of a full tank, which the milestone asked for and is not met yet.
 
-## 5. Not yet done
+## 5. Electric state of charge
+
+Decided 2027-01-02 ([decision 0099](../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md), OPTS-042): `electric_battery` is the one source. Neither name is in the predefined-variable list; both come from earlier readings of the vehicle scripts of an installation ([research note](../../dev/research/iss042-043-abs-asr-soc-2026-12-23.md), sections 4.1 to 4.3), not re-read since.
+
+| Variable | Unit | Read by OPTS |
+| :--- | :--- | :--- |
+| `electric_battery` | absolute charge, full at the constant `electric_battery_capacity` (250 in the scripts read). The scripts do not name the unit; that it is kWh is an unverified inference, and so is the plausibility of 250 | yes (`opts_sim::vehicle::fuel::charge`, `opts_bevy::vehicle_script::charge`) |
+| `elec_battery_load` | fraction 0 to 1 (a second family of vehicles) | no |
+
+When the scripts write `electric_battery`, the model becomes electric, takes capacity and charge from the scripts, and does not drain the charge itself. A missing capacity constant reads as `DEFAULT_CAPACITY`. Vehicles of the `elec_battery_load` family keep the host model.
+
+## 6. Not yet done
 
 - **HUD readout, on-screen check open.** Built (`hud/fuel_hud.rs`, `update/fuel.rs`): the widget `fuel` shows the level in percent and `fuel-low` shows `LOW` or `OK` (a word, not only a colour) at or below 10 %, in the bottom-left instrument row of the bus, articulated bus and trolleybus profiles. The widget `fuel-bar` draws the level as a bar gauge (track and fill, alarm colour at the low level) after the readout in the same row. All are hidden when the setting is *Off* (no readout). A person still has to look at them on screen.
 - **VM variable: value fed, authority open.** `tank_percent` is a host input (`HostInputs::tank_percent`, row in the input table, `shared`): the level times 100, or 100 for a vehicle without a model. Like the throttle, a script that writes `tank_percent` keeps its own value and the host leaves it alone; the stock scripts write it from `engine_tank_content` (`engine_GN.osc:275`), so for them the host value is not used. Which owner each vehicle family should have needs the audit first.

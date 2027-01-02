@@ -2,15 +2,15 @@
 id: OPTS-297
 type: task
 title: "Read Weather fog and clouds.cfg; remove hard-coded fallback lighting"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0025
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [db6ca23b]
 labels: []
 created: 2026-12-31
 updated: 2027-01-02
@@ -23,8 +23,8 @@ Audit finding F-008. Reading of the `Weather/*.owt` fog and `clouds.cfg` was don
 
 ## Done when
 
-- [ ] The hard-coded fallback lighting is removed, and the lighting comes from the fog and cloud files.
-- [ ] A test shows that the lighting follows those files.
+- [x] The files win: the lighting follows the weather and cloud files, and the hard-coded fallback applies only when the sky files are missing (reworded by decision 0099, Q1). Already so on master: `in_game/loading_pipeline/terrain.rs` takes the fallback only when `spawn_sky` fails.
+- [x] A test shows that the lighting follows those files (`db6ca23b`, `in_game::sky::tests`).
 
 ## Decision brief (2026-12-31)
 
@@ -50,3 +50,7 @@ The ticket's own record says the decision is already taken: "The hard-coded fall
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The fallback stays only for maps without the files; the files win. Reword the Done-when; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Closed (2027-01-02)
+
+2027-01-02 swarm b11: done. No production code changed; the two tests pin the decided behaviour.

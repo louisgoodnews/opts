@@ -14,11 +14,12 @@
 use std::collections::HashMap;
 
 use bevy::prelude::*;
-use opts_bevy::{ArticulatedChain, CameraState, MainCamera};
+use opts_bevy::{AiVariables, ArticulatedChain, CameraState, MainCamera};
 
 use super::listener::listener_in_consist;
 use crate::in_game::omsi_world::VehicleComposition;
 use crate::in_game::weather::behind;
+use crate::sound_logic::foreign_view;
 
 /// Whether the listener is inside each consist, and which consist each unit belongs to.
 #[derive(Resource, Debug, Clone, Default)]
@@ -48,6 +49,7 @@ type Consists<'w, 's> = Query<
         Entity,
         Option<&'static ArticulatedChain>,
         Option<&'static VehicleComposition>,
+        Has<AiVariables>,
     ),
     Or<(With<ArticulatedChain>, With<VehicleComposition>)>,
 >;
@@ -67,16 +69,17 @@ pub fn collect_rooms(
         return;
     };
     let mode = camera.map(|c| c.mode);
-    for (head, chain, rail) in &consists {
+    for (head, chain, rail, ai) in &consists {
         let members: Vec<Entity> = std::iter::once(head).chain(behind(chain, rail)).collect();
         let boxes: Vec<GlobalTransform> = members
             .iter()
             .filter_map(|unit| transforms.get(*unit).ok().copied())
             .collect();
         let index = rooms.inside.len();
+        let view = if ai { foreign_view(mode) } else { mode };
         rooms
             .inside
-            .push(listener_in_consist(mode, &boxes, listener));
+            .push(listener_in_consist(view, &boxes, listener));
         rooms
             .of_unit
             .extend(members.into_iter().map(|unit| (unit, index)));

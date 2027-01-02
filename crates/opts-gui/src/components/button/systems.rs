@@ -26,25 +26,33 @@ pub fn button_click_system(
     }
 }
 
-/// Keeps the label of every text button in its state colour (OPTS-056, decision 0018): a disabled
-/// Reset draws its label at the lowest text contrast that still meets the minimum, so it reads as
-/// disabled. Runs after the foreground sync, so the state colour is set every frame.
+/// Draws the label of a disabled text button in its disabled colour (OPTS-056, decision 0018): a
+/// disabled Reset keeps the text minimum at the lowest contrast that meets it. An enabled label is
+/// left to its own colour (a selected entry draws on a filled background); a label that was dimmed
+/// and is enabled again goes back to its role colour. Runs after the foreground sync.
 pub fn sync_text_button_labels(
     theme: Res<MaterialTheme>,
     buttons: Query<(&M3Button, Has<Disabled>, &Children)>,
-    mut labels: Query<&mut TextColor, With<ForegroundRole>>,
+    mut labels: Query<(&ForegroundRole, &mut TextColor)>,
 ) {
-    let kind = theme.scheme.kind;
+    let dimmed = text_label_color(&theme.scheme, theme.scheme.kind, true);
     for (m3, disabled, children) in &buttons {
         if m3.variant != ButtonVariant::Text {
             continue;
         }
-        let color = text_label_color(&theme.scheme, kind, disabled);
         for child in children.iter() {
-            if let Ok(mut text) = labels.get_mut(child) {
-                if text.0 != color {
-                    text.0 = color;
-                }
+            let Ok((role, mut text)) = labels.get_mut(child) else {
+                continue;
+            };
+            let color = if disabled {
+                dimmed
+            } else if text.0 == dimmed {
+                theme.scheme.get(role.0)
+            } else {
+                continue;
+            };
+            if text.0 != color {
+                text.0 = color;
             }
         }
     }

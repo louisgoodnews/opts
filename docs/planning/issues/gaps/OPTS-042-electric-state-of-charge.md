@@ -2,15 +2,15 @@
 id: OPTS-042
 type: gap
 title: "Electric bus state of charge is not read"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: M-0123
 epic: null
 blocked_by: []
 relates_to: []
-commits: [8c0df16d]
+commits: [8c0df16d, a48eb4dc, 82e14cfc]
 labels: []
 created: 2026-11-22
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-042. Research item RG-01 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0123](../../../src/roadmap/phase-12/M-0123.md) Fuel and Battery State (assigned 2026-11-25, owner decision) |
-| **Status** | in progress: `8c0df16d` reads the `electric_battery` family; `elec_battery_load`, the open item in `fuel-battery.md` and the M-0123 decision are open; desk research 2026-12-23, see Research below. |
+| **Status** | done: `electric_battery` is the source, documented and tested (`a48eb4dc`); `elec_battery_load` is not read. |
 
 ## Problem
 
@@ -85,3 +85,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: `electric_battery` stays the one source; document both families and units, and add a test; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: The work belongs to M-0123, with a note on its card; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: Keep 250 and mark its plausibility unverified; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Close-out (2027-01-02, swarm b01)
+
+- [x] The open item in `fuel-battery.md` is closed with the variable name: section 5 of the page names `electric_battery` and `elec_battery_load` with their units and limits (`a48eb4dc`). Units come from the earlier script readings; that the absolute unit is kWh and that 250 is plausible stay unverified (decision 0099 Q3).
+- [x] The decision is on the M-0123 card (`a48eb4dc`).
+- [x] Test (decision 0099 Q1): `a_script_owned_battery_takes_the_charge_of_electric_battery_and_is_not_drained_twice`, green with `cargo test -p opts-sim`.

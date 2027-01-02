@@ -6,7 +6,7 @@ use opts_bevy::scenery_runtime::{HostValues, SceneryClock};
 use opts_bevy::SceneryScripts;
 
 use crate::audio_content::{ClipLoader, ClipState};
-use crate::sound_logic::{conditions_hold, viewpoint_allows, Playback};
+use crate::sound_logic::{conditions_hold, viewpoint_allows, Cabin, Playback};
 
 use super::values::{camera_in_cabin, host_variable};
 use super::{SceneryAudioStats, SceneryVoice};
@@ -14,6 +14,7 @@ use super::{SceneryAudioStats, SceneryVoice};
 /// Plays the one-shots whose `[trigger]` the objects' scripts raised this frame.
 pub fn fire_scenery_triggers(
     clock: Res<SceneryClock>,
+    cabin: Cabin,
     camera: Option<Res<opts_bevy::CameraState>>,
     mut objects: Query<(&mut SceneryScripts, &Children)>,
     voices: Query<(&SceneryVoice, &GlobalTransform)>,
@@ -55,13 +56,19 @@ pub fn fire_scenery_triggers(
                 let Some(path) = voice.file.as_deref() else {
                     continue;
                 };
+                // The interior sounds (2 and 6) are not outside sounds.
+                let filter = match voice.def.viewpoint {
+                    Some(2 | 6) => 1.0,
+                    _ => cabin.outside_level(),
+                };
                 match loader.state(path) {
                     ClipState::Ready(clip) => {
                         stats.one_shots += 1;
                         commands.spawn((
                             SoundEmitter::new(clip, SoundBus::Ambient)
                                 .spatial(voice.distance())
-                                .with_speed(voice.def.pitch),
+                                .with_speed(voice.def.pitch)
+                                .with_gain(filter),
                             Transform::from_translation(tf.translation()),
                             Name::new("scenery one-shot"),
                         ));

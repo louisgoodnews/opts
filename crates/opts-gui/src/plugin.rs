@@ -83,6 +83,11 @@ impl Plugin for OptsGuiPlugin {
                 sync_typestyle_tokens,
             ),
         );
+        // The disabled look of a text button's label (OPTS-056) overrides the role colour
+        app.add_systems(
+            Update,
+            crate::components::button::sync_text_button_labels.after(sync_foreground_roles),
+        );
 
         register_form_systems(app);
         register_widget_systems(app);
