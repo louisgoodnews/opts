@@ -108,7 +108,7 @@
 
 _None._
 
-## In Progress (88)
+## In Progress (87)
 
 - [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -179,7 +179,6 @@ _None._
 - [OPTS-115](issues/tasks/OPTS-115-reader-olf.md) Reader for `.olf` files · task · low
 - [OPTS-116](issues/tasks/OPTS-116-reader-html.md) Reader for `.html` files · task · low
 - [OPTS-117](issues/tasks/OPTS-117-reader-kyb.md) Reader for `.kyb` files · task · low
-- [OPTS-119](issues/tasks/OPTS-119-reader-xsli.md) Reader for `.xsli` files · task · low
 - [OPTS-120](issues/tasks/OPTS-120-reader-itx.md) Reader for `.itx` files · task · low
 - [OPTS-121](issues/tasks/OPTS-121-reader-ipr.md) Reader for `.ipr` files · task · low
 - [OPTS-122](issues/tasks/OPTS-122-reader-kennz.md) Reader for `.kennz` files · task · low
@@ -199,7 +198,7 @@ _None._
 - [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · low · M-0201
 - [OPTS-209](issues/stories/OPTS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · low · M-0201
 
-## Blocked (37)
+## Blocked (38)
 
 - [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task · high
 - [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic · high
@@ -235,6 +234,7 @@ _None._
 - [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) Epic: opts-debugger, a development toolkit crate · epic · low · M-0182
 - [OPTS-105](issues/tasks/OPTS-105-map-tile-existence-recount.md) Re-count the map tiles that exist and fix the spec figure · task · low
 - [OPTS-118](issues/tasks/OPTS-118-reader-off.md) Reader for `.off` files · task · low
+- [OPTS-119](issues/tasks/OPTS-119-reader-xsli.md) Reader for `.xsli` files · task · low
 - [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by OPTS-208
 - [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by OPTS-270, OPTS-271
 - [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326
