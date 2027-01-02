@@ -2,15 +2,15 @@
 id: OPTS-313
 type: task
 title: "Blocking paths for specific vehicle types"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: null
 milestone: M-0049
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [a0e21df3]
 labels: []
 created: 2026-12-31
 updated: 2027-01-02
@@ -25,9 +25,9 @@ Open: whether a rule stops the player (not found in OMSI's behaviour), a `taxi` 
 
 ## Done when
 
-- [ ] It is decided, and tested, whether a rule stops the player.
-- [ ] The `taxi` type is added, or the card's question is answered and recorded.
-- [ ] The meaning of the values and flags per type is recorded on the tiles page.
+- [x] It is decided (AI only, decision 0099) and tested (`a0e21df3`, `only_the_ai_traffic_applies_the_vehicle_type_rules`).
+- [x] Answered and recorded on the tiles page: no `taxi` rule in the sampled tiles, so no type is added (`a0e21df3`).
+- [x] Recorded in the `[rule]` row of `docs/src/formats/map/tiles.md`: the values per type, with open readings marked; the type mapping stays an inference (decision 0099, Q3).
 
 ## Decision brief (2026-12-31)
 
@@ -57,3 +57,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: The rule applies to AI only; a test pins it; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Add `taxi` only when a tile uses it; record that none was found in the sample; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: The mapping stays marked as an inference; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Closed (2027-01-02)
+
+2027-01-02 swarm b11: done. `opts-traffic-lanes` tests passed.

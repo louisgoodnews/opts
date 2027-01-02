@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 89 | 0 | 97 | 36 | 111 |
+| 86 | 0 | 97 | 36 | 114 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (89)
+## In Progress (86)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -78,7 +78,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [OPTS-235](issues/tasks/OPTS-235-gate-commit-tier.md) Gate: commit tier without tests, run before each commit · task
 - 🟠 [OPTS-293](issues/tasks/OPTS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) Coverage-preserving alpha mips and alpha-to-coverage · task · M-0059
 - 🟠 [OPTS-299](issues/bugs/OPTS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · M-0054
-- 🟠 [OPTS-313](issues/tasks/OPTS-313-blocking-paths-for-specific-vehicle-types.md) Blocking paths for specific vehicle types · task · M-0049
 - 🟠 [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
 - 🟡 [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story
 - 🟡 [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · M-0176
@@ -104,8 +103,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) Audio spec: [volcurve] script variables and OMSI's [3d] fall-off · task · M-0027
 - 🟡 [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) Local CI: green run of the local-ci job on Windows and macOS · task
 - 🟡 [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) Settings registry: controls.rebind and gameplay.time_scale rows · task · M-0063
-- 🟡 [OPTS-296](issues/tasks/OPTS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) Implement one-shot trigger system and cockpit acoustics · task · M-0027
-- 🟡 [OPTS-297](issues/tasks/OPTS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) Read Weather fog and clouds.cfg; remove hard-coded fallback lighting · task · M-0025
 - 🟡 [OPTS-298](issues/tasks/OPTS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) Script-effect checks S0 to S5; audio recorded only · task · M-0054
 - 🟢 [OPTS-027](issues/tasks/OPTS-027-m0124-evidence.md) M-0124 marked complete with an open item · task · M-0124
 - 🟢 [OPTS-042](issues/gaps/OPTS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · M-0123
@@ -290,7 +287,7 @@ _None._
 - 🟢 [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by OPTS-270, OPTS-271
 - 🟢 [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by OPTS-326
 
-## Closed (111)
+## Closed (114)
 
 - 🔴 [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
@@ -332,6 +329,7 @@ _None._
 - 🟠 [OPTS-244](issues/bugs/OPTS-244-runner-skipped-count.md) Gate summary says 0 skipped while tests were skipped · bug · M-0052 · completed
 - 🟠 [OPTS-245](issues/tasks/OPTS-245-git-hook-not-installed.md) The git pre-commit hook is not installed in this clone · task · completed
 - 🟠 [OPTS-246](issues/tasks/OPTS-246-owner-decisions-batch.md) Owner decisions open after the 2026-12-27 research · task · completed
+- 🟠 [OPTS-313](issues/tasks/OPTS-313-blocking-paths-for-specific-vehicle-types.md) Blocking paths for specific vehicle types · task · M-0049 · completed
 - 🟠 [OPTS-332](issues/tasks/OPTS-332-board-generated-from-ticket-files.md) Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status · task · completed · planning · tooling
 - 🟠 [OPTS-337](issues/tasks/OPTS-337-unit-tests-into-module-tests-folder.md) Move inline unit-test modules to <module>/tests/*.rs (decision 0094) · task · completed · structure · template · tests
 - 🟡 [OPTS-254](issues/bugs/OPTS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · M-0052 · completed
@@ -366,6 +364,8 @@ _None._
 - 🟡 [OPTS-247](issues/tasks/OPTS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · M-0052 · completed
 - 🟡 [OPTS-248](issues/bugs/OPTS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · M-0052 · completed
 - 🟡 [OPTS-250](issues/tasks/OPTS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · M-0182 · completed
+- 🟡 [OPTS-296](issues/tasks/OPTS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) Implement one-shot trigger system and cockpit acoustics · task · M-0027 · completed
+- 🟡 [OPTS-297](issues/tasks/OPTS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) Read Weather fog and clouds.cfg; remove hard-coded fallback lighting · task · M-0025 · completed
 - 🟡 [OPTS-331](issues/tasks/OPTS-331-owner-decisions-from-cross-runtime-proposals.md) Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) · task · completed · decision · research
 - 🟡 [OPTS-333](issues/tasks/OPTS-333-align-with-agentic-starter-template.md) Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps · task · M-0182 · completed · planning · research
 - 🟢 [OPTS-004](issues/bugs/OPTS-004-control-token-argv.md) Control token on command line and in shell history · bug · M-0043 · completed
