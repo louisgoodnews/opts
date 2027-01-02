@@ -5,6 +5,8 @@ use std::num::NonZeroUsize;
 use super::*;
 use crate::agent::AgentId;
 
+#[path = "epochs.rs"]
+mod epochs;
 #[path = "identity.rs"]
 mod identity;
 

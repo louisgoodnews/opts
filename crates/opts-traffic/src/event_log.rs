@@ -4,8 +4,9 @@
 //! complete; any number of readers look at the records through their own [`EventReader`] and none
 //! can take a record away from another. The log is a ring: it holds the newest
 //! [`EventLogConfig::capacity`] records and is **not** a persistent history. A reader that falls
-//! behind the ring gets a [`Gap`] instead of a silent loss, and [`EventLogStats`] counts the
-//! records that were overwritten.
+//! behind the ring gets a [`Gap`] instead of a silent loss, and one whose world was reset gets
+//! [`ReadError::EpochChanged`] before the first record of the new epoch. [`EventLogStats`] counts
+//! the records that were overwritten.
 //!
 //! The first slice publishes one fact, [`EventType::TrafficArrivedAtStop`]. Every other
 //! [`crate::TrafficEvent`] is reported by [`crate::TrafficWorld::drain_events`] only.
@@ -58,7 +59,8 @@ impl EventLogStats {
 /// The ring of records, with the identity and the substep count the next record gets.
 ///
 /// Positions in the log count every record ever appended. They go on across epochs, so a reader
-/// keeps its place when the world is reset.
+/// keeps its place when the world is reset; it is told of the new epoch by
+/// [`ReadError::EpochChanged`].
 #[derive(Debug)]
 pub struct EventLog {
     config: EventLogConfig,

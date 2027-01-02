@@ -53,6 +53,11 @@ fn a_reset_or_a_new_graph_or_a_clone_never_repeats_an_identity() {
     add_bus(&mut w, &[(7, 60.0, 20.0)]);
     steps(&mut w, 250);
     let mut all = records(&w, &mut reader);
+    for (from, to) in [(0, 1), (1, 2)] {
+        let told = w.event_log().read(&mut reader).err();
+        assert_eq!(told, Some(ReadError::EpochChanged { from, to }));
+        all.extend(records(&w, &mut reader));
+    }
     assert_eq!(all.iter().map(|r| r.epoch).collect::<Vec<_>>(), [0, 1, 2]);
     assert_eq!((all[0].seq, all[0].source), (all[1].seq, all[1].source));
     assert!(all.iter().all(|r| r.world_id == 2));

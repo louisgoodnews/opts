@@ -73,7 +73,7 @@ impl TrafficWorld {
 
     /// Starts over for session `session_id`, like a new world with `graph` and `seed`. The world
     /// keeps its `world_id` and its event log, which starts a new epoch: readers keep their place
-    /// and no identity repeats.
+    /// and are told ([`crate::ReadError::EpochChanged`]), and no identity repeats.
     pub fn reset(&mut self, graph: LaneGraph, seed: u64, session_id: u64) {
         let mut log = std::mem::take(&mut self.log);
         log.start_session(session_id);

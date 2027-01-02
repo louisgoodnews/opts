@@ -2,7 +2,7 @@
 
 use opts_bevy::bevy::ecs::system::RunSystemOnce;
 use opts_traffic::{
-    EventLogConfig, EventPayload, EventReader, EventRecord, IdmParams, LaneId, StopPoint,
+    EventLogConfig, EventPayload, EventReader, EventRecord, IdmParams, LaneId, ReadError, StopPoint,
 };
 
 use super::super::response::INCIDENT_STATION;
@@ -107,9 +107,14 @@ fn a_new_session_keeps_the_world_and_the_readers_place() {
     let mut state = state(traffic(7).0);
     let mut reader = state.event_log().reader();
     let mut ids = Vec::new();
-    for _ in 0..2 {
+    for session in 0..2 {
         for _ in 0..250 {
             state.world.step(0.1);
+        }
+        if session == 1 {
+            // The reset and the new graph each started an epoch.
+            let told = state.event_log().read(&mut reader).err();
+            assert_eq!(told, Some(ReadError::EpochChanged { from: 0, to: 2 }));
         }
         let seen = state.event_log().read(&mut reader).unwrap();
         ids.extend(seen.map(EventRecord::identity));

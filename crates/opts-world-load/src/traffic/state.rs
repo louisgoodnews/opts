@@ -56,7 +56,7 @@ fn next_world_id() -> u64 {
 impl TrafficState {
     /// Forgets the lanes and vehicles for a new session. The traffic world stays the same
     /// publisher: its event log goes on with the next session id and a new epoch, so a reader
-    /// keeps its place and no identity repeats.
+    /// keeps its place, is told of the epoch, and no identity repeats.
     pub(super) fn start_session(&mut self) {
         let session_id = self.world.event_log().session_id() + 1;
         let mut world = std::mem::take(self).world;

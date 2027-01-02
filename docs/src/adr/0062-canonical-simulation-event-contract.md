@@ -49,7 +49,35 @@ Evidence: `crates/opts-traffic/src/agent/{events,stops,step}.rs`, `crates/opts-t
 
 ## 📝 Addendum 2027-01-02: session start resets the world
 
-Confirmed by the owner. `configure_traffic` resets the same traffic world instead of replacing it. The world id is kept, the session id increases by one, a new epoch starts, and readers keep their position. Session ids are unique within one process. World ids of 2^63 and above are reserved for clones and for worlds made with `TrafficWorld::new`. A clone gets an empty log at epoch 0, and a reader used on another world's log is refused (`ReadError::OtherWorld`).
+Confirmed by the owner. `configure_traffic` resets the same traffic world instead of replacing it. The world id is kept, the session id increases by one, a new epoch starts, and readers keep their position and are told of the new epoch ([lifecycle](#-lifecycle-binding-owner-conditions-of-2027-01-02)). Session ids are unique within one process. World ids of 2^63 and above are reserved for clones and for worlds made with `TrafficWorld::new`. A clone gets an empty log at epoch 0, and a reader used on another world's log is refused (`ReadError::OtherWorld`).
+
+## 🔄 Lifecycle (binding, owner conditions of 2027-01-02)
+
+| Item | Starts | Changes | Stays the same |
+| :--- | :--- | :--- | :--- |
+| **World id** | Assigned when a `TrafficWorld` is constructed: by the host (`EventLogConfig::new`, below 2^63) or by the crate (`TrafficWorld::new`, 2^63 and above) | Never for a living world. A clone is another world and gets a new id from the reserved range | Across `configure_traffic`, `reset` and `replace_graph` |
+| **Session id** | 0 before the first session | Plus one at each entry into `AppState::InGame`, through `configure_traffic`. The host has one traffic state, so the id is unique within the process | While a drive is paused and when `replace_graph` swaps the graph |
+| **Epoch** | 0 | Plus one at each reset of the authoritative state (`configure_traffic`, `TrafficWorld::reset`) and at each `replace_graph` | Otherwise |
+| **`seq`, `sim_time`** | `seq` 1 in the first completed substep of an epoch; `sim_time` is the sum of `dt` since the epoch started | With each completed substep | Not comparable between epochs |
+| **Records** | At publication | Never; a new epoch does not delete them | Readable across epochs until the ring overwrites them |
+| **Readers** | At the tail, in the log's current epoch: a reset before the reader existed is not reported to it | A read moves the position; `EpochChanged` moves the epoch | The position counts every record of the log and goes on across epochs |
+
+`EventLog::read` answers in this order:
+
+1. `OtherWorld` when the reader belongs to another world's log. The reader does not move.
+2. `Gap` when the ring overwrote unread records. The reader moves to the oldest record that is left and keeps its epoch.
+3. The unread records of the reader's epoch, oldest first. One read never returns records of two epochs.
+4. `EpochChanged { from, to }` when no record of the reader's epoch is left and the log has a later epoch. The reader moves to epoch `to`; its position does not change, so no record is skipped.
+
+`to` is the epoch of the next unread record, or the log's current epoch when there is none. Several resets without a record in between are therefore one `EpochChanged`. An epoch in between that has unread records is reported and read on its own.
+
+On `EpochChanged` a reader must:
+
+- drop no record: everything of the old epoch has been returned (or reported as a `Gap`), and the next read goes on with epoch `to`;
+- treat `seq` and `sim_time` as relative to the new epoch, and not compare them with values of the old one;
+- forget what it derived from the old epoch's live state. After a reset, agent ids start again, so an `AgentId` is only valid together with the epoch.
+
+A reader that needs every pending record reads until it gets an empty result: a successful read that is not empty can be followed by `EpochChanged`.
 
 ## 🧭 Alternatives considered
 
@@ -63,6 +91,7 @@ Confirmed by the owner. `configure_traffic` resets the same traffic world instea
 - Anima event waits are not part of this record. They wait for [OPTS-367](../../planning/issues/tasks/OPTS-367-anima-event-await.md), after [OPTS-255](../../planning/issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) and [OPTS-258](../../planning/issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md), and must respect [Anima part 4](../anima/04-time-and-rules.md) (no await keyword, atomic turns, next-tick event delivery) and [ADR-0061](0061-anima-language.md).
 - Rollback: the log is additive in `opts-traffic`. If `drain_events` keeps its signature and the existing consumers stay on it, the slice reverts cleanly.
 - Known existing defect, not fixed here: the retirement check `stops.len() == 1` reads live state after the batch and can misjudge an arrival and departure in one batch (`motion.rs`). Scheduled road dwell is at least 15 s, so it does not trigger today. It is tracked separately.
+- Command rejection is a later requirement and not part of OPTS-366. Commands are outside the first slice (point 7); the ticket that adds them must specify that a rejected command publishes no success fact, and test it.
 - A later scheduler migration must define a monotonic phase and tick per domain before any global order is claimed.
 
 ## ✅ Tests required before OPTS-366 is done

@@ -9,29 +9,17 @@ fn a_new_epoch_counts_from_zero_and_keeps_the_readers_place() {
     arrive(&mut l, 1);
     l.start_session(4);
     arrive(&mut l, 1);
-    let records: Vec<_> = l.read(&mut reader).unwrap().collect();
-    let [old, new] = records[..] else {
-        panic!("both epochs are readable: {records:?}");
+    let old: Vec<_> = l.read(&mut reader).unwrap().collect();
+    let told = l.read(&mut reader).err();
+    assert_eq!(told, Some(ReadError::EpochChanged { from: 0, to: 1 }));
+    let new: Vec<_> = l.read(&mut reader).unwrap().collect();
+    let ([old], [new]) = (&old[..], &new[..]) else {
+        panic!("both epochs are readable: {old:?} {new:?}");
     };
     assert_eq!((old.session_id, old.epoch, old.seq), (3, 0, 1));
     assert_eq!((new.session_id, new.epoch, new.seq), (4, 1, 1));
     assert_eq!(old.sim_time, new.sim_time);
     assert_ne!(old.identity(), new.identity());
-}
-
-#[test]
-fn a_reader_is_told_that_the_world_was_reset_before_it_gets_the_new_records() {
-    let mut l = log(4);
-    let mut reader = l.reader();
-    arrive(&mut l, 1);
-    assert_eq!(stations(&l, &mut reader), Ok(vec![1]));
-    l.start_session(4);
-    arrive(&mut l, 2);
-    let told = format!("{:?}", stations(&l, &mut reader));
-    assert_eq!(told, "Err(EpochChanged { from: 0, to: 1 })");
-    let records: Vec<_> = l.read(&mut reader).unwrap().collect();
-    assert_eq!(records.len(), 1);
-    assert_eq!((records[0].epoch, records[0].seq), (1, 1));
 }
 
 #[test]
