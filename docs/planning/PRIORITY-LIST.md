@@ -19,130 +19,130 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 11 | [OPTS-291](issues/epics/OPTS-291-content-fidelity-pass-pedestrians-parked-and-driving-cars-hamburg-wupp.md) | Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings | epic | critical | - | in-progress | M-0090 | - |
 | 12 | [OPTS-012](issues/bugs/OPTS-012-tunnel-zones-empty-splines.md) | Tunnel and spatial-zone detection never runs in play | bug | high | major | in-progress | M-0115 | - |
 | 13 | [OPTS-036](issues/bugs/OPTS-036-free-drive-boarding.md) | Free drive boards no passenger | bug | high | major | in-progress | M-0152 | - |
-| 14 | [OPTS-047](issues/gaps/OPTS-047-career-and-progression.md) | Career and progression are promised but not planned | gap | high | major | backlog | M-0167 | - |
-| 15 | [OPTS-060](issues/bugs/OPTS-060-falkensee-barriers-orientation.md) | Barriers at Falkensee Bahnhof are turned wrongly | bug | high | major | in-progress | - | - |
-| 16 | [OPTS-061](issues/tasks/OPTS-061-split-opts-bevy.md) | Split opts-bevy to make room under its line budget | task | high | major | in-progress | - | - |
-| 17 | [OPTS-062](issues/tasks/OPTS-062-split-opts-game.md) | Split opts-game to make room under its line budget | task | high | major | in-progress | - | - |
-| 18 | [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) | The crate-graph rule that only three crates may depend on Bevy | task | high | major | in-progress | - | - |
-| 19 | [OPTS-064](issues/epics/OPTS-064-epic-split-opts-game.md) | Epic: split opts-game into smaller crates | epic | high | major | in-progress | - | - |
-| 20 | [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) | Epic: split opts-bevy into smaller crates | epic | high | major | in-progress | - | - |
-| 21 | [OPTS-066](issues/epics/OPTS-066-epic-split-opts-sim.md) | Epic: split opts-sim into smaller crates | epic | high | major | in-progress | - | - |
-| 22 | [OPTS-067](issues/epics/OPTS-067-epic-split-omsi-world.md) | Epic: split opts-game's omsi_world into smaller crates | epic | high | major | in-progress | - | - |
-| 23 | [OPTS-068](issues/epics/OPTS-068-epic-split-shell-and-pause.md) | Epic: split opts-game's shell and pause functions into smaller crates | epic | high | major | in-progress | - | - |
-| 24 | [OPTS-071](issues/bugs/OPTS-071-terrain-height-service-and-water.md) | One height service, normal stitching, water waves and the Rheinhausen floating object | bug | high | major | in-progress | M-0025 | - |
-| 25 | [OPTS-074](issues/bugs/OPTS-074-vehicle-controls-and-dashboard-open-items.md) | Vehicle controls, start procedures and dashboard displays: open items | bug | high | major | in-progress | M-0141 | - |
-| 26 | [OPTS-075](issues/bugs/OPTS-075-trailer-front-seam-and-couple-front.md) | Trailer-front seam (pitch and roll) and the trailers the data does not yet support | bug | high | major | in-progress | M-0053 | - |
-| 27 | [OPTS-083](issues/tasks/OPTS-083-audit-against-coding-rules.md) | Audit the codebase against the coding rules | task | high | major | in-progress | - | - |
-| 28 | [OPTS-084](issues/epics/OPTS-084-epic-split-opts-game-state.md) | Epic: split opts-game-state into smaller crates | epic | high | major | in-progress | - | - |
-| 29 | [OPTS-085](issues/epics/OPTS-085-epic-split-opts-traffic.md) | Epic: split opts-traffic into smaller crates | epic | high | major | in-progress | - | - |
-| 30 | [OPTS-094](issues/tasks/OPTS-094-move-in-source-tests-to-tests-dirs.md) | Move the tests out of src/ into their own tests/ directories | task | high | major | in-progress | - | - |
-| 31 | [OPTS-095](issues/tasks/OPTS-095-opts-bevy-dependency-cycle.md) | The opts-bevy dependency cycle blocks Bevy routing for crate splits | task | high | major | in-progress | - | - |
-| 32 | [OPTS-098](issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md) | Reconcile the evidence legend and the "no mutation tests" statements | task | high | major | in-progress | - | - |
-| 33 | [OPTS-099](issues/tasks/OPTS-099-model-cfg-mesh-base-rule.md) | Settle the base folder of `[mesh]` in model.cfg | task | high | major | in-progress | - | - |
-| 34 | [OPTS-100](issues/tasks/OPTS-100-texture-fallback-chain.md) | Settle the texture fallback chain against the spec and the code | task | high | major | in-progress | - | - |
-| 35 | [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) | Trace the readers of .prt, .hole, .dsc and .mp3 | task | high | major | in-progress | - | - |
-| 36 | [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) | Epic: decouple the five crates from Bevy through the opts-bevy facade | epic | high | major | in-progress | - | - |
-| 37 | [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) | Epic: direct Bevy dependencies outside the exempt crates (rule 4) | epic | high | major | in-progress | - | - |
-| 38 | [OPTS-136](issues/bugs/OPTS-136-glass-brightens-with-ao.md) | Window glass brightens and speckles with screen-space ambient occlusion on | bug | high | major | in-progress | M-0175 | - |
-| 39 | [OPTS-141](issues/tasks/OPTS-141-glass-visual-traffic.md) | Visual check: AI traffic vehicles with and without AO | task | high | - | in-progress | M-0176 | - |
-| 40 | [OPTS-159](issues/tasks/OPTS-159-perf-static-merging.md) | Static merging (instancing layer c) is researched but not productised | task | high | - | backlog | M-0189 | - |
-| 41 | [OPTS-161](issues/tasks/OPTS-161-perf-ground-compose-frame-thread.md) | Ground composition allocates and runs per pixel on the frame path | task | high | - | backlog | M-0190 | - |
-| 42 | [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) | Allocation per traffic step and per bake: measure before choosing an allocator | task | high | - | in-progress | M-0191 | - |
-| 43 | [OPTS-164](issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) | Derived products are cached ad hoc; extend the DXT chain cache to all derived products | task | high | - | in-progress | M-0193 | - |
-| 44 | [OPTS-168](issues/tasks/OPTS-168-perf-n4-derived-store.md) | N4: content-addressed store for every derived product | task | high | - | backlog | M-0193 | - |
-| 45 | [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) | N5: index sidecar gives zero-parse record views for OMSI text files | task | high | - | blocked | M-0188 | - |
-| 46 | [OPTS-170](issues/tasks/OPTS-170-perf-n6-spawn-batches.md) | N6: pre-serialised spawn batches applied on the frame thread in chunks | task | high | - | backlog | M-0189 | - |
-| 47 | [OPTS-171](issues/tasks/OPTS-171-perf-n7-mirror-reprojection.md) | N7: mirror image reprojection (render at low rate, reproject in between) | task | high | - | backlog | M-0187 | - |
-| 48 | [OPTS-174](issues/tasks/OPTS-174-perf-c1-opts-spatial-lanes.md) | C1: new crate `opts-spatial-lanes` (L2) for lane grids, arc-length tables and CSR collision | task | high | - | backlog | M-0196 | - |
-| 49 | [OPTS-176](issues/tasks/OPTS-176-perf-c3-opts-derived.md) | C3: new crate `opts-derived` (L1) for the content-addressed store | task | high | - | backlog | M-0198 | - |
-| 50 | [OPTS-178](issues/tasks/OPTS-178-perf-c5-opts-simd-math.md) | C5: new crate `opts-simd-math` (L1) for batched IDM and ground probes | task | high | - | backlog | M-0200 | - |
-| 51 | [OPTS-184](issues/tasks/OPTS-184-perf-q5-traffic-index-crate.md) | Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module | task | high | - | backlog | M-0196 | - |
-| 52 | [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) | Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? | task | high | - | in-progress | M-0187 | - |
-| 53 | [OPTS-191](issues/tasks/OPTS-191-perf-replay-format.md) | Replay format for saved sessions and traffic runs | task | high | - | in-progress | M-0184 | - |
-| 54 | [OPTS-232](issues/tasks/OPTS-232-gate-change-based-selection.md) | Gate: run only what the change touches, with targeted tests | task | high | - | in-progress | - | - |
-| 55 | [OPTS-235](issues/tasks/OPTS-235-gate-commit-tier.md) | Gate: commit tier without tests, run before each commit | task | high | - | in-progress | - | - |
-| 56 | [OPTS-242](issues/tasks/OPTS-242-perf-spawn-batch-measurement.md) | measure the apply cost of tile spawns before any spawn batch | task | high | - | backlog | M-0189 | - |
-| 57 | [OPTS-276](issues/bugs/OPTS-276-ahlheim-v5-eichenhoehe-bf-curbs-below-the-ground-one-slab-over-the-roa.md) | Ahlheim V5 Eichenhöhe Bf: curbs below the ground; one slab over the road | bug | high | - | backlog | M-0090 | - |
-| 58 | [OPTS-279](issues/bugs/OPTS-279-bus-stop-sign-fonts-are-too-small-any-stop-of-ahlheim-v5.md) | Bus-stop sign fonts are too small (any stop of Ahlheim V5) | bug | high | - | backlog | M-0100 | - |
-| 59 | [OPTS-280](issues/bugs/OPTS-280-ahlheim-v5-eichenhoehe-bf-platforms-below-the-asphalt-plane.md) | Ahlheim V5 Eichenhöhe Bf: platforms below the asphalt plane | bug | high | - | backlog | M-0090 | - |
-| 60 | [OPTS-281](issues/tasks/OPTS-281-migrate-the-engine-crates-to-opts-model-module-by-module.md) | Migrate the engine crates to opts-model, module by module | task | high | - | backlog | - | - |
-| 61 | [OPTS-288](issues/tasks/OPTS-288-moderated-usability-test-5-participants-6-tasks.md) | Moderated usability test: 5 participants, 6 tasks | task | high | - | backlog | M-0065 | - |
-| 62 | [OPTS-292](issues/tasks/OPTS-292-reference-view-sweep-for-the-scripted-a-b-run-6-to-8-views-three-maps.md) | Reference-view sweep for the scripted A/B run (6 to 8 views, three maps) | task | high | - | backlog | M-0057 | - |
-| 63 | [OPTS-293](issues/tasks/OPTS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) | Coverage-preserving alpha mips and alpha-to-coverage | task | high | - | in-progress | M-0059 | - |
-| 64 | [OPTS-294](issues/tasks/OPTS-294-physical-light-calibration-with-cited-reference-values.md) | Physical light calibration with cited reference values | task | high | - | backlog | M-0060 | - |
-| 65 | [OPTS-299](issues/bugs/OPTS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) | [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) | bug | high | - | in-progress | M-0054 | - |
-| 66 | [OPTS-300](issues/bugs/OPTS-300-f-text-not-shown-408-text-textures-fed-by-named-string-variables.md) | F-TEXT-NOT-SHOWN (408): text textures fed by named string variables | bug | high | - | backlog | M-0054 | - |
-| 67 | [OPTS-301](issues/bugs/OPTS-301-f-geom-outside-and-f-xform-scale-104-harness-false-verdicts.md) | F-GEOM-OUTSIDE and F-XFORM-SCALE (104): harness false verdicts | bug | high | - | backlog | M-0054 | - |
-| 68 | [OPTS-302](issues/tasks/OPTS-302-f-mesh-protected-1-644-keyed-meshes-without-twin-that-the-decoder-reje.md) | F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects | task | high | - | backlog | M-0054 | - |
-| 69 | [OPTS-303](issues/tasks/OPTS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) | F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name | task | high | - | backlog | M-0054 | - |
-| 70 | [OPTS-313](issues/tasks/OPTS-313-blocking-paths-for-specific-vehicle-types.md) | Blocking paths for specific vehicle types | task | high | - | in-progress | M-0049 | - |
-| 71 | [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | blocked | - | OPTS-318 |
-| 72 | [OPTS-322](issues/epics/OPTS-322-anima-cost-measurement.md) | Epic: Anima budget and cost measurement | epic | high | - | backlog | - | - |
-| 73 | [OPTS-326](issues/epics/OPTS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
-| 74 | [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | in-progress | - | - |
-| 75 | [OPTS-338](issues/tasks/OPTS-338-opts-book-out-of-docs-src.md) | Take the template's book in docs/src; move the OPTS book to its own folder | task | high | - | backlog | - | - |
-| 76 | [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
-| 77 | [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
-| 78 | [OPTS-143](issues/tasks/OPTS-143-glass-visual-scenery.md) | Visual check: scenery facade with glass windows at street level, with and without AO | task | medium | - | backlog | M-0176 | - |
-| 79 | [OPTS-145](issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md) | Epic: editor builder tool for procedural generation, and an asset library | epic | medium | - | backlog | M-0181 | - |
-| 80 | [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) | The in-game Settings pane does not scroll | bug | medium | - | in-progress | - | - |
-| 81 | [OPTS-148](issues/bugs/OPTS-148-snow-cover-flickers-with-camera-distance.md) | Snow on splines, roads and trees appears and disappears with the camera distance | bug | medium | - | in-progress | - | - |
-| 82 | [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) | The MAN SD200 creeps from rest in neutral and in drive with the pedal released | bug | medium | - | in-progress | - | - |
-| 83 | [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) | Rail vehicles drive on the normal railroads, not on their own track | bug | medium | - | in-progress | - | - |
-| 84 | [OPTS-163](issues/tasks/OPTS-163-perf-zero-copy-omsi-read.md) | OMSI tiles and meshes are read whole and bone payloads are copied | task | medium | - | backlog | M-0192 | - |
-| 85 | [OPTS-167](issues/tasks/OPTS-167-perf-n3-script-tape.md) | N3: compile vehicle scripts to a flat tape per vehicle class (research) | task | medium | - | backlog | M-0194 | - |
-| 86 | [OPTS-172](issues/tasks/OPTS-172-perf-n8-arc-length-tables.md) | N8: arc-length lookup tables for lane geometry (research) | task | medium | - | backlog | M-0195 | - |
-| 87 | [OPTS-173](issues/tasks/OPTS-173-perf-n9-class-collision-grids.md) | N9: static CSR collision grid and per-class traffic grids | task | medium | - | backlog | M-0196 | - |
-| 88 | [OPTS-175](issues/tasks/OPTS-175-perf-c2-opts-omsi-view.md) | C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar | task | medium | - | backlog | M-0197 | - |
-| 89 | [OPTS-179](issues/tasks/OPTS-179-perf-c6-opts-gpu-cull-deferred.md) | C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred | task | medium | - | backlog | - | - |
-| 90 | [OPTS-197](issues/tasks/OPTS-197-m0066-lead-signoff-and-size-limit-test.md) | Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) | task | medium | - | in-progress | - | - |
-| 91 | [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) | Epic: Blender agent toolkit for OPTS content | epic | medium | - | in-progress | M-0201 | - |
-| 92 | [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) | Epic: OPTS scripting language and built-in editor | epic | medium | - | in-progress | M-0202 | - |
-| 93 | [OPTS-223](issues/tasks/OPTS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) | Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted | task | medium | - | backlog | M-0202 | - |
-| 94 | [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) | Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary | task | medium | - | blocked | M-0202 | OPTS-223 |
-| 95 | [OPTS-226](issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) | Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 | task | medium | - | in-progress | M-0202 | - |
-| 96 | [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | blocked | M-0202 | OPTS-223, OPTS-226 |
-| 97 | [OPTS-238](issues/tasks/OPTS-238-perf-lane-sample-cache-and-obstacle-pass.md) | cache lane sample lists and measure the obstacle pass | task | medium | - | backlog | M-0195 | - |
-| 98 | [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | - |
-| 99 | [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
-| 100 | [OPTS-252](issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
-| 101 | [OPTS-253](issues/tasks/OPTS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | in-progress | M-0208 | - |
-| 102 | [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
-| 103 | [OPTS-256](issues/tasks/OPTS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
-| 104 | [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
-| 105 | [OPTS-258](issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
-| 106 | [OPTS-260](issues/tasks/OPTS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
-| 107 | [OPTS-261](issues/tasks/OPTS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | OPTS-260 |
-| 108 | [OPTS-262](issues/tasks/OPTS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | blocked | M-0209 | OPTS-261 |
-| 109 | [OPTS-263](issues/tasks/OPTS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | blocked | M-0209 | OPTS-262 |
-| 110 | [OPTS-273](issues/bugs/OPTS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) | Doors 3 and 4 do not open with Shift+/ or Shift+* | bug | medium | - | in-progress | M-0141 | - |
-| 111 | [OPTS-274](issues/bugs/OPTS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) | Wipers cannot be switched on except with the W key | bug | medium | - | in-progress | M-0141 | - |
-| 112 | [OPTS-275](issues/bugs/OPTS-275-vehicle-list-long-names-are-cut-off.md) | Vehicle list: long names are cut off | bug | medium | - | in-progress | M-0145 | - |
-| 113 | [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) | Audio spec: [volcurve] script variables and OMSI's [3d] fall-off | task | medium | - | in-progress | M-0027 | - |
-| 114 | [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) | Local CI: green run of the local-ci job on Windows and macOS | task | medium | - | in-progress | - | - |
-| 115 | [OPTS-282](issues/bugs/OPTS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) | Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt | bug | medium | - | backlog | - | - |
-| 116 | [OPTS-283](issues/bugs/OPTS-283-bremen-borchsholt-street-texture.md) | Bremen Borchsholt: street texture | bug | medium | - | backlog | - | - |
-| 117 | [OPTS-284](issues/bugs/OPTS-284-berlin-westerwaldstrasse-floating-cars.md) | Berlin Westerwaldstraße: floating cars | bug | medium | - | backlog | - | - |
-| 118 | [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) | Settings registry: controls.rebind and gameplay.time_scale rows | task | medium | - | in-progress | M-0063 | - |
-| 119 | [OPTS-287](issues/tasks/OPTS-287-hud-review-sign-off-and-glance-time-measurement.md) | HUD review sign-off and glance-time measurement | task | medium | - | backlog | M-0064 | - |
-| 120 | [OPTS-289](issues/tasks/OPTS-289-accessibility-audit-leftovers-screen-reader-gamepad-and-wheel-checks.md) | Accessibility audit leftovers: screen reader, gamepad and wheel checks | task | medium | - | backlog | M-0071 | - |
-| 121 | [OPTS-295](issues/tasks/OPTS-295-q-art-01-sign-check-screenshot-in-a-right-hand-curve.md) | Q-ART-01 sign check: screenshot in a right-hand curve | task | medium | - | backlog | M-0053 | - |
-| 122 | [OPTS-296](issues/tasks/OPTS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) | Implement one-shot trigger system and cockpit acoustics | task | medium | - | in-progress | M-0027 | - |
-| 123 | [OPTS-297](issues/tasks/OPTS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) | Read Weather fog and clouds.cfg; remove hard-coded fallback lighting | task | medium | - | in-progress | M-0025 | - |
-| 124 | [OPTS-298](issues/tasks/OPTS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) | Script-effect checks S0 to S5; audio recorded only | task | medium | - | in-progress | M-0054 | - |
-| 125 | [OPTS-304](issues/bugs/OPTS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) | MAN NLC 21: engine sound is silent inside the trailer | bug | medium | - | backlog | - | - |
-| 126 | [OPTS-305](issues/bugs/OPTS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) | AI vehicle sounds are all the same and too loud, especially inside the bus | bug | medium | - | backlog | - | - |
-| 127 | [OPTS-311](issues/bugs/OPTS-311-vehicle-assets-are-not-released-on-despawn.md) | Vehicle assets are not released on despawn | bug | medium | - | backlog | M-0108 | - |
-| 128 | [OPTS-315](issues/epics/OPTS-315-offline-tile-visibility.md) | Epic: offline portal and cell visibility for map tiles | epic | medium | - | blocked | - | OPTS-318 |
-| 129 | [OPTS-316](issues/epics/OPTS-316-far-field-traffic-tiers.md) | Epic: far-field traffic tiers with exact lane-queue handoff | epic | medium | - | blocked | - | OPTS-318 |
-| 130 | [OPTS-317](issues/epics/OPTS-317-dds-mip-loading-by-screen-size.md) | Epic: DDS mip loading sized by projected texture size | epic | medium | - | blocked | - | OPTS-318 |
-| 131 | [OPTS-318](issues/epics/OPTS-318-replay-driven-frame-benchmark.md) | Epic: replay-driven frame benchmark from the scripted drive | epic | medium | - | backlog | - | - |
-| 132 | [OPTS-320](issues/epics/OPTS-320-anima-compile-speed.md) | Epic: Anima compile speed (parse, check, startup) | epic | medium | - | blocked | - | OPTS-260 |
-| 133 | [OPTS-321](issues/epics/OPTS-321-anima-runtime-speed-and-memory.md) | Epic: Anima run speed and memory per instance | epic | medium | - | blocked | - | OPTS-262, OPTS-323 |
-| 134 | [OPTS-323](issues/tasks/OPTS-323-anima-performance-spec-decisions.md) | Anima performance: owner decisions D1 to D5 | task | medium | - | backlog | - | - |
-| 135 | [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) | Epic: chain-cache key from a generator fingerprint instead of a constant (P1) | epic | medium | - | blocked | - | OPTS-326 |
-| 136 | [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) | Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) | epic | medium | - | blocked | - | - |
-| 137 | [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | blocked | - | OPTS-326 |
+| 14 | [OPTS-060](issues/bugs/OPTS-060-falkensee-barriers-orientation.md) | Barriers at Falkensee Bahnhof are turned wrongly | bug | high | major | in-progress | - | - |
+| 15 | [OPTS-061](issues/tasks/OPTS-061-split-opts-bevy.md) | Split opts-bevy to make room under its line budget | task | high | major | in-progress | - | - |
+| 16 | [OPTS-062](issues/tasks/OPTS-062-split-opts-game.md) | Split opts-game to make room under its line budget | task | high | major | in-progress | - | - |
+| 17 | [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) | The crate-graph rule that only three crates may depend on Bevy | task | high | major | in-progress | - | - |
+| 18 | [OPTS-064](issues/epics/OPTS-064-epic-split-opts-game.md) | Epic: split opts-game into smaller crates | epic | high | major | in-progress | - | - |
+| 19 | [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) | Epic: split opts-bevy into smaller crates | epic | high | major | in-progress | - | - |
+| 20 | [OPTS-066](issues/epics/OPTS-066-epic-split-opts-sim.md) | Epic: split opts-sim into smaller crates | epic | high | major | in-progress | - | - |
+| 21 | [OPTS-067](issues/epics/OPTS-067-epic-split-omsi-world.md) | Epic: split opts-game's omsi_world into smaller crates | epic | high | major | in-progress | - | - |
+| 22 | [OPTS-068](issues/epics/OPTS-068-epic-split-shell-and-pause.md) | Epic: split opts-game's shell and pause functions into smaller crates | epic | high | major | in-progress | - | - |
+| 23 | [OPTS-071](issues/bugs/OPTS-071-terrain-height-service-and-water.md) | One height service, normal stitching, water waves and the Rheinhausen floating object | bug | high | major | in-progress | M-0025 | - |
+| 24 | [OPTS-074](issues/bugs/OPTS-074-vehicle-controls-and-dashboard-open-items.md) | Vehicle controls, start procedures and dashboard displays: open items | bug | high | major | in-progress | M-0141 | - |
+| 25 | [OPTS-075](issues/bugs/OPTS-075-trailer-front-seam-and-couple-front.md) | Trailer-front seam (pitch and roll) and the trailers the data does not yet support | bug | high | major | in-progress | M-0053 | - |
+| 26 | [OPTS-083](issues/tasks/OPTS-083-audit-against-coding-rules.md) | Audit the codebase against the coding rules | task | high | major | in-progress | - | - |
+| 27 | [OPTS-084](issues/epics/OPTS-084-epic-split-opts-game-state.md) | Epic: split opts-game-state into smaller crates | epic | high | major | in-progress | - | - |
+| 28 | [OPTS-085](issues/epics/OPTS-085-epic-split-opts-traffic.md) | Epic: split opts-traffic into smaller crates | epic | high | major | in-progress | - | - |
+| 29 | [OPTS-094](issues/tasks/OPTS-094-move-in-source-tests-to-tests-dirs.md) | Move the tests out of src/ into their own tests/ directories | task | high | major | in-progress | - | - |
+| 30 | [OPTS-095](issues/tasks/OPTS-095-opts-bevy-dependency-cycle.md) | The opts-bevy dependency cycle blocks Bevy routing for crate splits | task | high | major | in-progress | - | - |
+| 31 | [OPTS-098](issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md) | Reconcile the evidence legend and the "no mutation tests" statements | task | high | major | in-progress | - | - |
+| 32 | [OPTS-099](issues/tasks/OPTS-099-model-cfg-mesh-base-rule.md) | Settle the base folder of `[mesh]` in model.cfg | task | high | major | in-progress | - | - |
+| 33 | [OPTS-100](issues/tasks/OPTS-100-texture-fallback-chain.md) | Settle the texture fallback chain against the spec and the code | task | high | major | in-progress | - | - |
+| 34 | [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) | Trace the readers of .prt, .hole, .dsc and .mp3 | task | high | major | in-progress | - | - |
+| 35 | [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) | Epic: decouple the five crates from Bevy through the opts-bevy facade | epic | high | major | in-progress | - | - |
+| 36 | [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) | Epic: direct Bevy dependencies outside the exempt crates (rule 4) | epic | high | major | in-progress | - | - |
+| 37 | [OPTS-136](issues/bugs/OPTS-136-glass-brightens-with-ao.md) | Window glass brightens and speckles with screen-space ambient occlusion on | bug | high | major | in-progress | M-0175 | - |
+| 38 | [OPTS-141](issues/tasks/OPTS-141-glass-visual-traffic.md) | Visual check: AI traffic vehicles with and without AO | task | high | - | in-progress | M-0176 | - |
+| 39 | [OPTS-159](issues/tasks/OPTS-159-perf-static-merging.md) | Static merging (instancing layer c) is researched but not productised | task | high | - | backlog | M-0189 | - |
+| 40 | [OPTS-161](issues/tasks/OPTS-161-perf-ground-compose-frame-thread.md) | Ground composition allocates and runs per pixel on the frame path | task | high | - | backlog | M-0190 | - |
+| 41 | [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) | Allocation per traffic step and per bake: measure before choosing an allocator | task | high | - | in-progress | M-0191 | - |
+| 42 | [OPTS-164](issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) | Derived products are cached ad hoc; extend the DXT chain cache to all derived products | task | high | - | in-progress | M-0193 | - |
+| 43 | [OPTS-168](issues/tasks/OPTS-168-perf-n4-derived-store.md) | N4: content-addressed store for every derived product | task | high | - | backlog | M-0193 | - |
+| 44 | [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) | N5: index sidecar gives zero-parse record views for OMSI text files | task | high | - | blocked | M-0188 | - |
+| 45 | [OPTS-170](issues/tasks/OPTS-170-perf-n6-spawn-batches.md) | N6: pre-serialised spawn batches applied on the frame thread in chunks | task | high | - | backlog | M-0189 | - |
+| 46 | [OPTS-171](issues/tasks/OPTS-171-perf-n7-mirror-reprojection.md) | N7: mirror image reprojection (render at low rate, reproject in between) | task | high | - | backlog | M-0187 | - |
+| 47 | [OPTS-174](issues/tasks/OPTS-174-perf-c1-opts-spatial-lanes.md) | C1: new crate `opts-spatial-lanes` (L2) for lane grids, arc-length tables and CSR collision | task | high | - | backlog | M-0196 | - |
+| 48 | [OPTS-176](issues/tasks/OPTS-176-perf-c3-opts-derived.md) | C3: new crate `opts-derived` (L1) for the content-addressed store | task | high | - | backlog | M-0198 | - |
+| 49 | [OPTS-178](issues/tasks/OPTS-178-perf-c5-opts-simd-math.md) | C5: new crate `opts-simd-math` (L1) for batched IDM and ground probes | task | high | - | backlog | M-0200 | - |
+| 50 | [OPTS-184](issues/tasks/OPTS-184-perf-q5-traffic-index-crate.md) | Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module | task | high | - | backlog | M-0196 | - |
+| 51 | [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) | Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? | task | high | - | in-progress | M-0187 | - |
+| 52 | [OPTS-191](issues/tasks/OPTS-191-perf-replay-format.md) | Replay format for saved sessions and traffic runs | task | high | - | in-progress | M-0184 | - |
+| 53 | [OPTS-232](issues/tasks/OPTS-232-gate-change-based-selection.md) | Gate: run only what the change touches, with targeted tests | task | high | - | in-progress | - | - |
+| 54 | [OPTS-235](issues/tasks/OPTS-235-gate-commit-tier.md) | Gate: commit tier without tests, run before each commit | task | high | - | in-progress | - | - |
+| 55 | [OPTS-242](issues/tasks/OPTS-242-perf-spawn-batch-measurement.md) | measure the apply cost of tile spawns before any spawn batch | task | high | - | backlog | M-0189 | - |
+| 56 | [OPTS-276](issues/bugs/OPTS-276-ahlheim-v5-eichenhoehe-bf-curbs-below-the-ground-one-slab-over-the-roa.md) | Ahlheim V5 Eichenhöhe Bf: curbs below the ground; one slab over the road | bug | high | - | backlog | M-0090 | - |
+| 57 | [OPTS-279](issues/bugs/OPTS-279-bus-stop-sign-fonts-are-too-small-any-stop-of-ahlheim-v5.md) | Bus-stop sign fonts are too small (any stop of Ahlheim V5) | bug | high | - | backlog | M-0100 | - |
+| 58 | [OPTS-280](issues/bugs/OPTS-280-ahlheim-v5-eichenhoehe-bf-platforms-below-the-asphalt-plane.md) | Ahlheim V5 Eichenhöhe Bf: platforms below the asphalt plane | bug | high | - | backlog | M-0090 | - |
+| 59 | [OPTS-281](issues/tasks/OPTS-281-migrate-the-engine-crates-to-opts-model-module-by-module.md) | Migrate the engine crates to opts-model, module by module | task | high | - | backlog | - | - |
+| 60 | [OPTS-288](issues/tasks/OPTS-288-moderated-usability-test-5-participants-6-tasks.md) | Moderated usability test: 5 participants, 6 tasks | task | high | - | backlog | M-0065 | - |
+| 61 | [OPTS-292](issues/tasks/OPTS-292-reference-view-sweep-for-the-scripted-a-b-run-6-to-8-views-three-maps.md) | Reference-view sweep for the scripted A/B run (6 to 8 views, three maps) | task | high | - | backlog | M-0057 | - |
+| 62 | [OPTS-293](issues/tasks/OPTS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) | Coverage-preserving alpha mips and alpha-to-coverage | task | high | - | in-progress | M-0059 | - |
+| 63 | [OPTS-294](issues/tasks/OPTS-294-physical-light-calibration-with-cited-reference-values.md) | Physical light calibration with cited reference values | task | high | - | backlog | M-0060 | - |
+| 64 | [OPTS-299](issues/bugs/OPTS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) | [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) | bug | high | - | in-progress | M-0054 | - |
+| 65 | [OPTS-300](issues/bugs/OPTS-300-f-text-not-shown-408-text-textures-fed-by-named-string-variables.md) | F-TEXT-NOT-SHOWN (408): text textures fed by named string variables | bug | high | - | backlog | M-0054 | - |
+| 66 | [OPTS-301](issues/bugs/OPTS-301-f-geom-outside-and-f-xform-scale-104-harness-false-verdicts.md) | F-GEOM-OUTSIDE and F-XFORM-SCALE (104): harness false verdicts | bug | high | - | backlog | M-0054 | - |
+| 67 | [OPTS-302](issues/tasks/OPTS-302-f-mesh-protected-1-644-keyed-meshes-without-twin-that-the-decoder-reje.md) | F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects | task | high | - | backlog | M-0054 | - |
+| 68 | [OPTS-303](issues/tasks/OPTS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) | F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name | task | high | - | backlog | M-0054 | - |
+| 69 | [OPTS-313](issues/tasks/OPTS-313-blocking-paths-for-specific-vehicle-types.md) | Blocking paths for specific vehicle types | task | high | - | in-progress | M-0049 | - |
+| 70 | [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | blocked | - | OPTS-318 |
+| 71 | [OPTS-322](issues/epics/OPTS-322-anima-cost-measurement.md) | Epic: Anima budget and cost measurement | epic | high | - | backlog | - | - |
+| 72 | [OPTS-326](issues/epics/OPTS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
+| 73 | [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | in-progress | - | - |
+| 74 | [OPTS-338](issues/tasks/OPTS-338-opts-book-out-of-docs-src.md) | Take the template's book in docs/src; move the OPTS book to its own folder | task | high | - | backlog | - | - |
+| 75 | [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
+| 76 | [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
+| 77 | [OPTS-143](issues/tasks/OPTS-143-glass-visual-scenery.md) | Visual check: scenery facade with glass windows at street level, with and without AO | task | medium | - | backlog | M-0176 | - |
+| 78 | [OPTS-145](issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md) | Epic: editor builder tool for procedural generation, and an asset library | epic | medium | - | backlog | M-0181 | - |
+| 79 | [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) | The in-game Settings pane does not scroll | bug | medium | - | in-progress | - | - |
+| 80 | [OPTS-148](issues/bugs/OPTS-148-snow-cover-flickers-with-camera-distance.md) | Snow on splines, roads and trees appears and disappears with the camera distance | bug | medium | - | in-progress | - | - |
+| 81 | [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) | The MAN SD200 creeps from rest in neutral and in drive with the pedal released | bug | medium | - | in-progress | - | - |
+| 82 | [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) | Rail vehicles drive on the normal railroads, not on their own track | bug | medium | - | in-progress | - | - |
+| 83 | [OPTS-163](issues/tasks/OPTS-163-perf-zero-copy-omsi-read.md) | OMSI tiles and meshes are read whole and bone payloads are copied | task | medium | - | backlog | M-0192 | - |
+| 84 | [OPTS-167](issues/tasks/OPTS-167-perf-n3-script-tape.md) | N3: compile vehicle scripts to a flat tape per vehicle class (research) | task | medium | - | backlog | M-0194 | - |
+| 85 | [OPTS-172](issues/tasks/OPTS-172-perf-n8-arc-length-tables.md) | N8: arc-length lookup tables for lane geometry (research) | task | medium | - | backlog | M-0195 | - |
+| 86 | [OPTS-173](issues/tasks/OPTS-173-perf-n9-class-collision-grids.md) | N9: static CSR collision grid and per-class traffic grids | task | medium | - | backlog | M-0196 | - |
+| 87 | [OPTS-175](issues/tasks/OPTS-175-perf-c2-opts-omsi-view.md) | C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar | task | medium | - | backlog | M-0197 | - |
+| 88 | [OPTS-179](issues/tasks/OPTS-179-perf-c6-opts-gpu-cull-deferred.md) | C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred | task | medium | - | backlog | - | - |
+| 89 | [OPTS-197](issues/tasks/OPTS-197-m0066-lead-signoff-and-size-limit-test.md) | Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) | task | medium | - | in-progress | - | - |
+| 90 | [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) | Epic: Blender agent toolkit for OPTS content | epic | medium | - | in-progress | M-0201 | - |
+| 91 | [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) | Epic: OPTS scripting language and built-in editor | epic | medium | - | in-progress | M-0202 | - |
+| 92 | [OPTS-223](issues/tasks/OPTS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) | Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted | task | medium | - | backlog | M-0202 | - |
+| 93 | [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) | Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary | task | medium | - | blocked | M-0202 | OPTS-223 |
+| 94 | [OPTS-226](issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) | Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 | task | medium | - | in-progress | M-0202 | - |
+| 95 | [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | blocked | M-0202 | OPTS-223, OPTS-226 |
+| 96 | [OPTS-238](issues/tasks/OPTS-238-perf-lane-sample-cache-and-obstacle-pass.md) | cache lane sample lists and measure the obstacle pass | task | medium | - | backlog | M-0195 | - |
+| 97 | [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | - |
+| 98 | [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
+| 99 | [OPTS-252](issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
+| 100 | [OPTS-253](issues/tasks/OPTS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | in-progress | M-0208 | - |
+| 101 | [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
+| 102 | [OPTS-256](issues/tasks/OPTS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
+| 103 | [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
+| 104 | [OPTS-258](issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
+| 105 | [OPTS-260](issues/tasks/OPTS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
+| 106 | [OPTS-261](issues/tasks/OPTS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | OPTS-260 |
+| 107 | [OPTS-262](issues/tasks/OPTS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | blocked | M-0209 | OPTS-261 |
+| 108 | [OPTS-263](issues/tasks/OPTS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | blocked | M-0209 | OPTS-262 |
+| 109 | [OPTS-273](issues/bugs/OPTS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) | Doors 3 and 4 do not open with Shift+/ or Shift+* | bug | medium | - | in-progress | M-0141 | - |
+| 110 | [OPTS-274](issues/bugs/OPTS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) | Wipers cannot be switched on except with the W key | bug | medium | - | in-progress | M-0141 | - |
+| 111 | [OPTS-275](issues/bugs/OPTS-275-vehicle-list-long-names-are-cut-off.md) | Vehicle list: long names are cut off | bug | medium | - | in-progress | M-0145 | - |
+| 112 | [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) | Audio spec: [volcurve] script variables and OMSI's [3d] fall-off | task | medium | - | in-progress | M-0027 | - |
+| 113 | [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) | Local CI: green run of the local-ci job on Windows and macOS | task | medium | - | in-progress | - | - |
+| 114 | [OPTS-282](issues/bugs/OPTS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) | Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt | bug | medium | - | backlog | - | - |
+| 115 | [OPTS-283](issues/bugs/OPTS-283-bremen-borchsholt-street-texture.md) | Bremen Borchsholt: street texture | bug | medium | - | backlog | - | - |
+| 116 | [OPTS-284](issues/bugs/OPTS-284-berlin-westerwaldstrasse-floating-cars.md) | Berlin Westerwaldstraße: floating cars | bug | medium | - | backlog | - | - |
+| 117 | [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) | Settings registry: controls.rebind and gameplay.time_scale rows | task | medium | - | in-progress | M-0063 | - |
+| 118 | [OPTS-287](issues/tasks/OPTS-287-hud-review-sign-off-and-glance-time-measurement.md) | HUD review sign-off and glance-time measurement | task | medium | - | backlog | M-0064 | - |
+| 119 | [OPTS-289](issues/tasks/OPTS-289-accessibility-audit-leftovers-screen-reader-gamepad-and-wheel-checks.md) | Accessibility audit leftovers: screen reader, gamepad and wheel checks | task | medium | - | backlog | M-0071 | - |
+| 120 | [OPTS-295](issues/tasks/OPTS-295-q-art-01-sign-check-screenshot-in-a-right-hand-curve.md) | Q-ART-01 sign check: screenshot in a right-hand curve | task | medium | - | backlog | M-0053 | - |
+| 121 | [OPTS-296](issues/tasks/OPTS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) | Implement one-shot trigger system and cockpit acoustics | task | medium | - | in-progress | M-0027 | - |
+| 122 | [OPTS-297](issues/tasks/OPTS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) | Read Weather fog and clouds.cfg; remove hard-coded fallback lighting | task | medium | - | in-progress | M-0025 | - |
+| 123 | [OPTS-298](issues/tasks/OPTS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) | Script-effect checks S0 to S5; audio recorded only | task | medium | - | in-progress | M-0054 | - |
+| 124 | [OPTS-304](issues/bugs/OPTS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) | MAN NLC 21: engine sound is silent inside the trailer | bug | medium | - | backlog | - | - |
+| 125 | [OPTS-305](issues/bugs/OPTS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) | AI vehicle sounds are all the same and too loud, especially inside the bus | bug | medium | - | backlog | - | - |
+| 126 | [OPTS-311](issues/bugs/OPTS-311-vehicle-assets-are-not-released-on-despawn.md) | Vehicle assets are not released on despawn | bug | medium | - | backlog | M-0108 | - |
+| 127 | [OPTS-315](issues/epics/OPTS-315-offline-tile-visibility.md) | Epic: offline portal and cell visibility for map tiles | epic | medium | - | blocked | - | OPTS-318 |
+| 128 | [OPTS-316](issues/epics/OPTS-316-far-field-traffic-tiers.md) | Epic: far-field traffic tiers with exact lane-queue handoff | epic | medium | - | blocked | - | OPTS-318 |
+| 129 | [OPTS-317](issues/epics/OPTS-317-dds-mip-loading-by-screen-size.md) | Epic: DDS mip loading sized by projected texture size | epic | medium | - | blocked | - | OPTS-318 |
+| 130 | [OPTS-318](issues/epics/OPTS-318-replay-driven-frame-benchmark.md) | Epic: replay-driven frame benchmark from the scripted drive | epic | medium | - | backlog | - | - |
+| 131 | [OPTS-320](issues/epics/OPTS-320-anima-compile-speed.md) | Epic: Anima compile speed (parse, check, startup) | epic | medium | - | blocked | - | OPTS-260 |
+| 132 | [OPTS-321](issues/epics/OPTS-321-anima-runtime-speed-and-memory.md) | Epic: Anima run speed and memory per instance | epic | medium | - | blocked | - | OPTS-262, OPTS-323 |
+| 133 | [OPTS-323](issues/tasks/OPTS-323-anima-performance-spec-decisions.md) | Anima performance: owner decisions D1 to D5 | task | medium | - | backlog | - | - |
+| 134 | [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) | Epic: chain-cache key from a generator fingerprint instead of a constant (P1) | epic | medium | - | blocked | - | OPTS-326 |
+| 135 | [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) | Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) | epic | medium | - | blocked | - | - |
+| 136 | [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | blocked | - | OPTS-326 |
+| 137 | [OPTS-047](issues/gaps/OPTS-047-career-and-progression.md) | Career and progression are promised but not planned | gap | low | major | backlog | M-0167 | - |
 | 138 | [OPTS-027](issues/tasks/OPTS-027-m0124-evidence.md) | M-0124 marked complete with an open item | task | low | minor | in-progress | M-0124 | - |
 | 139 | [OPTS-042](issues/gaps/OPTS-042-electric-state-of-charge.md) | Electric bus state of charge is not read | gap | low | minor | in-progress | M-0123 | - |
 | 140 | [OPTS-043](issues/gaps/OPTS-043-abs-asr-driver-aids.md) | ABS and ASR driver aids are not evidenced | gap | low | minor | backlog | M-0165 | - |
