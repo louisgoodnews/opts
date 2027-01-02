@@ -161,6 +161,9 @@ Language string table (42 files in `Languages/…`). **Status 🟡 draft** (chec
 | Comment | Line starting with an apostrophe; ignored. ❓ Whether the game ignores them too is not verified | [C] 209 such lines in 42 files |
 | Row | `<key>` TAB `<value>` [TAB `<value>` …]. The key is the first field, the values are the rest. 3 rows in the 40 parsed files have no TAB at all (❓ meaning) | [C] 4,074 rows in 40 parsed files |
 | Key-less row | A line starting with TAB (empty key): 897 lines, all in the 2 unparsed files. ❓ | [C] |
+| Rejected bytes | ❓ Gap: the reader rejects the five bytes that CP1252 leaves undefined (`81 8D 8F 90 9D`), so a CP1252 file that holds one fails to parse. Whether any installed file does, apart from the two unparsed ones, is not recorded | reader source, `decode.rs` |
+| Control characters | ❓ Gap: any control character except TAB, CR and LF is `BinaryContent`. Whether the game accepts such a file is not known | reader source, `lib.rs` |
+| Unchecked rules | ❓ Gap: key-less rows were seen only in the two unparsed files, and the reader does not check this; it accepts one in a parsed file. ❓ Gap: a comment is a line that starts with `'`; a line with leading spaces before the apostrophe is not read as a comment, and what the game does with it is not known | reader source, `lib.rs` |
 | Unparsed | 2 files (of 42) have no language-code header: after a comment block the first content line has no TAB and separates words with `:`-like punctuation ❓. The reader returns `MissingLanguageCode` for them. Format variant ❓, not yet decoded | [C] |
 
 Census command: a temporary test that called `opts_omsi_olf::parse` over every `.olf` file under the install (not committed); the per-line counts were taken with a short script over the same files. Synthetic fixtures for the reader are in `crates/opts-omsi-olf/tests/reader.rs`.
