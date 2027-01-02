@@ -100,6 +100,10 @@ Deferred: completion, go-to-definition, hover, multiple cursors, debugger, forma
 
 ## 4. Owner decisions
 
+**Accepted.** D1 to D8 stand as recommended below: accepted by the owner on 2026-12-25 (recorded in OPTS-224
+and OPTS-227) and restated in [decision 0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md)
+(OPTS-215, 2027-01-02).
+
 Merged from 216 O1 to O5, 217 items 1 to 5, and 218 items 1 to 6 (each is listed once).
 
 **D1. Own language and own VM, or an embedded language?** (216 O1, 217-1)
