@@ -10,7 +10,7 @@ milestone: M-0211
 epic: null
 blocked_by: []
 relates_to: []
-commits: [318f4a42, cf6b8ace]
+commits: [318f4a42, cf6b8ace, 5874aaf1, 23db5f32, 71cdfafd]
 labels: []
 created: 2027-01-02
 updated: 2027-01-02
@@ -78,3 +78,14 @@ Keep blocked until OPTS-365 review, milestone intake and ID uniqueness checks. N
 ## Owner confirmation 2027-01-02
 
 The owner confirmed the session-start behaviour of `configure_traffic` (same world reset, new session id and epoch, readers keep their place). Recorded as an addendum to [ADR-0062](../../../src/adr/0062-canonical-simulation-event-contract.md).
+
+## Follow-up 2027-01-02: readers detect epoch changes
+
+The owner confirmed the reset under four conditions. Three held already: the world id stays, the session id changes only when a drive starts, and a reset starts a new epoch. The fourth did not: a reader got the records of a new epoch without a signal.
+
+| Change | Commit | Test |
+| :--- | :--- | :--- |
+| Regression test, fails on the code of `eb388fef`: `left: "Ok([2])"`, `right: "Err(EpochChanged { from: 0, to: 1 })"` | `5874aaf1` | `event_log::tests::epochs::a_reader_is_told_that_the_world_was_reset_before_it_gets_the_new_records` |
+| `EventReader` holds its epoch; `read` returns `ReadError::EpochChanged { from, to }` between the records of two epochs, after a `Gap` | `23db5f32` | `event_log::tests::epochs` (8 tests) |
+| Binding lifecycle section in [ADR-0062](../../../src/adr/0062-canonical-simulation-event-contract.md); command rejection recorded there as a later requirement | `23db5f32` | none (document) |
+| Last-stop retirement: removed 8 s after the arrival at the last stop, not at an earlier stop; the same before and after the change | `71cdfafd` | `traffic::motion::tests::retire` (3 tests) |
