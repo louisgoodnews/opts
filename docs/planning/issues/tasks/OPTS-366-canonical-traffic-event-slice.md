@@ -22,13 +22,19 @@ updated: 2027-01-02
 
 Coordinate M-0118 and existing event consumers. Evaluate TrafficEvent::ArrivedAtStop as the first slice; retain existing behavior and use a Bevy-independent public event contract.
 
-Coordination: [GitHub #62](https://github.com/louisgoodnews/opts/issues/62), [platform reports PR #60](https://github.com/louisgoodnews/opts/pull/60). Milestone assignment and all-branch ID collision check pending before Ready.
+Coordination: [GitHub #62](https://github.com/louisgoodnews/opts/issues/62), [platform reports PR #60](https://github.com/louisgoodnews/opts/pull/60). Milestone M-0211 assigned; all-branch ID check done 2027-01-02 (P-003 review: ADR GO WITH CHANGES, applied).
 
 ## Done when
 
-- [ ] Typed immutable event envelope and stable tick ordering specified and tested
-- [ ] Headless producer and presentation adapter observe the same facts; rejected commands emit no success event
-- [ ] Regression tests and local CI pass
+- [ ] One `ArrivedAtStop` per stop occurrence; zero dwell keeps arrival before departure across substeps
+- [ ] Identical inputs produce identical ordered records; `dt <= 0` produces none
+- [ ] Two independent readers see the same records; a lagging reader gets `Gap`; late readers start at the tail
+- [ ] A reset or `replace_graph` starts a new epoch; identities never repeat
+- [ ] No reentrant publication; a no-op transition publishes nothing
+- [ ] Headless producer and Bevy adapter observe the same records
+- [ ] Scheduled, incident (sentinel), foreign-agent and early-return behaviour unchanged
+- [ ] Regression test fails on the parent commit; local CI and planning checks pass
+- [ ] Starts only after ADR-0062 is accepted by the owner and OPTS-365 is done (GO/NO-GO: NO-GO until then)
 
 ## Resolution
 

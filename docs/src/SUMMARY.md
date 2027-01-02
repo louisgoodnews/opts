@@ -372,6 +372,7 @@
 - [ADR-0059: OPTS Reads OMSI and Never Writes It](adr/0059-native-formats-read-only-omsi.md)
 - [ADR-0060: Editor Implementation Decisions](adr/0060-editor-implementation-decisions.md)
 - [ADR-0061: Anima, One Language for All OPTS Content](adr/0061-anima-language.md)
+- [ADR-0062: Anima, One Language for All OPTS Content](adr/0062-canonical-simulation-event-contract.md)
 - [ADR-0009: UI Architecture](adr/0009-ui-architecture.md)
 - [ADR-0011: Session Save Format](adr/0011-session-save-format.md)
 - [ADR-0012: Screen Capture Encoding](adr/0012-screen-capture-encoding.md)

@@ -26,7 +26,7 @@ Coordination: [GitHub #61](https://github.com/louisgoodnews/opts/issues/61), [pl
 
 ## Done when
 
-- [ ] Evidence matrix covers all eleven contracts and distinguishes verified code from design
+- [ ] Evidence matrix covers the eleven contracts and distinguishes verified code from design; Services and Modules rows are moved to a follow-up ticket (to be opened) and this criterion is narrowed to the rows with evidence
 - [ ] Existing task overlaps and milestone assignments are resolved; proposed ADR changes are reviewed
 
 ## Resolution

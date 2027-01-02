@@ -238,7 +238,7 @@ _None._
 - 🟡 [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) Epic: chain-cache key from a generator fingerprint instead of a constant (P1) · epic · research · performance · textures · blocked by OPTS-326
 - 🟡 [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · research · build · tests
 - 🟡 [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · research · performance · streaming · blocked by OPTS-326
-- 🟡 [OPTS-367](issues/tasks/OPTS-367-anima-event-await.md) Integrate typed event discovery and nonblocking Anima waits · task · M-0211 · blocked by OPTS-366
+- 🟡 [OPTS-367](issues/tasks/OPTS-367-anima-event-await.md) Integrate typed event discovery and nonblocking Anima waits · task · M-0211 · blocked by OPTS-366, OPTS-255, OPTS-258
 - 🟡 [OPTS-368](issues/tasks/OPTS-368-hybrid-replay-contract.md) Reconcile hybrid event sourcing with traffic replay · task · M-0211 · blocked by OPTS-365, OPTS-366
 - 🟢 [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) Key chips of different width push the Help table's descriptions out of line · bug · M-0174
 - 🟢 [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) MAN EN92 bus roof is partially transparent · bug

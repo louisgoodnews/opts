@@ -128,7 +128,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 120 | [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | blocked | - | OPTS-326 |
 | 121 | [OPTS-357](issues/epics/OPTS-357-epic-split-opts-world-load.md) | Epic: split opts-world-load into smaller crates | epic | medium | - | backlog | - | - |
 | 122 | [OPTS-364](issues/bugs/OPTS-364-zero-throttle-cut-removes-script-braking-torque.md) | The zero-throttle cut also removes a braking wheel torque of the scripts | bug | medium | - | backlog | - | - |
-| 123 | [OPTS-367](issues/tasks/OPTS-367-anima-event-await.md) | Integrate typed event discovery and nonblocking Anima waits | task | medium | - | blocked | M-0211 | OPTS-366 |
+| 123 | [OPTS-367](issues/tasks/OPTS-367-anima-event-await.md) | Integrate typed event discovery and nonblocking Anima waits | task | medium | - | blocked | M-0211 | OPTS-366, OPTS-255, OPTS-258 |
 | 124 | [OPTS-368](issues/tasks/OPTS-368-hybrid-replay-contract.md) | Reconcile hybrid event sourcing with traffic replay | task | medium | - | blocked | M-0211 | OPTS-365, OPTS-366 |
 | 125 | [OPTS-047](issues/gaps/OPTS-047-career-and-progression.md) | Career and progression are promised but not planned | gap | low | major | backlog | M-0167 | - |
 | 126 | [OPTS-043](issues/gaps/OPTS-043-abs-asr-driver-aids.md) | ABS and ASR driver aids are not evidenced | gap | low | minor | backlog | M-0165 | - |

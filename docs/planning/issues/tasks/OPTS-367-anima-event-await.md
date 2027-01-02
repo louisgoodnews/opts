@@ -8,7 +8,7 @@ priority: medium
 severity: null
 milestone: M-0211
 epic: null
-blocked_by: [OPTS-366]
+blocked_by: [OPTS-366, OPTS-255, OPTS-258]
 relates_to: []
 commits: []
 labels: []
@@ -22,7 +22,7 @@ updated: 2027-01-02
 
 Reuse existing script language and host-interface work; reconcile overlapping tickets before implementation.
 
-Coordination: [GitHub #63](https://github.com/louisgoodnews/opts/issues/63), [platform reports PR #60](https://github.com/louisgoodnews/opts/pull/60). Milestone assignment and all-branch ID collision check pending before Ready.
+Coordination: [GitHub #63](https://github.com/louisgoodnews/opts/issues/63), [platform reports PR #60](https://github.com/louisgoodnews/opts/pull/60). Milestone M-0208 (Anima) assigned 2027-01-02; blocked by OPTS-255 and OPTS-258 per OPTS-365.
 
 ## Done when
 

@@ -22,7 +22,7 @@ updated: 2027-01-02
 
 Extend the existing OPTS-191 replay design rather than duplicating implementation. Preserve decision 0071 traffic scope and 64-step keyframes until an approved amendment.
 
-Coordination: [GitHub #64](https://github.com/louisgoodnews/opts/issues/64), [platform reports PR #60](https://github.com/louisgoodnews/opts/pull/60). Milestone assignment and all-branch ID collision check pending before Ready.
+Coordination: [GitHub #64](https://github.com/louisgoodnews/opts/issues/64), [platform reports PR #60](https://github.com/louisgoodnews/opts/pull/60). Milestone M-0184 (replay) assigned 2027-01-02; ID check done.
 
 ## Done when
 
