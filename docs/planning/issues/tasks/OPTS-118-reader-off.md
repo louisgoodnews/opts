@@ -2,7 +2,7 @@
 id: OPTS-118
 type: task
 title: "Reader for `.off` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-118 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`e131497a`, spec fixes `ea94eddb`); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: owner sign-off of the draft spec page is open (decision 0095); reader `e131497a` on `master` |
 
 ## Problem
 
@@ -91,3 +91,7 @@ Q1.
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: An agent repeats the review first. The sign-off stays with the owner; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, owner sign-off of the draft spec page is open (decision 0095); reader `e131497a` on `master`. Checked: the reader and every Done-when item are on `master`; what remains is the owner's sign-off of `off.md` (decision 0095, Q1). The repeat review that the decision asks for first is done (desk review against the code, no build): the 2026-12-24 fixes are applied (commit references, file count 7, crate graph), the code is unchanged apart from the ticket-key rename, and `tests/parse.rs` holds 14 tests. One new finding, now written in the spec: the reader does not check the keyword name, so any column-0 keyword block is read as an item (no effect on the installed files).

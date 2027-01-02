@@ -2,7 +2,7 @@
 id: OPTS-109
 type: epic
 title: "Epic: an OMSI reader foundation (file lookup and reading, text and binary branches)"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-109 (owner decision, 2026-11-27) |
 | **Severity** | minor (structure; no player-visible change) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: stages 1 to 4 landed (ADR `c7a669a0`); one *Done when* item open: `opts-omsi-binary` does not depend on `opts-omsi-reader` (ADR-0016, owner to confirm) |
+| **Status** | blocked: two *Done when* items are not met as written (file lookup is not delegated to `opts-omsi-reader`; `.o3d` does not use the cursor), and the workspace test run is not done here |
 
 ## Problem
 
@@ -100,9 +100,10 @@ their own issue will be written then, and it moves the decoding out of `opts-bev
 ## Done when
 
 - File lookup exists in one place: `opts-omsi-reader`. Both `find_file` implementations delegate to it.
-- `opts-omsi-scan` and `opts-omsi-binary` depend on `opts-omsi-reader`; `opts-omsi-reader` depends on
-  neither, and has no Bevy dependency.
-- The cursor primitives exist in `opts-omsi-binary`, and `.o3d` and `.x` use them.
+- `opts-omsi-scan` depends on `opts-omsi-reader`; `opts-omsi-binary` reads no files and does not
+  (ADR-0016, decision 0098); `opts-omsi-reader` depends on neither, and has no Bevy dependency.
+- The cursor primitives exist in `opts-omsi-binary`, and `.o3d` and `.x` use them (generic chunk
+  walking is out of scope, decision 0098).
 - `cargo test --workspace --no-fail-fast` passes with the stage-specific tests added.
 - `python3 scripts/structure_audit.py check` exits 0.
 - `docs/src/architecture/crate-graph.md` shows the new edges.
@@ -140,3 +141,14 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Generic chunk walking is out of scope; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Open a ticket for texture decoding now; the owner assigns its milestone; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
   Follow-up: a new ticket is needed.
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: blocked, the *Done when* list cannot be met from here. Checked against the tree:
+- Not met: "Both `find_file` implementations delegate to it". `d687a76b` (M-0177) removed the dependency from `opts-bevy`, and the path rules moved to `opts-types` (`1f5bf4f0`, M-0180). `opts-bevy` and `opts-catalogue` have their own `find_file`. The owner or a new decision has to amend this item or ask for the delegation back.
+- Met as amended (decision 0098 Q1): `opts-omsi-scan` depends on the base; `opts-omsi-binary` reads no files and does not. The base has no Bevy dependency.
+- Not met: the `.o3d` readers still use `std::io::Cursor`, not `opts_omsi_binary::cursor` (`.x` does). Chunk walking is out of scope (decision 0098 Q2).
+- Not run: `cargo test --workspace` (no full gate, owner decision 2026-12-27).
+- `python3 scripts/structure_audit.py check` exits 0. The crate graph shows the edges.
+
+The texture decoding follow-up (Q3) is [OPTS-360](../tasks/OPTS-360-texture-reader-crates.md).

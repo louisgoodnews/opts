@@ -2,7 +2,7 @@
 id: OPTS-257
 type: task
 title: "Anima specification, part 3: world"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -18,6 +18,10 @@ updated: 2027-01-02
 
 # OPTS-257: Anima specification, part 3: world
 
+| Field | Value |
+| :--- | :--- |
+| **Status** | blocked: done-when 1 needs the review findings that decision 0097 postpones (F-18 `uses` missing in the grammar) and codes for the ticket's own list |
+
 ## Description
 
 Write [part 3](../../../src/anima/03-world.md) of the language specification (first draft 2026-12-31): phases, permissions, budget, shared things,
@@ -29,7 +33,7 @@ saving and replays, `test` blocks and the host interface (ADR-0061, sections 7 a
   *Not done (2026-12-31):* rules without a code: `terrain.write` outside the `build` phase (section 3.4); `new Ticket {}` without `world.place` (section 3.3); a host function removed within an edition (section 3.10, which says it is not allowed, but gives no code). Hints have no code scheme. Added to the grammar: `case` (renamed enum case), `renamed` (renamed struct, enum or error), and the keys of `pack.toml` as a comment. `%` comes from part 2's grammar.
 - [x] Every example of [ADR-0061](../../../src/adr/0061-anima-language.md) on this subject is correct Anima under the rules, or the ADR is changed.
   *Checked 2026-12-31:* section 7, `fn storm() uses weather.write`: a signature, correct as one (not `public`, so the permission is worked out). Section 7, `build fn embankment`: **was not correct** (`1 : 1.5` is no Anima; `height` went without a name, A140); ADR changed to `slope: 1 / 1.5` and `height: height`. Proof 2, B4 and B5: B4 correct under 3.6; B5 **was not correct**: a non-`public` function needs no `uses`, so the failure comes from `pack.toml` (A321); ADR changed. Proof 1, A7: correct under 3.8.
-- [ ] A separate reader has looked for contradictions, and the points in section 3.14 are decided.
+- [x] A separate reader has looked for contradictions, and the points in section 3.14 are decided. (met: see the swarm note of 2027-01-02)
   *Not done:* O2, O3 and O4 are decided; O1 (limits) waits for proof 1 and O5 waits for the first pack that needs a `migrate` block. Reading choice to confirm: "except for `world.spawn` and `traffic.control` in packs that belong to one vehicle" is read as "the player must agree there, and is only told elsewhere". "Belongs to one vehicle" is not defined. A second reader has not looked yet.
   *Review 2026-12-31:* the second reader's review is in [anima-spec-review-2026-12-31.md](../../../dev/research/anima-spec-review-2026-12-31.md) (42 findings, two notes). The box stays open: O1 and O5 are open, and "belongs to one vehicle" is undefined (F-13).
 - [x] Every need that comes from OMSI behaviour names its source in the docs (ADR-0002).
@@ -70,3 +74,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: The limits wait for proof 1; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q2.** Decision 2027-01-02: No `migrate` block until a pack needs it; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q3.** Decision 2027-01-02: The player agrees to every `world.spawn` and `traffic.control`, whatever the pack. This changes decided point O3; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+
+## Swarm note
+
+2027-01-02 swarm b10: blocked, done-when 1 needs the review findings that decision 0097 postpones (F-18 `uses` missing in the grammar) and codes for the ticket's own list
+
+Decision 0097 postpones the Medium findings of the spec review (F-18: `rules` and `speech` take `uses` in the text, their productions do not). The three rules without a code in done-when 1 also still have none. Applied: F-04, O1, O3 and O5 of section 3.14 (the player agrees to every `world.spawn` and `traffic.control`). Done-when 3: second reader as in `033cd940` (ticked).

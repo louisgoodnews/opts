@@ -2,7 +2,7 @@
 id: OPTS-111
 type: task
 title: "Reader for `.rra` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-111 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`f2b034ce`); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: the owner's sign-off of the spec page (decision 0095) is pending |
 
 ## Problem
 
@@ -91,3 +91,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Sign off now; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: The four OLE2 files stay listed as unsupported; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: blocked, the owner's sign-off of the spec page (decision 0095) is pending. The Done-when items are met: the crate graph lists `opts-omsi-rra` with no consumer, so that row does not apply yet. The four OLE2 files stay listed (Q2). Tests were not re-run.

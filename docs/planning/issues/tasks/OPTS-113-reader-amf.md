@@ -2,7 +2,7 @@
 id: OPTS-113
 type: task
 title: "Reader for `.amf` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-113 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`a8088ec9`, fixes `92bfb7df`, 43 installed files parse); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: the owner's sign-off of the spec page (decision 0095) is pending |
 
 ## Problem
 
@@ -87,3 +87,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The spec states the reader's stricter rule, after confirming that all 43 files pass it; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Sign off after Q1; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: blocked, the owner's sign-off of the spec page (decision 0095) is pending. Q1 is applied: `misc-types.md` states the stricter `[feedback]` rule, and the 43 of 43 result was measured with that rule (no change to `crates/opts-omsi-amf/src` since `a8088ec9`). The files were not re-read.

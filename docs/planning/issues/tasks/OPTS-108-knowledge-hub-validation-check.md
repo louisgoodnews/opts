@@ -2,15 +2,15 @@
 id: OPTS-108
 type: task
 title: "Build the knowledge hub validation check and make the counts re-runnable"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: [8c606a58]
+commits: [8c606a58, bf4383b3, 603c3a5b]
 labels: []
 created: 2026-11-27
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-108 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (process; gates the glossary phase) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: validation check and tests on `master` (`8c606a58`, decision [0052](../../../decisions/0052-issue-status-and-adr-0016-corrections.md)); quoted-count and bar items partly done |
+| **Status** | done: check, tests, scanner and README step on `master`; quotation exemption `603c3a5b` |
 
 ## Problem
 
@@ -155,3 +155,13 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Exempt marked quotations, only in `docs/knowledge/reports/03-*`; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: An agent commits the scanner; the owner runs it later; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Decision 2027-01-02: The 16 `omsi-files` entries are compared and dated; the 7 upstream entries take option B of the brief; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: done. Each Done-when item, checked on this tree:
+- [x] The check runs with no cargo build: `python3 scripts/knowledge_check.py --check`, stdlib only.
+- [x] One finding for each fixture defect: `scripts/test_knowledge_check.py` (31 tests pass), which covers a broken link, a missing Code home path, a missing field and a missing homonym line. The fixtures are temporary folders outside `/tmp`.
+- [x] The committed scanner reproduces report 04's `[map]` row: `scripts/install_counts.py --tiles` (`bf4383b3`) printed 14,459 of 16,523 on the install on 2026-11-29 ([report 01, Re-count](../../../knowledge/reports/01-installation-inventory.md)). It was not re-run on 2027-01-02, because this machine has no install. The owner can re-run it (decision 0095 Q2).
+- [x] `docs/knowledge/README.md` contribution step 5 names the command.
+
+Decision 0095 Q1 is applied (`603c3a5b`). Q3 (compare and date entries) is not a Done-when item and moved to [OPTS-361](OPTS-361-knowledge-freshness.md). The check still prints findings on the current tree (256 `fresh`, 4 `anchor`); a clean tree is not a Done-when item.
