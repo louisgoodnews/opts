@@ -2,7 +2,7 @@
 id: OPTS-070
 type: task
 title: "Tile streaming has no async chunk jobs and no opts-bevy module"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-070 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (frame cost is already measured and fixed by M-0089) |
 | **Milestone** | [M-0024](../../../src/roadmap/phase-4/M-0024.md) OMSI Map Tile Grid and Chunk Streaming |
-| **Status** | in progress: async tile parse job in `6594cbb7`; the measurement in Done-when and the M-0024 test are open; desk research 2026-12-23, see Research below. |
+| **Status** | blocked: the Done-when measurement needs game runs (Spandau and a second map, traffic on, prefetch on and off). |
 
 ## Problem
 
@@ -99,3 +99,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: One Spandau run is not enough: also a second map, traffic on, and prefetch on and off; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: The card names the existing coordinator test; a streaming test is a separate item; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
   Follow-up: a new ticket is needed.
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: blocked, game runs needed (decision 0099, Q1 and Q2). The M-0024 card now names the existing coordinator test `crates/opts-bevy/tests/map_stream_sync.rs` (Q3); the tile streaming test is [OPTS-358](../tasks/OPTS-358-tile-streaming-integration-test.md).

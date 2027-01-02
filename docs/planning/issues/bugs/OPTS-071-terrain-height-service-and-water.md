@@ -2,7 +2,7 @@
 id: OPTS-071
 type: bug
 title: "One height service, normal stitching, water waves and the Rheinhausen floating object"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-071 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; floating objects are visible) |
 | **Milestone** | [M-0025](../../../src/roadmap/phase-4/M-0025.md) Terrain Heightmap and Water Surface |
-| **Status** | in progress: height query, border normals and waves are on master (`0c31321d`, `1336008b`, `d5b24fbf`); the seam screenshot and the Rheinhausen object are open; desk research 2026-12-23, see Research below. |
+| **Status** | blocked: the seam screenshot and the Rheinhausen reproduction need a game run. |
 
 ## Problem
 
@@ -106,3 +106,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: `GroundIndex` becomes the height service, after a parity test of both paths; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Water is flat by decision for now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: The Rheinhausen item waits for a reproduction; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: blocked, a recorded screenshot of a tile border and a reproduction of the Rheinhausen object need a game run with the OMSI content. The parity test of both height paths before `GroundIndex` becomes the one service (decision 0099, Q1) is code work that is still open.

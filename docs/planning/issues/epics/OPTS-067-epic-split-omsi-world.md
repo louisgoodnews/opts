@@ -2,15 +2,15 @@
 id: OPTS-067
 type: epic
 title: "Epic: split opts-game's omsi_world into smaller crates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [OPTS-064]
-commits: [6c141435]
+commits: [6c141435, 9acd320c]
 labels: []
 created: 2026-11-25
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-067 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic under [OPTS-064](OPTS-064-epic-split-opts-game.md) |
-| **Status** | in progress: first moves on master (`6c141435`); the code is now in `opts-world-load`, so the epic needs retargeting ([research note](../../../dev/research/iss067-2026-12-24.md)). |
+| **Status** | done: `omsi_world` in `opts-game` is 936 code lines (`6c141435`, `9acd320c`); `opts-world-load` has its own epic, OPTS-357. |
 
 ## Problem
 
@@ -77,9 +77,9 @@ feature modules that depend on it, so it has to be split first.
 
 ## Done when
 
-- The `omsi_world` code left in `opts-game` is at most 6,000 code lines.
-- Every split-out crate has a budget entry and a crate-graph row.
-- No consumer path changed (checked in the test phase).
+- [x] The `omsi_world` code left in `opts-game` is at most 6,000 code lines: 936 by the audit on `b05bc714`.
+- [x] Every split-out crate has a crate-graph row (`scripts/crate_graph.py --check`: 0 differences). Budget entries were removed by decision 0098.
+- [x] No consumer path changed: `cargo check --all-targets` of `opts-sim-script`, `opts-sim`, `opts-world-load`, `opts-bevy`, `opts-game` and `opts-benchmark` on `b05bc714` passed (tests not run: the build queue is the gate).
 
 ## Research (2026-12-24)
 
@@ -121,3 +121,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: `WorldLoadJob` stays in `opts-game`; the code it feeds moves out behind a trait; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: The target counts as met; `opts-world-load` gets its own epic. Closing waits for the other acceptance items; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
   Follow-up: a new ticket is needed.
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: done. The target counts as met and `opts-world-load` gets its own epic (decision 0098, Q2): [OPTS-357](OPTS-357-epic-split-opts-world-load.md).

@@ -2,7 +2,7 @@
 id: OPTS-063
 type: task
 title: "The crate-graph rule that only three crates may depend on Bevy"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-063 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture decision) |
 | **Milestone** | none; owner decision needed before any code |
-| **Status** | in progress: the owner approved option 1 on 2026-11-25; rule 4 names exempt crates but two crates that declare `bevy` are on no list, owner to settle ([research note](../../../dev/research/iss063-2026-12-24.md)). |
+| **Status** | blocked: the owner must apply the Bevy rule text of decision 0098 to `CLAUDE.md` section 9, `standards.md` and `CONTRIBUTING.md`. |
 
 ## Problem
 
@@ -119,3 +119,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Rule 4 names the crates that declare Bevy. `crate-graph.md` already does; the other three places are aligned by the owner; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: Neither crate goes on the list; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Yes, the rule gives one reason per crate; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: blocked, only the owner may change the rule text. Rule 4 in `docs/src/architecture/crate-graph.md` names the crates that declare Bevy (checked against `crates/*/Cargo.toml`: `opts-bevy-core`, `opts-bevy`, `opts-gui`, `opts-game`, `opts-game-state`), and `scripts/crate_graph.py --check` passes. `CLAUDE.md` section 9 and `docs/src/contributing/standards.md` still name three crates only. The proposed text is under "Rule change for the owner to apply" in [decision 0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
