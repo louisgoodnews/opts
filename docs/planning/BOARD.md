@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 79 | 0 | 97 | 46 | 111 |
+| 78 | 0 | 97 | 47 | 111 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (79)
+## In Progress (78)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -90,7 +90,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · M-0201
 - 🟡 [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · M-0202
 - 🟡 [OPTS-226](issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · M-0202
-- 🟡 [OPTS-275](issues/bugs/OPTS-275-vehicle-list-long-names-are-cut-off.md) Vehicle list: long names are cut off · bug · M-0145
 - 🟡 [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) Audio spec: [volcurve] script variables and OMSI's [3d] fall-off · task · M-0027
 - 🟡 [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) Local CI: green run of the local-ci job on Windows and macOS · task
 - 🟡 [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) Settings registry: controls.rebind and gameplay.time_scale rows · task · M-0063
@@ -241,7 +240,7 @@ _None._
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
 
-## Blocked (46)
+## Blocked (47)
 
 - 🟠 [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task
 - 🟠 [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic
@@ -271,6 +270,7 @@ _None._
 - 🟡 [OPTS-263](issues/tasks/OPTS-263-anima-type-checker.md) Anima type checker without ownership · task · M-0209 · blocked by OPTS-262
 - 🟡 [OPTS-273](issues/bugs/OPTS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) Doors 3 and 4 do not open with Shift+/ or Shift+* · bug · M-0141
 - 🟡 [OPTS-274](issues/bugs/OPTS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) Wipers cannot be switched on except with the W key · bug · M-0141
+- 🟡 [OPTS-275](issues/bugs/OPTS-275-vehicle-list-long-names-are-cut-off.md) Vehicle list: long names are cut off · bug · M-0145
 - 🟡 [OPTS-315](issues/epics/OPTS-315-offline-tile-visibility.md) Epic: offline portal and cell visibility for map tiles · epic · blocked by OPTS-318
 - 🟡 [OPTS-316](issues/epics/OPTS-316-far-field-traffic-tiers.md) Epic: far-field traffic tiers with exact lane-queue handoff · epic · blocked by OPTS-318
 - 🟡 [OPTS-317](issues/epics/OPTS-317-dds-mip-loading-by-screen-size.md) Epic: DDS mip loading sized by projected texture size · epic · blocked by OPTS-318
