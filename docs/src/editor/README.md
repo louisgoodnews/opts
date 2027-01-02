@@ -56,6 +56,8 @@ Legend: ✅ planned for the phase, 👁 read-only view, ⛔ out of scope. Phases
 | Plug-ins, DLLs, the OMSI executable | — | ⛔ | ⛔ | ⛔ | — |
 | 3D modelling and texture painting | — | ⛔ | ⛔ | ⛔ | use external tools; the editor imports |
 
+**Challenges and scoring** are in scope of the scenario editor (owner decision 2026-11-22, confirmed in [decision 0100](../../decisions/0100-owner-decisions-round-2-2027-01-02.md)). The first rule set and the scoring output are on [M-0172](../roadmap/phase-18/M-0172.md), which is proposed and not built.
+
 ## 4. How a user meets the editor
 
 1. **Start:** `opts-game --editor` or *Editor* in the main menu. A project dialog offers *Open project*, *New project from an installed map/vehicle* (edit a copy) and *New empty project*.
