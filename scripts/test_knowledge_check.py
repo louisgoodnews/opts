@@ -126,6 +126,15 @@ class LinkAndGlossaryTests(unittest.TestCase):
         self.assertIn("glossary/missing.md", hits[0])
         self.assertIn("README.md:", hits[0])
 
+    def test_marked_quotation_is_exempt_only_in_audit_reports(self):
+        row = "[old](gone.md) <!-- quoted -->\n"
+        with tempfile.TemporaryDirectory(dir=_SCRATCH) as tmp:
+            make_hub(tmp, {"docs/knowledge/reports/03-audit.md": row,
+                           "docs/knowledge/reports/04-other.md": row})
+            hits = kc.check_links(tmp)
+        self.assertEqual(len(hits), 1, hits)
+        self.assertIn("04-other.md", hits[0])
+
     def test_missing_anchor_is_reported(self):
         hits = [f for f in self.findings if f.startswith("anchor:")]
         self.assertEqual(len(hits), 1)

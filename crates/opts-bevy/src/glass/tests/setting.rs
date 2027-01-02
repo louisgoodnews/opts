@@ -78,3 +78,35 @@ fn with_reflections_off_a_new_glass_material_stays_untouched() {
     assert_eq!(m.alpha_mode, AlphaMode::Blend);
     assert_eq!(m.perceptual_roughness, 0.8);
 }
+
+#[test]
+fn the_glass_copy_follows_the_alpha_mode_of_the_look() {
+    // OPTS-132: the extended copy keeps the premultiply and alpha behaviour of `glass/look.rs`.
+    let mut app = test_app();
+    app.init_resource::<Assets<GlassMaterial>>();
+    let h = unique_material(
+        &mut app.world_mut().resource_mut::<Assets<StandardMaterial>>(),
+        blended(),
+    );
+    note_surface(&h, Some("fenster.tga"), &blended(), false);
+    let copy = app
+        .world_mut()
+        .resource_mut::<Assets<GlassMaterial>>()
+        .add(GlassMaterial {
+            base: blended(),
+            extension: Default::default(),
+        });
+    register_extension(h.id(), copy.id());
+    let alpha = |app: &App| {
+        let store = app.world().resource::<Assets<GlassMaterial>>();
+        store.get(&copy).unwrap().base.alpha_mode
+    };
+    assert_eq!(alpha(&app), AlphaMode::Blend);
+    app.update();
+    assert_eq!(alpha(&app), AlphaMode::Premultiplied);
+    app.world_mut()
+        .resource_mut::<LightQuality>()
+        .glass_reflections = false;
+    app.update();
+    assert_eq!(alpha(&app), AlphaMode::Blend);
+}

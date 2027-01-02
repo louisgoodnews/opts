@@ -156,7 +156,7 @@ struct Musterbus_18 {
     roof_unit: Optional<RoofClimateUnit> = none   // the slot; omit needs an Optional slot (part 2, A230)
 }
 
-module RoofClimate of Musterbus_18 {
+module roof_climate of Musterbus_18 {
     switch roof_climate {
         true  => install roof_unit = new RoofClimateUnit { cooling: 32 kW } at roof_front
         false => omit roof_unit
@@ -308,12 +308,12 @@ Inference costs nothing while the simulation runs, because it is finished before
 ```text
 ask door_2.open() {                      // deal with both cases
     ok       => log("door 2 is open")
-    error(e) => driver.show(e)
+    error(e) => driver.show(e.text())
 }
 
 let pressure = tank_1.read() else 0 bar  // use a replacement value
 try door_2.open()                        // pass the error on to my caller
-fail DoorBlocked { by: passenger }       // report an error of my own
+fail DoorBlocked { by: "passenger" }     // report an error of my own
 ```
 
 - The compiler knows which functions can fail. A possible error that is neither asked for, replaced nor passed on is a **compile error**, so none is lost silently.

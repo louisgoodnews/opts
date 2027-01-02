@@ -2,7 +2,7 @@
 id: OPTS-126
 type: epic
 title: "Epic: decouple the five crates from Bevy through the opts-bevy facade"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-126 (owner decision: the facade rule below, binding; it replaces "wrappers plus decoupling" of 2026-11-27) |
 | **Severity** | major (architecture; the five crates did not build on `integration` because of the derive path resolution, and they break OPTS-084 and OPTS-095) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: stages 1 and 2 and the consumer-path step are on `master` (`3305691d`, `97bdc7a2`); stages 4 to 7 and one `opts-game` test are open (status as of 2026-11-29) |
+| **Status** | blocked: stages 4 to 7 are open, and Done-when needs a full workspace test run and a named, fixed `opts-game` test, which cannot be run here |
 
 ## Decision in force: the opts-bevy facade rule
 
@@ -216,3 +216,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Go on with the extended theme scope; check that `serde` does not leak; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Go on with a2: only `CameraSetup` moves; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q4.** Decision 2027-01-02: The failing test is named and the zones test is run ten times under the build lock; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, stages 4 to 7 are open, and Done-when needs a full workspace test run and a named, fixed `opts-game` test, which cannot be run here. Checked: on `origin/master`, the five crates declare no `bevy` and hold no `derive(Component|Resource)`. Stages 4 to 7 are open: `opts-game-settings` still depends on `opts-gui`, `opts-session-vehicles` on `opts-world-stats`, and neither `opts-theme-core` nor `opts-camera-setup` exists. The Done-when items on the `opts-game` suite and `cargo test --workspace`, and the test runs of decision 0098 (Q4), need full builds that were not allowed in this pass.

@@ -2,7 +2,7 @@
 id: OPTS-121
 type: task
 title: "Reader for `.ipr` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-121 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`f38bc613`); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: owner sign-off of the draft spec page is open (decision 0095); reader `f38bc613` on `master` |
 
 ## Problem
 
@@ -80,3 +80,7 @@ Q1.
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Sign off; two of ten files being empty is a recorded fact; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, owner sign-off of the draft spec page is open (decision 0095); reader `f38bc613` on `master`. Checked: every Done-when item is met. What remains is the owner's sign-off of `ipr.md` (decision 0095, Q1).

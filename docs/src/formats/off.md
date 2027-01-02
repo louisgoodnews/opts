@@ -8,7 +8,7 @@
 | **Parser Module** | `opts-omsi-off::parse` (`crates/opts-omsi-off/src/lib.rs`) |
 | **Encoding** | UTF-8 (2 files) or CP1252 (5 files) ; no BOM; no UTF-16 |
 | **Status** | 🟡 Draft — structure established from the installation by observation (counts, sizes, shapes); the meaning of the fields is ❓ |
-| **Last Updated** | 2026-11-29 |
+| **Last Updated** | 2027-01-02 |
 
 > ⚠️ **Draft.** Everything below is observed structure. Counts and shapes come from the 7 `.off` files on disk on 2026-11-29; no content is quoted (ADR-0002). Nothing was tested in OMSI. Statements marked ❓ are not established.
 
@@ -72,6 +72,7 @@ The free text of each werbungen file mentions the `*.cti` search twice; the two 
 - Crate `opts-omsi-off`: `parse(&[u8]) -> Result<OffFile, OffError>`. `OffFile { items: Vec<OffItem> }`; `OffItem { line, name, texture_class, texture_file }`.
 - Built on `opts-omsi-scan` (`decode_bytes`, `scan_blocks_with` with arity 3 for `item`).
 - Errors: `Empty`, `Encoding` (UTF-16 mark or NUL byte), `NoItem`, `TruncatedItem` (fewer than three parameter lines), `EmptyField`.
+- The reader does not check the keyword name: any keyword line in column 0, not only `[item]`, starts a block that is read as an item. Lines after the third parameter are dropped without an error, and lines beginning `//` or `#` are never parameters. The installed files give 42 items for 42 `[item]` blocks, so the sample holds no other keyword.
 - Result on the 7 installed files: 7 parsed without error; 42 items in total (the table above).
 - Tests: `crates/opts-omsi-off/tests/parse.rs` (synthetic fixtures only).
 

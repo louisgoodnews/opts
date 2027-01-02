@@ -362,7 +362,7 @@ A person is 1.76 m tall along **Y**, standing on Y ≈ 0; a bus interior is ≈ 
 
 ## 📎 Addendum — 2026-10-04: second corpus check (`.rdy`)
 
-The install also contains **5,590 `.rdy` files** (cached terrain meshes, see [misc types](../text/misc-types.md#rdy)) that are `.o3d` streams. All parse to EOF with this layout: 5,089 with header `84 19 07 01` and 501 with `84 19 05 01`; each has 3,721 vertices, 7,200 faces, one empty material, and 32-bit indices. This extends the header table: **flags bit 0 (32-bit indices) also applies to version 5**, and `05 01` is a new header variant (the table above lists `05 00` and `05 02` only).
+The install held **5,590 `.rdy` files** on the 2026-10-04 scan (superseded: 8,198 on 2026-11-29) (cached terrain meshes, see [misc types](../text/misc-types.md#rdy)) that are `.o3d` streams. All parse to EOF with this layout: 5,089 with header `84 19 07 01` and 501 with `84 19 05 01`; each has 3,721 vertices, 7,200 faces, one empty material, and 32-bit indices. This extends the header table: **flags bit 0 (32-bit indices) also applies to version 5**, and `05 01` is a new header variant (the table above lists `05 00` and `05 02` only).
 
 ## 🔗 Related Documents
 

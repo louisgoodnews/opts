@@ -2,8 +2,8 @@
 //!
 //! Reader for `.rdy` files: the cached terrain mesh of a map tile (`tile_<x>_<y>.map.terrain_N.rdy`).
 //! The spec (`docs/src/formats/text/misc-types.md`) says the container is the `.o3d` format, and the
-//! installation agrees: the headers are `84 19 05 01` or `84 19 07 01` followed by the `.o3d`
-//! vertex chunk `0x17`. So this crate does not parse the bytes itself. It delegates to
+//! installation agrees: the headers are `84 19 05 01` or `84 19 07 01`, then a 4-byte stamp and
+//! the `.o3d` vertex chunk `0x17`. So this crate does not parse the bytes itself. It delegates to
 //! [`opts_omsi_binary::formats::o3d`] and exposes the result under the `.rdy` name.
 //!
 //! Pure in-memory parser over a byte slice: no file I/O, no engine (ADR-0002). Census and header

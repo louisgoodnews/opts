@@ -2,7 +2,7 @@
 id: OPTS-141
 type: task
 title: "Visual check: AI traffic vehicles with and without AO"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: null
@@ -10,7 +10,7 @@ milestone: M-0176
 epic: null
 blocked_by: []
 relates_to: []
-commits: [1d1c1aa5]
+commits: [1d1c1aa5, 06c8bbcc]
 labels: []
 created: 2026-12-05
 updated: 2027-01-02
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | in progress: ZOLL van and Civic pass on same-traffic pairs, measured 2026-12-04 (`1d1c1aa5`); other vehicles, the skipped panes and the owner's look open |
+| **Status** | blocked: the owner's look at the van and Civic pairs is open |
 
 ## Problem
 
@@ -31,7 +31,7 @@ The glass copies on AI traffic (OPTS-138) have no visual check yet. The camera m
 ## Story 1.1: the coordinate conversion
 
 - [x] Find the mapping from `traffic.dump` agent (x, y) to the camera's frame. Done 2026-12-04: agent (x, y) is local to the 300 m tile, so world = tile × 300 + local (here tile (6, 16); the player's local position is (141.2, 141.7)). Checked: a camera 12 m west of agent 13 (world 1977.7, 4952.5), facing east, shows vehicles on the road ahead, including a white van at the expected place.
-- [ ] Record the mapping in `docs/dev/` next to the traffic tooling. Verified by: the note exists and names the two frames. Open: the note itself (this issue holds it for now).
+- [x] Record the mapping in `docs/dev/` next to the traffic tooling. Verified by: the note exists and names the two frames. Done 2027-01-02: [traffic-dump-frames.md](../../../dev/traffic-dump-frames.md) (`06c8bbcc`). The tile in the formula is the session's start tile, not the agent's tile.
 
 ## Story 1.2: the check
 
@@ -97,6 +97,8 @@ Q1 first: it decides whether the ticket closes or becomes the larger change.
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The two passing pairs are enough; the 38 skipped parts and the sync gap get a ticket; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
-  Follow-up: a new ticket is needed.
+  Follow-up: [OPTS-362](OPTS-362-glass-traffic-skipped-parts-and-sync-gap.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Look at the two pairs and confirm; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: An agent writes the mapping note in `docs/dev/`; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, the owner has to look at the two same-traffic pairs (decision 0099, OPTS-141 Q2, left open); the skipped parts and the sync gap are OPTS-362

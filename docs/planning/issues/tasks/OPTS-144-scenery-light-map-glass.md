@@ -2,7 +2,7 @@
 id: OPTS-144
 type: task
 title: "Scenery light maps on glass parts: check the exclusion"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | in progress: decision 0072 (option 2) is in code (`86701345`); night capture and owner's look open ([research note](../../../dev/research/iss144-2026-12-24.md)) |
+| **Status** | blocked: the night capture of a station pane needs a game run, then the owner's look |
 
 ## Problem
 
@@ -91,3 +91,5 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: An agent captures one station pane at night with AO on and off and records the numbers. The owner's look stays open; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Correct the wording in OPTS-140 (its Q1); see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, the night capture of one station pane with AO on and off needs a game run, and the owner's look is open (decision 0099, OPTS-144 Q1)

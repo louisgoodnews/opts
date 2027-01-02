@@ -2,7 +2,7 @@
 id: OPTS-148
 type: bug
 title: "Snow on splines, roads and trees appears and disappears with the camera distance"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | in progress: code trace only (`f28d5441`); owner decision 2026-12-21: a defect, to fix; no fix yet, the three-distance game capture comes first |
+| **Status** | blocked: the three-distance captures (Story 3.1) need a game run; no fix before them |
 
 ## Problem
 
@@ -143,3 +143,5 @@ The owner decided on 2026-12-21 that this is a defect to fix. The open question 
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: No fix before the three captures of Story 3.1; they choose between A and B; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, Story 3.1 needs three game captures at three camera distances with the same weather and time, and decision 0099 (OPTS-148 Q1) allows no fix before them; they also need the OMSI install

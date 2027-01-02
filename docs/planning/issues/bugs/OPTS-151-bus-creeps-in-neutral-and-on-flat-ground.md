@@ -2,7 +2,7 @@
 id: OPTS-151
 type: bug
 title: "The MAN SD200 creeps from rest in neutral and in drive with the pedal released"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage); the creep question from M-0073 and M-0123 |
-| **Status** | in progress: fix committed `513485ee` with regression tests; script reading, game measurement and owner check open |
+| **Status** | blocked: the script reading needs the OMSI installation; the before and after measurements and the owner look need a game run. |
 
 ## Problem
 
@@ -107,3 +107,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Keep the present rule, and confirm it by reading the main script, reported in our own words; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: The parking brake serves as the stop brake; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Measure in the game and have the owner look; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the script reading needs the OMSI installation; the before and after measurements and the owner look need a game run. Checked on `origin/master`: the fix `513485ee` is there (Story 6.2, second box). Story 6.1 (reading `man_sd80_main.osc`, decision 0099 Q1) and the third box of Story 6.2 are open.

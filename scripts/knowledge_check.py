@@ -3,6 +3,8 @@
 
 Finding kinds, one line each (the entry checks are in scripts/knowledge_check_fields.py):
   link       a relative Markdown link in `docs/knowledge/**/*.md` names a file that does not exist.
+             A line of an audit report (`reports/03-*`) that ends with `<!-- quoted -->` quotes a link and
+             is not checked (decision 0095, OPTS-108 Q1).
   anchor     a `#anchor` in such a link matches no heading (GitHub slug) or `<a id>` in the target file.
   source     a `###` entry in `docs/knowledge/glossary/*.md` has no evidence tag (strategy section 3.1:
              [C] [S] [H] [K] [M] [R], 📚, 🌐, ❓) or no link / `file:line` citation.
@@ -36,6 +38,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CENSUS_REPORT = os.path.join("reports", "01-installation-inventory.md")
 EVIDENCE = re.compile(r"\[(?:C|S|H|K|M|R)(?:\]|:)|📚|🌐|❓")
 CITATION = re.compile(r"\]\([^)\s]+\)|\w[\w./\\-]*\.\w+:\d+")
+QUOTE_MARK = "<!-- quoted -->"
+QUOTE_REPORTS = HUB.replace(os.sep, "/") + "/reports/03-"
 
 
 def check_links(root):
@@ -44,11 +48,14 @@ def check_links(root):
     for f in sorted(glob.glob(os.path.join(root, HUB, "**", "*.md"), recursive=True)):
         rel = rel_path(f, root)
         text = strip_fences(read(f))
+        lines = text.split("\n")
         for m in re.finditer(r"\]\(([^)\s]+)\)", text):
             url = m.group(1)
             if url.startswith(("http://", "https://", "mailto:")):
                 continue
             line = text.count("\n", 0, m.start()) + 1
+            if rel.startswith(QUOTE_REPORTS) and lines[line - 1].rstrip().endswith(QUOTE_MARK):
+                continue
             path, _, frag = url.partition("#")
             target = f if not path else os.path.normpath(os.path.join(os.path.dirname(f), path))
             if not os.path.exists(target):

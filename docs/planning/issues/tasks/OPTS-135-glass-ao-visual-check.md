@@ -2,7 +2,7 @@
 id: OPTS-135
 type: task
 title: "Visual check of glass with ambient occlusion"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-135 (Epic 4 of [M-0175](../../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
 | **Milestone** | [M-0175](../../../src/roadmap/phase-12/M-0175.md) |
-| **Status** | in progress: the owner accepted the before and after images (`fc48e17f`); Story 4.1 and bookkeeping boxes are unticked, and M-0175 (2026-12-13) still asks for a human sign-off |
+| **Status** | blocked: the cabin-pose comparison (Story 4.1) needs a game run, then the owner's look |
 
 ## Goal
 
@@ -78,3 +78,5 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Repeat Story 4.1 and record the numbers; then the owner looks once more; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: After Q1, one line in M-0122 with the commit; the board is generated from the ticket; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, Story 4.1 needs a game run at `bus_interior` (AO on and off) and then the owner's look (decision 0099, OPTS-135 Q1); Story 4.2 follows it

@@ -385,7 +385,9 @@ use         = "use" path end
 element     = "public"? (struct | error | trait | impl | enum | fn | sequence)
 struct      = "struct" TypeName "{" items(field) "}"
 error       = "error" TypeName ("{" items(field) "}")?
-field       = "state"? name ":" type ("=" expression)?
+field       = "state"? name ":" type ("=" expression)? ("on" "fault" pattern)? moves?   // "on fault" and "moves": state only (part 4, 4.6)
+            | "option" name ":" type "=" expression     // part 2, section 2.5
+moves       = "moves" "{" items(Case "=>" Case ("," Case)*) "}"
 trait       = "trait" TypeName (":" path ("+" path)*)? "{" ((out | signature block?) end)* "}"
 out         = "out" name ":" type
 impl        = "impl" "mut"? (path "for")? path "{" ((outvalue | set | fn | sequence) end)* "}"
@@ -470,6 +472,6 @@ A compiler passes when it reports exactly the named errors in exactly these line
 | O1 | A calculated value outside its range: hold it at the end, or a fault? | Decided 2026-12-31: held at the nearest end and reported once per run; only a 64-bit overflow is a fault (section 1.2) |
 | O2 | `text` for displays: is a limit of characters part of the type? | Decided 2026-12-31: no, part of the display (section 1.2) |
 | O3 | Naming every argument but the first: too strict for `clamp(x, 0, 1)`? | Decided 2026-12-31: the maths of `std` may be marked as an exception; all other functions keep `A140` (section 1.5) |
-| O4 | The unit list: what do weather and heating still need? | **Open** until the first real uses of weather and heating; they come with the domain steps of [ADR-0061](../adr/0061-anima-language.md) (order of work, step 5). Not decided in advance |
+| O4 | The unit list: what do weather and heating still need? | Decided 2027-01-02: units for weather and heating come with their domain steps ([ADR-0061](../adr/0061-anima-language.md), order of work, step 5; [decision 0097](../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md)) |
 | O5 | Generic structs written by authors, such as `Buffer<T>` | Decided 2026-12-31: not in edition 2027; the generic types are those of the language, `Port<medium>` included (section 1.2) |
-| O6 | Lists begin at 1. This suits "door 1" and OMSI authors less than programmers expect | **Open** until a test with authors. 1 stays in the text (section 1.6). No milestone names this test yet |
+| O6 | Lists begin at 1. This suits "door 1" and OMSI authors less than programmers expect | Decided 2027-01-02: lists begin at 1 (section 1.6), to be tested with authors; no milestone names this test yet ([decision 0097](../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md)) |

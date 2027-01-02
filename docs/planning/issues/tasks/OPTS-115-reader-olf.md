@@ -2,7 +2,7 @@
 id: OPTS-115
 type: task
 title: "Reader for `.olf` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-115 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`8559dad1`, 40/42 installed files parse); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: the owner's sign-off of the spec page (decision 0095) is pending |
 
 ## Problem
 
@@ -88,3 +88,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Record the four gaps as ❓ in the spec; no code change; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: The two files stay listed as exceptions; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: blocked, the owner's sign-off of the spec page (decision 0095) is pending. The four review gaps are recorded as ❓ in `misc-types.md` (`93490767`, decision 0095 Q1). Tests were not re-run.

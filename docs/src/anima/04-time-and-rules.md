@@ -404,7 +404,7 @@ answer      = "ok" ("(" name ")")? | "error" ("(" (path | name (":" path)?) ")")
 
 trait      += question | event                      // in the braces
 struct     += event | connect
-field      += "state" name ":" type "=" expression ("on" "fault" pattern)? "moves" "{" items(Case "=>" Case ("," Case)*) "}"
+// state fields with "on fault" and "moves": the production "field" of part 1, section 1.12
 question    = "question" name "(" parameters? ")" ("->" type)? fails?
 event       = "event" name "(" parameters? ")"
 impl       += on
@@ -430,6 +430,6 @@ type       += "Port" "<" ("Air" | "Current" | "Heat") ">"
 | :--- | :--- | :--- |
 | O1 | A short form for creating and starting an `Async` in one line? | Decided 2026-12-31: `new Async(self.boot).execute()` is an expression that gives the `Async`; no extra word (section 4.2) |
 | O2 | Is a slideshow with times better as a table than as ten lines? | Decided 2026-12-31: both; a `for` over a list of records of image and time is ordinary Anima (section 4.1) |
-| O3 | Is three faults in a row the right number? | **Open** until proof 1 has measured the faults of real scripts ([ADR-0061](../adr/0061-anima-language.md), Acceptance). Three stays in the text |
-| O4 | Which media do connections need besides air, current and heat? Coolant, fuel, data between control units | Decided 2026-12-31: coolant is the next medium, not yet in the table; data between control units are events and questions (section 4.9). **Open:** fuel, which the tendency does not name |
-| O5 | Conversations between two people | **Open** until proof 2 has tried it ([ADR-0061](../adr/0061-anima-language.md), Acceptance). The tendency is a sequence with questions |
+| O3 | Is three faults in a row the right number? | Decided 2027-01-02: three, until proof 1 has measured the faults of real scripts ([ADR-0061](../adr/0061-anima-language.md), Acceptance; [decision 0097](../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md)) |
+| O4 | Which media do connections need besides air, current and heat? Coolant, fuel, data between control units | Decided 2026-12-31: coolant is the next medium, not yet in the table; data between control units are events and questions (section 4.9). Decided 2027-01-02: fuel is decided when a vehicle needs it ([decision 0097](../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md)) |
+| O5 | Conversations between two people | Decided 2027-01-02: a sequence with questions until proof 2 has tried it ([ADR-0061](../adr/0061-anima-language.md), Acceptance; [decision 0097](../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md)) |
