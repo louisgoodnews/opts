@@ -116,3 +116,23 @@ Pinned master `badde6d11a747cca9d47f901e21775a40adca080`. Read `crates/opts-mode
 - Candidate tests: stable instance identity across unload/reload; frame transform roundtrip and explicit map connectors; stable lane key across rebuild; deterministic zone transitions at defined sampling policy; resource accounting against solver outputs; regional rule selection without bypassing hard constraints. These are proposed tests, not executed results.
 
 No Rust changes, tests or CI run. This completes a targeted first evidence pass across all eleven contracts, not exhaustive inventory or ADR approval. Next consolidate ownership/dependency matrix, verify existing ticket overlap and milestone intake, and propose minimal event slice acceptance before implementation. PR #67 remains draft; status unchanged.
+
+## Consolidated review and intake recommendation (2027-01-02)
+
+| Contract | Existing owner / evidence | Next dependency or gap |
+| --- | --- | --- |
+| Events | TrafficWorld, host drain, M-0118 design | OPTS-366 single publication boundary |
+| Hybrid replay | OPTS-191, ADR 0070/0071, SaveRegistry | M-0184, consistent checkpoint offsets |
+| Types | opts-model schema, OPTS-223 host manifest | shared public schema ownership |
+| Services | compiled Bevy composition | provider resolution inventory incomplete |
+| Modules | native pack and Bevy plugins | dependency/lifecycle/trust inventory incomplete |
+| Scheduler | FixedUpdate, Update chains, SessionEnvironment | explicit authoritative phase/tick mapping |
+| Entities | native object and part IDs, ECS | persistent instance identity |
+| Spatial | TileGrid, ZoneTracker | world frames and residency policy |
+| Networks | LaneGraph stable keys | shared contracts, explicit map connectors |
+| Resources | electric drive solver | typed transfers and metering semantics |
+| Rules | CrossingGates and technical limits | regional/historical policy selection |
+
+M-0118 explicitly excludes implementation. Retract earlier candidate assignment of OPTS-366 to M-0118; coordinate its existing consumers M-0102/M-0098/M-0115, select an implementation milestone through intake. Existing event-system.md is unapproved: keep per-world fan-out and diagnostics, distinguish commands from facts, reconcile Bevy frame sequence with simulation substep provenance and headless ownership. Any crate boundary change requires reviewed ADR; no new crate required by first slice. OPTS-366 now contains proposed bounded scope and test criteria. OPTS-367 must respect OPTS-223/255/258 and existing Anima semantics; OPTS-368 coordinates M-0184 and ADR0071 rather than duplicate OPTS-191.
+
+Review recommendation: approve the minimal slice contract before broader scheduler/world refactoring. Remaining blockers: implementation milestone assignment, all-branch ticket ID verification, generated planning checks, independent review of design and boundary decisions, incomplete provider/module inventory and local strict CI. Do not mark OPTS-365 done or OPTS-366 ready based on this evidence alone. No Rust changes or tests executed.
