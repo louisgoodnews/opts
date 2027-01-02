@@ -30,7 +30,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 22 | [OPTS-098](issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md) | Reconcile the evidence legend and the "no mutation tests" statements | task | high | major | blocked | - | - |
 | 23 | [OPTS-100](issues/tasks/OPTS-100-texture-fallback-chain.md) | Settle the texture fallback chain against the spec and the code | task | high | major | blocked | - | - |
 | 24 | [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) | Trace the readers of .prt, .hole, .dsc and .mp3 | task | high | major | blocked | - | - |
-| 25 | [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) | Epic: decouple the five crates from Bevy through the opts-bevy facade | epic | high | major | in-progress | - | - |
+| 25 | [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) | Epic: decouple the five crates from Bevy through the opts-bevy facade | epic | high | major | blocked | - | - |
 | 26 | [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) | Epic: direct Bevy dependencies outside the exempt crates (rule 4) | epic | high | major | in-progress | - | - |
 | 27 | [OPTS-136](issues/bugs/OPTS-136-glass-brightens-with-ao.md) | Window glass brightens and speckles with screen-space ambient occlusion on | bug | high | major | in-progress | M-0175 | - |
 | 28 | [OPTS-141](issues/tasks/OPTS-141-glass-visual-traffic.md) | Visual check: AI traffic vehicles with and without AO | task | high | - | in-progress | M-0176 | - |
