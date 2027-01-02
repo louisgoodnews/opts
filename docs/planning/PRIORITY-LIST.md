@@ -100,7 +100,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 92 | [OPTS-256](issues/tasks/OPTS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | blocked | M-0208 | - |
 | 93 | [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | blocked | M-0208 | - |
 | 94 | [OPTS-258](issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | blocked | M-0208 | - |
-| 95 | [OPTS-260](issues/tasks/OPTS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
+| 95 | [OPTS-260](issues/tasks/OPTS-260-anima-lexer.md) | Anima lexer | task | medium | - | blocked | M-0209 | - |
 | 96 | [OPTS-261](issues/tasks/OPTS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | OPTS-260 |
 | 97 | [OPTS-262](issues/tasks/OPTS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | blocked | M-0209 | OPTS-261 |
 | 98 | [OPTS-263](issues/tasks/OPTS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | blocked | M-0209 | OPTS-262 |
