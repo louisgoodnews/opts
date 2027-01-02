@@ -91,3 +91,15 @@ Pinned master `badde6d11a747cca9d47f901e21775a40adca080`. Read `crates/opts-game
 - Candidate tests: identical input/tick stream under different render cadences; pause freezes authoritative steps/waits; time scale changes step count not physics dt; civil clock jumps do not rewind event sequence; environment revision visible at specified phase; preserve current traffic chain and rail dependency ordering. Existing schedule code is evidence only, not a passing test result.
 
 No Rust changes, tests or CI run. Full transitive schedule graph and actual environment update implementation still need review. PR #67 remains draft; no planning status changes.
+
+## Registry and module foundations (2027-01-02)
+
+Pinned master `badde6d11a747cca9d47f901e21775a40adca080`. Read `crates/opts-model/src/{schema_registry,project_manifest}.rs`, `crates/opts-game/src/{settings_registry/registry,save/registry}.rs`, OPTS-223 ticket, and previously inspected Bevy/game plugin composition.
+
+- Native schema REGISTRY is a static document-kind/version/key catalogue for project and tile, with declared bidirectional serialization coverage tests. It is not a general runtime type registry. ProjectManifest v1 stores name and next_free_id; do not confuse it with a module dependency manifest.
+- OPTS-223/M-0202 already mandates a single host manifest generating the checker catalogue, typed handles and declared output writes; decision 0097 resolves throttle fraction and manifest-derived types. Reconcile platform public schemas with this work rather than create competing Anima catalogue. Ticket remains backlog with OPTS-222 dependency recorded; stale dependency note requires verification before changing it.
+- SettingsRegistry uses BTreeMap descriptors, typed value normalization and capability checks; duplicate key keeps first with warning. SaveRegistry registers versioned capture/apply/migrate/check callbacks, restore stages/order and required flag; duplicate ID replaces previous. Both are useful specialized contracts, not interchangeable global registries. Public module/type collision policy should reject ambiguity, with explicit replacement only when authorized; preserve existing behavior until migration reviewed.
+- SaveRegistry callbacks accept Bevy World and JSON; useful lifecycle precedent but not proof of headless checkpoint support or atomic capture. Required-section failures, event offsets and pending waits need reconciliation with replay work.
+- Existing Bevy plugin composition and register_type calls provide compiled integration and reflection. Keep adapters; no evidence here of a general service provider resolver, dependency graph or sandboxed module lifecycle. Do not claim absence repository-wide without further inventory. Proposed module manifest should reference existing schema, host, settings and persistence contracts rather than flatten them into one untyped map. No new crate proposed yet.
+
+No Rust changes, tests or CI run. Service provider and package lifecycle inventory remains incomplete; status unchanged.
