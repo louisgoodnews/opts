@@ -2,13 +2,13 @@
 id: OPTS-226
 type: task
 title: "Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
 milestone: M-0202
 epic: null
-blocked_by: []
+blocked_by: [OPTS-224]
 relates_to: [OPTS-224]
 commits: [54ba48d4]
 labels: []
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | partly done 2026-12-27: L2 editing buffer in `opts-script-lang` (`54ba48d4`, on `master`); the `opts-gui` view and features 1, 3 to 8 are open. OPTS-224 (T5, Run/Stop) is open. Hand-back: [iss226-editor-mvp-handback.md](../../../dev/research/iss226-editor-mvp-handback.md). |
+| **Status** | blocked: feature 6 (Run and Stop) needs OPTS-224, which is blocked, and the desktop checklist needs the owner's desktop. |
 | **Area** | scripting language, runtime, editor |
 | **Strategy item** | T7 in [219-strategy.md](../../../dev/research/opts-scripting/219-strategy.md), section 5 |
 
@@ -99,3 +99,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Keep `bevy_text::EditableText`; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q2.** Decision 2027-01-02: The first version ships without Run and Stop; they follow with OPTS-224. T7 of the strategy is complete only then; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Run the desktop checklist once the view exists; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b09: blocked, feature 6 (Run and Stop) needs OPTS-224, which is blocked, and the desktop checklist needs the owner's desktop.
+
+Decision 0097 (Q2) lets a first version ship without Run and Stop, but T7 is complete only with them. The `opts-gui` view (features 1, 3 to 5, 7, 8) is not on master and can be built before OPTS-224 lands.
