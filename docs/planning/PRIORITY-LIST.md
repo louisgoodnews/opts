@@ -76,7 +76,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 68 | [OPTS-145](issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md) | Epic: editor builder tool for procedural generation, and an asset library | epic | medium | - | backlog | M-0181 | - |
 | 69 | [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) | The in-game Settings pane does not scroll | bug | medium | - | in-progress | - | - |
 | 70 | [OPTS-148](issues/bugs/OPTS-148-snow-cover-flickers-with-camera-distance.md) | Snow on splines, roads and trees appears and disappears with the camera distance | bug | medium | - | in-progress | - | - |
-| 71 | [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) | The MAN SD200 creeps from rest in neutral and in drive with the pedal released | bug | medium | - | in-progress | - | - |
+| 71 | [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) | The MAN SD200 creeps from rest in neutral and in drive with the pedal released | bug | medium | - | blocked | - | - |
 | 72 | [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) | Rail vehicles drive on the normal railroads, not on their own track | bug | medium | - | in-progress | - | - |
 | 73 | [OPTS-163](issues/tasks/OPTS-163-perf-zero-copy-omsi-read.md) | OMSI tiles and meshes are read whole and bone payloads are copied | task | medium | - | backlog | M-0192 | - |
 | 74 | [OPTS-167](issues/tasks/OPTS-167-perf-n3-script-tape.md) | N3: compile vehicle scripts to a flat tape per vehicle class (research) | task | medium | - | backlog | M-0194 | - |

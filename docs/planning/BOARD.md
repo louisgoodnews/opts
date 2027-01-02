@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 87 | 0 | 97 | 38 | 111 |
+| 86 | 0 | 97 | 39 | 111 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (87)
+## In Progress (86)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -84,7 +84,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · M-0176
 - 🟡 [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug
 - 🟡 [OPTS-148](issues/bugs/OPTS-148-snow-cover-flickers-with-camera-distance.md) Snow on splines, roads and trees appears and disappears with the camera distance · bug
-- 🟡 [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) The MAN SD200 creeps from rest in neutral and in drive with the pedal released · bug
 - 🟡 [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) Rail vehicles drive on the normal railroads, not on their own track · bug
 - 🟡 [OPTS-197](issues/tasks/OPTS-197-m0066-lead-signoff-and-size-limit-test.md) Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) · task
 - 🟡 [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · M-0201
@@ -249,7 +248,7 @@ _None._
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
 
-## Blocked (38)
+## Blocked (39)
 
 - 🟠 [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task
 - 🟠 [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic
@@ -263,6 +262,7 @@ _None._
 - 🟠 [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) Trace the readers of .prt, .hole, .dsc and .mp3 · task
 - 🟠 [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · M-0188
 - 🟠 [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · blocked by OPTS-318
+- 🟡 [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) The MAN SD200 creeps from rest in neutral and in drive with the pedal released · bug
 - 🟡 [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · M-0202 · blocked by OPTS-223
 - 🟡 [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) Script determinism test and local CI modules 36, 38, 39 · task · M-0202 · blocked by OPTS-223, OPTS-226
 - 🟡 [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) allocation count and timing of the OMSI tile scanner · task
