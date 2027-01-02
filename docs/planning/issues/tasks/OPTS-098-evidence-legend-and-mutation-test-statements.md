@@ -13,7 +13,7 @@ relates_to: []
 commits: [e9e30085, df796fd5]
 labels: []
 created: 2026-11-27
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # OPTS-098: Reconcile the evidence legend and the "no mutation tests" statements
@@ -124,3 +124,18 @@ Trivial: the duplicate ID in `docs/src/formats/map/tiles.md` (ticket item 10). A
 Sixteen headings use 🌐 as a section marker, not as the evidence tag (ticket item 9). Owner decides whether to change the heading icon. Recommendation: leave it, since the overview now says so.
 
 If the owner defers: the legend is fixed, but the records question and the `[M]` claims stay as they are.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **R1.** Decision 2027-01-02: Demote each `[M]` claim without a record to ❓, and restore it when the record is found; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R2.** Decision 2027-01-02: Demote Q-M01 to Q-M03 and lines 140, 142 and 153 to ❓ in the same way; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R3.** Decision 2027-01-02: Reword each line to say what that page tested; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R4.** Decision 2027-01-02: Soften them to what a record shows; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R5.** Decision 2027-01-02: `[M]` means a Mutation Kit test and `[R]` an item of the field report, nothing else. "Measured with our tools" and "observed in a run" become a new tag `[T]`, defined in the overview. The `[M]` in `org.md:21` ("observed in-game") becomes ❓ until the run is named; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R6.** Decision 2027-01-02: Relabel to the overview meanings; a spec is cited by a link, not by `[S]`; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R7.** Decision 2027-01-02: Add them with the definitions that the three pages give: read or measured, estimate, proposal; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R8.** Decision 2027-01-02: Update `strategy.md` and the ticket to the real number, including the tags added by R5 and R7; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R9.** Decision 2027-01-02: Keep the icon and the legend note; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **R10.** Decision 2027-01-02: Confirm Q-M11; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

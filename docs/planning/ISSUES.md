@@ -4,7 +4,7 @@
 
 328 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (96)
+## Backlog (92)
 
 - [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [OPTS-177](issues/tasks/OPTS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -21,7 +21,6 @@
 - [OPTS-176](issues/tasks/OPTS-176-perf-c3-opts-derived.md) C3: new crate `opts-derived` (L1) for the content-addressed store · task · high · M-0198 · deferred
 - [OPTS-178](issues/tasks/OPTS-178-perf-c5-opts-simd-math.md) C5: new crate `opts-simd-math` (L1) for batched IDM and ground probes · task · high · M-0200
 - [OPTS-184](issues/tasks/OPTS-184-perf-q5-traffic-index-crate.md) Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module · task · high · M-0196
-- [OPTS-240](issues/tasks/OPTS-240-owner-decision-unsafe-counting-allocator.md) owner decision: how allocation counts are taken in benches and tests · task · high
 - [OPTS-242](issues/tasks/OPTS-242-perf-spawn-batch-measurement.md) measure the apply cost of tile spawns before any spawn batch · task · high · M-0189
 - [OPTS-276](issues/bugs/OPTS-276-ahlheim-v5-eichenhoehe-bf-curbs-below-the-ground-one-slab-over-the-roa.md) Ahlheim V5 Eichenhöhe Bf: curbs below the ground; one slab over the road · bug · high · M-0090
 - [OPTS-279](issues/bugs/OPTS-279-bus-stop-sign-fonts-are-too-small-any-stop-of-ahlheim-v5.md) Bus-stop sign fonts are too small (any stop of Ahlheim V5) · bug · high · M-0100
@@ -47,7 +46,6 @@
 - [OPTS-179](issues/tasks/OPTS-179-perf-c6-opts-gpu-cull-deferred.md) C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred · task · medium · deferred
 - [OPTS-223](issues/tasks/OPTS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted · task · medium · M-0202
 - [OPTS-238](issues/tasks/OPTS-238-perf-lane-sample-cache-and-obstacle-pass.md) cache lane sample lists and measure the obstacle pass · task · medium · M-0195
-- [OPTS-239](issues/tasks/OPTS-239-perf-collision-grid-csr-bench.md) CSR collision grid bench against the HashMap grid · task · medium · M-0196
 - [OPTS-282](issues/bugs/OPTS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt · bug · medium
 - [OPTS-283](issues/bugs/OPTS-283-bremen-borchsholt-street-texture.md) Bremen Borchsholt: street texture · bug · medium
 - [OPTS-284](issues/bugs/OPTS-284-berlin-westerwaldstrasse-floating-cars.md) Berlin Westerwaldstraße: floating cars · bug · medium
@@ -59,7 +57,6 @@
 - [OPTS-311](issues/bugs/OPTS-311-vehicle-assets-are-not-released-on-despawn.md) Vehicle assets are not released on despawn · bug · medium · M-0108
 - [OPTS-318](issues/epics/OPTS-318-replay-driven-frame-benchmark.md) Epic: replay-driven frame benchmark from the scripted drive · epic · medium
 - [OPTS-323](issues/tasks/OPTS-323-anima-performance-spec-decisions.md) Anima performance: owner decisions D1 to D5 · task · medium · docs · decision
-- [OPTS-331](issues/tasks/OPTS-331-owner-decisions-from-cross-runtime-proposals.md) Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) · task · medium · decision · research
 - [OPTS-043](issues/gaps/OPTS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [OPTS-046](issues/gaps/OPTS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
 - [OPTS-050](issues/gaps/OPTS-050-virtual-reality.md) Virtual reality has no decision · gap · low · deferred
@@ -85,7 +82,6 @@
 - [OPTS-308](issues/stories/OPTS-308-camera-does-not-follow-the-steering.md) Camera does not follow the steering · story · low
 - [OPTS-309](issues/tasks/OPTS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) 3D vehicle preview in the spawn menu, with repaints and modules live · task · low
 - [OPTS-310](issues/stories/OPTS-310-ego-view-linked-to-the-player-character-is-missing.md) Ego view linked to the player character is missing · story · low
-- [OPTS-312](issues/bugs/OPTS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) W cannot be bound in the tram layout, although the page says it is free · bug · low · M-0141
 - [OPTS-339](issues/tasks/OPTS-339-frame-labels-disagree-between-the-o3d-vehicle-and-animation.md) Frame labels disagree between the o3d, vehicle and animation pages; the scenery-to-mesh frame is not stated · task · low · docs · research
 - [OPTS-340](issues/tasks/OPTS-340-face-winding-rule-conflicts-o3d-says-counter-clockwise-in.md) Face winding rule conflicts: o3d says counter-clockwise in mesh space, content-assets says winding is reversed on import · task · low · docs · research
 - [OPTS-341](issues/tasks/OPTS-341-box-conventions-conflict-scenery-boxes-are-half-extents-vehicle.md) Box conventions conflict: scenery boxes are half-extents, vehicle boxes are full extents, and one register path doubles the scenery value · task · low · docs · research
@@ -107,7 +103,7 @@
 
 _None._
 
-## In Progress (123)
+## In Progress (122)
 
 - [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -193,7 +189,6 @@ _None._
 - [OPTS-076](issues/tasks/OPTS-076-pedestrians-crossings-holidays-lod.md) Pedestrians: crossings and signals, holidays, separation and LOD · task · low · M-0050
 - [OPTS-077](issues/tasks/OPTS-077-cash-desk-and-boarding-gaps.md) Passengers: the cash desk and open boarding items · task · low · M-0101
 - [OPTS-078](issues/tasks/OPTS-078-ai-scripts-near-the-player.md) AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model · task · low · M-0103
-- [OPTS-082](issues/gaps/OPTS-082-credits-screen-missing.md) There is no Credits screen · gap · low
 - [OPTS-090](issues/epics/OPTS-090-epic-split-opts-light-quality.md) Epic: split opts-light-quality into smaller crates · epic · low
 - [OPTS-092](issues/epics/OPTS-092-epic-split-opts-spatial-zones.md) Epic: split opts-spatial-zones into smaller crates · epic · low
 - [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) Epic: opts-debugger, a development toolkit crate · epic · low
@@ -235,11 +230,11 @@ _None._
 
 ## Blocked (19)
 
-- [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · high · M-0188 · blocked by OPTS-240
+- [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · high · M-0188
 - [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · high · blocked by OPTS-318
 - [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · medium · M-0202 · blocked by OPTS-223
 - [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) Script determinism test and local CI modules 36, 38, 39 · task · medium · M-0202 · blocked by OPTS-223, OPTS-226
-- [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) allocation count and timing of the OMSI tile scanner · task · medium · blocked by OPTS-240
+- [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) allocation count and timing of the OMSI tile scanner · task · medium
 - [OPTS-261](issues/tasks/OPTS-261-anima-parser-declarations.md) Anima parser: declarations and types · task · medium · M-0209 · blocked by OPTS-260
 - [OPTS-262](issues/tasks/OPTS-262-anima-parser-statements.md) Anima parser: statements and expressions · task · medium · M-0209 · blocked by OPTS-261
 - [OPTS-263](issues/tasks/OPTS-263-anima-type-checker.md) Anima type checker without ownership · task · medium · M-0209 · blocked by OPTS-262
@@ -249,13 +244,13 @@ _None._
 - [OPTS-320](issues/epics/OPTS-320-anima-compile-speed.md) Epic: Anima compile speed (parse, check, startup) · epic · medium · docs · research · blocked by OPTS-260
 - [OPTS-321](issues/epics/OPTS-321-anima-runtime-speed-and-memory.md) Epic: Anima run speed and memory per instance · epic · medium · docs · research · blocked by OPTS-262, OPTS-323
 - [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) Epic: chain-cache key from a generator fingerprint instead of a constant (P1) · epic · medium · research · performance · textures · blocked by OPTS-326
-- [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · medium · research · build · tests · blocked by OPTS-331
+- [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · medium · research · build · tests
 - [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · medium · research · performance · streaming · blocked by OPTS-326
 - [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by OPTS-208
 - [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by OPTS-270, OPTS-271
-- [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326, OPTS-331
+- [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326
 
-## Closed (90)
+## Closed (95)
 
 - [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -283,6 +278,7 @@ _None._
 - [OPTS-192](issues/stories/OPTS-192-opts-cli-command-groups.md) opts-cli command groups, `--dry-run` and shell completions · story · high · M-0182 · completed
 - [OPTS-229](issues/tasks/OPTS-229-gate-runner-lock-and-oserror.md) Gate runner: take the build lock itself and survive console write errors · task · high · completed
 - [OPTS-233](issues/tasks/OPTS-233-process-gate-rules-rewrite.md) CLAUDE.md section 4: rewrite the gate rules for change-based gating · task · high · completed
+- [OPTS-240](issues/tasks/OPTS-240-owner-decision-unsafe-counting-allocator.md) owner decision: how allocation counts are taken in benches and tests · task · high · completed
 - [OPTS-244](issues/bugs/OPTS-244-runner-skipped-count.md) Gate summary says 0 skipped while tests were skipped · bug · high · M-0052 · completed
 - [OPTS-245](issues/tasks/OPTS-245-git-hook-not-installed.md) The git pre-commit hook is not installed in this clone · task · high · completed
 - [OPTS-246](issues/tasks/OPTS-246-owner-decisions-batch.md) Owner decisions open after the 2026-12-27 research · task · high · completed
@@ -315,10 +311,12 @@ _None._
 - [OPTS-234](issues/tasks/OPTS-234-hook-evidence-reuse.md) Gate: reuse hook evidence for clippy, rustdoc and format when the tree is unchanged · task · medium · completed
 - [OPTS-236](issues/tasks/OPTS-236-perf-ai-traffic-writes-per-frame.md) AI traffic script path calls `writes()` per name per vehicle per frame · task · medium · M-0194 · completed
 - [OPTS-237](issues/tasks/OPTS-237-perf-script-vm-dispatch-bench.md) script VM dispatch bench for the tape decision · task · medium · M-0194 · completed
+- [OPTS-239](issues/tasks/OPTS-239-perf-collision-grid-csr-bench.md) CSR collision grid bench against the HashMap grid · task · medium · M-0196 · completed
 - [OPTS-243](issues/tasks/OPTS-243-owner-decision-chrono-overlay-tile-prefetch.md) owner decision: should Chrono-overlay tiles use the prefetched base parse? · task · medium · completed
 - [OPTS-247](issues/tasks/OPTS-247-lock-wrappers-into-repo.md) Build-lock wrappers live in the scratch folder · task · medium · M-0052 · completed
 - [OPTS-248](issues/bugs/OPTS-248-main-checkout-drift.md) Main checkout falls behind after worktree pushes · bug · medium · M-0052 · completed
 - [OPTS-250](issues/tasks/OPTS-250-board-status-sweep-2026-12-27.md) Board and issue statuses drift again after the 2026-12-27 merges · task · medium · M-0182 · completed
+- [OPTS-331](issues/tasks/OPTS-331-owner-decisions-from-cross-runtime-proposals.md) Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) · task · medium · completed · decision · research
 - [OPTS-333](issues/tasks/OPTS-333-align-with-agentic-starter-template.md) Check the repository layout against the current Agentic Starter for Rust template and list the remaining gaps · task · medium · M-0182 · completed · planning · research
 - [OPTS-004](issues/bugs/OPTS-004-control-token-argv.md) Control token on command line and in shell history · bug · low · M-0043 · completed
 - [OPTS-018](issues/bugs/OPTS-018-bloom-hdr-docs.md) Bloom needs HDR (undocumented); intensities unmeasured; one test · bug · low · M-0122 · completed
@@ -331,6 +329,7 @@ _None._
 - [OPTS-052](issues/tasks/OPTS-052-vehicle-component-swaps.md) Vehicle component swaps (displays, on-board computer, ticket printer) · task · low · M-0169 · completed
 - [OPTS-069](issues/tasks/OPTS-069-world-loader-home-in-opts-bevy.md) The world loader is not in opts-bevy as M-0046 planned · task · low · M-0046 · completed
 - [OPTS-079](issues/tasks/OPTS-079-course-geometry-research-approval.md) Course geometry and path recognition: research waiting for approval · task · low · M-0105 · completed
+- [OPTS-082](issues/gaps/OPTS-082-credits-screen-missing.md) There is no Credits screen · gap · low · completed
 - [OPTS-086](issues/epics/OPTS-086-epic-split-opts-sim-passengers.md) Epic: split opts-sim-passengers into smaller crates · epic · low · completed
 - [OPTS-087](issues/epics/OPTS-087-epic-split-opts-omsi-text.md) Epic: split opts-omsi-text into smaller crates · epic · low · completed
 - [OPTS-088](issues/epics/OPTS-088-epic-split-opts-audio.md) Epic: split opts-audio into smaller crates · epic · low · completed
@@ -345,5 +344,6 @@ _None._
 - [OPTS-207](issues/stories/OPTS-207-pin-the-blender-cli-version-sha-256-and-record-the-verified-flags.md) Detect and record the Blender version; declare the supported range · story · low · M-0201 · completed
 - [OPTS-212](issues/stories/OPTS-212-sdk-primer-topic-index-and-size-guard.md) SDK primer, topic index and size guard · story · low · M-0201 · completed
 - [OPTS-249](issues/bugs/OPTS-249-iss221-status-stale.md) OPTS-221 ticket still says not merged · bug · low · completed
+- [OPTS-312](issues/bugs/OPTS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) W cannot be bound in the tram layout, although the page says it is free · bug · low · M-0141 · completed
 - [OPTS-335](issues/tasks/OPTS-335-rustfmt-toml-from-template.md) Add rustfmt.toml with width 100 and Unix newlines; the edition stays 2021 until the owner decides · task · low · completed · tooling · template
 - [OPTS-336](issues/tasks/OPTS-336-template-prompt-and-item-doc.md) Adopt the template's standard-crates prompt and item-doc template, or record why not · task · low · completed · docs · template

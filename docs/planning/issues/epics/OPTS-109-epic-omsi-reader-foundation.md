@@ -13,7 +13,7 @@ relates_to: []
 commits: [c7a669a0]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-109: Epic: an OMSI reader foundation (file lookup and reading, text and binary branches)
@@ -131,3 +131,12 @@ Out of scope for this epic per the ticket (follow-up issue when stage 3 exists).
 **Evidence.** ADR lines 19, 28 and 48 (read). The `opts-omsi-text` crate and decision 0052 file were not opened here (unverified).
 
 **Owner needs:** confirm Q1 (A) and Q2 (drop); assign the milestone (Q3).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Accept the graph as built and amend the Done-when; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Generic chunk walking is out of scope; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: Open a ticket for texture decoding now; the owner assigns its milestone; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+  Follow-up: a new ticket is needed.

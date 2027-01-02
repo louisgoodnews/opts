@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-270: Research: findings of the earlier project and the state of the art
@@ -39,3 +39,9 @@ One open question: how is the owner's earlier project made accessible?
 - **c. Drop part 1.** Benefit: simpler. Cost: prior work is lost.
 - **Evidence:** ticket line 25 (not online; do not guess its content). The starting survey is `docs/dev/research/blender-toolkit/205-novel-approaches.md` (its summary was read in part only).
 - **Owner needs:** access to the earlier project, when it is available.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Option b: the state-of-the-art part starts now and part 1 stays open. Access to the earlier project remains an owner input; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

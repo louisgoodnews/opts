@@ -13,7 +13,7 @@ relates_to: []
 commits: [2f8a66cf]
 labels: []
 created: 2026-12-04
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-137: Pool the glass copies per base material
@@ -64,3 +64,10 @@ Open questions: 2.
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Fix the pool on the path without instancing; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Yes, with the fix; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-294: Physical light calibration with cited reference values
@@ -42,3 +42,10 @@ Step 2 of M-0060: physical light calibration with cited reference values, a refe
 **If the owner defers:** the current Vivid default stays (the step-1 review judged it too weak); the reference-surface test is not written.
 
 **What the owner provides:** approval of the source list in Q1 (or a list of sources to use); the final *Vivid* strength by eye, on the reference views.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Published values with a citation each, only those the test needs; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Calibrate *Natural* to the cited values and raise *Vivid* in small steps on the shared views. The final strength stays the owner's taste; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

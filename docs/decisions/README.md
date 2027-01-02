@@ -96,5 +96,11 @@ Copy [docs/templates/decision.md](../templates/decision.md), take the next free 
 | [0091](0091-gate-commit-tier-compiles-tests-merge-runs-them.md) | 2026-12-27 | The commit tier compiles test binaries and runs none; the merge check runs every test of the changed crates | accepted |
 | [0092](0092-gate-os-all-for-cfg-and-manifest.md) | 2026-12-27 | A cfg naming an operating system (also in any, all, not) or a manifest change runs `--os all` in the merge check | accepted |
 | [0093](0093-template-structure-adopted.md) | 2026-12-31 | The template's folder structure is adopted with OPTS's own rules: `docs/planning/`, `docs/rules/`, generated issue views; the board stays hand-written (supersedes 0059 D4 in part) | accepted |
+| [0094](0094-unit-tests-in-module-tests-folder.md) | 2027-01-01 | Unit tests live in `<module>/tests/*.rs` | accepted |
+| [0095](0095-owner-decisions-2027-01-02-formats-and-evidence.md) | 2027-01-02 | Owner decisions accepted in advance: evidence tags, formats and readers | accepted |
+| [0096](0096-owner-decisions-2027-01-02-performance.md) | 2027-01-02 | Owner decisions accepted in advance: performance | accepted |
+| [0097](0097-owner-decisions-2027-01-02-anima-editor-and-assets.md) | 2027-01-02 | Owner decisions accepted in advance: Anima, editor and asset tools | accepted |
+| [0098](0098-owner-decisions-2027-01-02-crates-gates-and-process.md) | 2027-01-02 | Owner decisions accepted in advance: crates, gates and process | accepted |
+| [0099](0099-owner-decisions-2027-01-02-game-vehicles-and-content.md) | 2027-01-02 | Owner decisions accepted in advance: game, vehicles and content | accepted |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.

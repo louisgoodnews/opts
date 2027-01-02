@@ -13,7 +13,7 @@ relates_to: [OPTS-183]
 commits: [87bf1ea6]
 labels: []
 created: 2026-12-11
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # OPTS-159: Static merging (instancing layer c) is researched but not productised
@@ -67,3 +67,10 @@ Open questions: 2.
 
 ### Decision order for this ticket
 Q2 (the bench) first, then Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Off by default until the bench shows a gain on three scenes; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Five repetitions on an idle machine; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

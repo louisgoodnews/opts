@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: [deferred]
 created: 2026-11-22
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-050: Virtual reality has no decision
@@ -70,3 +70,10 @@ Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). Nothin
 **Evidence read:** `OPTS-050` Problem, Work and Research; `docs/src/vision.md:92`.
 
 **Owner needs:** one line of wording for the matrix row (Q1). No other decision.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Add a parity row: "not planned; long-term vision item"; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: No VR frame target now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

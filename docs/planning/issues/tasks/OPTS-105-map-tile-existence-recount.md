@@ -13,7 +13,7 @@ relates_to: []
 commits: [bf4383b3]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-105: Re-count the map tiles that exist and fix the spec figure
@@ -93,3 +93,11 @@ Open questions: 2.
 
 ### Decision order for this ticket
 Q1 first, because it decides whether the spec's "required tiles" question belongs in the game test plan.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Close Q-G04 as "presence figure only; requirement not determined"; the requirement becomes its own item; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+  Follow-up: a new ticket is needed.
+- **Q2.** Decision 2027-01-02: An agent repeats the committed command; the result goes into report 01's section, not a new report; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

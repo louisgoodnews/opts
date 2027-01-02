@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-134: Interplay with the ambient occlusion setting
@@ -64,3 +64,9 @@ Open questions: 1.
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Add both interplay tests; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

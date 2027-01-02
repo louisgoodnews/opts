@@ -13,7 +13,7 @@ relates_to: []
 commits: [d66abe69, 92bfb7df]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-114: Reader for `.oop` files
@@ -79,3 +79,10 @@ Open questions: 2.
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The spec says that bare keywords are kept as empty values; their meaning is ❓; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Sign off after Q1; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

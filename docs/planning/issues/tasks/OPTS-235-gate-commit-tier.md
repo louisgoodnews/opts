@@ -56,3 +56,10 @@ Two open questions.
 ## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
 
 Still in-progress. Checked on master: `scripts/prflow/gate.py:73` makes `advance` run `--changed --tier commit`, and `scripts/local_ci.py:50` defines the `--tier` option (the decision brief's "unverified wiring" is now checked). Open: the acceptance "measured per commit before and after, same change" has no recorded timing; the warm commit-tier timing is still missing.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Accept the commit tier as a check in worktrees; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: An agent measures it under the build lock; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

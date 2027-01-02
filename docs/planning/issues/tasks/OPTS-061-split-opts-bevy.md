@@ -13,7 +13,7 @@ relates_to: [OPTS-065]
 commits: []
 labels: []
 created: 2026-11-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-061: Split opts-bevy to make room under its line budget
@@ -114,3 +114,11 @@ Owner rule: the budget may not be raised (ticket line 32). Options: (a) the budg
 ### Q3. Order with OPTS-063.
 
 The remaining splits (light quality, audio, main camera) add Bevy-facing crates. Their Bevy rule was approved in OPTS-063 (owner decision 2026-11-25, option 1). No new question here, but the rule text must be amended first (OPTS-063 Q2).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: OPTS-061 is superseded by OPTS-065. Its status changes in a bookkeeping follow-up, because its acceptance items are not all met; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: No crate line budget. The file and function limits are the only size gate; crate totals are tracking figures; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: The Bevy rule text is corrected first; the remaining splits follow it; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

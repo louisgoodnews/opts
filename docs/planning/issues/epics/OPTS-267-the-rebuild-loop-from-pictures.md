@@ -13,7 +13,7 @@ relates_to: [OPTS-265, OPTS-266]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-267: Epic: the rebuild loop from pictures
@@ -56,3 +56,11 @@ Similarity of pixels alone is not reliable ([research 205](../../../dev/research
 **Evidence read:** `OPTS-267` Description and Done-when. Not opened: research 205, approach A4 (unverified).
 
 **Owner needs:** the distance (Q1), the stop numbers (Q2), and the override rule (Q3).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: 5 cm on the vehicle; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: Stop after three rounds that each improve by less than 1 %, or after 20 rounds; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Decision 2027-01-02: Hand-set parameters are locked; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

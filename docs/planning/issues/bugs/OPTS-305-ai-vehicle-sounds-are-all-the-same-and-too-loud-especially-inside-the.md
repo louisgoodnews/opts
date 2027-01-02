@@ -13,7 +13,7 @@ relates_to: [OPTS-073]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-305: AI vehicle sounds are all the same and too loud, especially inside the bus
@@ -60,3 +60,10 @@ The research shows the AI path never checks the camera (`crates/opts-game/src/ve
 **Recommendation: A**, with the seam added in the same change. Note the research's conclusion that `[viewpoint]` 2/6 AI sounds are never heard is a separate OMSI question, not the cause of the loudness.
 
 **Owner needs:** a listening session with two AI buses and one car at 3, 10 and 30 m, with the player's bus stationary (the checklist in research section 2.6); the diagnostic log output from Q1; a choice on B or C for cars.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Add a diagnostic first: configuration path and sound files per AI vehicle; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: A fixed factor, chosen by ear in the game; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

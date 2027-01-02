@@ -13,7 +13,7 @@ relates_to: []
 commits: [f28d5441]
 labels: []
 created: 2026-12-08
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-148: Snow on splines, roads and trees appears and disappears with the camera distance
@@ -137,3 +137,9 @@ The owner decided on 2026-12-21 that this is a defect to fix. The open question 
 - **Owner provides:** permission for a game run at three camera distances with the same weather and time, and the `sim.get` output.
 
 **Index hand-off:** Q1 (capture first, then choose the mechanism).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: No fix before the three captures of Story 3.1; they choose between A and B; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

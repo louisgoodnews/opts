@@ -13,7 +13,7 @@ relates_to: []
 commits: [695fed98]
 labels: []
 created: 2026-12-08
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-149: Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain
@@ -210,3 +210,11 @@ The owner decided on 2026-12-21 to keep the cab clear of precipitation. The snow
 - **Owner provides:** approval of the wording (in German as well, if the game text is German).
 
 **Index hand-off:** Q1 (hide particles in the cab, after a capture) is the most important.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Hide the falling particles when the camera is in the cab, and check the windscreen with overlay Off and Full; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: No new snow material; record a short motion clip first; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Accept the proposed wording, in English and German; no in-game message; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

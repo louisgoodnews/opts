@@ -13,7 +13,7 @@ relates_to: []
 commits: [7ba888ed, 4f9ed6a7]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-073: Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps
@@ -91,3 +91,12 @@ Desk research note: [sound events, Snd_* inputs, scenery gates, squeal and retar
 **Evidence read:** `OPTS-073` Evidence and Next; `crates/opts-game/src/player_sound.rs:13` (the not-built list, cited by ticket); `crates/opts-bevy/src/vehicle_script/system.rs:84` (comment, verified by grep); `crates/opts-world-load/src/traffic/ai_script/frame.rs:98` (comment, verified by grep); `raise()` in the script VM external module drops the payload (verified by reading the function).
 
 **Owner needs:** Q1 and Q2 decisions; the experiment in Q4 only if wanted.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `FF_Vib_*` stay read-only values; wheel output waits for M-0035; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: M-0140 decides the squeal field and retarder mode 5 before any code; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: `[onlyone]`, `[checkloading]` and eviction are out of scope for M-0102; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: Default: a missing file is skipped with a log line, and overlapping announcements play together; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

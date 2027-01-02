@@ -13,7 +13,7 @@ relates_to: []
 commits: [c4690d73, 6221c0ca, f4e99701]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-075: Trailer-front seam (pitch and roll) and the trailers the data does not yet support
@@ -89,3 +89,11 @@ Desk research: [trailer-front seam, pitch and roll, and unsupported trailers](..
 - **Owner provides:** one game run at two speeds on a trailer bus, with the numbers recorded in M-0053.
 
 **Index hand-off:** Q1 (tolerance) and Q2 (close on evidence, recommended).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The seam tolerance for pitch and roll is 0.2°, the value V2 uses for yaw; the 48-case sweep is run and recorded on M-0053; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Close `[couple_front]` and parked trailers on the recorded evidence, and write the search down; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Drive one trailer bus at two speeds; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

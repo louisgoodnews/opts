@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-284: Berlin Westerwaldstraße: floating cars
@@ -45,3 +45,9 @@ The card gives no position and no screenshot. The board line puts it in the same
 - **Owner provides:** the place, the time of the report, and a screenshot.
 
 **Index hand-off:** Q1 (position and screenshot).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Wait for position and screenshot, then probe; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

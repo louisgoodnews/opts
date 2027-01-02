@@ -54,3 +54,9 @@ Remaining: a green run of the `local-ci` job on Windows and on macOS.
 ## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
 
 Still in-progress. Checked on master: `.github/workflows/ci.yml` has a `local-ci` job on `windows-latest` and `macos-latest`, and the Windows failure was recorded as ISS-259 (`24c095c6`, fix `384821bd`). No green run on Windows or macOS is recorded anywhere in the repository. The owner has dropped GitHub CI for gates, and this environment has no Windows or macOS machine, so the done-when items cannot be met here. Open: the owner's OS-scope decision (options 1, 2, 3 in the decision brief) and a green run on each OS.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Linux, Windows and macOS all count. Each needs one green run of `local_ci.py` on a real machine or a manually started runner. GitHub CI never decides a merge. If no machine is found by the next milestone, the ticket says "not verified" for the missing system; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

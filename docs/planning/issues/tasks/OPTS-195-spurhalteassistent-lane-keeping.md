@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-21
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # OPTS-195: Spurhalteassistent (lane-keeping assist)
@@ -89,3 +89,11 @@ The acceptance needs a HUD that shows the active `LaneHint`. **Options:** (A) a 
 The ticket's "in-game check" needs a driving session on the owner's machine with the assist on. **Owner provides:** that session and the result.
 
 **Evidence gaps.** Public lane widths and the R79 and R130 texts were not read by me (desk note §5).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Check a set of installed scenery files; 2.5 m stays the fallback; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: A small text or icon in the existing HUD, with a localisation key per state; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Check the hint in the game; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -2,18 +2,18 @@
 id: OPTS-240
 type: task
 title: "owner decision: how allocation counts are taken in benches and tests"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: null
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [OPTS-241, OPTS-162]
-commits: []
+commits: [15b3ea0b]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-240: owner decision: how allocation counts are taken in benches and tests
@@ -22,7 +22,7 @@ updated: 2026-12-27
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | decided 2026-12-27 by the agent: option (a), `stats_alloc` as a dev-dependency; OPTS adds no `unsafe`. Record [0075](../../../decisions/0075-counting-allocator-via-stats-alloc.md). Open: add the crate after its licence and supply-chain check; then [OPTS-241](OPTS-241-perf-tile-scan-allocation-count.md) and the counts in [OPTS-162](OPTS-162-perf-allocation-per-step.md) can run. |
+| **Status** | done 2027-01-02: decided in [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md) |
 | **Area** | governance, unsafe policy |
 
 ## Question
@@ -90,3 +90,9 @@ One open question, and it is a governance point.
 ## Agent brief
 
 Proposal, not a decision: [owner briefs for OPTS-240, OPTS-323 and OPTS-331](../../../dev/research/opts-240-323-331-owner-briefs-2027-01-01.md) (2027-01-01).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Confirm decision 0075: `stats_alloc`; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

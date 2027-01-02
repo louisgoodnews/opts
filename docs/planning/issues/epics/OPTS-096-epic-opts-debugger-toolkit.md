@@ -13,7 +13,7 @@ relates_to: []
 commits: [092d018b, 358b4bb0]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-096: Epic: opts-debugger, a development toolkit crate
@@ -102,3 +102,11 @@ Decision 2 of 2026-11-26 already says the trace tool routes through `opts-bevy` 
 **Also for the owner (not a question):** decision 4 says each server change that adds entity, resource or asset dumps needs a review before it merges. Who does that review is not named in the ticket. Owner needs to name the reviewer.
 
 **Owner needs:** Q1 milestone; confirm Q2 (A) and Q3 (answered); name the reviewer for server changes.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Assign it to the phase that owns development tooling; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: An own client inside `opts-debugger`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: Answered: the trace types come through `opts-bevy`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

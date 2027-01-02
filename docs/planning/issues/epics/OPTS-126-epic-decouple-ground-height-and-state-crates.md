@@ -13,7 +13,7 @@ relates_to: [OPTS-084, OPTS-095]
 commits: [3305691d, 97bdc7a2]
 labels: []
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-126: Epic: decouple the five crates from Bevy through the opts-bevy facade
@@ -207,3 +207,12 @@ The ticket does not name the failing settings test, and gives no cause for the f
 **Note for the owner.** The ticket refers to "`integration`" as the current state. `CLAUDE.md` section 2 says `integration` is not a merge target and is an ancestor of `master`. Check which branch the close-out run should use.
 
 **Owner needs:** confirm Q1 (A for saved fields, B in memory); confirm Q2 and Q3 as in force; the test run in Q4.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Saved fields use `u64` bits; in-memory fields may use `Entity` through the facade; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Go on with the extended theme scope; check that `serde` does not leak; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: Go on with a2: only `CameraSetup` moves; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q4.** Decision 2027-01-02: The failing test is named and the zones test is run ten times under the build lock; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

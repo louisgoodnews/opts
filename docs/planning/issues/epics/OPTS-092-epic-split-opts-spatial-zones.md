@@ -13,7 +13,7 @@ relates_to: [OPTS-061]
 commits: [45a3f729]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-092: Epic: split opts-spatial-zones into smaller crates
@@ -110,3 +110,10 @@ The view crate (`ceiling`, `overlay`) depends on the base; a re-export in the ba
 **If the owner defers:** the gate stays 6 lines over.
 
 **Owner needs:** confirm Q1 (answered); a choice of A, B or C (C recommended).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: No exemption is needed; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Do not split; apply decision 0094; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

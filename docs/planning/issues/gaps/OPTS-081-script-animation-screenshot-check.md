@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-26
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-081: In-game screenshot check of script-driven animation (SD200) is not done
@@ -65,3 +65,9 @@ Desk research: [in-game screenshot check of SD200 animation](../../../dev/resear
 **Evidence read:** `OPTS-081` Problem, Next and Research; the memo entry in `docs/dev/research/decision-memos-2026-12-27.md` (section B). `docs/src/roadmap/phase-4/M-0045.md:7` cited by ticket; not opened.
 
 **Owner needs:** a game run on a machine with the game; reference screenshots from the owner's own copy; the choice among A, B or C.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The owner compares the listed positions with their own reference screenshots; an agent prepares the list; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

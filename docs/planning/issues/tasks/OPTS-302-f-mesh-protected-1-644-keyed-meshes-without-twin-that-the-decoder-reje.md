@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-302: F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects
@@ -44,3 +44,9 @@ Research task for M-0054. 1,644 findings: keyed meshes without a twin that the d
 **If the owner defers:** the 1,644 figure stays from 2026-10-12; the limit remains documented.
 
 **What the owner provides:** a path to the installation for the read-only run; approval to record the counts in the issue.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Repeat the triage once with the present decoder and record the counts; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

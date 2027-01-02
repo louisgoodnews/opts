@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-163: OMSI tiles and meshes are read whole and bone payloads are copied
@@ -92,3 +92,11 @@ The ticket says "`unsafe` only after Q3 and ADR 0071". ADR 0071 is the replay fo
 **Owner provides:** confirmation that mmap is out of scope.
 
 **Evidence gaps.** The margin numbers and the "20 % ceiling" come from the owner decision recorded in the ticket (verified text). Nothing was measured.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Trace first. Read and parse must reach 20 % of cold load on two maps before anything is built; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: The reference maps are Köln, Spandau and Bad Hügelsdorf; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q3.** Decision 2027-01-02: Cite OPTS-182 instead of ADR 0071; no memory mapping; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

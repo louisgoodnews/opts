@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-168: N4: content-addressed store for every derived product
@@ -68,3 +68,11 @@ The falsifier is "warm at least 2× faster on two of three maps". The chain cach
 The ticket's invalidation rule ("invalidation when the generator changes is tested") needs a key that covers the decoder. The constant `GENERATOR_VERSION = 1` is hand-maintained and does not cover the dependency versions. **Recommendation: a dependency fingerprint from `Cargo.lock`** (OPTS-164, Question 3). **Owner provides:** confirmation that the cache may be invalidated on lockfile change.
 
 **Evidence gaps.** The store's design (key, writers, eviction) is in the state note and the 2026-12-23 note, not re-read by me.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: As OPTS-164 Q1: the trace chooses; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: As OPTS-164 Q2: chain cache on in both arms; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q3.** Decision 2027-01-02: As OPTS-164 Q3: a `Cargo.lock` fingerprint; a lockfile change may empty the cache; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

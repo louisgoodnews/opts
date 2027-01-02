@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-283: Bremen Borchsholt: street texture
@@ -44,3 +44,9 @@ The ticket has no description of the defect: the card does not say what is wrong
 - **Owner provides:** a description and a screenshot of the street; the report date and the camera position.
 
 **Index hand-off:** Q1 (description and screenshot).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Ask for a description and a screenshot, and keep searching in parallel (option C); see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

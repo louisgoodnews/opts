@@ -13,7 +13,7 @@ relates_to: [OPTS-049]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-285: Settings registry: controls.rebind and gameplay.time_scale rows
@@ -56,3 +56,11 @@ Open: `controls.rebind` (gamepad and wheel, M-0035; see OPTS-049) and `gameplay.
 **If the owner defers:** the two rows stay "not available yet"; the registry is otherwise complete (38/38 tests, per `M-0063.md:7`).
 
 **What the owner provides:** the option for Q1; a yes/no on `time_scale` as a user setting; a decision on `hidapi`; a physical wheel or gamepad for the hardware test.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: M-0035, as OPTS-049 Q1; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: `gameplay.time_scale` becomes a real setting, 0 to 60, default 1, with a stability test at 60; correct the M-0064 link; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: As OPTS-049 Q3; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

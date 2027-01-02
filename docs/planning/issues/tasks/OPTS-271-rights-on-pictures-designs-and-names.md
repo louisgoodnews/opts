@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-271: Research: rights on pictures, designs and names
@@ -50,3 +50,10 @@ Two open questions. The ticket says the report is not legal advice and that open
 - **Owner needs:** a decision and, for a, a budget.
 
 Rule that stays: no OMSI screenshot, texture or model is a reference (ADR-0002).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Private use only until the legal review; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Yes, before any publication; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

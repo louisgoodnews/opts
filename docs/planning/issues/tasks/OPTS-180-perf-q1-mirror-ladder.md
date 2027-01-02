@@ -13,7 +13,7 @@ relates_to: [OPTS-158]
 commits: [8e925e37]
 labels: []
 created: 2026-12-11
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 # OPTS-180: Owner decision Q1: approve a mirror-refresh change on the ladder?
@@ -68,3 +68,11 @@ The answer in the ticket (2026-12-26) is that they do, at every eighth frame, an
 The measurement is open with OPTS-158 (commit `8e925e37`, ticket). **Recommendation:** run the frame-CPU comparison at level 0 and level 1 on the owner's machine, and check a stale mirror at speed. **Owner provides:** the run and the visual check.
 
 **Evidence gaps.** The frame-CPU gain is not measured here.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Halved refresh starts at level 1; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Ambient panes keep refreshing every eighth frame; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Compare levels 0 and 1 and check a mirror at speed; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

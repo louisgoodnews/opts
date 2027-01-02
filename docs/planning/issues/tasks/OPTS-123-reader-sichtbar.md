@@ -13,7 +13,7 @@ relates_to: []
 commits: [fed7bf18, f47eeda0, d0a53bfd]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-123: Reader for `.sichtbar` files
@@ -76,3 +76,9 @@ The review's spec item (L41, block shape): indented lines and lines starting wit
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Confirm the block-shape wording, then sign off; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

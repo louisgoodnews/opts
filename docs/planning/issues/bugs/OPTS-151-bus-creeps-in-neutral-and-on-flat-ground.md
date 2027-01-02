@@ -13,7 +13,7 @@ relates_to: []
 commits: [513485ee]
 labels: []
 created: 2026-12-08
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-151: The MAN SD200 creeps from rest in neutral and in drive with the pedal released
@@ -99,3 +99,11 @@ The owner decided on 2026-12-08: no creep on flat ground; on a slope the driver 
 - **Owner provides:** the look on flat ground and on a slope; one game run.
 
 **Index hand-off:** Q1 (keep the cut, read the script to confirm) and the game measurement.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep the present rule, and confirm it by reading the main script, reported in our own words; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The parking brake serves as the stop brake; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Measure in the game and have the owner look; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -98,3 +98,11 @@ Still in-progress. Open:
 - Budget clause: `docs/dev/crate-budget.txt` does not exist, so no budget can be lowered (done-when item 2). Owner decision open (decision brief Q2).
 - Full workspace gate after batch B1 not run (disk); per-crate results only.
 - Not verified here: the list of widenings per batch (route A) and whether moved tests are unedited beyond batch B1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: No private item is widened; the tests become child modules by decision 0094; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Remove the budget clause from the epic; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: Per-crate tests in each batch; the batch run of the build queue is the gate; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: [475545d2, 7b36690c]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-120: Reader for `.itx` files
@@ -80,3 +80,10 @@ The ticket says `crate_graph.py --check` reports 0 differences; the Done-when it
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: An agent applies the three corrections first. The sign-off stays with the owner; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: The `placeholder` note stays; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

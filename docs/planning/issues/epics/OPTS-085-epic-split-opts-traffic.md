@@ -13,7 +13,7 @@ relates_to: []
 commits: [40b770c0, 0d8a0843]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-085: Epic: split opts-traffic into smaller crates
@@ -140,3 +140,11 @@ The ticket says they stay in `src/` in this epic, and names decision D1 of the r
 **If the owner defers:** the gate stays red on `opts-traffic` by 281 lines (ticket figure, not re-measured here).
 
 **Owner needs:** Q1 (A); Q2 (B); Q3 (A, as the global rule says).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `Blinker` stays in `opts-traffic-lanes`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Stage 2 waits until M-0111 needs the room; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: The agent tests follow decision 0094: `<module>/tests/*.rs` as child modules; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

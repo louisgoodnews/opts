@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-22
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-051: Sharing and distribution of community content
@@ -89,3 +89,12 @@ Owner provides: the choice.
 ### Q4. Where is the M-0031 page?
 
 `docs/src/roadmap/phase-6/M-0031.md` does not exist in this worktree (checked, not found). The ticket's Work item 1 needs it. Owner provides: the path or the content. Until then, the sharing section cannot be added to M-0031.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Version 1 hosts nothing: manual sharing and a static index; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Do not research the Steam Workshop further now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: A package validator rejects OMSI asset extensions and map file names; it goes into the scope of M-0031; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: The sharing section waits until M-0031 has a page; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

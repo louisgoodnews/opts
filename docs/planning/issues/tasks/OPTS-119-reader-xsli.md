@@ -13,7 +13,7 @@ relates_to: []
 commits: [2df4f6df, 7b36690c]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-119: Reader for `.xsli` files
@@ -88,3 +88,10 @@ Open questions: 2.
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep `thiserror` and correct the spec line; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Sign off after the correction; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

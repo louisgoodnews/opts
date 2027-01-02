@@ -2,18 +2,18 @@
 id: OPTS-239
 type: task
 title: "CSR collision grid bench against the HashMap grid"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0196
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [0381a56c, 26177e8d]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-239: CSR collision grid bench against the HashMap grid
@@ -22,7 +22,7 @@ updated: 2026-12-27
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0196](../../../src/roadmap/phase-20/M-0196.md) (phase 20) |
-| **Status** | open: not Ready. Measure first; the 1.5× criterion decides |
+| **Status** | done 2027-01-02: decided in [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md) |
 | **Area** | performance, collision |
 
 ## Summary
@@ -116,3 +116,10 @@ Not measured (ticket lines 90-91). A CSR must be rebuilt on each change (about 0
 - **a. Measure the remove cost (recommended before any CSR revisit).** Benefit: complete comparison. Cost: bench time.
 - **b. Skip it.** Risk: a blind spot in the comparison.
 - **Owner needs:** nothing, unless it changes the priority.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Accept the no-go and keep the `HashMap` grid; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Measure the removal cost only if CSR is considered again; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

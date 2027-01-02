@@ -66,3 +66,10 @@ Still in-progress. Checked on master: `docs/planning/BOARD.md` is generated now 
 - Decision (done-when item 4): [decision 0093](../../../decisions/0093-template-structure-adopted.md) still says "The board stays hand-written" and "`BOARD.md` becomes generated" as an open question. No decision record says the board is generated now, nor what happens to its definitions, rules and changelog, nor how `scripts/roadmap_audit.py` reads it.
 - Status rows (done-when item 3): 227 issue files still carry a table `**Status**` row, so status is not in one place yet.
 - Frontmatter review (done-when item 2) and the sorting of open cards without an issue (item 1) have no recorded result here; the report `docs/dev/research/iss251-board-cards-2026-12-31.md` was not re-checked.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Apply the report's sorting: milestone cards stay, every other open card gets an issue file. Guessed values are marked for the owner; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: `BOARD.md` is generated. Definitions and rules come from `docs/planning/board-intro.md`; the old changelog stays in the archive; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: [9b779f06]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-078: AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model
@@ -92,3 +92,11 @@ Owner provides: a yes to (a).
 Open (ticket Next 5): step time, speed jump at the switch, and criterion 2. Needs a game run under the shared game lock (`game.lock`, CLAUDE.md §4). Also open from the research: whether a scheduled bus's script writes `M_Wheel`. Owner provides: one game run and the observed values.
 
 If the owner defers: the scheduled-vehicle decision (Q2) still stands, and the in-game criteria stay open.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The gate is a unit-tested predicate in `ai_script/fallback.rs`; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Scheduled listed vehicles stay out of the script drive; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Check criteria 1 and 2 in the game; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

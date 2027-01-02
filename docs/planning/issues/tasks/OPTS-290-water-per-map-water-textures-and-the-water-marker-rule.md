@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-290: Water: per-map water textures and the [water] marker rule
@@ -54,3 +54,11 @@ Open:
 **If the owner defers:** water stays drawn as a tinted translucent plane with the marker rule; the critical item stays open; no regression.
 
 **What the owner provides:** a person with OMSI to take one screenshot of a marked and an unmarked water tile on the same map (e.g. `Lemmental_Neuenbreid`), and one of a shore tile; approval of the fixed-name asset read in Q3(b).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Draw water only on tiles with the marker; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Compare one shore tile with an OMSI screenshot before changing the code; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Keep the plain tinted water, and copy no water files; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

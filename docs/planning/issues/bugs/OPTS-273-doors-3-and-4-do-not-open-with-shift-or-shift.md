@@ -13,7 +13,7 @@ relates_to: []
 commits: [6c764613]
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-273: Doors 3 and 4 do not open with Shift+/ or Shift+*
@@ -55,3 +55,10 @@ In progress: fixed 2026-12-31 in `6c764613`: the defaults of doors 3 and 4 are S
 - **Owner provides:** one game check: Shift+Numpad `/` and `*` open and close doors 3 and 4.
 
 **Index hand-off:** Q2 (one game check) closes it.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep Shift, and scan the whole key table for clashes; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Check doors 3 and 4 in the game; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

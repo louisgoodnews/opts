@@ -13,7 +13,7 @@ relates_to: []
 commits: [f2b034ce]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-111: Reader for `.rra` files
@@ -84,3 +84,10 @@ The Done-when says 4 of 74 files are OLE2 and listed as unsupported.
 
 ### Decision order for this ticket
 Q1. Q2 only when a consumer appears.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Sign off now; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: The four OLE2 files stay listed as unsupported; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

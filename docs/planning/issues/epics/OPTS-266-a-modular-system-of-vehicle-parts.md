@@ -13,7 +13,7 @@ relates_to: [OPTS-272]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-266: Epic: a modular system of vehicle parts
@@ -48,3 +48,10 @@ One part serves many vehicles, and an improved part improves all of them. This i
 **Evidence read:** `OPTS-266` Description and Done-when. Not opened: `docs/dev/research/blender-toolkit/205-novel-approaches.md` (cited for approach A1; unverified).
 
 **Owner needs:** choose the first bus (or accept B); approve the joint model (A).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Named joints with fixed frames, and number ranges for moving parts; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: A fictional bus first, then a real one once OPTS-265 has a sheet; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

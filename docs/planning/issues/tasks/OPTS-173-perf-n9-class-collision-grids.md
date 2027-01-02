@@ -13,7 +13,7 @@ relates_to: [OPTS-239]
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-173: N9: static CSR collision grid and per-class traffic grids
@@ -70,3 +70,10 @@ The bench exists: `crates/opts-benchmark/benches/collision_grid.rs` compares the
 No consumer exists (verified by the note's search). **Recommendation: drop it from N9 and keep only the static question.** **Owner provides:** confirmation.
 
 **Evidence gaps.** The 16 m cell size and the `remove` cost are second-hand.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The bench has run; no CSR grid; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Drop the per-class traffic grid from N9; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

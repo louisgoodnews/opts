@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-296: Implement one-shot trigger system and cockpit acoustics
@@ -44,3 +44,9 @@ The viewpoint rule already switches between interior and exterior sound sets (`d
 **If the owner defers:** outside sounds switch with the view but are not filtered; the ticket stays in progress.
 
 **What the owner provides:** a yes to the interim filter with unverified parameters, or a commitment to run the OMSI experiment; a listening check.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Build the filter with neutral defaults; tune it after the experiment; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

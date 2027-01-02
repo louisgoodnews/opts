@@ -13,7 +13,7 @@ relates_to: []
 commits: [21aeec92]
 labels: []
 created: 2026-11-22
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-055: Key chips of different width push the Help table's descriptions out of line
@@ -78,3 +78,9 @@ See the [research note](../../../dev/research/iss055-2026-12-24.md). The fixed 2
 - **Owner provides:** a screenshot at 1920x1080 (Help, default keys) and a choice A, B or C. Milestone M-0174 is still "proposed"; confirm it.
 
 **Index hand-off:** one decision (Q1), plus the screenshot.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The Settings rows use the Help key-column width, after a dated 1920x1080 screenshot; if a rebound key is wider than 240 px, use the fallback option C; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

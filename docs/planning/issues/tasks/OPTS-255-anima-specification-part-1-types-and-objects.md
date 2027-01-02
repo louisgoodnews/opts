@@ -62,3 +62,16 @@ The review has 42 findings: 5 High, 23 Medium, 14 Low, and 2 notes (review count
 Still in-progress. Checked on master: part 1 is `docs/src/anima/01-types-and-objects.md` (`8cf00635`, `c4e2ff57`), and the second reader's review is `docs/dev/research/anima-spec-review-2026-12-31.md` (`033cd940`, 42 findings). Open:
 - Done-when 1 (a code for every compiler rule, grammar covers every form): the ticket's own list of rules without a code (trait demanding another trait; pattern name count; grammar gaps in 1.12) is not shown closed on master.
 - Done-when 4 (second reader; points of 1.15 decided): O4 and O6 are still **Open** in `01-types-and-objects.md` (rows at lines 473 and 475); the review's findings F-01 to F-05 (High) await the owner's choice.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Lists begin at 1; test it with authors; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: Units for weather and heating come with their domain steps; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Decision 2027-01-02: Adopt F-01 to F-05 as listed below; the Medium findings are decided later; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **F-01.** Decision 2027-01-02: Lower case with `_`; change the examples and the grammar; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **F-02.** Decision 2027-01-02: It replaces the one of the type. A232 applies only to two modules on the same thing; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **F-03.** Decision 2027-01-02: Add `connect` to the grammar of `variant`, `module` and `instance`; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **F-04.** Decision 2027-01-02: Capitals; correct the grammar in part 3; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **F-05.** Decision 2027-01-02: Optional; merge the three productions for state fields into one; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

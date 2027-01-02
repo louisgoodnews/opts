@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-164: Derived products are cached ad hoc; extend the DXT chain cache to all derived products
@@ -89,3 +89,12 @@ The ticket requires the generator version in every key. Options: (A) bump a hand
 **Owner provides:** confirmation that the cache can be invalidated on dependency updates.
 
 **Clean-room note.** Local cache files are outside the repository (`ProjectDirs`). The ticket says "nothing OMSI-derived in the repository"; that holds if the cache is not committed. Owner confirms this reading under ADR-0002 (`docs/src/adr/0002-clean-room-policy.md`, exists).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The cold-cost trace chooses the first product; if costs are close, the part mesh comes before the merged mesh; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Chain cache on in both arms; only the store is switched; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q3.** Decision 2027-01-02: The key uses a fingerprint of the decoder and `texpresso` versions from `Cargo.lock`; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **D1 to D9.** Decision 2027-01-02: Accept D1 to D9 as the design. D7 stays an environment variable for the measurement. Nothing is built before the trace of Q1; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

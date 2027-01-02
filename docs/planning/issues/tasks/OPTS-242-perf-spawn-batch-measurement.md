@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-27
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-242: measure the apply cost of tile spawns before any spawn batch
@@ -71,3 +71,10 @@ Two open questions.
 - **b. No.** Benefit: nothing. Cost: the deviation stands. Risk: the 24.5 % result may not hold for relationship hooks.
 - **Evidence:** ticket line 52 (relationship hooks not measured).
 - **Owner needs:** nothing; the agent can do this without owner input.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Run the Spandau profile five times; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Repeat the micro bench with `ChildOf`; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

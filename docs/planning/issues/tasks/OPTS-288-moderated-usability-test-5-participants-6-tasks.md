@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-288: Moderated usability test: 5 participants, 6 tasks
@@ -47,3 +47,9 @@ The test needs people. The acceptance criterion of M-0065 is unmet until it is d
 **If the owner defers:** M-0065 stays unmet and nothing can be quoted as evidence of usability (the protocol says so explicitly).
 
 **What the owner provides:** a moderator; five recruited participants meeting the criteria above; a consent form approved by the owner; a lab machine or a decision to use remote sessions; an OMSI installation for tasks 2 to 6 (the owner's or the lab's; no OMSI assets are recorded in the repository).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: In person on a lab machine; remote with written consent if that is not possible; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

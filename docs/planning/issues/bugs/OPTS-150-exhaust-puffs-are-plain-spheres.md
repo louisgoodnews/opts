@@ -13,7 +13,7 @@ relates_to: []
 commits: [dbd36807]
 labels: []
 created: 2026-12-08
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-150: Exhaust puffs are plain grey spheres, not smoke
@@ -81,3 +81,12 @@ Decision 0064 (option A) is accepted (2026-12-21). What stays open is the list o
 - **Owner provides:** confirmation.
 
 **Index hand-off:** Q1 (realistic or stylised) and Q2 (0.3 ms target, generated texture).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Realistic: grey-white, soft, slow expansion; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: 0.3 ms per frame at ten vehicles, and a texture generated in code; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Start with `StandardMaterial`; a custom shader only if the captures need it. The owner signs the captures off; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: Not now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

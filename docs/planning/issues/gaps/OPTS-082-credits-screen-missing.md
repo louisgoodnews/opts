@@ -2,8 +2,8 @@
 id: OPTS-082
 type: gap
 title: "There is no Credits screen"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: null
@@ -13,7 +13,7 @@ relates_to: []
 commits: [c782b47b]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-082: There is no Credits screen
@@ -23,7 +23,7 @@ updated: 2026-12-25
 | **Issue** | OPTS-082 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | Phase 4 checklist item "The Game Binary" (decided 2026-11-26 on the owner's deferral; no new milestone card) |
-| **Status** | in progress: a Credits tab is on the Help page (`c782b47b`); the owner decides whether that is enough; milestone to be assigned ([research note](../../../dev/research/iss082-2026-12-24.md)) |
+| **Status** | done 2027-01-02: decided in [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md) |
 
 ## Problem
 
@@ -66,3 +66,10 @@ Desk research: [Credits screen](../../../dev/research/iss082-2026-12-24.md). A C
 **Evidence read:** `OPTS-082` Problem, Evidence and Research; `docs/dev/research/iss082-2026-12-24.md` cited by ticket, not opened.
 
 **Owner needs:** choose A, B or C; the milestone answer (Q2).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The Credits tab on the Help page is enough; a separate screen is out of scope; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: No new milestone; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

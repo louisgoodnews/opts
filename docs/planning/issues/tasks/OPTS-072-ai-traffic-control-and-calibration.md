@@ -13,7 +13,7 @@ relates_to: []
 commits: [be8ece11]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-072: AI traffic control methods, splines, legacy AI lists and calibration
@@ -107,3 +107,12 @@ Options: (a) run the OMSI measurement and record the answer; (b) record Q-AI04 a
 Owner provides: either an OMSI reference measurement, or the decision for (b).
 
 If the owner defers: the ticket stays in progress, with the four items open.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Add one read-only `traffic.density`; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: `[splinehelper]` arms are a road item; the milestone stays to be assigned; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Close the `[ailist]` point as read and fix the M-0049 line; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: Q-AI04 is answered by the code's baseline; OMSI calibration is not planned; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

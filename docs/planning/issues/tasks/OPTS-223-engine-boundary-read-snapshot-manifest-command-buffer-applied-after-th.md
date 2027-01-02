@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-25
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-223: Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted
@@ -78,3 +78,12 @@ OPTS-221 item 4 already decides that the catalogue is generated from the manifes
 **If the owner defers:** the placeholders in `catalogue.rs` stay and the checker stays permissive on these values.
 
 **Evidence gaps.** The catalogue file was not re-read by me.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `throttle` is a fraction from 0.0 to 1.0; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: The types come from the manifest of this ticket; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Decision 2027-01-02: A typed handle; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q4.** Decision 2027-01-02: The manifest is the single source; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

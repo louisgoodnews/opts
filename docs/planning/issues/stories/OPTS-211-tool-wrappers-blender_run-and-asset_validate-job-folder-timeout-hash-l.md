@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-211: Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log
@@ -55,3 +55,9 @@ For the timeout: (A) one default value set by the owner, with a per-job override
 **Evidence read:** `OPTS-211` Depends on and Acceptance; `CLAUDE.md` §3 (in the repository's rules file, read at session start).
 
 **Owner needs:** the timeout value, or acceptance of a default.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Job folders go into the project scratch folder; the default timeout is 300 s, with an override per job; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

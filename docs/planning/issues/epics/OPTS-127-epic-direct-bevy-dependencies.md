@@ -13,7 +13,7 @@ relates_to: []
 commits: [3a0de5ab, 41b5cab6, c6e6abe4, a09b6364]
 labels: []
 created: 2026-11-30
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-127: Epic: direct Bevy dependencies outside the exempt crates (rule 4)
@@ -203,3 +203,12 @@ Unassigned. **Owner needs:** name the milestone.
 The ticket says the rule text changes only when an exempt crate (`opts-gui`, `opts-game`, `opts-game-state`) drops `bevy`. Those three still declare it (the ticket's 2026-12-29 state). So stage 4 cannot happen soon. **Recommendation:** amend the wording now to say the list shrinks and does not grow (decision 1), which is true today, and leave the names for later. **If the owner defers:** the rule text describes a list that no longer matches the ticket's own 2026-12-29 state.
 
 **Owner needs:** Q1 (A); a game run for Q2; a milestone for Q3; a yes to the Q4 wording.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Accept the removal of `MainCamera` reflection; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: One world load with a resource-presence log; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: The owner names the milestone; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q4.** Decision 2027-01-02: The list does not grow. `crate-graph.md` rule 4 already says so; the owner aligns the other places; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

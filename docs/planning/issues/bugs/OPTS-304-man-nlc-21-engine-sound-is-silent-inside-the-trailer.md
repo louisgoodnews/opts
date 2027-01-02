@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-304: MAN NLC 21: engine sound is silent inside the trailer
@@ -58,3 +58,10 @@ The research (section 7) records the decision: a head's voice is heard when the 
 **If the owner defers:** the fix stays on `master` unverified in the game, and the ticket stays at backlog.
 
 **Owner needs:** an OMSI install with the MAN NLC 21; the check in research section 1.7; a yes/no on Q2.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: A listening check in the game is enough; read the files only if it fails; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Accept the design of the fix, after the check; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

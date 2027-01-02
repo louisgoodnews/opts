@@ -13,7 +13,7 @@ relates_to: []
 commits: [e34b4f9a]
 labels: []
 created: 2026-11-22
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-048: Challenges and scoring have no plan
@@ -77,3 +77,11 @@ Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md)). The ch
 **Evidence read:** `OPTS-048` Problem and Work; `docs/src/vision.md:90`.
 
 **Owner needs:** answers to Q1, Q2 and Q3, and one line in the vision and editor README.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: In scope, as part of the scenario editor (M-0172); see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The first output is a session summary; nothing is stored; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: On time means -60 s to +300 s, labelled as an OPTS rule, not as a public standard; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

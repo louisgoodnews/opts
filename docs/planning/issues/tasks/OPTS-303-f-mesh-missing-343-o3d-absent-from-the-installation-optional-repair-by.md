@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-303: F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name
@@ -42,3 +42,9 @@ Decision task for M-0054. 343 findings: `.o3d` files are absent from the install
 **If the owner defers:** the loader keeps reporting the 343 as diagnostics; nothing renders differently.
 
 **What the owner provides:** the decision (1, 2 or 3), recorded in the issue; if option 2 is chosen, a sample of five same-named matches checked by a person with OMSI, to confirm they are the intended objects.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: No repair by name; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

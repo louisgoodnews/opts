@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-308: Camera does not follow the steering
@@ -39,3 +39,11 @@ Gaps the owner may want to settle (not questions the ticket asks):
 Evidence read: grep for `steer` under `crates/opts-bevy/src/camera` finds it only in `crates/opts-bevy/src/camera/viewpoint/keys.rs:19-20`, which are UI adjust actions, not a pan input. So no camera code reads the steering input today (grep only; unverified by a run).
 
 If the owner defers: the camera keeps its current behaviour.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: The owner assigns a milestone; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The steering axis value; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: At most 30°, returning to centre with the steering; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

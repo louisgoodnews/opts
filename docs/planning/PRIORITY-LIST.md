@@ -50,7 +50,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 42 | [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) | Allocation per traffic step and per bake: measure before choosing an allocator | task | high | - | in-progress | M-0191 | - |
 | 43 | [OPTS-164](issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) | Derived products are cached ad hoc; extend the DXT chain cache to all derived products | task | high | - | in-progress | M-0193 | - |
 | 44 | [OPTS-168](issues/tasks/OPTS-168-perf-n4-derived-store.md) | N4: content-addressed store for every derived product | task | high | - | backlog | M-0193 | - |
-| 45 | [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) | N5: index sidecar gives zero-parse record views for OMSI text files | task | high | - | blocked | M-0188 | OPTS-240 |
+| 45 | [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) | N5: index sidecar gives zero-parse record views for OMSI text files | task | high | - | blocked | M-0188 | - |
 | 46 | [OPTS-170](issues/tasks/OPTS-170-perf-n6-spawn-batches.md) | N6: pre-serialised spawn batches applied on the frame thread in chunks | task | high | - | backlog | M-0189 | - |
 | 47 | [OPTS-171](issues/tasks/OPTS-171-perf-n7-mirror-reprojection.md) | N7: mirror image reprojection (render at low rate, reproject in between) | task | high | - | backlog | M-0187 | - |
 | 48 | [OPTS-174](issues/tasks/OPTS-174-perf-c1-opts-spatial-lanes.md) | C1: new crate `opts-spatial-lanes` (L2) for lane grids, arc-length tables and CSR collision | task | high | - | backlog | M-0196 | - |
@@ -61,186 +61,181 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 53 | [OPTS-191](issues/tasks/OPTS-191-perf-replay-format.md) | Replay format for saved sessions and traffic runs | task | high | - | in-progress | M-0184 | - |
 | 54 | [OPTS-232](issues/tasks/OPTS-232-gate-change-based-selection.md) | Gate: run only what the change touches, with targeted tests | task | high | - | in-progress | - | - |
 | 55 | [OPTS-235](issues/tasks/OPTS-235-gate-commit-tier.md) | Gate: commit tier without tests, run before each commit | task | high | - | in-progress | - | - |
-| 56 | [OPTS-240](issues/tasks/OPTS-240-owner-decision-unsafe-counting-allocator.md) | owner decision: how allocation counts are taken in benches and tests | task | high | - | backlog | - | - |
-| 57 | [OPTS-242](issues/tasks/OPTS-242-perf-spawn-batch-measurement.md) | measure the apply cost of tile spawns before any spawn batch | task | high | - | backlog | M-0189 | - |
-| 58 | [OPTS-276](issues/bugs/OPTS-276-ahlheim-v5-eichenhoehe-bf-curbs-below-the-ground-one-slab-over-the-roa.md) | Ahlheim V5 Eichenhöhe Bf: curbs below the ground; one slab over the road | bug | high | - | backlog | M-0090 | - |
-| 59 | [OPTS-279](issues/bugs/OPTS-279-bus-stop-sign-fonts-are-too-small-any-stop-of-ahlheim-v5.md) | Bus-stop sign fonts are too small (any stop of Ahlheim V5) | bug | high | - | backlog | M-0100 | - |
-| 60 | [OPTS-280](issues/bugs/OPTS-280-ahlheim-v5-eichenhoehe-bf-platforms-below-the-asphalt-plane.md) | Ahlheim V5 Eichenhöhe Bf: platforms below the asphalt plane | bug | high | - | backlog | M-0090 | - |
-| 61 | [OPTS-281](issues/tasks/OPTS-281-migrate-the-engine-crates-to-opts-model-module-by-module.md) | Migrate the engine crates to opts-model, module by module | task | high | - | backlog | - | - |
-| 62 | [OPTS-288](issues/tasks/OPTS-288-moderated-usability-test-5-participants-6-tasks.md) | Moderated usability test: 5 participants, 6 tasks | task | high | - | backlog | M-0065 | - |
-| 63 | [OPTS-292](issues/tasks/OPTS-292-reference-view-sweep-for-the-scripted-a-b-run-6-to-8-views-three-maps.md) | Reference-view sweep for the scripted A/B run (6 to 8 views, three maps) | task | high | - | backlog | M-0057 | - |
-| 64 | [OPTS-293](issues/tasks/OPTS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) | Coverage-preserving alpha mips and alpha-to-coverage | task | high | - | in-progress | M-0059 | - |
-| 65 | [OPTS-294](issues/tasks/OPTS-294-physical-light-calibration-with-cited-reference-values.md) | Physical light calibration with cited reference values | task | high | - | backlog | M-0060 | - |
-| 66 | [OPTS-299](issues/bugs/OPTS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) | [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) | bug | high | - | in-progress | M-0054 | - |
-| 67 | [OPTS-300](issues/bugs/OPTS-300-f-text-not-shown-408-text-textures-fed-by-named-string-variables.md) | F-TEXT-NOT-SHOWN (408): text textures fed by named string variables | bug | high | - | backlog | M-0054 | - |
-| 68 | [OPTS-301](issues/bugs/OPTS-301-f-geom-outside-and-f-xform-scale-104-harness-false-verdicts.md) | F-GEOM-OUTSIDE and F-XFORM-SCALE (104): harness false verdicts | bug | high | - | backlog | M-0054 | - |
-| 69 | [OPTS-302](issues/tasks/OPTS-302-f-mesh-protected-1-644-keyed-meshes-without-twin-that-the-decoder-reje.md) | F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects | task | high | - | backlog | M-0054 | - |
-| 70 | [OPTS-303](issues/tasks/OPTS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) | F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name | task | high | - | backlog | M-0054 | - |
-| 71 | [OPTS-313](issues/tasks/OPTS-313-blocking-paths-for-specific-vehicle-types.md) | Blocking paths for specific vehicle types | task | high | - | in-progress | M-0049 | - |
-| 72 | [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | blocked | - | OPTS-318 |
-| 73 | [OPTS-322](issues/epics/OPTS-322-anima-cost-measurement.md) | Epic: Anima budget and cost measurement | epic | high | - | backlog | - | - |
-| 74 | [OPTS-326](issues/epics/OPTS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
-| 75 | [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | in-progress | - | - |
-| 76 | [OPTS-338](issues/tasks/OPTS-338-opts-book-out-of-docs-src.md) | Take the template's book in docs/src; move the OPTS book to its own folder | task | high | - | backlog | - | - |
-| 77 | [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
-| 78 | [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
-| 79 | [OPTS-143](issues/tasks/OPTS-143-glass-visual-scenery.md) | Visual check: scenery facade with glass windows at street level, with and without AO | task | medium | - | backlog | M-0176 | - |
-| 80 | [OPTS-145](issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md) | Epic: editor builder tool for procedural generation, and an asset library | epic | medium | - | backlog | M-0181 | - |
-| 81 | [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) | The in-game Settings pane does not scroll | bug | medium | - | in-progress | - | - |
-| 82 | [OPTS-148](issues/bugs/OPTS-148-snow-cover-flickers-with-camera-distance.md) | Snow on splines, roads and trees appears and disappears with the camera distance | bug | medium | - | in-progress | - | - |
-| 83 | [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) | The MAN SD200 creeps from rest in neutral and in drive with the pedal released | bug | medium | - | in-progress | - | - |
-| 84 | [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) | Rail vehicles drive on the normal railroads, not on their own track | bug | medium | - | in-progress | - | - |
-| 85 | [OPTS-163](issues/tasks/OPTS-163-perf-zero-copy-omsi-read.md) | OMSI tiles and meshes are read whole and bone payloads are copied | task | medium | - | backlog | M-0192 | - |
-| 86 | [OPTS-167](issues/tasks/OPTS-167-perf-n3-script-tape.md) | N3: compile vehicle scripts to a flat tape per vehicle class (research) | task | medium | - | backlog | M-0194 | - |
-| 87 | [OPTS-172](issues/tasks/OPTS-172-perf-n8-arc-length-tables.md) | N8: arc-length lookup tables for lane geometry (research) | task | medium | - | backlog | M-0195 | - |
-| 88 | [OPTS-173](issues/tasks/OPTS-173-perf-n9-class-collision-grids.md) | N9: static CSR collision grid and per-class traffic grids | task | medium | - | backlog | M-0196 | - |
-| 89 | [OPTS-175](issues/tasks/OPTS-175-perf-c2-opts-omsi-view.md) | C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar | task | medium | - | backlog | M-0197 | - |
-| 90 | [OPTS-179](issues/tasks/OPTS-179-perf-c6-opts-gpu-cull-deferred.md) | C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred | task | medium | - | backlog | - | - |
-| 91 | [OPTS-197](issues/tasks/OPTS-197-m0066-lead-signoff-and-size-limit-test.md) | Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) | task | medium | - | in-progress | - | - |
-| 92 | [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) | Epic: Blender agent toolkit for OPTS content | epic | medium | - | in-progress | M-0201 | - |
-| 93 | [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) | Epic: OPTS scripting language and built-in editor | epic | medium | - | in-progress | M-0202 | - |
-| 94 | [OPTS-223](issues/tasks/OPTS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) | Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted | task | medium | - | backlog | M-0202 | - |
-| 95 | [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) | Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary | task | medium | - | blocked | M-0202 | OPTS-223 |
-| 96 | [OPTS-226](issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) | Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 | task | medium | - | in-progress | M-0202 | - |
-| 97 | [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | blocked | M-0202 | OPTS-223, OPTS-226 |
-| 98 | [OPTS-238](issues/tasks/OPTS-238-perf-lane-sample-cache-and-obstacle-pass.md) | cache lane sample lists and measure the obstacle pass | task | medium | - | backlog | M-0195 | - |
-| 99 | [OPTS-239](issues/tasks/OPTS-239-perf-collision-grid-csr-bench.md) | CSR collision grid bench against the HashMap grid | task | medium | - | backlog | M-0196 | - |
-| 100 | [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | OPTS-240 |
-| 101 | [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
-| 102 | [OPTS-252](issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
-| 103 | [OPTS-253](issues/tasks/OPTS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | in-progress | M-0208 | - |
-| 104 | [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
-| 105 | [OPTS-256](issues/tasks/OPTS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
-| 106 | [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
-| 107 | [OPTS-258](issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
-| 108 | [OPTS-260](issues/tasks/OPTS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
-| 109 | [OPTS-261](issues/tasks/OPTS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | OPTS-260 |
-| 110 | [OPTS-262](issues/tasks/OPTS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | blocked | M-0209 | OPTS-261 |
-| 111 | [OPTS-263](issues/tasks/OPTS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | blocked | M-0209 | OPTS-262 |
-| 112 | [OPTS-273](issues/bugs/OPTS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) | Doors 3 and 4 do not open with Shift+/ or Shift+* | bug | medium | - | in-progress | M-0141 | - |
-| 113 | [OPTS-274](issues/bugs/OPTS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) | Wipers cannot be switched on except with the W key | bug | medium | - | in-progress | M-0141 | - |
-| 114 | [OPTS-275](issues/bugs/OPTS-275-vehicle-list-long-names-are-cut-off.md) | Vehicle list: long names are cut off | bug | medium | - | in-progress | M-0145 | - |
-| 115 | [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) | Audio spec: [volcurve] script variables and OMSI's [3d] fall-off | task | medium | - | in-progress | M-0027 | - |
-| 116 | [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) | Local CI: green run of the local-ci job on Windows and macOS | task | medium | - | in-progress | - | - |
-| 117 | [OPTS-282](issues/bugs/OPTS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) | Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt | bug | medium | - | backlog | - | - |
-| 118 | [OPTS-283](issues/bugs/OPTS-283-bremen-borchsholt-street-texture.md) | Bremen Borchsholt: street texture | bug | medium | - | backlog | - | - |
-| 119 | [OPTS-284](issues/bugs/OPTS-284-berlin-westerwaldstrasse-floating-cars.md) | Berlin Westerwaldstraße: floating cars | bug | medium | - | backlog | - | - |
-| 120 | [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) | Settings registry: controls.rebind and gameplay.time_scale rows | task | medium | - | in-progress | M-0063 | - |
-| 121 | [OPTS-287](issues/tasks/OPTS-287-hud-review-sign-off-and-glance-time-measurement.md) | HUD review sign-off and glance-time measurement | task | medium | - | backlog | M-0064 | - |
-| 122 | [OPTS-289](issues/tasks/OPTS-289-accessibility-audit-leftovers-screen-reader-gamepad-and-wheel-checks.md) | Accessibility audit leftovers: screen reader, gamepad and wheel checks | task | medium | - | backlog | M-0071 | - |
-| 123 | [OPTS-295](issues/tasks/OPTS-295-q-art-01-sign-check-screenshot-in-a-right-hand-curve.md) | Q-ART-01 sign check: screenshot in a right-hand curve | task | medium | - | backlog | M-0053 | - |
-| 124 | [OPTS-296](issues/tasks/OPTS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) | Implement one-shot trigger system and cockpit acoustics | task | medium | - | in-progress | M-0027 | - |
-| 125 | [OPTS-297](issues/tasks/OPTS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) | Read Weather fog and clouds.cfg; remove hard-coded fallback lighting | task | medium | - | in-progress | M-0025 | - |
-| 126 | [OPTS-298](issues/tasks/OPTS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) | Script-effect checks S0 to S5; audio recorded only | task | medium | - | in-progress | M-0054 | - |
-| 127 | [OPTS-304](issues/bugs/OPTS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) | MAN NLC 21: engine sound is silent inside the trailer | bug | medium | - | backlog | - | - |
-| 128 | [OPTS-305](issues/bugs/OPTS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) | AI vehicle sounds are all the same and too loud, especially inside the bus | bug | medium | - | backlog | - | - |
-| 129 | [OPTS-311](issues/bugs/OPTS-311-vehicle-assets-are-not-released-on-despawn.md) | Vehicle assets are not released on despawn | bug | medium | - | backlog | M-0108 | - |
-| 130 | [OPTS-315](issues/epics/OPTS-315-offline-tile-visibility.md) | Epic: offline portal and cell visibility for map tiles | epic | medium | - | blocked | - | OPTS-318 |
-| 131 | [OPTS-316](issues/epics/OPTS-316-far-field-traffic-tiers.md) | Epic: far-field traffic tiers with exact lane-queue handoff | epic | medium | - | blocked | - | OPTS-318 |
-| 132 | [OPTS-317](issues/epics/OPTS-317-dds-mip-loading-by-screen-size.md) | Epic: DDS mip loading sized by projected texture size | epic | medium | - | blocked | - | OPTS-318 |
-| 133 | [OPTS-318](issues/epics/OPTS-318-replay-driven-frame-benchmark.md) | Epic: replay-driven frame benchmark from the scripted drive | epic | medium | - | backlog | - | - |
-| 134 | [OPTS-320](issues/epics/OPTS-320-anima-compile-speed.md) | Epic: Anima compile speed (parse, check, startup) | epic | medium | - | blocked | - | OPTS-260 |
-| 135 | [OPTS-321](issues/epics/OPTS-321-anima-runtime-speed-and-memory.md) | Epic: Anima run speed and memory per instance | epic | medium | - | blocked | - | OPTS-262, OPTS-323 |
-| 136 | [OPTS-323](issues/tasks/OPTS-323-anima-performance-spec-decisions.md) | Anima performance: owner decisions D1 to D5 | task | medium | - | backlog | - | - |
-| 137 | [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) | Epic: chain-cache key from a generator fingerprint instead of a constant (P1) | epic | medium | - | blocked | - | OPTS-326 |
-| 138 | [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) | Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) | epic | medium | - | blocked | - | OPTS-331 |
-| 139 | [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | blocked | - | OPTS-326 |
-| 140 | [OPTS-331](issues/tasks/OPTS-331-owner-decisions-from-cross-runtime-proposals.md) | Owner decisions from the cross-runtime proposals (CLAUDE.md touch rule, budget target, Anima metering) | task | medium | - | backlog | - | - |
-| 141 | [OPTS-027](issues/tasks/OPTS-027-m0124-evidence.md) | M-0124 marked complete with an open item | task | low | minor | in-progress | M-0124 | - |
-| 142 | [OPTS-042](issues/gaps/OPTS-042-electric-state-of-charge.md) | Electric bus state of charge is not read | gap | low | minor | in-progress | M-0123 | - |
-| 143 | [OPTS-043](issues/gaps/OPTS-043-abs-asr-driver-aids.md) | ABS and ASR driver aids are not evidenced | gap | low | minor | backlog | M-0165 | - |
-| 144 | [OPTS-046](issues/gaps/OPTS-046-multiplayer-co-op-dispatch.md) | Multiplayer and co-op dispatch have no scope note | gap | low | minor | backlog | - | - |
-| 145 | [OPTS-048](issues/gaps/OPTS-048-challenges-and-scoring.md) | Challenges and scoring have no plan | gap | low | minor | in-progress | M-0172 | - |
-| 146 | [OPTS-049](issues/tasks/OPTS-049-gamepad-wheel-and-desk-input.md) | Gamepad, wheel and driver's desk input | task | low | minor | in-progress | M-0035 | - |
-| 147 | [OPTS-050](issues/gaps/OPTS-050-virtual-reality.md) | Virtual reality has no decision | gap | low | minor | backlog | - | - |
-| 148 | [OPTS-051](issues/tasks/OPTS-051-community-content-sharing.md) | Sharing and distribution of community content | task | low | minor | backlog | - | - |
-| 149 | [OPTS-053](issues/tasks/OPTS-053-stop-dependent-fares.md) | Fare computation and stop-dependent prices | task | low | minor | in-progress | M-0170 | - |
-| 150 | [OPTS-054](issues/tasks/OPTS-054-roaming-emergency-services.md) | Roaming emergency and service vehicles depend on the map's global.cfg | task | low | minor | backlog | M-0173 | - |
-| 151 | [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) | Key chips of different width push the Help table's descriptions out of line | bug | low | minor | in-progress | M-0174 | - |
-| 152 | [OPTS-056](issues/bugs/OPTS-056-reset-label-contrast.md) | The Reset label is nearly invisible on the light theme | bug | low | minor | in-progress | M-0065 | - |
-| 153 | [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) | MAN EN92 bus roof is partially transparent | bug | low | minor | in-progress | - | - |
-| 154 | [OPTS-070](issues/tasks/OPTS-070-tile-streaming-async-jobs.md) | Tile streaming has no async chunk jobs and no opts-bevy module | task | low | minor | in-progress | M-0024 | - |
-| 155 | [OPTS-072](issues/tasks/OPTS-072-ai-traffic-control-and-calibration.md) | AI traffic control methods, splines, legacy AI lists and calibration | task | low | minor | in-progress | M-0049 | - |
-| 156 | [OPTS-073](issues/gaps/OPTS-073-sound-events-not-wired.md) | Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps | gap | low | minor | in-progress | M-0102 | - |
-| 157 | [OPTS-076](issues/tasks/OPTS-076-pedestrians-crossings-holidays-lod.md) | Pedestrians: crossings and signals, holidays, separation and LOD | task | low | minor | in-progress | M-0050 | - |
-| 158 | [OPTS-077](issues/tasks/OPTS-077-cash-desk-and-boarding-gaps.md) | Passengers: the cash desk and open boarding items | task | low | minor | in-progress | M-0101 | - |
-| 159 | [OPTS-078](issues/tasks/OPTS-078-ai-scripts-near-the-player.md) | AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model | task | low | minor | in-progress | M-0103 | - |
-| 160 | [OPTS-081](issues/gaps/OPTS-081-script-animation-screenshot-check.md) | In-game screenshot check of script-driven animation (SD200) is not done | gap | low | minor | backlog | M-0045 | - |
-| 161 | [OPTS-082](issues/gaps/OPTS-082-credits-screen-missing.md) | There is no Credits screen | gap | low | minor | in-progress | - | - |
-| 162 | [OPTS-090](issues/epics/OPTS-090-epic-split-opts-light-quality.md) | Epic: split opts-light-quality into smaller crates | epic | low | minor | in-progress | - | - |
-| 163 | [OPTS-092](issues/epics/OPTS-092-epic-split-opts-spatial-zones.md) | Epic: split opts-spatial-zones into smaller crates | epic | low | minor | in-progress | - | - |
-| 164 | [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) | Epic: opts-debugger, a development toolkit crate | epic | low | minor | in-progress | - | - |
-| 165 | [OPTS-101](issues/tasks/OPTS-101-dangling-bump-map-and-scenery-texture-references.md) | Explain the dangling bump-map and scenery texture references | task | low | minor | in-progress | - | - |
-| 166 | [OPTS-103](issues/tasks/OPTS-103-spec-metadata-opts-core-drift.md) | Correct the parser metadata of the format specs | task | low | minor | in-progress | - | - |
-| 167 | [OPTS-104](issues/tasks/OPTS-104-spec-only-file-types-decision.md) | Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf) | task | low | minor | in-progress | - | - |
-| 168 | [OPTS-105](issues/tasks/OPTS-105-map-tile-existence-recount.md) | Re-count the map tiles that exist and fix the spec figure | task | low | minor | in-progress | - | - |
-| 169 | [OPTS-107](issues/tasks/OPTS-107-inventory-count-reconciliation.md) | Reconcile the install counts used by the specs | task | low | minor | in-progress | - | - |
-| 170 | [OPTS-108](issues/tasks/OPTS-108-knowledge-hub-validation-check.md) | Build the knowledge hub validation check and make the counts re-runnable | task | low | minor | in-progress | - | - |
-| 171 | [OPTS-109](issues/epics/OPTS-109-epic-omsi-reader-foundation.md) | Epic: an OMSI reader foundation (file lookup and reading, text and binary branches) | epic | low | minor | in-progress | - | - |
-| 172 | [OPTS-110](issues/tasks/OPTS-110-reader-rdy.md) | Reader for `.rdy` files | task | low | minor | in-progress | - | - |
-| 173 | [OPTS-111](issues/tasks/OPTS-111-reader-rra.md) | Reader for `.rra` files | task | low | minor | in-progress | - | - |
-| 174 | [OPTS-112](issues/tasks/OPTS-112-reader-ocu.md) | Reader for `.ocu` files | task | low | minor | in-progress | - | - |
-| 175 | [OPTS-113](issues/tasks/OPTS-113-reader-amf.md) | Reader for `.amf` files | task | low | minor | in-progress | - | - |
-| 176 | [OPTS-114](issues/tasks/OPTS-114-reader-oop.md) | Reader for `.oop` files | task | low | minor | in-progress | - | - |
-| 177 | [OPTS-115](issues/tasks/OPTS-115-reader-olf.md) | Reader for `.olf` files | task | low | minor | in-progress | - | - |
-| 178 | [OPTS-116](issues/tasks/OPTS-116-reader-html.md) | Reader for `.html` files | task | low | minor | in-progress | - | - |
-| 179 | [OPTS-117](issues/tasks/OPTS-117-reader-kyb.md) | Reader for `.kyb` files | task | low | minor | in-progress | - | - |
-| 180 | [OPTS-118](issues/tasks/OPTS-118-reader-off.md) | Reader for `.off` files | task | low | minor | in-progress | - | - |
-| 181 | [OPTS-119](issues/tasks/OPTS-119-reader-xsli.md) | Reader for `.xsli` files | task | low | minor | in-progress | - | - |
-| 182 | [OPTS-120](issues/tasks/OPTS-120-reader-itx.md) | Reader for `.itx` files | task | low | minor | in-progress | - | - |
-| 183 | [OPTS-121](issues/tasks/OPTS-121-reader-ipr.md) | Reader for `.ipr` files | task | low | minor | in-progress | - | - |
-| 184 | [OPTS-122](issues/tasks/OPTS-122-reader-kennz.md) | Reader for `.kennz` files | task | low | minor | in-progress | - | - |
-| 185 | [OPTS-123](issues/tasks/OPTS-123-reader-sichtbar.md) | Reader for `.sichtbar` files | task | low | minor | in-progress | - | - |
-| 186 | [OPTS-124](issues/tasks/OPTS-124-reader-dat.md) | Reader for `.dat` files | task | low | minor | in-progress | - | - |
-| 187 | [OPTS-130](issues/bugs/OPTS-130-texchange-masters-not-resolved.md) | Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour | bug | low | minor | in-progress | M-0120 | - |
-| 188 | [OPTS-132](issues/tasks/OPTS-132-glass-ao-extension.md) | Glass material extension and routing | task | low | minor | in-progress | M-0175 | - |
-| 189 | [OPTS-133](issues/tasks/OPTS-133-glass-ao-classification.md) | Pure mapping and classification of the AO override | task | low | minor | backlog | M-0175 | - |
-| 190 | [OPTS-134](issues/tasks/OPTS-134-glass-ao-interplay.md) | Interplay with the ambient occlusion setting | task | low | minor | backlog | M-0175 | - |
-| 191 | [OPTS-135](issues/tasks/OPTS-135-glass-ao-visual-check.md) | Visual check of glass with ambient occlusion | task | low | minor | in-progress | M-0175 | - |
-| 192 | [OPTS-137](issues/tasks/OPTS-137-glass-copy-pool.md) | Pool the glass copies per base material | task | low | minor | in-progress | M-0176 | - |
-| 193 | [OPTS-138](issues/tasks/OPTS-138-glass-coverage-traffic.md) | Glass copies on traffic vehicles | task | low | minor | in-progress | M-0176 | - |
-| 194 | [OPTS-140](issues/tasks/OPTS-140-glass-coverage-scenery.md) | Glass copies on scenery and tile vehicle models, and the visual checks | task | low | minor | in-progress | M-0176 | - |
-| 195 | [OPTS-144](issues/tasks/OPTS-144-scenery-light-map-glass.md) | Scenery light maps on glass parts: check the exclusion | task | low | - | in-progress | M-0176 | - |
-| 196 | [OPTS-149](issues/bugs/OPTS-149-weather-rain-and-snow-flakes-in-the-cab.md) | Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain | bug | low | - | in-progress | - | - |
-| 197 | [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) | Exhaust puffs are plain grey spheres, not smoke | bug | low | - | in-progress | M-0117 | - |
-| 198 | [OPTS-195](issues/tasks/OPTS-195-spurhalteassistent-lane-keeping.md) | Spurhalteassistent (lane-keeping assist) | task | low | - | in-progress | - | - |
-| 199 | [OPTS-196](issues/tasks/OPTS-196-m0159-greeting-game-run-and-spatial-playback.md) | Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2) | task | low | - | in-progress | - | - |
-| 200 | [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) | Bench kit `sdk/kits/bench.py`: spec check and glTF export | story | low | - | in-progress | M-0201 | - |
-| 201 | [OPTS-209](issues/stories/OPTS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) | Module `28-assets` (fast): Khronos validator and stdlib counts and bounds | story | low | - | in-progress | M-0201 | - |
-| 202 | [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) | Committed fixtures `assets/test/bench/` and `expected.json` | story | low | - | blocked | M-0201 | OPTS-208 |
-| 203 | [OPTS-211](issues/stories/OPTS-211-tool-wrappers-blender_run-and-asset_validate-job-folder-timeout-hash-l.md) | Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log | story | low | - | backlog | M-0201 | - |
-| 204 | [OPTS-213](issues/stories/OPTS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) | OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) | story | low | - | backlog | M-0201 | - |
-| 205 | [OPTS-214](issues/stories/OPTS-214-module-29-blender-export-extra-re-export-and-compare.md) | Module `29-blender-export` (extra): re-export and compare | story | low | - | backlog | M-0201 | - |
-| 206 | [OPTS-264](issues/epics/OPTS-264-vehicles-and-complex-objects-from-pictures.md) | Epic: vehicles and complex objects from pictures | epic | low | - | backlog | M-0210 | - |
-| 207 | [OPTS-265](issues/epics/OPTS-265-references-and-facts-for-a-rebuild.md) | Epic: references and facts for a rebuild | epic | low | - | backlog | M-0210 | - |
-| 208 | [OPTS-266](issues/epics/OPTS-266-a-modular-system-of-vehicle-parts.md) | Epic: a modular system of vehicle parts | epic | low | - | backlog | M-0210 | - |
-| 209 | [OPTS-267](issues/epics/OPTS-267-the-rebuild-loop-from-pictures.md) | Epic: the rebuild loop from pictures | epic | low | - | backlog | M-0210 | - |
-| 210 | [OPTS-268](issues/epics/OPTS-268-from-a-rebuilt-shape-to-a-vehicle-for-the-game.md) | Epic: from a rebuilt shape to a vehicle for the game | epic | low | - | backlog | M-0210 | - |
-| 211 | [OPTS-269](issues/epics/OPTS-269-scripting-rebuilt-objects-with-anima.md) | Epic: scripting rebuilt objects with Anima | epic | low | - | backlog | M-0210 | - |
-| 212 | [OPTS-270](issues/tasks/OPTS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) | Research: findings of the earlier project and the state of the art | task | low | - | backlog | M-0210 | - |
-| 213 | [OPTS-271](issues/tasks/OPTS-271-rights-on-pictures-designs-and-names.md) | Research: rights on pictures, designs and names | task | low | - | backlog | M-0210 | - |
-| 214 | [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) | Strategy: rebuilding vehicles from pictures, and the first slice | task | low | - | blocked | M-0210 | OPTS-270, OPTS-271 |
-| 215 | [OPTS-286](issues/tasks/OPTS-286-m-0061-leftovers-ui-scale-suggestion-light-high-contrast-loading-captu.md) | M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture | task | low | - | backlog | M-0061 | - |
-| 216 | [OPTS-306](issues/bugs/OPTS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) | Default bus camera is too close: the trailer is not fully visible | bug | low | - | backlog | - | - |
-| 217 | [OPTS-307](issues/stories/OPTS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) | Cockpit view cannot be zoomed: the mouse wheel only cycles views | story | low | - | backlog | - | - |
-| 218 | [OPTS-308](issues/stories/OPTS-308-camera-does-not-follow-the-steering.md) | Camera does not follow the steering | story | low | - | backlog | - | - |
-| 219 | [OPTS-309](issues/tasks/OPTS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) | 3D vehicle preview in the spawn menu, with repaints and modules live | task | low | - | backlog | - | - |
-| 220 | [OPTS-310](issues/stories/OPTS-310-ego-view-linked-to-the-player-character-is-missing.md) | Ego view linked to the player character is missing | story | low | - | backlog | - | - |
-| 221 | [OPTS-312](issues/bugs/OPTS-312-w-cannot-be-bound-in-the-tram-layout-although-the-page-says-it-is-free.md) | W cannot be bound in the tram layout, although the page says it is free | bug | low | - | backlog | M-0141 | - |
-| 222 | [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | blocked | - | OPTS-326, OPTS-331 |
-| 223 | [OPTS-339](issues/tasks/OPTS-339-frame-labels-disagree-between-the-o3d-vehicle-and-animation.md) | Frame labels disagree between the o3d, vehicle and animation pages; the scenery-to-mesh frame is not stated | task | low | - | backlog | - | - |
-| 224 | [OPTS-340](issues/tasks/OPTS-340-face-winding-rule-conflicts-o3d-says-counter-clockwise-in.md) | Face winding rule conflicts: o3d says counter-clockwise in mesh space, content-assets says winding is reversed on import | task | low | - | backlog | - | - |
-| 225 | [OPTS-341](issues/tasks/OPTS-341-box-conventions-conflict-scenery-boxes-are-half-extents-vehicle.md) | Box conventions conflict: scenery boxes are half-extents, vehicle boxes are full extents, and one register path doubles the scenery value | task | low | - | backlog | - | - |
-| 226 | [OPTS-342](issues/tasks/OPTS-342-matrix-chunk-export-is-undefined-the-docs-say-opts.md) | Matrix chunk export is undefined: the docs say OPTS applies only scale and translation but do not say what an exporter writes | task | low | - | backlog | - | - |
-| 227 | [OPTS-343](issues/tasks/OPTS-343-bone-weight-rules-are-open-bone-names-against-model.md) | Bone-weight rules are open: bone names against model.cfg and weight normalisation (o3d question Q-010) | task | low | - | backlog | - | - |
-| 228 | [OPTS-344](issues/tasks/OPTS-344-validator-rules-are-not-defined-the-reader-salvages-damaged.md) | Validator rules are not defined: the reader salvages damaged files and accepts trailing bytes, but the o3d page defines a strict EOF walk | task | low | - | backlog | - | - |
-| 229 | [OPTS-345](issues/tasks/OPTS-345-face-material-indices-have-no-range-check-in-the.md) | Face material indices have no range check in the reader or in the formats docs | task | low | - | backlog | - | - |
-| 230 | [OPTS-346](issues/tasks/OPTS-346-header-stamp-semantics-conflict-the-o3d-page-calls-it.md) | Header stamp semantics conflict: the o3d page calls it opaque and ignored, but the parser treats a non-default stamp as a key | task | low | - | backlog | - | - |
-| 231 | [OPTS-347](issues/tasks/OPTS-347-the-decision-on-keyed-protected-o3d-files-is-not.md) | The decision on keyed (protected) o3d files is not recorded: question Q-008 says analysis stops, the addenda continue it | task | low | - | backlog | - | - |
-| 232 | [OPTS-348](issues/tasks/OPTS-348-the-sco-page-says-unknown-keywords-produce-a-warning.md) | The .sco page says unknown keywords produce a warning, but the parser code does not emit one | task | low | - | backlog | - | - |
-| 233 | [OPTS-349](issues/tasks/OPTS-349-texture-rules-are-open-non-power-of-two-and.md) | Texture rules are open: non-power-of-two and mip chains, sRGB or linear, and the UV origin against the image origin | task | low | - | backlog | - | - |
-| 234 | [OPTS-350](issues/tasks/OPTS-350-the-interior-light-second-value-has-three-names-range.md) | The interior-light second value has three names: range in the code, range in one doc line, and factor in two others | task | low | - | backlog | - | - |
-| 235 | [OPTS-351](issues/tasks/OPTS-351-there-is-no-interior-page-interior-facts-are-spread.md) | There is no interior page: interior facts are spread over model_cfg and passengercabin_cfg with open scope questions | task | low | - | backlog | - | - |
-| 236 | [OPTS-352](issues/tasks/OPTS-352-validators-are-a-specification-only-opts-edit-has-no.md) | Validators are a specification only: opts-edit has no validate module, and CheckKind has no mesh or texture kind | task | low | - | backlog | - | - |
-| 237 | [OPTS-353](issues/tasks/OPTS-353-no-export-rule-for-mesh-paths-that-resolve-under.md) | No export rule for mesh paths that resolve under neither folder (1.2 % of corpus references) | task | low | - | backlog | - | - |
-| 238 | [OPTS-354](issues/tasks/OPTS-354-last-updated-dates-in-the-sco-and-o3d-pages.md) | Last-updated dates in the sco and o3d pages are older than the addenda they cite | task | low | - | backlog | - | - |
+| 56 | [OPTS-242](issues/tasks/OPTS-242-perf-spawn-batch-measurement.md) | measure the apply cost of tile spawns before any spawn batch | task | high | - | backlog | M-0189 | - |
+| 57 | [OPTS-276](issues/bugs/OPTS-276-ahlheim-v5-eichenhoehe-bf-curbs-below-the-ground-one-slab-over-the-roa.md) | Ahlheim V5 Eichenhöhe Bf: curbs below the ground; one slab over the road | bug | high | - | backlog | M-0090 | - |
+| 58 | [OPTS-279](issues/bugs/OPTS-279-bus-stop-sign-fonts-are-too-small-any-stop-of-ahlheim-v5.md) | Bus-stop sign fonts are too small (any stop of Ahlheim V5) | bug | high | - | backlog | M-0100 | - |
+| 59 | [OPTS-280](issues/bugs/OPTS-280-ahlheim-v5-eichenhoehe-bf-platforms-below-the-asphalt-plane.md) | Ahlheim V5 Eichenhöhe Bf: platforms below the asphalt plane | bug | high | - | backlog | M-0090 | - |
+| 60 | [OPTS-281](issues/tasks/OPTS-281-migrate-the-engine-crates-to-opts-model-module-by-module.md) | Migrate the engine crates to opts-model, module by module | task | high | - | backlog | - | - |
+| 61 | [OPTS-288](issues/tasks/OPTS-288-moderated-usability-test-5-participants-6-tasks.md) | Moderated usability test: 5 participants, 6 tasks | task | high | - | backlog | M-0065 | - |
+| 62 | [OPTS-292](issues/tasks/OPTS-292-reference-view-sweep-for-the-scripted-a-b-run-6-to-8-views-three-maps.md) | Reference-view sweep for the scripted A/B run (6 to 8 views, three maps) | task | high | - | backlog | M-0057 | - |
+| 63 | [OPTS-293](issues/tasks/OPTS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) | Coverage-preserving alpha mips and alpha-to-coverage | task | high | - | in-progress | M-0059 | - |
+| 64 | [OPTS-294](issues/tasks/OPTS-294-physical-light-calibration-with-cited-reference-values.md) | Physical light calibration with cited reference values | task | high | - | backlog | M-0060 | - |
+| 65 | [OPTS-299](issues/bugs/OPTS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) | [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) | bug | high | - | in-progress | M-0054 | - |
+| 66 | [OPTS-300](issues/bugs/OPTS-300-f-text-not-shown-408-text-textures-fed-by-named-string-variables.md) | F-TEXT-NOT-SHOWN (408): text textures fed by named string variables | bug | high | - | backlog | M-0054 | - |
+| 67 | [OPTS-301](issues/bugs/OPTS-301-f-geom-outside-and-f-xform-scale-104-harness-false-verdicts.md) | F-GEOM-OUTSIDE and F-XFORM-SCALE (104): harness false verdicts | bug | high | - | backlog | M-0054 | - |
+| 68 | [OPTS-302](issues/tasks/OPTS-302-f-mesh-protected-1-644-keyed-meshes-without-twin-that-the-decoder-reje.md) | F-MESH-PROTECTED (1,644): keyed meshes without twin that the decoder rejects | task | high | - | backlog | M-0054 | - |
+| 69 | [OPTS-303](issues/tasks/OPTS-303-f-mesh-missing-343-o3d-absent-from-the-installation-optional-repair-by.md) | F-MESH-MISSING (343): .o3d absent from the installation; optional repair by name | task | high | - | backlog | M-0054 | - |
+| 70 | [OPTS-313](issues/tasks/OPTS-313-blocking-paths-for-specific-vehicle-types.md) | Blocking paths for specific vehicle types | task | high | - | in-progress | M-0049 | - |
+| 71 | [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | blocked | - | OPTS-318 |
+| 72 | [OPTS-322](issues/epics/OPTS-322-anima-cost-measurement.md) | Epic: Anima budget and cost measurement | epic | high | - | backlog | - | - |
+| 73 | [OPTS-326](issues/epics/OPTS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
+| 74 | [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | in-progress | - | - |
+| 75 | [OPTS-338](issues/tasks/OPTS-338-opts-book-out-of-docs-src.md) | Take the template's book in docs/src; move the OPTS book to its own folder | task | high | - | backlog | - | - |
+| 76 | [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
+| 77 | [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
+| 78 | [OPTS-143](issues/tasks/OPTS-143-glass-visual-scenery.md) | Visual check: scenery facade with glass windows at street level, with and without AO | task | medium | - | backlog | M-0176 | - |
+| 79 | [OPTS-145](issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md) | Epic: editor builder tool for procedural generation, and an asset library | epic | medium | - | backlog | M-0181 | - |
+| 80 | [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) | The in-game Settings pane does not scroll | bug | medium | - | in-progress | - | - |
+| 81 | [OPTS-148](issues/bugs/OPTS-148-snow-cover-flickers-with-camera-distance.md) | Snow on splines, roads and trees appears and disappears with the camera distance | bug | medium | - | in-progress | - | - |
+| 82 | [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) | The MAN SD200 creeps from rest in neutral and in drive with the pedal released | bug | medium | - | in-progress | - | - |
+| 83 | [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) | Rail vehicles drive on the normal railroads, not on their own track | bug | medium | - | in-progress | - | - |
+| 84 | [OPTS-163](issues/tasks/OPTS-163-perf-zero-copy-omsi-read.md) | OMSI tiles and meshes are read whole and bone payloads are copied | task | medium | - | backlog | M-0192 | - |
+| 85 | [OPTS-167](issues/tasks/OPTS-167-perf-n3-script-tape.md) | N3: compile vehicle scripts to a flat tape per vehicle class (research) | task | medium | - | backlog | M-0194 | - |
+| 86 | [OPTS-172](issues/tasks/OPTS-172-perf-n8-arc-length-tables.md) | N8: arc-length lookup tables for lane geometry (research) | task | medium | - | backlog | M-0195 | - |
+| 87 | [OPTS-173](issues/tasks/OPTS-173-perf-n9-class-collision-grids.md) | N9: static CSR collision grid and per-class traffic grids | task | medium | - | backlog | M-0196 | - |
+| 88 | [OPTS-175](issues/tasks/OPTS-175-perf-c2-opts-omsi-view.md) | C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar | task | medium | - | backlog | M-0197 | - |
+| 89 | [OPTS-179](issues/tasks/OPTS-179-perf-c6-opts-gpu-cull-deferred.md) | C6: custom GPU-driven culling (`opts-gpu-cull`) is deferred | task | medium | - | backlog | - | - |
+| 90 | [OPTS-197](issues/tasks/OPTS-197-m0066-lead-signoff-and-size-limit-test.md) | Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) | task | medium | - | in-progress | - | - |
+| 91 | [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) | Epic: Blender agent toolkit for OPTS content | epic | medium | - | in-progress | M-0201 | - |
+| 92 | [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) | Epic: OPTS scripting language and built-in editor | epic | medium | - | in-progress | M-0202 | - |
+| 93 | [OPTS-223](issues/tasks/OPTS-223-engine-boundary-read-snapshot-manifest-command-buffer-applied-after-th.md) | Engine boundary: read snapshot, manifest, command buffer applied after the set, sorted | task | medium | - | backlog | M-0202 | - |
+| 94 | [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) | Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary | task | medium | - | blocked | M-0202 | OPTS-223 |
+| 95 | [OPTS-226](issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) | Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 | task | medium | - | in-progress | M-0202 | - |
+| 96 | [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | blocked | M-0202 | OPTS-223, OPTS-226 |
+| 97 | [OPTS-238](issues/tasks/OPTS-238-perf-lane-sample-cache-and-obstacle-pass.md) | cache lane sample lists and measure the obstacle pass | task | medium | - | backlog | M-0195 | - |
+| 98 | [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | - |
+| 99 | [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
+| 100 | [OPTS-252](issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
+| 101 | [OPTS-253](issues/tasks/OPTS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | in-progress | M-0208 | - |
+| 102 | [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
+| 103 | [OPTS-256](issues/tasks/OPTS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
+| 104 | [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
+| 105 | [OPTS-258](issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
+| 106 | [OPTS-260](issues/tasks/OPTS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
+| 107 | [OPTS-261](issues/tasks/OPTS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | OPTS-260 |
+| 108 | [OPTS-262](issues/tasks/OPTS-262-anima-parser-statements.md) | Anima parser: statements and expressions | task | medium | - | blocked | M-0209 | OPTS-261 |
+| 109 | [OPTS-263](issues/tasks/OPTS-263-anima-type-checker.md) | Anima type checker without ownership | task | medium | - | blocked | M-0209 | OPTS-262 |
+| 110 | [OPTS-273](issues/bugs/OPTS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) | Doors 3 and 4 do not open with Shift+/ or Shift+* | bug | medium | - | in-progress | M-0141 | - |
+| 111 | [OPTS-274](issues/bugs/OPTS-274-wipers-cannot-be-switched-on-except-with-the-w-key.md) | Wipers cannot be switched on except with the W key | bug | medium | - | in-progress | M-0141 | - |
+| 112 | [OPTS-275](issues/bugs/OPTS-275-vehicle-list-long-names-are-cut-off.md) | Vehicle list: long names are cut off | bug | medium | - | in-progress | M-0145 | - |
+| 113 | [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) | Audio spec: [volcurve] script variables and OMSI's [3d] fall-off | task | medium | - | in-progress | M-0027 | - |
+| 114 | [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) | Local CI: green run of the local-ci job on Windows and macOS | task | medium | - | in-progress | - | - |
+| 115 | [OPTS-282](issues/bugs/OPTS-282-koeln-and-ahlheim-ground-decals-hatch-island-10-cm-above-the-asphalt.md) | Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt | bug | medium | - | backlog | - | - |
+| 116 | [OPTS-283](issues/bugs/OPTS-283-bremen-borchsholt-street-texture.md) | Bremen Borchsholt: street texture | bug | medium | - | backlog | - | - |
+| 117 | [OPTS-284](issues/bugs/OPTS-284-berlin-westerwaldstrasse-floating-cars.md) | Berlin Westerwaldstraße: floating cars | bug | medium | - | backlog | - | - |
+| 118 | [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) | Settings registry: controls.rebind and gameplay.time_scale rows | task | medium | - | in-progress | M-0063 | - |
+| 119 | [OPTS-287](issues/tasks/OPTS-287-hud-review-sign-off-and-glance-time-measurement.md) | HUD review sign-off and glance-time measurement | task | medium | - | backlog | M-0064 | - |
+| 120 | [OPTS-289](issues/tasks/OPTS-289-accessibility-audit-leftovers-screen-reader-gamepad-and-wheel-checks.md) | Accessibility audit leftovers: screen reader, gamepad and wheel checks | task | medium | - | backlog | M-0071 | - |
+| 121 | [OPTS-295](issues/tasks/OPTS-295-q-art-01-sign-check-screenshot-in-a-right-hand-curve.md) | Q-ART-01 sign check: screenshot in a right-hand curve | task | medium | - | backlog | M-0053 | - |
+| 122 | [OPTS-296](issues/tasks/OPTS-296-implement-one-shot-trigger-system-and-cockpit-acoustics.md) | Implement one-shot trigger system and cockpit acoustics | task | medium | - | in-progress | M-0027 | - |
+| 123 | [OPTS-297](issues/tasks/OPTS-297-read-weather-fog-and-clouds-cfg-remove-hard-coded-fallback-lighting.md) | Read Weather fog and clouds.cfg; remove hard-coded fallback lighting | task | medium | - | in-progress | M-0025 | - |
+| 124 | [OPTS-298](issues/tasks/OPTS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) | Script-effect checks S0 to S5; audio recorded only | task | medium | - | in-progress | M-0054 | - |
+| 125 | [OPTS-304](issues/bugs/OPTS-304-man-nlc-21-engine-sound-is-silent-inside-the-trailer.md) | MAN NLC 21: engine sound is silent inside the trailer | bug | medium | - | backlog | - | - |
+| 126 | [OPTS-305](issues/bugs/OPTS-305-ai-vehicle-sounds-are-all-the-same-and-too-loud-especially-inside-the.md) | AI vehicle sounds are all the same and too loud, especially inside the bus | bug | medium | - | backlog | - | - |
+| 127 | [OPTS-311](issues/bugs/OPTS-311-vehicle-assets-are-not-released-on-despawn.md) | Vehicle assets are not released on despawn | bug | medium | - | backlog | M-0108 | - |
+| 128 | [OPTS-315](issues/epics/OPTS-315-offline-tile-visibility.md) | Epic: offline portal and cell visibility for map tiles | epic | medium | - | blocked | - | OPTS-318 |
+| 129 | [OPTS-316](issues/epics/OPTS-316-far-field-traffic-tiers.md) | Epic: far-field traffic tiers with exact lane-queue handoff | epic | medium | - | blocked | - | OPTS-318 |
+| 130 | [OPTS-317](issues/epics/OPTS-317-dds-mip-loading-by-screen-size.md) | Epic: DDS mip loading sized by projected texture size | epic | medium | - | blocked | - | OPTS-318 |
+| 131 | [OPTS-318](issues/epics/OPTS-318-replay-driven-frame-benchmark.md) | Epic: replay-driven frame benchmark from the scripted drive | epic | medium | - | backlog | - | - |
+| 132 | [OPTS-320](issues/epics/OPTS-320-anima-compile-speed.md) | Epic: Anima compile speed (parse, check, startup) | epic | medium | - | blocked | - | OPTS-260 |
+| 133 | [OPTS-321](issues/epics/OPTS-321-anima-runtime-speed-and-memory.md) | Epic: Anima run speed and memory per instance | epic | medium | - | blocked | - | OPTS-262, OPTS-323 |
+| 134 | [OPTS-323](issues/tasks/OPTS-323-anima-performance-spec-decisions.md) | Anima performance: owner decisions D1 to D5 | task | medium | - | backlog | - | - |
+| 135 | [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) | Epic: chain-cache key from a generator fingerprint instead of a constant (P1) | epic | medium | - | blocked | - | OPTS-326 |
+| 136 | [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) | Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) | epic | medium | - | blocked | - | - |
+| 137 | [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) | Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) | epic | medium | - | blocked | - | OPTS-326 |
+| 138 | [OPTS-027](issues/tasks/OPTS-027-m0124-evidence.md) | M-0124 marked complete with an open item | task | low | minor | in-progress | M-0124 | - |
+| 139 | [OPTS-042](issues/gaps/OPTS-042-electric-state-of-charge.md) | Electric bus state of charge is not read | gap | low | minor | in-progress | M-0123 | - |
+| 140 | [OPTS-043](issues/gaps/OPTS-043-abs-asr-driver-aids.md) | ABS and ASR driver aids are not evidenced | gap | low | minor | backlog | M-0165 | - |
+| 141 | [OPTS-046](issues/gaps/OPTS-046-multiplayer-co-op-dispatch.md) | Multiplayer and co-op dispatch have no scope note | gap | low | minor | backlog | - | - |
+| 142 | [OPTS-048](issues/gaps/OPTS-048-challenges-and-scoring.md) | Challenges and scoring have no plan | gap | low | minor | in-progress | M-0172 | - |
+| 143 | [OPTS-049](issues/tasks/OPTS-049-gamepad-wheel-and-desk-input.md) | Gamepad, wheel and driver's desk input | task | low | minor | in-progress | M-0035 | - |
+| 144 | [OPTS-050](issues/gaps/OPTS-050-virtual-reality.md) | Virtual reality has no decision | gap | low | minor | backlog | - | - |
+| 145 | [OPTS-051](issues/tasks/OPTS-051-community-content-sharing.md) | Sharing and distribution of community content | task | low | minor | backlog | - | - |
+| 146 | [OPTS-053](issues/tasks/OPTS-053-stop-dependent-fares.md) | Fare computation and stop-dependent prices | task | low | minor | in-progress | M-0170 | - |
+| 147 | [OPTS-054](issues/tasks/OPTS-054-roaming-emergency-services.md) | Roaming emergency and service vehicles depend on the map's global.cfg | task | low | minor | backlog | M-0173 | - |
+| 148 | [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) | Key chips of different width push the Help table's descriptions out of line | bug | low | minor | in-progress | M-0174 | - |
+| 149 | [OPTS-056](issues/bugs/OPTS-056-reset-label-contrast.md) | The Reset label is nearly invisible on the light theme | bug | low | minor | in-progress | M-0065 | - |
+| 150 | [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) | MAN EN92 bus roof is partially transparent | bug | low | minor | in-progress | - | - |
+| 151 | [OPTS-070](issues/tasks/OPTS-070-tile-streaming-async-jobs.md) | Tile streaming has no async chunk jobs and no opts-bevy module | task | low | minor | in-progress | M-0024 | - |
+| 152 | [OPTS-072](issues/tasks/OPTS-072-ai-traffic-control-and-calibration.md) | AI traffic control methods, splines, legacy AI lists and calibration | task | low | minor | in-progress | M-0049 | - |
+| 153 | [OPTS-073](issues/gaps/OPTS-073-sound-events-not-wired.md) | Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps | gap | low | minor | in-progress | M-0102 | - |
+| 154 | [OPTS-076](issues/tasks/OPTS-076-pedestrians-crossings-holidays-lod.md) | Pedestrians: crossings and signals, holidays, separation and LOD | task | low | minor | in-progress | M-0050 | - |
+| 155 | [OPTS-077](issues/tasks/OPTS-077-cash-desk-and-boarding-gaps.md) | Passengers: the cash desk and open boarding items | task | low | minor | in-progress | M-0101 | - |
+| 156 | [OPTS-078](issues/tasks/OPTS-078-ai-scripts-near-the-player.md) | AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model | task | low | minor | in-progress | M-0103 | - |
+| 157 | [OPTS-081](issues/gaps/OPTS-081-script-animation-screenshot-check.md) | In-game screenshot check of script-driven animation (SD200) is not done | gap | low | minor | backlog | M-0045 | - |
+| 158 | [OPTS-090](issues/epics/OPTS-090-epic-split-opts-light-quality.md) | Epic: split opts-light-quality into smaller crates | epic | low | minor | in-progress | - | - |
+| 159 | [OPTS-092](issues/epics/OPTS-092-epic-split-opts-spatial-zones.md) | Epic: split opts-spatial-zones into smaller crates | epic | low | minor | in-progress | - | - |
+| 160 | [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) | Epic: opts-debugger, a development toolkit crate | epic | low | minor | in-progress | - | - |
+| 161 | [OPTS-101](issues/tasks/OPTS-101-dangling-bump-map-and-scenery-texture-references.md) | Explain the dangling bump-map and scenery texture references | task | low | minor | in-progress | - | - |
+| 162 | [OPTS-103](issues/tasks/OPTS-103-spec-metadata-opts-core-drift.md) | Correct the parser metadata of the format specs | task | low | minor | in-progress | - | - |
+| 163 | [OPTS-104](issues/tasks/OPTS-104-spec-only-file-types-decision.md) | Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf) | task | low | minor | in-progress | - | - |
+| 164 | [OPTS-105](issues/tasks/OPTS-105-map-tile-existence-recount.md) | Re-count the map tiles that exist and fix the spec figure | task | low | minor | in-progress | - | - |
+| 165 | [OPTS-107](issues/tasks/OPTS-107-inventory-count-reconciliation.md) | Reconcile the install counts used by the specs | task | low | minor | in-progress | - | - |
+| 166 | [OPTS-108](issues/tasks/OPTS-108-knowledge-hub-validation-check.md) | Build the knowledge hub validation check and make the counts re-runnable | task | low | minor | in-progress | - | - |
+| 167 | [OPTS-109](issues/epics/OPTS-109-epic-omsi-reader-foundation.md) | Epic: an OMSI reader foundation (file lookup and reading, text and binary branches) | epic | low | minor | in-progress | - | - |
+| 168 | [OPTS-110](issues/tasks/OPTS-110-reader-rdy.md) | Reader for `.rdy` files | task | low | minor | in-progress | - | - |
+| 169 | [OPTS-111](issues/tasks/OPTS-111-reader-rra.md) | Reader for `.rra` files | task | low | minor | in-progress | - | - |
+| 170 | [OPTS-112](issues/tasks/OPTS-112-reader-ocu.md) | Reader for `.ocu` files | task | low | minor | in-progress | - | - |
+| 171 | [OPTS-113](issues/tasks/OPTS-113-reader-amf.md) | Reader for `.amf` files | task | low | minor | in-progress | - | - |
+| 172 | [OPTS-114](issues/tasks/OPTS-114-reader-oop.md) | Reader for `.oop` files | task | low | minor | in-progress | - | - |
+| 173 | [OPTS-115](issues/tasks/OPTS-115-reader-olf.md) | Reader for `.olf` files | task | low | minor | in-progress | - | - |
+| 174 | [OPTS-116](issues/tasks/OPTS-116-reader-html.md) | Reader for `.html` files | task | low | minor | in-progress | - | - |
+| 175 | [OPTS-117](issues/tasks/OPTS-117-reader-kyb.md) | Reader for `.kyb` files | task | low | minor | in-progress | - | - |
+| 176 | [OPTS-118](issues/tasks/OPTS-118-reader-off.md) | Reader for `.off` files | task | low | minor | in-progress | - | - |
+| 177 | [OPTS-119](issues/tasks/OPTS-119-reader-xsli.md) | Reader for `.xsli` files | task | low | minor | in-progress | - | - |
+| 178 | [OPTS-120](issues/tasks/OPTS-120-reader-itx.md) | Reader for `.itx` files | task | low | minor | in-progress | - | - |
+| 179 | [OPTS-121](issues/tasks/OPTS-121-reader-ipr.md) | Reader for `.ipr` files | task | low | minor | in-progress | - | - |
+| 180 | [OPTS-122](issues/tasks/OPTS-122-reader-kennz.md) | Reader for `.kennz` files | task | low | minor | in-progress | - | - |
+| 181 | [OPTS-123](issues/tasks/OPTS-123-reader-sichtbar.md) | Reader for `.sichtbar` files | task | low | minor | in-progress | - | - |
+| 182 | [OPTS-124](issues/tasks/OPTS-124-reader-dat.md) | Reader for `.dat` files | task | low | minor | in-progress | - | - |
+| 183 | [OPTS-130](issues/bugs/OPTS-130-texchange-masters-not-resolved.md) | Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour | bug | low | minor | in-progress | M-0120 | - |
+| 184 | [OPTS-132](issues/tasks/OPTS-132-glass-ao-extension.md) | Glass material extension and routing | task | low | minor | in-progress | M-0175 | - |
+| 185 | [OPTS-133](issues/tasks/OPTS-133-glass-ao-classification.md) | Pure mapping and classification of the AO override | task | low | minor | backlog | M-0175 | - |
+| 186 | [OPTS-134](issues/tasks/OPTS-134-glass-ao-interplay.md) | Interplay with the ambient occlusion setting | task | low | minor | backlog | M-0175 | - |
+| 187 | [OPTS-135](issues/tasks/OPTS-135-glass-ao-visual-check.md) | Visual check of glass with ambient occlusion | task | low | minor | in-progress | M-0175 | - |
+| 188 | [OPTS-137](issues/tasks/OPTS-137-glass-copy-pool.md) | Pool the glass copies per base material | task | low | minor | in-progress | M-0176 | - |
+| 189 | [OPTS-138](issues/tasks/OPTS-138-glass-coverage-traffic.md) | Glass copies on traffic vehicles | task | low | minor | in-progress | M-0176 | - |
+| 190 | [OPTS-140](issues/tasks/OPTS-140-glass-coverage-scenery.md) | Glass copies on scenery and tile vehicle models, and the visual checks | task | low | minor | in-progress | M-0176 | - |
+| 191 | [OPTS-144](issues/tasks/OPTS-144-scenery-light-map-glass.md) | Scenery light maps on glass parts: check the exclusion | task | low | - | in-progress | M-0176 | - |
+| 192 | [OPTS-149](issues/bugs/OPTS-149-weather-rain-and-snow-flakes-in-the-cab.md) | Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain | bug | low | - | in-progress | - | - |
+| 193 | [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) | Exhaust puffs are plain grey spheres, not smoke | bug | low | - | in-progress | M-0117 | - |
+| 194 | [OPTS-195](issues/tasks/OPTS-195-spurhalteassistent-lane-keeping.md) | Spurhalteassistent (lane-keeping assist) | task | low | - | in-progress | - | - |
+| 195 | [OPTS-196](issues/tasks/OPTS-196-m0159-greeting-game-run-and-spatial-playback.md) | Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2) | task | low | - | in-progress | - | - |
+| 196 | [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) | Bench kit `sdk/kits/bench.py`: spec check and glTF export | story | low | - | in-progress | M-0201 | - |
+| 197 | [OPTS-209](issues/stories/OPTS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) | Module `28-assets` (fast): Khronos validator and stdlib counts and bounds | story | low | - | in-progress | M-0201 | - |
+| 198 | [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) | Committed fixtures `assets/test/bench/` and `expected.json` | story | low | - | blocked | M-0201 | OPTS-208 |
+| 199 | [OPTS-211](issues/stories/OPTS-211-tool-wrappers-blender_run-and-asset_validate-job-folder-timeout-hash-l.md) | Tool wrappers `blender_run` and `asset_validate`: job folder, timeout, hash log | story | low | - | backlog | M-0201 | - |
+| 200 | [OPTS-213](issues/stories/OPTS-213-opts-gltf-importer-rules-in-rust-fixture-test-in-cargo_target_tmpdir.md) | OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`) | story | low | - | backlog | M-0201 | - |
+| 201 | [OPTS-214](issues/stories/OPTS-214-module-29-blender-export-extra-re-export-and-compare.md) | Module `29-blender-export` (extra): re-export and compare | story | low | - | backlog | M-0201 | - |
+| 202 | [OPTS-264](issues/epics/OPTS-264-vehicles-and-complex-objects-from-pictures.md) | Epic: vehicles and complex objects from pictures | epic | low | - | backlog | M-0210 | - |
+| 203 | [OPTS-265](issues/epics/OPTS-265-references-and-facts-for-a-rebuild.md) | Epic: references and facts for a rebuild | epic | low | - | backlog | M-0210 | - |
+| 204 | [OPTS-266](issues/epics/OPTS-266-a-modular-system-of-vehicle-parts.md) | Epic: a modular system of vehicle parts | epic | low | - | backlog | M-0210 | - |
+| 205 | [OPTS-267](issues/epics/OPTS-267-the-rebuild-loop-from-pictures.md) | Epic: the rebuild loop from pictures | epic | low | - | backlog | M-0210 | - |
+| 206 | [OPTS-268](issues/epics/OPTS-268-from-a-rebuilt-shape-to-a-vehicle-for-the-game.md) | Epic: from a rebuilt shape to a vehicle for the game | epic | low | - | backlog | M-0210 | - |
+| 207 | [OPTS-269](issues/epics/OPTS-269-scripting-rebuilt-objects-with-anima.md) | Epic: scripting rebuilt objects with Anima | epic | low | - | backlog | M-0210 | - |
+| 208 | [OPTS-270](issues/tasks/OPTS-270-findings-of-the-earlier-project-and-the-state-of-the-art.md) | Research: findings of the earlier project and the state of the art | task | low | - | backlog | M-0210 | - |
+| 209 | [OPTS-271](issues/tasks/OPTS-271-rights-on-pictures-designs-and-names.md) | Research: rights on pictures, designs and names | task | low | - | backlog | M-0210 | - |
+| 210 | [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) | Strategy: rebuilding vehicles from pictures, and the first slice | task | low | - | blocked | M-0210 | OPTS-270, OPTS-271 |
+| 211 | [OPTS-286](issues/tasks/OPTS-286-m-0061-leftovers-ui-scale-suggestion-light-high-contrast-loading-captu.md) | M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture | task | low | - | backlog | M-0061 | - |
+| 212 | [OPTS-306](issues/bugs/OPTS-306-default-bus-camera-is-too-close-the-trailer-is-not-fully-visible.md) | Default bus camera is too close: the trailer is not fully visible | bug | low | - | backlog | - | - |
+| 213 | [OPTS-307](issues/stories/OPTS-307-cockpit-view-cannot-be-zoomed-the-mouse-wheel-only-cycles-views.md) | Cockpit view cannot be zoomed: the mouse wheel only cycles views | story | low | - | backlog | - | - |
+| 214 | [OPTS-308](issues/stories/OPTS-308-camera-does-not-follow-the-steering.md) | Camera does not follow the steering | story | low | - | backlog | - | - |
+| 215 | [OPTS-309](issues/tasks/OPTS-309-3d-vehicle-preview-in-the-spawn-menu-with-repaints-and-modules-live.md) | 3D vehicle preview in the spawn menu, with repaints and modules live | task | low | - | backlog | - | - |
+| 216 | [OPTS-310](issues/stories/OPTS-310-ego-view-linked-to-the-player-character-is-missing.md) | Ego view linked to the player character is missing | story | low | - | backlog | - | - |
+| 217 | [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) | Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) | epic | low | - | blocked | - | OPTS-326 |
+| 218 | [OPTS-339](issues/tasks/OPTS-339-frame-labels-disagree-between-the-o3d-vehicle-and-animation.md) | Frame labels disagree between the o3d, vehicle and animation pages; the scenery-to-mesh frame is not stated | task | low | - | backlog | - | - |
+| 219 | [OPTS-340](issues/tasks/OPTS-340-face-winding-rule-conflicts-o3d-says-counter-clockwise-in.md) | Face winding rule conflicts: o3d says counter-clockwise in mesh space, content-assets says winding is reversed on import | task | low | - | backlog | - | - |
+| 220 | [OPTS-341](issues/tasks/OPTS-341-box-conventions-conflict-scenery-boxes-are-half-extents-vehicle.md) | Box conventions conflict: scenery boxes are half-extents, vehicle boxes are full extents, and one register path doubles the scenery value | task | low | - | backlog | - | - |
+| 221 | [OPTS-342](issues/tasks/OPTS-342-matrix-chunk-export-is-undefined-the-docs-say-opts.md) | Matrix chunk export is undefined: the docs say OPTS applies only scale and translation but do not say what an exporter writes | task | low | - | backlog | - | - |
+| 222 | [OPTS-343](issues/tasks/OPTS-343-bone-weight-rules-are-open-bone-names-against-model.md) | Bone-weight rules are open: bone names against model.cfg and weight normalisation (o3d question Q-010) | task | low | - | backlog | - | - |
+| 223 | [OPTS-344](issues/tasks/OPTS-344-validator-rules-are-not-defined-the-reader-salvages-damaged.md) | Validator rules are not defined: the reader salvages damaged files and accepts trailing bytes, but the o3d page defines a strict EOF walk | task | low | - | backlog | - | - |
+| 224 | [OPTS-345](issues/tasks/OPTS-345-face-material-indices-have-no-range-check-in-the.md) | Face material indices have no range check in the reader or in the formats docs | task | low | - | backlog | - | - |
+| 225 | [OPTS-346](issues/tasks/OPTS-346-header-stamp-semantics-conflict-the-o3d-page-calls-it.md) | Header stamp semantics conflict: the o3d page calls it opaque and ignored, but the parser treats a non-default stamp as a key | task | low | - | backlog | - | - |
+| 226 | [OPTS-347](issues/tasks/OPTS-347-the-decision-on-keyed-protected-o3d-files-is-not.md) | The decision on keyed (protected) o3d files is not recorded: question Q-008 says analysis stops, the addenda continue it | task | low | - | backlog | - | - |
+| 227 | [OPTS-348](issues/tasks/OPTS-348-the-sco-page-says-unknown-keywords-produce-a-warning.md) | The .sco page says unknown keywords produce a warning, but the parser code does not emit one | task | low | - | backlog | - | - |
+| 228 | [OPTS-349](issues/tasks/OPTS-349-texture-rules-are-open-non-power-of-two-and.md) | Texture rules are open: non-power-of-two and mip chains, sRGB or linear, and the UV origin against the image origin | task | low | - | backlog | - | - |
+| 229 | [OPTS-350](issues/tasks/OPTS-350-the-interior-light-second-value-has-three-names-range.md) | The interior-light second value has three names: range in the code, range in one doc line, and factor in two others | task | low | - | backlog | - | - |
+| 230 | [OPTS-351](issues/tasks/OPTS-351-there-is-no-interior-page-interior-facts-are-spread.md) | There is no interior page: interior facts are spread over model_cfg and passengercabin_cfg with open scope questions | task | low | - | backlog | - | - |
+| 231 | [OPTS-352](issues/tasks/OPTS-352-validators-are-a-specification-only-opts-edit-has-no.md) | Validators are a specification only: opts-edit has no validate module, and CheckKind has no mesh or texture kind | task | low | - | backlog | - | - |
+| 232 | [OPTS-353](issues/tasks/OPTS-353-no-export-rule-for-mesh-paths-that-resolve-under.md) | No export rule for mesh paths that resolve under neither folder (1.2 % of corpus references) | task | low | - | backlog | - | - |
+| 233 | [OPTS-354](issues/tasks/OPTS-354-last-updated-dates-in-the-sco-and-o3d-pages.md) | Last-updated dates in the sco and o3d pages are older than the addenda they cite | task | low | - | backlog | - | - |

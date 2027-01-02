@@ -13,7 +13,7 @@ relates_to: []
 commits: [a9a5f0f9]
 labels: []
 created: 2026-12-03
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-136: Window glass brightens and speckles with screen-space ambient occlusion on
@@ -107,3 +107,10 @@ AO off with the same override: the windshield is unchanged (luma 0.5030 against 
 - **Owner provides:** the limit value, and a visual sign-off of the cabin view with AO on.
 
 **Index hand-off:** Q1 (fix A) and Q2 (the noise limit) block the sign-off.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The pane's shading normal is its own world normal; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Reduce the noise first (fixed seed, repeats, median); raise the limit only if 0.5 % stays out of reach; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-286: M-0061 leftovers: UI scale suggestion, light high-contrast, loading capture
@@ -56,3 +56,12 @@ Four open items from M-0061 part A. Each needs a build-or-drop decision.
 **If the owner defers:** the clamp stays (harmless, 12 px floor); A9 stays accepted; no loading-screen capture for visual review.
 
 **What the owner provides:** a build/drop choice for Q1 and Q2; confirmation that A9 remains accepted if Q2 is dropped.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Drop it, unless the display scale is readable on all three systems; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Build the light high-contrast variant; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: The clamp stays until the screens have migrated; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: Build it on the route that `visual-ab.sh` uses; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

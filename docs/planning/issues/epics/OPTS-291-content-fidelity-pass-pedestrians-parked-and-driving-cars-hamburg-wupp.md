@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-291: Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings
@@ -57,3 +57,11 @@ Items R-34 to R-42 of the content fidelity pass (M-0090). In progress since 2026
 **Evidence read:** `OPTS-291` Description and Done-when; registry rows MI-0059 to MI-0063; the cold-load plan section 4 (by line range). Not verified: the registry rows' traces in full.
 
 **Owner needs:** a junction from the map (Q1), registry acceptance (Q2), and the cold-load target decision (Q3; the plan asks whether the Köln figures become pass or fail rules).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Name one junction; otherwise option B of the brief; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Accept each entry after reading its trace; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Measure first; keep option A if Köln meets the target, otherwise B; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

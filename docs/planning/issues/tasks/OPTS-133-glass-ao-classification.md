@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-133: Pure mapping and classification of the AO override
@@ -64,3 +64,9 @@ Open questions: 1.
 
 ### Decision order for this ticket
 Q1 is a go-ahead only. No other owner input.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Write the pure classification function and its tests; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: [OPTS-270, OPTS-271, OPTS-272]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-264: Epic: vehicles and complex objects from pictures
@@ -46,3 +46,10 @@ Children: OPTS-265 to OPTS-269 (epics), OPTS-270 to OPTS-272 (research and strat
 **Evidence read:** `OPTS-264` Description and Done-when; `OPTS-272` frontmatter and Description; `OPTS-271` frontmatter and Description.
 
 **Owner needs:** one answer to Question 1 (A, B or C); confirm or change the priority.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The strategy is accepted only after OPTS-270 and OPTS-271 are written; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: Priority stays low; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

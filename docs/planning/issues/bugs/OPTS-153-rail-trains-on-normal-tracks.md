@@ -13,7 +13,7 @@ relates_to: []
 commits: [e5641ea5, b2890743]
 labels: []
 created: 2026-12-09
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # OPTS-153: Rail vehicles drive on the normal railroads, not on their own track
@@ -151,3 +151,11 @@ Decision 0061 (owner yes, 2026-12-09) is in. Open: the test's parent-commit evid
 - **Owner provides:** the game run, and the choice in Q2.
 
 **Index hand-off:** Q1 (test evidence) and the Wuppertal2 game check.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Rewrite the test so that it fails on an assertion on the parent commit; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Check one game log for an unscheduled spawn; until then the rule covers scheduled trips only; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Check Wuppertal2 in the game; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

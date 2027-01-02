@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-161: Ground composition allocates and runs per pixel on the frame path
@@ -78,3 +78,10 @@ Prepared by a desk-research agent from the ticket, the linked notes and a code c
 **Owner provides:** nothing beyond Question 1's trace.
 
 **Evidence and gaps.** Verified: `compose.rs:20` (the function), `terrain.rs:57` and `:82`. Not verified by me: `mask_array` at `ground.rs:78` (the state note cites it; my grep in the two paths I tried did not find `fn mask_array`). Benches: no `mask_array` bench exists (state note, §2.2).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Trace `read_masks` and `mask_array` first; bench `mask_array` only if resampling is the larger part; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Ground work stays on the main thread until the trace shows a large inner step; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

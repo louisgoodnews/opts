@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-05
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-143: Visual check: scenery facade with glass windows at street level, with and without AO
@@ -67,3 +67,10 @@ Open questions: 2.
 
 ### Decision order for this ticket
 Q1: the delegation question is the one that matters.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Confirm decision 0085: one facade near the route, recorded with its position; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Look at the captures once they exist; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

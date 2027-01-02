@@ -13,7 +13,7 @@ relates_to: [OPTS-255]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-260: Anima lexer
@@ -40,3 +40,9 @@ One open question, found outside the ticket text.
 - **Layer note:** `opts-anima` has no row in the crate table of `CONTRIBUTING.md`; `opts-script-lang` is listed as L2 (`CONTRIBUTING.md:62`). `CLAUDE.md` section 9 makes that table binding.
 - **If the owner defers:** OPTS-260 cannot start cleanly; the crate boundary is the blocker.
 - **Owner needs:** choose a or b, and confirm the L2 layer.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: A new crate `opts-anima`, layer L2, for the outward language; `opts-script-lang` is the internal form; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

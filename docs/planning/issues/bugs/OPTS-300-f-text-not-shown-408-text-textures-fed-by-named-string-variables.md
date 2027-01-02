@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-300: F-TEXT-NOT-SHOWN (408): text textures fed by named string variables
@@ -70,3 +70,10 @@ Text textures fed by named string variables are shown. Owner: E3 in M-0054 phase
 **Recommendation: A** until Q1 names more than one code cause; then split.
 
 **Owner needs:** the game install and the benchmark run (Q1); a decision on the split only after the run.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Static check first, then a look at the rest; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: Under this ticket until there is more than one code cause; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

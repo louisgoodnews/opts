@@ -13,7 +13,7 @@ relates_to: []
 commits: [8e925e37]
 labels: []
 created: 2026-12-11
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-189: Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU?
@@ -61,3 +61,10 @@ Prepared by a desk-research agent from the ticket and linked notes. The owner ac
 OPTS-189 and OPTS-171 say different things (the OPTS-189 note). **Owner provides:** one line in M-0187 naming the accepted delay and the check.
 
 **Evidence gaps.** The noise-floor figure is not in the ticket; the owner provides it.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep the slower refresh, after a check that covers rotation and translation; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: The rule of OPTS-171 Q2 goes into M-0187; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-22
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-047: Career and progression are promised but not planned
@@ -78,3 +78,11 @@ Clean-room rule ([ADR-0002](../../../src/adr/0002-clean-room-policy.md), section
 **Evidence read:** `OPTS-047` Problem, Research and frontmatter; `docs/src/vision.md:89`. Not opened: the career code and M-0156 (unverified).
 
 **Owner needs:** confirm the scope (Q1), the costs and fare (Q2), and the money model (Q3).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Confirm decision 0080: career in scope, money first, after M-0156; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Costs and fare are set in the M-0156 cash-desk model; the numbers themselves stay open until that model exists; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: The M-0156 desk ledger is the single source; career reads it; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

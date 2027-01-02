@@ -13,7 +13,7 @@ relates_to: [OPTS-252]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-269: Epic: scripting rebuilt objects with Anima
@@ -43,3 +43,9 @@ It depends on the Anima runtime (epic [OPTS-252](OPTS-252-epic-vbl-as-a-complete
 **Evidence read:** `OPTS-269` Description and Done-when.
 
 **Owner needs:** choose A, B or C for the addressing rule; it can wait for Anima specification part 2.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: By joint or part name from OPTS-266; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

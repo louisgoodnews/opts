@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: [deferred]
 created: 2026-12-11
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-176: C3: new crate `opts-derived` (L1) for the content-addressed store
@@ -62,3 +62,10 @@ Prepared by a desk-research agent from the ticket and linked notes. The ticket i
 The ticket asks for a cache size and a clean-room rule in the crate docs. The size is already 4 GiB for the chain cache. For the clean-room rule, the question is whether a local cache of OMSI-derived products, kept outside the repository, is allowed under ADR-0002 (`docs/src/adr/0002-clean-room-policy.md`, exists). **Recommendation:** allow it if it is never committed and never shipped or shared; the repository rule stays. **Owner provides:** confirmation of that reading, and the cache size for the new store (4 GiB, the current value, is the proposal).
 
 **Evidence gaps.** The unbounded model caches are second-hand from the 2026-12-24 note.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The crate stays deferred until two products use the store; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: 4 GiB. Derived data may stay in the user's cache; it is never committed, shipped or shared; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

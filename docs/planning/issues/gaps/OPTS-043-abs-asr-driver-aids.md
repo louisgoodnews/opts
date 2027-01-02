@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-22
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-043: ABS and ASR driver aids are not evidenced
@@ -83,3 +83,12 @@ Desk research: [ABS, ASR and electric state of charge: open questions](../../../
 **Evidence read:** `OPTS-043` Problem and Research; `crates/opts-sim/src/vehicle/brakes.rs:8` (states "no ABS"; verified); ABS and ASR references in `crates/opts-sim/src/vehicle/step/forces.rs` (verified by grep). Unverified: the UNECE R13 text the ticket cites (snippet only, per ticket).
 
 **Owner needs:** the OMSI check (Question 2), the milestone call (Question 3).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Severity stays minor; fix the documentation and add tests; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: The relevant scripts are read on an OMSI installation and the result is recorded in prose; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: M-0165 stays proposed until Q2 is answered; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: Tests for `aids.rs` come before any severity change; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

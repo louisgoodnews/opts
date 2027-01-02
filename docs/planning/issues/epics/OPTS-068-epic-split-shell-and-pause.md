@@ -13,7 +13,7 @@ relates_to: [OPTS-064]
 commits: [e11e408e, ca46dd7b]
 labels: []
 created: 2026-11-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-068: Epic: split opts-game's shell and pause functions into smaller crates
@@ -99,3 +99,9 @@ OPTS-068 says: "None beyond the shared-state decision already approved (OPTS-063
 **If the owner defers:** the pause stage waits; the shell stage is not affected.
 
 **Owner needs:** a yes to A.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The shared-state decision is approved; OPTS-064 is corrected to match; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

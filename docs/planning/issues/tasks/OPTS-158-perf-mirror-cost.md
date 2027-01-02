@@ -13,7 +13,7 @@ relates_to: []
 commits: [962e766f, 8e925e37]
 labels: []
 created: 2026-12-11
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 # OPTS-158: Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau
@@ -71,3 +71,10 @@ Acceptance says: no change to the default ladder without the owner's approval (Q
 
 ### Decision order for this ticket
 Q1, then Q2.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Measure first, then set the target to the measured value; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: The default ladder stays until the measurement; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

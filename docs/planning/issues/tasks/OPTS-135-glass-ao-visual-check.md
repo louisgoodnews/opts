@@ -13,7 +13,7 @@ relates_to: []
 commits: [fc48e17f]
 labels: []
 created: 2026-12-04
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-135: Visual check of glass with ambient occlusion
@@ -71,3 +71,10 @@ Open questions: 2.
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Repeat Story 4.1 and record the numbers; then the owner looks once more; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: After Q1, one line in M-0122 with the commit; the board is generated from the ticket; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

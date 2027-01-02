@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-063: The crate-graph rule that only three crates may depend on Bevy
@@ -111,3 +111,11 @@ Recommendation: yes, as the ticket asks (line 44).
 If the owner defers: the OPTS-061 branch cannot merge with a clean crate graph check (ticket line 66).
 
 Owner provides: yes to (a) and the reason text for each exempt crate.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Rule 4 names the crates that declare Bevy. `crate-graph.md` already does; the other three places are aligned by the owner; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Neither crate goes on the list; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: Yes, the rule gives one reason per crate; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-310: Ego view linked to the player character is missing
@@ -39,3 +39,11 @@ Decisions the owner should take before work starts:
 Evidence: grep for first-person and ego terms under `crates/opts-bevy/src/camera` gives `input.rs`, `state.rs`, `plugin.rs`; these were not opened in this brief (unverified whether they are related).
 
 If the owner defers: no first-person view exists. The ticket stays backlog.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: The owner assigns a milestone; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: A new camera mode beside the others; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: The player's person or seat entity; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

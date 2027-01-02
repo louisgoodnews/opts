@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-276: Ahlheim V5 Eichenhöhe Bf: curbs below the ground; one slab over the road
@@ -56,3 +56,10 @@ The ticket is in backlog. The research note `docs/dev/research/iss276-280-282-gr
 - **Owner provides:** nothing; this is agent work once Q1 is approved.
 
 **Index hand-off:** Q1 (reproduce first; the lead's position is the blocker).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Reproduce first, then fix with a probe over the whole map; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Yes, and record its failure; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

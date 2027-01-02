@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-289: Accessibility audit leftovers: screen reader, gamepad and wheel checks
@@ -56,3 +56,11 @@ Open:
 **If the owner defers:** the gamepad Help and Menu actions stay broken for gamepad-only users; A10 to A12 stay unchecked.
 
 **Owner provides:** equipment and a tester (Q1); a decision on the OPTS-285 question (Q2); acceptance of A9 (Q3).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: A tester with the hardware uses a written checklist, on the machine of OPTS-288; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Through the action registry, in the M-0035 work; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: A9 stays accepted until OPTS-286 Q2 is built; A10 to A12 need screenshots; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

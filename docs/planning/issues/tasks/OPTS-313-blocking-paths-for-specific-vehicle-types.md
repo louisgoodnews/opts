@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-313: Blocking paths for specific vehicle types
@@ -49,3 +49,11 @@ Open: whether a rule stops the player (not found in OMSI's behaviour), a `taxi` 
 **If the owner defers:** the status quo holds (AI only); the `taxi` and flag questions stay marked on the tiles page.
 
 **What the owner provides:** a decision for Q1 (and whether option 3 is wanted); a test drive with a truck on a `trucks` path if an observation is wanted; a tile with a `taxi` rule if one is known.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The rule applies to AI only; a test pins it; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Add `taxi` only when a tile uses it; record that none was found in the sample; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: The mapping stays marked as an inference; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-297: Read Weather fog and clouds.cfg; remove hard-coded fallback lighting
@@ -44,3 +44,9 @@ The ticket's own record says the decision is already taken: "The hard-coded fall
 **If the owner defers:** the fallback stays in all cases; the fog and cloud files are read but may not fully drive the lighting.
 
 **What the owner provides:** confirmation of option 1 and the reworded done-when.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The fallback stays only for maps without the files; the files win. Reword the Done-when; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: [OPTS-062]
 commits: []
 labels: []
 created: 2026-11-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-064: Epic: split opts-game into smaller crates
@@ -124,3 +124,11 @@ The ticket's research note says the target "looks met on grep counts, but its ga
 **If the owner defers:** stage 3 feature modules stay in `opts-game`, and the epic stays `in-progress`.
 
 **Owner needs:** confirm Q1 (A) and Q2 (A) in writing; the current `opts-game` code-line count from the audit (`scripts/structure_audit.py json`); a yes/no on B.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The landed split (`opts-game-state` and its sub-crates) is stage 2; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Yes, only through the Bevy facade; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: The 80,000-line target is a tracking figure; no gate is restored; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

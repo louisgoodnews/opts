@@ -13,7 +13,7 @@ relates_to: []
 commits: [c6c46db0, fd7d27c9, ac59a4b5]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-124: Reader for `.dat` files
@@ -84,3 +84,10 @@ The spec now says the decimal counts of the other rows were not recorded; statin
 
 ### Decision order for this ticket
 Q1 only if a full spec is wanted. Otherwise Q2.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep "not recorded" and correct the column-count sentence; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Sign off after the correction; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

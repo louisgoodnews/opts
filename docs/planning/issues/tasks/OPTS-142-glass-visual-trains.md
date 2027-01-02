@@ -13,7 +13,7 @@ relates_to: []
 commits: [efe570e2]
 labels: []
 created: 2026-12-05
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-142: Visual check: train windows from a platform, with and without AO
@@ -67,3 +67,10 @@ The research says no train capture was possible from desk research. The check ne
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Require the train capture, limited to one session; then the desk result stands, and the ticket says so; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Look at the capture once it exists; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: [c2942f39, 95eaa2bd, 6efed867]
 labels: []
 created: 2026-12-11
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-160: Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2
@@ -74,3 +74,10 @@ The Acceptance says "recorded". The status says it is done (`6efed867`).
 
 ### Decision order for this ticket
 Q1 (the timings); the bench at 100 to 5,000 tiles needs no owner decision and can run in parallel.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The owner measures cold and warm times on the machine with the install and records the core count; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Accept "half the logical cores, 2 to 8" as the recorded rule; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

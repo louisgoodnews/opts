@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-275: Vehicle list: long names are cut off
@@ -47,3 +47,9 @@ The status is in progress, and the ticket has no commit. Another agent works on 
 - **Owner provides:** the cap value (a width in pixels or a maximum character count) and confirmation of A.
 
 **Index hand-off:** Q1 (A with a cap) and a check with the agent that holds the ticket.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The list is as wide as the longest name, up to a cap; beyond it option B of the brief applies; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

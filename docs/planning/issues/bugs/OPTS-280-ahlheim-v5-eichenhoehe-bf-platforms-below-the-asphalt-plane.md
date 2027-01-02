@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-280: Ahlheim V5 Eichenhöhe Bf: platforms below the asphalt plane
@@ -51,3 +51,9 @@ The defect is not reproduced. The research note `docs/dev/research/iss276-280-28
 - **Owner provides:** the position of the platform on the taxi or track side, and a screenshot.
 
 **Index hand-off:** Q1 (the position).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Wait for the position, then probe; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

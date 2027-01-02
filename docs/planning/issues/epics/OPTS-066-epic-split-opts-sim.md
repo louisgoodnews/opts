@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-066: Epic: split opts-sim into smaller crates
@@ -114,3 +114,10 @@ Stages 1 to 3 are on master, and the `script` module has no code dependency on `
 **Recommendation: B**, after Q1. If the owner defers, the new ABS/ASR and charge features have to fit into `vehicle`, which is already at budget.
 
 **Owner needs:** Q1 choice (A, B or C); Q2 choice and a crate name.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `script` moves first, after a grep confirms that it has no reference to `vehicle`; otherwise the shared types move first; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Aids and charge get their own crate, `opts-sim-aids`, after Q1; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

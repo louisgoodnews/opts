@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-178: C5: new crate `opts-simd-math` (L1) for batched IDM and ground probes
@@ -73,3 +73,11 @@ ADR 0069 is not written. The owner allowed `unsafe` in one reviewed crate per mi
 The ticket requires a bit-equality test against the scalar path. FMA changes the last bits, and the state note could not confirm the FMA rule from a fetched source. **Recommendation:** require bit equality, so no FMA in the SIMD path, and keep `powf` per lane. Changing that rule is a determinism-rule change (ADR 0070, delegated reviewer). **Owner provides:** confirmation that bit equality is required.
 
 **Evidence gaps.** The `wide` licence and the `std::simd` status are second-hand.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Scalar structure-of-arrays code first, measured; a crate only if that shows a gain; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: No `unsafe` unless Q1 fails; then one reviewed crate under OPTS-182; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q3.** Decision 2027-01-02: The SIMD path must match the scalar bits, so no FMA; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

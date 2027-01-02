@@ -13,7 +13,7 @@ relates_to: []
 commits: [c0a3b88e]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-099: Settle the base folder of `[mesh]` in model.cfg
@@ -87,3 +87,11 @@ Owner provides: a yes to (a).
 Options: (a) record them as dangling for OMSI too (no rule found); (b) look for a third base. Recommendation: (a), with the count, since the counter-examples already use the two bases.
 
 If the owner defers: the spec line 104 stays as it is (it is already correct), and the doc comment is out of date.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Accept the count-based rule as `[C]`; the in-game tie check stays open; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: The doc comment states the rule; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q3.** Decision 2027-01-02: Record the 1.2 % as dangling, with the count; whether OMSI finds them is ❓; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

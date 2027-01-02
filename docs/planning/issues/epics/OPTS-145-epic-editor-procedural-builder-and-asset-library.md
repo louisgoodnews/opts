@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-08
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-145: Epic: editor builder tool for procedural generation, and an asset library
@@ -106,3 +106,13 @@ The research says Poly Haven, ambientCG and Kenney state CC0 on their pages (sni
 **If the owner defers:** no generator spec is written (acceptance criterion 1), and the editor work stays blocked.
 
 **Owner needs:** Q1 (A), Q2 (B), Q3 (after Q1), Q4 (a legal read if B is wanted), Q5 (CC0 only).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Vegetation first, on the existing object record; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: Generated elements get stable keyed IDs with an override layer; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Decision 2027-01-02: Terrain and the mesh format are decided after the first generator; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q4.** Decision 2027-01-02: Use no OSM data for now. Whether it may ever be used stays open until a legal read; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q5.** Decision 2027-01-02: Only CC0 sources, with source and licence recorded per asset. Check each source page before using it; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

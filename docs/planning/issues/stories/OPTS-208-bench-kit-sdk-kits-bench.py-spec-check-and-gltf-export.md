@@ -13,7 +13,7 @@ relates_to: []
 commits: [903f5f4c, e4d62f77]
 labels: []
 created: 2026-12-25
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-208: Bench kit `sdk/kits/bench.py`: spec check and glTF export
@@ -71,3 +71,11 @@ Blender and its add-ons are GPL: the SDK calls a user-installed binary and never
 **Evidence read:** `OPTS-208` Step 2 status and Acceptance; `206-strategy.md` section 9 (lines 206 to 212, read). `OPTS-207` is `done` (frontmatter, verified).
 
 **Owner needs:** a Blender 4.x run and its SHA-256 (Q1); the tested version for the range (Q3); the in-game D6 check later.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Run the kit twice on a machine with Blender 4.x and record the hashes; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: The same Blender run answers it; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Decision 2027-01-02: The supported range is the version or versions actually tested; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

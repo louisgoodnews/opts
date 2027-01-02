@@ -13,7 +13,7 @@ relates_to: []
 commits: [bd5ffc6e, dfdb74e7]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-116: Reader for `.html` files
@@ -90,3 +90,10 @@ This is the only fact the decision record says is missing. Only the committer kn
 
 ### Decision order for this ticket
 Q1: one line, and it closes the process point.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Add one line with the reason to the ticket; do not rewrite history; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: Accept 1,314 of 1,318 and list the four files. The sign-off stays with the owner; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-279: Bus-stop sign fonts are too small (any stop of Ahlheim V5)
@@ -45,3 +45,9 @@ Not recorded on the card. An OMSI reference or a screenshot of the stop named in
 - **Owner provides:** the screenshot or position from the project lead; the size the owner expects.
 
 **Index hand-off:** Q1 (the reference first).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Get a reference first (Altenheim, tile 4,-15); the size stays; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

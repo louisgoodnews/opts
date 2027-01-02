@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-213: OPTS glTF importer rules in Rust (fixture test in `CARGO_TARGET_TMPDIR`)
@@ -55,3 +55,9 @@ Blender and its add-ons are GPL: the SDK calls a user-installed binary and never
 **Evidence read:** `OPTS-213` Depends on and Acceptance; `206-strategy.md` section 9 and section 6 (item S7, "May move to slice 2", verified by grep).
 
 **Owner needs:** the slice placement (Q1).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The importer moves to slice 2; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: [f3ef8075, 12f24830, c2e49332]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-076: Pedestrians: crossings and signals, holidays, separation and LOD
@@ -95,3 +95,12 @@ Owner provides: a LOD measurement on a dense tile, if (b).
 Not built (research §2). Owner decides if yielding is in M-0050 or out. Recommendation: out for now, with a note, since the Done-when does not name it.
 
 If the owner defers: walkers hold at red (if Q1 is (a)), and traffic does not yield to them.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Walkers hold on red and yellow before the crossing; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Holidays change nothing for walkers; close the item; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Keep the pose frozen beyond 60 m until a dense tile is measured; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: AI traffic yielding to walkers is out of M-0050, with a note; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

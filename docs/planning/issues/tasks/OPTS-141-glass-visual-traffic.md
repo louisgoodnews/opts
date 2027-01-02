@@ -13,7 +13,7 @@ relates_to: []
 commits: [1d1c1aa5]
 labels: []
 created: 2026-12-05
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-141: Visual check: AI traffic vehicles with and without AO
@@ -91,3 +91,12 @@ The mapping (agent x, y is local to the 300 m tile; world equals tile times 300 
 
 ### Decision order for this ticket
 Q1 first: it decides whether the ticket closes or becomes the larger change.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The two passing pairs are enough; the 38 skipped parts and the sync gap get a ticket; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+  Follow-up: a new ticket is needed.
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Look at the two pairs and confirm; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: An agent writes the mapping note in `docs/dev/`; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

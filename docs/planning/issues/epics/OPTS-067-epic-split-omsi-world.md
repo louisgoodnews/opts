@@ -13,7 +13,7 @@ relates_to: [OPTS-064]
 commits: [6c141435]
 labels: []
 created: 2026-11-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-067: Epic: split opts-game's omsi_world into smaller crates
@@ -113,3 +113,11 @@ The ticket's research note (2026-12-24) says the `omsi_world` code left in `opts
 **If the owner defers:** the epic stays `in-progress` with a target that is already met.
 
 **Owner needs:** Q1 (A); Q2 (A or B).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `WorldLoadJob` stays in `opts-game`; the code it feeds moves out behind a trait; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: The target counts as met; `opts-world-load` gets its own epic. Closing waits for the other acceptance items; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+  Follow-up: a new ticket is needed.

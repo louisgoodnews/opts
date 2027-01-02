@@ -13,7 +13,7 @@ relates_to: []
 commits: [6c764613]
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-274: Wipers cannot be switched on except with the W key
@@ -55,3 +55,10 @@ In progress: fixed 2026-12-31 in `6c764613`: the wipers have the default Ctrl+W 
 - **Options for the parent-commit test:** (A) record it in the commit body; (B) skip if it cannot be reproduced. Recommendation: A.
 
 **Index hand-off:** Q2 (game check).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Ctrl+W; the gamepad follows later; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Record the parent-commit failure. The game check stays open; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: [6594cbb7]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-070: Tile streaming has no async chunk jobs and no opts-bevy module
@@ -90,3 +90,12 @@ The card names `crates/opts-bevy/tests/map_stream_sync.rs`, which exists but tes
 Owner provides: a yes to (a).
 
 If the owner defers: the card keeps a test name that does not test streaming, and the "Done when" stays open.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The async parse counts as done for the parse step; async decoding waits for the second-map measurement; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: One Spandau run is not enough: also a second map, traffic on, and prefetch on and off; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: The card names the existing coordinator test; a streaming test is a separate item; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+  Follow-up: a new ticket is needed.

@@ -62,3 +62,11 @@ Notes for the author: the rules without a code (terrain writes outside `build`, 
 Still in-progress. Checked on master: part 3 is `docs/src/anima/03-world.md` (`81a7dfff`, `9c3cdbd7`), and the review is `docs/dev/research/anima-spec-review-2026-12-31.md`. Open:
 - Done-when 1: rules without a code (terrain write outside `build`; `new Ticket {}` without `world.place`; host function removed within an edition) are not shown closed on master.
 - Done-when 4 (section 3.14 decided): O1 (limits) and O5 (`migrate` block) are still **Open** at `03-world.md:317` and `:321`; the term "belongs to one vehicle" is undefined (review F-13, row O3 decided only on that term).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The limits wait for proof 1; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: No `migrate` block until a pack needs it; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Decision 2027-01-02: The player agrees to every `world.spawn` and `traffic.control`, whatever the pack. This changes decided point O3; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

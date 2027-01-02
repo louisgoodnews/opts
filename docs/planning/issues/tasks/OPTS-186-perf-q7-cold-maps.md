@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-186: Owner decision Q7: measure the two other reference maps cold before any load-time decision?
@@ -65,3 +65,10 @@ The ticket says "before any load-time decision". The decisions that wait are OPT
 ## Agent brief
 
 Proposal for the owner, not a decision: [owner briefs for OPTS-185 and OPTS-186](../../../dev/research/opts-185-186-owner-briefs-2027-01-01.md).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The owner runs the cold protocol on Spandau and Bad Hügelsdorf, with Köln as the third map; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: OPTS-163, OPTS-164 and OPTS-168 wait for it; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

@@ -13,7 +13,7 @@ relates_to: [OPTS-237, OPTS-236]
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-167: N3: compile vehicle scripts to a flat tape per vehicle class (research)
@@ -66,3 +66,9 @@ The ticket's premise is already wrong: names are resolved at compile time (state
 **Owner provides:** (C) only: the op-kind counts from a game run. Also a decision to close OPTS-167 as no-go. The ticket's own status line says the orchestrator decides.
 
 **Evidence gaps.** Not re-run by me. The 3× falsifier is from the ticket.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep the no-go; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

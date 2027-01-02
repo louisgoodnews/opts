@@ -13,7 +13,7 @@ relates_to: []
 commits: [8559dad1]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-115: Reader for `.olf` files
@@ -81,3 +81,10 @@ Open questions: 2.
 
 ### Decision order for this ticket
 Q1, then the sign-off.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Record the four gaps as ❓ in the spec; no code change; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: The two files stay listed as exceptions; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

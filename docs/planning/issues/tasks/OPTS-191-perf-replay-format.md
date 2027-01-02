@@ -89,3 +89,13 @@ Recommended: the traffic step only. The saved-session question (whether a sessio
 ## Verification note (2027-01-02, branch `agent/verify-wave7`, origin/master `9653ac3b`)
 
 Still in-progress. Checked on master: `docs/decisions/0071-replay-format.md` exists (`63b3a65b`) and its status line reads "proposed (not accepted; the owner or a delegated reviewer decides)". Acceptance item 1 requires acceptance by the owner or the delegated reviewer, which is not on master. Acceptance item 2 (no replay claim before acceptance and a passing check) is not verifiable as met, since no check exists. The desk note `docs/dev/research/iss191-2026-12-24.md` is on master (`25c285f8`, `94ab1305`), but it does not settle the five questions. Open: ADR 0071 acceptance; owner decisions on questions 2 to 5 in the brief.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Accept ADR 0071, option C: input log with keyframes; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: K = 64 with full state, as a starting value; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q3.** Decision 2027-01-02: Widen the section 6 gate before any replay claim. This changes a determinism rule, so the owner applies the text; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q4.** Decision 2027-01-02: Correct the doc comment of `TrafficWorld::new` (`world.rs:54`) after one more search for a draw in the lane-change code; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q5.** Decision 2027-01-02: Traffic step only; saved sessions come later; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

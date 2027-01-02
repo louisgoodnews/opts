@@ -2,18 +2,18 @@
 id: OPTS-312
 type: bug
 title: "W cannot be bound in the tram layout, although the page says it is free"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: null
 milestone: M-0141
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [ffd12720]
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-312: W cannot be bound in the tram layout, although the page says it is free
@@ -27,8 +27,8 @@ The page and the code agree: W is bindable in a tram layout, and not in a bus la
 
 ## Done when
 
-- [ ] The page and the code agree for both kinds of vehicle.
-- [ ] A test covers the tram layout, and a test covers the bus layout.
+- [x] The page and the code agree for both kinds of vehicle.
+- [x] A test covers the tram layout, and a test covers the bus layout.
 
 ## Decision brief (2026-12-31)
 
@@ -52,3 +52,9 @@ So the "Done when" tests for both kinds already exist, and both pass the page as
 **If the owner defers:** nothing breaks; the ticket stays open on a wrong premise.
 
 **Owner needs:** confirm A, or point to where the "W is free" statement was written.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep code and page: W is refused in both layouts; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

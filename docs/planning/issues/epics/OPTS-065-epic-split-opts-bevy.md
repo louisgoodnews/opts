@@ -13,7 +13,7 @@ relates_to: [OPTS-061]
 commits: []
 labels: []
 created: 2026-11-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-065: Epic: split opts-bevy into smaller crates
@@ -118,3 +118,11 @@ The ticket says `opts-bevy` is about 40,600 lines after stages 1 and 2 (the rese
 **If the owner defers:** stage 3 stays blocked on Q1 only if Q1 is not answered; Q2 is already answered.
 
 **Owner needs:** Q1 (A); Q3 (A or B); the current `opts-bevy` count from the audit.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Types and pure helpers only; systems stay in `opts-bevy`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Answered by the Bevy routing decision of 2026-11-26: import through the facade; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: 35,000 lines stays the target, re-measured after each stage; it is not a gate; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

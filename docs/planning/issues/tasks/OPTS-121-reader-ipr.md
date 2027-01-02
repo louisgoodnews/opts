@@ -13,7 +13,7 @@ relates_to: []
 commits: [f38bc613]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-121: Reader for `.ipr` files
@@ -74,3 +74,9 @@ Open questions: 1.
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Sign off; two of ten files being empty is a recorded fact; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

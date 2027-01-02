@@ -13,7 +13,7 @@ relates_to: []
 commits: [1214b8ff, f1b9a97a]
 labels: []
 created: 2026-12-04
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-140: Glass copies on scenery and tile vehicle models, and the visual checks
@@ -77,3 +77,10 @@ The checks are: cabin pose, traffic bus (OPTS-138), train window (OPTS-139 and O
 
 ### Decision order for this ticket
 Q1 (cheap), then Q2 (scheduling).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Rewrite Story 4.1 to follow decision 0072, and tick it with the OPTS-144 reference; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: One game session covers cabin, facade and night; traffic and trains follow OPTS-141 and OPTS-142. The owner's look stays open; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

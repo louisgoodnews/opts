@@ -60,3 +60,11 @@ Coolant is decided as the next medium, not yet in the table. Fuel is open (row O
 Still in-progress. Checked on master: part 4 is `docs/src/anima/04-time-and-rules.md` (`9e9515c1`), and the review is `docs/dev/research/anima-spec-review-2026-12-31.md`. Open:
 - Done-when 1: rules without a code (`accept`/`refuse`/`hold` outside `on ask`; `emit` of an undeclared event; `say` outside a sequence or speech; `disconnect` of a missing connection; `moves` with an unknown case) are not shown closed on master.
 - Done-when 3 (second reader; section 4.11 decided): O3 and O5 are still **Open** (`04-time-and-rules.md:433`, `:435`); O4 is partly decided (review F-12; media table still lacks fuel, row O4 at line 434).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Three faults in a row, until proof 1; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: Fuel is decided when a vehicle needs it; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Decision 2027-01-02: Keep the tendency (a sequence with questions) until proof 2; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-301: F-GEOM-OUTSIDE and F-XFORM-SCALE (104): harness false verdicts
@@ -48,3 +48,9 @@ The harness gives the right verdict on thin silhouettes and glass. Owner: E4 in 
 **Recommendation: B now for thin silhouettes and glass, with a seeded-fault test that keeps a real defect failing; then A for any category that B leaves too wide.** If the owner defers, the 104 verdicts remain false in the report.
 
 **Owner needs:** a benchmark run that lists the 104 verdicts; a visual check of a sample of five or so objects to confirm that the "false" verdicts really are false.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: "Unknown" with a reason for thin shapes and glass, plus a seeded fault that must still fail; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

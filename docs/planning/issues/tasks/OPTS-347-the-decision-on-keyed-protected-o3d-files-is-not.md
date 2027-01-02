@@ -13,7 +13,7 @@ relates_to: [OPTS-202]
 commits: []
 labels: [docs, research]
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # OPTS-347: The decision on keyed (protected) o3d files is not recorded: question Q-008 says analysis stops, the addenda continue it
@@ -33,3 +33,9 @@ Gap G9 of R-202 ([report, section 2](../../../dev/research/blender-toolkit/202-o
 ## Resolution
 
 Open.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: Show them read-only as today; never write, export or convert them; no further analysis; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

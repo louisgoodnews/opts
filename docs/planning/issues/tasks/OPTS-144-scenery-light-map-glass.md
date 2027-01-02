@@ -13,7 +13,7 @@ relates_to: []
 commits: [86701345]
 labels: []
 created: 2026-12-05
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-144: Scenery light maps on glass parts: check the exclusion
@@ -84,3 +84,10 @@ The decision (option 2) is in the code; what remains is a night capture and the 
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: An agent captures one station pane at night with AO on and off and records the numbers. The owner's look stays open; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Correct the wording in OPTS-140 (its Q1); see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

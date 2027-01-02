@@ -1,8 +1,8 @@
 # 0071: Replay format for saved sessions and traffic runs
 
-- **Status:** proposed (not accepted; the owner or a delegated reviewer decides)
+- **Status:** accepted 2027-01-02 by the decision agent under the owner's advance authorisation (option C, K = 64, full state, traffic step only); see [0096](0096-owner-decisions-2027-01-02-performance.md)
 - **Date:** 2026-12-13
-- **Decided by:** pending. The owner decided on 2026-12-13 that a replay format is wanted now (ADR 0070, answer 5). The format in this record is a proposal and has not been accepted.
+- **Decided by:** the decision agent, under the owner's advance authorisation of 2027-01-02. The owner decided on 2026-12-13 that a replay format is wanted now (ADR 0070, answer 5).
 - **Scope:** OPTS-191; M-0184 (phase 20); [determinism-replays.md](../src/architecture/determinism-replays.md) §8 and §9. The first feature is the traffic step only (see "First scope").
 - **Supersedes:** none
 

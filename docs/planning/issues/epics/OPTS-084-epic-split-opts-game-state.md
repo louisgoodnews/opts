@@ -13,7 +13,7 @@ relates_to: [OPTS-064]
 commits: [f9047d99, 6780c232]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-084: Epic: split opts-game-state into smaller crates
@@ -129,3 +129,11 @@ The ticket's research says the budget was dropped on 2026-11-27, and the owner's
 **If the owner defers:** `opts-game-state` stays above its budget; the gate stays red for this crate only if the budget is not reset to the measured value.
 
 **Owner needs:** confirm Q1 as answered; a yes to A for Q2 and Q3; a closing decision for the epic.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Answered: the crates import Bevy through the facade; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: No budget; 292 lines is a tracking figure, and a further split needs a reason of its own; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: Keep `opts-game-settings`, and move `look` with it; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

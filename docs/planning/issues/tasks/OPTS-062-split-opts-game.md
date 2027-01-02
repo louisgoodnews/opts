@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-062: Split opts-game to make room under its line budget
@@ -129,3 +129,11 @@ Owner provides: the order, or a yes to (a).
 The target of 88,000 lines (line 43) depends on the budget gate, which was removed (see OPTS-061 Q2). Owner decides with OPTS-061.
 
 If the owner defers: stage 1 is on master, stage 2 waits, and the crate stays at its current size.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `opts-game-state` is the shared-types crate: types and pure helpers only; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: `passengers` moves first; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: No crate line budget, as in OPTS-061 Q2; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

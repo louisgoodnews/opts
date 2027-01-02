@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-171: N7: mirror image reprojection (render at low rate, reproject in between)
@@ -64,3 +64,10 @@ Prepared by a desk-research agent from the ticket and linked notes. The owner ac
 OPTS-171 says "needs owner approval (Q10)"; OPTS-189 records Q10 as accepted with a visual check; M-0187 reads differently again (OPTS-189 note). **Recommendation: the owner records one rule** ("slower refresh now; reprojection only after the measurement"). **Owner provides:** that line.
 
 **Evidence gaps.** The 4.5 ms and 0.5 ms figures are estimates from the audit; I did not measure them.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep the slower refresh; decide on reprojection only after the three-way measurement; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: One rule for OPTS-171, 180 and 189: slower refresh now, reprojection only after the measurement; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

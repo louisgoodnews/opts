@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-181: Owner decision Q2: generalise the streaming budget into a frame ledger, and accept a visible spawn delay?
@@ -66,3 +66,10 @@ The owner's decision (2026-12-12) adopted the audit's placeholder of 30 %. It is
 ## Agent brief
 
 Proposal (not a decision): [owner briefs for OPTS-181 and OPTS-184](../../../dev/research/opts-181-184-owner-briefs-2027-01-01.md).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: As OPTS-165 Q2; the fixed flight is the Spandau route; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: 30 % stays; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

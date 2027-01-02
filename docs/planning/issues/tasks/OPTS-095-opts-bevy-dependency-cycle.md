@@ -13,7 +13,7 @@ relates_to: [OPTS-090, OPTS-092, OPTS-093]
 commits: [de19c188]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-095: The opts-bevy dependency cycle blocks Bevy routing for crate splits
@@ -88,3 +88,10 @@ Owner provides: the yes to (a). The cargo-resolved check needs to run under the 
 The rule to apply to every remaining split (ticket lines 58-60) is only in this ticket. Options: (a) add it to the epic method and to `docs/src/contributing/standards.md` (benefit: future splits see it; cost: a rule change, which CLAUDE.md §11 says the owner approves); (b) keep it in the ticket only. Recommendation: (a). Owner provides: the approval, since it changes the rules.
 
 If the owner defers: the rule applies to epics OPTS-090 and OPTS-092 only, from this ticket.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Close as superseded once a resolved check of the graph shows no cycle and the rule of Q2 is written; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: The split rule goes into the epic method and the standards. The owner applies the text; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

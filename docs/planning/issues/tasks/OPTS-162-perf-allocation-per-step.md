@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-162: Allocation per traffic step and per bake: measure before choosing an allocator
@@ -126,3 +126,11 @@ The ticket has no numeric target for the per-step reduction and no p50/p99 accep
 `stats_alloc` was chosen by the agent on 2026-12-27 (OPTS-240, option (a); record 0075). The supply-chain check was recorded on 2026-12-31. The owner should confirm that choice, because the ticket's "no `unsafe` without a decision" rule depends on it.
 
 **Evidence gaps.** I did not re-run any allocation count or bench; the numbers in this brief come from the ticket and the linked record.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: No global allocator; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Pre-size the vectors in `bake`; leave `flush` alone; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q3.** Decision 2027-01-02: The target is 50 % fewer allocations per step, with no p50 or p99 regression; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

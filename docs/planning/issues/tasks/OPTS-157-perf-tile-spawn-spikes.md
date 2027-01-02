@@ -13,7 +13,7 @@ relates_to: []
 commits: [a7bfeb65]
 labels: []
 created: 2026-12-11
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-157: Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget
@@ -71,3 +71,10 @@ The owner set the growth threshold at 30 % (Acceptance, Q2, 2026-12-12 per the t
 
 ### Decision order for this ticket
 Q1: the measurement decides whether the cap is enough.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: A trace on an idle machine, then five repetitions with and without the ledger. The run is the owner's; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Keep 30 %; an agent writes the order test; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

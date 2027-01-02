@@ -13,7 +13,7 @@ relates_to: []
 commits: [e131497a, ea94eddb]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-118: Reader for `.off` files
@@ -85,3 +85,9 @@ The review's fixes are recorded as applied (file count 7, branch reference repla
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: An agent repeats the review first. The sign-off stays with the owner; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

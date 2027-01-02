@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-22
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # OPTS-027: M-0124 marked complete with an open item
@@ -93,3 +93,10 @@ Owner provides: a slot for the build, or a decision to accept the run on the age
 - `docs/planning/issues/tasks/OPTS-027-m0124-evidence.md` lines 26, 43, 52, 63, 67.
 - `docs/src/roadmap/phase-12/M-0124.md` exists. Its content was not compared in this brief (unverified).
 - `crates/opts-sim/tests/passenger_mass*.rs` (five files) exist.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Split: M-0124 closes on its recorded thresholds after a green run; M-0101 stays its own open item; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: An agent runs the tests, under the build lock; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

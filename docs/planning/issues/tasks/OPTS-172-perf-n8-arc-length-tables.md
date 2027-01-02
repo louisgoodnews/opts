@@ -13,7 +13,7 @@ relates_to: [OPTS-238]
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-172: N8: arc-length lookup tables for lane geometry (research)
@@ -70,3 +70,10 @@ Prepared by a desk-research agent from the ticket and linked notes. The spike is
 The falsifier is "outputs agree to 1e-9 m; falsified if speed-up is below 3×". With a table the criterion cannot hold. **Options:** (A) keep 1e-9 m and accept no table (then only the cache is possible); (B) set the tolerance to the measured table error bound and say so in the ticket. **Recommendation: (B) only if the table is ever built; otherwise (A) and record that the criterion applies to the cache, which returns exact values.** **Owner provides:** the tolerance decision.
 
 **Evidence gaps.** The 2.5 mm figure is my estimate for R = 50 m and h = 1 m.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Build neither the table nor the cache now; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Keep 1e-9 m; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

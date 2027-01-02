@@ -13,7 +13,7 @@ relates_to: [OPTS-220, OPTS-227, OPTS-225]
 commits: []
 labels: []
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-215: Epic: OPTS scripting language and built-in editor
@@ -64,3 +64,10 @@ OPTS-220 and OPTS-225 have started (not merged). **Recommendation:** check each 
 **Owner needs:** confirm Q1 in writing; confirm Q2 (tell the team which of D1 and D5 the started work depends on).
 
 **Evidence.** `docs/dev/research/opts-scripting/219-strategy.md` lines 7, 101-128 (read). The research files 216 to 218 and 225 were not opened in full (unverified).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: D1 to D8 stand as the strategy recommends; the strategy text should say so; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: OPTS-220 and OPTS-225 are checked against D1 and D5 before they merge; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

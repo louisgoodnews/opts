@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-175: C2: new crate `opts-omsi-view` (L1) for zero-copy views and the N5 sidecar
@@ -69,3 +69,10 @@ Prepared by a desk-research agent from the ticket and linked notes. Nothing is d
 ADR 0066 is named for the crate and is not written; it is needed only for (B) or (C). ADR 0071 is the replay format and is not the unsafe exception (OPTS-163). **Recommendation: no ADR until a measurement justifies the crate.** **Owner provides:** nothing now.
 
 **Evidence gaps.** The memmap2 behaviour is second-hand; I did not read the crate documentation.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: No new crate and no memory mapping; safe copy removals in the existing crates, after the trace of OPTS-163; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: No ADR until a measurement justifies the crate; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

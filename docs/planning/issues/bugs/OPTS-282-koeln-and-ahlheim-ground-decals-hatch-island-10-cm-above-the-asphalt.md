@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-282: Köln and Ahlheim ground decals: hatch island 10 cm above the asphalt
@@ -49,3 +49,9 @@ The research note `docs/dev/research/iss276-280-282-ground-heights-2026-12-31.md
 - **Owner provides:** a reference for the height (an editor reference or the project lead's check), and the decision A, B or C.
 
 **Index hand-off:** Q1 (reference, then A or B).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Find the reference first; until then the island stays as designed; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

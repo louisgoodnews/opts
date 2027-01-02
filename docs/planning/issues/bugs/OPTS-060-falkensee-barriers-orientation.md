@@ -13,7 +13,7 @@ relates_to: []
 commits: [89c0025f]
 labels: []
 created: 2026-11-24
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-060: Barriers at Falkensee Bahnhof are turned wrongly
@@ -59,3 +59,9 @@ the repo.
 - **Owner provides:** one screenshot or a game check at Falkensee Bahnhof; the fails-on-parent result (or its omission) for the commit body.
 
 **Index hand-off:** Q1 (one game check).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Accept the fix in `89c0025f` after one game check at Falkensee Bahnhof, and record the parent-commit test failure; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

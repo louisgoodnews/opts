@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-165: N1: frame work-budget ledger across systems
@@ -68,3 +68,10 @@ The owner set 30 % growth as the threshold (OPTS-181, 2026-12-12). No metric exi
 **Owner provides:** confirmation of the flight and of the definition.
 
 **Evidence gaps.** The 500-entity cap and the ledger's absence are verified. The state note's p99 and frame figures were not re-measured.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Measure the baseline again, then decide on the full ledger; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Wall clock from the first streaming request to the last tile spawned, fixed flight, median of five; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

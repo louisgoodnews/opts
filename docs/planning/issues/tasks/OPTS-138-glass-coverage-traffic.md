@@ -13,7 +13,7 @@ relates_to: []
 commits: [0b3392b6]
 labels: []
 created: 2026-12-04
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-138: Glass copies on traffic vehicles
@@ -71,3 +71,10 @@ Story 2.1 says the name list is for the whole install and the traffic split is n
 
 ### Decision order for this ticket
 Q1 (the check itself); Q2 is a prerequisite for choosing the vehicle.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: An agent runs the paired check; the owner looks at the pair; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: An agent sorts the vehicles by folder, read-only; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

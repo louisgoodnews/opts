@@ -13,7 +13,7 @@ relates_to: [OPTS-266]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-268: Epic: from a rebuilt shape to a vehicle for the game
@@ -49,3 +49,10 @@ The parts of OPTS-266 carry this with them where possible, so that a door is als
 **Evidence read:** `OPTS-268` Description and Done-when.
 
 **Owner needs:** the budget numbers (Q1) and the scope choice (Q2).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The budget is derived from 60 and 30 fps and a measured scene; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: First slice: only the fields the drive test uses; the rest follows option B; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

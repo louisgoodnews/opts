@@ -13,7 +13,7 @@ relates_to: [OPTS-207, OPTS-214]
 commits: []
 labels: []
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-200: Epic: Blender agent toolkit for OPTS content
@@ -73,3 +73,10 @@ Recommendations in the strategy (for reference):
 Options: (a) call-only and no bundling, with a legal read before shipping; (b) bundle; (c) build123d (Apache-2.0 per the docs, not checked here) if the legal read goes against GPL-bound scripts. **Recommendation: (a)**, then (c) only if the read says so. **Owner needs:** a legal read (outside this repository); the answer on (a).
 
 **Evidence.** `docs/dev/research/blender-toolkit/206-strategy.md` lines 13, 43-55, 118-126 (read). The OPTS-207 to OPTS-214 children were not opened (unverified).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: D1 to D7 are answered already; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Call Blender only and bundle nothing; get a legal read before shipping; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

@@ -13,7 +13,7 @@ relates_to: [OPTS-242]
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-170: N6: pre-serialised spawn batches applied on the frame thread in chunks
@@ -68,3 +68,10 @@ Prepared by a desk-research agent from the ticket and linked notes. Nothing is d
 The ticket asks for the Bevy 0.20 release notes and migration guide, which were not read (`bevy.org` did not resolve on 2026-12-23 or 2026-12-31). **Recommendation:** an agent with web access reads them and records any change to `spawn_batch`, `StaticTransformOptimizations` or the hierarchy in the OPTS-170 note. **If the owner defers:** the note remains unverified.
 
 **Evidence gaps.** Only the micro bench was run; its relationship choice (`PartOf` as a plain component, not `ChildOf`) differs from the game, as OPTS-242 states.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Run the Spandau profile; if the apply share is small, close as no-go; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: An agent reads the Bevy 0.20 notes and records any change; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

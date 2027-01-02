@@ -13,7 +13,7 @@ relates_to: [OPTS-215]
 commits: []
 labels: [research]
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-253: Research: one definition of the content language for both compilers
@@ -77,3 +77,11 @@ Questions 1, 2 and 4 of the ticket need them (ticket line 39). Summaries exist o
 - **Evidence:** `docs/src/adr/0061-anima-language.md:358` (a pack names the language edition, so a later edition can change syntax without breaking it).
 - **Recommendation:** b, with a tool only if a real pack needs it.
 - **Owner needs:** the decision.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: A full second compiler in Python, checked by one shared test suite; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Copy the two folders, or a summary, after a licence and clean-room check; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Decision 2027-01-02: Break at edition 2027; write a migration tool only if a real pack needs it; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

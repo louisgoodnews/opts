@@ -13,7 +13,7 @@ relates_to: []
 commits: [1c143998, f375b4a8]
 labels: []
 created: 2026-11-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-122: Reader for `.kennz` files
@@ -81,3 +81,10 @@ The review's item 1 (spec line 45) asks the spec to say that a NUL at the start 
 
 ### Decision order for this ticket
 Q1, then Q2.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: An agent adds the NUL wording if it is still missing; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Sign off after Q1; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

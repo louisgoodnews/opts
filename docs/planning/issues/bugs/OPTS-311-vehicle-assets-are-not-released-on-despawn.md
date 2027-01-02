@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-311: Vehicle assets are not released on despawn
@@ -50,3 +50,9 @@ The assets of a despawned vehicle are released, unless another vehicle still use
 **Recommendation: A** for per-vehicle sources (smallest change, no leak), with B as a later refinement if spawn time matters. If the owner defers, each spawn of a vehicle keeps adding assets.
 
 **Owner needs:** a choice of A, B or C; a note on whether slower spawns are acceptable; the leak-check run from M-0108 on the chosen change.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Sources without a path are not cached; they load per spawn; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

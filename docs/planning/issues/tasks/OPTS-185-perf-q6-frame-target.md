@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-185: Owner decision Q6: frame target for 60 fps versus 30 fps on the lower settings
@@ -62,3 +62,9 @@ Prepared by a desk-research agent from the ticket and linked notes. The target v
 ## Agent brief
 
 Proposal for the owner, not a decision: [owner briefs for OPTS-185 and OPTS-186](../../../dev/research/opts-185-186-owner-briefs-2027-01-01.md).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The existing target-fps setting carries the value through the profiles: `performance` 30, `balanced` and `quality` 60; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

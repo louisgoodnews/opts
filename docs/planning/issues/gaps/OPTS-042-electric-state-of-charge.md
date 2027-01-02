@@ -13,7 +13,7 @@ relates_to: []
 commits: [8c0df16d]
 labels: []
 created: 2026-11-22
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-042: Electric bus state of charge is not read
@@ -77,3 +77,11 @@ Desk research: [ABS, ASR and electric state of charge: open questions](../../../
 **Question 3: Is the 250 constant plausible?** Research quotes city-bus packs of 170 to 288 kWh from web pages (unverified; snippets only). Not needed for the decision.
 
 **Owner needs:** a check on an OMSI installation of the variable name and unit, recorded in prose (clean-room rule, CLAUDE.md §8); one decision on the M-0123 card.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `electric_battery` stays the one source; document both families and units, and add a test; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The work belongs to M-0123, with a note on its card; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Keep 250 and mark its plausibility unverified; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

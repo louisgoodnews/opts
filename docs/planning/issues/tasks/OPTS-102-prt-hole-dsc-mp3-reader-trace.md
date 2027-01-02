@@ -13,7 +13,7 @@ relates_to: []
 commits: [e8cd905d]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-102: Trace the readers of .prt, .hole, .dsc and .mp3
@@ -99,3 +99,11 @@ No config in the scanned set names a `.mp3` (0). Sound clips are decoded as WAV 
 Owner provides: the choice.
 
 If the owner defers: the four rows keep the traced statuses above, and the runtime questions stay open.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Record "no OPTS reader"; OMSI's use is ❓; no runtime test; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: Finish the count of config names, then decide; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q3.** Decision 2027-01-02: Record "not read, no config uses it" and drop `.mp3` from the sound spec; note the 18 files; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

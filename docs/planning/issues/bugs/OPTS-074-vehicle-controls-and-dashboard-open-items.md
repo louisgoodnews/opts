@@ -13,7 +13,7 @@ relates_to: []
 commits: [c3d6f406]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-074: Vehicle controls, start procedures and dashboard displays: open items
@@ -80,3 +80,10 @@ Desk research: [vehicle controls, start procedures and dashboards: open items](.
 - **Owner provides:** a frame-budget number; screenshots of NG272, HH109 and NF6D; a view on E2/E3.
 
 **Index hand-off:** Q1 (document and defer) and Q2 (frame-budget number, screenshots).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: No per-vehicle key table; it goes to M-0141, triggered by the first vehicle that fails; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The frame budget is 1 ms; E2 and E3 stay ❓; the HH109 text needs a screenshot; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

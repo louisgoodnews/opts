@@ -13,7 +13,7 @@ relates_to: []
 commits: [d3fd638e]
 labels: []
 created: 2026-11-22
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-056: The Reset label is nearly invisible on the light theme
@@ -90,3 +90,10 @@ See the [research note](../../../dev/research/iss056-2026-12-24.md). The code fo
 - **Owner provides:** approval of the budget value.
 
 **Index hand-off:** Q1 (colour rule) is the most important; Q2 is a budget number.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The rule of decision 0018 applies to a disabled Reset label: a lower-emphasis role that reaches the text minimum, or the scrim; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The crate budget no longer blocks this change; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

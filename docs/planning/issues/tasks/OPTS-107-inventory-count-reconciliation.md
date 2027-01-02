@@ -13,7 +13,7 @@ relates_to: []
 commits: [bf4383b3]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-107: Reconcile the install counts used by the specs
@@ -107,3 +107,11 @@ Step 4 of the ticket says to check both sources. `.rpc` is explained (77 invento
 
 ### Decision order for this ticket
 Q1. It sets the rule the other count tickets follow.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Unexplained counts stay ❓ with date and command; only `.rdy` and `.surf` are pursued; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: Check the `.surf` definition first; until then the census value counts; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q3.** Decision 2027-01-02: An agent writes the report that closes mismatch 9; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

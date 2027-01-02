@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-21
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-196: Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2)
@@ -91,3 +91,11 @@ Decided by decision 0088 (accepted): spatial playback, a source at the door, 1 m
 A passenger boards in a game session on a map whose ticket pack has a voice folder; the date, the map name and the distance at which the greeting plays are recorded in the board line. **Owner provides:** the run and the record.
 
 **Evidence gaps.** Calibration values and the game run were not verified; the code build was not run.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Decided by record 0088; the defaults stay; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Confirm the licence in writing; releases ship without the voice files until then; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: A dated game run; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

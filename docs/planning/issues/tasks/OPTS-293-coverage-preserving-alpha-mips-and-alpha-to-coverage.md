@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-293: Coverage-preserving alpha mips and alpha-to-coverage
@@ -43,3 +43,10 @@ Open: alpha-to-coverage.
 **If the owner defers:** (b) stays; the item stays in progress with the test gap noted.
 
 **What the owner provides:** a yes or no on MSAA for the main camera (cost versus visual gain); a choice between (a) and (c).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep the coverage-preserving mips; decide on alpha-to-coverage after the MSAA cost is measured; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Cutoffs per class are deferred; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

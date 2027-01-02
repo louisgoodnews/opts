@@ -13,7 +13,7 @@ relates_to: []
 commits: [dfc7c169]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-100: Settle the texture fallback chain against the spec and the code
@@ -91,3 +91,12 @@ Open (ticket Next 1; Done-when line 53). Needs a game run with our own fixtures 
 Once Q3 is run, the result is written into `textures.md` with its tag (Done-when line 53). Owner provides: nothing beyond Q3.
 
 If the owner defers: the broad chain stays as an OPTS deviation, and Q-R03 stays open.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The game test decides; until then the broad chain stays, labelled as an OPTS deviation; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: Both readers follow the rule that Q1 settles; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Run the test with OPTS's own fixtures; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q4.** Decision 2027-01-02: The result and its ID go into `textures.md`; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

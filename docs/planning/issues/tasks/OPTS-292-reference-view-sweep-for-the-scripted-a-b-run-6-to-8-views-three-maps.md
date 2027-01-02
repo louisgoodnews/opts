@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-292: Reference-view sweep for the scripted A/B run (6 to 8 views, three maps)
@@ -41,3 +41,10 @@ Reference-view sweep for the scripted A/B run (M-0057): 6 to 8 views on three ma
 **Support.** The script takes the map folder name, the vehicle and an output folder through the `OUT` variable (header, lines 1-12). It needs OMSI and `OPTS_BIN`; the agent cannot run it here (no OMSI installation checked).
 
 **What the owner provides:** the three map names; a machine with OMSI and a GPU; the scratch location to record.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `Lemmental_Neuenbreid`, `HafenCityHamburg` and Berlin-Spandau. The views come from the pose list of `visual-ab.sh`; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Outside the repository; the path goes into the ticket; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

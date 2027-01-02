@@ -13,7 +13,7 @@ relates_to: []
 commits: [7aa1d6f8]
 labels: []
 created: 2026-12-21
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-197: Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066)
@@ -82,3 +82,13 @@ Backdrops up to 3,200 m (MI-0058) are larger than the 3,000 m limit, so they are
 The offline audit (`crates/opts-omsi/examples/mesh_audit.rs`, per the note) has not been rerun after the fixes. **Recommendation:** rerun once without decode (fast), record the count, and set no pass threshold yet. **Owner provides:** a build and the owner's mesh data, or the agent can run it with the data present.
 
 **Evidence gaps.** The audit count and the lead sign-off are not in the repository; I did not run the tests.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Cite the three tests in the ticket; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: One dated line with map and position, or "no defect found"; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Take the distant view and register the result (MI-0039); see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: Backdrops above 3,000 m stay rejected; correct the comment in `model.rs`; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q5.** Decision 2027-01-02: Repeat the audit once, without decoding, and record the count; no threshold; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: [OPTS-206]
 commits: [8ed65508]
 labels: []
 created: 2026-12-25
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # OPTS-203: Research: export and validation pipeline
@@ -47,3 +47,11 @@ Findings about OMSI content come from the docs in `docs/src/formats/`, the reade
 ## Verification
 
 - 2027-01-01: the report R-203 (`docs/dev/research/blender-toolkit/203-export-and-validation.md`, commit 255e72ea) compares five export paths and proposes a validation plan for Linux, macOS and Windows. Its section "Validation per export path" now has a `Validation:` statement for each path A to E. Path A names the existing glTF checker (V1 to V3, module `28-assets`). Path B names a proposed OBJ rule set (P-B, not yet built; open item OI-2). Path C names no validator: no free FBX checker exists, so it stays unvalidated (open item OI-1). Path D names round trip R3, and path E is not applicable. Acceptance criteria 1 and 3 are met. Criterion 2 is met because the remaining gap (OI-1) is recorded as an open item in the report. Status set to done in commit 8ed65508.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **OI-1.** Open on 2027-01-02, not decided. Recommendation: Drop path C, or read the licence of the checker first. Until then path C stays unvalidated and its results are not accepted; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **OI-2.** Decision 2027-01-02: Confirm O1 to O5 with the two negative fixtures; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+  Follow-up: a new ticket is needed.

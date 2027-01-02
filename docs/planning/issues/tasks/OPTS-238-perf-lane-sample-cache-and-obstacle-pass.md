@@ -13,7 +13,7 @@ relates_to: [OPTS-172]
 commits: []
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-238: cache lane sample lists and measure the obstacle pass
@@ -101,3 +101,10 @@ Two open questions. Pointer defect in the ticket: it cites `crates/opts-traffic-
 - **b. Accept the derived estimate (recommended).** Benefit: nothing to run. Cost: unverified on real maps. Risk: an underestimate if real lanes differ from the 100 m model.
 - **Recommendation:** b. Option a is needed only if Q1 is answered with b.
 - **Owner needs:** the loader run only if Q1 = b.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Waive the cache. The ticket stays open until its text is updated; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: Accept the derived estimate of memory per lane; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

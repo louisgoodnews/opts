@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-307: Cockpit view cannot be zoomed: the mouse wheel only cycles views
@@ -38,3 +38,10 @@ Gaps the owner may want to settle before the work starts (not questions the tick
 Evidence read: the wheel handler is `crates/opts-bevy/src/camera/mode/vehicle_views/input.rs:28-35`, which sums wheel notches and is registered in `crates/opts-bevy/src/camera/plugin.rs:61`. Zoom code in the cockpit view was not found by grep in this brief (unverified).
 
 If the owner defers: the cockpit view keeps its current wheel behaviour, and the ticket remains backlog.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Open on 2027-01-02, not decided. Recommendation: The owner assigns a milestone; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The wheel zooms in the cockpit view; it cycles views everywhere else; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

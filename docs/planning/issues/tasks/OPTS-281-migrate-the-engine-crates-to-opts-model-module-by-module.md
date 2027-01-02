@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-281: Migrate the engine crates to opts-model, module by module
@@ -47,3 +47,9 @@ Follow-up of Phase 13 (a refactor). The Phase 13 crates exist since 2026-10-19; 
 **If the owner defers:** the facade stays. `opts-core` keeps re-exporting; the ratchet keeps the count from growing. No functional risk.
 
 **What the owner provides:** approval of the order and a milestone number; a decision on whether GitHub issue #6 (linked in the phase page) is the tracker.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Module by module, `opts-catalogue` first. The milestone stays with the owner; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

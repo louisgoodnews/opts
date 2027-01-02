@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-295: Q-ART-01 sign check: screenshot in a right-hand curve
@@ -44,3 +44,9 @@ Open: the comparison with OMSI needs a person with OMSI.
 **If the owner defers:** the sign stays as decided; the bellows may be wrong in OMSI's eyes; the questions stay open.
 
 **What the owner provides:** a person with OMSI to take the screenshot in a right-hand curve (and, if possible, a left-hand one); the result is recorded in the issue.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The sign of 2026-11-17 stays; one OMSI screenshot checks alpha and beta together; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

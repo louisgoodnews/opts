@@ -13,7 +13,7 @@ relates_to: []
 commits: [82079af5]
 labels: []
 created: 2026-11-24
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-058: MAN EN92 bus roof is partially transparent
@@ -94,3 +94,9 @@ transparency therefore cannot be confirmed or excluded from the text files.
 - **Owner provides:** (1) the policy decision A or not; (2) a game screenshot with the camera position; (3) confirmation whether `82079af5` changed this roof or only a test.
 
 **Index hand-off:** Q1 (policy decision on binary reads) is the decision; the game check is needed anyway.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Reproduce in the game first and record camera position and material; no binary read for now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

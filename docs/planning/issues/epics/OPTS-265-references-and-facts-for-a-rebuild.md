@@ -13,7 +13,7 @@ relates_to: [OPTS-271]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-265: Epic: references and facts for a rebuild
@@ -49,3 +49,10 @@ The result is a **reference sheet** per vehicle. Each fact names its source, eac
 **Evidence read:** `OPTS-265` Description and Done-when; `OPTS-271` Description (scope of the licence question). Not verified: the OPTS-271 report, which does not yet exist as a written answer.
 
 **Owner needs:** choose the format (A, B or C); supply the accepted licence list after OPTS-271.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: One TOML file per vehicle: value, unit, source, estimate flag, and licence per picture; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Open on 2027-01-02, not decided. Recommendation: Accept only licences on a list taken from OPTS-271; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

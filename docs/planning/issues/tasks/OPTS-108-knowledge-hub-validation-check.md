@@ -13,7 +13,7 @@ relates_to: []
 commits: [8c606a58]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-108: Build the knowledge hub validation check and make the counts re-runnable
@@ -147,3 +147,11 @@ The 2026-12-31 progress lists 32 entries that have no Verified date since their 
 
 ### Decision order for this ticket
 Q1, then Q2. Q3 is mechanical work and can follow.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Exempt marked quotations, only in `docs/knowledge/reports/03-*`; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: An agent commits the scanner; the owner runs it later; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q3.** Decision 2027-01-02: The 16 `omsi-files` entries are compared and dated; the 7 upstream entries take option B of the brief; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

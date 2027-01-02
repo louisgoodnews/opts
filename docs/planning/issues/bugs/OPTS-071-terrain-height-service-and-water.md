@@ -13,7 +13,7 @@ relates_to: []
 commits: [0c31321d, 1336008b, d5b24fbf]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-071: One height service, normal stitching, water waves and the Rheinhausen floating object
@@ -98,3 +98,11 @@ Desk research note: [OPTS-070 and OPTS-071: height service, normals, water, tile
 - **Options:** (A) wait for the reproduction (recommended); (B) close as not reproducible after a fixed period. Cost of B: a real defect may stay unrecorded.
 
 **Index hand-off:** Q1 (service A) and Q2 (water B for now); Q3 waits on the owner.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `GroundIndex` becomes the height service, after a parity test of both paths; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Water is flat by decision for now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: The Rheinhausen item waits for a reproduction; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

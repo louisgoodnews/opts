@@ -13,7 +13,7 @@ relates_to: [OPTS-224]
 commits: [54ba48d4]
 labels: []
 created: 2026-12-25
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # OPTS-226: Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3
@@ -91,3 +91,11 @@ Headless tests cannot show caret, pointer or scroll behaviour. The OPTS-225 verd
 - **b. Rely on headless tests only.** Benefit: no owner time. Cost: the UI is unverified. Risk: high.
 - **Recommendation:** a, combined with the feature 3 check.
 - **Owner needs:** a desktop session of unknown length (unverified; the checklist content was not read).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep `bevy_text::EditableText`; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: The first version ships without Run and Stop; they follow with OPTS-224. T7 of the strategy is complete only then; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Run the desktop checklist once the view exists; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

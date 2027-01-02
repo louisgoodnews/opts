@@ -13,7 +13,7 @@ relates_to: []
 commits: [cd2ccceb, 4bcfe9e4]
 labels: []
 created: 2026-11-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 # OPTS-012: Tunnel and spatial-zone detection never runs in play
@@ -178,3 +178,11 @@ Prepared from the ticket, `docs/dev/research/iss012-berlin-spandau-labels.md`, a
 - **Owner provides:** one game session at Berlin-Spandau.
 
 **Index hand-off:** the three most important items are Q1 (keep 15 m, confirmed), Q2 (label choice) and Q3 (one game check).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep 15 m; label a third map with bridges, canopies or station roofs before any change; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The covered S-Bahn track of Berlin-Spandau is the reference label; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: One capture at tile 2405_11277 with `zones.query` output; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

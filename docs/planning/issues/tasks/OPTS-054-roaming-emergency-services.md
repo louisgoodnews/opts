@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-11-22
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-054: Roaming emergency and service vehicles depend on the map's global.cfg
@@ -93,3 +93,11 @@ Owner provides: the choice.
 The ticket needs one map where the emergency groups spawn and drive, and a density check against the traffic curve (lines 46-49). Unverified: the research did not run the game (the ticket says so). Owner provides: a game run on one map, under the game lock, and the group names seen.
 
 If the owner defers: the groups are known to spawn from code (`crates/opts-world-load/src/traffic_variant/groups.rs:54`, cited by the ticket; not opened in this brief), but the behaviour near the player is unverified.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: `Emergency` is a generic group; the map's lists decide the vehicles; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The siren priority stays in M-0049 Phase E; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Check one map in the game, including density; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

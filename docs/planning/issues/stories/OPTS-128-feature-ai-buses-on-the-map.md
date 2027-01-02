@@ -13,7 +13,7 @@ relates_to: []
 commits: [caf982db, ca4f8e64, 846cea3f, 8f7c9ebf]
 labels: []
 created: 2026-11-30
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # OPTS-128: Feature: AI buses on the mini map and the full-size map
@@ -283,3 +283,16 @@ The stages built so far took defaults for most owner questions. The owner has no
 **Evidence read:** `OPTS-128` stages, owner decisions table (Q1 to Q10) and "What stage 2 needs". Code paths named by the ticket were not opened here (unverified).
 
 **Owner needs:** one reply confirming or changing Q1 to Q10 defaults; a game run for the look and the redraw cost (stage 5); a milestone.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Yes, "map menu" is the full-size map (F6); see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: Heading only; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q5.** Decision 2027-01-02: Fixed pixel size; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q6.** Decision 2027-01-02: Keep the route green; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q7.** Decision 2027-01-02: Keep the cap of 24; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q8.** Decision 2027-01-02: Show the whole course; only the next N stops if long courses clip; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q9.** Decision 2027-01-02: Timetable text stays as the map file gives it; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q10.** Decision 2027-01-02: No delay in the hover for now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: [b1aa8c72, b2425a45, dd73c7b7]
 labels: []
 created: 2026-12-08
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-146: The in-game Settings pane does not scroll
@@ -92,3 +92,9 @@ Record: [ui-checks/2026-12-10-settings-scroll.md](../../../dev/ui-checks/2026-12
 - **Owner provides:** one real-mouse wheel check.
 
 **Index hand-off:** Q1 (one wheel check).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The owner makes one real-mouse check on the Graphics page at 1920x1080; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

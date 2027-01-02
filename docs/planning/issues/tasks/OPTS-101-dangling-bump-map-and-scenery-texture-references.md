@@ -13,7 +13,7 @@ relates_to: []
 commits: [dfc7c169]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-101: Explain the dangling bump-map and scenery texture references
@@ -92,3 +92,11 @@ Owner provides: the choice.
 Open (ticket Next 4). The same question covers scenery `[mesh]` (8.2 %, 5,964 of 72,879). Needs a game run with a fixture. Owner provides: the run.
 
 If the owner defers: the dangling groups are recorded with counts only, and `model_cfg.md` stays without a rule for bump maps (as the status says).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Record the 6,067 names as dangling, with count and scan; OMSI's behaviour stays ❓; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: Cite 2,863 with its scan and mark 5,274 as a discrepancy; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Test a missing name with a fixture; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

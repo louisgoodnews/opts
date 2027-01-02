@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-174: C1: new crate `opts-spatial-lanes` (L2) for lane grids, arc-length tables and CSR collision
@@ -69,3 +69,11 @@ The ticket proposes below 1 ms per step at 5,000 agents and 50 obstacles, "estim
 **Owner provides:** the baseline run and the threshold choice.
 
 **Evidence gaps.** The `gaps.rs:38` pointer in the ticket's summary was not found at `crates/opts-traffic/src/gaps.rs`.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Module in `opts-traffic-lanes` first; a crate only if the bench shows the need; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: ADR 0065 is written in the milestone that creates the crate; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q3.** Decision 2027-01-02: No threshold until the baseline has run; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

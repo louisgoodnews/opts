@@ -55,3 +55,10 @@ Two open questions. Source: `docs/dev/research/anima-spec-review-2026-12-31.md`,
 Still in-progress. Checked on master: part 2 is `docs/src/anima/02-instances.md` (`ffb6e08c`), and the review is `docs/dev/research/anima-spec-review-2026-12-31.md` (`033cd940`). Open:
 - Done-when 1: the ticket's own list (a `place` on an empty slot has no rule or code; section 2.1 names a `player` layer the table lacks) is not shown closed on master.
 - Done-when 4 (second reader; section 2.12 decided): O3 is still **Open** at `02-instances.md:274` (waits for the first real vehicle), and the second reader's review is on master but the ticket says it is still open.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Further wraps wait for the first real vehicle; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+- **Q2.** Decision 2027-01-02: It is an error with a new code; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).

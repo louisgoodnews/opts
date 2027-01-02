@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-306: Default bus camera is too close: the trailer is not fully visible
@@ -48,3 +48,9 @@ The default view is pulled back where the map allows, so the full vehicle includ
 **Recommendation: B**, or A as a quick first step if the consist length is not yet available to the camera. If the owner defers, the default stays clipped for articulated vehicles.
 
 **Owner needs:** the NLC 21 consist length in the game; one run on a map where the pull-back is allowed, to confirm the chosen value; a choice between A and B.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Fit the view to the length of the whole consist at spawn; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

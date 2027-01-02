@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-184: Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module
@@ -65,3 +65,10 @@ The ticket says in the milestone that creates the crate or module. **Recommendat
 ## Agent brief
 
 Proposal (not a decision): [owner briefs for OPTS-181 and OPTS-184](../../../dev/research/opts-181-184-owner-briefs-2027-01-01.md).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Module first in `opts-traffic-lanes`; a crate only after the bench. This replaces "new crate" of 2026-12-11; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: ADR 0065 is written when a crate is created; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).

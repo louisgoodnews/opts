@@ -55,3 +55,9 @@ One open question: how is the "full-run timing comparison" acceptance met when t
 ## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
 
 Still in-progress. Checked on master: `ce3bcc24` is an ancestor of origin/master. `python3 scripts/test_local_ci.py` exits 0 (41 tests, the selection rule included). Open: the acceptance "measured on a real single-crate change: wall time against the full run" has no measurement in the repository, and the owner has ruled out full gates (decision brief options a/b/c still need an owner choice).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Option b: measure the change-based run and cite the estimate of 1,000 to 3,000 s as an estimate; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

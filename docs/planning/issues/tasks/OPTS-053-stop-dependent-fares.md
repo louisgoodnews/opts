@@ -13,7 +13,7 @@ relates_to: []
 commits: [bf4401a4]
 labels: []
 created: 2026-11-22
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-053: Fare computation and stop-dependent prices
@@ -89,3 +89,12 @@ Owner provides: the base manual, or a decision to drop the claim.
 Open (line 58). Options: (a) a runtime test with a map that has two overlapping entries (benefit: the answer is observed; cost: a game run under the game lock); (b) the OMSI rule source, if a prose reading is allowed (cost: unverified until read). Recommendation: (a). Until then the code has no known rule for it.
 
 Owner provides: a game run with a map that has two overlapping chrono entries, and the observed pack.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: M-0156 stays as it is; stop fares belong to M-0170; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Zone fares are deferred and the zone case stays out of the spec; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: Mark the price-rise claim ❓ and note that the base manual is missing; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Decision 2027-01-02: A runtime test with two overlapping entries decides; until then the rule is recorded as unknown; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

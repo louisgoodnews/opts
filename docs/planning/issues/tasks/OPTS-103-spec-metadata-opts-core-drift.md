@@ -13,7 +13,7 @@ relates_to: []
 commits: [18703f1a]
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-103: Correct the parser metadata of the format specs
@@ -94,3 +94,12 @@ The ticket keeps the original claim on purpose (line 37). Options: (a) narrow th
 The inventory page is not `misc-types.md`, so OPTS-104 does not fix it (OPTS-104 Done-when, last item). Owner decides whether to fix it under this ticket (recommended, one line) or in a new ticket. Mismatches 3 and 6 to 11 in report 02 remain open; owner decides whether they need a ticket (CLAUDE.md §11 says a new idea or problem gets its own ticket).
 
 If the owner defers: the ✅ on `.rra` stays, and the report 02 mismatches stay open.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The page stays 🟡 and says that `[terrainmapping]` is out of scope; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: Narrow the row to weather and chrono `.dsc`; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q3.** Decision 2027-01-02: Fix `inventory.md:86` under this ticket; mismatches 3 and 6 to 11 get a ticket; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+  Follow-up: a new ticket is needed.

@@ -13,7 +13,7 @@ relates_to: []
 commits: [cbaa47ba]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-083: Audit the codebase against the coding rules
@@ -73,3 +73,12 @@ The owner decision of 2026-12-21 says Bevy is out of four crates (ticket line 26
 The owner decision of 2026-12-21 says tests use the project's temp folder rule (CLAUDE.md §3). Status not checked in this brief (unverified). Owner provides: confirmation that it is still wanted.
 
 If the owner defers: the audit stays partly done and the ticket stays in progress.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Fix undisputed violations first, in small batches; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q2.** Decision 2027-01-02: Remove each dead-code allow that has no stated reason; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q3.** Decision 2027-01-02: OPTS-063 option 1 governs; the four-crate decision is reworded to name the list; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+- **Q4.** Decision 2027-01-02: Yes, the temp-file rule still applies to tests; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).

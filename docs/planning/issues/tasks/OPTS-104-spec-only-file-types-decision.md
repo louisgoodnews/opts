@@ -13,7 +13,7 @@ relates_to: [OPTS-110, OPTS-115]
 commits: []
 labels: []
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-104: Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf)
@@ -79,3 +79,11 @@ Owner provides: the choice.
 Most Done-when items are met on 2026-12-31 (ticket lines 56-59). Open: the `.rra` mark in `docs/src/formats/inventory.md:86` (ticket line 59), and the crate-graph placeholders (the research says they are stale). Owner decides whether to close once the inventory line is fixed.
 
 If the owner defers: the ticket stays in progress, and the inventory row stays wrong.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep the `.rdy` cache; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q2.** Decision 2027-01-02: `.oop` and `.olf` stay tooling readers, documented as not used by the game; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+- **Q3.** Decision 2027-01-02: Close only after the `.rra` mark in the inventory is fixed (OPTS-103 Q3); see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: [5599cbf4]
 labels: []
 created: 2026-12-02
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-130: Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour
@@ -67,3 +67,10 @@ Rule: entry 0 (the first entry) when no variable value is in scope, decision 004
 - **Owner provides:** a yes or no.
 
 **Index hand-off:** Q1 (verify the mapping, then decide) and Q2 (confirm M-0120).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Keep entry 0 (decision 0046), and confirm the mapping from the vehicle script before any lookup is built; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: M-0120 stays the milestone; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

@@ -13,7 +13,7 @@ relates_to: []
 commits: [d6640869]
 labels: []
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-132: Glass material extension and routing
@@ -75,3 +75,10 @@ Story 1.1 third box (premultiply and alpha test against `glass/look.rs`) is unti
 
 ### Decision order for this ticket
 Q1.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Replace the plan with the normal override of OPTS-136 and rewrite Stories 1.1 and 1.2; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: The fix point is `glass_copy.rs`; correct Story 1.2; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

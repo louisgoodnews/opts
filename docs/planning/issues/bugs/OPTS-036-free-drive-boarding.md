@@ -13,7 +13,7 @@ relates_to: []
 commits: [7e465ce7, d834b520, 7960b323]
 labels: []
 created: 2026-11-22
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # OPTS-036: Free drive boards no passenger
@@ -73,3 +73,9 @@ A free drive (no trip) boards any waiting person whose destination the stop serv
 - **Owner provides:** one game run: a free drive with a bus at a stop that serves some waiting passengers. Report which board.
 
 **Index hand-off:** Q1 (in-game check before close) is the single decision.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: One in-game check at a timetabled stop comes before closing; add the rule to `passengers.md` if it is missing; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

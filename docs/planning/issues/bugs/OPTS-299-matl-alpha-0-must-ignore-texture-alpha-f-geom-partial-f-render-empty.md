@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-299: [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY)
@@ -53,3 +53,9 @@ Status on the card: implemented (`9a57c94e`), not corpus-verified.
 **If the owner defers:** the change stays on `master` unverified at corpus level; the two findings keep their current verdicts.
 
 **Owner needs:** an OMSI install on the build machine, and a run of the corpus check on the objects named in the ticket's evidence (the list is not in the repository).
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The corpus check comes before acceptance and before the next merge in this area; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).

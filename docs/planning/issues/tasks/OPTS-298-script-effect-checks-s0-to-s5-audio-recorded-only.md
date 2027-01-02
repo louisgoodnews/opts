@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-298: Script-effect checks S0 to S5; audio recorded only
@@ -46,3 +46,10 @@ Phase C of M-0054: scenarios S0 to S5 and their verdicts in `opts-benchmark` are
 **If the owner defers:** the script-effect verdicts for S0 to S5 stay unknown; the scripted scenery checks have no result to cite.
 
 **What the owner provides:** approval of the thresholds for C4; a yes or no on "audio recorded only".
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Run S0 to S4 with thresholds fixed beforehand; S5 is "unknown" with its reason. The C4 sign-off stays open; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Yes, "recorded only" is enough for the audio part now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

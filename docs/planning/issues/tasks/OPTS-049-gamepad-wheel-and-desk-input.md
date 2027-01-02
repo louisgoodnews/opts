@@ -13,7 +13,7 @@ relates_to: []
 commits: [a63a5730]
 labels: []
 created: 2026-11-22
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-049: Gamepad, wheel and driver's desk input
@@ -102,3 +102,12 @@ Owner provides: a licence decision. Legal review is outside this brief.
 ### Q4. Wheel hardware test.
 
 The wheel axis codes on Linux and Windows and the dead zone are not known (ticket line 63). Owner provides: one wheel and a test run on each OS, with the axis values recorded. Until then the wheel binding stays unbuilt.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: M-0035 owns gamepad and wheel rebinding; correct the text of M-0142; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Desk input goes through the action registry, planned together with OPTS-045; M-0168 stays proposed; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Open on 2027-01-02, not decided. Recommendation: Add no `hidapi` dependency until its licence has been read; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q4.** Open on 2027-01-02, not decided. Recommendation: One wheel is tested on Linux and Windows and its axis values are recorded; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

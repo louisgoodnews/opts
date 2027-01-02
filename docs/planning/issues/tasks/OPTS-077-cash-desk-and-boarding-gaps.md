@@ -13,7 +13,7 @@ relates_to: []
 commits: [8f548da4]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-077: Passengers: the cash desk and open boarding items
@@ -75,3 +75,11 @@ Owner provides: the choice.
 The test for `GivenTicket` is missing (OPTS-027, M-0101 acceptance 2). This is the same gap in a different ticket. Owner decides whether OPTS-077 or OPTS-027 owns it. Recommendation: OPTS-027 owns the test, and OPTS-077 owns the interaction.
 
 If the owner defers: the cash desk stays model-only, and the E6 claim stays in the docs.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: The interaction gets a spec first and is then built on the existing fare code, when M-0101 is the next active work; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q2.** Decision 2027-01-02: Withdraw the E6 claim from the docs; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+- **Q3.** Decision 2027-01-02: OPTS-027 owns the `GivenTicket` test; OPTS-077 owns the interaction; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).

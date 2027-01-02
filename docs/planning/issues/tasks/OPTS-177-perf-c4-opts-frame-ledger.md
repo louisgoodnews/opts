@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: [deferred]
 created: 2026-12-11
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-177: C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget`
@@ -64,3 +64,10 @@ The ticket's estimate is p99 below 25 ms during streaming. The current worst Spa
 **Owner provides:** the target number after the baseline run.
 
 **Evidence gaps.** The consumers list is from grep; I did not read each call site.
+
+## Decisions of 2027-01-02
+
+Taken by the decision agent under the owner's advance authorisation.
+
+- **Q1.** Decision 2027-01-02: Extend `opts-stream-budget`; no new crate; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+- **Q2.** Decision 2027-01-02: The p99 target comes from the OPTS-165 baseline; 25 ms stays an estimate; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
