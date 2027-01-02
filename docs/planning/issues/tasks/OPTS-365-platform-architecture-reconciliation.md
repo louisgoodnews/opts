@@ -56,3 +56,15 @@ Master tree endpoint ref `0340e24d62262406f695afaf2c5dada10fea0e61`; PR #65 veri
 - Proposed first slice: existing traffic arrival fact, immutable typed envelope, successful commit boundary, next-tick adapter, deterministic ordering test, no direct script await syntax in first slice. Follow with Anima host integration after OPTS-255/258 and host contract reconciliation. Specify event registration versus delivery races, timeout precedence, unload cleanup and checkpointed pending waits before implementing event waits.
 
 No source changes or tests; this is a targeted evidence pass, not a complete architecture audit. Existing ticket status unchanged; generated views not edited.
+
+## Traffic event evidence pass (2027-01-02)
+
+Pinned master ref `badde6d11a747cca9d47f901e21775a40adca080`. Read `crates/opts-traffic/src/agent/{events,stops,step}.rs`, `agent/world/clock.rs`, `crates/opts-world-load/src/traffic/response/events.rs`, `crates/opts-game/src/passengers/system/events.rs`, `vehicle_sound/events.rs`, and `crates/opts-bevy/src/hot_reload/events/messages.rs`.
+
+- TrafficWorld::update_stops owns arrival detection: for non-foreign agents it sets arrived_at before buffering ArrivedAtStop; subsequent iterations cannot repeat arrival for that stop. Departure and missed-stop events accompany removal from the stop queue. Zero dwell may yield arrival and departure in one update; preserve order. Station is a u32 legacy ID and clock is f64 seconds of day, not a canonical world identity or tick. Map these explicitly; do not infer identity from clock or station alone.
+- IncidentQueue::on_event already consumes arrival/departure/missed-stop, using a reserved INCIDENT_STATION and removing responding entries on departure/miss. Preserve this consumer and distinguish incident destinations from ordinary stops. Do not reconstruct arrival from presentation state.
+- TrafficWorld::step mutates agents and can return early after Stuck; publication must account for all successful step paths. The full call chain to update_stops and event drain, host scheduling and global ordering remain unverified. Local vector ordering is not proof of global determinism.
+- Passenger presentation applies existing simulation events; AI audio drains name triggers via mem::take and is a presentation adapter candidate. Hot reload uses its own typed request/validated/failed/applied messages and sequence IDs; retain infrastructure channels outside durable simulation history. Rendering scheduling is separate.
+- Proposed OPTS-366 tests: arrival exactly once per stop occurrence; arrival before departure even in same update; two agents deterministic order; incident sentinel compatibility; foreign agents do not emit this arrival; early-return event preservation; headless producer and host adapter see the same fact. Reuse existing TrafficEvent, do not introduce a second arrival detector. Add tick/sequence metadata at verified authoritative boundary, not from wall time.
+
+No source changes or tests run. Targeted review only; scheduler and drain call sites still need inspection. Status and generated planning views unchanged.
