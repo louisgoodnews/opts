@@ -29,6 +29,7 @@
   - [opts-catalogue](opts-catalogue/README.md)
 - [Simulation]()
   - [opts-sim](opts-sim/README.md)
+  - [opts-sim-powertrain](opts-sim-powertrain.md)
   - [opts-traffic](opts-traffic.md)
 - [Engine (Bevy)]()
   - [opts-bevy](opts-bevy.md)

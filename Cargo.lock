@@ -6370,6 +6370,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "opts-sim-powertrain"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "opts-sim-rail"
 version = "0.1.0"
 dependencies = [

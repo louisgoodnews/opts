@@ -1,0 +1,16 @@
+[package]
+name = "opts-sim-powertrain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Electric drive of OPTS vehicles: traction battery, inverter, electric motor and brake blending as a pure model (decision 0102, OPTS-363)."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
