@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 89 | 0 | 97 | 36 | 111 |
+| 78 | 0 | 99 | 45 | 113 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (89)
+## In Progress (78)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -115,17 +115,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) Key chips of different width push the Help table's descriptions out of line · bug · M-0174
 - 🟢 [OPTS-056](issues/bugs/OPTS-056-reset-label-contrast.md) The Reset label is nearly invisible on the light theme · bug · M-0065
 - 🟢 [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) MAN EN92 bus roof is partially transparent · bug
-- 🟢 [OPTS-107](issues/tasks/OPTS-107-inventory-count-reconciliation.md) Reconcile the install counts used by the specs · task
-- 🟢 [OPTS-108](issues/tasks/OPTS-108-knowledge-hub-validation-check.md) Build the knowledge hub validation check and make the counts re-runnable · task
-- 🟢 [OPTS-109](issues/epics/OPTS-109-epic-omsi-reader-foundation.md) Epic: an OMSI reader foundation (file lookup and reading, text and binary branches) · epic
-- 🟢 [OPTS-110](issues/tasks/OPTS-110-reader-rdy.md) Reader for `.rdy` files · task
-- 🟢 [OPTS-111](issues/tasks/OPTS-111-reader-rra.md) Reader for `.rra` files · task
-- 🟢 [OPTS-112](issues/tasks/OPTS-112-reader-ocu.md) Reader for `.ocu` files · task
-- 🟢 [OPTS-113](issues/tasks/OPTS-113-reader-amf.md) Reader for `.amf` files · task
-- 🟢 [OPTS-114](issues/tasks/OPTS-114-reader-oop.md) Reader for `.oop` files · task
-- 🟢 [OPTS-115](issues/tasks/OPTS-115-reader-olf.md) Reader for `.olf` files · task
-- 🟢 [OPTS-116](issues/tasks/OPTS-116-reader-html.md) Reader for `.html` files · task
-- 🟢 [OPTS-117](issues/tasks/OPTS-117-reader-kyb.md) Reader for `.kyb` files · task
 - 🟢 [OPTS-118](issues/tasks/OPTS-118-reader-off.md) Reader for `.off` files · task
 - 🟢 [OPTS-119](issues/tasks/OPTS-119-reader-xsli.md) Reader for `.xsli` files · task
 - 🟢 [OPTS-120](issues/tasks/OPTS-120-reader-itx.md) Reader for `.itx` files · task
@@ -151,7 +140,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _None._
 
-## Backlog (97)
+## Backlog (99)
 
 - 🔴 [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · M-0186
 - 🔴 [OPTS-177](issues/tasks/OPTS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · M-0199 · deferred
@@ -250,8 +239,10 @@ _None._
 - 🟢 [OPTS-356](issues/tasks/OPTS-356-report-02-mismatches-3-and-6-to-11.md) Resolve mismatches 3 and 6 to 11 of the format coverage report · task · docs · research
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
+- 🟢 [OPTS-360](issues/tasks/OPTS-360-texture-reader-crates.md) Move texture decoding out of opts-bevy into reader crates · task
+- 🟢 [OPTS-361](issues/tasks/OPTS-361-knowledge-freshness.md) Compare and date the stale knowledge hub entries · task
 
-## Blocked (36)
+## Blocked (45)
 
 - 🟠 [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task
 - 🟠 [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic
@@ -286,11 +277,20 @@ _None._
 - 🟢 [OPTS-077](issues/tasks/OPTS-077-cash-desk-and-boarding-gaps.md) Passengers: the cash desk and open boarding items · task · M-0101
 - 🟢 [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) Epic: opts-debugger, a development toolkit crate · epic · M-0182
 - 🟢 [OPTS-105](issues/tasks/OPTS-105-map-tile-existence-recount.md) Re-count the map tiles that exist and fix the spec figure · task
+- 🟢 [OPTS-109](issues/epics/OPTS-109-epic-omsi-reader-foundation.md) Epic: an OMSI reader foundation (file lookup and reading, text and binary branches) · epic
+- 🟢 [OPTS-110](issues/tasks/OPTS-110-reader-rdy.md) Reader for `.rdy` files · task
+- 🟢 [OPTS-111](issues/tasks/OPTS-111-reader-rra.md) Reader for `.rra` files · task
+- 🟢 [OPTS-112](issues/tasks/OPTS-112-reader-ocu.md) Reader for `.ocu` files · task
+- 🟢 [OPTS-113](issues/tasks/OPTS-113-reader-amf.md) Reader for `.amf` files · task
+- 🟢 [OPTS-114](issues/tasks/OPTS-114-reader-oop.md) Reader for `.oop` files · task
+- 🟢 [OPTS-115](issues/tasks/OPTS-115-reader-olf.md) Reader for `.olf` files · task
+- 🟢 [OPTS-116](issues/tasks/OPTS-116-reader-html.md) Reader for `.html` files · task
+- 🟢 [OPTS-117](issues/tasks/OPTS-117-reader-kyb.md) Reader for `.kyb` files · task
 - 🟢 [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · M-0201 · blocked by OPTS-208
 - 🟢 [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by OPTS-270, OPTS-271
 - 🟢 [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by OPTS-326
 
-## Closed (111)
+## Closed (113)
 
 - 🔴 [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
@@ -393,6 +393,8 @@ _None._
 - 🟢 [OPTS-103](issues/tasks/OPTS-103-spec-metadata-opts-core-drift.md) Correct the parser metadata of the format specs · task · completed
 - 🟢 [OPTS-104](issues/tasks/OPTS-104-spec-only-file-types-decision.md) Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf) · task · completed
 - 🟢 [OPTS-106](issues/tasks/OPTS-106-omsi-version-conflict.md) Settle the OMSI version scheme used by the hub · task · completed
+- 🟢 [OPTS-107](issues/tasks/OPTS-107-inventory-count-reconciliation.md) Reconcile the install counts used by the specs · task · completed
+- 🟢 [OPTS-108](issues/tasks/OPTS-108-knowledge-hub-validation-check.md) Build the knowledge hub validation check and make the counts re-runnable · task · completed
 - 🟢 [OPTS-125](issues/bugs/OPTS-125-script-text-install-root-guard.md) Script-text path resolver ignores the install root · bug · completed
 - 🟢 [OPTS-129](issues/gaps/OPTS-129-roadmap-x-line-hash.md) roadmap checked lines cite no commit hash (H01 extension, deferred) · gap · completed
 - 🟢 [OPTS-131](issues/bugs/OPTS-131-catalogue-open-failure-not-retried.md) A failed catalogue open leaves the session without a catalogue and without discovery · bug · completed
