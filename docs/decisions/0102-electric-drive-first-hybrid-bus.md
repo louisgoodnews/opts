@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Status** | Proposed; the owner decides |
+| **Status** | Accepted |
 | **Date** | 2027-01-02 |
-| **Decided by** | nobody yet; planning agent's proposal |
+| **Decided by** | the owner, by following the recommendations of the planning agent's proposal |
 | **Scope** | [OPTS-363](../planning/issues/epics/OPTS-363-epic-electric-drive-of-the-first-hybrid-bus.md); rows DR05 to DR07, DR11 and DR12 of the [scope research](../dev/research/anima-bus-tram-scope-2027-01-02.md) |
 
 ## Context
@@ -200,24 +200,24 @@ Each slice is one worktree and one queue batch.
 
 **Order:** 1, then 1b and 2 in either order, then 3, 4 and 5. Slice 5 does not need 3 or 4.
 
-## Open questions for the owner
+## Owner answers
 
-1. **Series or parallel hybrid?** In a series hybrid the engine only drives a generator; in a parallel one it also turns
-   the wheels. *Recommendation: series.* "Diesel-electric" points to it, and it needs no clutch or gearbox. Slices 1 to 4
-   are the same either way; only slice 5 changes.
-2. **May the new crate `opts-sim-powertrain` be created?** *Recommendation: yes,* for the tram reason above.
-3. **Does the battery charge from a plug?** *Recommendation: no.* It charges by braking and, from slice 5, by the engine.
-4. **What does the bus run on between slices 2 and 5?** *Recommendation:* on its small battery alone, with the refuel
-   action filling it. Giving it a large battery for that time would mean tuning twice.
-5. **When does the motor brake?** *Recommendation:* lightly when the accelerator is released, and up to its limit on the
-   brake pedal. The alternative is the brake pedal only.
-6. **What do the consumption modes do?** *Recommendation:* *Off* holds the charge but keeps the power limits;
-   *Accelerated* multiplies the change of charge in both directions.
-7. **Do OMSI hybrid buses keep their scripts' own drive?** *Recommendation: yes.* This drive is for vehicles that state
-   its data; mixing both would count energy twice.
+The owner answered the seven questions of the proposal on 2027-01-02 by following its recommendations.
+
+| # | Question | Owner answer |
+| :--- | :--- | :--- |
+| 1 | Series or parallel hybrid? | **Series.** The engine only drives a generator. Only slice 5 depends on this. |
+| 2 | May the new crate be created? | **Yes:** `opts-sim-powertrain`, L2, no Bevy dependency. |
+| 3 | Does the battery charge from a plug? | **No.** It charges by braking and, from slice 5, by the engine. |
+| 4 | What does the bus run on until slice 5? | **On its small battery,** filled by the refuel action. |
+| 5 | When does the motor brake? | **Lightly when the accelerator is released,** and up to its limit on the brake pedal. |
+| 6 | What do the consumption modes do? | ***Off*** keeps the charge but keeps the power limits. ***Accelerated*** scales the change of charge in both directions. |
+| 7 | Do OMSI hybrid buses keep their scripts' own drive? | **Yes.** This drive is for vehicles that state its data. |
+
+The parameter values of the first data set are not part of these answers. They stay OPTS assumptions for a fictional
+12 m bus.
 
 ## Consequences
 
-If accepted: one ticket for each slice under OPTS-363; slice 1 can start at once with the answer to question 2. A
-specification page for the drive is written with slice 1, before its code. No code, specification or rule changes with
-this record.
+The slices are worked under OPTS-363, slice 1 first. A specification page for the drive is written with slice 1. No code,
+specification or rule changes with this record itself.

@@ -24,15 +24,15 @@ answer 5), and the owner wants its electric drive first. OPTS has a fuel or char
 but no traction battery, inverter, electric motor or regeneration. This epic adds them as a physical model, connects it
 to the vehicle, and then adds the diesel generator.
 
-Design, equations, tests and owner questions: [decision 0102](../../../decisions/0102-electric-drive-first-hybrid-bus.md), **proposed**.
+Design, equations, tests and owner questions: [decision 0102](../../../decisions/0102-electric-drive-first-hybrid-bus.md), **accepted** on 2027-01-02.
 
 ## Issues
 
-- None yet. One ticket for each slice is opened once the owner has decided on 0102.
+- None yet. Slice 1 is worked under this epic.
 
 ## Done when
 
-- [ ] The owner has decided on 0102, and its seven questions are answered
+- [x] The owner has decided on 0102, and its seven questions are answered
 - [ ] Slice 1: the pure model (battery, inverter, motor) exists with unit tests, and both energy balances hold at every step
 - [ ] Slice 1b: temperatures of battery, inverter and motor limit the drive, with unit tests
 - [ ] Slice 2: `VehicleSimulation` drives and brakes with it; headless tests pass and vehicles without it are unchanged
@@ -40,6 +40,14 @@ Design, equations, tests and owner questions: [decision 0102](../../../decisions
 - [ ] Slice 4: the HUD and the control protocol show charge and power
 - [ ] Slice 5: the diesel generator and the energy management work, and the charge stays in its window over a city cycle
 - [ ] Game runs for slices 2 to 5 are done, or each is a blocked ticket of its own
+
+## Notes
+
+- **2027-01-02, owner answers.** The owner accepted [decision 0102](../../../decisions/0102-electric-drive-first-hybrid-bus.md)
+  with its recommendations: series hybrid; new crate `opts-sim-powertrain` (L2, no Bevy); no charging from a plug; until
+  slice 5 the bus runs on its small battery, filled by the refuel action; the motor brakes lightly when the accelerator is
+  released and up to its limit on the brake pedal; mode *Off* keeps the charge and the power limits, *Accelerated* scales
+  the change of charge in both directions; OMSI hybrid buses keep their scripts' own drive.
 
 ## Resolution
 
