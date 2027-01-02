@@ -36,7 +36,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 28 | [OPTS-141](issues/tasks/OPTS-141-glass-visual-traffic.md) | Visual check: AI traffic vehicles with and without AO | task | high | - | in-progress | M-0176 | - |
 | 29 | [OPTS-159](issues/tasks/OPTS-159-perf-static-merging.md) | Static merging (instancing layer c) is researched but not productised | task | high | - | backlog | M-0189 | - |
 | 30 | [OPTS-161](issues/tasks/OPTS-161-perf-ground-compose-frame-thread.md) | Ground composition allocates and runs per pixel on the frame path | task | high | - | backlog | M-0190 | - |
-| 31 | [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) | Allocation per traffic step and per bake: measure before choosing an allocator | task | high | - | in-progress | M-0191 | - |
+| 31 | [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) | Allocation per traffic step and per bake: measure before choosing an allocator | task | high | - | blocked | M-0191 | - |
 | 32 | [OPTS-164](issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) | Derived products are cached ad hoc; extend the DXT chain cache to all derived products | task | high | - | in-progress | M-0193 | - |
 | 33 | [OPTS-168](issues/tasks/OPTS-168-perf-n4-derived-store.md) | N4: content-addressed store for every derived product | task | high | - | backlog | M-0193 | - |
 | 34 | [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) | N5: index sidecar gives zero-parse record views for OMSI text files | task | high | - | blocked | M-0188 | - |

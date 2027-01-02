@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 82 | 0 | 97 | 43 | 111 |
+| 81 | 0 | 97 | 44 | 111 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (82)
+## In Progress (81)
 
 - 🔴 [OPTS-180](issues/tasks/OPTS-180-perf-q1-mirror-ladder.md) Owner decision Q1: approve a mirror-refresh change on the ladder? · task · M-0187
 - 🔴 [OPTS-290](issues/tasks/OPTS-290-water-per-map-water-textures-and-the-water-marker-rule.md) Water: per-map water textures and the [water] marker rule · task · M-0067
@@ -67,7 +67,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) Epic: direct Bevy dependencies outside the exempt crates (rule 4) · epic
 - 🟠 [OPTS-136](issues/bugs/OPTS-136-glass-brightens-with-ao.md) Window glass brightens and speckles with screen-space ambient occlusion on · bug · M-0175
 - 🟠 [OPTS-141](issues/tasks/OPTS-141-glass-visual-traffic.md) Visual check: AI traffic vehicles with and without AO · task · M-0176
-- 🟠 [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) Allocation per traffic step and per bake: measure before choosing an allocator · task · M-0191
 - 🟠 [OPTS-164](issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) Derived products are cached ad hoc; extend the DXT chain cache to all derived products · task · M-0193
 - 🟠 [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? · task · M-0187
 - 🟠 [OPTS-191](issues/tasks/OPTS-191-perf-replay-format.md) Replay format for saved sessions and traffic runs · task · M-0184
@@ -244,7 +243,7 @@ _None._
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
 
-## Blocked (43)
+## Blocked (44)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -259,6 +258,7 @@ _None._
 - 🟠 [OPTS-098](issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md) Reconcile the evidence legend and the "no mutation tests" statements · task
 - 🟠 [OPTS-100](issues/tasks/OPTS-100-texture-fallback-chain.md) Settle the texture fallback chain against the spec and the code · task
 - 🟠 [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) Trace the readers of .prt, .hole, .dsc and .mp3 · task
+- 🟠 [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) Allocation per traffic step and per bake: measure before choosing an allocator · task · M-0191
 - 🟠 [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · M-0188
 - 🟠 [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · blocked by OPTS-318
 - 🟡 [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) The MAN SD200 creeps from rest in neutral and in drive with the pedal released · bug
