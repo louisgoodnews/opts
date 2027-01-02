@@ -30,3 +30,7 @@ impl FuelState {
         draw
     }
 }
+
+#[cfg(test)]
+#[path = "charge/tests.rs"]
+mod tests;
