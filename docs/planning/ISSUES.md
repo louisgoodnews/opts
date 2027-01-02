@@ -103,7 +103,7 @@
 
 _None._
 
-## In Progress (122)
+## In Progress (111)
 
 - [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -123,11 +123,6 @@ _None._
 - [OPTS-067](issues/epics/OPTS-067-epic-split-omsi-world.md) Epic: split opts-game's omsi_world into smaller crates · epic · high
 - [OPTS-068](issues/epics/OPTS-068-epic-split-shell-and-pause.md) Epic: split opts-game's shell and pause functions into smaller crates · epic · high
 - [OPTS-071](issues/bugs/OPTS-071-terrain-height-service-and-water.md) One height service, normal stitching, water waves and the Rheinhausen floating object · bug · high · M-0025
-- [OPTS-074](issues/bugs/OPTS-074-vehicle-controls-and-dashboard-open-items.md) Vehicle controls, start procedures and dashboard displays: open items · bug · high · M-0141
-- [OPTS-075](issues/bugs/OPTS-075-trailer-front-seam-and-couple-front.md) Trailer-front seam (pitch and roll) and the trailers the data does not yet support · bug · high · M-0053
-- [OPTS-083](issues/tasks/OPTS-083-audit-against-coding-rules.md) Audit the codebase against the coding rules · task · high
-- [OPTS-084](issues/epics/OPTS-084-epic-split-opts-game-state.md) Epic: split opts-game-state into smaller crates · epic · high
-- [OPTS-085](issues/epics/OPTS-085-epic-split-opts-traffic.md) Epic: split opts-traffic into smaller crates · epic · high
 - [OPTS-094](issues/tasks/OPTS-094-move-in-source-tests-to-tests-dirs.md) Move the tests out of src/ into their own tests/ directories · task · high
 - [OPTS-095](issues/tasks/OPTS-095-opts-bevy-dependency-cycle.md) The opts-bevy dependency cycle blocks Bevy routing for crate splits · task · high
 - [OPTS-098](issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md) Reconcile the evidence legend and the "no mutation tests" statements · task · high
@@ -185,12 +180,6 @@ _None._
 - [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) MAN EN92 bus roof is partially transparent · bug · low
 - [OPTS-070](issues/tasks/OPTS-070-tile-streaming-async-jobs.md) Tile streaming has no async chunk jobs and no opts-bevy module · task · low · M-0024
 - [OPTS-072](issues/tasks/OPTS-072-ai-traffic-control-and-calibration.md) AI traffic control methods, splines, legacy AI lists and calibration · task · low · M-0049
-- [OPTS-073](issues/gaps/OPTS-073-sound-events-not-wired.md) Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps · gap · low · M-0102
-- [OPTS-076](issues/tasks/OPTS-076-pedestrians-crossings-holidays-lod.md) Pedestrians: crossings and signals, holidays, separation and LOD · task · low · M-0050
-- [OPTS-077](issues/tasks/OPTS-077-cash-desk-and-boarding-gaps.md) Passengers: the cash desk and open boarding items · task · low · M-0101
-- [OPTS-078](issues/tasks/OPTS-078-ai-scripts-near-the-player.md) AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model · task · low · M-0103
-- [OPTS-090](issues/epics/OPTS-090-epic-split-opts-light-quality.md) Epic: split opts-light-quality into smaller crates · epic · low
-- [OPTS-092](issues/epics/OPTS-092-epic-split-opts-spatial-zones.md) Epic: split opts-spatial-zones into smaller crates · epic · low
 - [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) Epic: opts-debugger, a development toolkit crate · epic · low
 - [OPTS-101](issues/tasks/OPTS-101-dangling-bump-map-and-scenery-texture-references.md) Explain the dangling bump-map and scenery texture references · task · low
 - [OPTS-103](issues/tasks/OPTS-103-spec-metadata-opts-core-drift.md) Correct the parser metadata of the format specs · task · low
@@ -228,8 +217,10 @@ _None._
 - [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · low · M-0201
 - [OPTS-209](issues/stories/OPTS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · low · M-0201
 
-## Blocked (19)
+## Blocked (24)
 
+- [OPTS-074](issues/bugs/OPTS-074-vehicle-controls-and-dashboard-open-items.md) Vehicle controls, start procedures and dashboard displays: open items · bug · high · M-0141
+- [OPTS-083](issues/tasks/OPTS-083-audit-against-coding-rules.md) Audit the codebase against the coding rules · task · high
 - [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · high · M-0188
 - [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · high · blocked by OPTS-318
 - [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · medium · M-0202 · blocked by OPTS-223
@@ -246,11 +237,14 @@ _None._
 - [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) Epic: chain-cache key from a generator fingerprint instead of a constant (P1) · epic · medium · research · performance · textures · blocked by OPTS-326
 - [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · medium · research · build · tests
 - [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · medium · research · performance · streaming · blocked by OPTS-326
+- [OPTS-073](issues/gaps/OPTS-073-sound-events-not-wired.md) Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps · gap · low · M-0102
+- [OPTS-076](issues/tasks/OPTS-076-pedestrians-crossings-holidays-lod.md) Pedestrians: crossings and signals, holidays, separation and LOD · task · low · M-0050
+- [OPTS-077](issues/tasks/OPTS-077-cash-desk-and-boarding-gaps.md) Passengers: the cash desk and open boarding items · task · low · M-0101
 - [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by OPTS-208
 - [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by OPTS-270, OPTS-271
 - [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326
 
-## Closed (95)
+## Closed (101)
 
 - [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -269,7 +263,10 @@ _None._
 - [OPTS-025](issues/gaps/OPTS-025-roadmap-hash-check.md) Done board items cite no commit hash · gap · high · completed
 - [OPTS-057](issues/bugs/OPTS-057-steering-too-strong.md) Steering sensitivity is too strong · bug · high · completed
 - [OPTS-059](issues/bugs/OPTS-059-barrier-animation-spandau.md) Barrier animations are broken (Berlin Spandau, Btfh Indira-Gandhi-Strasse) · bug · high · completed
+- [OPTS-075](issues/bugs/OPTS-075-trailer-front-seam-and-couple-front.md) Trailer-front seam (pitch and roll) and the trailers the data does not yet support · bug · high · M-0053 · completed
 - [OPTS-080](issues/gaps/OPTS-080-sd200-acceleration-range.md) SD200 acceleration range is not checked against the reference · gap · high · M-0097 · completed
+- [OPTS-084](issues/epics/OPTS-084-epic-split-opts-game-state.md) Epic: split opts-game-state into smaller crates · epic · high · completed
+- [OPTS-085](issues/epics/OPTS-085-epic-split-opts-traffic.md) Epic: split opts-traffic into smaller crates · epic · high · completed
 - [OPTS-093](issues/epics/OPTS-093-epic-code-audit-and-monitoring.md) Epic: code audit, size overruns and budget monitoring · epic · high · wont-do
 - [OPTS-259](issues/bugs/OPTS-259-native-pack-error-too-large-on-windows.md) The Windows check fails because NativePackError is too large · bug · high · M-0207 · completed
 - [OPTS-147](issues/bugs/OPTS-147-vehicle-menu-transparent-and-not-clickable.md) The in-game vehicle menu has no background, and its buttons do not respond to clicks · bug · high · completed
@@ -328,13 +325,16 @@ _None._
 - [OPTS-045](issues/gaps/OPTS-045-trackir-head-tracking.md) TrackIR head tracking has no owner decision · gap · low · M-0166 · completed
 - [OPTS-052](issues/tasks/OPTS-052-vehicle-component-swaps.md) Vehicle component swaps (displays, on-board computer, ticket printer) · task · low · M-0169 · completed
 - [OPTS-069](issues/tasks/OPTS-069-world-loader-home-in-opts-bevy.md) The world loader is not in opts-bevy as M-0046 planned · task · low · M-0046 · completed
+- [OPTS-078](issues/tasks/OPTS-078-ai-scripts-near-the-player.md) AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model · task · low · M-0103 · completed
 - [OPTS-079](issues/tasks/OPTS-079-course-geometry-research-approval.md) Course geometry and path recognition: research waiting for approval · task · low · M-0105 · completed
 - [OPTS-082](issues/gaps/OPTS-082-credits-screen-missing.md) There is no Credits screen · gap · low · completed
 - [OPTS-086](issues/epics/OPTS-086-epic-split-opts-sim-passengers.md) Epic: split opts-sim-passengers into smaller crates · epic · low · completed
 - [OPTS-087](issues/epics/OPTS-087-epic-split-opts-omsi-text.md) Epic: split opts-omsi-text into smaller crates · epic · low · completed
 - [OPTS-088](issues/epics/OPTS-088-epic-split-opts-audio.md) Epic: split opts-audio into smaller crates · epic · low · completed
 - [OPTS-089](issues/epics/OPTS-089-epic-split-opts-challenge.md) Epic: split opts-challenge into smaller crates · epic · low · M-0172 · completed
+- [OPTS-090](issues/epics/OPTS-090-epic-split-opts-light-quality.md) Epic: split opts-light-quality into smaller crates · epic · low · completed
 - [OPTS-091](issues/epics/OPTS-091-epic-split-opts-shell-keys.md) Epic: split opts-shell-keys into smaller crates · epic · low · completed
+- [OPTS-092](issues/epics/OPTS-092-epic-split-opts-spatial-zones.md) Epic: split opts-spatial-zones into smaller crates · epic · low · completed
 - [OPTS-097](issues/tasks/OPTS-097-correct-current-glossary-and-redirect.md) Correct the current glossary and redirect it to the knowledge hub · task · low · completed
 - [OPTS-106](issues/tasks/OPTS-106-omsi-version-conflict.md) Settle the OMSI version scheme used by the hub · task · low · completed
 - [OPTS-125](issues/bugs/OPTS-125-script-text-install-root-guard.md) Script-text path resolver ignores the install root · bug · low · completed
