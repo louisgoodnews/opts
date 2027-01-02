@@ -16,7 +16,7 @@ pub mod lane_assist;
 pub use opts_sim_passengers::passengers;
 pub use opts_sim_pedestrian::pedestrian;
 pub use opts_sim_rail as rail;
-pub mod script;
+pub use opts_sim_script as script;
 pub mod surface_grip;
 pub mod tempomat;
 pub mod vehicle;

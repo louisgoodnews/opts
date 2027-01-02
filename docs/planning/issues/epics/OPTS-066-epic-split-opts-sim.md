@@ -2,15 +2,15 @@
 id: OPTS-066
 type: epic
 title: "Epic: split opts-sim into smaller crates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [483fece4, 42556908, b05bc714]
 labels: []
 created: 2026-11-25
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-066 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic. Builds on the earlier opts-sim split plan (`docs/dev/crate-split-sim.md`) |
-| **Status** | in progress: stages 1 to 3 on master; the vehicle split is not done ([research note](../../../dev/research/iss066-2026-12-24.md)). |
+| **Status** | done: `opts-sim/src` is 5,156 code lines after the script engine moved to `opts-sim-script` (`b05bc714`). |
 
 ## Problem
 
@@ -76,9 +76,9 @@ The collision module was already moved out to `opts-collision` (per `docs/dev/cr
 
 ## Done when
 
-- `opts-sim` is at or below 7,000 code lines, measured by the audit.
-- Every split-out crate has a budget entry and a crate-graph row.
-- No consumer path changed (checked in the test phase).
+- [x] `opts-sim` is at or below 7,000 code lines: `crates/opts-sim/src` is 5,156 by the audit on `b05bc714`.
+- [x] Every split-out crate has a crate-graph row (`scripts/crate_graph.py --check`: 0 differences). Budget entries were removed by decision 0098.
+- [x] No consumer path changed (`pub use opts_sim_script as script;`): `cargo check --all-targets` of `opts-sim-script`, `opts-sim`, `opts-world-load`, `opts-bevy`, `opts-game` and `opts-benchmark` on `b05bc714` passed (tests not run: the build queue is the gate).
 
 ## Notes
 
@@ -121,3 +121,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: `script` moves first, after a grep confirms that it has no reference to `vehicle`; otherwise the shared types move first; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: Aids and charge get their own crate, `opts-sim-aids`, after Q1; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: done. `script` had no code reference to `vehicle`, so it moved first (decision 0098, Q1). The `opts-sim-aids` crate of Q2 is not needed for the target and is [OPTS-359](../tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md). The vehicle split of stage 5 was not needed for the target.

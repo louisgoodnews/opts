@@ -15,7 +15,7 @@ impl ScriptEngine {
     }
 
     /// Runs block `index` with fresh registers; `depth` counts nested macro calls.
-    pub(in crate::script) fn run_block(&mut self, index: usize, depth: usize, st: &mut Stacks) {
+    pub(crate) fn run_block(&mut self, index: usize, depth: usize, st: &mut Stacks) {
         if depth >= MAX_DEPTH {
             let name = self.program.blocks[index].name.clone();
             self.warn_once(

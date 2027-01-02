@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Status** | 🟡 Core implemented (M-0026 Phases A–C partly); vehicle wiring open |
-| **Code** | `crates/opts-sim/src/script/` |
+| **Code** | `crates/opts-sim-script/src/` |
 | **Language reference** | [`.osc`](../formats/text/vehicles/osc.md) |
 | **Last Updated** | 2026-10-11 |
 

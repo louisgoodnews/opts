@@ -107,7 +107,7 @@ Notes:
 | **Definition** | An engine service that a vehicle script calls with the `(M.V.name)` accessor. Arguments are pushed before the call and the result is pushed after it. |
 | **Spec** | [Engine callbacks: inferred signatures](../../src/formats/text/vehicles/callbacks.md); [Predefined variables, callback lists](../../src/formats/text/vehicles/predefined-variables.md) |
 | **Report** | [03 §4](../reports/03-terminology-audit.md) (term "Callback") |
-| **Code home** | `crates/opts-sim/src/script/callbacks/table.rs:33` (row `getterminusstring`; the table has 45 rows); `crates/opts-sim/src/script/vm/external.rs` (an unknown name is logged once and ignored). Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-sim-script/src/callbacks/table.rs:33` (row `getterminusstring`; the table has 45 rows); `crates/opts-sim-script/src/vm/external.rs` (an unknown name is logged once and ignored). Checked by `grep`, 2026-11-27. |
 | **Evidence** | [K] ❓ Q-PV01 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-PV01 (argument lists and results are inferred, not verified). Blocking for any exact arity or result type. |
@@ -136,7 +136,7 @@ Notes:
 | **Definition** | The whole coupled vehicle that the player drives: a head segment and the segments coupled behind it, handled as one unit. |
 | **Spec** | - (defined in the architecture pages, not in a format page: [articulation](../../src/architecture/articulation.md), [bus script integration](../../src/architecture/bus-script-integration.md)) |
 | **Report** | [03 §4](../reports/03-terminology-audit.md) (term "Consist": 124 doc hits, 130 crate hits; counts are noisy) |
-| **Code home** | `crates/opts-sim/src/script/consist.rs`; `crates/opts-bevy/src/consist_scripts.rs:44` (`run_parts`); `crates/opts-consist-plan/src/lib.rs:68` (`plan`). Checked by `ls` and `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-sim-script/src/consist.rs`; `crates/opts-bevy/src/consist_scripts.rs:44` (`run_parts`); `crates/opts-consist-plan/src/lib.rs:68` (`plan`). Checked by `ls` and `grep`, 2026-11-27. |
 | **Evidence** | [K] ❓ Q-ART-13 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-ART-13 (what the second line of `[couple_back]` means and how OMSI handles a chain that refers back). Blocks the chain rules. |
@@ -162,7 +162,7 @@ Notes:
 | **Definition** | A text file of tuning values for a vehicle's scripts: named scalar constants and named one-dimensional curves that scripts read and never write. |
 | **Spec** | [Constant files](../../src/formats/text/vehicles/const.md) |
 | **Report** | - |
-| **Code home** | `crates/opts-omsi-text/src/formats/constfile.rs:19` (`ConstFile`), `:37` (`parse`); loaded by `crates/opts-sim/src/script/load.rs:51` (`load_script_files`). Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-omsi-text/src/formats/constfile.rs:19` (`ConstFile`), `:37` (`parse`); loaded by `crates/opts-sim-script/src/load.rs:51` (`load_script_files`). Checked by `grep`, 2026-11-27. |
 | **Evidence** | [K] [H] |
 | **Status** | 🟢 Specified |
 | **Open** | Q-CST-001 (are curve ends held or extrapolated; the spec assumes held), Q-CST-002 (override order across files). Neither blocks the definition. |
@@ -242,7 +242,7 @@ Notes:
 | **Definition** | A name that a vehicle script raises with an accessor such as `(T.L.name)`; sound configs and announcements consume it. |
 | **Spec** | [OMSI events and triggers](../../src/formats/text/vehicles/events.md); [`.osc` language](../../src/formats/text/vehicles/osc.md) (Calls, triggers, events) |
 | **Report** | [03 §5](../reports/03-terminology-audit.md) (conflict 5: OMSI event against Bevy `Event`) |
-| **Code home** | `crates/opts-sim/src/script/compiler/token.rs:47-49` (accessor kinds local, front, sound); `crates/opts-sim/src/script/compiler/bytecode.rs:118` (`EventKind`); `crates/opts-sim/src/script/vm/step.rs:130` (raise); `crates/opts-sim/src/script/vm/external.rs:67-69` (queues the event); `crates/opts-sim/src/script/mod.rs:61` (`ScriptEvent`). Checked by `grep`, 2026-12-31. |
+| **Code home** | `crates/opts-sim-script/src/compiler/token.rs:47-49` (accessor kinds local, front, sound); `crates/opts-sim-script/src/compiler/bytecode.rs:118` (`EventKind`); `crates/opts-sim-script/src/vm/step.rs:130` (raise); `crates/opts-sim-script/src/vm/external.rs:67-69` (queues the event); `crates/opts-sim-script/src/lib.rs:61` (`ScriptEvent`). Checked by `grep`, 2026-12-31. |
 | **Evidence** | [K] [C] (census) ❓ Q-OSC-007 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-OSC-007 (does `(T.L.name)` run a `{trigger:name}` of the same name). Blocks the event-to-trigger link. Q-EV-1 (which engine-raised names exist), Q-EV-3 (order of raisers in one frame). |
@@ -348,7 +348,7 @@ Notes:
 | **Definition** | The bus information and destination display system, driven by its own script files and fed with line, course and stop data. |
 | **Spec** | [`.osc` language](../../src/formats/text/vehicles/osc.md) (sample files `IBIS.osc`, `IBIS-2.osc`); [Engine callbacks](../../src/formats/text/vehicles/callbacks.md) |
 | **Report** | [03 §3](../reports/03-terminology-audit.md) (the expansion "Integrated Board Information System" has no source in the repository); strategy section 8.2 row "IBIS" |
-| **Code home** | - (the display logic is in the `.osc` scripts of each vehicle; the callbacks are in `crates/opts-sim/src/script/callbacks/table.rs`) |
+| **Code home** | - (the display logic is in the `.osc` scripts of each vehicle; the callbacks are in `crates/opts-sim-script/src/callbacks/table.rs`) |
 | **Evidence** | [H] (file names); ❓ IBIS (expansion) |
 | **Status** | 🟡 Draft |
 | **Open** | IBIS (strategy section 8.2): the expansion is not established. Needs a public source under ADR-0002 section 1. |
@@ -374,7 +374,7 @@ Notes:
 | **Definition** | The `.osc` file of a script set that owns `{init}` and `{frame}` and calls the other files' macros in a fixed order. |
 | **Spec** | [`.osc` language](../../src/formats/text/vehicles/osc.md) (Standard skeleton); [Script sets](../../src/formats/text/vehicles/script-sets.md); [Scripting guide](../../src/formats/text/vehicles/osc-guide.md) |
 | **Report** | - |
-| **Code home** | `crates/opts-sim/src/script/run.rs:16` (`run_frame`), which runs `{frame}` in script-list order. Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-sim-script/src/run.rs:16` (`run_frame`), which runs `{frame}` in script-list order. Checked by `grep`, 2026-11-27. |
 | **Evidence** | [K] [H] (file names such as `MAN_GN92_main.osc`) |
 | **Status** | 🟡 Draft |
 | **Open** | Q-SS01 (does the order of the `[script]` list matter). 🔴 High in the spec. |
@@ -505,7 +505,7 @@ Notes:
 | **Definition** | A variable the engine provides to scripts for each object class (vehicle, system, scenery object, human, vehicle string), available without a declaration. |
 | **Spec** | [Predefined variables, callbacks and accessor syntax](../../src/formats/text/vehicles/predefined-variables.md) |
 | **Report** | [03 §4](../reports/03-terminology-audit.md) (term "Predefined variable"; term counts are noisy) |
-| **Code home** | `crates/opts-sim/src/script/inputs/table.rs:41` (`INPUT_TABLE`, the host inputs with their units and producers); `crates/opts-sim/src/script/inputs/plan/output.rs:46` (`OUTPUT_TABLE`, the outputs and consumers). Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-sim-script/src/inputs/table.rs:41` (`INPUT_TABLE`, the host inputs with their units and producers); `crates/opts-sim-script/src/inputs/plan/output.rs:46` (`OUTPUT_TABLE`, the outputs and consumers). Checked by `grep`, 2026-11-27. |
 | **Evidence** | [K] [H] (program lists) ❓ Q-PV02 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-PV02 (exact meaning and units beyond the examples; not blocking the name). Q-PV01 (callbacks). Q-PV05 (division by zero). |
@@ -533,7 +533,7 @@ Notes:
 | **Definition** | A float scratch slot that carries a value between parts of an expression: `s0` to `s7` store, `l0` to `l7` load. |
 | **Spec** | [`.osc` language](../../src/formats/text/vehicles/osc.md) (Registers); [Scripting guide](../../src/formats/text/vehicles/osc-guide.md) (Execution model) |
 | **Report** | - |
-| **Code home** | `crates/opts-sim/src/script/compiler.rs:98` (`REGISTERS = 32`); `crates/opts-sim/src/script/strings.rs:17` (`regs`, held per run); `crates/opts-sim/src/script/run.rs:104` (`run_top` starts an empty `Stacks` per top-level run). Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-sim-script/src/compiler.rs:98` (`REGISTERS = 32`); `crates/opts-sim-script/src/strings.rs:17` (`regs`, held per run); `crates/opts-sim-script/src/run.rs:104` (`run_top` starts an empty `Stacks` per top-level run). Checked by `grep`, 2026-11-27. |
 | **Evidence** | [K] ❓ Q-OSC-002 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-OSC-002 (OMSI side: are registers block-local or per run in OMSI). The OPTS side is settled by the corpus in `osc-guide.md` (per run) and by the code (`run.rs:104`). See the notes. |
@@ -638,7 +638,7 @@ Notes:
 | **Definition** | A text file of blocks, written in a postfix stack language, that a vehicle runs: `init`, `frame`, `frame_ai`, macros and triggers. |
 | **Spec** | [`.osc` language](../../src/formats/text/vehicles/osc.md); [Scripting guide](../../src/formats/text/vehicles/osc-guide.md) (companion, Draft) |
 | **Report** | [03 §2](../reports/03-terminology-audit.md) (the old glossary said parsing was a future goal; that is wrong); [01](../reports/01-installation-inventory.md) (6,200 `.osc` files, scan 2026-11-27) |
-| **Code home** | `crates/opts-sim/src/script/lexer.rs:17` (`tokenize`); `crates/opts-sim/src/script/compiler.rs` (`Compiler::add_source` at :51, `finish` at :74); `crates/opts-sim/src/script/vm.rs:10` (`MAX_STACK = 256`); `crates/opts-sim/src/script/run.rs` (`trigger` at :39, `run_frame` at :16); `crates/opts-sim/src/script/load.rs:51` (`load_script_files`); `crates/opts-sim/src/script/ai_response.rs:68-70` (`{frame_ai}`). Checked by `grep` and `ls`, 2026-11-27. |
+| **Code home** | `crates/opts-sim-script/src/lexer.rs:17` (`tokenize`); `crates/opts-sim-script/src/compiler.rs` (`Compiler::add_source` at :51, `finish` at :74); `crates/opts-sim-script/src/vm.rs:10` (`MAX_STACK = 256`); `crates/opts-sim-script/src/run.rs` (`trigger` at :39, `run_frame` at :16); `crates/opts-sim-script/src/load.rs:51` (`load_script_files`); `crates/opts-sim-script/src/ai_response.rs:68-70` (`{frame_ai}`). Checked by `grep` and `ls`, 2026-11-27. |
 | **Evidence** | [K] [H] [C] ❓ Q-OSC-003 |
 | **Status** | 🟢 Specified |
 | **Open** | Q-OSC-003 (exact stack effects of the `$` string operators). Not blocking the file; blocking the string operator entries. Q-OSC-006 (`$msg`), Q-OSC-007 (see [Event](#event)), Q-OSC-009 (values left by a trigger). |
@@ -653,7 +653,7 @@ Notes:
 - The VM keeps up to 256 values on the float stack and trims to that size when it passes 512 [K] (`vm.rs:10`; `vm/exec.rs:35-41`). The spec says the community wiki gives an eight-slot stack [H]. Whether OMSI drops or wraps beyond eight is ❓.
 - Blocks are `{init}`, `{frame}`, `{frame_ai}`, `{macro:name}` and `{trigger:name}` [H] (`osc.md`, Document structure). The header rule is in [K] (`compiler/header.rs:6`, `header`; the `init` and `frame` words are matched from line 39).
 - Surplus `{endif}` and unclosed `{if}` are accepted with a warning [H] (`osc.md`, Error handling; M-0026 compile run recorded as "6,062 files compile", no command recorded: ❓).
-- The `$msg` operator writes the top string to the debug console [K] (`crates/opts-sim/src/script/strings.rs:146`, `StrOp::Msg`).
+- The `$msg` operator writes the top string to the debug console [K] (`crates/opts-sim-script/src/strings.rs:146`, `StrOp::Msg`).
 - Counts of `.osc` files differ by scope: 6,200 install-wide (01, 2026-11-27), 4,918 under `Vehicles/` and `Addons/` (`scripts/omsi_event_census.py`, run 2026-11-24), 5,821 (the spec's 2026-10-04 count), and 4,783 vehicle files (script-sets, 2026-10-04). The scopes differ; no figure here is a replacement for another.
 - The VM is in `opts-sim`, not in an `opts-omsi` format crate. The spec's `opts_core::formats::osc` path does not exist (02, mismatch 5).
 
@@ -668,7 +668,7 @@ Notes:
 | **Definition** | The `.osc` files, variable lists and constant files that a vehicle lists in its `.bus` or `.ovh`, compiled into one program with one main script. |
 | **Spec** | [Vehicle script sets](../../src/formats/text/vehicles/script-sets.md) |
 | **Report** | [03 §4](../reports/03-terminology-audit.md) (term "Script set": 44 doc hits, 9 crate hits) |
-| **Code home** | `crates/opts-sim/src/script/load.rs:51` (`load_script_files`, which reads the `[script]`, `[varnamelist]`, `[stringvarnamelist]` and `[constfile]` lists); `crates/opts-sim/src/script/compiler.rs` (all blocks of all files compile into one program, [K] per `osc-guide.md`, `Compiler::add_source`). Checked by `grep`, 2026-11-27. |
+| **Code home** | `crates/opts-sim-script/src/load.rs:51` (`load_script_files`, which reads the `[script]`, `[varnamelist]`, `[stringvarnamelist]` and `[constfile]` lists); `crates/opts-sim-script/src/compiler.rs` (all blocks of all files compile into one program, [K] per `osc-guide.md`, `Compiler::add_source`). Checked by `grep`, 2026-11-27. |
 | **Evidence** | [K] [H] ❓ Q-SS01 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-SS01 (does the order of `[script]` matter; 🔴 High). Q-SS02 (are macros global across one vehicle's files; 99.9 % of calls resolve to some macro in the corpus). Q-SS05 (per-script variable ownership). |
@@ -801,7 +801,7 @@ Notes:
 | **Definition** | A named input that runs a `{trigger:name}` block in a vehicle's script, raised by a key, a mouse hot-spot or the engine. |
 | **Spec** | [`.osc` language](../../src/formats/text/vehicles/osc.md) (Calls, triggers, events); [OMSI events and triggers](../../src/formats/text/vehicles/events.md) (section 3.1) |
 | **Report** | [03 §4](../reports/03-terminology-audit.md) (term "Trigger") |
-| **Code home** | `crates/opts-sim/src/script/run.rs:39` (`trigger`, which runs each block of the name as its own top-level run); `crates/opts-bevy/src/vehicle_triggers.rs:57` (`raise`); `crates/opts-bevy/src/vehicle_triggers/keys.rs` (key bindings). Checked by `grep` and `ls`, 2026-11-27. |
+| **Code home** | `crates/opts-sim-script/src/run.rs:39` (`trigger`, which runs each block of the name as its own top-level run); `crates/opts-bevy/src/vehicle_triggers.rs:57` (`raise`); `crates/opts-bevy/src/vehicle_triggers/keys.rs` (key bindings). Checked by `grep` and `ls`, 2026-11-27. |
 | **Evidence** | [K] [C] ❓ Q-OSC-007 |
 | **Status** | 🟡 Draft |
 | **Open** | Q-OSC-007 (whether a script's `(T.L.name)` runs the trigger of the same name). Blocks the event-to-trigger rule. Q-EV-2 (whether engine triggers carry parameters). |

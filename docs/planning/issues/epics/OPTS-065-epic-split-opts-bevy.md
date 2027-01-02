@@ -2,7 +2,7 @@
 id: OPTS-065
 type: epic
 title: "Epic: split opts-bevy into smaller crates"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-065 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic. Supersedes [OPTS-061](../tasks/OPTS-061-split-opts-bevy.md) |
-| **Status** | in progress: stages 1 and 2 on master, stage 3 open ([research note](../../../dev/research/iss065-2026-12-24.md)). |
+| **Status** | blocked: `opts-bevy/src` is about 40,900 code lines; stages 3 and 4 (about 5,900 lines to move) need one sub-issue per area. |
 
 ## Problem
 
@@ -126,3 +126,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Types and pure helpers only; systems stay in `opts-bevy`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: Answered by the Bevy routing decision of 2026-11-26: import through the facade; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: 35,000 lines stays the target, re-measured after each stage; it is not a gate; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: blocked, the 35,000 target needs the large splits of stages 3 and 4, which have no sub-issues and do not fit one change. Measured on `b05bc714` with `scripts/structure_audit.py json`: `crates/opts-bevy/src` has 40,874 code lines. The large modules depend on each other (`capture` on `control`, `control` on `capture`, `mirrors`, `weather` and more), so the shared types come first (decision 0098, Q1). A possible first step is `texture` with `texture_filter`, which has no other `crate::` reference.
