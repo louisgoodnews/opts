@@ -2,9 +2,9 @@
 
 # Issues
 
-336 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+337 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (100)
+## Backlog (101)
 
 - [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [OPTS-177](issues/tasks/OPTS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -35,6 +35,7 @@
 - [OPTS-322](issues/epics/OPTS-322-anima-cost-measurement.md) Epic: Anima budget and cost measurement · epic · high · docs · research
 - [OPTS-326](issues/epics/OPTS-326-epic-benchmark-provenance-and-replay-measurement.md) Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) · epic · high · research · performance
 - [OPTS-338](issues/tasks/OPTS-338-opts-book-out-of-docs-src.md) Take the template's book in docs/src; move the OPTS book to its own folder · task · high · structure · template · docs
+- [OPTS-363](issues/epics/OPTS-363-epic-electric-drive-of-the-first-hybrid-bus.md) Epic: electric drive of the first hybrid bus · epic · high
 - [OPTS-143](issues/tasks/OPTS-143-glass-visual-scenery.md) Visual check: scenery facade with glass windows at street level, with and without AO · task · medium · M-0176
 - [OPTS-145](issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md) Epic: editor builder tool for procedural generation, and an asset library · epic · medium · M-0181
 - [OPTS-163](issues/tasks/OPTS-163-perf-zero-copy-omsi-read.md) OMSI tiles and meshes are read whole and bone payloads are copied · task · medium · M-0192
