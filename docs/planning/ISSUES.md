@@ -4,14 +4,13 @@
 
 343 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (104)
+## Backlog (103)
 
 - [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [OPTS-177](issues/tasks/OPTS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
 - [OPTS-181](issues/tasks/OPTS-181-perf-q2-frame-ledger-delay.md) Owner decision Q2: generalise the streaming budget into a frame ledger, and accept a visible spawn delay? · task · critical · M-0186
 - [OPTS-185](issues/tasks/OPTS-185-perf-q6-frame-target.md) Owner decision Q6: frame target for 60 fps versus 30 fps on the lower settings · task · critical · M-0183
 - [OPTS-186](issues/tasks/OPTS-186-perf-q7-cold-maps.md) Owner decision Q7: measure the two other reference maps cold before any load-time decision? · task · critical · M-0188
-- [OPTS-365](issues/tasks/OPTS-365-platform-architecture-reconciliation.md) Reconcile platform architecture contracts with existing decisions · task · critical · M-0211
 - [OPTS-159](issues/tasks/OPTS-159-perf-static-merging.md) Static merging (instancing layer c) is researched but not productised · task · high · M-0189
 - [OPTS-161](issues/tasks/OPTS-161-perf-ground-compose-frame-thread.md) Ground composition allocates and runs per pixel on the frame path · task · high · M-0190
 - [OPTS-168](issues/tasks/OPTS-168-perf-n4-derived-store.md) N4: content-addressed store for every derived product · task · high · M-0193
@@ -115,18 +114,19 @@
 
 _None._
 
-## In Progress (8)
+## In Progress (9)
 
 - [OPTS-290](issues/tasks/OPTS-290-water-per-map-water-textures-and-the-water-marker-rule.md) Water: per-map water textures and the [water] marker rule · task · critical · M-0067
 - [OPTS-291](issues/epics/OPTS-291-content-fidelity-pass-pedestrians-parked-and-driving-cars-hamburg-wupp.md) Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings · epic · critical · M-0090
 - [OPTS-293](issues/tasks/OPTS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) Coverage-preserving alpha mips and alpha-to-coverage · task · high · M-0059
 - [OPTS-299](issues/bugs/OPTS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · high · M-0054
+- [OPTS-366](issues/tasks/OPTS-366-canonical-traffic-event-slice.md) Validate canonical traffic event vertical slice · task · high · M-0211
 - [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) Audio spec: [volcurve] script variables and OMSI's [3d] fall-off · task · medium · M-0027
 - [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) Local CI: green run of the local-ci job on Windows and macOS · task · medium
 - [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) Settings registry: controls.rebind and gameplay.time_scale rows · task · medium · M-0063
 - [OPTS-298](issues/tasks/OPTS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) Script-effect checks S0 to S5; audio recorded only · task · medium · M-0054
 
-## Blocked (99)
+## Blocked (98)
 
 - [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -154,7 +154,6 @@ _None._
 - [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? · task · high · M-0187
 - [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · high · blocked by OPTS-318
 - [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · high · process · tooling · decision
-- [OPTS-366](issues/tasks/OPTS-366-canonical-traffic-event-slice.md) Validate canonical traffic event vertical slice · task · high · M-0211 · blocked by OPTS-365
 - [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story · medium
 - [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · medium · M-0176
 - [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug · medium
@@ -189,7 +188,7 @@ _None._
 - [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · medium · research · build · tests
 - [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · medium · research · performance · streaming · blocked by OPTS-326
 - [OPTS-367](issues/tasks/OPTS-367-anima-event-await.md) Integrate typed event discovery and nonblocking Anima waits · task · medium · M-0211 · blocked by OPTS-366, OPTS-255, OPTS-258
-- [OPTS-368](issues/tasks/OPTS-368-hybrid-replay-contract.md) Reconcile hybrid event sourcing with traffic replay · task · medium · M-0211 · blocked by OPTS-365, OPTS-366
+- [OPTS-368](issues/tasks/OPTS-368-hybrid-replay-contract.md) Reconcile hybrid event sourcing with traffic replay · task · medium · M-0211 · blocked by OPTS-366
 - [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) Key chips of different width push the Help table's descriptions out of line · bug · low · M-0174
 - [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) MAN EN92 bus roof is partially transparent · bug · low
 - [OPTS-070](issues/tasks/OPTS-070-tile-streaming-async-jobs.md) Tile streaming has no async chunk jobs and no opts-bevy module · task · low · M-0024
@@ -228,7 +227,7 @@ _None._
 - [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by OPTS-270, OPTS-271
 - [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326
 
-## Closed (132)
+## Closed (133)
 
 - [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -238,6 +237,7 @@ _None._
 - [OPTS-182](issues/tasks/OPTS-182-perf-q3-unsafe-policy.md) Owner decision Q3: is `unsafe` allowed in one reviewed crate for memory mapping and SIMD? · task · critical · M-0200 · completed
 - [OPTS-188](issues/tasks/OPTS-188-perf-q9-determinism-page.md) Owner decision Q9: write `determinism-replays.md` before N2 and C5? · task · critical · M-0184 · completed
 - [OPTS-190](issues/tasks/OPTS-190-perf-n2-snapshot-commit-spike.md) N2 research spike: snapshot-then-commit traffic phases · task · critical · completed
+- [OPTS-365](issues/tasks/OPTS-365-platform-architecture-reconciliation.md) Reconcile platform architecture contracts with existing decisions · task · critical · M-0211 · completed
 - [OPTS-002](issues/bugs/OPTS-002-control-loopback-token.md) Control server on loopback needs no token · bug · high · M-0043 · completed
 - [OPTS-003](issues/bugs/OPTS-003-control-read-timeout-cap.md) No read timeout or connection cap on the control server · bug · high · M-0043 · completed
 - [OPTS-005](issues/bugs/OPTS-005-text-x-counts.md) Text X parser allocates from file-supplied counts · bug · high · M-0018 · completed

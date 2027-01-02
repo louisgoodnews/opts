@@ -2,13 +2,13 @@
 id: OPTS-366
 type: task
 title: "Validate canonical traffic event vertical slice"
-status: blocked
+status: in-progress
 resolution: null
 priority: high
 severity: null
 milestone: M-0211
 epic: null
-blocked_by: [OPTS-365]
+blocked_by: []
 relates_to: []
 commits: []
 labels: []

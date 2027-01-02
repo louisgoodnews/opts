@@ -2,15 +2,15 @@
 id: OPTS-365
 type: task
 title: "Reconcile platform architecture contracts with existing decisions"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: critical
 severity: null
 milestone: M-0211
 epic: null
 blocked_by: []
 relates_to: [OPTS-191]
-commits: []
+commits: [62818b04, f53909e2, 236776eb]
 labels: []
 created: 2027-01-02
 updated: 2027-01-02
@@ -31,7 +31,7 @@ Coordination: [GitHub #61](https://github.com/louisgoodnews/opts/issues/61), [pl
 
 ## Resolution
 
-Pending.
+Completed 2027-01-02. Evidence for the Events, Types, Scheduler, Entities, Spatial, Networks, Resources and Rules rows was checked against master. The Services and Modules rows moved to [OPTS-369](OPTS-369-platform-services-and-modules-inventory.md), as agreed in the P-003 review. ID and milestone checks passed; ADR-0062 was accepted by the owner with conditions.
 
 ## Evidence pass 2027-01-02
 
