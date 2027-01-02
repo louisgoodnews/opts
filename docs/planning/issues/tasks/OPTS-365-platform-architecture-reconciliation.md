@@ -68,3 +68,15 @@ Pinned master ref `badde6d11a747cca9d47f901e21775a40adca080`. Read `crates/opts-
 - Proposed OPTS-366 tests: arrival exactly once per stop occurrence; arrival before departure even in same update; two agents deterministic order; incident sentinel compatibility; foreign agents do not emit this arrival; early-return event preservation; headless producer and host adapter see the same fact. Reuse existing TrafficEvent, do not introduce a second arrival detector. Add tick/sequence metadata at verified authoritative boundary, not from wall time.
 
 No source changes or tests run. Targeted review only; scheduler and drain call sites still need inspection. Status and generated planning views unchanged.
+
+## Scheduler and drain evidence (2027-01-02)
+
+Same pinned master `badde6d11a747cca9d47f901e21775a40adca080`. Read `crates/opts-world-load/src/traffic/{motion,state}.rs`, `crates/opts-traffic/src/agent/world/access.rs`, `agent/step/{accel,lanes}.rs` and `opts-world-load/src/traffic_chain.rs`.
+
+- move_traffic reads Bevy Res<Time>, caps delta at 0.2 s, synchronizes environment clock/weather, subdivides into equal steps <=0.1 s, calls TrafficWorld::step, then handle_events once for the entire batch. Exact Bevy schedule registration remains unverified. Variable substeps are not a fixed-tick guarantee.
+- integrate_agents advances time and calls update_stops before strategic timeouts, stuck handling and lane transitions. drain_events uses mem::take; handle_events is a concrete single-drain fan-out to ScheduledTraffic and IncidentQueue plus logging/retirement. Preserve it as the initial adapter; do not add another destructive consumer. Per-substep provenance must be captured at the producer or each completed substep, not inferred at batch drain. Preserve existing consumer timing initially; changes require regression evidence.
+- handle_events checks current agent stops.len()==1 for arrival retirement after the entire batch, not the state at emission. This is a potential temporal coupling, not a confirmed bug. Test zero dwell and multi-substep arrivals before changing it.
+- move_traffic and retire_scheduled remove authoritative agents based on camera distance; TrafficState uses resident tile graph and camera-relative parked obstacles. Persistent world simulation needs explicit residency/fidelity policy distinct from visual presence. Do not remove current culling in OPTS-366; preserve current behavior and plan a separate migration.
+- Candidate boundary: completed traffic substep with stable local sequence, one drain owner, immutable fan-out; retain current host batch consumers and separately specify canonical world tick mapping. No global deterministic ordering claim until scheduler registration and other domains are inspected. No new crate required by this evidence.
+
+No tests run or Rust changes. PR #67 remains the review vehicle; status unchanged.
