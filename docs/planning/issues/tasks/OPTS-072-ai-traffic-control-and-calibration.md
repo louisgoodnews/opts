@@ -2,7 +2,7 @@
 id: OPTS-072
 type: task
 title: "AI traffic control methods, splines, legacy AI lists and calibration"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-072 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0049](../../../src/roadmap/phase-4/M-0049.md) AI Road Traffic (depth in [M-0111](../../../src/roadmap/phase-11/M-0111.md)) |
-| **Status** | in progress: legacy AI list reader in `be8ece11`; control methods, `[splinehelper]` arms and calibration are open; desk research 2026-12-23, see Research below. |
+| **Status** | blocked: the `[splinehelper]` arm count needs a scan of an OMSI installation, and the road item has no milestone yet. |
 
 ## Problem
 
@@ -116,3 +116,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: `[splinehelper]` arms are a road item; the milestone stays to be assigned; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: Close the `[ailist]` point as read and fix the M-0049 line; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q4.** Decision 2027-01-02: Q-AI04 is answered by the code's baseline; OMSI calibration is not planned; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: blocked, no OMSI installation here for the `[splinehelper]` count, and the owner assigns the milestone of the road item (decision 0099, Q2). Recorded in M-0049: the legacy `[ailist]` point as read (Q3) and the answer to Q-AI04 (Q4). Still open in code: the read-only method `traffic.density` with its test and docs line (Q1).

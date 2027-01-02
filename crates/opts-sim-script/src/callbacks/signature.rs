@@ -1,7 +1,7 @@
 //! The stack effect of a callback and the neutral answer a stub gives for it.
 
 use super::args::CallbackResult;
-use crate::script::strings::Stacks;
+use crate::strings::Stacks;
 
 /// The float value a stub pushes for a result.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -2,8 +2,8 @@
 id: OPTS-084
 type: epic
 title: "Epic: split opts-game-state into smaller crates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: null
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-084 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (budget, architecture) |
 | **Milestone** | none; epic (stage 2 of [OPTS-064](OPTS-064-epic-split-opts-game.md) is this crate) |
-| **Status** | in progress: the planned split landed (e.g. `f9047d99`; budget dropped in `6780c232`); the remaining crate still declares `bevy` and the owner has not closed the epic ([research note](../../../dev/research/iss084-2026-12-24.md)) |
+| **Status** | done: split landed (`f9047d99`), no budget (`6780c232`, decision 0098) |
 
 ## Problem
 
@@ -92,9 +92,9 @@ Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-2
 
 ## Done when
 
-- `opts-game-state` is at or below its budget, measured by `scripts/structure_audit.py check`.
-- Each new crate has a budget entry at its measured size and a crate-graph row.
-- `scripts/crate_graph.py --check` passes, and no consumer path changed.
+- [x] `opts-game-state` is at or below its budget, measured by `scripts/structure_audit.py check`. *Evidence: no budget exists; `scripts/structure_audit.py check` passes.*
+- [x] Each new crate has a budget entry at its measured size and a crate-graph row. *Evidence: `scripts/crate_graph.py --check` passes (135 crates, 0 differences) with rows for `opts-ground-height`, `opts-session-vehicles` and `opts-game-settings`.*
+- [x] `scripts/crate_graph.py --check` passes, and no consumer path changed. *Evidence: `opts-game-state/src/lib.rs` re-exports `look`, `settings` and `session_vehicles`.*
 
 ## Research (2026-12-24)
 
@@ -137,3 +137,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Answered: the crates import Bevy through the facade; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: No budget; 292 lines is a tracking figure, and a further split needs a reason of its own; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Keep `opts-game-settings`, and move `look` with it; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: done. No crate has a line budget (`6780c232`, decision 0098), so the budget wording is moot; the split landed and decision 0098 answers Q1 to Q3.

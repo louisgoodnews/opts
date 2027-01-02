@@ -1,4 +1,4 @@
-//! Unit tests of `opts-sim/src/script/lexer.rs`.
+//! Unit tests of `opts-sim-script/src/lexer.rs`.
 
 use super::*;
 

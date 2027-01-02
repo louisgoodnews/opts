@@ -1,0 +1,17 @@
+[package]
+name = "opts-sim-script"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "OMSI script engine of OPTS: compiler and stack machine of the `.osc` scripts (split out of opts-sim, OPTS-066)."
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Internal
+opts-importer = { workspace = true }
+opts-model = { workspace = true }

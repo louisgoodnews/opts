@@ -13,11 +13,11 @@ workspace = true
 
 [dependencies]
 # Internal
-opts-importer = { workspace = true }
 opts-model = { workspace = true }
 opts-sim-passengers = { workspace = true }
 opts-sim-pedestrian = { workspace = true }
 opts-sim-rail = { workspace = true }
+opts-sim-script = { workspace = true }
 
 # Math & Data
 glam = { workspace = true, features = ["serde"] }
@@ -32,5 +32,6 @@ bincode = { workspace = true }
 tracing = { workspace = true }
 
 [dev-dependencies]
+opts-importer = { workspace = true }
 opts-kinematic = { workspace = true }
 serde_json = { workspace = true }

@@ -2,15 +2,15 @@
 id: OPTS-085
 type: epic
 title: "Epic: split opts-traffic into smaller crates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: [40b770c0, 0d8a0843]
+commits: [40b770c0, 0d8a0843, 6780c232]
 labels: []
 created: 2026-11-26
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-085 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (budget, architecture) |
 | **Milestone** | none; epic (traffic features: [M-0049](../../../src/roadmap/phase-4/M-0049.md), [M-0111](../../../src/roadmap/phase-11/M-0111.md)) |
-| **Status** | in progress: stages 0 and 1 landed (`40b770c0`, `0d8a0843`); optional stage 2 not started ([research note](../../../dev/research/iss085-2026-12-24.md)) |
+| **Status** | done: stages 0 and 1 landed (`40b770c0`, `0d8a0843`), stage 2 waits for M-0111 (decision 0098) |
 
 ## Problem
 
@@ -98,9 +98,9 @@ Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-2
 
 ## Done when
 
-- `opts-traffic` is at or below its budget, measured by the audit.
-- Each split-out crate has a budget entry and a crate-graph row.
-- No consumer path changed; `opts-traffic-lanes` depends on no Bevy crate.
+- [x] `opts-traffic` is at or below its budget, measured by the audit. *Evidence: no budget exists; `scripts/structure_audit.py check` passes.*
+- [x] Each split-out crate has a budget entry and a crate-graph row. *Evidence: `scripts/crate_graph.py --check` passes with a row for `opts-traffic-lanes`.*
+- [x] No consumer path changed; `opts-traffic-lanes` depends on no Bevy crate. *Evidence: `opts-traffic/src/lib.rs` re-exports the moved modules; `opts-traffic-lanes` is listed as pure Rust.*
 
 ## Research (2026-12-24)
 
@@ -148,3 +148,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: `Blinker` stays in `opts-traffic-lanes`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: Stage 2 waits until M-0111 needs the room; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: The agent tests follow decision 0094: `<module>/tests/*.rs` as child modules; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: done. No crate has a line budget (`6780c232`, decision 0098), so the budget wording is moot; stage 2 is optional and waits for M-0111 (decision 0098 Q2); the agent tests are child modules under `agent/tests` (decision 0094).

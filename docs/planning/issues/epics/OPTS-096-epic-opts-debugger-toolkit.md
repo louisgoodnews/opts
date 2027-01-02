@@ -6,7 +6,7 @@ status: blocked
 resolution: null
 priority: low
 severity: minor
-milestone: null
+milestone: M-0182
 epic: null
 blocked_by: []
 relates_to: []
@@ -22,8 +22,8 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Issue** | OPTS-096 (owner request, 2026-11-26) |
 | **Severity** | minor (development tooling; no player-visible change) |
-| **Milestone** | none yet; to be assigned by the owner |
-| **Status** | blocked: the server dump commands need a review before merge and no reviewer is named; the owner also has to assign the milestone (decision 0098, OPTS-096 Q1) |
+| **Milestone** | [M-0182](../../../src/roadmap/phase-19/M-0182.md) (decision 0100) |
+| **Status** | blocked: the server dump commands need a review before merge and no reviewer is named (owner decision 4 of 2026-11-26) |
 
 ## Problem
 
@@ -111,9 +111,17 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: An own client inside `opts-debugger`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Answered: the trace types come through `opts-bevy`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q1.** Decision 2027-01-02: M-0182. Its page gets one line for the remaining tools of the epic. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+
 ## Blocked (2027-01-02)
 
-2027-01-02 swarm b04: blocked, the server dump commands need a review before merge and no reviewer is named; the owner also has to assign the milestone (decision 0098, OPTS-096 Q1)
+2027-01-02 swarm b04: blocked, the server dump commands need a review before merge and no reviewer is named (owner decision 4 of 2026-11-26)
+
+The milestone is M-0182 (decision [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md), Q1); its page names the remaining tools.
 
 - Done-when 1 and 3 are met: the research document and the 2026-11-26 decisions exist, and no other `crates/*/Cargo.toml` depends on `opts-debugger`.
 - Done-when 2: the crate and its graph row exist; `docs/dev/crate-budget.txt` no longer exists, so there is no budget entry.

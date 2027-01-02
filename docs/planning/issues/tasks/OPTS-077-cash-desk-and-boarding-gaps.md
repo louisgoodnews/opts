@@ -2,7 +2,7 @@
 id: OPTS-077
 type: task
 title: "Passengers: the cash desk and open boarding items"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-077 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0101](../../../src/roadmap/phase-4/M-0101.md) Doors, Passengers, Tickets and Cash |
-| **Status** | in progress: cash desk model on master (`8f548da4`); driver interaction and the game run are open; desk research 2026-12-24, see Research below. |
+| **Status** | blocked: the cash desk has to work in a recorded game run |
 
 ## Problem
 
@@ -83,3 +83,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: The interaction gets a spec first and is then built on the existing fare code, when M-0101 is the next active work; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Withdraw the E6 claim from the docs; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: OPTS-027 owns the `GivenTicket` test; OPTS-077 owns the interaction; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: blocked, the cash desk has to work in a recorded game run. Done-when 2 is met: the E6 claim is withdrawn in M-0101. The cash desk model and its paid and unpaid tests are on master (`8f548da4`); the interaction waits for a spec when M-0101 is the next active work (decision 0099), and Done-when 1 needs the installation and a game run.

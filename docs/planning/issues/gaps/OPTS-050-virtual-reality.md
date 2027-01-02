@@ -77,3 +77,10 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Add a parity row: "not planned; long-term vision item"; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: No VR frame target now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q1.** Decision 2027-01-02: Add one row after TrackIR: "Virtual reality: not planned; long-term vision item (owner, 2026-11-22)". The OMSI column says "not established", since the request comes from LOTUS, not from OMSI. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **Q2.** Decision 2027-01-02: None now. It is set when a VR milestone exists. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
