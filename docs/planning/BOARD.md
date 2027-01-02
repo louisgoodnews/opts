@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 77 | 0 | 97 | 48 | 111 |
+| 66 | 0 | 97 | 58 | 112 |
 
 ## ✅ Definitions
 
@@ -55,12 +55,8 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (77)
+## In Progress (66)
 
-- 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
-- 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
-- 🔴 [OPTS-160](issues/tasks/OPTS-160-perf-tile-coordinator-quadratic.md) Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2 · task · M-0188
-- 🔴 [OPTS-180](issues/tasks/OPTS-180-perf-q1-mirror-ladder.md) Owner decision Q1: approve a mirror-refresh change on the ladder? · task · M-0187
 - 🔴 [OPTS-290](issues/tasks/OPTS-290-water-per-map-water-textures-and-the-water-marker-rule.md) Water: per-map water textures and the [water] marker rule · task · M-0067
 - 🔴 [OPTS-291](issues/epics/OPTS-291-content-fidelity-pass-pedestrians-parked-and-driving-cars-hamburg-wupp.md) Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings · epic · M-0090
 - 🟠 [OPTS-012](issues/bugs/OPTS-012-tunnel-zones-empty-splines.md) Tunnel and spatial-zone detection never runs in play · bug · M-0115
@@ -68,9 +64,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [OPTS-060](issues/bugs/OPTS-060-falkensee-barriers-orientation.md) Barriers at Falkensee Bahnhof are turned wrongly · bug
 - 🟠 [OPTS-136](issues/bugs/OPTS-136-glass-brightens-with-ao.md) Window glass brightens and speckles with screen-space ambient occlusion on · bug · M-0175
 - 🟠 [OPTS-141](issues/tasks/OPTS-141-glass-visual-traffic.md) Visual check: AI traffic vehicles with and without AO · task · M-0176
-- 🟠 [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) Allocation per traffic step and per bake: measure before choosing an allocator · task · M-0191
-- 🟠 [OPTS-164](issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) Derived products are cached ad hoc; extend the DXT chain cache to all derived products · task · M-0193
-- 🟠 [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? · task · M-0187
 - 🟠 [OPTS-191](issues/tasks/OPTS-191-perf-replay-format.md) Replay format for saved sessions and traffic runs · task · M-0184
 - 🟠 [OPTS-232](issues/tasks/OPTS-232-gate-change-based-selection.md) Gate: run only what the change touches, with targeted tests · task
 - 🟠 [OPTS-235](issues/tasks/OPTS-235-gate-commit-tier.md) Gate: commit tier without tests, run before each commit · task
@@ -80,8 +73,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · M-0176
 - 🟡 [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug
 - 🟡 [OPTS-148](issues/bugs/OPTS-148-snow-cover-flickers-with-camera-distance.md) Snow on splines, roads and trees appears and disappears with the camera distance · bug
-- 🟡 [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) The MAN SD200 creeps from rest in neutral and in drive with the pedal released · bug
-- 🟡 [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) Rail vehicles drive on the normal railroads, not on their own track · bug
 - 🟡 [OPTS-197](issues/tasks/OPTS-197-m0066-lead-signoff-and-size-limit-test.md) Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066) · task
 - 🟡 [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · M-0201
 - 🟡 [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · M-0202
@@ -128,8 +119,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [OPTS-138](issues/tasks/OPTS-138-glass-coverage-traffic.md) Glass copies on traffic vehicles · task · M-0176
 - 🟢 [OPTS-140](issues/tasks/OPTS-140-glass-coverage-scenery.md) Glass copies on scenery and tile vehicle models, and the visual checks · task · M-0176
 - 🟢 [OPTS-144](issues/tasks/OPTS-144-scenery-light-map-glass.md) Scenery light maps on glass parts: check the exclusion · task · M-0176
-- 🟢 [OPTS-149](issues/bugs/OPTS-149-weather-rain-and-snow-flakes-in-the-cab.md) Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain · bug
-- 🟢 [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) Exhaust puffs are plain grey spheres, not smoke · bug · M-0117
 - 🟢 [OPTS-195](issues/tasks/OPTS-195-spurhalteassistent-lane-keeping.md) Spurhalteassistent (lane-keeping assist) · task
 - 🟢 [OPTS-196](issues/tasks/OPTS-196-m0159-greeting-game-run-and-spatial-playback.md) Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2) · task
 - 🟢 [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · M-0201
@@ -239,8 +228,11 @@ _None._
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
 
-## Blocked (48)
+## Blocked (58)
 
+- 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
+- 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
+- 🔴 [OPTS-160](issues/tasks/OPTS-160-perf-tile-coordinator-quadratic.md) Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2 · task · M-0188
 - 🟠 [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task
 - 🟠 [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic
 - 🟠 [OPTS-068](issues/epics/OPTS-068-epic-split-shell-and-pause.md) Epic: split opts-game's shell and pause functions into smaller crates · epic
@@ -253,10 +245,15 @@ _None._
 - 🟠 [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) Trace the readers of .prt, .hole, .dsc and .mp3 · task
 - 🟠 [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) Epic: decouple the five crates from Bevy through the opts-bevy facade · epic
 - 🟠 [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) Epic: direct Bevy dependencies outside the exempt crates (rule 4) · epic
+- 🟠 [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) Allocation per traffic step and per bake: measure before choosing an allocator · task · M-0191
+- 🟠 [OPTS-164](issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) Derived products are cached ad hoc; extend the DXT chain cache to all derived products · task · M-0193
 - 🟠 [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · M-0188
+- 🟠 [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? · task · M-0187
 - 🟠 [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · blocked by OPTS-318
 - 🟠 [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
 - 🟡 [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story
+- 🟡 [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) The MAN SD200 creeps from rest in neutral and in drive with the pedal released · bug
+- 🟡 [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) Rail vehicles drive on the normal railroads, not on their own track · bug
 - 🟡 [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · M-0202 · blocked by OPTS-223
 - 🟡 [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) Script determinism test and local CI modules 36, 38, 39 · task · M-0202 · blocked by OPTS-223, OPTS-226
 - 🟡 [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) allocation count and timing of the OMSI tile scanner · task
@@ -286,16 +283,19 @@ _None._
 - 🟢 [OPTS-123](issues/tasks/OPTS-123-reader-sichtbar.md) Reader for `.sichtbar` files · task
 - 🟢 [OPTS-124](issues/tasks/OPTS-124-reader-dat.md) Reader for `.dat` files · task
 - 🟢 [OPTS-130](issues/bugs/OPTS-130-texchange-masters-not-resolved.md) Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour · bug · M-0120
+- 🟢 [OPTS-149](issues/bugs/OPTS-149-weather-rain-and-snow-flakes-in-the-cab.md) Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain · bug
+- 🟢 [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) Exhaust puffs are plain grey spheres, not smoke · bug · M-0117
 - 🟢 [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · M-0201 · blocked by OPTS-208
 - 🟢 [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by OPTS-270, OPTS-271
 - 🟢 [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by OPTS-326
 
-## Closed (111)
+## Closed (112)
 
 - 🔴 [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
 - 🔴 [OPTS-156](issues/tasks/OPTS-156-perf-traffic-tick-scans.md) Traffic tick: linear leader lookup, double `agents_by_lane` rebuild and lane scans for obstacles · task · M-0185 · completed
 - 🔴 [OPTS-166](issues/tasks/OPTS-166-perf-n2-snapshot-commit-traffic.md) N2: snapshot-then-commit traffic phases, bit-identical across worker counts · task · obsolete
+- 🔴 [OPTS-180](issues/tasks/OPTS-180-perf-q1-mirror-ladder.md) Owner decision Q1: approve a mirror-refresh change on the ladder? · task · M-0187 · completed
 - 🔴 [OPTS-182](issues/tasks/OPTS-182-perf-q3-unsafe-policy.md) Owner decision Q3: is `unsafe` allowed in one reviewed crate for memory mapping and SIMD? · task · M-0200 · completed
 - 🔴 [OPTS-188](issues/tasks/OPTS-188-perf-q9-determinism-page.md) Owner decision Q9: write `determinism-replays.md` before N2 and C5? · task · M-0184 · completed
 - 🔴 [OPTS-190](issues/tasks/OPTS-190-perf-n2-snapshot-commit-spike.md) N2 research spike: snapshot-then-commit traffic phases · task · completed

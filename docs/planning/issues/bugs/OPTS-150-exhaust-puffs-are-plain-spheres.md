@@ -2,7 +2,7 @@
 id: OPTS-150
 type: bug
 title: "Exhaust puffs are plain grey spheres, not smoke"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | [M-0117](../../../src/roadmap/phase-11/M-0117.md) |
-| **Status** | in progress: decision 0064 (soft billboard, option A) accepted 2026-12-21 (proposal `dbd36807`); no code yet, game capture and frame-time check to do |
+| **Status** | blocked: the example capture, the frame time at the cap and the owner sign-off need a game run. |
 
 ## Problem
 
@@ -90,3 +90,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: 0.3 ms per frame at ten vehicles, and a texture generated in code; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: Start with `StandardMaterial`; a custom shader only if the captures need it. The owner signs the captures off; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q4.** Decision 2027-01-02: Not now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the example capture, the frame time at the cap and the owner sign-off need a game run. Checked on `origin/master`: `puff_assets` still builds `Sphere::new(0.5)` (`crates/opts-exhaust/src/emit.rs:107`). The look is decided (0064 and 0099: realistic soft billboard, generated texture, 0.3 ms at ten vehicles); the code is not written. All acceptance items end in captures, a frame-time figure and the owner sign-off.
