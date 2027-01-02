@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 86 | 0 | 97 | 39 | 111 |
+| 85 | 0 | 97 | 40 | 111 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (86)
+## In Progress (85)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -126,7 +126,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [OPTS-115](issues/tasks/OPTS-115-reader-olf.md) Reader for `.olf` files · task
 - 🟢 [OPTS-116](issues/tasks/OPTS-116-reader-html.md) Reader for `.html` files · task
 - 🟢 [OPTS-117](issues/tasks/OPTS-117-reader-kyb.md) Reader for `.kyb` files · task
-- 🟢 [OPTS-121](issues/tasks/OPTS-121-reader-ipr.md) Reader for `.ipr` files · task
 - 🟢 [OPTS-122](issues/tasks/OPTS-122-reader-kennz.md) Reader for `.kennz` files · task
 - 🟢 [OPTS-123](issues/tasks/OPTS-123-reader-sichtbar.md) Reader for `.sichtbar` files · task
 - 🟢 [OPTS-124](issues/tasks/OPTS-124-reader-dat.md) Reader for `.dat` files · task
@@ -248,7 +247,7 @@ _None._
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
 
-## Blocked (39)
+## Blocked (40)
 
 - 🟠 [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task
 - 🟠 [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic
@@ -286,6 +285,7 @@ _None._
 - 🟢 [OPTS-118](issues/tasks/OPTS-118-reader-off.md) Reader for `.off` files · task
 - 🟢 [OPTS-119](issues/tasks/OPTS-119-reader-xsli.md) Reader for `.xsli` files · task
 - 🟢 [OPTS-120](issues/tasks/OPTS-120-reader-itx.md) Reader for `.itx` files · task
+- 🟢 [OPTS-121](issues/tasks/OPTS-121-reader-ipr.md) Reader for `.ipr` files · task
 - 🟢 [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · M-0201 · blocked by OPTS-208
 - 🟢 [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by OPTS-270, OPTS-271
 - 🟢 [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by OPTS-326
