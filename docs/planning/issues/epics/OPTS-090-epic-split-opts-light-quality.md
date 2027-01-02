@@ -2,15 +2,15 @@
 id: OPTS-090
 type: epic
 title: "Epic: split opts-light-quality into smaller crates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [OPTS-061]
-commits: [3bb848bf]
+commits: [3bb848bf, 6780c232]
 labels: []
 created: 2026-11-26
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-090 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 2-line overrun) |
 | **Milestone** | none; epic (split of `opts-bevy`, [OPTS-061](../tasks/OPTS-061-split-opts-bevy.md)) |
-| **Status** | in progress: the Bevy-free core landed (`3bb848bf`); the planned `ladder` and `resolve` moves did not happen and the epic is not closed ([research note](../../../dev/research/iss090-2026-12-24.md)) |
+| **Status** | done: Bevy-free core landed (`3bb848bf`), no budget, no further split (decision 0098) |
 
 ## Problem
 
@@ -83,9 +83,9 @@ Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-2
 
 ## Done when
 
-- `opts-light-quality` is at or below its budget (measured).
-- `opts-light-quality-core` has a budget entry and a crate-graph row.
-- No consumer path changed (`opts-bevy` builds with the re-exports).
+- [x] `opts-light-quality` is at or below its budget (measured). *Evidence: no budget exists; `scripts/structure_audit.py check` passes.*
+- [x] `opts-light-quality-core` has a budget entry and a crate-graph row. *Evidence: `scripts/crate_graph.py --check` passes with a row for `opts-light-quality-core`.*
+- [x] No consumer path changed (`opts-bevy` builds with the re-exports). *Evidence: `opts-light-quality/src/lib.rs` re-exports `opts_light_quality_core::*`.*
 
 ## Research (2026-12-24)
 
@@ -124,3 +124,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: No exemption is needed; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: Move the tests by decision 0094 and measure again; split only if a reason remains; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Decision 0094 applies; no separate division; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: done. No crate has a line budget (`6780c232`, decision 0098), so the budget wording is moot; no test module is inline (`scripts/migration/move_inline_tests.py --check` passes), so the move of decision 0094 is done and no further split has a reason (decision 0098 Q2).
