@@ -34,19 +34,19 @@ class DetectTests(unittest.TestCase):
         return self.fake(f"[ \"$1\" = --version ] || exit 9\necho '{line}'\necho '\tbuild date: x'")
 
     def test_record_from_environment_variable_has_no_path(self):
-        path = self.printing("Blender 4.2.1 LTS")
+        path = self.printing("Blender 4.5.18 LTS")
         with mock.patch.dict(os.environ, {bd.ENV_VAR: path}):
             record = bd.detect()
         self.assertEqual(set(record), {"blender_version", "supported", "path_hash"})
-        self.assertEqual(record["blender_version"], "4.2.1")
+        self.assertEqual(record["blender_version"], "4.5.18")
         self.assertIs(record["supported"], True)
         self.assertRegex(record["path_hash"], r"^[0-9a-f]{64}$")
         self.assertNotIn(str(self.folder), json.dumps(record))
 
     def test_explicit_path_wins_over_environment(self):
-        path = self.printing("Blender 4.0")
+        path = self.printing("Blender 4.5")
         with mock.patch.dict(os.environ, {bd.ENV_VAR: str(self.folder / "absent")}):
-            self.assertEqual(bd.detect(path)["blender_version"], "4.0.0")
+            self.assertEqual(bd.detect(path)["blender_version"], "4.5.0")
 
     def test_missing_binary(self):
         with mock.patch.dict(os.environ, clear=True):
@@ -59,10 +59,10 @@ class DetectTests(unittest.TestCase):
                 self.assertRaises(bd.BlenderVersionUnparsableError, bd.detect, self.fake(body))
 
     def test_range_bounds(self):
-        for line in ("Blender 3.5.9", "Blender 6.0.0"):
+        for line in ("Blender 4.4.9", "Blender 4.6.0"):
             with self.subTest(line=line):
                 self.assertRaises(bd.BlenderUnsupportedVersionError, bd.detect, self.printing(line))
-        for line in ("Blender 3.6.0", "Blender 5.9.9"):
+        for line in ("Blender 4.5.0", "Blender 4.5.99"):
             with self.subTest(line=line):
                 self.assertTrue(bd.detect(self.printing(line))["supported"])
 
