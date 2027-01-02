@@ -2,15 +2,15 @@
 id: OPTS-366
 type: task
 title: "Validate canonical traffic event vertical slice"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: null
 milestone: M-0211
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [318f4a42, cf6b8ace]
 labels: []
 created: 2027-01-02
 updated: 2027-01-02
@@ -26,19 +26,34 @@ Coordination: [GitHub #62](https://github.com/louisgoodnews/opts/issues/62), [pl
 
 ## Done when
 
-- [ ] One `ArrivedAtStop` per stop occurrence; zero dwell keeps arrival before departure across substeps
-- [ ] Identical inputs produce identical ordered records; `dt <= 0` produces none
-- [ ] Two independent readers see the same records; a lagging reader gets `Gap`; late readers start at the tail
-- [ ] A reset or `replace_graph` starts a new epoch; identities never repeat
-- [ ] No reentrant publication; a no-op transition publishes nothing
-- [ ] Headless producer and Bevy adapter observe the same records
-- [ ] Scheduled, incident (sentinel), foreign-agent and early-return behaviour unchanged
-- [ ] Regression test fails on the parent commit; local CI and planning checks pass
-- [ ] Starts only after ADR-0062 is accepted by the owner and OPTS-365 is done (GO/NO-GO: NO-GO until then)
+- [x] One `ArrivedAtStop` per stop occurrence; zero dwell keeps arrival before departure across substeps
+- [x] Identical inputs produce identical ordered records; `dt <= 0` produces none
+- [x] Two independent readers see the same records; a lagging reader gets `Gap`; late readers start at the tail
+- [x] A reset or `replace_graph` starts a new epoch; identities never repeat
+- [x] No reentrant publication; a no-op transition publishes nothing
+- [x] Headless producer and Bevy adapter observe the same records
+- [x] Scheduled, incident (sentinel), foreign-agent and early-return behaviour unchanged
+- [x] Regression test fails on the parent commit; local CI and planning checks pass
+- [x] Starts only after ADR-0062 is accepted by the owner and OPTS-365 is done (GO/NO-GO: NO-GO until then)
 
 ## Resolution
 
-Pending.
+Completed 2027-01-02 in `cf6b8ace` (regression test first: `318f4a42`). `opts_traffic::event_log` holds the record, the ring and its readers; `TrafficState::event_log()` is the read-only host adapter.
+
+| Criterion | Test |
+| :--- | :--- |
+| One arrival per stop occurrence, zero dwell, several substeps | `records::facts::every_stop_of_the_running_order_gives_one_arrival_with_its_ordinal`, `a_zero_dwell_stop_arrives_before_it_departs` |
+| Identical records, `dt <= 0` | `records::identity::equal_inputs_give_equal_records_and_the_clock_is_not_the_simulation_time`, `a_call_without_time_is_no_substep` |
+| Independent readers, `Gap`, late readers, overflow | `records::a_second_reader_sees_the_same_arrival_as_the_first`, `a_reader_behind_the_ring_is_told_and_a_late_one_starts_at_the_tail`, `event_log::tests` |
+| Epochs, clones, identities never repeat | `records::identity::a_reset_or_a_new_graph_or_a_clone_never_repeats_an_identity`, `traffic::motion::tests::a_new_session_keeps_the_world_and_the_readers_place` |
+| No reentrant publication, no-op publishes nothing | `compile_fail` doc test of `event_log`, `records::facts::nothing_is_published_without_an_arrival` |
+| Headless producer and Bevy adapter | `traffic::motion::tests::a_bevy_system_reads_the_records_of_a_headless_run` |
+| Scheduled, incident, foreign agents, early return | `traffic::motion::tests::an_arrival_at_an_incident_is_published_with_its_sentinel_station`, `records::facts::a_stuck_vehicle_ends_its_substep_without_losing_the_arrival`, `a_vehicle_outside_the_traffic_publishes_nothing`; the existing tests of these consumers and the golden hash of `determinism_baseline.rs` pass unchanged |
+| Fails on the parent | On `5341561d`: `assertion left == right failed: the first reader took the arrival away, left: [], right: [7]`. The log's API does not exist there, so the test read through `drain_events`; `cf6b8ace` changed its readers, not its scenario or assertions |
+
+Checks on 2027-01-02: `cargo test -p opts-traffic` 128 passed; clippy with `-D warnings`, format and structure audit pass; `local_ci.py --fast --strict` and `--changed --strict` (on `d1e2d272`) passed with 0 failed and 0 skipped modules.
+
+Not covered: no game system reads the log yet; its first consumer comes with its own ticket. Commands are outside this slice, so a rejected command has no test (ADR-0062, point 7). The last-stop retirement keeps the known defect that ADR-0062 lists.
 
 ## Proposed implementation contract (2027-01-02)
 
@@ -50,12 +65,12 @@ Reuse TrafficWorld arrival detection and existing TrafficEvent. Introduce the sm
 
 ### Additional acceptance criteria (proposed)
 
-- [ ] Synthetic fixture proves one arrival per stop occurrence and arrival before departure at zero dwell, including multiple substeps.
-- [ ] Identical initial state and inputs/substep sequence produce identical ordered records; distinguish local substep order from future global tick.
-- [ ] Two independent readers receive the same immutable record; neither drains the other's view. Explicit bounded retention/overflow behavior; no silent loss.
-- [ ] Existing scheduled and incident consumers retain behavior, including sentinel destinations and foreign agents; early return preserves buffered events.
-- [ ] Headless test uses same producer/record contract as Bevy adapter; no graphics dependency in public contract.
-- [ ] Rejected or uncommitted changes do not publish success facts; if command handling is outside slice, test relevant arrival transition and document deferred command test rather than claim coverage.
-- [ ] Regression test fails on parent for newly introduced behavior, passes on implementation; local CI and planning checks pass.
+- [x] Synthetic fixture proves one arrival per stop occurrence and arrival before departure at zero dwell, including multiple substeps.
+- [x] Identical initial state and inputs/substep sequence produce identical ordered records; distinguish local substep order from future global tick.
+- [x] Two independent readers receive the same immutable record; neither drains the other's view. Explicit bounded retention/overflow behavior; no silent loss.
+- [x] Existing scheduled and incident consumers retain behavior, including sentinel destinations and foreign agents; early return preserves buffered events.
+- [x] Headless test uses same producer/record contract as Bevy adapter; no graphics dependency in public contract.
+- [x] Rejected or uncommitted changes do not publish success facts; if command handling is outside slice, test relevant arrival transition and document deferred command test rather than claim coverage.
+- [x] Regression test fails on parent for newly introduced behavior, passes on implementation; local CI and planning checks pass.
 
 Keep blocked until OPTS-365 review, milestone intake and ID uniqueness checks. No implementation or test execution in this documentation change.

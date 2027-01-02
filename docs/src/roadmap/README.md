@@ -421,7 +421,7 @@ Note: **🎓 Tutorials & Examples**
   - [~] Event taxonomy, dispatch, base event set, parameter formats, ordering, then a consolidation design (documents).
 - [x] **🔁 Dev Agent Roadmap Review Process** — [M-0119](phase-11/M-0119.md) — ✅ closed 2026-12-21 on owner acceptance of the dry-run report (delivered `2c7a03ab`, dry run `35c4d275`)
   - [x] Prompt P-1010, CONTRIBUTING note, workflow reference and cadence (process).
-- [ ] **📡 Canonical Simulation Event Infrastructure** — [M-0211](phase-11/M-0211.md) — 📝 proposed 2027-01-02: intake registered; first slice is the traffic arrival fact. Review and owner approval of [ADR-0062](../adr/0062-canonical-simulation-event-contract.md) pending; no implementation started.
+- [ ] **📡 Canonical Simulation Event Infrastructure** — [M-0211](phase-11/M-0211.md) — 🚧 in progress 2027-01-02: [ADR-0062](../adr/0062-canonical-simulation-event-contract.md) is accepted and the first slice, the traffic arrival fact, is implemented (OPTS-366).
 - [x] **🧰 QoL Suite** — [M-0109](phase-11/M-0109.md) — ✅ done 2026-10-29: UI scale presets, font settings, door camera; smooth driver view measured (1.9 mm of 2 mm), no smoothing needed (`bf27bccd`)
   - [x] Door camera (done 2026-10-20).
   - [x] Smooth driver view (done 2026-10-29: measured, 1.9 mm of 2 mm, no smoothing needed).

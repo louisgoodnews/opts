@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 9 | 0 | 103 | 98 | 133 |
+| 8 | 0 | 103 | 98 | 134 |
 
 ## ✅ Definitions
 
@@ -55,13 +55,12 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (9)
+## In Progress (8)
 
 - 🔴 [OPTS-290](issues/tasks/OPTS-290-water-per-map-water-textures-and-the-water-marker-rule.md) Water: per-map water textures and the [water] marker rule · task · M-0067
 - 🔴 [OPTS-291](issues/epics/OPTS-291-content-fidelity-pass-pedestrians-parked-and-driving-cars-hamburg-wupp.md) Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings · epic · M-0090
 - 🟠 [OPTS-293](issues/tasks/OPTS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) Coverage-preserving alpha mips and alpha-to-coverage · task · M-0059
 - 🟠 [OPTS-299](issues/bugs/OPTS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · M-0054
-- 🟠 [OPTS-366](issues/tasks/OPTS-366-canonical-traffic-event-slice.md) Validate canonical traffic event vertical slice · task · M-0211
 - 🟡 [OPTS-277](issues/tasks/OPTS-277-audio-spec-volcurve-script-variables-and-omsi-s-3d-fall-off.md) Audio spec: [volcurve] script variables and OMSI's [3d] fall-off · task · M-0027
 - 🟡 [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) Local CI: green run of the local-ci job on Windows and macOS · task
 - 🟡 [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) Settings registry: controls.rebind and gameplay.time_scale rows · task · M-0063
@@ -238,8 +237,8 @@ _None._
 - 🟡 [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) Epic: chain-cache key from a generator fingerprint instead of a constant (P1) · epic · research · performance · textures · blocked by OPTS-326
 - 🟡 [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · research · build · tests
 - 🟡 [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · research · performance · streaming · blocked by OPTS-326
-- 🟡 [OPTS-367](issues/tasks/OPTS-367-anima-event-await.md) Integrate typed event discovery and nonblocking Anima waits · task · M-0211 · blocked by OPTS-366, OPTS-255, OPTS-258
-- 🟡 [OPTS-368](issues/tasks/OPTS-368-hybrid-replay-contract.md) Reconcile hybrid event sourcing with traffic replay · task · M-0211 · blocked by OPTS-366
+- 🟡 [OPTS-367](issues/tasks/OPTS-367-anima-event-await.md) Integrate typed event discovery and nonblocking Anima waits · task · M-0211 · blocked by OPTS-255, OPTS-258
+- 🟡 [OPTS-368](issues/tasks/OPTS-368-hybrid-replay-contract.md) Reconcile hybrid event sourcing with traffic replay · task · M-0211
 - 🟢 [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) Key chips of different width push the Help table's descriptions out of line · bug · M-0174
 - 🟢 [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) MAN EN92 bus roof is partially transparent · bug
 - 🟢 [OPTS-070](issues/tasks/OPTS-070-tile-streaming-async-jobs.md) Tile streaming has no async chunk jobs and no opts-bevy module · task · M-0024
@@ -278,7 +277,7 @@ _None._
 - 🟢 [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by OPTS-270, OPTS-271
 - 🟢 [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by OPTS-326
 
-## Closed (133)
+## Closed (134)
 
 - 🔴 [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
@@ -328,6 +327,7 @@ _None._
 - 🟠 [OPTS-313](issues/tasks/OPTS-313-blocking-paths-for-specific-vehicle-types.md) Blocking paths for specific vehicle types · task · M-0049 · completed
 - 🟠 [OPTS-332](issues/tasks/OPTS-332-board-generated-from-ticket-files.md) Generate the board from the ticket files (kanban view), so board, roadmap and priority list show the same status · task · completed · planning · tooling
 - 🟠 [OPTS-337](issues/tasks/OPTS-337-unit-tests-into-module-tests-folder.md) Move inline unit-test modules to <module>/tests/*.rs (decision 0094) · task · completed · structure · template · tests
+- 🟠 [OPTS-366](issues/tasks/OPTS-366-canonical-traffic-event-slice.md) Validate canonical traffic event vertical slice · task · M-0211 · completed
 - 🟡 [OPTS-254](issues/bugs/OPTS-254-local-ci-lines-of-two-strands-mix.md) local_ci prints lines of two parallel modules into one line · bug · M-0052 · completed
 - 🟡 [OPTS-152](issues/epics/OPTS-152-epic-align-opts-to-template-project.md) Epic: align OPTS to the template project (standard crates: cli, logging, debugging) · epic · M-0182 · completed
 - 🟡 [OPTS-154](issues/bugs/OPTS-154-vehicle-menu-rebuilt-every-frame.md) The in-simulation vehicle menu is rebuilt every frame: no background, clicks do not register · bug · completed
