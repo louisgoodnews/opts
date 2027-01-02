@@ -26,20 +26,26 @@ impl ContentLoader<'_> {
         {
             return None;
         }
-        self.cache.glass_copies.get_or_add(base.id(), || {
-            let standard = self.materials.get(base)?.clone();
-            let store = self.glass_materials.as_deref_mut()?;
-            let extension = crate::glass::ext::GlassExtension {
-                emissive: standard.emissive_texture.clone(),
-                ..Default::default()
-            };
-            let handle = store.add(bevy::pbr::ExtendedMaterial {
-                base: standard,
-                extension,
-            });
-            crate::glass::register_extension(base.id(), handle.id());
-            Some(handle)
-        })
+        let materials = &*self.materials;
+        let store = self.glass_materials.as_deref_mut();
+        let copy = self.cache.glass_copies.get_or_add(
+            base.id(),
+            || materials.get(base).map(crate::instancing::material_key),
+            || {
+                let standard = materials.get(base)?.clone();
+                let extension = crate::glass::ext::GlassExtension {
+                    emissive: standard.emissive_texture.clone(),
+                    ..Default::default()
+                };
+                Some(store?.add(bevy::pbr::ExtendedMaterial {
+                    base: standard,
+                    extension,
+                }))
+            },
+        )?;
+        // Every base keeps the link, so the look follows whichever of them is still loaded.
+        crate::glass::register_extension(base.id(), copy.id());
+        Some(copy)
     }
 }
 

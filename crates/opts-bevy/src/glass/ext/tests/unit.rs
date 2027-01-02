@@ -70,8 +70,12 @@ fn the_pool_makes_one_copy_per_base_and_reuses_it() {
             Default::default(),
         ))
     };
-    let first = pool.get_or_add(base, &mut make).expect("first copy");
-    let second = pool.get_or_add(base, &mut make).expect("pooled copy");
+    let first = pool
+        .get_or_add(base, || Some((1, 1)), &mut make)
+        .expect("first copy");
+    let second = pool
+        .get_or_add(base, || None, &mut make)
+        .expect("pooled copy");
     assert_eq!(first, second);
     assert_eq!(made, 1, "the second part must not build a copy");
     assert_eq!(pool.len(), 1);
@@ -83,6 +87,6 @@ fn a_failed_make_pools_nothing() {
     let base = AssetId::<StandardMaterial>::Uuid {
         uuid: bevy::asset::uuid::Uuid::from_u128(8),
     };
-    assert!(pool.get_or_add(base, || None).is_none());
+    assert!(pool.get_or_add(base, || Some((2, 2)), || None).is_none());
     assert!(pool.is_empty());
 }
