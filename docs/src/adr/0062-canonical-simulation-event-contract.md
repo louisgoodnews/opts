@@ -47,6 +47,10 @@ Evidence: `crates/opts-traffic/src/agent/{events,stops,step}.rs`, `crates/opts-t
 2. Placement in `opts-traffic` applies to the first implementation slice only. Long-term platform infrastructure must not depend on the traffic domain. When a second domain integrates, the placement is re-checked by a new ADR.
 3. Identity fields `session_id`, `world_id`, `epoch`, `seq` and `source` are accepted. The event type, schema version and simulation-time reference are mandatory parts of the event contract.
 
+## 📝 Addendum 2027-01-02: session start resets the world
+
+Confirmed by the owner. `configure_traffic` resets the same traffic world instead of replacing it. The world id is kept, the session id increases by one, a new epoch starts, and readers keep their position. Session ids are unique within one process. World ids of 2^63 and above are reserved for clones and for worlds made with `TrafficWorld::new`. A clone gets an empty log at epoch 0, and a reader used on another world's log is refused (`ReadError::OtherWorld`).
+
 ## 🧭 Alternatives considered
 
 - **Bevy-only event log.** Rejected: it couples the public contract to the frame loop and breaks headless runs.

@@ -74,3 +74,7 @@ Reuse TrafficWorld arrival detection and existing TrafficEvent. Introduce the sm
 - [x] Regression test fails on parent for newly introduced behavior, passes on implementation; local CI and planning checks pass.
 
 Keep blocked until OPTS-365 review, milestone intake and ID uniqueness checks. No implementation or test execution in this documentation change.
+
+## Owner confirmation 2027-01-02
+
+The owner confirmed the session-start behaviour of `configure_traffic` (same world reset, new session id and epoch, readers keep their place). Recorded as an addendum to [ADR-0062](../../../src/adr/0062-canonical-simulation-event-contract.md).
