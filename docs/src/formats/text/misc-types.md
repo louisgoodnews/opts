@@ -32,7 +32,7 @@ This page covers the extension-based types found in the install that have no pag
 | `.rdy` | 8,198 (2026-11-29; 5,590 earlier ❓) | **Terrain mesh in `.o3d` format** (cache) | [.rdy](#rdy) |
 | `.aod`, `.bu`, `.org` backup copies | 24 / 1,031 / 1 | Backups of tiles / `.sco` / `.ttl` | [backups](#backup-copies) |
 | `.rra` | 74 [C] (2026-11-29; 36 earlier ❓) | Three families: BMP, keyword text, OLE2 | [images](#image-and-authoring-files) |
-| `.surf` | 1,631 (2026-11-29; 1,280 earlier ❓) | BMP images beside textures | [images](#image-and-authoring-files) |
+| `.surf` | 1,631 (2026-11-29, whole install; 1,280 on 2026-10-04) | BMP images beside textures | [images](#image-and-authoring-files) |
 | `.pdn`, `.sfk`, `.rpc`, `.blend`, … | | Authoring-tool files | [images](#image-and-authoring-files) |
 
 Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in files, ❓ unverified. No mutation tests in OMSI have been run.
@@ -237,9 +237,9 @@ Backups should be ignored by loaders.
 | Extension | Files | What it is |
 | :--- | ---: | :--- |
 | `.rra` | 74 [C] | Three families, told apart by the first bytes. **37 Windows bitmaps** (`BM`, 24 bit, 40-byte info header, pixel data at byte 54, file-size field equal to the file length) [C]. **33 keyword-text files** (UTF-8, CRLF) [C]: indented comment lines, then one `[surface]` keyword with one integer value line (21 files value 6, 12 files value 8) [C]; the meaning of the value ❓. **4 OLE2 compound files** (signature `D0 CF 11 E0`, 512-byte sectors) [C]: recognised, not read; no structure established ❓. **Status 🟡 draft** (checked 2026-12-31): reader `opts-omsi-rra` (OPTS-111, commit `f2b034ce`); no crate other than the reader imports it (grep, 2026-12-31). No ✅ mark is used for `.rra`: the coverage claimed is the three families and the reader's results, and the purpose is open (Q-MS06). Parser: `opts-omsi-rra`, `opts_omsi_rra::parse`, returning `RraFile::{Surface, Bitmap}` or `RraError::Unsupported` for the OLE2 files. Count: `find <install> -iname '*.rra' \| wc -l` (74; the earlier 36 matched one of two texture folders that hold 36 files each). `.rra` sits in texture folders next to textures. Purpose of the files ❓ (likely derived surface data). |
-| `.surf` | 1,631 | **Windows BMP** images beside textures. `.surf` sits next to a texture of the same name (`str_betonplatten.bmp.surf`). Purpose ❓ (likely derived surface/grip data). || `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
+| `.surf` | 1,631 (files, 2026-11-29) | **Windows BMP** images beside textures. `.surf` sits next to a texture of the same name (`str_betonplatten.bmp.surf`). Purpose ❓ (likely derived surface/grip data). || `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
 | `.sfk` | 35 | **Sound Forge peak files** (`SFPK` header). Not loaded. |
-| `.rpc` | 143 (2026-11-29; 142 is Vehicles and SDK only) | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
+| `.rpc` | 143 (2026-11-29, whole install; 142 in Vehicles and SDK only; 142 on 2026-10-04) | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
 | `.blend`, `.xcf`, `.psd`, `.psp`, `.3ds`, `.obj`, `.mtl`, `.tif` | | Modelling/graphics sources. Not loaded. |
 
 ---

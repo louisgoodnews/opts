@@ -23,7 +23,7 @@
 | `.sco` | `[collision_mesh]` | 23 |
 | `.cfg` (vehicle model) | `[mesh]` | 1,701 |
 
-The installation contains **8,145** `.x` files (against 165,766 `.o3d`). They are used by the helper meshes (`helper/linie.X`, `treehelper.x`), many road-sign and station objects, passenger-information strips, and as **collision meshes**.
+The installation contains **8,145** `.x` files (against 165,766 `.o3d`; both from the 2026-10-04 scan, superseded by [report 01](../../knowledge/reports/01-installation-inventory.md): 11,113 `.x` and 174,722 `.o3d` on 2026-11-27). They are used by the helper meshes (`helper/linie.X`, `treehelper.x`), many road-sign and station objects, passenger-information strips, and as **collision meshes**.
 
 This page documents **what OMSI content actually contains**, not the whole DirectX specification. The general `.x` grammar is public (Microsoft DirectX SDK documentation) and is not reproduced here.
 

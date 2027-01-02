@@ -35,7 +35,7 @@ It does **not** restate the drafts. Existing text is unchanged; this page only a
 | Type | Files in whole install | Draft states |
 | :--- | ---: | ---: |
 | `.sco` | **50,499** | 49,762 |
-| `.sli` | **13,363** | 12,382 |
+| `.sli` (2026-10-04 scan; 16,878 in the whole install on 2026-11-27) | **13,363** | 12,382 |
 
 The drafts counted only `Sceneryobjects/` and `Splines/`; `.sco`/`.sli` files also occur under other add-on folders and in texture folders (see [`.sli` in texture folders](#sli-files-in-texture-folders)). Absolute keyword counts below therefore exceed those in the drafts. [C]
 

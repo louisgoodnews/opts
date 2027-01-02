@@ -22,6 +22,7 @@ Every definition cites a spec page, a research report or a code location. Claims
 | Report 05: base folder of `[mesh]` in vehicle configs | 🟡 Draft, one scan | [reports/05-mesh-base.md](reports/05-mesh-base.md) |
 | Report 07: dangling bump-map and scenery texture references | 🟡 Draft, one scan | [reports/07-texture-dangling.md](reports/07-texture-dangling.md) |
 | Report 08: readers of `.prt`, `.hole`, `.dsc` and `.mp3` | 🟡 Draft, code trace | [reports/08-reader-trace.md](reports/08-reader-trace.md) |
+| Report 09: install count reconciliation (report 02 mismatch 9) | Closed from committed documents | [reports/09-install-count-reconciliation.md](reports/09-install-count-reconciliation.md) |
 | Current glossary (to be corrected and redirected to this hub; OPTS-097) | 🟡 Legacy, contains known errors | [../src/glossary.md](../src/glossary.md) |
 
 Status words: **complete** means reviewed and merged with every entry cited; **draft** means written but not yet reviewed or with open questions; **not started** means the file does not exist yet. The glossary files are linked once they exist.
