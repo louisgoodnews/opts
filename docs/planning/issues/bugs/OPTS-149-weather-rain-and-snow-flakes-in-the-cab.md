@@ -2,7 +2,7 @@
 id: OPTS-149
 type: bug
 title: "Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | not assigned (triage) |
-| **Status** | in progress: code trace only (`695fed98`); owner decision 2026-12-21: keep the cab clear of precipitation; no fix yet, the cab capture comes first |
+| **Status** | blocked: the cab and snowfall captures and the owner look need a game run. |
 
 ## Problem
 
@@ -218,3 +218,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Hide the falling particles when the camera is in the cab, and check the windscreen with overlay Off and Full; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: No new snow material; record a short motion clip first; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: Accept the proposed wording, in English and German; no in-game message; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the cab and snowfall captures and the owner look need a game run. Checked on `origin/master`: Story 4.1 captures are missing; the falling-particle layer still has no cab check (no `camera_is_inside` under `crates/opts-game/src/in_game/weather/`). Code work still open (decision [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md)): hide the particles in the cab and add the snow-setting wording in English and German. Done when needs the cab view and the owner look.

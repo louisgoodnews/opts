@@ -2,7 +2,7 @@
 id: OPTS-112
 type: task
 title: "Reader for `.ocu` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-112 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`3a0cf23d`, fixes `640a5511`, 9/9 installed files parse); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: the owner's sign-off of the spec page (decision 0095) is pending |
 
 ## Problem
 
@@ -50,7 +50,7 @@ the home of this reader.
 - [x] `cargo test -p opts-omsi-ocu` passes with self-authored fixtures (commit 3a0cf23d: 17 tests, 10 error and 7 typed-reading).
 - [x] Every `.ocu` file of the installation is parsed without error: 9 of 9 (census of 2026-11-29, recorded on the spec page).
 - [x] The spec page's status line and parser metadata match the code (commit after 3a0cf23d, `docs(formats, OPTS-112)`).
-- [ ] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: N/A for now, the crate has no consumer yet (the graph lists the crate itself, 0 differences).
+- [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate: N/A for now, the crate has no consumer yet (the graph lists the crate itself, 0 differences).
 - [x] `python3 scripts/structure_audit.py check` exits 0 (commit 3a0cf23d).
 
 ## Review (2026-12-24)
@@ -88,3 +88,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The review fixes land first. The sign-off itself stays with the owner; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: Tick the row as not applicable, citing the graph check; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: blocked, the owner's sign-off of the spec page (decision 0095) is pending. The review fix is in (the crate-graph node now describes the reader), and the crate-graph row is ticked as not applicable (decision 0095 Q2). Tests were not re-run.

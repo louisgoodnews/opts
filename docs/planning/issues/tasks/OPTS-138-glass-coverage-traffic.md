@@ -2,7 +2,7 @@
 id: OPTS-138
 type: task
 title: "Glass copies on traffic vehicles"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-138 (Epic 2 of [M-0176](../../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
 | **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | in progress: glass store reaches AI traffic (`0b3392b6`); visual check with a bus at 20 to 30 m open (story 2.2) |
+| **Status** | blocked: the traffic-bus check (Story 2.2) needs a game run and the owner's look |
 
 ## Goal
 
@@ -78,3 +78,5 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: An agent runs the paired check; the owner looks at the pair; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: An agent sorts the vehicles by folder, read-only; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, Story 2.2 needs a game run with a traffic bus 20 to 30 m ahead, then the owner's look (decision 0099, OPTS-138 Q1); sorting the glass-named files by vehicle folder (Q2) needs the OMSI install

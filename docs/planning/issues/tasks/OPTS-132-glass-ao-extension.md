@@ -2,15 +2,15 @@
 id: OPTS-132
 type: task
 title: "Glass material extension and routing"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: M-0175
 epic: null
 blocked_by: []
 relates_to: []
-commits: [d6640869]
+commits: [d6640869, a9a5f0f9, f0ca968f, 3cfc2e38]
 labels: []
 created: 2026-12-24
 updated: 2027-01-02
@@ -23,26 +23,28 @@ updated: 2027-01-02
 | **Issue** | OPTS-132 (Epic 1 of [M-0175](../../../src/roadmap/phase-12/M-0175.md)) |
 | **Severity** | minor (visual; blocks the AO deliverable of M-0122) |
 | **Milestone** | [M-0175](../../../src/roadmap/phase-12/M-0175.md) |
-| **Status** | in progress: glass copy with its shader exists (`d6640869`); the unticked story boxes below remain |
+| **Status** | done: extension with the normal override, routing in `glass_copy.rs`, alpha and mirror tests (`3cfc2e38`) |
 
 ## Goal
 
-Glass needs an extended material whose fragment shader sets the PBR occlusion terms to 1, and the registered glass must be routed to that handle.
+Window glass shades with its own normal, not the one the normal prepass holds for the opaque surface behind the pane, and the registered glass is routed to the material that does this.
+
+Stories rewritten on 2027-01-02 ([decision 0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md), OPTS-132 Q1 and Q2): the plan is the normal override of [OPTS-136](../bugs/OPTS-136-glass-brightens-with-ao.md), and the routing is in `glass_copy.rs`, not `glass/sync.rs`.
 
 ## Story 1.1: the glass material extension
 
-- [x] Add `crates/opts-bevy/src/glass/ext.rs`: a `MaterialExtension` over `StandardMaterial` with the fragment shader hook. Done: the type compiles and three unit tests pass (`glass::ext::tests`); clippy clean on `opts-bevy`.
-- [x] Add the wesl fragment file that sets `diffuse_occlusion` and `specular_occlusion` to 1 after `pbr_input_from_standard_material`. Done (`crates/opts-bevy/src/shaders/glass_ao.wesl`): the source test checks the override and its order. Open: the WGSL compile is only checked when the shader loads in a game run.
-- [ ] Check the extension keeps the premultiply and alpha behaviour of `glass/look.rs`. Verified by: a unit test comparing the alpha mode before and after.
+- [x] `crates/opts-bevy/src/glass/ext.rs`: a `MaterialExtension` over `StandardMaterial` with a fragment shader (`d6640869`). Evidence: the `glass::ext::tests` unit tests.
+- [x] `crates/opts-bevy/src/shaders/glass_ao.wesl` sets the pane's shading normal to its own world normal (`a9a5f0f9`); the occlusion override stays behind its switch. The shader loaded in the game run recorded in OPTS-136 (cabin pose).
+- [x] The extension keeps the premultiply and alpha behaviour of `glass/look.rs`. Evidence: `the_glass_copy_follows_the_alpha_mode_of_the_look` compares the alpha mode of the copy before, with and after the look (`f0ca968f`).
 
 ## Story 1.2: route registered glass to the extended handle
 
-- [ ] Create the extended handle in `glass/sync.rs` (line 18) for every registered glass. Verified by: the registry test stays green.
-- [ ] Keep mirrors on their own material. Verified by: a unit test that a mirror handle is unchanged.
+- [x] Create the extended handle for registered glass in `model/o3d_loading/part_builder/glass_copy.rs`, except on parts that run-time systems edit (`d6640869`). Evidence: `equal_bases_with_their_own_ids_share_one_copy` builds the copy through the loader (`3cfc2e38`).
+- [x] Mirrors keep their own material. Evidence: `a_mirror_pane_keeps_its_own_material` (`3cfc2e38`).
 
 ## Done when
 
-- All stories above are checked, and the gates pass.
+- All stories above are checked, and the gates pass. Met 2027-01-02: `cargo test -p opts-bevy --lib glass` (31 passed) and `cargo clippy -p opts-bevy --all-targets -- -D warnings`. The visual checks are OPTS-135 and OPTS-136.
 
 ## Research (2026-12-24)
 

@@ -2,15 +2,15 @@
 id: OPTS-208
 type: story
 title: "Bench kit `sdk/kits/bench.py`: spec check and glTF export"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: null
 milestone: M-0201
 epic: OPTS-200
 blocked_by: []
 relates_to: []
-commits: [903f5f4c, e4d62f77]
+commits: [903f5f4c, e4d62f77, a17c7415, 5387c0a4]
 labels: []
 created: 2026-12-25
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Priority** | P3 |
 | **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
 | **Epic** | [OPTS-200](../epics/OPTS-200-blender-agent-toolkit-epic.md) |
-| **Status** | in progress: step 1 (spec check) merged in PR #50 (`903f5f4c`), gate on `e4d62f77` green; step 2 (glTF export, AT1) started 2026-12-27 on `agent/iss208-step2`, Blender run open (see [hand-back](../../../dev/research/iss208-step2-handback.md)); owner decisions D1 to D7 answered 2026-12-25 (strategy section 9); start in order. |
+| **Status** | done: two exports of one spec give the same SHA-256 with exit code 0, run on the `bpy` module 4.5.18 (`5387c0a4`). |
 | **Area** | agent tooling, Blender, content authoring |
 | **Strategy item** | S2 in [206-strategy.md](../../../dev/research/blender-toolkit/206-strategy.md), section 6 |
 
@@ -44,8 +44,8 @@ Bench kit `sdk/kits/bench.py`: spec check and glTF export. This is one step of t
 
 ## Acceptance criteria
 
-- Two runs give equal SHA-256 for the output (AT1) and exit code 0.
-- The module or tool follows the rules in `CLAUDE.md` (agent worktree, one build at a time, no attribution in commits or PRs).
+- [x] (see the close-out note) Two runs give equal SHA-256 for the output (AT1) and exit code 0.
+- [x] The module or tool follows the rules in `CLAUDE.md` (agent worktree, one build at a time, no attribution in commits or PRs).
 
 ## Clean-room note
 
@@ -79,3 +79,15 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Run the kit twice on a machine with Blender 4.x and record the hashes; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q2.** Decision 2027-01-02: The same Blender run answers it; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q3.** Decision 2027-01-02: The supported range is the version or versions actually tested; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+
+## Close-out (2027-01-02, swarm b09)
+
+AT1 run on Linux with the `bpy` module 4.5.18 LTS from PyPI (Python 3.11, installed in a scratch folder, not bundled). A Blender binary was not run: `download.blender.org` is not reachable from here.
+
+- Spec: `{"type":"scenery.bench","length_m":1.8,"depth_m":0.5,"seat_height_m":0.45,"slats":5,"material":"wood"}`
+- Command, twice: `python sdk/kits/bench.py -- --spec <job>/spec.json --out <job>/out/bench.glb`
+- Both runs: exit 0 (V2 and V3 pass), SHA-256 `3891e4306141d6a0956aa96f41e7826d8da56ddd73151752901bc92ab878eac6`.
+- The exporter options are accepted (Q2), and the Khronos validator 2.0.0-dev.3.10 reports no error on the file.
+- Q3: `sdk/blender_range.json` now holds only the tested series, 4.5.
+
+Not part of this ticket: committed fixtures (OPTS-210) and the in-game D6 check.

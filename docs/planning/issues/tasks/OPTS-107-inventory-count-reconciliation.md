@@ -2,15 +2,15 @@
 id: OPTS-107
 type: task
 title: "Reconcile the install counts used by the specs"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: [bf4383b3]
+commits: [bf4383b3, 08f8f068]
 labels: []
 created: 2026-11-27
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-107 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (counts disagree; no code depends on them) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: resolved in part 2026-11-29 (`bf4383b3`); 8 earlier values explained, 18 unexplained (❓) |
+| **Status** | done: counts dated and mismatch 9 closed in report 09 (`08f8f068`) |
 
 ## Problem
 
@@ -68,8 +68,8 @@ Re-run with `python3 scripts/install_counts.py --install "<OMSI_ROOT>" --date 20
 Done-when:
 - [x] `inventory.md` header states its date and that it is superseded.
 - [x] The `.bus` and `.map` differences are explained in writing, with the commands.
-- [~] Every count for the listed extensions in the specs names a dated source: done for the specs touched; `sco-sli-audit.md` (`.sli` 13,363 / 12,382), `overview.md` and the glossary `omsi-files.md` were not re-edited.
-- [ ] Report 02 mismatch 9 is closed in a new report: not done; report 02 still states the old values.
+- [x] Every count for the listed extensions in the specs names a dated source, in the line or in the page header (`08f8f068`).
+- [x] Report 02 mismatch 9 is closed in a new report ([report 09](../../../knowledge/reports/09-install-count-reconciliation.md), `08f8f068`); report 02 is frozen.
 
 ## Decision brief (2026-12-31)
 
@@ -115,3 +115,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Unexplained counts stay ❓ with date and command; only `.rdy` and `.surf` are pursued; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: Check the `.surf` definition first; until then the census value counts; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Decision 2027-01-02: An agent writes the report that closes mismatch 9; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: done. `.surf` check (decision 0095 Q2): every figure counts files; 1,280 is 1,182 plus the 98 files in the folders the inventory skips, and 142 `.rpc` is 77 plus 65 ([report 09](../../../knowledge/reports/09-install-count-reconciliation.md)). The later census values stay the reference and the remaining differences stay ❓ (Q1). Dates were added to `repaints.md`, `x.md`, `o3d.md`, `sco-sli-audit.md` and `misc-types.md` (`08f8f068`). No install was read.

@@ -2,7 +2,7 @@
 id: OPTS-189
 type: task
 title: "Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU?"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0187](../../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | in progress: owner decided 2026-12-11: accept a delayed mirror picture, with a visual check; no reprojection code yet; slower refresh in code (`8e925e37`), visual check open ([reconciliation](../../../dev/research/iss180-189-reconciliation-2026-12-25.md)); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
+| **Status** | blocked: the visual check of the delayed mirror picture, moving and turning, needs a game run. |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §9 question 10; §5 N7 |
 
 ## Summary
@@ -68,3 +68,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Keep the slower refresh, after a check that covers rotation and translation; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q2.** Decision 2027-01-02: The rule of OPTS-171 Q2 goes into M-0187; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the visual check of the delayed mirror picture, moving and turning, needs a game run. The question is answered (2026-12-11; decision [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md), Q1 and Q2), the slower refresh is in code (`8e925e37`), and the rule of Q2 is now written in [M-0187](../../../src/roadmap/phase-20/M-0187.md). The acceptance is subject to a visual check (Q1), which is not done.

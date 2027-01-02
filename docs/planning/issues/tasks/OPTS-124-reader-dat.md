@@ -2,7 +2,7 @@
 id: OPTS-124
 type: task
 title: "Reader for `.dat` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-124 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`c6c46db0`, spec `fd7d27c9`, fixes `ac59a4b5`); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: owner sign-off of the draft spec page is open (decision 0095); reader `c6c46db0` on `master` |
 
 ## Problem
 
@@ -91,3 +91,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Keep "not recorded" and correct the column-count sentence; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Sign off after the correction; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, owner sign-off of the draft spec page is open (decision 0095); reader `c6c46db0` on `master`. Checked: every Done-when item is met; `dat.md` already states that the remaining decimal counts were not recorded, with the row numbers (decision 0095, Q1). What remains is the owner's sign-off (Q2).

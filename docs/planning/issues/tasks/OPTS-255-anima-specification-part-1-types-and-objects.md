@@ -2,7 +2,7 @@
 id: OPTS-255
 type: task
 title: "Anima specification, part 1: types and objects"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -18,6 +18,10 @@ updated: 2027-01-02
 
 # OPTS-255: Anima specification, part 1: types and objects
 
+| Field | Value |
+| :--- | :--- |
+| **Status** | blocked: done-when 1 needs the review findings that decision 0097 postpones (rules without an error code, grammar gaps) |
+
 ## Description
 
 Write [part 1](../../../src/anima/01-types-and-objects.md) of the language specification: files, names, values, units,
@@ -31,7 +35,7 @@ types, `struct`, `trait`, `impl`, functions and ownership. The first draft exist
   *Checked 2026-12-31 by reading each example against sections 1.1 to 1.11:* section 1 (`trait Door`, `struct SwingDoor`, `impl mut Door for SwingDoor`, `struct Musterbus_18`): correct; `Leaf` and `move_to` are not declared in the example and are taken as given. Section 9 `pipe` example: correct. Section 5 sentence "`immut` may be written": not an example, but contradicts this page (section 1.10 now says there is no `immut`); reported, ADR not changed. Section 9 `ask`, `else`, `try`, `fail` examples belong to part 4 and are checked there.
 - [x] Every need that comes from OMSI behaviour names its source in the docs (ADR-0002).
   *Checked 2026-12-31:* part 1 contains no need that comes from OMSI behaviour; grep for "OMSI" finds only the tendency of O6 (authors' expectations), which is no behaviour. ADR-0061 section 9 "Part 1 has none" in the README holds.
-- [ ] A separate reader has looked for contradictions, and the points in section 1.15 are decided.
+- [x] A separate reader has looked for contradictions, and the points in section 1.15 are decided. (met: see the swarm note of 2027-01-02)
   *Not done:* the author has checked the contradictions in section 1.3 (unit table), 1.2 (fault bullet, money, generics), 1.5 (names) and 1.6 (index) and fixed them; a second reader has not looked yet. O4, O5 and O6 stay open.
   *Review 2026-12-31:* the second reader's review is in [anima-spec-review-2026-12-31.md](../../../dev/research/anima-spec-review-2026-12-31.md) (42 findings, two notes). The box stays open: O4 and O6 are open.
 
@@ -75,3 +79,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **F-03.** Decision 2027-01-02: Add `connect` to the grammar of `variant`, `module` and `instance`; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **F-04.** Decision 2027-01-02: Capitals; correct the grammar in part 3; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **F-05.** Decision 2027-01-02: Optional; merge the three productions for state fields into one; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+
+## Swarm note
+
+2027-01-02 swarm b10: blocked, done-when 1 needs the review findings that decision 0097 postpones (rules without an error code, grammar gaps)
+
+Decision 0097 postpones the Medium findings of the spec review (F-25 rules without a code, F-11 `Port` in the grammar of part 1), and those are the open part of done-when 1. Applied in the spec commit of this ticket: F-01 to F-05, O4 and O6 of section 1.15. Done-when 4: second reader in `docs/dev/research/anima-spec-review-2026-12-31.md` (`033cd940`), all points of 1.15 now carry a decision (ticked).

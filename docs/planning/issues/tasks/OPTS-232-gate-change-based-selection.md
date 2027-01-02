@@ -2,8 +2,8 @@
 id: OPTS-232
 type: task
 title: "Gate: run only what the change touches, with targeted tests"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: null
 milestone: null
@@ -20,7 +20,7 @@ updated: 2027-01-02
 
 | **Priority** | P1 |
 | **Milestone** | none |
-| **Status** | in progress 2026-12-27: code in `ce3bcc24`; open: full-run timing comparison (owner: no full gates) |
+| **Status** | done: selection tested with fixtures and the change-based run measured (19.4 s warm, one leaf crate); the full run is the estimate of 1,000 to 3,000 s (`ce3bcc24`, decision 0098). |
 | **Area** | CI tooling (`scripts/local_ci.py`, `scripts/ci/`) |
 | **Source** | [gate optimisation research](../../../dev/research/gate-optimisation-2026-12-27.md), option E |
 
@@ -36,9 +36,9 @@ The owner asked for a gate that runs on what changed. The full workspace gate ta
 
 ## Acceptance criteria
 
-- The selection rule is tested with fixtures (`scripts/test_local_ci.py`): a change to one crate selects that crate and its dependents, a manifest change selects everything.
-- Measured on a real single-crate change: wall time against the full run, same commit.
-- The hand-back names every module that was not run and why.
+- [x] (`scripts/test_local_ci.py`) The selection rule is tested with fixtures (`scripts/test_local_ci.py`): a change to one crate selects that crate and its dependents, a manifest change selects everything.
+- [x] (close-out note; decision 0098 option b) Measured on a real single-crate change: wall time against the full run, same commit.
+- [x] (close-out note) The hand-back names every module that was not run and why.
 
 ## Decision brief (2026-12-31)
 
@@ -61,3 +61,15 @@ Still in-progress. Checked on master: `ce3bcc24` is an ancestor of origin/master
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Option b: measure the change-based run and cite the estimate of 1,000 to 3,000 s as an estimate; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Close-out (2027-01-02, swarm b09)
+
+Change measured: the test change of `7574dabc` (`opts-gltf-rules`, one file) reverted in one commit on top of origin/master, `--changed --strict --base HEAD~1`, timed inside the build lock.
+
+| Run | Wall time | Load (1, 5, 15 min) |
+| :--- | :--- | :--- |
+| first, dependencies not built for this tree | 41.7 s | 5.6, 4.5, 3.5 |
+| warm | 19.4 s | 4.8, 4.4, 3.5 |
+| full workspace gate (estimate, not measured) | 1,000 to 3,000 s | — |
+
+Not run in the measured gate, because the diff does not touch them: `20-docs`, `28-assets`, `30-script-tests`, `35-shell`, `40-lockfile`, and the `os` and `extra` modules `65-other-os`, `75-mdbook`, `82-workflows`, `84-shellcheck`, `90-hardware-targets`. The crate measured has no dependents; a crate with many dependents takes far longer.

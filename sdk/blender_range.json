@@ -1,5 +1,5 @@
 {
-  "comment": "Supported Blender versions: min inclusive, max_exclusive exclusive. Deliberately wide first guess, to be confirmed against real Blender installs (OPTS-207, decision D3).",
-  "min": "3.6.0",
-  "max_exclusive": "6.0.0"
+  "comment": "Supported Blender versions: min inclusive, max_exclusive exclusive. Only what was tested (decision 0097, OPTS-208 Q3): the 4.5 LTS series, run as the bpy module 4.5.18 on Linux. Widen it when another version is tested.",
+  "min": "4.5.0",
+  "max_exclusive": "4.6.0"
 }

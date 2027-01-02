@@ -91,9 +91,11 @@ claimed; the question is open (see [Articulation Physics](articulation-physics.m
 
 ## 8. Replays and saved sessions
 
-Not decided in this page. The rules above make a replay possible only if the inputs and the seed are
-recorded; a replay format that stores state instead would have to be checked against section 6. Until
-a format exists, no feature may claim replay support.
+The format is decided in [decision 0071](../../decisions/0071-replay-format.md), accepted 2027-01-02
+([decision 0096](../../decisions/0096-owner-decisions-2027-01-02-performance.md)): an input log with
+full-state keyframes every 64 steps, for the traffic step only. No replay code exists yet. No feature
+may claim replay support until the format is implemented and its check against section 6 passes.
+Decision 0096 also proposes a wider state hash for that check; section 6 still describes the current one.
 
 ## 9. Known gaps
 

@@ -2,15 +2,15 @@
 id: OPTS-200
 type: epic
 title: "Epic: Blender agent toolkit for OPTS content"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0201
 epic: null
 blocked_by: []
 relates_to: [OPTS-207, OPTS-214]
-commits: []
+commits: [f686b275, c648b064]
 labels: []
 created: 2026-12-25
 updated: 2027-01-02
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
-| **Status** | in progress: strategy accepted (D1 to D7 answered 2026-12-25); of the implementation issues OPTS-207 to OPTS-214, OPTS-207 has commits on `agent/bl-s1` (not merged). |
+| **Status** | done: the four acceptance criteria are met: reports of OPTS-201 to OPTS-206, accepted strategy (`c648b064`) and implementation issues OPTS-207 to OPTS-214. The open children stay in their own tickets. |
 | **Area** | agent tooling, Blender, content authoring (no code yet) |
 | **Kind** | epic |
 
@@ -44,10 +44,10 @@ An AI agent creates OPTS content (scenery objects, vehicles, interiors) in Blend
 
 ## Acceptance criteria
 
-- Stories OPTS-201 to OPTS-206 are closed with their reports in `docs/dev/research/blender-toolkit/`.
-- An accepted strategy exists and names the owner decisions.
-- Implementation issues for the first slice exist and reference this epic.
-- No format, game code or asset changes under this epic until the owner accepts the strategy.
+- [x] (OPTS-201 to OPTS-206 are `done`; reports in `docs/dev/research/blender-toolkit/`) Stories OPTS-201 to OPTS-206 are closed with their reports in `docs/dev/research/blender-toolkit/`.
+- [x] (evidence: `206-strategy.md` section 9, `c648b064`) An accepted strategy exists and names the owner decisions.
+- [x] (OPTS-207 to OPTS-214 name `epic: OPTS-200`) Implementation issues for the first slice exist and reference this epic.
+- [x] (the strategy was accepted on 2026-12-25, before the first implementation commit `66f8554c`) No format, game code or asset changes under this epic until the owner accepts the strategy.
 
 ## Decision brief (2026-12-31)
 
@@ -80,3 +80,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: D1 to D7 are answered already; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Call Blender only and bundle nothing; get a legal read before shipping; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+
+## Close-out (2027-01-02, swarm b09)
+
+The legal read on the GPL exposure (Q2) stays open; it is due before any SDK ships and is not an acceptance item of this epic.

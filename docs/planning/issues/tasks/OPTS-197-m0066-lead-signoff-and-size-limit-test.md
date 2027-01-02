@@ -2,7 +2,7 @@
 id: OPTS-197
 type: task
 title: "Mesh fidelity: project-lead sign-off and size-limit regression test (from M-0066)"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | none; moved from [M-0066](../../../src/roadmap/phase-10/M-0066.md), which closed 2026-12-21 by owner request |
-| **Status** | in progress: the size-limit regression test is on master (`7aa1d6f8`, `validate_tests.rs`); the project lead's sign-off and the audit rerun are open ([research note](../../../dev/research/iss197-2026-12-24.md)). |
+| **Status** | blocked: the project lead's sign-off and the audit rerun on installed mesh data (an OMSI installation) cannot be done here. |
 | **Area** | `opts-bevy` mesh validation (`crates/opts-bevy/src/model.rs:33`, the `MAX_PLAUSIBLE_EXTENT_M` limit); mesh audit registry |
 
 ## Summary
@@ -37,7 +37,7 @@ Also: no fleet-wide audit rerun after the fixes is cited in the registry. Rerun 
 ## Acceptance
 
 - The project lead's sign-off is recorded here, with the date, and any named map and position is either fixed or registered as a content defect with evidence.
-- A regression test fails if the extent limit is removed or changed to something implausible, or this file records why none is needed.
+- [x] (evidence: `validate_tests.rs`, `7aa1d6f8`; not rerun here) A regression test fails if the extent limit is removed or changed to something implausible, or this file records why none is needed.
 - The fleet-wide audit rerun outlier count is recorded in the mesh issue registry.
 
 ---
@@ -92,3 +92,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q3.** Decision 2027-01-02: Take the distant view and register the result (MI-0039); see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q4.** Decision 2027-01-02: Backdrops above 3,000 m stay rejected; correct the comment in `model.rs`; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q5.** Decision 2027-01-02: Repeat the audit once, without decoding, and record the count; no threshold; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b09: blocked, the project lead's sign-off and the audit rerun on installed mesh data (an OMSI installation) cannot be done here.
+
+Item 2 is met: `crates/opts-bevy/src/model/o3d_loading/validate_tests.rs` (`7aa1d6f8`) pins the 3000 m limit and tests both sides of it (decision 0099, Q1). Also open: the distant view of MI-0039 (Q3, a game run) and the `model.rs` comment on backdrops (Q4).

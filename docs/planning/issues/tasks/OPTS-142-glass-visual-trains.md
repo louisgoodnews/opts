@@ -2,7 +2,7 @@
 id: OPTS-142
 type: task
 title: "Visual check: train windows from a platform, with and without AO"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | in progress: supporting glass light-map code committed (`efe570e2`); the train-window capture and the owner's look are not done |
+| **Status** | blocked: the train-window capture needs a game run, then the owner's look |
 
 ## Problem
 
@@ -74,3 +74,5 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Require the train capture, limited to one session; then the desk result stands, and the ticket says so; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Look at the capture once it exists; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, Story 2.1 needs a game run with a train near a platform (one session, decision 0099, OPTS-142 Q1), then the owner's look

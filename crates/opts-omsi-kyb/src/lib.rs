@@ -5,8 +5,8 @@
 //! line is a whole-number index, a tab, and a display name; lines end in CRLF.
 //!
 //! What the reader establishes from the structure only: the index and the name of each line, in
-//! file order. What the indices *mean* (DirectInput scan codes, per the spec page
-//! `docs/src/formats/kyb.md`) is not decided here. The decoding (UTF-8, or CP1252 as a fallback)
+//! file order. The indices are probably DirectInput scan codes, open as Q-03 in the spec page
+//! `docs/src/formats/kyb.md`; the reader does not interpret them. The decoding (UTF-8, or CP1252 as a fallback)
 //! comes from `opts-omsi-scan`.
 //!
 //! Synthetic fixtures only (ADR-0002): the tests build their input in code.

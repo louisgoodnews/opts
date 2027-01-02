@@ -337,7 +337,7 @@ Notes:
 - **Holds.** Per the code: a grey height map, mid-grey is level. [K]
 - **Needs.** The texture it sits beside (`<texture>.surf`, same base name). [K: `road_surf_load.rs:12`]
 - **Spec status and readers.** Spec 🟡 (`textures.md`, misc-types). Reader: `crates/opts-road-surf` [K].
-- **Census.** (census not re-run) 1,631 files, 743.6 MiB [C: 01]. Spec and 02 give 1,280 and 1,182 (other dates).
+- **Census.** (census not re-run) 1,631 files, 743.6 MiB [C: 01]. Spec and 02 gave 1,280 and 1,182 for the 2026-10-04 scan: the inventory skips folders that hold 98 more ([report 09](../reports/09-install-count-reconciliation.md)).
 
 <a id="texture-cfg"></a>
 

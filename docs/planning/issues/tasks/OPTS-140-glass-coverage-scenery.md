@@ -2,7 +2,7 @@
 id: OPTS-140
 type: task
 title: "Glass copies on scenery and tile vehicle models, and the visual checks"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -10,7 +10,7 @@ milestone: M-0176
 epic: null
 blocked_by: []
 relates_to: []
-commits: [1214b8ff, f1b9a97a]
+commits: [1214b8ff, f1b9a97a, 86701345]
 labels: []
 created: 2026-12-04
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-140 (Epic 4 of [M-0176](../../../src/roadmap/phase-12/M-0176.md)) |
 | **Severity** | minor (visual; AO on only) |
 | **Milestone** | [M-0176](../../../src/roadmap/phase-12/M-0176.md) |
-| **Status** | in progress: store threaded through scenery and tile models (`1214b8ff`, `f1b9a97a`); the visual checks and the owner's look are open |
+| **Status** | blocked: the four visual checks of Story 4.2 need a game run and the owner's look |
 
 ## Goal
 
@@ -32,7 +32,7 @@ Scenery objects (`tile/meshes.rs`) and tile vehicle models (`tile/meshes/vehicle
 ## Story 4.1: pass the store to scenery and tile models
 
 - [x] Thread the store from `stream_world_tiles` through `tile/object.rs`, `tile/meshes.rs`, `tile/special.rs`, `tile/attached.rs`, `tile/finish/spawn.rs`, `tile_build.rs` and its steps. Done: scenery objects get the store in `load_sco_meshes`; the tile model and terrain paths take it and do not use it; the loading-screen entry `load_next_tile` builds no glass copies (the game streams through `advance_tile_loading`). Clippy clean; 112 world-load tests pass. Done (2026-12-04): the tile vehicle models (`meshes/vehicle_model.rs`) pass the store to their segment loader.
-- [ ] Check scenery light maps and their systems before enabling the copy on scenery. Verified by: a note in this issue.
+- [x] Scenery light maps and the copy: light-mapped scenery glass gets the copy, and its light map is driven through that copy ([decision 0072](../../../decisions/0072-iss144-scenery-glass-light-maps.md), option 2, `86701345`; trace in [OPTS-144](OPTS-144-scenery-light-map-glass.md)). Rewritten 2027-01-02 (decision 0099, OPTS-140 Q1): the earlier rule that such parts keep the standard material is not in force.
 
 ## Story 4.2: visual checks
 
@@ -84,3 +84,5 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Rewrite Story 4.1 to follow decision 0072, and tick it with the OPTS-144 reference; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: One game session covers cabin, facade and night; traffic and trains follow OPTS-141 and OPTS-142. The owner's look stays open; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, the four visual checks of Story 4.2 need game runs, and the owner's look is open (decision 0099, OPTS-140 Q2); Story 4.1 is ticked

@@ -2,7 +2,7 @@
 id: OPTS-274
 type: bug
 title: "Wipers cannot be switched on except with the W key"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -17,6 +17,11 @@ updated: 2027-01-02
 ---
 
 # OPTS-274: Wipers cannot be switched on except with the W key
+
+| Field | Value |
+| :--- | :--- |
+| **Status** | blocked: Ctrl+W has to be checked in the game (done-when 1 and 2) |
+
 ## Observed behaviour
 
 Found on 2026-12-09 by the owner: the wipers cannot be switched on except with the W key. The wiper control is not reachable through the other inputs.
@@ -31,7 +36,7 @@ The wipers can also be switched on through the drive controls, not only with W.
 
 - [ ] The key the owner pressed, and what happened when W was pressed, are recorded; the owner decides which key the wipers get.
 - [ ] The wipers switch on through a drive control other than W.
-- [ ] A test fails on the parent commit of the fix, with its assertion text in the commit body (BOARD DoD 10).
+- [x] A test fails on the parent commit of the fix, with its assertion text in the commit body (BOARD DoD 10). (met: see the swarm note of 2027-01-02)
 
 ## Result
 
@@ -62,3 +67,9 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Ctrl+W; the gamepad follows later; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Record the parent-commit failure. The game check stays open; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm note
+
+2027-01-02 swarm b10: blocked, Ctrl+W has to be checked in the game (done-when 1 and 2)
+
+Done-when 3: the body of `6c764613` records `ctrl_and_the_throttle_key_do_not_press_the_pedal` failing with "Ctrl+W pressed the throttle", left 0.41666663, right 0.0.

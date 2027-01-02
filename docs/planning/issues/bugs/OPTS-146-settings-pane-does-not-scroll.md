@@ -2,7 +2,7 @@
 id: OPTS-146
 type: bug
 title: "The in-game Settings pane does not scroll"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | in progress: fixed in `b1aa8c72` (`b2425a45`, `dd73c7b7`), paging keys confirmed in game; a real-mouse wheel check is open |
+| **Status** | blocked: the owner's real-mouse wheel check on the Graphics page is open (decision 0099, OPTS-146 Q1) |
 
 ## Problem
 
@@ -98,3 +98,5 @@ Record: [ui-checks/2026-12-10-settings-scroll.md](../../../dev/ui-checks/2026-12
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The owner makes one real-mouse check on the Graphics page at 1920x1080; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, the wheel check needs the owner at a running game with a real mouse, 1920x1080, Graphics page (decision 0099, OPTS-146 Q1)
