@@ -2,7 +2,7 @@
 id: OPTS-164
 type: task
 title: "Derived products are cached ad hoc; extend the DXT chain cache to all derived products"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0193](../../../src/roadmap/phase-20/M-0193.md) (phase 20) |
-| **Status** | in progress: design and measurement plan written 2026-12-31 (branch `agent/iss164`); no store code yet; owner decisions open, see the design report |
+| **Status** | blocked: the cold-cost trace and the warm against cold runs on three maps need the game installation. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 10; §5 N4 |
 
@@ -98,3 +98,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Chain cache on in both arms; only the store is switched; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q3.** Decision 2027-01-02: The key uses a fingerprint of the decoder and `texpresso` versions from `Cargo.lock`; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **D1 to D9.** Decision 2027-01-02: Accept D1 to D9 as the design. D7 stays an environment variable for the measurement. Nothing is built before the trace of Q1; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the cold-cost trace and the warm against cold runs on three maps need the game installation. Checked on `origin/master`: no derived-data store exists; decision [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md) says nothing is built before the trace chooses the first product.

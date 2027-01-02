@@ -1,7 +1,7 @@
 # Local CI
 
-The local CI runs the checks of GitHub CI on your own machine. It is the merge gate
-(CLAUDE.md, section 4). It runs on Linux, macOS and Windows and needs Python 3.11 or newer.
+The local CI runs the checks of GitHub CI on your own machine. It is not run per merge: the
+batch run of the [build queue](../../docs/queue/README.md) is the gate (CLAUDE.md, section 4). It runs on Linux, macOS and Windows and needs Python 3.11 or newer.
 
 | System | Start it with |
 | :--- | :--- |
