@@ -2,15 +2,15 @@
 id: OPTS-053
 type: task
 title: "Fare computation and stop-dependent prices"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: M-0170
 epic: null
 blocked_by: []
 relates_to: []
-commits: [bf4401a4]
+commits: [bf4401a4, d64b506a]
 labels: []
 created: 2026-11-22
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-053. Research item RG-12 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0170](../../../src/roadmap/phase-18/M-0170.md) Stop-Dependent Fares (proposed 2026-11-22), kept separate from [M-0156](../../../src/roadmap/phase-16/M-0156.md) Cash Desk and Change, which is not extended |
-| **Status** | in progress: M-0170 first slice `bf4401a4` builds fares by stops; zone fares not built ([decision 0035](../../../decisions/0035-m0170-bystops-only.md)), game run and price-rise claim open; desk research 2026-12-23, see Research below. |
+| **Status** | done: M-0156 excludes stop fares and the open fare questions are on M-0170 (`d64b506a`). |
 
 ## Problem
 
@@ -98,3 +98,10 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Zone fares are deferred and the zone case stays out of the spec; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: Mark the price-rise claim ❓ and note that the base manual is missing; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q4.** Decision 2027-01-02: A runtime test with two overlapping entries decides; until then the rule is recorded as unknown; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Close-out (2027-01-02, swarm b01)
+
+- [x] M-0156's scope says fare computation from the stop is not in it ([decision 0011](../../../decisions/0011-m0156-cash-desk-scope.md), M-0156 card; confirmed by decision 0099 Q1). Stop fares are M-0170's (`bf4401a4`).
+- [x] The price-rise claim is marked unverified on M-0170, with zone fares deferred and the chrono pack precedence recorded as unknown (`d64b506a`).
+
+Not part of this ticket and still not done: the M-0170 game run and the runtime test of two overlapping chrono entries.

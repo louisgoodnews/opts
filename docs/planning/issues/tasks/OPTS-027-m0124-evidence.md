@@ -2,15 +2,15 @@
 id: OPTS-027
 type: task
 title: "M-0124 marked complete with an open item"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: M-0124
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [73d3b82a, b82387a8, 93421ed0]
 labels: []
 created: 2026-11-22
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-027 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (records) |
 | **Milestone** | [M-0124](../../../src/roadmap/phase-12/M-0124.md) Passenger Load Physics |
-| **Status** | in progress: **M-0124 half verified green on `master` (2026-12-30):** all 5 `opts-sim` test binaries (`16/16` tests) pass with the owner thresholds for criteria 2 and 3 (`passenger_load_drive` 2/2, `passenger_mass` 7/7, `passenger_mass_acceleration` 2/2, `passenger_mass_braking` 1/1, `steer_axle_load` 4/4). **Still open:** `M-0101` acceptance criteria 2 and 3 (`GivenTicket` and `GetHumanCountOn*` from placed passengers). |
+| **Status** | done: M-0124 closed after a green run (`93421ed0`); M-0101 stays its own open item. |
 
 ## Problem
 
@@ -100,3 +100,8 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Split: M-0124 closes on its recorded thresholds after a green run; M-0101 stays its own open item; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: An agent runs the tests, under the build lock; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Close-out (2027-01-02, swarm b01)
+
+- [x] M-0124 criteria 2 and 3 run green on `master` with their margins: `cargo test -p opts-sim` at `f061d33e`, `passenger_mass_acceleration` 2/2, `passenger_mass_braking` 1/1, `passenger_mass_braking_pins` 3/3 (all test binaries of the crate passed). Card, phase page, board and ROADMAP say closed in one commit, `93421ed0` (decision [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md)).
+- [x] M-0101 criteria 2 and 3 are evidenced or reopened: they have no test, and the M-0101 card is not complete and records them as open.

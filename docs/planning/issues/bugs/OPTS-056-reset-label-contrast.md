@@ -2,15 +2,15 @@
 id: OPTS-056
 type: bug
 title: "The Reset label is nearly invisible on the light theme"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: M-0065
 epic: null
 blocked_by: []
 relates_to: []
-commits: [d3fd638e]
+commits: [d3fd638e, 10fb53a2]
 labels: []
 created: 2026-11-22
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-056. Owner report 2026-11-22, with screenshots (light theme, Einstellungen, Grafik page). Category QoL with an accessibility angle |
 | **Severity** | minor (the owner did not rate it; minor is proposed here and can be raised) |
 | **Milestone** | [M-0065](../../../src/roadmap/phase-9/M-0065.md) Accessibility, Localisation and Validation (scope addendum 2026-11-22) |
-| **Status** | in progress: contrast fix `d3fd638e`, changed by [decision 0018](../../../decisions/0018-disabled-reset-cue-restored.md); the audit still skips disabled labels and the on-screen check is open; see Research below. |
+| **Status** | done: the disabled Reset label is dimmed in the app, meets the text minimum and is audited (`10fb53a2`); not looked at on screen. |
 
 ## Problem
 
@@ -97,3 +97,11 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The rule of decision 0018 applies to a disabled Reset label: a lower-emphasis role that reaches the text minimum, or the scrim; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: The crate budget no longer blocks this change; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Close-out (2027-01-02, swarm b01)
+
+- [x] Disabled and enabled Reset labels meet 4.5:1 (7:1 in high contrast): `disabled_text_label_meets_the_text_minimum_on_every_theme` and the step test in `opts-gui`; `a11y_matrix` green over every screen, theme and accent.
+- [x] The audit measures the disabled Reset label and the result is in the audit table (section 2, 1.4.3).
+- [x] Decision 0099 Q1 (the rule of decision 0018 applies): `OptsGuiPlugin` now runs the blend (audit finding A13), test `the_gui_plugin_draws_a_disabled_text_label_below_the_enabled_one`, which fails without the registration (`10fb53a2`). The goldens are unchanged.
+
+Not done: nobody has looked at the dimmed label on screen; that is not a Done when line.
