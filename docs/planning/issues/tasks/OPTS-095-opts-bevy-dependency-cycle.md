@@ -2,7 +2,7 @@
 id: OPTS-095
 type: task
 title: "The opts-bevy dependency cycle blocks Bevy routing for crate splits"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-095 (owner request, 2026-11-26: investigate the opts-bevy cycle, create issues, fix) |
 | **Severity** | major (architecture; blocks the epics OPTS-090 and OPTS-092) |
 | **Milestone** | none; owned by OPTS-093 (code audit, restructuring and monitoring) |
-| **Status** | in progress: rule recorded (`de19c188`); the spatial-zones cycle is gone and the research note suggests closing as superseded, not yet decided ([research note](../../../dev/research/iss095-2026-12-24.md)) |
+| **Status** | blocked: the owner has to apply the split rule to `docs/src/contributing/standards.md` and the epic method (decision 0098, OPTS-095 Q2) |
 
 ## Problem
 
@@ -95,3 +95,10 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Close as superseded once a resolved check of the graph shows no cycle and the rule of Q2 is written; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: The split rule goes into the epic method and the standards. The owner applies the text; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b04: blocked, the owner has to apply the split rule to `docs/src/contributing/standards.md` and the epic method (decision 0098, OPTS-095 Q2)
+
+- Resolved graph check (2027-01-02, `cargo tree --offline -p opts-spatial-zones`): `opts-spatial-zones` depends on `opts-bevy-core` and not on `opts-bevy`; `opts-bevy` depends on `opts-spatial-zones`. No cycle. This meets the first condition of decision 0098 (Q1).
+- The second condition, the rule written into the standards, changes a rule text that the owner applies. The ticket closes as superseded after that.

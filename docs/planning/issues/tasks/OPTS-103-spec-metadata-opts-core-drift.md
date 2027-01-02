@@ -2,15 +2,15 @@
 id: OPTS-103
 type: task
 title: "Correct the parser metadata of the format specs"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: [18703f1a]
+commits: [18703f1a, 22672f1c]
 labels: []
 created: 2026-11-27
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-103 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation; misleads readers who follow a parser row) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: metadata rows and spec prose corrected (`18703f1a`); Done-when 1 and 2 met 2026-11-30, 3 and 4 open |
+| **Status** | done: metadata corrected and the decisions of 0095 applied (`18703f1a`, `22672f1c`) |
 
 ## Progress (2026-11-29)
 
@@ -103,3 +103,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Narrow the row to weather and chrono `.dsc`; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Decision 2027-01-02: Fix `inventory.md:86` under this ticket; mismatches 3 and 6 to 11 get a ticket; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
   Follow-up: a new ticket is needed.
+
+## Completion (2027-01-02)
+
+2027-01-02 swarm b04: done. Done-when 1 to 4 were met on 2026-11-30 and 2026-12-31 (see above). Applied now (`22672f1c`): `texture-cfg.md` says `[terrainmapping]` is out of scope; the `environment.md` `.dsc` row is narrowed to the real readers; the `.rra` mark in `inventory.md` is `◐`; mismatches 3 and 6 to 11 are [OPTS-356](OPTS-356-report-02-mismatches-3-and-6-to-11.md).

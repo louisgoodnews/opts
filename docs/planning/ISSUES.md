@@ -2,9 +2,9 @@
 
 # Issues
 
-328 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+330 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (92)
+## Backlog (94)
 
 - [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [OPTS-177](issues/tasks/OPTS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -98,12 +98,14 @@
 - [OPTS-352](issues/tasks/OPTS-352-validators-are-a-specification-only-opts-edit-has-no.md) Validators are a specification only: opts-edit has no validate module, and CheckKind has no mesh or texture kind · task · low · docs · research
 - [OPTS-353](issues/tasks/OPTS-353-no-export-rule-for-mesh-paths-that-resolve-under.md) No export rule for mesh paths that resolve under neither folder (1.2 % of corpus references) · task · low · docs · research
 - [OPTS-354](issues/tasks/OPTS-354-last-updated-dates-in-the-sco-and-o3d-pages.md) Last-updated dates in the sco and o3d pages are older than the addenda they cite · task · low · docs · research
+- [OPTS-355](issues/tasks/OPTS-355-which-listed-map-tiles-omsi-requires.md) Which listed map tiles OMSI requires to exist · task · low · docs · research
+- [OPTS-356](issues/tasks/OPTS-356-report-02-mismatches-3-and-6-to-11.md) Resolve mismatches 3 and 6 to 11 of the format coverage report · task · low · docs · research
 
 ## Ready (0)
 
 _None._
 
-## In Progress (122)
+## In Progress (111)
 
 - [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · critical · M-0186
 - [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · critical · M-0187
@@ -128,12 +130,6 @@ _None._
 - [OPTS-083](issues/tasks/OPTS-083-audit-against-coding-rules.md) Audit the codebase against the coding rules · task · high
 - [OPTS-084](issues/epics/OPTS-084-epic-split-opts-game-state.md) Epic: split opts-game-state into smaller crates · epic · high
 - [OPTS-085](issues/epics/OPTS-085-epic-split-opts-traffic.md) Epic: split opts-traffic into smaller crates · epic · high
-- [OPTS-094](issues/tasks/OPTS-094-move-in-source-tests-to-tests-dirs.md) Move the tests out of src/ into their own tests/ directories · task · high
-- [OPTS-095](issues/tasks/OPTS-095-opts-bevy-dependency-cycle.md) The opts-bevy dependency cycle blocks Bevy routing for crate splits · task · high
-- [OPTS-098](issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md) Reconcile the evidence legend and the "no mutation tests" statements · task · high
-- [OPTS-099](issues/tasks/OPTS-099-model-cfg-mesh-base-rule.md) Settle the base folder of `[mesh]` in model.cfg · task · high
-- [OPTS-100](issues/tasks/OPTS-100-texture-fallback-chain.md) Settle the texture fallback chain against the spec and the code · task · high
-- [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) Trace the readers of .prt, .hole, .dsc and .mp3 · task · high
 - [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) Epic: decouple the five crates from Bevy through the opts-bevy facade · epic · high
 - [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) Epic: direct Bevy dependencies outside the exempt crates (rule 4) · epic · high
 - [OPTS-136](issues/bugs/OPTS-136-glass-brightens-with-ao.md) Window glass brightens and speckles with screen-space ambient occlusion on · bug · high · M-0175
@@ -191,11 +187,6 @@ _None._
 - [OPTS-078](issues/tasks/OPTS-078-ai-scripts-near-the-player.md) AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model · task · low · M-0103
 - [OPTS-090](issues/epics/OPTS-090-epic-split-opts-light-quality.md) Epic: split opts-light-quality into smaller crates · epic · low
 - [OPTS-092](issues/epics/OPTS-092-epic-split-opts-spatial-zones.md) Epic: split opts-spatial-zones into smaller crates · epic · low
-- [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) Epic: opts-debugger, a development toolkit crate · epic · low
-- [OPTS-101](issues/tasks/OPTS-101-dangling-bump-map-and-scenery-texture-references.md) Explain the dangling bump-map and scenery texture references · task · low
-- [OPTS-103](issues/tasks/OPTS-103-spec-metadata-opts-core-drift.md) Correct the parser metadata of the format specs · task · low
-- [OPTS-104](issues/tasks/OPTS-104-spec-only-file-types-decision.md) Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf) · task · low
-- [OPTS-105](issues/tasks/OPTS-105-map-tile-existence-recount.md) Re-count the map tiles that exist and fix the spec figure · task · low
 - [OPTS-107](issues/tasks/OPTS-107-inventory-count-reconciliation.md) Reconcile the install counts used by the specs · task · low
 - [OPTS-108](issues/tasks/OPTS-108-knowledge-hub-validation-check.md) Build the knowledge hub validation check and make the counts re-runnable · task · low
 - [OPTS-109](issues/epics/OPTS-109-epic-omsi-reader-foundation.md) Epic: an OMSI reader foundation (file lookup and reading, text and binary branches) · epic · low
@@ -228,8 +219,12 @@ _None._
 - [OPTS-208](issues/stories/OPTS-208-bench-kit-sdk-kits-bench.py-spec-check-and-gltf-export.md) Bench kit `sdk/kits/bench.py`: spec check and glTF export · story · low · M-0201
 - [OPTS-209](issues/stories/OPTS-209-module-28-assets-fast-khronos-validator-and-stdlib-counts-and-bounds.md) Module `28-assets` (fast): Khronos validator and stdlib counts and bounds · story · low · M-0201
 
-## Blocked (19)
+## Blocked (25)
 
+- [OPTS-095](issues/tasks/OPTS-095-opts-bevy-dependency-cycle.md) The opts-bevy dependency cycle blocks Bevy routing for crate splits · task · high
+- [OPTS-098](issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md) Reconcile the evidence legend and the "no mutation tests" statements · task · high
+- [OPTS-100](issues/tasks/OPTS-100-texture-fallback-chain.md) Settle the texture fallback chain against the spec and the code · task · high
+- [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) Trace the readers of .prt, .hole, .dsc and .mp3 · task · high
 - [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · high · M-0188
 - [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · high · blocked by OPTS-318
 - [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · medium · M-0202 · blocked by OPTS-223
@@ -246,11 +241,13 @@ _None._
 - [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) Epic: chain-cache key from a generator fingerprint instead of a constant (P1) · epic · medium · research · performance · textures · blocked by OPTS-326
 - [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · medium · research · build · tests
 - [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · medium · research · performance · streaming · blocked by OPTS-326
+- [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) Epic: opts-debugger, a development toolkit crate · epic · low
+- [OPTS-105](issues/tasks/OPTS-105-map-tile-existence-recount.md) Re-count the map tiles that exist and fix the spec figure · task · low
 - [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · low · M-0201 · blocked by OPTS-208
 - [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by OPTS-270, OPTS-271
 - [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326
 
-## Closed (95)
+## Closed (100)
 
 - [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
@@ -271,6 +268,8 @@ _None._
 - [OPTS-059](issues/bugs/OPTS-059-barrier-animation-spandau.md) Barrier animations are broken (Berlin Spandau, Btfh Indira-Gandhi-Strasse) · bug · high · completed
 - [OPTS-080](issues/gaps/OPTS-080-sd200-acceleration-range.md) SD200 acceleration range is not checked against the reference · gap · high · M-0097 · completed
 - [OPTS-093](issues/epics/OPTS-093-epic-code-audit-and-monitoring.md) Epic: code audit, size overruns and budget monitoring · epic · high · wont-do
+- [OPTS-094](issues/tasks/OPTS-094-move-in-source-tests-to-tests-dirs.md) Move the tests out of src/ into their own tests/ directories · task · high · completed
+- [OPTS-099](issues/tasks/OPTS-099-model-cfg-mesh-base-rule.md) Settle the base folder of `[mesh]` in model.cfg · task · high · completed
 - [OPTS-259](issues/bugs/OPTS-259-native-pack-error-too-large-on-windows.md) The Windows check fails because NativePackError is too large · bug · high · M-0207 · completed
 - [OPTS-147](issues/bugs/OPTS-147-vehicle-menu-transparent-and-not-clickable.md) The in-game vehicle menu has no background, and its buttons do not respond to clicks · bug · high · completed
 - [OPTS-183](issues/tasks/OPTS-183-perf-q4-static-merging-setting.md) Owner decision Q4: productise static merging as a setting now? · task · high · M-0189 · completed
@@ -336,6 +335,9 @@ _None._
 - [OPTS-089](issues/epics/OPTS-089-epic-split-opts-challenge.md) Epic: split opts-challenge into smaller crates · epic · low · M-0172 · completed
 - [OPTS-091](issues/epics/OPTS-091-epic-split-opts-shell-keys.md) Epic: split opts-shell-keys into smaller crates · epic · low · completed
 - [OPTS-097](issues/tasks/OPTS-097-correct-current-glossary-and-redirect.md) Correct the current glossary and redirect it to the knowledge hub · task · low · completed
+- [OPTS-101](issues/tasks/OPTS-101-dangling-bump-map-and-scenery-texture-references.md) Explain the dangling bump-map and scenery texture references · task · low · completed
+- [OPTS-103](issues/tasks/OPTS-103-spec-metadata-opts-core-drift.md) Correct the parser metadata of the format specs · task · low · completed
+- [OPTS-104](issues/tasks/OPTS-104-spec-only-file-types-decision.md) Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf) · task · low · completed
 - [OPTS-106](issues/tasks/OPTS-106-omsi-version-conflict.md) Settle the OMSI version scheme used by the hub · task · low · completed
 - [OPTS-125](issues/bugs/OPTS-125-script-text-install-root-guard.md) Script-text path resolver ignores the install root · bug · low · completed
 - [OPTS-129](issues/gaps/OPTS-129-roadmap-x-line-hash.md) roadmap checked lines cite no commit hash (H01 extension, deferred) · gap · low · completed

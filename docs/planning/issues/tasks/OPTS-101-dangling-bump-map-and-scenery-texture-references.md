@@ -2,15 +2,15 @@
 id: OPTS-101
 type: task
 title: "Explain the dangling bump-map and scenery texture references"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: [dfc7c169]
+commits: [dfc7c169, defb3a98]
 labels: []
 created: 2026-11-27
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-101 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (visual; the affected meshes still load) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: bump-map binding and fallback on `master` (`dfc7c169`, `texture_bump_map`); Q-R02 and Q-R09 runtime tests and the in-game bump-map look are open |
+| **Status** | done: groups and recount in report 07, outcome stated in `model_cfg.md` and `sco.md` (`defb3a98`); Q-R02 and Q-R09 stay open, need a game run |
 
 ## Problem
 
@@ -100,3 +100,12 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Record the 6,067 names as dangling, with count and scan; OMSI's behaviour stays ❓; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: Cite 2,863 with its scan and mark 5,274 as a discrepancy; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Test a missing name with a fixture; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Completion (2027-01-02)
+
+2027-01-02 swarm b04: done.
+
+- [x] Bump-map groups and the scenery recount, with the scan commands: [report 07](../../../knowledge/reports/07-texture-dangling.md) (`defb3a98`).
+- [x] Q-R02 stays open (6,067 remaining) and Q-R09 stays open (2,863 remaining).
+- [x] `model_cfg.md` (`[matl_bumpmap]`) and `sco.md` (texture row) state the outcome with tags.
+- [x] Report 04 is not edited; `model_cfg.md` cites report 07.

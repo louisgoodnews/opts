@@ -2,7 +2,7 @@
 id: OPTS-096
 type: epic
 title: "Epic: opts-debugger, a development toolkit crate"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-096 (owner request, 2026-11-26) |
 | **Severity** | minor (development tooling; no player-visible change) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: the crate has the `frames` and `escapes` tools (`092d018b`, `358b4bb0`); further tools, the server dump commands and the done-when items remain |
+| **Status** | blocked: the server dump commands need a review before merge and no reviewer is named; the owner also has to assign the milestone (decision 0098, OPTS-096 Q1) |
 
 ## Problem
 
@@ -110,3 +110,11 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Assign it to the phase that owns development tooling; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: An own client inside `opts-debugger`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Answered: the trace types come through `opts-bevy`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b04: blocked, the server dump commands need a review before merge and no reviewer is named; the owner also has to assign the milestone (decision 0098, OPTS-096 Q1)
+
+- Done-when 1 and 3 are met: the research document and the 2026-11-26 decisions exist, and no other `crates/*/Cargo.toml` depends on `opts-debugger`.
+- Done-when 2: the crate and its graph row exist; `docs/dev/crate-budget.txt` no longer exists, so there is no budget entry.
+- Not built: `bundle`, `timing`, `trace` and `client` are stub files of 4 to 5 lines; `entity.*`, `resource.*` and `asset.*` are listed in `opts-cli` and not implemented by the server (decision 4 of 2026-11-26 requires a review).

@@ -2,7 +2,7 @@
 id: OPTS-098
 type: task
 title: "Reconcile the evidence legend and the \"no mutation tests\" statements"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-098 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (the hub's source policy depends on which mutation claims are valid) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: legend and three headers reconciled (`e9e30085`); open for the owner: the mutation records (not in the repository) and the items under "Left for the owner" |
+| **Status** | blocked: no record of any Mutation Kit test ID is in the repository, so Done-when 3 and 4 cannot be met |
 
 ## Problem
 
@@ -139,3 +139,10 @@ Taken by the decision agent under the owner's advance authorisation.
 - **R8.** Decision 2027-01-02: Update `strategy.md` and the ticket to the real number, including the tags added by R5 and R7; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **R9.** Decision 2027-01-02: Keep the icon and the legend note; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **R10.** Decision 2027-01-02: Confirm Q-M11; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b04: blocked, no record of any Mutation Kit test ID is in the repository, so Done-when 3 and 4 cannot be met
+
+- The owner has to add the Mutation Kit 1 and 2 results or name where they are kept.
+- The decisions R1 to R10 of [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md) (demotions, new tag `[T]`, legend and strategy text) are **not applied yet**; that part is documentation work that needs no records.

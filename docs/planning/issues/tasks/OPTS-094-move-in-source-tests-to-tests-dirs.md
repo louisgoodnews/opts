@@ -2,15 +2,15 @@
 id: OPTS-094
 type: task
 title: "Move the tests out of src/ into their own tests/ directories"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [OPTS-093]
-commits: [1dd6a911]
+commits: [1dd6a911, 32f3a4b3, f6a2b9ef]
 labels: []
 created: 2026-11-26
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-094 (owner decision, 2026-11-26) |
 | **Severity** | major (budget accounting; the split counts depend on it) |
 | **Milestone** | none; owned by OPTS-093 (code audit, restructuring and monitoring) |
-| **Status** | in progress: batch B1 landed (`1dd6a911`); the other crates remain. Owner decisions 2026-12-21 and 2026-12-22: move all test modules into tests/ directories, including the 362 sibling tests.rs files (2026-12-22: the issue's count is the target; the planning count of 355 is not used), one crate at a time; where a moved test needs a private item, make it `pub` and hide it from the rustdoc (widening route A, owner decision 2026-12-22), and list every widening in the issue before merging. |
+| **Status** | done: every test module is in a tests folder (`32f3a4b3`, `f6a2b9ef`) |
 
 ## Problem
 
@@ -53,7 +53,7 @@ the limit. In `opts-traffic`, 2,394 of 6,103 counted lines are tests (see the cr
 ## Done when
 
 - The structure audit's `code` column no longer includes test code in any crate.
-- Each crate's budget is at its measured size, and no budget was raised.
+- ~~Each crate's budget is at its measured size, and no budget was raised.~~ Removed 2027-01-02 (decision 0098, OPTS-094 Q2).
 - Every moved test still exists, unedited.
 
 **Batch B1 (2026-12-22, `agent/iss094-batch1`):** `opts-wav` moved: `src/tests.rs` to `tests/decode.rs`, six tests pass (`cargo test -p opts-wav`); 0 widenings needed.
@@ -106,3 +106,13 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: No private item is widened; the tests become child modules by decision 0094; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: Remove the budget clause from the epic; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Per-crate tests in each batch; the batch run of the build queue is the gate; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Completion (2027-01-02)
+
+2027-01-02 swarm b04: done.
+
+- [x] The audit's code column holds no test code: `python3 scripts/migration/move_inline_tests.py --check` exits 0, no inline test body is left under `crates/*/src`, and no `tests.rs` file is left outside a `tests/` folder (`f6a2b9ef`). `python3 scripts/structure_audit.py check`: 0 regressions.
+- [x] Budget clause: removed by decision [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md) (OPTS-094 Q2).
+- [x] Every moved test still exists, unedited: 357 files renamed with `git mv` to `<dir>/tests/unit.rs`, six inline modules to `<module>/tests/<name>.rs`. Only relative `include_str!` and `#[path]` lines changed (one directory deeper). `cargo check --tests --all-features` of the touched crates exits 0.
+
+No private item was widened (decision 0098, Q1).

@@ -2,15 +2,15 @@
 id: OPTS-104
 type: task
 title: "Decide the status of the spec-only file types (.rdy, .rra, .ocu, .amf, .oop, .olf)"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [OPTS-110, OPTS-115]
-commits: []
+commits: [22672f1c]
 labels: []
 created: 2026-11-27
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-104 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (documentation accuracy; `.rdy` is large) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: owner decision 2026-12-21: keep the .rdy cache; readers exist for all six types (OPTS-110 to OPTS-115); spec status stays draft and the done-when items are not all checked ([research note](../../../dev/research/iss104-2026-12-24.md)) |
+| **Status** | done: status lines, `.rdy` decision and the inventory mark are in place (`22672f1c`) |
 
 ## Problem
 
@@ -87,3 +87,13 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Keep the `.rdy` cache; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: `.oop` and `.olf` stay tooling readers, documented as not used by the game; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Decision 2027-01-02: Close only after the `.rra` mark in the inventory is fixed (OPTS-103 Q3); see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Completion (2027-01-02)
+
+2027-01-02 swarm b04: done.
+
+- [x] Each of the six types has a status line in `misc-types.md`; a grep over `crates/*/src` and manifests finds no consumer of the six reader crates (one mention in `opts-omsi-ocu/src/lib.rs` names `opts-omsi-oop`).
+- [x] `.rdy`: keep the cache, owner, 2026-12-21.
+- [x] `python3 scripts/crate_graph.py --check`: 0 differences.
+- [x] The `✅` for `.rra` is gone from `inventory.md` (`22672f1c`).
+- `.oop` and `.olf` are documented as not used by the game (decision 0095, Q2).
