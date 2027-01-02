@@ -17,3 +17,11 @@ Propose deterministic delivery at explicit simulation phases, stable ordering, b
 ## Integration and validation
 
 Inventory existing Rust/Bevy messages, simulation events, Anima/VBL host interfaces, replay and event/disruption concepts before choosing crate placement or adapters. Prefer reuse over a competing event bus. First vertical slice: vehicle door state transition emits a typed event, an Anima continuation waits for the matching vehicle, resumes once and requests a permitted action. Test ordering, multiple subscribers, cancellation, timeout, errors, unload, queue limits, save/restore and headless replay. Benchmark overhead. No code or CI validation is claimed.
+
+## Owner-confirmed single source of truth
+
+All native systems expose relevant authoritative state transitions through one documented public event contract. No competing public event buses or bypasses for relevant changes. Commands request changes; owning systems validate and commit them; confirmed events describe committed facts. State and publication must remain consistent through failure and recovery. Anima, mods, Bevy adapters, Analytics and Connect consume the same authoritative facts. Internal parallel queues and transient presentation notifications may exist without becoming competing authorities.
+
+## Open decision: event sourcing
+
+Distinguish canonical event publication with authoritative state stores from full event sourcing, where the durable event log is the canonical state history and state is reconstructed from events and checkpoints. The owner has not yet selected between these storage models. Evaluate numerical state, replay completeness, event volume, schema migration, atomic publication and performance before an ADR. Test rejected commands, publication completeness and subscriber consistency. No implementation or CI validation is claimed.
