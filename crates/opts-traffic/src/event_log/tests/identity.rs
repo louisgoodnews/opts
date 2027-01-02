@@ -20,6 +20,21 @@ fn a_new_epoch_counts_from_zero_and_keeps_the_readers_place() {
 }
 
 #[test]
+fn a_reader_is_told_that_the_world_was_reset_before_it_gets_the_new_records() {
+    let mut l = log(4);
+    let mut reader = l.reader();
+    arrive(&mut l, 1);
+    assert_eq!(stations(&l, &mut reader), Ok(vec![1]));
+    l.start_session(4);
+    arrive(&mut l, 2);
+    let told = format!("{:?}", stations(&l, &mut reader));
+    assert_eq!(told, "Err(EpochChanged { from: 0, to: 1 })");
+    let records: Vec<_> = l.read(&mut reader).unwrap().collect();
+    assert_eq!(records.len(), 1);
+    assert_eq!((records[0].epoch, records[0].seq), (1, 1));
+}
+
+#[test]
 fn a_clone_is_another_world_with_an_empty_log() {
     let mut l = log(4);
     arrive(&mut l, 1);
