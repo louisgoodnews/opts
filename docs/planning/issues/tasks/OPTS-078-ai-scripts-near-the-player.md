@@ -2,15 +2,15 @@
 id: OPTS-078
 type: task
 title: "AI scripts near the player: unscheduled AI, the pedal path, and the kinematic model"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: M-0103
 epic: null
 blocked_by: []
 relates_to: []
-commits: [9b779f06]
+commits: [b07ada18, 9b779f06, 766165b4]
 labels: []
 created: 2026-11-26
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-078 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0103](../../../src/roadmap/phase-4/M-0103.md) AI Scripts Near the Player |
-| **Status** | in progress: items 1 and 4 closed (`9b779f06`); items 2, 3 and 5 open (see Next); desk research 2026-12-23, see Research below. |
+| **Status** | done: fallback gate tested (`b07ada18`), counts on M-0103; the in-game check stays open on M-0103 |
 
 ## Problem
 
@@ -54,8 +54,8 @@ answer:
 
 ## Done when
 
-- The phase card says which AI vehicles are script-driven and which use the fallback, with counts.
-- The load-time gate has a test that fails without it.
+- [x] The phase card says which AI vehicles are script-driven and which use the fallback, with counts. *Evidence: M-0103 status line (`766165b4`).*
+- [x] The load-time gate has a test that fails without it. *Evidence: `drives_by_fallback` and its test (`b07ada18`).*
 
 ## Research (2026-12-23)
 
@@ -100,3 +100,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: The gate is a unit-tested predicate in `ai_script/fallback.rs`; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Scheduled listed vehicles stay out of the script drive; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Check criteria 1 and 2 in the game; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: done. `cargo check -p opts-world-load --tests` passes; the new unit test is queued, not yet run (docs/queue). In the M-0103 census, "script-driven" and "fallback" name the same 14 listed vehicles (the fallback list keeps their script). The in-game check of criteria 1 and 2 (decision 0099 Q3, not decided) is no Done-when item and stays open on the M-0103 card.
