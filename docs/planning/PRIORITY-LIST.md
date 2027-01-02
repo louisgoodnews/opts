@@ -98,7 +98,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 90 | [OPTS-253](issues/tasks/OPTS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | in-progress | M-0208 | - |
 | 91 | [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | blocked | M-0208 | - |
 | 92 | [OPTS-256](issues/tasks/OPTS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | blocked | M-0208 | - |
-| 93 | [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
+| 93 | [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | blocked | M-0208 | - |
 | 94 | [OPTS-258](issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
 | 95 | [OPTS-260](issues/tasks/OPTS-260-anima-lexer.md) | Anima lexer | task | medium | - | in-progress | M-0209 | - |
 | 96 | [OPTS-261](issues/tasks/OPTS-261-anima-parser-declarations.md) | Anima parser: declarations and types | task | medium | - | blocked | M-0209 | OPTS-260 |
