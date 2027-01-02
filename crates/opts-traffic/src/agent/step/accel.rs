@@ -85,6 +85,7 @@ impl TrafficWorld {
         }
         self.stats.hard_brakes += hard;
         self.time += dt;
+        self.log.begin_substep(dt);
         self.update_stops();
         travel
     }

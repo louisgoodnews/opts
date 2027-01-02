@@ -157,6 +157,17 @@ Principles:
 
 ---
 
+### Event log (2027-01-02)
+
+`TrafficWorld` publishes canonical facts in an append-only log ([ADR-0062](../adr/0062-canonical-simulation-event-contract.md), module `opts_traffic::event_log`). The first slice has one fact, `traffic.arrived_at_stop`: one record per stop of an agent's running order.
+
+- **Reading.** `world.event_log().reader()` makes a reader at the tail and `read(&mut reader)` returns the records it has not seen. Readers are independent. The host offers the same log as `TrafficState::event_log()`, so a Bevy system and a headless run read the same records.
+- **Retention.** The log is a ring of 1024 records by default (`EventLogConfig::with_capacity`), not a history. A reader that fell behind gets `ReadError::Gap` and goes on with the oldest record that is left. `EventLog::stats()` reports utilisation, high-water mark and the number of overwritten records.
+- **Identity.** Session, world, epoch, substep (`seq`) and source (agent and stop ordinal). `reset` and `replace_graph` start a new epoch; a cloned world gets a new `world_id` and an empty log. A new session (`configure_traffic`) resets the same world, so readers keep their place.
+- **Time.** `sim_time` is the sum of the substeps' `dt` in the epoch. The `clock` in the payload is the time of day, which the host may set back.
+
+Every other `TrafficEvent`, and the consumers of arrivals that existed before, still use `drain_events`; draining does not touch the log.
+
 ### Density model (2026-10-17)
 
 Measured on the 40+ installed maps (Phase B of the Berlin-Spandau analysis,

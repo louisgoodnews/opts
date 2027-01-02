@@ -166,3 +166,7 @@ pub fn move_traffic(
         state.world.despawn(id);
     }
 }
+
+#[cfg(test)]
+#[path = "motion/tests/unit.rs"]
+mod tests;

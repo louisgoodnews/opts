@@ -27,7 +27,7 @@ pub fn configure_traffic(
         .and_then(|a| a.0.traffic)
         .or_else(|| user.and_then(|u| u.raw("gameplay.traffic")?.parse().ok()))
         .unwrap_or(DEFAULT_TRAFFIC_BASELINE);
-    *state = TrafficState::default();
+    state.start_session();
     *pool = TrafficPool::default();
     *sched = ScheduledTraffic::default();
     // Incident lanes belong to the graph that is replaced here.

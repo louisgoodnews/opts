@@ -28,6 +28,7 @@
 
 pub mod agent;
 pub mod course;
+pub mod event_log;
 pub mod input;
 pub mod lanechange;
 pub mod obstacles;
@@ -50,6 +51,10 @@ pub use course::{
 };
 pub use density::{
     group_targets, weighted_pick, DensityCurve, LaneDensity, MAX_DENSITY_GROUPS, MEDIUM_DENSITY,
+};
+pub use event_log::{
+    ArrivedAtStop, EventIdentity, EventLog, EventLogConfig, EventLogStats, EventPayload,
+    EventReader, EventRecord, EventSource, EventType, Gap, ReadError,
 };
 pub use geometry::PathGeometry;
 pub use graph::{

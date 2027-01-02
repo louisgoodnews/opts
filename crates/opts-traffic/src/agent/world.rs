@@ -1,6 +1,7 @@
 //! Traffic world container, speed limits, graph replacement, and agent spawning.
 
 use super::*;
+use crate::event_log::{EventLog, EventLogConfig};
 
 mod access;
 mod clock;
@@ -10,6 +11,9 @@ mod speed;
 mod weather;
 
 /// Lane graph plus the agents driving on it.
+///
+/// A clone drives on like the original but publishes as a world of its own: its event log has a
+/// new `world_id` and starts empty (the `Clone` of [`EventLog`]).
 #[derive(Debug, Clone)]
 pub struct TrafficWorld {
     pub(crate) graph: LaneGraph,
@@ -17,6 +21,8 @@ pub struct TrafficWorld {
     next_id: u64,
     pub(crate) rng: Rng,
     pub(crate) events: Vec<TrafficEvent>,
+    /// The canonical facts; this world is their only publisher.
+    pub(crate) log: EventLog,
     /// Simulation time in seconds since the world was created.
     pub(crate) time: f64,
     /// Clock time (seconds of the day) at simulation time zero.
@@ -52,15 +58,36 @@ pub const HARD_BRAKE: f64 = 3.0;
 
 impl TrafficWorld {
     /// Creates an empty world; `seed` fixes every random choice (route branches). Lane changes
-    /// draw no random number.
+    /// draw no random number. Its event log has the default configuration; a host that reads the
+    /// log names the session and the world with [`Self::with_event_log`].
     #[must_use]
     pub fn new(graph: LaneGraph, seed: u64) -> Self {
+        Self::with_event_log(graph, seed, EventLogConfig::default())
+    }
+
+    /// Like [`Self::new`], with the identity and the capacity of the event log.
+    #[must_use]
+    pub fn with_event_log(graph: LaneGraph, seed: u64, config: EventLogConfig) -> Self {
+        Self::build(graph, seed, EventLog::new(config))
+    }
+
+    /// Starts over for session `session_id`, like a new world with `graph` and `seed`. The world
+    /// keeps its `world_id` and its event log, which starts a new epoch: readers keep their place
+    /// and no identity repeats.
+    pub fn reset(&mut self, graph: LaneGraph, seed: u64, session_id: u64) {
+        let mut log = std::mem::take(&mut self.log);
+        log.start_session(session_id);
+        *self = Self::build(graph, seed, log);
+    }
+
+    fn build(graph: LaneGraph, seed: u64, log: EventLog) -> Self {
         Self {
             graph,
             agents: Vec::new(),
             next_id: 1,
             rng: Rng::new(seed),
             events: Vec::new(),
+            log,
             stuck_after_s: STUCK_AFTER_S,
             time: 0.0,
             clock_base: 0.0,

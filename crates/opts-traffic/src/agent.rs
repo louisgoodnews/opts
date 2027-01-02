@@ -83,6 +83,8 @@ pub struct Agent {
     pub route: VecDeque<LaneId>,
     /// The stops of a scheduled vehicle in running order ([`TrafficWorld::push_stop`]).
     pub stops: VecDeque<StopPoint>,
+    /// Stops left behind (departed or missed): the ordinal of the first one in `stops`.
+    pub(crate) stops_done: u32,
     /// Seconds spent standing still because of a conflict zone.
     pub waiting_s: f64,
     /// Seconds standing still without a red light ahead (the "vehicle stuck" timer).

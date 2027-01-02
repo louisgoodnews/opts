@@ -1,5 +1,7 @@
 //! The lane network of the resident tiles and the agents on it: the state the traffic systems share.
 
+use std::sync::atomic::{AtomicU64, Ordering};
+
 use super::*;
 use opts_bevy::bevy::ecs::component::{
     Component, ComponentCloneBehavior, ComponentId, Mutable, RequiredComponentsRegistrator,
@@ -7,6 +9,7 @@ use opts_bevy::bevy::ecs::component::{
 };
 use opts_bevy::bevy::ecs::resource::Resource;
 use opts_bevy::resource_marker;
+use opts_traffic::{EventLog, EventLogConfig};
 
 /// The lane network of the resident tiles and the agents on it.
 pub struct TrafficState {
@@ -41,7 +44,34 @@ impl Component for TrafficState {
 
 impl Resource for TrafficState {}
 
+/// Seed of the traffic world's random choices.
+const TRAFFIC_SEED: u64 = 0x7AF1_C001;
+
+/// A `world_id` for the event log that no other traffic state of this process has.
+fn next_world_id() -> u64 {
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    NEXT.fetch_add(1, Ordering::Relaxed)
+}
+
 impl TrafficState {
+    /// Forgets the lanes and vehicles for a new session. The traffic world stays the same
+    /// publisher: its event log goes on with the next session id and a new epoch, so a reader
+    /// keeps its place and no identity repeats.
+    pub(super) fn start_session(&mut self) {
+        let session_id = self.world.event_log().session_id() + 1;
+        let mut world = std::mem::take(self).world;
+        world.reset(LaneGraph::default(), TRAFFIC_SEED, session_id);
+        self.world = world;
+    }
+
+    /// The canonical facts of the road traffic (ADR-0062), read-only. A system keeps its own
+    /// [`opts_traffic::EventReader`] and reads at any time; a headless run reads the same log
+    /// from its [`TrafficWorld`].
+    #[must_use]
+    pub fn event_log(&self) -> &EventLog {
+        self.world.event_log()
+    }
+
     /// The parked vehicles within `radius` metres of `centre` (session frame).
     pub(crate) fn parked_near(
         &self,
@@ -137,9 +167,11 @@ impl TrafficState {
 }
 
 impl Default for TrafficState {
+    /// No lanes and no vehicles, before the first session: session 0 of a new traffic world.
     fn default() -> Self {
+        let log = EventLogConfig::new(0, next_world_id()).unwrap_or_default();
         Self {
-            world: TrafficWorld::new(LaneGraph::default(), 0x7AF1_C001),
+            world: TrafficWorld::with_event_log(LaneGraph::default(), TRAFFIC_SEED, log),
             segments: HashMap::new(),
             signals: HashMap::new(),
             dirty: false,

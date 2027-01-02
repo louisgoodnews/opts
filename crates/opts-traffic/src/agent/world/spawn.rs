@@ -38,6 +38,7 @@ impl TrafficWorld {
             plan: VecDeque::new(),
             route: VecDeque::new(),
             stops: VecDeque::new(),
+            stops_done: 0,
             waiting_s: 0.0,
             stuck_s: 0.0,
             ignore_conflicts_until: 0.0,

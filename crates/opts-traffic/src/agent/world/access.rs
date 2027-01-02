@@ -1,6 +1,7 @@
 //! Access to the world's graph, agents and events, and the removal of agents.
 
 use super::*;
+use crate::event_log::EventLog;
 
 impl TrafficWorld {
     /// The lane graph.
@@ -44,6 +45,13 @@ impl TrafficWorld {
         let before = self.agents.len();
         self.agents.retain(|a| a.id != id);
         self.agents.len() != before
+    }
+
+    /// The log of canonical facts, for any number of independent readers. It is separate from
+    /// [`Self::drain_events`]: draining removes nothing here.
+    #[must_use]
+    pub fn event_log(&self) -> &EventLog {
+        &self.log
     }
 
     /// Takes the events raised since the last call.

@@ -2,7 +2,7 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Status** | 🟡 Design proposal (2026-11-16, M-0118 Phase B/C). No code written; the design is not approved |
+| **Status** | 🟡 Design proposal (2026-11-16, M-0118 Phase B/C). No code written; the design is not approved. For road traffic, [ADR-0062](../adr/0062-canonical-simulation-event-contract.md) replaces its log ownership and ordering ([event log](ai-traffic.md#event-log-2027-01-02)) |
 | **Milestone** | [M-0118](../roadmap/phase-11/M-0118.md) |
 | **Evidence** | [OMSI events and triggers](../formats/text/vehicles/events.md) (taxonomy, census, ordering facts), [bus script integration](bus-script-integration.md) (D6, Q-BSI-4, Q-BSI-5) |
 | **Consumers** | [M-0102](../roadmap/phase-4/M-0102.md) (sound), [M-0098](../roadmap/phase-4/M-0098.md) (trigger routing), [M-0115](../roadmap/phase-11/M-0115.md) (zones) |

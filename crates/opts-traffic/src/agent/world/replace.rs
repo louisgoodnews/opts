@@ -6,9 +6,10 @@ impl TrafficWorld {
     /// Swaps in a rebuilt graph (the resident tiles changed). Agents keep their lane when a lane
     /// with the same [`crate::graph::Lane::key`] exists and lose it otherwise; the latter are
     /// removed. Planned lanes that vanished cut the plan short. Returns the ids of the removed
-    /// agents.
+    /// agents. Starts a new epoch of the event log.
     pub fn replace_graph(&mut self, graph: LaneGraph) -> Vec<AgentId> {
         let old = std::mem::replace(&mut self.graph, graph);
+        self.log.start_epoch();
         let mut removed = Vec::new();
         let graph = &self.graph;
         self.agents.retain_mut(|a| {

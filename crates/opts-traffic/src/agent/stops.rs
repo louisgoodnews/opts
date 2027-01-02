@@ -12,6 +12,7 @@
 //! The clock is [`TrafficWorld::clock`] (seconds of the day), the one the timetable uses.
 
 use super::*;
+use crate::event_log::{ArrivedAtStop, EventPayload, EventSource};
 
 /// Within this distance (m) of its stop point, and slower than [`ARRIVED_SPEED`], a vehicle has
 /// arrived.
@@ -109,7 +110,8 @@ impl TrafficWorld {
             .map(|(_, off)| (off + stop.s - STOP_MARGIN_M + a.params.min_gap).max(0.0))
     }
 
-    /// Arrivals, departures and missed stops after a step (clock time of the world).
+    /// Arrivals, departures and missed stops after a step (clock time of the world). An arrival
+    /// is also published in the event log ([`crate::event_log`]).
     pub(super) fn update_stops(&mut self) {
         let clock = self.clock();
         let mut events = Vec::new();
@@ -120,11 +122,15 @@ impl TrafficWorld {
             while let Some(stop) = a.stops.front_mut() {
                 if stop.arrived_at.is_none() && stop.reached(a.lane, a.s, a.speed) {
                     stop.arrived_at = Some(clock);
-                    events.push(TrafficEvent::ArrivedAtStop {
-                        id: a.id,
-                        station: stop.station,
-                        clock,
-                    });
+                    let (id, station) = (a.id, stop.station);
+                    events.push(TrafficEvent::ArrivedAtStop { id, station, clock });
+                    self.log.publish(
+                        EventSource {
+                            agent: id,
+                            stop_ordinal: a.stops_done,
+                        },
+                        EventPayload::ArrivedAtStop(ArrivedAtStop { id, station, clock }),
+                    );
                 }
                 if stop.released(clock) {
                     events.push(TrafficEvent::DepartedStop {
@@ -133,6 +139,7 @@ impl TrafficWorld {
                         clock,
                     });
                     a.stops.pop_front();
+                    a.stops_done += 1;
                     continue;
                 }
                 // The lane of the stop is neither the vehicle's own, nor in its plan, nor on the
@@ -147,6 +154,7 @@ impl TrafficWorld {
                         station: stop.station,
                     });
                     a.stops.pop_front();
+                    a.stops_done += 1;
                     continue;
                 }
                 break;
