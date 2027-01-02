@@ -8,6 +8,9 @@ use opts_traffic::{
 use super::super::response::INCIDENT_STATION;
 use super::*;
 
+#[path = "retire.rs"]
+mod retire;
+
 const SEED: u64 = 11;
 
 fn graph() -> LaneGraph {
