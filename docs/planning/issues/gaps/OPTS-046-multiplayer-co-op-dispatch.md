@@ -83,3 +83,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Keep multiplayer as a deferred vision item; write the scope note when someone picks it up; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Server-authoritative, if it is ever picked up; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: No network crate is chosen now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Note (2027-01-02)
+
+2027-01-02 owner: multiplayer is not an explicit goal; research on player-hosted sessions, see [peer-hosting-2027-01-02.md](../../../dev/research/peer-hosting-2027-01-02.md). Its recommendations are proposals. The status of this ticket is unchanged.
