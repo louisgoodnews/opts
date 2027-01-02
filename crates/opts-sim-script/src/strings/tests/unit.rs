@@ -1,4 +1,4 @@
-//! Unit tests of `opts-sim/src/script/strings.rs`.
+//! Unit tests of `opts-sim-script/src/strings.rs`.
 
 use super::*;
 

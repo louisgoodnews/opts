@@ -2,15 +2,15 @@
 id: OPTS-061
 type: task
 title: "Split opts-bevy to make room under its line budget"
-status: in-progress
-resolution: null
+status: dropped
+resolution: obsolete
 priority: high
 severity: major
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [OPTS-065]
-commits: []
+commits: [af0f1868]
 labels: []
 created: 2026-11-25
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-061 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | to be triaged |
-| **Status** | in progress: stages 1 and 2 on master, budget gate removed 2026-11-27; the research suggests OPTS-065 supersedes this, not decided ([research note](../../../dev/research/iss061-2026-12-24.md)). |
+| **Status** | superseded: by [OPTS-065](../epics/OPTS-065-epic-split-opts-bevy.md) ([decision 0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md), Q1); the moves are on master (`af0f1868`). |
 
 ## Problem
 
@@ -122,3 +122,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: OPTS-061 is superseded by OPTS-065. Its status changes in a bookkeeping follow-up, because its acceptance items are not all met; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: No crate line budget. The file and function limits are the only size gate; crate totals are tracking figures; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: The Bevy rule text is corrected first; the remaining splits follow it; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: dropped as superseded by OPTS-065 (decision 0098, OPTS-061 Q1). The remaining split work of `opts-bevy` is tracked there.

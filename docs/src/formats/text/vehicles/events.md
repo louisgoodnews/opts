@@ -15,7 +15,7 @@
 ## 1. Summary
 
 1. OMSI has **two directions**: **triggers** go into a script (`{trigger:name}`), **events** come out of it (`(T.L.name)`, `(T.F.name)`, `(T.S.name)`). Sounds and announcements are the consumers of events; keys, mouse hot-spots and the engine are the sources of triggers. ✅ (census, code) 📚 ([`.osc`](osc.md), [`osc-guide`](osc-guide.md))
-2. Triggers and events share one **name table** in the VM, matched case-insensitively. A trigger and an event of the same name therefore carry the same identifier. ✅ code (`crates/opts-sim/src/script/run.rs` `trigger`, `names.events`) 📚 ([`osc-guide`](osc-guide.md))
+2. Triggers and events share one **name table** in the VM, matched case-insensitively. A trigger and an event of the same name therefore carry the same identifier. ✅ code (`crates/opts-sim-script/src/run.rs` `trigger`, `names.events`) 📚 ([`osc-guide`](osc-guide.md))
 3. **Events never run triggers in OPTS today.** `(T.L.name)` only queues an event. Whether OMSI runs a same-named `{trigger:name}` is ❓ (Q-OSC-007; 2 names in the corpus overlap, so the question matters little for the measured data).
 4. The corpus uses **2,194 distinct `(T.L.…)` names** in 64,669 call sites, **15 `(T.F.…)` payload names** in 709 sites and **one `(T.S.…)` name** in 6 sites (✅ census). The 2026-11-16 scratch census found no event name built at run time (0 non-literal names). The committed script, re-run on 2026-11-24, does not reproduce that: it finds 1,043 hyphenated accessors it cannot classify as literal (38 distinct names); see section 6.4.
 5. **97.16 %** (71,433 of the 73,521 `sound.cfg` `[trigger]` entries) name an event that some script of the corpus raises as `(T.L)` (✅ census re-run 2026-11-24, all vehicles and add-ons; `(T.F)` payload events are not counted here). The 98.1 % of the 2026-11-16 scratch census is **not reconciled** (about 690 entries; section 6.4). The distinct-name rate is 1,528 of 1,636 sound names (93.4 %). The earlier research report measured 90.3 % over the player buses only (📚 [report §4.5](../../../meta/bus-script-integration-2026-10-14.md)); the difference is scope, not a correction.
@@ -79,7 +79,7 @@ The reference-vehicle table in the appendix gives the class of each name per veh
 | Event or trigger | Parameter | Format | Evidence |
 | :--- | :--- | :--- | :--- |
 | `(T.L.name)` | none | the name only; the VM keeps no payload | ✅ code (`ScriptEvent { kind, name }`, no payload field) |
-| `(T.F.name)` | payload | the top string of the string stack (a `.wav` path relative to the vehicle, resolved case-insensitively); the GN92 builds `..\..\Announcements\…` | ✅ census (709 sites); 📚 [OSC](osc.md) Q-OSC-008. **OPTS does not carry it:** `ScriptEvent` has no payload field and the Bevy layer keeps the name only (✅ code, `crates/opts-sim/src/script/mod.rs`, `crates/opts-bevy/src/vehicle_script/system.rs`) |
+| `(T.F.name)` | payload | the top string of the string stack (a `.wav` path relative to the vehicle, resolved case-insensitively); the GN92 builds `..\..\Announcements\…` | ✅ census (709 sites); 📚 [OSC](osc.md) Q-OSC-008. **OPTS does not carry it:** `ScriptEvent` has no payload field and the Bevy layer keeps the name only (✅ code, `crates/opts-sim-script/src/lib.rs`, `crates/opts-bevy/src/vehicle_script/system.rs`) |
 | `(T.S.name)` | payload | ❓ (6 uses, one name) | ✅ census |
 | key trigger | none | pressed: `name`; released (held bindings only): `name_off` | 📚 [OSC guide](osc-guide.md); ✅ code (`vehicle_triggers/keys.rs`) |
 | mouse trigger | position | `mouse_x`, `mouse_y` during `_drag` | 📚 [OSC](osc.md) |
@@ -95,14 +95,14 @@ The reference-vehicle table in the appendix gives the class of each name per veh
 
 | # | Fact | Mark | Source |
 | :--- | :--- | :--- | :--- |
-| O1 | A trigger runs as its own top-level run with an empty stack and a zero register file; it runs between steps, in the order the host fires it, and runs to completion (no preemption) | 📚 ✅ code | [OSC runtime](../../../architecture/osc-runtime.md); `crates/opts-sim/src/script/run.rs` `trigger` |
+| O1 | A trigger runs as its own top-level run with an empty stack and a zero register file; it runs between steps, in the order the host fires it, and runs to completion (no preemption) | 📚 ✅ code | [OSC runtime](../../../architecture/osc-runtime.md); `crates/opts-sim-script/src/run.rs` `trigger` |
 | O2 | All blocks of one trigger name run, in file order | 📚 ✅ code | [OSC guide](osc-guide.md); `compiler.rs` `close` (cited there) |
-| O3 | Events raised during a run are queued and handed to the host **after** the step (`drain_events`), in raise order. The OSC runtime design says they carry the part id and payload (📚); the code's `ScriptEvent` carries the kind and the name only (✅ code, so the payload and part are not delivered today) | ✅ code | `crates/opts-bevy/src/vehicle_script/system.rs` (drain after `run_frame`); `crates/opts-sim/src/script/mod.rs` |
+| O3 | Events raised during a run are queued and handed to the host **after** the step (`drain_events`), in raise order. The OSC runtime design says they carry the part id and payload (📚); the code's `ScriptEvent` carries the kind and the name only (✅ code, so the payload and part are not delivered today) | ✅ code | `crates/opts-bevy/src/vehicle_script/system.rs` (drain after `run_frame`); `crates/opts-sim-script/src/lib.rs` |
 | O4 | The vehicle path keeps **at most 256 events per step** and drops the rest without a log line | ✅ code (**finding**) | `crates/opts-bevy/src/vehicle_script/system.rs:80-86` (`if raised.len() < 256`); the same cap in `consist_scripts.rs:80` |
 | O5 | The player sound layer takes the raised names in order; for each name **every** voice with a matching `[trigger]` starts (no exclusivity, no priority), gated by playback mode, viewpoint and `[conditionSingle]` | ✅ code | `crates/opts-game/src/player_sound/triggers.rs` `fire_player_triggers` |
 | O6 | The sound layer keeps the last 64 raised events for the diagnostics, and drops older ones | ✅ code | same file (`stats.events`) |
 | O7 | Key triggers are raised in binding order, once per frame, on exact modifiers (Shift and Ctrl must match exactly, Alt never matches) | ✅ code | `crates/opts-bevy/src/vehicle_triggers/keys.rs` (`just_pressed`, `just_released`) |
-| O8 | A trigger name no block answers returns "not handled"; the caller logs it at debug level and nothing else happens | ✅ code | `crates/opts-bevy/src/vehicle_triggers.rs` `raise`; `crates/opts-sim/src/script/run.rs` `trigger` returns `false` |
+| O8 | A trigger name no block answers returns "not handled"; the caller logs it at debug level and nothing else happens | ✅ code | `crates/opts-bevy/src/vehicle_triggers.rs` `raise`; `crates/opts-sim-script/src/run.rs` `trigger` returns `false` |
 | O9 | An AI vehicle keeps at most **8** pending events per frame; the next raise is dropped without a log | ✅ code (**finding**) | `crates/opts-game/src/vehicle_sound/events.rs` `AiEvents::raise` |
 | O10 | Key triggers reach the head part only; hot-spot clicks reach the part whose mesh was hit; engine triggers reach the head and every part that defines them | 📚 ✅ code | [OSC runtime](../../../architecture/osc-runtime.md) "Trigger routing"; `MouseTrigger.owner` |
 | O11 | **Priority** among events or triggers: none in the data, none in OPTS code | ✅ (absence) | this census; ❓ for OMSI |
@@ -910,7 +910,7 @@ Columns: class as in section 3.2; **NG272**, **SD200**, **HH109** give the flags
 
 - Corpus census of `Vehicles/`, `Addons/` and `Inputs/` of the installed OMSI 2 (read-only, text files as data), 2026-11-16; rules in section 2.
 - Committed script `scripts/omsi_event_census.py` run on the installed data, 2026-11-24 (branch `agent/m0118-census`); counts in section 6.4.
-- Code facts: `crates/opts-sim/src/script/mod.rs` (`ScriptEvent`), `crates/opts-sim/src/script/compiler/bytecode.rs` (`EventKind`), `crates/opts-sim/src/script/run.rs` (`trigger`), `crates/opts-bevy/src/vehicle_script/system.rs`, `crates/opts-bevy/src/vehicle_triggers.rs`, `crates/opts-bevy/src/vehicle_triggers/keys.rs`, `crates/opts-game/src/player_sound/triggers.rs`, `crates/opts-game/src/vehicle_sound/events.rs` (2026-11-16, branch `agent/m0118`).
+- Code facts: `crates/opts-sim-script/src/lib.rs` (`ScriptEvent`), `crates/opts-sim-script/src/compiler/bytecode.rs` (`EventKind`), `crates/opts-sim-script/src/run.rs` (`trigger`), `crates/opts-bevy/src/vehicle_script/system.rs`, `crates/opts-bevy/src/vehicle_triggers.rs`, `crates/opts-bevy/src/vehicle_triggers/keys.rs`, `crates/opts-game/src/player_sound/triggers.rs`, `crates/opts-game/src/vehicle_sound/events.rs` (2026-11-16, branch `agent/m0118`).
 - Documented facts are cited to existing OPTS pages (section 3 and 5 of this page).
 
 **Clean-room attestation (ADR-0002):** no OMSI binaries inspected; no OMSI asset, script text or sound committed; identifiers only.

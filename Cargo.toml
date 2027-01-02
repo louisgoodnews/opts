@@ -152,6 +152,7 @@ members = [
     "crates/opts-pedestrian-rules",
     "crates/opts-holidays",
     "crates/opts-sim-rail",
+    "crates/opts-sim-script",
     "crates/opts-tools",
     "crates/opts-debugger",
     "crates/opts-traffic",
@@ -284,6 +285,7 @@ opts-sim-pedestrian = { path = "crates/opts-sim-pedestrian" }
 opts-pedestrian-rules = { path = "crates/opts-pedestrian-rules" }
 opts-holidays = { path = "crates/opts-holidays" }
 opts-sim-rail = { path = "crates/opts-sim-rail" }
+opts-sim-script = { path = "crates/opts-sim-script" }
 opts-tools = { path = "crates/opts-tools" }
 opts-debugger = { path = "crates/opts-debugger" }
 opts-traffic = { path = "crates/opts-traffic" }

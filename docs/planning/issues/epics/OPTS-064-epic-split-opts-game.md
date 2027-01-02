@@ -2,15 +2,15 @@
 id: OPTS-064
 type: epic
 title: "Epic: split opts-game into smaller crates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [OPTS-062]
-commits: []
+commits: [cc49b5c0, e2d62689, 9acd320c]
 labels: []
 created: 2026-11-25
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-064 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | none; epic. Supersedes the open stages of [OPTS-062](../tasks/OPTS-062-split-opts-game.md) |
-| **Status** | in progress: stages 1 and 2 done on master, stage 3 open ([research note](../../../dev/research/iss064-2026-12-24.md)). |
+| **Status** | done: `opts-game/src` is 69,873 code lines, below the 80,000 tracking figure (`9acd320c`). |
 
 ## Problem
 
@@ -75,9 +75,9 @@ merged), before the pending feature branches (OPTS-042 to OPTS-054), which add s
 
 ## Done when
 
-- `opts-game` is at or below 80,000 code lines, measured by the audit.
-- Every split-out crate has a budget entry and a crate-graph row.
-- No consumer path changed (checked in the test phase).
+- [x] `opts-game` is at or below 80,000 code lines: `crates/opts-game/src` is 69,873 by the audit on `b05bc714` (integration tests in `crates/opts-game/tests` not counted).
+- [x] Every split-out crate has a crate-graph row (`scripts/crate_graph.py --check`: 0 differences). Budget entries were removed by decision 0098.
+- [x] No consumer path changed: `cargo check --all-targets` of `opts-sim-script`, `opts-sim`, `opts-world-load`, `opts-bevy`, `opts-game` and `opts-benchmark` on `b05bc714` passed (tests not run: the build queue is the gate).
 
 ## Notes
 
@@ -132,3 +132,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: The landed split (`opts-game-state` and its sub-crates) is stage 2; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: Yes, only through the Bevy facade; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: The 80,000-line target is a tracking figure; no gate is restored; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: done. All three "Done when" items are met; there is no line budget any more (decision 0098), so the budget-entry half of item 2 does not apply. Stages 3 and 4 (weather, `save`, `passengers`, `help` and the large modules) were means to reach the target and are not done; `passengers` would move first (decision 0098, OPTS-062 Q2).

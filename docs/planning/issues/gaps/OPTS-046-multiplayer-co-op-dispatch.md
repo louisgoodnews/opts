@@ -87,3 +87,16 @@ Taken by the decision agent under the owner's advance authorisation.
 ## Note (2027-01-02)
 
 2027-01-02 owner: multiplayer is not an explicit goal; research on player-hosted sessions, see [peer-hosting-2027-01-02.md](../../../dev/research/peer-hosting-2027-01-02.md). Its recommendations are proposals. The status of this ticket is unchanged.
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q1.** Decision 2027-01-02 (the owner): Multiplayer is not an explicit goal. A session hosted on a player's own computer may be explored later, at low priority. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **Q2.** Decision 2027-01-02: A listen server, if it is ever built. No lockstep. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **Q3.** Decision 2027-01-02: No crate now. Experiment E1 of the report decides; `bevy_replicon` with the renet adapter is tried first. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **H1.** Decision 2027-01-02: Yes. If peer hosting is built, this is the first version. A second driver comes later. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **H2.** Decision 2027-01-02: Yes, for the first version. The user text says plainly that some connections will fail. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **H3.** Decision 2027-01-02: Not in the first version. It is looked at again after E2, and only as an option that the player switches on. Its terms are then read first; whether they are acceptable stays open. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **H4.** Decision 2027-01-02: Correct all three places. They name replays and reproducible bug reports as the use of determinism, and no longer lockstep multiplayer. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **H5.** Decision 2027-01-02: No ticket now. The ticket is opened when someone picks the topic up. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.

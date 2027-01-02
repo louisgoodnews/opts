@@ -212,3 +212,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: One world load with a resource-presence log; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: The owner names the milestone; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q4.** Decision 2027-01-02: The list does not grow. `crate-graph.md` rule 4 already says so; the owner aligns the other places; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q3.** Decision 2027-01-02: None. What remains is the rule text and one game run. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
