@@ -69,3 +69,21 @@ fn a_set_parking_brake_holds_a_bus_on_a_slope() {
     run_on_slope(&mut sim, 0.1, 5.0);
     assert!(sim.chassis.forward_speed_m_s().abs() < 0.01);
 }
+
+/// Speed after 2 s from 10 m/s at zero throttle with `torque_nm` from the scripts.
+fn speed_after_releasing(torque_nm: f32) -> f32 {
+    let mut sim = scripted_bus(torque_nm, GearPosition::Drive, 0.0);
+    sim.chassis.local_velocity.y = 10.0;
+    for _ in 0..(2 * 64) {
+        sim.step(1.0 / 64.0);
+    }
+    sim.chassis.forward_speed_m_s()
+}
+
+/// Pins today's behaviour of the scripts' drive, which slice 2 of the electric drive must not
+/// change (decision 0102, answer 7): the cut removes a braking torque as well (OPTS-364). The
+/// electric drive has its own path, see `electric/tests/unit.rs`.
+#[test]
+fn the_zero_throttle_cut_also_removes_negative_script_torque() {
+    assert_eq!(speed_after_releasing(-6000.0), speed_after_releasing(0.0));
+}
