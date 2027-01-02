@@ -136,3 +136,22 @@ No Rust changes, tests or CI run. This completes a targeted first evidence pass 
 M-0118 explicitly excludes implementation. Retract earlier candidate assignment of OPTS-366 to M-0118; coordinate its existing consumers M-0102/M-0098/M-0115, select an implementation milestone through intake. Existing event-system.md is unapproved: keep per-world fan-out and diagnostics, distinguish commands from facts, reconcile Bevy frame sequence with simulation substep provenance and headless ownership. Any crate boundary change requires reviewed ADR; no new crate required by first slice. OPTS-366 now contains proposed bounded scope and test criteria. OPTS-367 must respect OPTS-223/255/258 and existing Anima semantics; OPTS-368 coordinates M-0184 and ADR0071 rather than duplicate OPTS-191.
 
 Review recommendation: approve the minimal slice contract before broader scheduler/world refactoring. Remaining blockers: implementation milestone assignment, all-branch ticket ID verification, generated planning checks, independent review of design and boundary decisions, incomplete provider/module inventory and local strict CI. Do not mark OPTS-365 done or OPTS-366 ready based on this evidence alone. No Rust changes or tests executed.
+
+## Intake and adversarial design review (2027-01-02)
+
+Pinned master `e8f303a52022af9f0111392b8ec832fedd3ebbdc`. PR 67 merged. Reviewed M-0098 (done, preserve routing), M-0102 (in progress, sound event bus), M-0115 (in progress, local zone messages), M-0118 (research only), and planning rules. Recommend dedicated implementation milestone for canonical simulation event infrastructure, with explicit links to these consumers; do not assign an ID or edit generated roadmap before checking concurrent allocations. This is a self-review, not the independent P-003 review.
+
+| Failure scenario | Required mitigation / falsification test |
+| --- | --- |
+| Arrival and departure in one host batch | Capture immutable occurrence payload at transition; test zero dwell and multiple substeps; preserve legacy consumer timing |
+| Two worlds or reused agent indices | Scope identity to world/session and agent lifetime; test distinct records; do not promise persistence yet |
+| Parallel producers assign sequence by arrival race | First slice single ordered producer; test repeatability for identical substeps; future scheduler must define deterministic merge |
+| Slow subscriber or queue overflow | Explicit retention and gap/error policy; no silent loss; test lagging reader and capacity boundary |
+| Handler recursively emits or mutates world | Read-only delivery in slice; future commands enter explicit phase; test no reentrant publication |
+| Failed state change publishes success | Publish only completed transition; test rejected/no-op transition; do not claim transaction rollback where none exists |
+| Legacy consumer drains before new reader | Single drain owner and immutable fan-out; test both readers and scheduled/incident behavior |
+| Save/load duplicates or skips events | Defer durable offsets to OPTS-368; label slice session-local, not replay-safe |
+| Render cadence changes substeps | Scope deterministic guarantee to identical substep inputs; do not claim frame-rate independence |
+| OMSI triggers conflated with domain facts | Keep compatibility adapter semantics and separate command/fact types; no legacy migration in first slice |
+
+Proposed ADR decision: canonical public event contract independent of Bevy, with domain-owned state and one publication owner; retain specialized internal channels; evaluate existing crate placement against ADR-0005 before proposing new boundary. Alternatives: Bevy-only log (headless coupling), universal event sourcing (continuous state mismatch), independent domain buses (competing public contracts). No ADR accepted here. No source changes, tests or CI. Remaining gates: independent review, milestone and ID allocation, generated planning checks, exact-head local CI. Keep ticket statuses unchanged.
