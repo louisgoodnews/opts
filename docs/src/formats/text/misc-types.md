@@ -133,7 +133,7 @@ Weather preset (84 files in the install: 9 in `Weather/`, the rest the scenarios
 
 ### `.oop`
 
-Option preset (75 files, `option_presets/…`). **Status 🟡 draft** (checked 2026-12-31). Reader: `opts-omsi-oop`, `opts_omsi_oop::parse(&[u8]) -> Result<OopFile, OopError>` (OPTS-114, commit `d66abe69`; all 75 installed files parse without error). No crate other than the reader imports it (grep, 2026-12-31). `opts-catalogue` classifies `.oop` by extension only (`crates/opts-catalogue/src/extract/refs.rs:15`); that is a catalogue entry, not a reader. Structure evidence [C], counted 2026-11-29 by script, no content kept:
+Option preset (75 files, `option_presets/…`). **Status 🟡 draft** (checked 2026-12-31). Reader: `opts-omsi-oop`, `opts_omsi_oop::parse(&[u8]) -> Result<OopFile, OopError>` (OPTS-114, commit `d66abe69`; all 75 installed files parse without error). No crate other than the reader imports it (grep, 2026-12-31): the game does not use it; it is a tooling reader (decision 0095, OPTS-104 Q2). `opts-catalogue` classifies `.oop` by extension only (`crates/opts-catalogue/src/extract/refs.rs:15`); that is a catalogue entry, not a reader. Structure evidence [C], counted 2026-11-29 by script, no content kept:
 
 - **Encoding:** 75/75 without BOM; CRLF line ends in 75/75; 74 pure ASCII, 1 with one non-ASCII byte that decodes as CP1252 (not UTF-8). 69 end in CRLF, 6 have no final line break.
 - **Size:** 1,243 / 1,578 / 1,773 bytes (min / median / max); 127–169 lines per file.
@@ -149,7 +149,7 @@ The reader types each value by its shape (`OopValue::Integer`, `Decimal`, `Text`
 
 ### `.olf`
 
-Language string table (42 files in `Languages/…`). **Status 🟡 draft** (checked 2026-12-31): structure from the install by observation; meanings ❓. No crate other than the reader imports it (grep, 2026-12-31); `opts-catalogue` classifies `.olf` by extension only (`crates/opts-catalogue/src/extract/refs.rs:16`). **Parser:** `opts-omsi-olf` (OPTS-115, commit `8559dad1`), `opts_omsi_olf::parse(&[u8]) -> Result<OlfFile, OlfError>` (text decoding: `decode_text`). Not keyword based: there are no `[keyword]` lines, so `opts-omsi-scan` does not apply.
+Language string table (42 files in `Languages/…`). **Status 🟡 draft** (checked 2026-12-31): structure from the install by observation; meanings ❓. No crate other than the reader imports it (grep, 2026-12-31): the game does not use it; it is a tooling reader (decision 0095, OPTS-104 Q2). `opts-catalogue` classifies `.olf` by extension only (`crates/opts-catalogue/src/extract/refs.rs:16`). **Parser:** `opts-omsi-olf` (OPTS-115, commit `8559dad1`), `opts_omsi_olf::parse(&[u8]) -> Result<OlfFile, OlfError>` (text decoding: `decode_text`). Not keyword based: there are no `[keyword]` lines, so `opts-omsi-scan` does not apply.
 
 | Property | Observed | Evidence |
 | :--- | :--- | :--- |

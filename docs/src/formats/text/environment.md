@@ -5,9 +5,9 @@
 | **Format Family** | Text (keyword-based) |
 | **File Extensions / Names** | `envir.cfg`, `Weather/*.owt`, `*_<LANG>.dsc`, `Weather/clouds.cfg`, `Weather/ICAO.txt`, `Situations/*.osn`, `*.osn_<a>_<b>.dds` |
 | **Parser Crate** | `opts-omsi-text`, `opts-omsi-weather` |
-| **Parser Module** | `opts_omsi_text::formats::envir` (`envir.cfg`), `opts_omsi_weather` (`.owt`, `clouds.cfg`, `.dsc`) |
+| **Parser Module** | `opts_omsi_text::formats::envir` (`envir.cfg`), `opts_omsi_weather` (`.owt`, `clouds.cfg`, weather `<Name>_<LANG>.dsc`). The only other `.dsc` reader is `opts_omsi_map` for `Chrono_<LANG>.dsc`; map and vehicle `.dsc` are not read |
 | **Encoding** | per file: CP1252, UTF-8, UTF-16LE (see below) |
-| **Status** | ✅ `.owt` / `clouds.cfg` / `.dsc` parsed and used ([weather](../../architecture/weather.md), corpus test over all 84 installed `.owt`); 🟡 `[groundwet]`, `[precip]` values 3–5 and `[press]` still unknown |
+| **Status** | ✅ `.owt` / `clouds.cfg` / weather `.dsc` parsed and used ([weather](../../architecture/weather.md), corpus test over all 84 installed `.owt`); 🟡 `[groundwet]`, `[precip]` values 3–5 and `[press]` still unknown |
 | **Last Updated** | 2026-10-17 |
 
 ---
