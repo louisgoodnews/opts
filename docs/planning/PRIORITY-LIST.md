@@ -46,7 +46,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 38 | [OPTS-176](issues/tasks/OPTS-176-perf-c3-opts-derived.md) | C3: new crate `opts-derived` (L1) for the content-addressed store | task | high | - | backlog | M-0198 | - |
 | 39 | [OPTS-178](issues/tasks/OPTS-178-perf-c5-opts-simd-math.md) | C5: new crate `opts-simd-math` (L1) for batched IDM and ground probes | task | high | - | backlog | M-0200 | - |
 | 40 | [OPTS-184](issues/tasks/OPTS-184-perf-q5-traffic-index-crate.md) | Owner decision Q5: approve ADR 0065 for the traffic index, and choose new crate or module | task | high | - | backlog | M-0196 | - |
-| 41 | [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) | Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? | task | high | - | in-progress | M-0187 | - |
+| 41 | [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) | Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? | task | high | - | blocked | M-0187 | - |
 | 42 | [OPTS-191](issues/tasks/OPTS-191-perf-replay-format.md) | Replay format for saved sessions and traffic runs | task | high | - | in-progress | M-0184 | - |
 | 43 | [OPTS-232](issues/tasks/OPTS-232-gate-change-based-selection.md) | Gate: run only what the change touches, with targeted tests | task | high | - | in-progress | - | - |
 | 44 | [OPTS-235](issues/tasks/OPTS-235-gate-commit-tier.md) | Gate: commit tier without tests, run before each commit | task | high | - | in-progress | - | - |
