@@ -2,9 +2,9 @@
 
 # Issues
 
-337 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
+338 issues by status. Closed issues stay in the Closed column so their resolution is visible. The hand-written board of current work is [BOARD.md](BOARD.md).
 
-## Backlog (101)
+## Backlog (102)
 
 - [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · critical · M-0186
 - [OPTS-177](issues/tasks/OPTS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · critical · M-0199 · deferred
@@ -58,6 +58,7 @@
 - [OPTS-318](issues/epics/OPTS-318-replay-driven-frame-benchmark.md) Epic: replay-driven frame benchmark from the scripted drive · epic · medium
 - [OPTS-323](issues/tasks/OPTS-323-anima-performance-spec-decisions.md) Anima performance: owner decisions D1 to D5 · task · medium · docs · decision
 - [OPTS-357](issues/epics/OPTS-357-epic-split-opts-world-load.md) Epic: split opts-world-load into smaller crates · epic · medium
+- [OPTS-364](issues/bugs/OPTS-364-zero-throttle-cut-removes-script-braking-torque.md) The zero-throttle cut also removes a braking wheel torque of the scripts · bug · medium
 - [OPTS-047](issues/gaps/OPTS-047-career-and-progression.md) Career and progression are promised but not planned · gap · low · M-0167
 - [OPTS-043](issues/gaps/OPTS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [OPTS-046](issues/gaps/OPTS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
