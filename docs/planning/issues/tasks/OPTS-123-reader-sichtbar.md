@@ -2,7 +2,7 @@
 id: OPTS-123
 type: task
 title: "Reader for `.sichtbar` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-123 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`fed7bf18`, spec `f47eeda0`, fixes `d0a53bfd`, 6/6 installed files parse); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: owner sign-off of the draft spec page is open (decision 0095); reader `fed7bf18` on `master` |
 
 ## Problem
 
@@ -51,8 +51,8 @@ the home of this reader.
 - [x] Every `.sichtbar` file of the installation is either parsed without error or listed with the reason
   it was not, in the spec page (`fed7bf18`; 6 of 6 parse; the spec page reports it).
 - [x] The spec page's status line and parser metadata match the code (spec commit, see the log).
-- `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists.
-- `python3 scripts/structure_audit.py check` exits 0.
+- [x] `docs/src/architecture/crate-graph.md` shows the consumers of the crate, once one exists (no consumer yet; the row lists the reader and its `opts-omsi-scan` edge; `crate_graph.py --check`: 0 differences, 2027-01-02).
+- [x] `python3 scripts/structure_audit.py check` exits 0 (run 2027-01-02).
 
 ## Review (2026-12-24)
 
@@ -82,3 +82,7 @@ Q1.
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Confirm the block-shape wording, then sign off; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, owner sign-off of the draft spec page is open (decision 0095); reader `fed7bf18` on `master`. Checked: the two unticked Done-when items are met (evidence above) and the block-shape wording of decision 0095 is in `sichtbar.md`. What remains is the owner's sign-off of that page (Q1).

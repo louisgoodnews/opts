@@ -171,7 +171,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 163 | [OPTS-120](issues/tasks/OPTS-120-reader-itx.md) | Reader for `.itx` files | task | low | minor | blocked | - | - |
 | 164 | [OPTS-121](issues/tasks/OPTS-121-reader-ipr.md) | Reader for `.ipr` files | task | low | minor | blocked | - | - |
 | 165 | [OPTS-122](issues/tasks/OPTS-122-reader-kennz.md) | Reader for `.kennz` files | task | low | minor | blocked | - | - |
-| 166 | [OPTS-123](issues/tasks/OPTS-123-reader-sichtbar.md) | Reader for `.sichtbar` files | task | low | minor | in-progress | - | - |
+| 166 | [OPTS-123](issues/tasks/OPTS-123-reader-sichtbar.md) | Reader for `.sichtbar` files | task | low | minor | blocked | - | - |
 | 167 | [OPTS-124](issues/tasks/OPTS-124-reader-dat.md) | Reader for `.dat` files | task | low | minor | in-progress | - | - |
 | 168 | [OPTS-130](issues/bugs/OPTS-130-texchange-masters-not-resolved.md) | Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour | bug | low | minor | in-progress | M-0120 | - |
 | 169 | [OPTS-132](issues/tasks/OPTS-132-glass-ao-extension.md) | Glass material extension and routing | task | low | minor | in-progress | M-0175 | - |
