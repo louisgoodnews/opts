@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 9 | 0 | 100 | 96 | 131 |
+| 8 | 0 | 100 | 96 | 132 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (9)
+## In Progress (8)
 
 - 🔴 [OPTS-290](issues/tasks/OPTS-290-water-per-map-water-textures-and-the-water-marker-rule.md) Water: per-map water textures and the [water] marker rule · task · M-0067
 - 🔴 [OPTS-291](issues/epics/OPTS-291-content-fidelity-pass-pedestrians-parked-and-driving-cars-hamburg-wupp.md) Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings · epic · M-0090
@@ -65,7 +65,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [OPTS-278](issues/tasks/OPTS-278-local-ci-green-run-of-the-local-ci-job-on-windows-and-macos.md) Local CI: green run of the local-ci job on Windows and macOS · task
 - 🟡 [OPTS-285](issues/tasks/OPTS-285-settings-registry-controls-rebind-and-gameplay-time-scale-rows.md) Settings registry: controls.rebind and gameplay.time_scale rows · task · M-0063
 - 🟡 [OPTS-298](issues/tasks/OPTS-298-script-effect-checks-s0-to-s5-audio-recorded-only.md) Script-effect checks S0 to S5; audio recorded only · task · M-0054
-- 🟢 [OPTS-048](issues/gaps/OPTS-048-challenges-and-scoring.md) Challenges and scoring have no plan · gap · M-0172
 
 ## Ready (0)
 
@@ -273,7 +272,7 @@ _None._
 - 🟢 [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · M-0210 · blocked by OPTS-270, OPTS-271
 - 🟢 [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · research · anima · performance · blocked by OPTS-326
 
-## Closed (131)
+## Closed (132)
 
 - 🔴 [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · M-0043 · completed
 - 🔴 [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · M-0183 · completed
@@ -370,6 +369,7 @@ _None._
 - 🟢 [OPTS-042](issues/gaps/OPTS-042-electric-state-of-charge.md) Electric bus state of charge is not read · gap · M-0123 · completed
 - 🟢 [OPTS-044](issues/tasks/OPTS-044-collision-response-beyond-first-version.md) Collision response beyond the first version · task · M-0171 · completed
 - 🟢 [OPTS-045](issues/gaps/OPTS-045-trackir-head-tracking.md) TrackIR head tracking has no owner decision · gap · M-0166 · completed
+- 🟢 [OPTS-048](issues/gaps/OPTS-048-challenges-and-scoring.md) Challenges and scoring have no plan · gap · M-0172 · completed
 - 🟢 [OPTS-049](issues/tasks/OPTS-049-gamepad-wheel-and-desk-input.md) Gamepad, wheel and driver's desk input · task · M-0035 · completed
 - 🟢 [OPTS-052](issues/tasks/OPTS-052-vehicle-component-swaps.md) Vehicle component swaps (displays, on-board computer, ticket printer) · task · M-0169 · completed
 - 🟢 [OPTS-053](issues/tasks/OPTS-053-stop-dependent-fares.md) Fare computation and stop-dependent prices · task · M-0170 · completed

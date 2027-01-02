@@ -2,15 +2,15 @@
 id: OPTS-048
 type: gap
 title: "Challenges and scoring have no plan"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: M-0172
 epic: null
 blocked_by: []
 relates_to: []
-commits: [e34b4f9a]
+commits: [e34b4f9a, 76ee8c0c]
 labels: []
 created: 2026-11-22
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-048. Research item RG-07 in the [feature report](../../../audit/feature-research-omsi-lotus-2026-11-22.md), section 4 |
 | **Severity** | minor |
 | **Milestone** | [M-0172](../../../src/roadmap/phase-18/M-0172.md) Scenario Editor: Scenarios, Challenges and Scoring (proposed 2026-11-22) |
-| **Status** | in progress: the challenge model and scorer crates exist (`e34b4f9a`) but have no caller; milestone M-0172 is proposed and the scope is not in the vision or editor README; desk research 2026-12-23, see Research below. |
+| **Status** | done: challenges are in the scenario editor (M-0172), with a first rule set (`76ee8c0c`); the scorer has no caller. |
 
 ## Problem
 
@@ -91,3 +91,10 @@ Taken by the decision agent under the owner's advance authorisation.
 Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
 
 - **Q1.** Decision 2027-01-02: In scope, in the scenario editor, under M-0172. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+
+## Close-out (2027-01-02, swarm b01)
+
+- [x] The decision is recorded in the vision (the scenario editor for community challenges line, which decision [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md) says needs no change) and in the editor README (`76ee8c0c`).
+- [x] The first rule set is written on [M-0172](../../../src/roadmap/phase-18/M-0172.md), a proposed milestone (`76ee8c0c`).
+
+Not part of this ticket and still not done: nothing calls the scorer, its window is still the symmetric 60 s, and the pass limits are placeholders.
