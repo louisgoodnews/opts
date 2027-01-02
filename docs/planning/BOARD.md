@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 8 | 0 | 102 | 96 | 132 |
+| 8 | 0 | 103 | 99 | 132 |
 
 ## ✅ Definitions
 
@@ -70,13 +70,14 @@ builds, gates, merge flow, board updates, attribution) are in
 
 _None._
 
-## Backlog (102)
+## Backlog (103)
 
 - 🔴 [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) N1: frame work-budget ledger across systems · task · M-0186
 - 🔴 [OPTS-177](issues/tasks/OPTS-177-perf-c4-opts-frame-ledger.md) C4: new crate `opts-frame-ledger` (L2) or extension of `opts-stream-budget` · task · M-0199 · deferred
 - 🔴 [OPTS-181](issues/tasks/OPTS-181-perf-q2-frame-ledger-delay.md) Owner decision Q2: generalise the streaming budget into a frame ledger, and accept a visible spawn delay? · task · M-0186
 - 🔴 [OPTS-185](issues/tasks/OPTS-185-perf-q6-frame-target.md) Owner decision Q6: frame target for 60 fps versus 30 fps on the lower settings · task · M-0183
 - 🔴 [OPTS-186](issues/tasks/OPTS-186-perf-q7-cold-maps.md) Owner decision Q7: measure the two other reference maps cold before any load-time decision? · task · M-0188
+- 🔴 [OPTS-365](issues/tasks/OPTS-365-platform-architecture-reconciliation.md) Reconcile platform architecture contracts with existing decisions · task · M-0211
 - 🟠 [OPTS-159](issues/tasks/OPTS-159-perf-static-merging.md) Static merging (instancing layer c) is researched but not productised · task · M-0189
 - 🟠 [OPTS-161](issues/tasks/OPTS-161-perf-ground-compose-frame-thread.md) Ground composition allocates and runs per pixel on the frame path · task · M-0190
 - 🟠 [OPTS-168](issues/tasks/OPTS-168-perf-n4-derived-store.md) N4: content-addressed store for every derived product · task · M-0193
@@ -175,7 +176,7 @@ _None._
 - 🟢 [OPTS-360](issues/tasks/OPTS-360-texture-reader-crates.md) Move texture decoding out of opts-bevy into reader crates · task
 - 🟢 [OPTS-361](issues/tasks/OPTS-361-knowledge-freshness.md) Compare and date the stale knowledge hub entries · task
 
-## Blocked (96)
+## Blocked (99)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -203,6 +204,7 @@ _None._
 - 🟠 [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? · task · M-0187
 - 🟠 [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · blocked by OPTS-318
 - 🟠 [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
+- 🟠 [OPTS-366](issues/tasks/OPTS-366-canonical-traffic-event-slice.md) Validate canonical traffic event vertical slice · task · M-0211 · blocked by OPTS-365
 - 🟡 [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story
 - 🟡 [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · M-0176
 - 🟡 [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug
@@ -236,6 +238,8 @@ _None._
 - 🟡 [OPTS-327](issues/epics/OPTS-327-epic-derived-data-cache-key-fingerprint.md) Epic: chain-cache key from a generator fingerprint instead of a constant (P1) · epic · research · performance · textures · blocked by OPTS-326
 - 🟡 [OPTS-328](issues/epics/OPTS-328-epic-build-freshness-without-the-post-restore-touch.md) Epic: fixtures at run time, so the post-restore touch of all crate sources is not needed (P2) · epic · research · build · tests
 - 🟡 [OPTS-329](issues/epics/OPTS-329-epic-predicted-cost-stream-budget.md) Epic: stream budget spends predicted milliseconds with an AIMD correction (P4) · epic · research · performance · streaming · blocked by OPTS-326
+- 🟡 [OPTS-367](issues/tasks/OPTS-367-anima-event-await.md) Integrate typed event discovery and nonblocking Anima waits · task · M-0211 · blocked by OPTS-366
+- 🟡 [OPTS-368](issues/tasks/OPTS-368-hybrid-replay-contract.md) Reconcile hybrid event sourcing with traffic replay · task · M-0211 · blocked by OPTS-365, OPTS-366
 - 🟢 [OPTS-055](issues/bugs/OPTS-055-menu-alignment.md) Key chips of different width push the Help table's descriptions out of line · bug · M-0174
 - 🟢 [OPTS-058](issues/bugs/OPTS-058-man-en92-roof-transparent.md) MAN EN92 bus roof is partially transparent · bug
 - 🟢 [OPTS-070](issues/tasks/OPTS-070-tile-streaming-async-jobs.md) Tile streaming has no async chunk jobs and no opts-bevy module · task · M-0024

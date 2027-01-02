@@ -6,7 +6,7 @@ status: backlog
 resolution: null
 priority: critical
 severity: null
-milestone: null
+milestone: M-0211
 epic: null
 blocked_by: []
 relates_to: [OPTS-191]
@@ -155,3 +155,14 @@ Pinned master `e8f303a52022af9f0111392b8ec832fedd3ebbdc`. PR 67 merged. Reviewed
 | OMSI triggers conflated with domain facts | Keep compatibility adapter semantics and separate command/fact types; no legacy migration in first slice |
 
 Proposed ADR decision: canonical public event contract independent of Bevy, with domain-owned state and one publication owner; retain specialized internal channels; evaluate existing crate placement against ADR-0005 before proposing new boundary. Alternatives: Bevy-only log (headless coupling), universal event sourcing (continuous state mismatch), independent domain buses (competing public contracts). No ADR accepted here. No source changes, tests or CI. Remaining gates: independent review, milestone and ID allocation, generated planning checks, exact-head local CI. Keep ticket statuses unchanged.
+
+## Intake check 2027-01-02 (ID, milestone, ADR)
+
+Checked against all 73 remote branches at `origin` as fetched 2027-01-02:
+
+- IDs: OPTS-365 to OPTS-368 exist only in master's ticket folder; the highest OPTS number on any remote is 368. No collision.
+- Milestone: highest milestone on any remote is M-0210. [M-0211](../../../src/roadmap/phase-11/M-0211.md) is registered as the proposed implementation milestone (Phase 11, candidate placement per the intake proposal). OPTS-365 to OPTS-368 carry `milestone: M-0211`.
+- ADR: highest ADR in `docs/src/adr/` on any remote is 0061. [ADR-0062](../../../src/adr/0062-canonical-simulation-event-contract.md) is drafted as Proposed. Its placement uses existing pure crates; no new crate is authorized.
+- Architecture: the draft keeps the contract out of Bevy crates. Links and the roadmap audit match master (same four pre-existing findings).
+
+Not done: independent adversarial review (P-003) and owner acceptance of ADR-0062. Status of OPTS-365 stays `backlog`; OPTS-366 stays `blocked` until these are done.

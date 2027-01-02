@@ -6,7 +6,7 @@ status: blocked
 resolution: null
 priority: high
 severity: null
-milestone: null
+milestone: M-0211
 epic: null
 blocked_by: [OPTS-365]
 relates_to: []

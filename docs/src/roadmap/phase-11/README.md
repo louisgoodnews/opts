@@ -10,6 +10,7 @@ The checklist is in [`ROADMAP.md`](../../../../ROADMAP.md) (Phase 11); this page
 
 1. [M-0118 — OMSI Event System Research and Consolidation Strategy](M-0118.md) — 🚧 In progress 2026-11-16; research and design drafted (documents only: taxonomy, dispatch, consolidation design); census, base-engine classification, review and two acceptance items open; feeds M-0102, M-0098 and M-0115.
 2. [M-0119 — Dev Agent Roadmap Review Process](M-0119.md) — ✅ Complete (2026-12-21, owner accepted); delivered prompt P-1010, a CONTRIBUTING note and the workflow reference.
+2a. [M-0211 — Canonical Simulation Event Infrastructure](M-0211.md) — 📝 Proposed 2027-01-02; intake registered, review and owner approval of ADR-0062 pending.
 3. [M-0109 — Quality-of-Life Suite](M-0109.md) — ✅ Done 2026-10-29; one checklist: door camera, smooth driver view (after the jitter fix), UI scale presets, UI font settings.
 4. [M-0108 — Full-Size In-Game Map and In-Game Map Switching](M-0108.md) — ✅ Done 2026-10-19; F6 map (the whole map), Alt menu *Change map*.
 5. [M-0115 — Tunnel Detection and Spatial Zones](M-0115.md) — 🚧 In progress, partial; zone model, tracker, per-tile registry, sampler, `zones.query`, the debug overlay and the tile-loader feed of splines (OPTS-012, 2026-11-22) done; real-data check, labelling and measurement open.
