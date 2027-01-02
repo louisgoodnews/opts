@@ -4,7 +4,7 @@ type: gap
 title: "Career and progression are promised but not planned"
 status: backlog
 resolution: null
-priority: high
+priority: low
 severity: major
 milestone: M-0167
 epic: null
@@ -89,4 +89,4 @@ Taken by the decision agent under the owner's advance authorisation.
 
 ## Note, 2027-01-02
 
-2027-01-02 owner: career was never a goal; low priority; research on scope, see [career scope report](../../../dev/research/career-scope-2027-01-02.md).
+2027-01-02 owner: career stays in scope, at the lowest priority. The code in `crates/opts-game/src/career.rs` and its save section is kept; it is not removed. The research recommendation to remove it ([career scope report](../../../dev/research/career-scope-2027-01-02.md)) is not adopted. Status stays backlog until the owner schedules M-0167.

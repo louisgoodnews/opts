@@ -11,7 +11,6 @@
 - [OPTS-181](issues/tasks/OPTS-181-perf-q2-frame-ledger-delay.md) Owner decision Q2: generalise the streaming budget into a frame ledger, and accept a visible spawn delay? · task · critical · M-0186
 - [OPTS-185](issues/tasks/OPTS-185-perf-q6-frame-target.md) Owner decision Q6: frame target for 60 fps versus 30 fps on the lower settings · task · critical · M-0183
 - [OPTS-186](issues/tasks/OPTS-186-perf-q7-cold-maps.md) Owner decision Q7: measure the two other reference maps cold before any load-time decision? · task · critical · M-0188
-- [OPTS-047](issues/gaps/OPTS-047-career-and-progression.md) Career and progression are promised but not planned · gap · high · M-0167
 - [OPTS-159](issues/tasks/OPTS-159-perf-static-merging.md) Static merging (instancing layer c) is researched but not productised · task · high · M-0189
 - [OPTS-161](issues/tasks/OPTS-161-perf-ground-compose-frame-thread.md) Ground composition allocates and runs per pixel on the frame path · task · high · M-0190
 - [OPTS-168](issues/tasks/OPTS-168-perf-n4-derived-store.md) N4: content-addressed store for every derived product · task · high · M-0193
@@ -58,6 +57,7 @@
 - [OPTS-318](issues/epics/OPTS-318-replay-driven-frame-benchmark.md) Epic: replay-driven frame benchmark from the scripted drive · epic · medium
 - [OPTS-323](issues/tasks/OPTS-323-anima-performance-spec-decisions.md) Anima performance: owner decisions D1 to D5 · task · medium · docs · decision
 - [OPTS-357](issues/epics/OPTS-357-epic-split-opts-world-load.md) Epic: split opts-world-load into smaller crates · epic · medium
+- [OPTS-047](issues/gaps/OPTS-047-career-and-progression.md) Career and progression are promised but not planned · gap · low · M-0167
 - [OPTS-043](issues/gaps/OPTS-043-abs-asr-driver-aids.md) ABS and ASR driver aids are not evidenced · gap · low · M-0165
 - [OPTS-046](issues/gaps/OPTS-046-multiplayer-co-op-dispatch.md) Multiplayer and co-op dispatch have no scope note · gap · low · deferred
 - [OPTS-050](issues/gaps/OPTS-050-virtual-reality.md) Virtual reality has no decision · gap · low · deferred
