@@ -2,15 +2,15 @@
 id: OPTS-191
 type: task
 title: "Replay format for saved sessions and traffic runs"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: null
 milestone: M-0184
 epic: null
 blocked_by: []
 relates_to: []
-commits: [63b3a65b]
+commits: [63b3a65b, d8827369, 6e4f7dd0, d626f9b7]
 labels: []
 created: 2026-12-13
 updated: 2027-01-02
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0184](../../../src/roadmap/phase-20/M-0184.md) (phase 20) |
-| **Status** | in progress: owner wants a replay format (2026-12-13, ADR 0070 question 5); [ADR 0071](../../../decisions/0071-replay-format.md) drafted in `63b3a65b` (option C, input log with keyframes), status proposed, not accepted. The owner or reviewer must accept it before any feature claims replay support. |
+| **Status** | done: replay format decided and accepted in [decision 0071](../../../decisions/0071-replay-format.md) (`d8827369`); page §8 points to it (`d626f9b7`). Implementation and its check are separate work under M-0184. |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §8; [determinism-replays.md](../../../src/architecture/determinism-replays.md) §8 |
 | **Depends on** | [ADR 0070](../../../decisions/0070-determinism-rules.md) (accepted 2026-12-13, option A) |
 
@@ -44,9 +44,9 @@ Replay format wanted now. It needs its own decision record and a check against �
 
 ## Acceptance
 
-- A decision record `docs/decisions/0071-replay-format.md` with options, the recommended format, and the check against §6, marked proposed. The owner or the delegated reviewer accepts it.
-- The page §8 is updated to point to the decision, and no feature is allowed to claim replay support before the format is accepted and has a passing check.
-- No replay code is written in this issue. Implementation is a separate milestone once the decision is accepted.
+- [x] (evidence: `63b3a65b`; accepted by decision 0096, `d8827369`) A decision record `docs/decisions/0071-replay-format.md` with options, the recommended format, and the check against §6, marked proposed. The owner or the delegated reviewer accepts it.
+- [x] (evidence: `d626f9b7`) The page §8 is updated to point to the decision, and no feature is allowed to claim replay support before the format is accepted and has a passing check.
+- [x] (evidence: no replay code in the listed commits) No replay code is written in this issue. Implementation is a separate milestone once the decision is accepted.
 
 ## Research (2026-12-24)
 
@@ -99,3 +99,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q3.** Decision 2027-01-02: Widen the section 6 gate before any replay claim. This changes a determinism rule, so the owner applies the text; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q4.** Decision 2027-01-02: Correct the doc comment of `TrafficWorld::new` (`world.rs:54`) after one more search for a draw in the lane-change code; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q5.** Decision 2027-01-02: Traffic step only; saved sessions come later; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+
+## Close-out (2027-01-02, swarm b09)
+
+All three acceptance items are met. The seed doc comment of `TrafficWorld::new` now matches the code (Q4, `6e4f7dd0`; a second search found no draw in the lane-change code).
+
+Left for the implementation under M-0184, not part of this ticket: the wider state hash of decision 0096 (Q3) is a change to a determinism rule that the owner applies before any replay claim.
