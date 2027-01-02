@@ -2,7 +2,7 @@
 id: OPTS-196
 type: task
 title: "Passenger greeting: game-run check, spatial distance and voice licence (from M-0159 acceptance 2)"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none; moved from [M-0159](../../../src/roadmap/phase-16/M-0159.md), which closed 2026-12-21 by owner request |
-| **Status** | in progress: spatial playback at `door_world` with `Distance::new(1.0, 41.0)` implemented 2026-12-29 per decision 0088; open: dated game run and voice-file licence (owner). |
+| **Status** | blocked: the dated game run needs the game with a map and voice pack, and the voice-file licence is an owner licence check. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-game` passenger greetings (`passengers/greeting.rs`, `passengers/feed.rs`); audio playback |
 | **Decisions** | [0020](../../../decisions/0020-m0159-voices-runtime-reference.md), [0029](../../../decisions/0029-m0159-voice-rule.md) |
@@ -99,3 +99,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Decided by record 0088; the defaults stay; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Confirm the licence in writing; releases ship without the voice files until then; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: A dated game run; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b09: blocked, the dated game run needs the game with a map and voice pack, and the voice-file licence is an owner licence check.
