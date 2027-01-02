@@ -131,4 +131,5 @@ pub fn respond(velocity: Vec2, normal: Vec2, restitution: f32, friction: f32) ->
 pub use grid::ColliderGrid;
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

@@ -41,4 +41,5 @@ mod ui;
 pub use ui::{fill_no_trip_detail, fill_trip_detail, spawn_trip};
 
 #[cfg(test)]
+#[path = "trips/tests/unit.rs"]
 mod tests;

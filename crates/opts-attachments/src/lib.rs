@@ -89,4 +89,5 @@ pub fn expand_attachments(
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

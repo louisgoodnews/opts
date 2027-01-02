@@ -164,4 +164,5 @@ pub fn f1_opens_help(
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

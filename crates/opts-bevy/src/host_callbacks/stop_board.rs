@@ -66,4 +66,5 @@ pub fn stop_board_callbacks(ctx: StopBoardContext) -> ExternalHandler {
 }
 
 #[cfg(test)]
+#[path = "stop_board/tests/unit.rs"]
 mod tests;

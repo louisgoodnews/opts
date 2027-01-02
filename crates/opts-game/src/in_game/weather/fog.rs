@@ -136,4 +136,5 @@ fn same_falloff(a: &FogFalloff, b: &FogFalloff) -> bool {
 }
 
 #[cfg(test)]
+#[path = "fog/tests/unit.rs"]
 mod tests;

@@ -59,4 +59,5 @@ pub fn human_profile_from_parsed(h: &parser::HumanProfile) -> HumanProfileRecord
 }
 
 #[cfg(test)]
+#[path = "human/tests/unit.rs"]
 mod tests;

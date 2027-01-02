@@ -1,6 +1,6 @@
 //! Depot (`.hof`) files, copied field by field from the parser's `HofFile` into the records of
 //! `opts-model` (S12, R3: the parser's values are copied, never re-derived). The timetable
-//! records are in [`timetable`]; the parity tests are in `route/tests.rs`.
+//! records are in [`timetable`]; the parity tests are in `route/tests/unit.rs`.
 
 use opts_model::{HofBusStop, HofFile, HofRoute, HofTerminus};
 use opts_omsi::formats::hof as parser;
@@ -11,6 +11,7 @@ pub mod timetable;
 pub mod timetable_tree;
 
 #[cfg(test)]
+#[path = "route/tests/unit.rs"]
 mod tests;
 #[cfg(test)]
 mod tree_tests;

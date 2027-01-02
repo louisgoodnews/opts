@@ -36,4 +36,5 @@ pub use tuning::{
 };
 
 #[cfg(test)]
+#[path = "sky_cube/tests/unit.rs"]
 mod tests;

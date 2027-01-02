@@ -186,4 +186,5 @@ pub fn difference(a: &RgbImage, b: &RgbImage) -> Result<Difference, String> {
 }
 
 #[cfg(test)]
+#[path = "metrics/tests/unit.rs"]
 mod tests;

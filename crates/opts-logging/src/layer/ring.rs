@@ -144,4 +144,5 @@ impl<S: Subscriber> Layer<S> for RingLayer {
     }
 }
 #[cfg(test)]
+#[path = "ring/tests/unit.rs"]
 mod tests;

@@ -52,4 +52,5 @@ pub fn build(app: &mut App) {
 }
 
 #[cfg(test)]
+#[path = "ui_id/tests/unit.rs"]
 mod tests;

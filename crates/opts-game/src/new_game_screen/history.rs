@@ -133,4 +133,5 @@ impl PlannerHistory {
 }
 
 #[cfg(test)]
+#[path = "history/tests/unit.rs"]
 mod tests;

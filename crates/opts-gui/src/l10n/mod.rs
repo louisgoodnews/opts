@@ -50,4 +50,5 @@ impl L10nArgs {
 pub struct L10nTooltip(pub &'static str);
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

@@ -77,4 +77,5 @@ pub struct ToastQueued;
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ToastActionButton(pub Entity);
 #[cfg(test)]
+#[path = "toast/tests/unit.rs"]
 mod tests;

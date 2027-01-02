@@ -11,6 +11,7 @@ use crate::hardware::HardwareState;
 use crate::settings::GameSettings;
 
 #[cfg(test)]
+#[path = "shadow_quality/tests/unit.rs"]
 mod tests;
 
 /// The stored key of the shadow quality.

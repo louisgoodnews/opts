@@ -124,4 +124,5 @@ fn set_time(world: &mut World, params: &Value) -> Outcome {
 }
 
 #[cfg(test)]
+#[path = "control_environment/tests/unit.rs"]
 mod tests;

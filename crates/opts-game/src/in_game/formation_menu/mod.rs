@@ -135,4 +135,5 @@ fn scroll_lists(
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

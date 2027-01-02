@@ -98,4 +98,5 @@ impl Plugin for BloomPlugin {
 }
 
 #[cfg(test)]
+#[path = "bloom/tests/unit.rs"]
 mod tests;

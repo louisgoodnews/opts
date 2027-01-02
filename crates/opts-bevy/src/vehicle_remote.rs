@@ -18,6 +18,7 @@ use crate::vehicle_script::VehicleScripts;
 use crate::vehicle_sim::{PlayerVehicle, VehicleController};
 mod gates;
 #[cfg(test)]
+#[path = "vehicle_remote/tests/unit.rs"]
 mod tests;
 mod triggers;
 

@@ -20,4 +20,5 @@ pub use fields::*;
 pub use render::*;
 
 #[cfg(test)]
+#[path = "reference/tests/unit.rs"]
 mod tests;

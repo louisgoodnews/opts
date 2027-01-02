@@ -24,4 +24,5 @@ const BODY_SUBSTEP_S: f32 = 0.004;
 const GRAVITY: f32 = 9.81;
 
 #[cfg(test)]
+#[path = "suspension/tests/unit.rs"]
 mod tests;

@@ -104,4 +104,5 @@ pub fn save(settings: &GameSettings) -> Result<(), rusqlite::Error> {
 }
 
 #[cfg(test)]
+#[path = "persistence/tests/unit.rs"]
 mod tests;

@@ -65,4 +65,5 @@ pub use config_slot::{config_thumb_key, spawn_config_thumb, CONFIG_THUMB_PX};
 pub use slots::{fill_thumbnails, probe_of, source_of, vehicle_preview, Probe};
 
 #[cfg(test)]
+#[path = "thumbnails/tests/unit.rs"]
 mod tests;

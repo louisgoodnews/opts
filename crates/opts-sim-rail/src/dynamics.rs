@@ -189,4 +189,5 @@ impl RailDynamics {
 }
 
 #[cfg(test)]
+#[path = "dynamics/tests/unit.rs"]
 mod tests;

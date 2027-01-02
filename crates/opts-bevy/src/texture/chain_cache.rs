@@ -34,5 +34,5 @@ pub const DEFAULT_CAP_BYTES: u64 = 4 << 30;
 const MAGIC: &[u8; 8] = b"OPTSBCM1";
 const HEADER: usize = 8 + 4 * 5 + 8 + 8;
 #[cfg(test)]
-#[path = "chain_cache/tests.rs"]
+#[path = "chain_cache/tests/unit.rs"]
 mod tests;

@@ -58,4 +58,5 @@ pub fn estimate_load_all(p: &HardwareProfile, tiles: u32, map: &MapStats) -> Loa
 }
 
 #[cfg(test)]
+#[path = "load_all/tests/unit.rs"]
 mod tests;

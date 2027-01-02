@@ -114,4 +114,5 @@ fn rail_hint(loc: &Localization, bound: &opts_bevy::ActionKeys, compact: bool) -
 }
 
 #[cfg(test)]
+#[path = "update/tests/unit.rs"]
 mod tests;

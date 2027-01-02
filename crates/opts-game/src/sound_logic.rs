@@ -31,4 +31,5 @@ pub use speed::{loop_voice, speed, MIN_SPEED};
 pub use viewpoint::viewpoint_allows;
 
 #[cfg(test)]
+#[path = "sound_logic/tests/unit.rs"]
 mod tests;

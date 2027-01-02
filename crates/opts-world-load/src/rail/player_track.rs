@@ -90,4 +90,5 @@ pub(super) fn choose_branch(
 }
 
 #[cfg(test)]
+#[path = "player_track/tests/unit.rs"]
 mod tests;

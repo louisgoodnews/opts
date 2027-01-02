@@ -82,4 +82,5 @@ pub fn from_record(
 }
 
 #[cfg(test)]
+#[path = "bus_config_spawn/tests/unit.rs"]
 mod tests;

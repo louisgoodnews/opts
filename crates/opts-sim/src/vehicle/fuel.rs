@@ -183,4 +183,5 @@ pub use charge::{ELECTRIC_CAPACITY_CONST, ELECTRIC_CHARGE_VAR};
 #[cfg(test)]
 mod stopped_tests;
 #[cfg(test)]
+#[path = "fuel/tests/unit.rs"]
 mod tests;

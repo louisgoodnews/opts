@@ -151,4 +151,5 @@ pub fn default_id(catalogue: &WeatherCatalogue) -> String {
 }
 
 #[cfg(test)]
+#[path = "weather/tests/unit.rs"]
 mod tests;

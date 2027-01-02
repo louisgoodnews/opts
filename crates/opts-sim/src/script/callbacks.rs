@@ -14,6 +14,7 @@ mod handler;
 mod signature;
 mod table;
 #[cfg(test)]
+#[path = "callbacks/tests/unit.rs"]
 mod tests;
 
 pub use args::{CallbackArgs, CallbackResult};

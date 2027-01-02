@@ -157,7 +157,7 @@ class Fixture(unittest.TestCase):
         code, out = run(self.root, "check")
         self.assertEqual(code, 1)
         self.assertIn("with_tests.rs: 153 lines of code", out)
-        self.assertIn("move its 13 #[cfg(test)] lines to tests.rs", out)
+        self.assertIn("move its 13 #[cfg(test)] lines to <module>/tests/unit.rs", out)
         # Extracting the inline tests so only the 140 prod lines remain passes immediately
         prod.write_text(
             "//! Prod without inline tests.\n"

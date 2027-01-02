@@ -6,6 +6,7 @@ use opts_omsi::formats::text::decode_bytes;
 use opts_omsi::formats::varlist::VarList;
 
 #[cfg(test)]
+#[path = "script/tests/unit.rs"]
 mod tests;
 
 /// A constant file as the simulation applies it: scalars and curves in file order, plus the

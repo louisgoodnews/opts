@@ -122,4 +122,5 @@ pub fn decide(t: &Thresholds, ev: &Evidence<'_>) -> Decision {
 }
 
 #[cfg(test)]
+#[path = "verdict/tests/unit.rs"]
 mod tests;

@@ -17,4 +17,5 @@ pub fn register(r: &mut ControlRegistry) {
 }
 
 #[cfg(test)]
+#[path = "control_ui/tests/unit.rs"]
 mod tests;

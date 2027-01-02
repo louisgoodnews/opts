@@ -124,4 +124,5 @@ fn read_f32_le(slice: &[u8], offset: usize) -> Result<[u8; 4]> {
 }
 
 #[cfg(test)]
+#[path = "vertex/tests/unit.rs"]
 mod tests;

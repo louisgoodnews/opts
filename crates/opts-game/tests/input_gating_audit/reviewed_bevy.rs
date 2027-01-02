@@ -12,7 +12,7 @@ pub(super) const REVIEWED: &[&str] = &[
     // vehicle input system and share its run conditions (`vehicle_accepts_input`, `not_modal_active`).
     "opts-bevy/src/mouse_driving.rs",
     // Its tests press the mouse buttons on purpose.
-    "opts-bevy/src/mouse_driving/tests.rs",
+    "opts-bevy/src/mouse_driving/tests/unit.rs",
     "opts-bevy/src/camera/input.rs",
     "opts-bevy/src/camera/mode/ego.rs",
     "opts-bevy/src/camera/mode/free_roam.rs",

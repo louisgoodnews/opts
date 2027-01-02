@@ -86,6 +86,7 @@ mod parsed;
 pub use parsed::{bend_record, decode_exact_record, parsed_from_record};
 
 #[cfg(test)]
+#[path = "mesh_o3d/tests/unit.rs"]
 mod tests;
 
 /// The bone weights of a record, decoded from its `0x54` chunk as the parser decodes them

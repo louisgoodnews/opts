@@ -159,4 +159,5 @@ pub fn stack_toasts(
 }
 
 #[cfg(test)]
+#[path = "toast_stack/tests/unit.rs"]
 mod tests;

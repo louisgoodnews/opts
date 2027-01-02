@@ -24,6 +24,7 @@ mod wanted;
 #[cfg(test)]
 mod hybrid_tests;
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;
 
 pub use cap::{evict_keys, over_cap, resident_cap};

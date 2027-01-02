@@ -121,4 +121,5 @@ pub struct RadiusToken(pub RadiusLevel);
 pub struct ElevationToken(pub ElevationLevel);
 
 #[cfg(test)]
+#[path = "components/tests/unit.rs"]
 mod tests;

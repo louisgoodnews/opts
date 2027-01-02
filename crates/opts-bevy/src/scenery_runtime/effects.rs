@@ -15,6 +15,7 @@ use crate::vehicle_lights::MAX_BRIGHTNESS;
 mod apply;
 mod glass_light;
 #[cfg(test)]
+#[path = "effects/tests/unit.rs"]
 mod tests;
 
 /// Runtime state of a placed scenery object that has rules, lights, LOD or a script (on the

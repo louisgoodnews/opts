@@ -184,4 +184,5 @@ impl HumanProfile {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

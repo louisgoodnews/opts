@@ -156,4 +156,5 @@ pub fn load_categories(events: &[EventRecord], stats: &BTreeMap<String, i64>) ->
 }
 
 #[cfg(test)]
+#[path = "diag/tests/unit.rs"]
 mod tests;

@@ -117,4 +117,5 @@ pub fn build(app: &mut App) {
 }
 
 #[cfg(test)]
+#[path = "layer/tests/unit.rs"]
 mod tests;

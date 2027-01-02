@@ -95,4 +95,5 @@ mod parse;
 mod scan;
 
 #[cfg(test)]
+#[path = "tile/tests/unit.rs"]
 mod tests;

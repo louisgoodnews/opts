@@ -32,4 +32,5 @@ use crate::formats::cti::CtiSetvar;
 use labels::labels;
 
 #[cfg(test)]
+#[path = "setvars/tests/unit.rs"]
 mod tests;

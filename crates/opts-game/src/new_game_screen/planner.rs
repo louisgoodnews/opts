@@ -155,4 +155,5 @@ pub enum Note {
 pub use crate::shell::calendar::{month_key, Field, YEARS};
 
 #[cfg(test)]
+#[path = "planner/tests/unit.rs"]
 mod tests;

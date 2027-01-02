@@ -133,4 +133,5 @@ pub fn tokenize_binary(bytes: &[u8], float_bits: u8) -> Result<Vec<Token>, XPars
 }
 
 #[cfg(test)]
+#[path = "binary/tests/unit.rs"]
 mod tests;

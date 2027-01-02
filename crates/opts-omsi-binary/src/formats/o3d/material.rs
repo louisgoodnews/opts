@@ -138,4 +138,5 @@ pub fn parse_material_chunk(reader: &mut Cursor<&[u8]>) -> Result<Vec<Material>>
 }
 
 #[cfg(test)]
+#[path = "material/tests/unit.rs"]
 mod tests;

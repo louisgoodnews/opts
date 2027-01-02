@@ -24,4 +24,5 @@ use triangles::{add_model, tree_billboard};
 pub use types::{Expected, ExpectedTri, KeyedSummary, Placement, TriFlags};
 
 #[cfg(test)]
+#[path = "expected/tests/unit.rs"]
 mod tests;

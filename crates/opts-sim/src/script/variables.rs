@@ -177,4 +177,5 @@ impl ConstTable {
 }
 
 #[cfg(test)]
+#[path = "variables/tests/unit.rs"]
 mod tests;

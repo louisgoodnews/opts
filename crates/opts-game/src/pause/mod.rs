@@ -129,4 +129,5 @@ impl Plugin for PausePlugin {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

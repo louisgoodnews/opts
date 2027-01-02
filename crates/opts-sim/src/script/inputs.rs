@@ -106,4 +106,5 @@ pub struct HostInputs {
 }
 
 #[cfg(test)]
+#[path = "inputs/tests/unit.rs"]
 mod tests;

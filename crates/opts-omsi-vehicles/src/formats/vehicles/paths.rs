@@ -167,4 +167,5 @@ pub fn parse_paths(text: &str) -> Result<PassengerPaths, PathsParseError> {
 }
 
 #[cfg(test)]
+#[path = "paths/tests/unit.rs"]
 mod tests;

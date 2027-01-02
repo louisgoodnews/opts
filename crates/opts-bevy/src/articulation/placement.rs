@@ -29,4 +29,5 @@ pub fn segment_placement(
 }
 
 #[cfg(test)]
+#[path = "placement/tests/unit.rs"]
 mod tests;

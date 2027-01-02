@@ -17,4 +17,5 @@ pub use field::{Field, YEARS};
 pub use stepper::{spawn_stepper, spawn_stepper_row};
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

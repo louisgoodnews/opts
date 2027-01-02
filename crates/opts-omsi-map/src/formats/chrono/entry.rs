@@ -109,4 +109,5 @@ use scan::{files_of, walk};
 pub use set::*;
 
 #[cfg(test)]
+#[path = "entry/tests/unit.rs"]
 mod tests;

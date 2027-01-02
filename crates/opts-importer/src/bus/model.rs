@@ -75,4 +75,5 @@ fn mirror(c: &OmsiMirror) -> BusMirrorCamera {
 }
 
 #[cfg(test)]
+#[path = "model/tests/unit.rs"]
 mod tests;

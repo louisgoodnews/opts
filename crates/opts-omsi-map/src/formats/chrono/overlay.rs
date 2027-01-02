@@ -169,4 +169,5 @@ mod blocks;
 use blocks::{flush_added_elements, parse_relabel_op, parse_rule_op, scan_overlay_blocks, ADDED};
 
 #[cfg(test)]
+#[path = "overlay/tests/unit.rs"]
 mod tests;

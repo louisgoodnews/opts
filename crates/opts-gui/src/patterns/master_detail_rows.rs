@@ -108,4 +108,5 @@ fn spawn_header(commands: &mut Commands, section: Section, top: f32) -> Entity {
 }
 
 #[cfg(test)]
+#[path = "master_detail_rows/tests/unit.rs"]
 mod tests;

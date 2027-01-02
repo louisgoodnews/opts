@@ -152,4 +152,5 @@ pub fn update_ai_variables(
 }
 
 #[cfg(test)]
+#[path = "ai_vars/tests/unit.rs"]
 mod tests;

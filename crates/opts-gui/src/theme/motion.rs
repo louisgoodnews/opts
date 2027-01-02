@@ -213,10 +213,10 @@ pub fn drive_background_transitions(
             continue;
         }
         let t = transition.elapsed.as_secs_f32() / total.as_secs_f32();
-        let eased = transition.role.easing().apply(t);
-        background.0 = transition.from.mix(&transition.to, eased);
+        background.0 = transition.from.mix(&transition.to, transition.role.easing().apply(t));
     }
 }
 
 #[cfg(test)]
+#[path = "motion/tests/unit.rs"]
 mod tests;

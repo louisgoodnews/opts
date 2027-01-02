@@ -138,4 +138,5 @@ mod alphascale_tests;
 mod transmap_split_tests;
 
 #[cfg(test)]
+#[path = "model/tests/unit.rs"]
 mod tests;

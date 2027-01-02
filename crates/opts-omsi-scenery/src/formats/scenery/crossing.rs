@@ -182,4 +182,5 @@ pub fn crossing_ground_faces(meshes: &[O3d], base: Option<&BaseSurface>) -> Vec<
 }
 
 #[cfg(test)]
+#[path = "crossing/tests/unit.rs"]
 mod tests;

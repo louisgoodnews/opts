@@ -99,4 +99,5 @@ impl LaneGraph {
 }
 
 #[cfg(test)]
+#[path = "graph/tests/unit.rs"]
 mod tests;

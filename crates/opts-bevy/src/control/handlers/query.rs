@@ -28,4 +28,5 @@ use logs::*;
 pub use state::*;
 
 #[cfg(test)]
+#[path = "query/tests/unit.rs"]
 mod tests;

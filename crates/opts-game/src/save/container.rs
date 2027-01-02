@@ -155,4 +155,5 @@ impl SaveFile {
 }
 
 #[cfg(test)]
+#[path = "container/tests/unit.rs"]
 mod tests;

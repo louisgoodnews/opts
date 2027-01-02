@@ -14,6 +14,7 @@ use crate::mesh_o3d::parsed_from_record;
 #[cfg(test)]
 mod bent_tests;
 #[cfg(test)]
+#[path = "crossing/tests/unit.rs"]
 mod tests;
 
 /// The ground faces of a crossing's meshes (mesh axes), as the parser's `crossing_ground_faces`

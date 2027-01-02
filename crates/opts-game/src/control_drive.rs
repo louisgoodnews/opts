@@ -97,4 +97,5 @@ use camera::{look, move_camera, reset, reset_camera, teleport};
 // ---- snapshot --------------------------------------------------------------------------------------
 
 #[cfg(test)]
+#[path = "control_drive/tests/unit.rs"]
 mod tests;

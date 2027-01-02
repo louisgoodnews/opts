@@ -127,4 +127,5 @@ fn apply_camera_features(
     }
 }
 #[cfg(test)]
+#[path = "reflections/tests/unit.rs"]
 mod tests;

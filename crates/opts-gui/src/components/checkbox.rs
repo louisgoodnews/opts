@@ -69,4 +69,5 @@ impl Plugin for CheckboxPlugin {
 }
 
 #[cfg(test)]
+#[path = "checkbox/tests/unit.rs"]
 mod tests;

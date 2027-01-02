@@ -190,4 +190,5 @@ pub fn mouse_driving_gate_closed(
 }
 
 #[cfg(test)]
+#[path = "mouse_driving/tests/unit.rs"]
 mod tests;

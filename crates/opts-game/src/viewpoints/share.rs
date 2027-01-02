@@ -103,4 +103,5 @@ impl Viewpoints {
 }
 
 #[cfg(test)]
+#[path = "share/tests/unit.rs"]
 mod tests;

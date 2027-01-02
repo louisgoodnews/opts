@@ -147,4 +147,5 @@ impl Plugin for SeasonTexturePlugin {
 }
 
 #[cfg(test)]
+#[path = "season_refresh/tests/unit.rs"]
 mod tests;

@@ -65,4 +65,5 @@ mod update;
 pub use update::update_clouds;
 
 #[cfg(test)]
+#[path = "clouds/tests/unit.rs"]
 mod tests;

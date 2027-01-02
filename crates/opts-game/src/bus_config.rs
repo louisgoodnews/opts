@@ -107,4 +107,5 @@ use store::same_name;
 pub use store::{BusConfigurations, StoreProblem};
 
 #[cfg(test)]
+#[path = "bus_config/tests/unit.rs"]
 mod tests;

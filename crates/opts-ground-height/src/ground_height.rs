@@ -28,4 +28,5 @@ pub use index::GroundIndex;
 use sample::RoadSample;
 
 #[cfg(test)]
+#[path = "ground_height/tests/unit.rs"]
 mod tests;

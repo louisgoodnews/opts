@@ -140,17 +140,17 @@ Lessons: a child module that has the name of an imported module shadows it (`o3d
 | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `crates/opts-bevy/examples/lighting_bench.rs` | 1070 | 0 | 291 | low | split by concern: enable ×2, from ×1, fragment ×1, alpha ×1, specialize ×1 | each part ≤ 500 (now 1070) |
 | `crates/opts-game/tests/control_protocol.rs` | 1061 | 0 | 75 | low | split by concern: session ×8, camera ×4, drive ×3, scratch ×1, base ×1 | each part ≤ 500 (now 1061) |
-| `crates/opts-game/src/hud/tests.rs` | 978 | 0 | 67 | low | split by concern: every ×4, without ×2, app ×1, build ×1, display ×1 | each part ≤ 500 (now 978) |
+| `crates/opts-game/src/hud/tests/unit.rs` | 978 | 0 | 67 | low | split by concern: every ×4, without ×2, app ×1, build ×1, display ×1 | each part ≤ 500 (now 978) |
 | `crates/opts-game/tests/wizard_tests.rs` | 945 | 0 | 114 | low | split by concern: wizard ×4, drive ×2, choose ×2, every ×2, history ×1 | each part ≤ 500 (now 945) |
 | `crates/opts-bevy/examples/script_rig.rs` | 928 | 0 | 374 | low | split by concern: ready ×2, physics ×2, step ×1, tick ×1, run ×1 | each part ≤ 500 (now 928) |
-| `crates/opts-game/src/settings_screen/tests.rs` | 911 | 0 | 72 | low | split by concern: every ×4, light ×2, heavy ×2, page ×2, apply ×1 | each part ≤ 500 (now 911) |
-| `crates/opts-bevy/src/mirrors/tests.rs` | 737 | 0 | 62 | low | split by concern: mirror ×3, close ×1, reflection ×1, only ×1, close2 ×1 | each part ≤ 500 (now 737) |
-| `crates/opts-game/src/settings_registry/tests.rs` | 601 | 0 | 56 | low | split by concern: every ×3, defaults ×2, custom ×2, caps ×1, registry ×1 | each part ≤ 500 (now 601) |
-| `crates/opts-bevy/src/light_cones/tests.rs` | 597 | 0 | 32 | low | split by concern: cones ×3, spawn ×2, custom ×1, e ×1, light ×1 | each part ≤ 500 (now 597) |
+| `crates/opts-game/src/settings_screen/tests/unit.rs` | 911 | 0 | 72 | low | split by concern: every ×4, light ×2, heavy ×2, page ×2, apply ×1 | each part ≤ 500 (now 911) |
+| `crates/opts-bevy/src/mirrors/tests/unit.rs` | 737 | 0 | 62 | low | split by concern: mirror ×3, close ×1, reflection ×1, only ×1, close2 ×1 | each part ≤ 500 (now 737) |
+| `crates/opts-game/src/settings_registry/tests/unit.rs` | 601 | 0 | 56 | low | split by concern: every ×3, defaults ×2, custom ×2, caps ×1, registry ×1 | each part ≤ 500 (now 601) |
+| `crates/opts-bevy/src/light_cones/tests/unit.rs` | 597 | 0 | 32 | low | split by concern: cones ×3, spawn ×2, custom ×1, e ×1, light ×1 | each part ≤ 500 (now 597) |
 | `crates/opts-game/tests/loading_tests.rs` | 571 | 0 | 69 | low | split by concern: loading ×2, catalogue ×1, args ×1, run ×1, outcome ×1 | each part ≤ 500 (now 571) |
 | `crates/opts-bevy/src/light_quality/tests.rs` | 544 | 0 | 105 | low | split by concern: feed ×2, vsync ×2, shafts ×1, clamping ×1, cfg ×1 | each part ≤ 500 (now 544) |
 | `crates/opts-game/tests/save_tests.rs` | 521 | 0 | 100 | low | split by concern: dir ×1, session ×1, capture ×1, restore ×1, every ×1 | each part ≤ 500 (now 521) |
-| `crates/opts-game/src/pause/tests.rs` | 516 | 0 | 49 | low | split by concern: esc ×5, leaving ×2, app ×1, key ×1, state ×1 | each part ≤ 500 (now 516) |
+| `crates/opts-game/src/pause/tests/unit.rs` | 516 | 0 | 49 | low | split by concern: esc ×5, leaving ×2, app ×1, key ×1, state ×1 | each part ≤ 500 (now 516) |
 
 ### 6.1 Result of batch 4 (2026-10-19, branch `refactor/cycle-1-batch-4`)
 

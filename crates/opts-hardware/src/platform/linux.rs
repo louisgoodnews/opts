@@ -159,4 +159,5 @@ impl PlatformProbe for Native {
 }
 
 #[cfg(test)]
+#[path = "linux/tests/unit.rs"]
 mod tests;

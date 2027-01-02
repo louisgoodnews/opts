@@ -121,4 +121,5 @@ pub(super) fn load_variant(job: &WorldLoadJob, rel: &str) -> Result<Variant, Str
 }
 
 #[cfg(test)]
+#[path = "traffic_variant/tests/unit.rs"]
 mod tests;

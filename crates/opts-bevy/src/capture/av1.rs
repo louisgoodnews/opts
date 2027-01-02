@@ -141,4 +141,5 @@ impl Encoder for Av1Ivf {
 }
 
 #[cfg(test)]
+#[path = "av1/tests/unit.rs"]
 mod tests;

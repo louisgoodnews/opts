@@ -151,4 +151,5 @@ impl OmsiInstall {
 mod index;
 
 #[cfg(test)]
+#[path = "install/tests/unit.rs"]
 mod tests;

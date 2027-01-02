@@ -9,6 +9,7 @@ mod specs;
 mod step;
 
 #[cfg(test)]
+#[path = "drivetrain/tests/unit.rs"]
 mod tests;
 
 pub use model::{DrivetrainForces, DrivetrainModel, ROLLING_RESISTANCE_COEFF};

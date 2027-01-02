@@ -56,4 +56,5 @@ fn pair(block: &OmsiBlock) -> Option<(f32, f32)> {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

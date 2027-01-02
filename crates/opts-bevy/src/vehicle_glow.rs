@@ -87,4 +87,5 @@ impl Plugin for VehicleGlowPlugin {
 }
 
 #[cfg(test)]
+#[path = "vehicle_glow/tests/unit.rs"]
 mod tests;

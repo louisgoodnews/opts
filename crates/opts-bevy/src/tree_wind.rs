@@ -44,4 +44,5 @@ impl Plugin for TreeWindPlugin {
 }
 
 #[cfg(test)]
+#[path = "tree_wind/tests/unit.rs"]
 mod tests;

@@ -172,4 +172,5 @@ impl AxleState {
 }
 
 #[cfg(test)]
+#[path = "axle/tests/unit.rs"]
 mod tests;

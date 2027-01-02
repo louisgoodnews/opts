@@ -144,4 +144,5 @@ use lights::*;
 pub use spawn::*;
 
 #[cfg(test)]
+#[path = "vehicle/tests/unit.rs"]
 mod tests;

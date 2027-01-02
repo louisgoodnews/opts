@@ -104,6 +104,7 @@ impl Plugin for ComboboxPlugin {
 }
 
 #[cfg(test)]
+#[path = "combobox/tests/unit.rs"]
 mod tests;
 
 #[cfg(test)]

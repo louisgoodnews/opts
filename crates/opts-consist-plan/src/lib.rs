@@ -119,4 +119,5 @@ pub fn plan(
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

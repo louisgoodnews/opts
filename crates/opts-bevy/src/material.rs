@@ -139,4 +139,5 @@ mod x_bridge;
 pub use x_bridge::x_material_to_standard_material;
 
 #[cfg(test)]
+#[path = "material/tests/unit.rs"]
 mod tests;

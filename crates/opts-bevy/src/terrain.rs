@@ -39,4 +39,5 @@ pub fn terrain_material(texture: Option<Handle<Image>>) -> StandardMaterial {
 }
 
 #[cfg(test)]
+#[path = "terrain/tests/unit.rs"]
 pub(super) mod tests;

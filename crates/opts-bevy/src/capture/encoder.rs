@@ -171,4 +171,5 @@ impl Encoder for PngSequence {
 }
 
 #[cfg(test)]
+#[path = "encoder/tests/unit.rs"]
 mod tests;

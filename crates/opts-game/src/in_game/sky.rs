@@ -71,4 +71,5 @@ mod update;
 pub use update::{update_sky, SkyInputs, SkyQueries, SkyTargets};
 
 #[cfg(test)]
+#[path = "sky/tests/unit.rs"]
 mod tests;

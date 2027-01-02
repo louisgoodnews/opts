@@ -30,4 +30,5 @@ mod rules;
 pub use rules::*;
 
 #[cfg(test)]
+#[path = "check/tests/unit.rs"]
 mod tests;

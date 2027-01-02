@@ -99,4 +99,5 @@ pub fn build(app: &mut App) {
 }
 
 #[cfg(test)]
+#[path = "activation/tests/unit.rs"]
 mod tests;

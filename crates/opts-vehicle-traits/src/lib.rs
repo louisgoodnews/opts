@@ -221,4 +221,5 @@ impl IdmFromTraits for IdmParams {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

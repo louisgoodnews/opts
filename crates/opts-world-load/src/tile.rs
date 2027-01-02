@@ -109,4 +109,5 @@ use meshes::load_sco_meshes;
 use meshes::lod_preference;
 
 #[cfg(test)]
+#[path = "tile/tests/unit.rs"]
 mod tests;

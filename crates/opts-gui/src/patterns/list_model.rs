@@ -153,4 +153,5 @@ pub use layout::RowLayout;
 pub use navigation::{first_item, last_item, step_item, type_ahead};
 
 #[cfg(test)]
+#[path = "list_model/tests/unit.rs"]
 mod tests;

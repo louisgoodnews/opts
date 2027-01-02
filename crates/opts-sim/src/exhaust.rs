@@ -41,4 +41,5 @@ pub fn puffs_to_spawn(rate_per_s: f32, dt_s: f32, live: u32, cap: u32, carry: f3
 }
 
 #[cfg(test)]
+#[path = "exhaust/tests/unit.rs"]
 mod tests;

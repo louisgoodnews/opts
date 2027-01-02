@@ -94,4 +94,5 @@ pub fn scrim_for_text(
 }
 
 #[cfg(test)]
+#[path = "scrim/tests/unit.rs"]
 mod tests;

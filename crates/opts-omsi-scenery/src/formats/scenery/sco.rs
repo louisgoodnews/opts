@@ -35,4 +35,5 @@ mod parse;
 use parse::*;
 
 #[cfg(test)]
+#[path = "sco/tests/unit.rs"]
 mod tests;

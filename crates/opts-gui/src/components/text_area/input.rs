@@ -133,4 +133,5 @@ fn apply_key(
 }
 
 #[cfg(test)]
+#[path = "input/tests/unit.rs"]
 mod tests;

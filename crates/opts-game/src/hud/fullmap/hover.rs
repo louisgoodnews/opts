@@ -4,6 +4,7 @@
 
 mod pick;
 #[cfg(test)]
+#[path = "hover/tests/unit.rs"]
 mod tests;
 mod text;
 

@@ -184,4 +184,5 @@ pub fn decode_with(o: &mut O3d, seed: i64, accumulate: bool, constant: i64) -> V
 }
 
 #[cfg(test)]
+#[path = "exact/tests/unit.rs"]
 mod tests;

@@ -35,4 +35,5 @@ use opts_bevy::weather::{precip_plan, PrecipPlan};
 use opts_model::PrecipKind;
 
 #[cfg(test)]
+#[path = "precip/tests/unit.rs"]
 mod tests;

@@ -199,4 +199,5 @@ pub fn scale_free_roam_speed(speed: f32, notches: f32) -> f32 {
 }
 
 #[cfg(test)]
+#[path = "state/tests/unit.rs"]
 mod tests;

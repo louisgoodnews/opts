@@ -172,4 +172,5 @@ fn json_string(input: &str) -> String {
 }
 
 #[cfg(test)]
+#[path = "introspect/tests/unit.rs"]
 mod tests;

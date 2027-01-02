@@ -76,4 +76,5 @@ impl Plugin for LightRoomsPlugin {
 }
 
 #[cfg(test)]
+#[path = "light_rooms/tests/unit.rs"]
 mod tests;

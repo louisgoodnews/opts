@@ -142,4 +142,5 @@ pub fn draw_text(
 }
 
 #[cfg(test)]
+#[path = "script_text/tests/unit.rs"]
 mod tests;

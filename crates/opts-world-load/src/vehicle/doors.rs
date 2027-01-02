@@ -111,4 +111,5 @@ pub(super) fn attach_unit_door_points(
 }
 
 #[cfg(test)]
+#[path = "doors/tests/unit.rs"]
 mod tests;

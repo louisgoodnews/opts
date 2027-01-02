@@ -67,4 +67,5 @@ impl Plugin for NotebookPlugin {
 }
 
 #[cfg(test)]
+#[path = "notebook/tests/unit.rs"]
 mod tests;

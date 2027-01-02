@@ -164,4 +164,5 @@ impl WorldLoadJob {
 }
 
 #[cfg(test)]
+#[path = "chrono/tests/unit.rs"]
 mod tests;

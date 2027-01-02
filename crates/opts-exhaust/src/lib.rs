@@ -136,4 +136,5 @@ pub fn puff_position(puff: &Puff) -> Vec3 {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

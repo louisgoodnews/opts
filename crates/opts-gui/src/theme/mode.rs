@@ -117,4 +117,5 @@ impl ThemeMode {
 }
 
 #[cfg(test)]
+#[path = "mode/tests/unit.rs"]
 mod tests;

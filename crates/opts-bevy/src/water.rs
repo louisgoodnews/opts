@@ -153,4 +153,5 @@ pub fn water_material() -> StandardMaterial {
 }
 
 #[cfg(test)]
+#[path = "water/tests/unit.rs"]
 mod tests;

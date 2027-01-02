@@ -134,4 +134,5 @@ fn find_any(cables: &[Cable], key: (char, u32)) -> Option<&Cable> {
 }
 
 #[cfg(test)]
+#[path = "consist/tests/unit.rs"]
 mod tests;

@@ -102,4 +102,5 @@ pub(super) fn attach(
 }
 
 #[cfg(test)]
+#[path = "ai_script/tests/unit.rs"]
 mod tests;

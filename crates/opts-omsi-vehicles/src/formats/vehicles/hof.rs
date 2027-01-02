@@ -183,4 +183,5 @@ use rows::{
 };
 
 #[cfg(test)]
+#[path = "hof/tests/unit.rs"]
 mod tests;

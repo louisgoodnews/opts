@@ -65,4 +65,5 @@ pub fn build(app: &mut App) {
 }
 
 #[cfg(test)]
+#[path = "tooltip/tests/unit.rs"]
 mod tests;

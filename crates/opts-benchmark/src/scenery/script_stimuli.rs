@@ -75,4 +75,5 @@ pub fn judge(j: &Judge<'_>, out: &mut Judgement) {
 }
 
 #[cfg(test)]
+#[path = "script_stimuli/tests/unit.rs"]
 mod tests;

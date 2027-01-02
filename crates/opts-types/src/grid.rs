@@ -172,4 +172,5 @@ fn median(mut v: Vec<f64>) -> Option<f64> {
 }
 
 #[cfg(test)]
+#[path = "grid/tests/unit.rs"]
 mod tests;

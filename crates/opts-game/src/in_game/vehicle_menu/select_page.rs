@@ -17,6 +17,7 @@ use entry_column::entry_column;
 use vehicle_list::{detail_column, vehicle_column};
 
 #[cfg(test)]
+#[path = "select_page/tests/unit.rs"]
 mod tests;
 
 /// The *Vehicle* and *Formation* tabs next to the title.

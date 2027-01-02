@@ -94,4 +94,5 @@ pub use cpu::CpuScriptTexture;
 pub use glyphs::{GlyphCell, GlyphCells};
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

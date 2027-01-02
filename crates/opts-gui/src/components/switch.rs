@@ -71,4 +71,5 @@ impl SwitchBuilder {
 }
 
 #[cfg(test)]
+#[path = "switch/tests/unit.rs"]
 mod tests;

@@ -60,4 +60,5 @@ mod stats;
 pub use stats::*;
 
 #[cfg(test)]
+#[path = "mips/tests/unit.rs"]
 mod tests;

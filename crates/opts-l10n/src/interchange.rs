@@ -76,4 +76,5 @@ pub fn line_of_json_key(text: &str, key: &str, from: usize) -> Option<usize> {
 }
 
 #[cfg(test)]
+#[path = "interchange/tests/unit.rs"]
 mod tests;

@@ -9,6 +9,7 @@ use super::mesh_from_parsed_o3d;
 use crate::scenery::parsed_base_surface;
 
 #[cfg(test)]
+#[path = "parsed/tests/unit.rs"]
 mod tests;
 
 /// The parser's `.o3d` model of a record, every field copied (the layout is the parser's own

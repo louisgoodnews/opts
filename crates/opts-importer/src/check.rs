@@ -43,4 +43,5 @@ pub fn check_bytes(kind: CheckKind, bytes: &[u8]) -> Result<(), ScanError> {
 }
 
 #[cfg(test)]
+#[path = "check/tests/unit.rs"]
 mod tests;

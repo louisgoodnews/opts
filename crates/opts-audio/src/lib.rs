@@ -59,6 +59,7 @@ impl Plugin for OptsAudioPlugin {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;
 
 impl opts_bevy_core::bevy::ecs::schedule::SystemSet for AudioEngineSet {

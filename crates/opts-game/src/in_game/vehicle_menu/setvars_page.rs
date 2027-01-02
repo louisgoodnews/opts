@@ -159,4 +159,5 @@ pub(super) fn reset(world: &mut World) {
 }
 
 #[cfg(test)]
+#[path = "setvars_page/tests/unit.rs"]
 mod tests;

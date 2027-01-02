@@ -114,8 +114,7 @@ pub fn parse_face_chunk(
 ) -> Result<Vec<Face>> {
     expect_tag(reader, TAG_FACE)?;
     let face_count = read_face_count(reader, header)?;
-    let is_32bit = header.is_32bit_indices();
-    let stride = if is_32bit {
+    let stride = if header.is_32bit_indices() {
         FACE_STRIDE_32BIT
     } else {
         FACE_STRIDE_16BIT
@@ -139,7 +138,7 @@ pub fn parse_face_chunk(
     }
 
     let face_slice = &slice[start_pos..start_pos + required];
-    let faces = if is_32bit {
+    let faces = if stride == FACE_STRIDE_32BIT {
         parse_faces_32bit(face_slice, face_count, vertex_count)?
     } else {
         parse_faces_16bit(face_slice, face_count, vertex_count)?
@@ -187,4 +186,5 @@ fn read_u16_bytes(slice: &[u8], offset: usize) -> Result<[u8; 2]> {
 }
 
 #[cfg(test)]
+#[path = "index/tests/unit.rs"]
 mod tests;

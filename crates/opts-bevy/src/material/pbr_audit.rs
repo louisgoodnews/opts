@@ -8,6 +8,7 @@
 //! colour: a Direct3D material whose specular colour is black is matte whatever its power.
 
 #[cfg(test)]
+#[path = "pbr_audit/tests/unit.rs"]
 mod tests;
 
 /// Rec. 709 luma of an OMSI specular RGB colour, unclamped.

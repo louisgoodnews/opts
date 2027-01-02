@@ -163,4 +163,5 @@ pub fn changed_share(a: &Matte, b: &Matte, region: &Mask, delta: u8) -> Option<f
 }
 
 #[cfg(test)]
+#[path = "metrics/tests/unit.rs"]
 mod tests;

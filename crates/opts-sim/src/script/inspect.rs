@@ -152,4 +152,5 @@ impl ScriptEngine {
 }
 
 #[cfg(test)]
+#[path = "inspect/tests/unit.rs"]
 mod tests;

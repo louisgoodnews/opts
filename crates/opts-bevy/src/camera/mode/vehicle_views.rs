@@ -95,4 +95,5 @@ pub use input::*;
 pub use update::*;
 
 #[cfg(test)]
+#[path = "vehicle_views/tests/unit.rs"]
 mod tests;

@@ -5,4 +5,5 @@
 pub use opts_script_canvas::{CpuScriptTexture, GlyphCell, GlyphCells, ScriptTextureCanvas};
 
 #[cfg(test)]
+#[path = "script_texture/tests/unit.rs"]
 mod tests;

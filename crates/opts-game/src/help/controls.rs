@@ -67,4 +67,5 @@ pub fn sync_action_chips(
 pub type Group = (&'static str, &'static [Binding]);
 
 #[cfg(test)]
+#[path = "controls/tests/unit.rs"]
 mod tests;

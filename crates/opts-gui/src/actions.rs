@@ -133,4 +133,5 @@ pub fn build(app: &mut App) {
 pub struct ActionInput;
 
 #[cfg(test)]
+#[path = "actions/tests/unit.rs"]
 mod tests;

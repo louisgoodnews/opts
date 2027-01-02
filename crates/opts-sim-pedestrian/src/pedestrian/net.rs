@@ -130,4 +130,5 @@ pub use spawn::next_f32;
 pub use walker::{Advance, Walker};
 
 #[cfg(test)]
+#[path = "net/tests/unit.rs"]
 mod tests;

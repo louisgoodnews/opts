@@ -51,4 +51,5 @@ impl Plugin for RoutePathPlugin {
 }
 
 #[cfg(test)]
+#[path = "route_path/tests/unit.rs"]
 mod tests;

@@ -12,6 +12,7 @@ use crate::host_callbacks::stop_board::StopClock;
 mod methods;
 mod run;
 #[cfg(test)]
+#[path = "scripts/tests/unit.rs"]
 mod tests;
 
 /// Most diagnostics kept per object (the harness reads them; the log gets a summary).

@@ -117,4 +117,5 @@ pub use stream::{
 };
 
 #[cfg(test)]
+#[path = "vehicle_sound/tests/unit.rs"]
 mod tests;

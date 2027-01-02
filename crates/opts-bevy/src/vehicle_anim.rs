@@ -150,4 +150,5 @@ impl Plugin for VehicleAnimationPlugin {
 #[cfg(test)]
 mod delay_tests;
 #[cfg(test)]
+#[path = "vehicle_anim/tests/unit.rs"]
 mod tests;

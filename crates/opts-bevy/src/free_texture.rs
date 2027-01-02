@@ -143,4 +143,5 @@ pub fn free_texture_system(
 }
 
 #[cfg(test)]
+#[path = "free_texture/tests/unit.rs"]
 mod tests;

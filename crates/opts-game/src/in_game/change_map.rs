@@ -21,6 +21,7 @@ use crate::new_game_screen::types::{GameCatalogue, MapItem, NewGameSetup, Vehicl
 use crate::session_vehicles::{SessionVehicleRecord, SessionVehicles};
 
 #[cfg(test)]
+#[path = "change_map/tests/unit.rs"]
 mod tests;
 
 mod find;

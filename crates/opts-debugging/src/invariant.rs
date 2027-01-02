@@ -116,66 +116,10 @@ macro_rules! invariant_ne {
 
 #[cfg(any(debug_assertions, feature = "invariants"))]
 #[cfg(test)]
-mod active_tests {
-    #[test]
-    fn a_passing_invariant_does_nothing() {
-        crate::invariant!(2 > 1, "two is greater than one");
-        crate::invariant_eq!(1 + 1, 2, "arithmetic");
-        crate::invariant_ne!(1, 2, "distinct");
-    }
-
-    #[test]
-    #[should_panic(expected = "invariant failed: `count > 0` does not hold")]
-    fn a_failing_invariant_names_the_condition() {
-        let count = 0;
-        crate::invariant!(count > 0, "need a vehicle");
-    }
-
-    #[test]
-    #[should_panic(expected = "got 0 lanes")]
-    fn the_message_takes_inline_arguments() {
-        let lanes = 0;
-        crate::invariant!(lanes > 0, "got {lanes} lanes");
-    }
-
-    #[test]
-    #[should_panic(expected = "left: 1, right: 2: ids match")]
-    fn a_failing_eq_prints_both_values() {
-        crate::invariant_eq!(1, 2, "ids match");
-    }
-
-    #[test]
-    #[should_panic(expected = "both are 3: ids differ")]
-    fn a_failing_ne_prints_the_shared_value() {
-        crate::invariant_ne!(3, 3, "ids differ");
-    }
-
-    #[test]
-    #[should_panic(expected = "at ")]
-    fn a_failure_reports_file_and_line() {
-        crate::invariant!(false, "always fails");
-    }
-}
+#[path = "invariant/tests/active_tests.rs"]
+mod active_tests;
 
 #[cfg(all(not(debug_assertions), not(feature = "invariants")))]
 #[cfg(test)]
-mod inactive_tests {
-    use std::cell::Cell;
-
-    /// Runs only in a release build without the feature: `cargo test --release -p opts-debugging`.
-    #[test]
-    fn a_disabled_invariant_neither_evaluates_nor_panics() {
-        let evaluated = Cell::new(false);
-        let touch = || {
-            evaluated.set(true);
-            false
-        };
-        crate::invariant!(touch(), "never checked");
-        crate::invariant_eq!(touch(), true, "never checked");
-        crate::invariant_ne!(touch(), false, "never checked");
-        assert!(
-            !evaluated.get(),
-            "a disabled invariant evaluated its operands"
-        );
-    }
-}
+#[path = "invariant/tests/inactive_tests.rs"]
+mod inactive_tests;

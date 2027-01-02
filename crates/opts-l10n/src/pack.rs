@@ -41,4 +41,5 @@ pub const EXPECTED_LICENSE: &str = "MIT OR Apache-2.0";
 const FILE: &str = "pack.json";
 
 #[cfg(test)]
+#[path = "pack/tests/unit.rs"]
 mod tests;

@@ -176,4 +176,5 @@ impl DriveHistory {
 }
 
 #[cfg(test)]
+#[path = "drive_history/tests/unit.rs"]
 mod tests;

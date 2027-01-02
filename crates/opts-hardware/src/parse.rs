@@ -20,4 +20,5 @@ pub use gpu::{drm_first_mode, gpu_backend, gpu_class};
 pub use identity::{arch, cpu_vendor, gpu_vendor_from_id, pci_vendor, version_class};
 
 #[cfg(test)]
+#[path = "parse/tests/unit.rs"]
 mod tests;

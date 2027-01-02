@@ -11,6 +11,7 @@ pub use records::{DirRec, FileRec, ScanOut};
 use walk::walk;
 
 #[cfg(test)]
+#[path = "scan/tests/unit.rs"]
 mod tests;
 
 /// Scans the whole installation. The first two directory levels are walked sequentially,

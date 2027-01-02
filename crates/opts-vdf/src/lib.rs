@@ -5,6 +5,7 @@
 mod kv;
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;
 
 pub use kv::{parse, Kv};

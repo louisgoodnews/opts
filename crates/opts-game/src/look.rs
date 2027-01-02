@@ -27,4 +27,5 @@ use bevy::render::view::Tonemapping;
 pub struct ActiveLook(pub Look);
 
 #[cfg(test)]
+#[path = "look/tests/unit.rs"]
 mod tests;

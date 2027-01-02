@@ -14,6 +14,7 @@ use super::WorldLoadJob;
 
 mod local;
 #[cfg(test)]
+#[path = "plate_surf/tests/unit.rs"]
 mod tests;
 
 use local::local_triangles;

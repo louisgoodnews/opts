@@ -61,4 +61,5 @@ fn loading_continue(world: &mut World, params: &Value) -> Outcome {
 }
 
 #[cfg(test)]
+#[path = "control_loading/tests/unit.rs"]
 mod tests;

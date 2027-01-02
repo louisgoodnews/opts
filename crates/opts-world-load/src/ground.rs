@@ -88,4 +88,5 @@ pub(super) fn compose_tile_material(
 }
 
 #[cfg(test)]
+#[path = "ground/tests/unit.rs"]
 mod tests;

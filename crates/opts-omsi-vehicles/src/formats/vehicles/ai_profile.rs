@@ -159,4 +159,5 @@ impl AiProfile {
 }
 
 #[cfg(test)]
+#[path = "ai_profile/tests/unit.rs"]
 mod tests;

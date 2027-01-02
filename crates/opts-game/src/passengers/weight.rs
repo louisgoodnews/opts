@@ -105,4 +105,5 @@ fn carried_mass_kg(on: bool, average_kg: f32, count: f32) -> f32 {
 }
 
 #[cfg(test)]
+#[path = "weight/tests/unit.rs"]
 mod tests;

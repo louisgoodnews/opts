@@ -157,4 +157,5 @@ pub enum VarRef {
 }
 
 #[cfg(test)]
+#[path = "clock/tests/unit.rs"]
 mod tests;

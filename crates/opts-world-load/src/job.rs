@@ -134,4 +134,5 @@ pub(super) fn parklist_file_name(selector: u32) -> String {
 }
 
 #[cfg(test)]
+#[path = "job/tests/unit.rs"]
 mod tests;

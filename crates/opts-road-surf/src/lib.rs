@@ -43,4 +43,5 @@ pub fn roughness_of(surface: u32) -> (f32, f32) {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

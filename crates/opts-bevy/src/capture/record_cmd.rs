@@ -102,4 +102,5 @@ fn status(world: &mut World, params: &Value) -> Outcome {
 }
 
 #[cfg(test)]
+#[path = "record_cmd/tests/unit.rs"]
 mod tests;

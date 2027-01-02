@@ -130,4 +130,5 @@ pub fn detect_entities(root: &Path, files: &[FileRec], dirs: &[DirRec]) -> Vec<E
 #[cfg(test)]
 mod refs_tests;
 #[cfg(test)]
+#[path = "extract/tests/unit.rs"]
 mod tests;

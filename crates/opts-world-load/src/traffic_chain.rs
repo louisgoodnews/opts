@@ -106,4 +106,5 @@ pub fn move_traffic_chains(
 }
 
 #[cfg(test)]
+#[path = "traffic_chain/tests/unit.rs"]
 mod tests;

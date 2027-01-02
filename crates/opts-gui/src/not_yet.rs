@@ -187,4 +187,5 @@ pub fn reference_markdown() -> String {
 }
 
 #[cfg(test)]
+#[path = "not_yet/tests/unit.rs"]
 mod tests;

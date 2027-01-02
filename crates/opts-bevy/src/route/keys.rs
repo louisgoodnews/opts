@@ -159,4 +159,5 @@ impl KeyQueue {
 }
 
 #[cfg(test)]
+#[path = "keys/tests/unit.rs"]
 mod tests;

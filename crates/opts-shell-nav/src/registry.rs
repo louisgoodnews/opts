@@ -174,6 +174,7 @@ pub fn builtin_screens() -> [ScreenDescriptor; 6] {
     ]
 }
 #[cfg(test)]
+#[path = "registry/tests/unit.rs"]
 mod tests;
 
 mod bevy_impls;

@@ -101,4 +101,5 @@ impl Plugin for SceneryAudioPlugin {
 }
 
 #[cfg(test)]
+#[path = "scenery_sound/tests/unit.rs"]
 mod tests;

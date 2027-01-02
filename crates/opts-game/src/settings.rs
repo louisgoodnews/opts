@@ -10,4 +10,5 @@ pub use opts_game_state::settings::{Baseline, GameSettings};
 pub use opts_settings_io::*;
 
 #[cfg(test)]
+#[path = "settings/tests/unit.rs"]
 mod tests;

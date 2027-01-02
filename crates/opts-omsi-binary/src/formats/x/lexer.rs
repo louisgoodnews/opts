@@ -181,4 +181,5 @@ pub fn tokenize(input: &[u8], base_offset: usize) -> Result<Vec<Token>, XParseEr
 }
 
 #[cfg(test)]
+#[path = "lexer/tests/unit.rs"]
 mod tests;
