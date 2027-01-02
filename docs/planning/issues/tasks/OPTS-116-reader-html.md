@@ -2,7 +2,7 @@
 id: OPTS-116
 type: task
 title: "Reader for `.html` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-116 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`bd5ffc6e`, spec fixes `dfdb74e7`); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: the owner's sign-off of the spec page (decision 0095) is pending |
 
 ## Problem
 
@@ -103,3 +103,7 @@ Taken by the decision agent under the owner's advance authorisation.
 Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
 
 - **Q1.** Decision 2027-01-02: Record "no reason was recorded". The skip stays a recorded breach of the rule, and nobody is asked again. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: blocked, the owner's sign-off of the spec page (decision 0095) is pending. Review points 1 to 3 are in `html.md`, which lists the four failing files by error and folder. Round 2 (decision 0100): **no reason was recorded** for the skipped hook on `bd5ffc6e`; the skip stays a recorded breach of the rule. Tests were not re-run.
