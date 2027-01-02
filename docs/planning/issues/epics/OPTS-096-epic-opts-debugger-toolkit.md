@@ -110,3 +110,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Assign it to the phase that owns development tooling; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: An own client inside `opts-debugger`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: Answered: the trace types come through `opts-bevy`; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q1.** Decision 2027-01-02: M-0182. Its page gets one line for the remaining tools of the epic. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.

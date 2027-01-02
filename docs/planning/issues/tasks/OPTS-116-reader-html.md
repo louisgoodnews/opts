@@ -97,3 +97,9 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Add one line with the reason to the ticket; do not rewrite history; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: Accept 1,314 of 1,318 and list the four files. The sign-off stays with the owner; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q1.** Decision 2027-01-02: Record "no reason was recorded". The skip stays a recorded breach of the rule, and nobody is asked again. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.

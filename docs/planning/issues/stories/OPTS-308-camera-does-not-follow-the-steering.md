@@ -47,3 +47,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: The owner assigns a milestone; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: The steering axis value; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: At most 30°, returning to centre with the steering; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q1.** Decision 2027-01-02: M-0109, as a follow-up item added when the work starts. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.

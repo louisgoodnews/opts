@@ -90,3 +90,12 @@ Taken by the decision agent under the owner's advance authorisation.
 ## Note, 2027-01-02
 
 2027-01-02 owner: career stays in scope, at the lowest priority. The code in `crates/opts-game/src/career.rs` and its save section is kept; it is not removed. The research recommendation to remove it ([career scope report](../../../dev/research/career-scope-2027-01-02.md)) is not adopted. Status stays backlog until the owner schedules M-0167.
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q1.** Decision 2027-01-02 (the owner): In scope, at the lowest priority. Decision 0080 stays: money first, after M-0156. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **C2.** Decision 2027-01-02: Neither. The owner ruled out deletion. The plugin and its save section also stay registered. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **C3.** Decision 2027-01-02: Keep the line and add the priority with its date. The wording "not a career game" in the report is not used. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **C4.** Decision 2027-01-02: Not in 1.0. Criterion C13 is left out when the 1.0 list is written. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
