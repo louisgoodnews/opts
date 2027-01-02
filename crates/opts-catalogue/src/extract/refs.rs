@@ -24,6 +24,10 @@ pub(super) const FILE_ENTITIES: &[(&str, &[&str], &str)] = &[
 /// Candidate locations of a texture named by an object in `dir`: the object's own `texture/`
 /// folder, the object folder, then the global `Texture/` folder; each tried with the exact name
 /// and then with the other image extensions (material names often omit or mis-state them).
+///
+/// Deviation (`textures.md`, OPTS-100): the only fallback recorded for OMSI is `.bmp` to `.dds`
+/// (T204, not re-tested). The other extensions are an OPTS superset, not verified as OMSI
+/// behaviour; they stay until a game test decides (Q-R03).
 pub(super) fn texture_candidates(dir: &str, name: &str) -> Vec<String> {
     let n = norm(name);
     let stem = n
