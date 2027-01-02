@@ -4,6 +4,11 @@
 //! about Bevy. A host feeds system values and constants, calls [`ScriptEngine::run_frame`] and
 //! [`ScriptEngine::trigger`], reads variables and drains events. Design:
 //! `docs/src/architecture/script-vm.md`; language: `docs/src/formats/text/vehicles/osc.md`.
+//!
+//! Split out of `opts-sim` (OPTS-066); `opts-sim` re-exports it as `opts_sim::script`.
+
+#![deny(unsafe_code)]
+#![warn(missing_docs)]
 
 mod ai_response;
 pub mod callbacks;
@@ -87,7 +92,7 @@ pub struct ScriptEngine {
     pub(crate) resolved_curves: Vec<Option<Curve>>,
     pub(crate) missing_seen: HashSet<(u8, u32)>,
     consts_dirty: bool,
-    pub(super) declared: Option<HashSet<String>>,
+    pub(crate) declared: Option<HashSet<String>>,
     pub(crate) ops_executed: u64,
     pub(crate) callback_stats: callbacks::CallbackStats,
     time: f64,

@@ -19,7 +19,7 @@ fn every_omsi_callback_has_exactly_one_signature() {
 
 #[test]
 fn every_stub_removes_its_arguments_and_adds_its_results_and_nothing_else() {
-    use crate::script::strings::Stacks;
+    use crate::strings::Stacks;
     for sig in CALLBACKS {
         let mut st = Stacks::default();
         // A marker below the arguments must survive.

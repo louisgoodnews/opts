@@ -6,7 +6,7 @@
 | **Companion** | Format spec: [`osc.md`](osc.md) |
 | **Status** | 🟡 Draft |
 | **Last Updated** | 2026-10-16 |
-| **Evidence** | Format specs, the VM (`crates/opts-sim/src/script/`), and five surveyed script sets (below) |
+| **Evidence** | Format specs, the VM (`crates/opts-sim-script/src/`), and five surveyed script sets (below) |
 
 This guide explains how an OMSI vehicle script *thinks*: what runs when, how values move, and the idioms real scripts are built from. The file format (tokens, accessors, encoding, leniency rules) is specified in [`osc.md`](osc.md); this page does not repeat it and links there instead. How OPTS should run scripts is the subject of the [OSC runtime design](../../../architecture/osc-runtime.md); what buses use scripts *for* is catalogued in [Vehicle functions](../../../simulation/vehicle-functions.md).
 

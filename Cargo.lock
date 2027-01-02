@@ -6337,6 +6337,7 @@ dependencies = [
  "opts-sim-passengers",
  "opts-sim-pedestrian",
  "opts-sim-rail",
+ "opts-sim-script",
  "serde",
  "serde_json",
  "tracing",
@@ -6374,6 +6375,14 @@ version = "0.1.0"
 dependencies = [
  "glam",
  "opts-sim-pedestrian",
+]
+
+[[package]]
+name = "opts-sim-script"
+version = "0.1.0"
+dependencies = [
+ "opts-importer",
+ "opts-model",
 ]
 
 [[package]]

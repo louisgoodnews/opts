@@ -45,7 +45,7 @@ impl ScriptEngine {
         } else {
             "has no handler"
         };
-        match crate::script::callbacks::signature(&name) {
+        match crate::callbacks::signature(&name) {
             Some(sig) => {
                 sig.apply_stub(st);
                 *self.callback_stats.stub.entry(name.clone()).or_default() += 1;
@@ -66,7 +66,7 @@ impl ScriptEngine {
 
     pub(super) fn raise(&mut self, kind: EventKind, id: u32) {
         let name = self.program.names.events.name(id).to_owned();
-        self.events.push(crate::script::ScriptEvent { kind, name });
+        self.events.push(crate::ScriptEvent { kind, name });
     }
 
     pub(super) fn next_random(&mut self) -> f32 {
