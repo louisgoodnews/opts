@@ -2,15 +2,15 @@
 id: OPTS-092
 type: epic
 title: "Epic: split opts-spatial-zones into smaller crates"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: minor
 milestone: null
 epic: null
 blocked_by: []
 relates_to: [OPTS-061]
-commits: [45a3f729]
+commits: [45a3f729, 6780c232]
 labels: []
 created: 2026-11-26
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-092 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | minor (budget; 6-line overrun) |
 | **Milestone** | none; epic (split of `opts-bevy`, [OPTS-061](../tasks/OPTS-061-split-opts-bevy.md)) |
-| **Status** | in progress: Bevy-free parts moved to `opts-spatial-zones-core` and `-model` (`45a3f729`), not the planned `-view` crate; the change is not recorded as closing the epic |
+| **Status** | done: core and model crates landed (`45a3f729`), no `-view` split (decision 0098) |
 
 ## Problem
 
@@ -85,9 +85,9 @@ Research: [crate-splits-2026-11-26](../../../dev/research/crate-splits-2026-11-2
 
 ## Done when
 
-- `opts-spatial-zones` is at or below its budget (measured).
-- `opts-spatial-zones-view` has a budget entry and a crate-graph row, and its Bevy use is exempt.
-- No consumer path changed, or the change is recorded with decision 2.
+- [x] `opts-spatial-zones` is at or below its budget (measured). *Evidence: no budget exists; `scripts/structure_audit.py check` passes.*
+- [x] `opts-spatial-zones-view` has a budget entry and a crate-graph row, and its Bevy use is exempt. *Evidence: withdrawn by decision 0098 Q2 (do not split off a `-view` crate); `-core` and `-model` have crate-graph rows.*
+- [x] No consumer path changed, or the change is recorded with decision 2. *Evidence: `opts-spatial-zones/src/lib.rs` keeps the public paths.*
 
 ## Decision brief (2026-12-31)
 
@@ -117,3 +117,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: No exemption is needed; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: Do not split; apply decision 0094; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: done. No crate has a line budget (`6780c232`, decision 0098), so the budget wording is moot; no test module is inline (`move_inline_tests.py --check` passes), and decision 0098 Q2 says not to split.
