@@ -2,7 +2,7 @@
 id: OPTS-136
 type: bug
 title: "Window glass brightens and speckles with screen-space ambient occlusion on"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-136 (visual check of M-0122 ambient occlusion, 2026-12-03) |
 | **Severity** | major (blocks the ambient occlusion deliverable of [M-0122](../../../src/roadmap/phase-12/M-0122.md)) |
 | **Milestone** | [M-0175](../../../src/roadmap/phase-12/M-0175.md) (proposed fix that did not work) and [M-0122](../../../src/roadmap/phase-12/M-0122.md) |
-| **Status** | in progress: cause found and fixed (`a9a5f0f9`, on `master`); the visual sign-off is open, see M-0175 |
+| **Status** | blocked: the acceptance measurements need game runs, and the visual sign-off is the owner's |
 
 ## Problem
 
@@ -114,3 +114,5 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The pane's shading normal is its own world normal; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Reduce the noise first (fixed seed, repeats, median); raise the limit only if 0.5 % stays out of reach; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+2027-01-02 swarm b07: blocked, the cause is fixed (`a9a5f0f9`); the Off value against reduced run-to-run noise (decision 0099, OPTS-136 Q2) needs game runs, and the visual sign-off of the cabin view is the owner's
