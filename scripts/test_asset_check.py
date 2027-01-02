@@ -2,6 +2,7 @@
 """Unit tests for scripts/asset_check.py and the module 28-assets (OPTS-209). The Khronos validator
 is replaced by a fake npm package, so no download is needed; those tests need `node`.
 Run: python3 scripts/test_asset_check.py"""
+import hashlib
 import json
 import os
 import shutil
@@ -28,6 +29,7 @@ exports.validateBytes = async (b) => {
     messages: bad ? [{ severity: 0, code: 'FAKE_LENGTH', message: 'length' }] : [] } };
 };
 """
+FAKE_SHA256 = {"index.js": hashlib.sha256(FAKE_VALIDATOR.encode("utf-8")).hexdigest()}
 
 
 class CheckGlbTests(unittest.TestCase):
@@ -114,6 +116,18 @@ class RealValidatorTests(unittest.TestCase):
             problems = ac.khronos_errors(path, self.node)
         self.assertIn(f"V1: pinned gltf-validator {ac.GLTF_VALIDATOR_VERSION}, found 0.0.0", problems)
 
+    def test_changed_package_files_are_refused(self):
+        package = self.tmp / "node_modules" / "gltf-validator"
+        package.mkdir(parents=True)
+        (package / "index.js").write_text(FAKE_VALIDATOR, encoding="utf-8")
+        (package / "package.json").write_text(json.dumps({"name": "gltf-validator", "main": "index.js",
+            "version": ac.GLTF_VALIDATOR_VERSION}), encoding="utf-8")
+        path = self.tmp / "file.glb"
+        path.write_bytes(ac.sample_glb())
+        with mock.patch.dict(os.environ, {"NODE_PATH": str(package.parent)}):
+            problems = ac.khronos_errors(path, self.node)
+        self.assertIn("V1: gltf-validator file index.js does not match the pinned SHA-256", problems)
+
 
 class FixtureTests(unittest.TestCase):
     def setUp(self):
@@ -139,6 +153,9 @@ class FixtureTests(unittest.TestCase):
     def test_glb_without_expectations_fails(self):
         (self.bench / "bench.glb").write_bytes(ac.sample_glb())
         self.assertEqual(self.run_counts(), 1)
+
+    def test_node_floor_is_22(self):
+        self.assertEqual(ac.MIN_NODE, (22, 0, 0))
 
     def test_missing_node_and_old_node_are_unavailable(self):
         with mock.patch.object(ac.shutil, "which", return_value=None):
@@ -167,7 +184,8 @@ class FixtureTests(unittest.TestCase):
         (package / "package.json").write_text(json.dumps({"name": "gltf-validator", "main": "index.js",
             "version": ac.GLTF_VALIDATOR_VERSION}), encoding="utf-8")
         self.write(ac.sample_glb())
-        with mock.patch.dict(os.environ, {"NODE_PATH": str(package.parent)}):
+        with mock.patch.dict(os.environ, {"NODE_PATH": str(package.parent)}), \
+             mock.patch.object(ac, "GLTF_VALIDATOR_SHA256", FAKE_SHA256):
             self.assertEqual(ac.main(["validator"], root=self.tmp / "assets"), 0)
             self.write(ac.sample_glb()[:-4])
             self.assertEqual(ac.main(["validator"], root=self.tmp / "assets"), 1)
