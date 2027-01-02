@@ -2,7 +2,7 @@
 id: OPTS-157
 type: task
 title: "Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget"
-status: in-progress
+status: blocked
 resolution: null
 priority: critical
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0186](../../../src/roadmap/phase-20/M-0186.md) (phase 20) |
-| **Status** | in progress: entity cap per streaming frame merged in `a7bfeb65` (PR #38); measurement and game check open |
+| **Status** | blocked: the Spandau trace and the five-repetition frame-time measurement need the owner machine and a game run. |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 3; §5 N1 |
 
 ## Summary
@@ -78,3 +78,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: A trace on an idle machine, then five repetitions with and without the ledger. The run is the owner's; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q2.** Decision 2027-01-02: Keep 30 %; an agent writes the order test; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the Spandau trace and the five-repetition frame-time measurement need the owner machine and a game run. Checked on `origin/master`: the entity cap `a7bfeb65` is there. No acceptance item on p99, max frame time or time to the last tile has a figure. The spawn-order test (decision [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md), Q2) is still to be written.

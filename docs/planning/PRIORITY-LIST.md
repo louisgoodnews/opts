@@ -6,7 +6,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 
 | # | ID | Title | Type | Priority | Severity | Status | Milestone | Blocked by |
 |---|----|-------|------|----------|----------|--------|-----------|------------|
-| 1 | [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) | Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget | task | critical | - | in-progress | M-0186 | - |
+| 1 | [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) | Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget | task | critical | - | blocked | M-0186 | - |
 | 2 | [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) | Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau | task | critical | - | in-progress | M-0187 | - |
 | 3 | [OPTS-160](issues/tasks/OPTS-160-perf-tile-coordinator-quadratic.md) | Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2 | task | critical | - | in-progress | M-0188 | - |
 | 4 | [OPTS-165](issues/tasks/OPTS-165-perf-n1-frame-work-budget-ledger.md) | N1: frame work-budget ledger across systems | task | critical | - | backlog | M-0186 | - |
