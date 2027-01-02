@@ -2,8 +2,8 @@
 id: OPTS-180
 type: task
 title: "Owner decision Q1: approve a mirror-refresh change on the ladder?"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: critical
 severity: null
 milestone: M-0187
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0187](../../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | in progress: owner decided 2026-12-11: halve the mirror refresh from level 1 or 2; in code from level 1 (`8e925e37`, OPTS-158), measurement open with OPTS-158 ([reconciliation](../../../dev/research/iss180-189-reconciliation-2026-12-25.md)); recorded in `docs/src/roadmap/phase-20/M-0187.md` |
+| **Status** | done 2027-01-02: owner decided 2026-12-11 to halve the mirror refresh from level 1 or 2; in code from level 1 (`8e925e37`); recorded in `docs/src/roadmap/phase-20/M-0187.md` and [decision 0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md); the measurement stays with OPTS-158, the visual check with OPTS-189 |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §9 question 1 |
 
 ## Summary
@@ -76,3 +76,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Halved refresh starts at level 1; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q2.** Decision 2027-01-02: Ambient panes keep refreshing every eighth frame; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Compare levels 0 and 1 and check a mirror at speed; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: done. The question of this ticket is answered and carried out: `MIRROR_SHED_LEVEL = 1` and every 4th frame in `crates/opts-light-quality/src/ladder.rs` (`8e925e37`); the ambient panes follow at every 8th frame (`AMBIENT_EVERY_FACTOR`). Q3 of decision 0096 (compare levels 0 and 1, check a mirror at speed) is no acceptance item of this ticket; the comparison is tracked in OPTS-158 and the visual check in OPTS-189.

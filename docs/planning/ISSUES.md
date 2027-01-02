@@ -108,9 +108,8 @@
 
 _None._
 
-## In Progress (79)
+## In Progress (78)
 
-- [OPTS-180](issues/tasks/OPTS-180-perf-q1-mirror-ladder.md) Owner decision Q1: approve a mirror-refresh change on the ladder? · task · critical · M-0187
 - [OPTS-290](issues/tasks/OPTS-290-water-per-map-water-textures-and-the-water-marker-rule.md) Water: per-map water textures and the [water] marker rule · task · critical · M-0067
 - [OPTS-291](issues/epics/OPTS-291-content-fidelity-pass-pedestrians-parked-and-driving-cars-hamburg-wupp.md) Content fidelity pass: pedestrians, parked and driving cars, Hamburg, Wuppertal stations and T-crossings · epic · critical · M-0090
 - [OPTS-012](issues/bugs/OPTS-012-tunnel-zones-empty-splines.md) Tunnel and spatial-zone detection never runs in play · bug · high · M-0115
@@ -239,12 +238,13 @@ _None._
 - [OPTS-272](issues/tasks/OPTS-272-rebuilding-vehicles-from-pictures-and-the-first-slice.md) Strategy: rebuilding vehicles from pictures, and the first slice · task · low · M-0210 · blocked by OPTS-270, OPTS-271
 - [OPTS-330](issues/epics/OPTS-330-epic-anima-steps-in-the-frame-ledger.md) Epic: count Anima rule steps per tick in the same ledger as the frame budget (P7) · epic · low · research · anima · performance · blocked by OPTS-326
 
-## Closed (111)
+## Closed (112)
 
 - [OPTS-001](issues/bugs/OPTS-001-control-server-auth.md) Control server accepts empty or weak tokens; `auth` is not throttled · bug · critical · M-0043 · completed
 - [OPTS-155](issues/gaps/OPTS-155-perf-measurement-trustworthy.md) Performance measurements are not yet trustworthy: fixed protocol and idle machine first · gap · critical · M-0183 · completed
 - [OPTS-156](issues/tasks/OPTS-156-perf-traffic-tick-scans.md) Traffic tick: linear leader lookup, double `agents_by_lane` rebuild and lane scans for obstacles · task · critical · M-0185 · completed
 - [OPTS-166](issues/tasks/OPTS-166-perf-n2-snapshot-commit-traffic.md) N2: snapshot-then-commit traffic phases, bit-identical across worker counts · task · critical · obsolete
+- [OPTS-180](issues/tasks/OPTS-180-perf-q1-mirror-ladder.md) Owner decision Q1: approve a mirror-refresh change on the ladder? · task · critical · M-0187 · completed
 - [OPTS-182](issues/tasks/OPTS-182-perf-q3-unsafe-policy.md) Owner decision Q3: is `unsafe` allowed in one reviewed crate for memory mapping and SIMD? · task · critical · M-0200 · completed
 - [OPTS-188](issues/tasks/OPTS-188-perf-q9-determinism-page.md) Owner decision Q9: write `determinism-replays.md` before N2 and C5? · task · critical · M-0184 · completed
 - [OPTS-190](issues/tasks/OPTS-190-perf-n2-snapshot-commit-spike.md) N2 research spike: snapshot-then-commit traffic phases · task · critical · completed
