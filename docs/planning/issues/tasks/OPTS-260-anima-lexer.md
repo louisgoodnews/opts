@@ -2,7 +2,7 @@
 id: OPTS-260
 type: task
 title: "Anima lexer"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -17,6 +17,10 @@ updated: 2027-01-02
 ---
 
 # OPTS-260: Anima lexer
+
+| Field | Value |
+| :--- | :--- |
+| **Status** | blocked: done-when 3 asks `local_ci.py --changed --strict` to exit 0, which for a new crate builds the whole workspace; not run in this session |
 
 ## Description
 
@@ -46,3 +50,9 @@ One open question, found outside the ticket text.
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: A new crate `opts-anima`, layer L2, for the outward language; `opts-script-lang` is the internal form; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+
+## Swarm note
+
+2027-01-02 swarm b10: blocked, done-when 3 asks `local_ci.py --changed --strict` to exit 0, which for a new crate builds the whole workspace; not run in this session
+
+No code is written: `opts-anima` does not exist on master. The layer decision (0097) is settled; the ADR and the crate table of CONTRIBUTING still need the boundary and the row.

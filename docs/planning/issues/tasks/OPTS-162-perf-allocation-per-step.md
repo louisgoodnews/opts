@@ -2,7 +2,7 @@
 id: OPTS-162
 type: task
 title: "Allocation per traffic step and per bake: measure before choosing an allocator"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P1 |
 | **Milestone** | [M-0191](../../../src/roadmap/phase-20/M-0191.md) (phase 20) |
-| **Status** | in progress: allocation counts per step recorded ([report](../../../dev/research/iss162-allocations-2026-12-25.md)); per-bake count and fix not started |
+| **Status** | blocked: the 50 % target and the p50 and p99 check need traffic bench runs on an idle machine. |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 8; §4 item 3 |
 
 ## Summary
@@ -134,3 +134,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: No global allocator; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q2.** Decision 2027-01-02: Pre-size the vectors in `bake`; leave `flush` alone; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q3.** Decision 2027-01-02: The target is 50 % fewer allocations per step, with no p50 or p99 regression; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the 50 % target and the p50 and p99 check need traffic bench runs on an idle machine. Checked on `origin/master`: counts before the change are recorded (per step and per bake); no count after a change and no p50 or p99 comparison exist. Open code work (decision [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md)): fewer allocations per step (target 50 %) and pre-sized vectors in `bake`. "No global allocator" is decided (Q1).

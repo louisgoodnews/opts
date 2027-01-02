@@ -2,7 +2,7 @@
 id: OPTS-158
 type: task
 title: "Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau"
-status: in-progress
+status: blocked
 resolution: null
 priority: critical
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0187](../../../src/roadmap/phase-20/M-0187.md) (phase 20) |
-| **Status** | in progress: mirror cadence merged in `962e766f` (PR #39; code `8e925e37`); five-repetition Spandau measurement open |
+| **Status** | blocked: the five-repetition `render.stats` measurement on Spandau needs a game run. |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 4; §7.4 |
 
 ## Summary
@@ -78,3 +78,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Measure first, then set the target to the measured value; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q2.** Decision 2027-01-02: The default ladder stays until the measurement; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the five-repetition `render.stats` measurement on Spandau needs a game run. Checked on `origin/master`: the cadence is in code (`8e925e37`, `crates/opts-light-quality/src/ladder.rs`, level 1, every 4th frame). The measurement and the target (decision [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md), Q1) are open. It also covers the level 0 against level 1 comparison of OPTS-180 Q3.
