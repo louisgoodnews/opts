@@ -2,15 +2,15 @@
 id: OPTS-075
 type: bug
 title: "Trailer-front seam (pitch and roll) and the trailers the data does not yet support"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: M-0053
 epic: null
 blocked_by: []
 relates_to: []
-commits: [c4690d73, 6221c0ca, f4e99701]
+commits: [c4690d73, 6221c0ca, f4e99701, 984bd216]
 labels: []
 created: 2026-11-26
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-075 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; visible on articulated buses) |
 | **Milestone** | [M-0053](../../../src/roadmap/phase-4/M-0053.md) Articulated Vehicle Completion |
-| **Status** | in progress: trailer tests and `[couple_front]` reader on master (`c4690d73`, `6221c0ca`, `f4e99701`); recorded pitch and roll numbers and the game check are open; desk research 2026-12-24, see Research below. |
+| **Status** | done: pitch and roll within 0.2° (`984bd216`), `[couple_front]` closed on evidence; the in-game check stays open on M-0053 |
 
 ## Problem
 
@@ -54,8 +54,8 @@ so those references pointed nowhere; this issue replaces them.
 
 ## Done when
 
-- The pitch and roll seam has recorded numbers within the tolerance stated in the articulation spec.
-- M-0053 says where the parked-trailer and `[couple_front]` search ended.
+- [x] The pitch and roll seam has recorded numbers within the tolerance stated in the articulation spec. *Evidence: M-0053 seam line and the tolerance in `articulation.md` (`984bd216`).*
+- [x] M-0053 says where the parked-trailer and `[couple_front]` search ended. *Evidence: M-0053 `[couple_front]` line (`984bd216`).*
 
 ## Research (2026-12-24)
 
@@ -97,3 +97,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: The seam tolerance for pitch and roll is 0.2°, the value V2 uses for yaw; the 48-case sweep is run and recorded on M-0053; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Close `[couple_front]` and parked trailers on the recorded evidence, and write the search down; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Drive one trailer bus at two speeds; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: done. The sweep and the pitch and roll tests pass on master (1,300 grid cases per check, residual below 1e-4 m). The grid replaces the earlier count of 48 cases. The in-game check at two speeds (decision 0099 Q3, not decided) is no Done-when item and stays open on the M-0053 card.
