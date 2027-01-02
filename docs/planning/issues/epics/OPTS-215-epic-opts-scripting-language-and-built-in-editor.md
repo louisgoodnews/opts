@@ -2,15 +2,15 @@
 id: OPTS-215
 type: epic
 title: "Epic: OPTS scripting language and built-in editor"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0202
 epic: null
 blocked_by: []
 relates_to: [OPTS-220, OPTS-227, OPTS-225]
-commits: []
+commits: [9bd0389d, cfabb969]
 labels: []
 created: 2026-12-25
 updated: 2027-01-02
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | [M-0202](../../../src/roadmap/phase-22/M-0202.md) |
-| **Status** | in progress: strategy accepted by the owner 2026-12-25; of the implementation issues OPTS-220 to OPTS-227, OPTS-220 and OPTS-225 have started, not merged. |
+| **Status** | done: the four acceptance criteria are met: reports of OPTS-216 to OPTS-219, accepted strategy (D1 to D8, `cfabb969`) and implementation issues OPTS-220 to OPTS-227. The open children stay in their own tickets. |
 | **Area** | scripting language, runtime, editor (no code yet) |
 | **Kind** | epic |
 
@@ -32,10 +32,10 @@ OPTS gets a scripting language of its own for scripts on vehicles, people and ob
 
 ## Acceptance criteria
 
-- OPTS-216 to OPTS-219 are closed with their reports in `docs/dev/research/opts-scripting/`.
-- An accepted strategy exists and names the owner decisions.
-- Implementation issues for the first slice exist.
-- No language, runtime or editor code lands under this epic until the owner accepts the strategy.
+- [x] (all four are `done`; reports in `docs/dev/research/opts-scripting/`) OPTS-216 to OPTS-219 are closed with their reports in `docs/dev/research/opts-scripting/`.
+- [x] (evidence: `219-strategy.md` section 4, `cfabb969`; decision 0097) An accepted strategy exists and names the owner decisions.
+- [x] (OPTS-220 to OPTS-227) Implementation issues for the first slice exist.
+- [x] (the strategy was accepted on 2026-12-25, before the slice code) No language, runtime or editor code lands under this epic until the owner accepts the strategy.
 
 ## Decision brief (2026-12-31)
 
