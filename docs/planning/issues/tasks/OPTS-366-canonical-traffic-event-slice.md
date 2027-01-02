@@ -89,3 +89,5 @@ The owner confirmed the reset under four conditions. Three held already: the wor
 | `EventReader` holds its epoch; `read` returns `ReadError::EpochChanged { from, to }` between the records of two epochs, after a `Gap` | `23db5f32` | `event_log::tests::epochs` (8 tests) |
 | Binding lifecycle section in [ADR-0062](../../../src/adr/0062-canonical-simulation-event-contract.md); command rejection recorded there as a later requirement | `23db5f32` | none (document) |
 | Last-stop retirement: removed 8 s after the arrival at the last stop, not at an earlier stop; the same before and after the change | `71cdfafd` | `traffic::motion::tests::retire` (3 tests) |
+
+Checks: `cargo test -p opts-traffic` and `-p opts-world-load`, clippy with `-D warnings`, format and structure audit pass; `local_ci.py --changed --strict` passed on `f42ca1ad` with 0 failed and 0 skipped modules.
