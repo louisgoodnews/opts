@@ -2,7 +2,7 @@
 id: OPTS-153
 type: bug
 title: "Rail vehicles drive on the normal railroads, not on their own track"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P2 |
 | **Milestone** | not assigned (triage) |
-| **Status** | in progress: code fixed on master (`e5641ea5`, `b2890743`), `opts-world-load::rail::ai` verified passing 2026-12-30 (`3/3`); the Wuppertal2 game check is open (triage 2026-12-21) |
+| **Status** | blocked: the Wuppertal2 game check and the unscheduled-spawn log need a game run. |
 
 ## Problem
 
@@ -159,3 +159,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Rewrite the test so that it fails on an assertion on the parent commit; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: Check one game log for an unscheduled spawn; until then the rule covers scheduled trips only; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Check Wuppertal2 in the game; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the Wuppertal2 game check and the unscheduled-spawn log need a game run. Checked on `origin/master`: `e5641ea5` and `b2890743` are there; the placement test is in `crates/opts-world-load/src/rail/ai/tracks/tests/unit.rs`. Code work still open (decision 0099 Q1): rewrite that test so that it fails on an assertion on the parent commit. Decision 0099 Q2 and Q3 need the game.
