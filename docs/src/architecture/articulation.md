@@ -82,6 +82,10 @@ Provenance: these figures come from the probe above and a `grep` over the instal
 | `opts-game` `vehicle::bone_tests` (3) | Bone dummies are `bone_<letter>`; a skin in the vehicle frame uses the dummies themselves and one below an `[animparent]` moves its bones in that frame; a skin takes the last run long enough for its bones. |
 | `opts-game` `tests/articulation_frame_rate.rs` | α, β, γ per fixed step are identical at 30, 60 and 144 fps; flat ground gives β = γ = 0. |
 
+## Seam tolerance
+
+The trailer-front seam (the bellows' trailer end against the trailer body) is within tolerance when pitch and roll differ by at most **0.2°**, the value verification V2 of the [design](articulation-physics.md) uses for yaw (decision [0099](../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md), OPTS-075). The numbers are recorded in [M-0053](../roadmap/phase-4/M-0053.md).
+
 ## Limits and open questions
 
 | ID | Question / limit | Status |
