@@ -62,8 +62,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [OPTS-012](issues/bugs/OPTS-012-tunnel-zones-empty-splines.md) Tunnel and spatial-zone detection never runs in play · bug · M-0115
 - 🟠 [OPTS-036](issues/bugs/OPTS-036-free-drive-boarding.md) Free drive boards no passenger · bug · M-0152
 - 🟠 [OPTS-060](issues/bugs/OPTS-060-falkensee-barriers-orientation.md) Barriers at Falkensee Bahnhof are turned wrongly · bug
-- 🟠 [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) Epic: decouple the five crates from Bevy through the opts-bevy facade · epic
-- 🟠 [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) Epic: direct Bevy dependencies outside the exempt crates (rule 4) · epic
 - 🟠 [OPTS-136](issues/bugs/OPTS-136-glass-brightens-with-ao.md) Window glass brightens and speckles with screen-space ambient occlusion on · bug · M-0175
 - 🟠 [OPTS-141](issues/tasks/OPTS-141-glass-visual-traffic.md) Visual check: AI traffic vehicles with and without AO · task · M-0176
 - 🟠 [OPTS-191](issues/tasks/OPTS-191-perf-replay-format.md) Replay format for saved sessions and traffic runs · task · M-0184
@@ -72,7 +70,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟠 [OPTS-293](issues/tasks/OPTS-293-coverage-preserving-alpha-mips-and-alpha-to-coverage.md) Coverage-preserving alpha mips and alpha-to-coverage · task · M-0059
 - 🟠 [OPTS-299](issues/bugs/OPTS-299-matl-alpha-0-must-ignore-texture-alpha-f-geom-partial-f-render-empty.md) [matl_alpha] 0 must ignore texture alpha (F-GEOM-PARTIAL, F-RENDER-EMPTY) · bug · M-0054
 - 🟠 [OPTS-313](issues/tasks/OPTS-313-blocking-paths-for-specific-vehicle-types.md) Blocking paths for specific vehicle types · task · M-0049
-- 🟡 [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story
 - 🟡 [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) Visual check: train windows from a platform, with and without AO · task · M-0176
 - 🟡 [OPTS-146](issues/bugs/OPTS-146-settings-pane-does-not-scroll.md) The in-game Settings pane does not scroll · bug
 - 🟡 [OPTS-148](issues/bugs/OPTS-148-snow-cover-flickers-with-camera-distance.md) Snow on splines, roads and trees appears and disappears with the camera distance · bug
@@ -105,14 +102,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟢 [OPTS-115](issues/tasks/OPTS-115-reader-olf.md) Reader for `.olf` files · task
 - 🟢 [OPTS-116](issues/tasks/OPTS-116-reader-html.md) Reader for `.html` files · task
 - 🟢 [OPTS-117](issues/tasks/OPTS-117-reader-kyb.md) Reader for `.kyb` files · task
-- 🟢 [OPTS-118](issues/tasks/OPTS-118-reader-off.md) Reader for `.off` files · task
-- 🟢 [OPTS-119](issues/tasks/OPTS-119-reader-xsli.md) Reader for `.xsli` files · task
-- 🟢 [OPTS-120](issues/tasks/OPTS-120-reader-itx.md) Reader for `.itx` files · task
-- 🟢 [OPTS-121](issues/tasks/OPTS-121-reader-ipr.md) Reader for `.ipr` files · task
-- 🟢 [OPTS-122](issues/tasks/OPTS-122-reader-kennz.md) Reader for `.kennz` files · task
-- 🟢 [OPTS-123](issues/tasks/OPTS-123-reader-sichtbar.md) Reader for `.sichtbar` files · task
-- 🟢 [OPTS-124](issues/tasks/OPTS-124-reader-dat.md) Reader for `.dat` files · task
-- 🟢 [OPTS-130](issues/bugs/OPTS-130-texchange-masters-not-resolved.md) Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour · bug · M-0120
 - 🟢 [OPTS-132](issues/tasks/OPTS-132-glass-ao-extension.md) Glass material extension and routing · task · M-0175
 - 🟢 [OPTS-135](issues/tasks/OPTS-135-glass-ao-visual-check.md) Visual check of glass with ambient occlusion · task · M-0175
 - 🟢 [OPTS-137](issues/tasks/OPTS-137-glass-copy-pool.md) Pool the glass copies per base material · task · M-0176
@@ -243,12 +232,15 @@ _None._
 - 🟠 [OPTS-098](issues/tasks/OPTS-098-evidence-legend-and-mutation-test-statements.md) Reconcile the evidence legend and the "no mutation tests" statements · task
 - 🟠 [OPTS-100](issues/tasks/OPTS-100-texture-fallback-chain.md) Settle the texture fallback chain against the spec and the code · task
 - 🟠 [OPTS-102](issues/tasks/OPTS-102-prt-hole-dsc-mp3-reader-trace.md) Trace the readers of .prt, .hole, .dsc and .mp3 · task
+- 🟠 [OPTS-126](issues/epics/OPTS-126-epic-decouple-ground-height-and-state-crates.md) Epic: decouple the five crates from Bevy through the opts-bevy facade · epic
+- 🟠 [OPTS-127](issues/epics/OPTS-127-epic-direct-bevy-dependencies.md) Epic: direct Bevy dependencies outside the exempt crates (rule 4) · epic
 - 🟠 [OPTS-162](issues/tasks/OPTS-162-perf-allocation-per-step.md) Allocation per traffic step and per bake: measure before choosing an allocator · task · M-0191
 - 🟠 [OPTS-164](issues/tasks/OPTS-164-perf-content-addressed-derived-data.md) Derived products are cached ad hoc; extend the DXT chain cache to all derived products · task · M-0193
 - 🟠 [OPTS-169](issues/tasks/OPTS-169-perf-n5-index-sidecar.md) N5: index sidecar gives zero-parse record views for OMSI text files · task · M-0188
 - 🟠 [OPTS-189](issues/tasks/OPTS-189-perf-q10-mirror-lag.md) Owner decision Q10: accept a slightly delayed mirror picture (N7) to save CPU? · task · M-0187
 - 🟠 [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) Epic: route-aware tile streaming priority (time to arrival) · epic · blocked by OPTS-318
 - 🟠 [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) · task · process · tooling · decision
+- 🟡 [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) Feature: AI buses on the mini map and the full-size map · story
 - 🟡 [OPTS-151](issues/bugs/OPTS-151-bus-creeps-in-neutral-and-on-flat-ground.md) The MAN SD200 creeps from rest in neutral and in drive with the pedal released · bug
 - 🟡 [OPTS-153](issues/bugs/OPTS-153-rail-trains-on-normal-tracks.md) Rail vehicles drive on the normal railroads, not on their own track · bug
 - 🟡 [OPTS-224](issues/tasks/OPTS-224-object-script-run-path-in-opts-game-attach-to-the-named-object-start-s.md) Object-script run path in `opts-game`: attach to the named object, start/stop at the next tick, hot reload at a step boundary · task · M-0202 · blocked by OPTS-223
@@ -283,6 +275,14 @@ _None._
 - 🟢 [OPTS-077](issues/tasks/OPTS-077-cash-desk-and-boarding-gaps.md) Passengers: the cash desk and open boarding items · task · M-0101
 - 🟢 [OPTS-096](issues/epics/OPTS-096-epic-opts-debugger-toolkit.md) Epic: opts-debugger, a development toolkit crate · epic · M-0182
 - 🟢 [OPTS-105](issues/tasks/OPTS-105-map-tile-existence-recount.md) Re-count the map tiles that exist and fix the spec figure · task
+- 🟢 [OPTS-118](issues/tasks/OPTS-118-reader-off.md) Reader for `.off` files · task
+- 🟢 [OPTS-119](issues/tasks/OPTS-119-reader-xsli.md) Reader for `.xsli` files · task
+- 🟢 [OPTS-120](issues/tasks/OPTS-120-reader-itx.md) Reader for `.itx` files · task
+- 🟢 [OPTS-121](issues/tasks/OPTS-121-reader-ipr.md) Reader for `.ipr` files · task
+- 🟢 [OPTS-122](issues/tasks/OPTS-122-reader-kennz.md) Reader for `.kennz` files · task
+- 🟢 [OPTS-123](issues/tasks/OPTS-123-reader-sichtbar.md) Reader for `.sichtbar` files · task
+- 🟢 [OPTS-124](issues/tasks/OPTS-124-reader-dat.md) Reader for `.dat` files · task
+- 🟢 [OPTS-130](issues/bugs/OPTS-130-texchange-masters-not-resolved.md) Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour · bug · M-0120
 - 🟢 [OPTS-149](issues/bugs/OPTS-149-weather-rain-and-snow-flakes-in-the-cab.md) Rain shows inside the bus, the snow setting seems to do nothing, and falling snow reads as rain · bug
 - 🟢 [OPTS-150](issues/bugs/OPTS-150-exhaust-puffs-are-plain-spheres.md) Exhaust puffs are plain grey spheres, not smoke · bug · M-0117
 - 🟢 [OPTS-210](issues/stories/OPTS-210-committed-fixtures-assets-test-bench-and-expected.json.md) Committed fixtures `assets/test/bench/` and `expected.json` · story · M-0201 · blocked by OPTS-208

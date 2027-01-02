@@ -2,7 +2,7 @@
 id: OPTS-119
 type: task
 title: "Reader for `.xsli` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-119 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`2df4f6df`, fixes `7b36690c`, 5/5 sample files parse); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: owner sign-off of the draft spec page is open (decision 0095); reader `2df4f6df` on `master` |
 
 ## Problem
 
@@ -95,3 +95,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Keep `thiserror` and correct the spec line; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Sign off after the correction; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, owner sign-off of the draft spec page is open (decision 0095); reader `2df4f6df` on `master`. Checked: every Done-when item is met; the spec line on `thiserror` (decision 0095, Q1) is already corrected in `xsli.md` and the crate graph. What remains is the owner's sign-off of `xsli.md` (Q2).
