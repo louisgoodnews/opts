@@ -96,7 +96,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 88 | [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
 | 89 | [OPTS-252](issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
 | 90 | [OPTS-253](issues/tasks/OPTS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | in-progress | M-0208 | - |
-| 91 | [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | in-progress | M-0208 | - |
+| 91 | [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | blocked | M-0208 | - |
 | 92 | [OPTS-256](issues/tasks/OPTS-256-anima-specification-part-2-instances.md) | Anima specification, part 2: instances | task | medium | - | in-progress | M-0208 | - |
 | 93 | [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) | Anima specification, part 3: world | task | medium | - | in-progress | M-0208 | - |
 | 94 | [OPTS-258](issues/tasks/OPTS-258-anima-specification-part-4-time-and-rules.md) | Anima specification, part 4: time and rules | task | medium | - | in-progress | M-0208 | - |
