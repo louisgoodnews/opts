@@ -452,5 +452,7 @@ Seen while checking, and not changed here because the task excludes it:
 
 ## Owner answers
 
-The owner answered questions 1 to 4 and 6 to 10 on 2027-01-02; question 5 is still open. The answers and their effect on
+The owner answered questions 1 to 4 and 6 to 10 on 2027-01-02. Question 5 is answered too (2027-01-02, see
+[decision 0101](../../decisions/0101-anima-bus-tram-scope-owner-answers-2027-01-02.md)): the first bus is a
+diesel-electric hybrid with diesel and electric drive. The answers and their effect on
 the priorities above are in [decision 0101](../../decisions/0101-anima-bus-tram-scope-owner-answers-2027-01-02.md). Answer 3 differs from the recommendation.

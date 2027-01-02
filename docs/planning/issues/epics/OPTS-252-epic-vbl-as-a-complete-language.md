@@ -62,3 +62,5 @@ No item of done-when can be ticked.
 2027-01-02 research: scope list, see [anima-bus-tram-scope-2027-01-02.md](../../../dev/research/anima-bus-tram-scope-2027-01-02.md)
 
 2027-01-02 owner answers recorded in [decision 0101](../../../decisions/0101-anima-bus-tram-scope-owner-answers-2027-01-02.md)
+
+2027-01-02 owner: first bus is a diesel-electric hybrid with diesel and electric drive, see [0101](../../../decisions/0101-anima-bus-tram-scope-owner-answers-2027-01-02.md)

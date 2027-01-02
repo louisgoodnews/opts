@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2027-01-02
 - **Decided by:** the owner, in answer to the open questions of the scope research
-- **Scope:** 9 of 10 questions answered; question 5 stays open
+- **Scope:** all 10 questions answered; question 5 by a later answer of the owner on 2027-01-02
 
 ## Context
 
@@ -18,8 +18,8 @@ The question numbers below are those of that section.
 2. **Tram types.** No specific type. The model stays generic.
 3. **Traction.** Traction is dynamic physics, not declared curves with an engine library.
 4. **Supply network.** The depth is deep.
-5. **Drive of the first bus (diesel or battery). Open, not decided.** The owner asked what the question means.
-   The question has to be put to the owner again, in other words.
+5. **Drive of the first bus. Decided (owner's answer, 2027-01-02).** The first bus OPTS supports is a
+   diesel-electric hybrid bus. It supports both diesel and electric drive.
 6. **Train length and coupling.** The maximum train length is unlimited. Vehicles may couple during play.
 7. **Train protection.** Several systems are represented, not one.
 8. **Trolleybus, third rail, running without a wire.** All of them are in scope.
@@ -69,5 +69,6 @@ Readings made when this record was written, not further statements of the owner:
 - Answer 2 means that no specification part may assume one direction, one floor height or one line voltage.
 - Answer 8 answers the scope question on trolleybuses that the report names for
   [M-0162](../src/roadmap/phase-17/M-0162.md): they are in scope. No milestone is changed here.
-- Until question 5 is answered, the bus priorities of the report (both drives included) stay a proposal.
+- The bus drive model must cover a combustion engine, a generator, a traction battery or store, and an electric
+  drive; which of these is the first slice is a follow-up question for the owner, not decided here.
 - No Anima specification and no code changes with this record.
