@@ -1,12 +1,12 @@
 //! The folder a vehicle's `[mesh]` paths are relative to.
 //!
-//! The specification (`docs/src/formats/text/vehicles/model_cfg.md`) says the vehicle's `model\`
-//! folder. Almost every vehicle keeps its `model.cfg` in that folder,
-//! so the config's own folder has served so far; the Studio Polygon Lite buses keep theirs in
-//! `Model/Configuration Files/<variant>/` and name the meshes from `Model/` (526 of 527 parts were
-//! not found), as do the AI variants of the MB C2 BVG (none found). The config's folder stays the
-//! default; the vehicle's `model` folder is taken when it resolves more of the meshes. Used for the
-//! player's vehicle, its trailers, AI traffic, parked vehicles and rail units.
+//! The rule (`docs/src/formats/text/vehicles/model_cfg.md`, counted in
+//! `docs/knowledge/reports/05-mesh-base.md`): the config's own folder when it resolves every mesh;
+//! otherwise the vehicle's `model` folder when it resolves strictly more; ties go to the config
+//! folder. The install root is never a base. The Studio Polygon Lite buses (configs in
+//! `Model/Configuration Files/<variant>/`) and the AI variants of the MB C2 BVG need the `model`
+//! folder. Used for the player's vehicle, its trailers, AI traffic, parked vehicles and rail
+//! units.
 
 use std::path::{Path, PathBuf};
 
@@ -14,7 +14,9 @@ use opts_bevy::OmsiInstall;
 use opts_model::model_cfg::ModelConfigRecord;
 
 /// The base folder for the meshes of `model` (read from `cfg_path`) of the vehicle in `bus_dir`,
-/// judged by the meshes of every level of detail.
+/// judged by the meshes of every level of detail: the folder of `cfg_path` if it resolves every
+/// mesh, else the vehicle's `model` folder if it resolves strictly more, else the folder of
+/// `cfg_path`.
 pub fn model_mesh_dir(
     install: &OmsiInstall,
     bus_dir: &Path,
@@ -30,7 +32,8 @@ pub fn model_mesh_dir(
 }
 
 /// The base folder for `meshes` (paths from the `model.cfg` at `cfg_path`) of the vehicle in
-/// `bus_dir`.
+/// `bus_dir`. The folder of `cfg_path` wins when it resolves every mesh and on a tie; the
+/// vehicle's `model` folder wins when it resolves strictly more.
 pub(crate) fn mesh_base_dir(
     install: &OmsiInstall,
     bus_dir: &Path,
