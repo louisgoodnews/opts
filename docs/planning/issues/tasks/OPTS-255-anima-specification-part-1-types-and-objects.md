@@ -13,7 +13,7 @@ relates_to: [OPTS-253]
 commits: []
 labels: [docs]
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-255: Anima specification, part 1: types and objects
@@ -56,3 +56,9 @@ The review has 42 findings: 5 High, 23 Medium, 14 Low, and 2 notes (review count
 - **b. Adopt the High findings, decide each by choice, defer the Medium (recommended).** Benefit: the spec becomes implementable first. Cost: a decision per High finding. Risk: low.
 - **c. Reject the findings with reasons.** Cost: the contradictions stay.
 - **Owner needs:** a choice for each High finding (F-01 to F-05), and a decision on the Medium findings.
+
+## Verification note (2027-01-02, branch `agent/verify-wave7`, origin/master `9653ac3b`)
+
+Still in-progress. Checked on master: part 1 is `docs/src/anima/01-types-and-objects.md` (`8cf00635`, `c4e2ff57`), and the second reader's review is `docs/dev/research/anima-spec-review-2026-12-31.md` (`033cd940`, 42 findings). Open:
+- Done-when 1 (a code for every compiler rule, grammar covers every form): the ticket's own list of rules without a code (trait demanding another trait; pattern name count; grammar gaps in 1.12) is not shown closed on master.
+- Done-when 4 (second reader; points of 1.15 decided): O4 and O6 are still **Open** in `01-types-and-objects.md` (rows at lines 473 and 475); the review's findings F-01 to F-05 (High) await the owner's choice.

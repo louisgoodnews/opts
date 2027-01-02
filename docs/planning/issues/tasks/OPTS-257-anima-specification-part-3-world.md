@@ -13,7 +13,7 @@ relates_to: [OPTS-253]
 commits: []
 labels: [docs]
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-257: Anima specification, part 3: world
@@ -56,3 +56,9 @@ Source: `docs/src/anima/03-world.md:95` and row O3 at line 319.
 - **Owner needs:** choose a, b or c.
 
 Notes for the author: the rules without a code (terrain writes outside `build`, `new Ticket {}` without `world.place`, host functions removed within an edition) need codes before part 3 is implemented (ticket line 29).
+
+## Verification note (2027-01-02, branch `agent/verify-wave7`, origin/master `9653ac3b`)
+
+Still in-progress. Checked on master: part 3 is `docs/src/anima/03-world.md` (`81a7dfff`, `9c3cdbd7`), and the review is `docs/dev/research/anima-spec-review-2026-12-31.md`. Open:
+- Done-when 1: rules without a code (terrain write outside `build`; `new Ticket {}` without `world.place`; host function removed within an edition) are not shown closed on master.
+- Done-when 4 (section 3.14 decided): O1 (limits) and O5 (`migrate` block) are still **Open** at `03-world.md:317` and `:321`; the term "belongs to one vehicle" is undefined (review F-13, row O3 decided only on that term).

@@ -13,7 +13,7 @@ relates_to: []
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-277: Audio spec: [volcurve] script variables and OMSI's [3d] fall-off
@@ -42,3 +42,7 @@ Two open questions. Source: `docs/src/architecture/audio-system.md:94` and `:116
 
 ### Q2. Which `[sound]` definitions are used in the experiment?
 - Needed only if Q1 = a: a looping `[sound]` with a known range, with and without the fifth value. The owner chooses the definition from their installation.
+
+## Verification note (2027-01-02, branch `agent/verify-wave7`, origin/master `9653ac3b`)
+
+Still in-progress. Checked on master: the `[volcurve]` variables are specified per reader (`98100f35`), and the audio page `docs/src/architecture/audio-system.md` still states at line 94 that Q-AU01 is open and the fall-off is "a stand-in, not a finding". Section 11 ("## 11. Open") holds the experiment outline, but no experiment result is recorded anywhere on master. Open: done-when 1 (the OMSI experiment is run), done-when 2 (Q-AU01 answered: maximum distance, curve shape, fifth value), done-when 3 (board card `[x]` only after the experiment).

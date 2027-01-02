@@ -13,7 +13,7 @@ relates_to: [OPTS-253]
 commits: []
 labels: [docs]
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-256: Anima specification, part 2: instances
@@ -49,3 +49,9 @@ Two open questions. Source: `docs/dev/research/anima-spec-review-2026-12-31.md`,
 - **c. Allow it with a warning.** Benefit: visible. Cost: a warning channel. Risk: warnings ignored.
 - **Note:** the review also flags that section 2.1 names `player` as a layer, which the layer table does not have (ticket line 29). Owner decides: add the layer, or drop the name.
 - **Owner needs:** choose a, b or c; confirm whether a `player` layer is intended.
+
+## Verification note (2027-01-02, branch `agent/verify-wave7`, origin/master `9653ac3b`)
+
+Still in-progress. Checked on master: part 2 is `docs/src/anima/02-instances.md` (`ffb6e08c`), and the review is `docs/dev/research/anima-spec-review-2026-12-31.md` (`033cd940`). Open:
+- Done-when 1: the ticket's own list (a `place` on an empty slot has no rule or code; section 2.1 names a `player` layer the table lacks) is not shown closed on master.
+- Done-when 4 (second reader; section 2.12 decided): O3 is still **Open** at `02-instances.md:274` (waits for the first real vehicle), and the second reader's review is on master but the ticket says it is still open.

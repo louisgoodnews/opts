@@ -13,7 +13,7 @@ relates_to: []
 commits: [63b3a65b]
 labels: []
 created: 2026-12-13
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-191: Replay format for saved sessions and traffic runs
@@ -85,3 +85,7 @@ The code draws randomness only for route branches. The doc comment on `TrafficWo
 Recommended: the traffic step only. The saved-session question (whether a session replay is in scope now) is separate and the owner decides it. **Owner provides:** the scope choice.
 
 **Evidence gaps.** No build, test or replay was run. The lane-graph source path was not traced (desk note).
+
+## Verification note (2027-01-02, branch `agent/verify-wave7`, origin/master `9653ac3b`)
+
+Still in-progress. Checked on master: `docs/decisions/0071-replay-format.md` exists (`63b3a65b`) and its status line reads "proposed (not accepted; the owner or a delegated reviewer decides)". Acceptance item 1 requires acceptance by the owner or the delegated reviewer, which is not on master. Acceptance item 2 (no replay claim before acceptance and a passing check) is not verifiable as met, since no check exists. The desk note `docs/dev/research/iss191-2026-12-24.md` is on master (`25c285f8`, `94ab1305`), but it does not settle the five questions. Open: ADR 0071 acceptance; owner decisions on questions 2 to 5 in the brief.
