@@ -2,7 +2,7 @@
 id: OPTS-251
 type: task
 title: "Board cards without an issue file, and when BOARD.md becomes generated"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -17,6 +17,10 @@ updated: 2027-01-02
 ---
 
 # OPTS-251: Board cards without an issue file, and when BOARD.md becomes generated
+
+| Field | Value |
+| :--- | :--- |
+| **Status** | blocked: done-when 2 and 3 need edits in about 227 other ticket files and the owner's review of the guessed values |
 
 ## Description
 
@@ -73,3 +77,9 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Apply the report's sorting: milestone cards stay, every other open card gets an issue file. Guessed values are marked for the owner; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: `BOARD.md` is generated. Definitions and rules come from `docs/planning/board-intro.md`; the old changelog stays in the archive; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Swarm note
+
+2027-01-02 swarm b10: blocked, done-when 2 and 3 need edits in about 227 other ticket files and the owner's review of the guessed values
+
+Decision 0098 settles that `BOARD.md` is generated, but it does not say how `scripts/roadmap_audit.py` reads the board (done-when 4). The swarm batch of this ticket may not edit other tickets.

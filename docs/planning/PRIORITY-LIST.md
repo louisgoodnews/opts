@@ -93,7 +93,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 85 | [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) | Script determinism test and local CI modules 36, 38, 39 | task | medium | - | blocked | M-0202 | OPTS-223, OPTS-226 |
 | 86 | [OPTS-238](issues/tasks/OPTS-238-perf-lane-sample-cache-and-obstacle-pass.md) | cache lane sample lists and measure the obstacle pass | task | medium | - | backlog | M-0195 | - |
 | 87 | [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) | allocation count and timing of the OMSI tile scanner | task | medium | - | blocked | - | - |
-| 88 | [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | in-progress | M-0182 | - |
+| 88 | [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) | Board cards without an issue file, and when BOARD.md becomes generated | task | medium | - | blocked | M-0182 | - |
 | 89 | [OPTS-252](issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md) | Epic: Anima, the OPTS content language | epic | medium | - | in-progress | M-0208 | - |
 | 90 | [OPTS-253](issues/tasks/OPTS-253-research-one-definition-of-the-language.md) | Research: one definition of the content language for both compilers | task | medium | - | in-progress | M-0208 | - |
 | 91 | [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) | Anima specification, part 1: types and objects | task | medium | - | blocked | M-0208 | - |
