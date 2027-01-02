@@ -13,7 +13,7 @@ relates_to: [OPTS-198]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-278: Local CI: green run of the local-ci job on Windows and macOS
@@ -50,3 +50,7 @@ Remaining: a green run of the `local-ci` job on Windows and on macOS.
 **If the owner defers:** the ticket stays `in-progress`; the Linux gate is unaffected. Nothing breaks, but the Windows/macOS claim stays unproven.
 
 **What the owner provides:** a decision on OS scope; access to a Windows and a macOS machine (or approval to use GitHub runners); which of the two `local-ci` scripts is canonical, so `BOARD.md:202` can be corrected.
+
+## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
+
+Still in-progress. Checked on master: `.github/workflows/ci.yml` has a `local-ci` job on `windows-latest` and `macos-latest`, and the Windows failure was recorded as ISS-259 (`24c095c6`, fix `384821bd`). No green run on Windows or macOS is recorded anywhere in the repository. The owner has dropped GitHub CI for gates, and this environment has no Windows or macOS machine, so the done-when items cannot be met here. Open: the owner's OS-scope decision (options 1, 2, 3 in the decision brief) and a green run on each OS.

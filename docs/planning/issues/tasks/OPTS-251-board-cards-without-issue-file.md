@@ -13,7 +13,7 @@ relates_to: [OPTS-250]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-251: Board cards without an issue file, and when BOARD.md becomes generated
@@ -59,3 +59,10 @@ Two open questions. Counts from the preparation report: 373 checklist lines in `
 - **Recommendation:** c, decided after Q1. This changes the project's bookkeeping rules, so it is the owner's call (`CLAUDE.md` section 11).
 - **If the owner defers:** status stays in three places, and the drift the ticket describes continues.
 - **Owner needs:** a decision among a, b and c.
+
+## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
+
+Still in-progress. Checked on master: `docs/planning/BOARD.md` is generated now (header "GENERATED", commit `71df3e09`, OPTS-332), and `python3 scripts/planning/planning.py check` exits 0 (328 issues). Open:
+- Decision (done-when item 4): [decision 0093](../../../decisions/0093-template-structure-adopted.md) still says "The board stays hand-written" and "`BOARD.md` becomes generated" as an open question. No decision record says the board is generated now, nor what happens to its definitions, rules and changelog, nor how `scripts/roadmap_audit.py` reads it.
+- Status rows (done-when item 3): 227 issue files still carry a table `**Status**` row, so status is not in one place yet.
+- Frontmatter review (done-when item 2) and the sorting of open cards without an issue (item 1) have no recorded result here; the report `docs/dev/research/iss251-board-cards-2026-12-31.md` was not re-checked.

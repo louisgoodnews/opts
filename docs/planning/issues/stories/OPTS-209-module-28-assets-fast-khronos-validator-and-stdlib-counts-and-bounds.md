@@ -13,7 +13,7 @@ relates_to: [OPTS-210]
 commits: [347017da]
 labels: []
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 # OPTS-209: Module `28-assets` (fast): Khronos validator and stdlib counts and bounds
@@ -63,3 +63,9 @@ Blender and its add-ons are GPL: the SDK calls a user-installed binary and never
 **Evidence read:** `OPTS-209` Status and Depends on; `206-strategy.md` section 9 (lines 206 to 212) and the plan's AT6 line (line 101); `scripts/ci/checks/28-assets.py:2` (verified).
 
 **Owner needs:** the Node floor (Q1), approval of a pinned package (Q2).
+
+## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
+
+Still in-progress. Checked on master: module `scripts/ci/checks/28-assets.py` (on master via `347017da`). `python3 -I scripts/test_asset_check.py` and `scripts/test_asset_validate.py` both exit 0 with `NODE_PATH` set to the scratch node modules (`gltf-validator` 2.0.0-dev.3.10). The validator version is pinned in `scripts/asset_check.py:35`, so the "not pinned" wording above is stale; no integrity hash is pinned (decision brief Q2 open). Open:
+- Node floor: `scripts/asset_check.py:32` still says "a first guess: no floor is stated yet" (MIN_NODE = 18). Owner decision Q1 open, so AT6 rests on a guess.
+- Acceptance AT2, AT4, AT6, AT7 are covered by the tests above, but the owner's floor and pin decisions are still open.

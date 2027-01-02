@@ -13,7 +13,7 @@ relates_to: []
 commits: [ce3bcc24]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-232: Gate: run only what the change touches, with targeted tests
@@ -51,3 +51,7 @@ One open question: how is the "full-run timing comparison" acceptance met when t
 - **Recommendation:** b. Option a only if the owner wants proof once.
 - **If the owner defers:** the ticket stays in-progress. The code is already on the branch, so use of the gate is not blocked.
 - **Owner needs:** choose a, b or c.
+
+## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
+
+Still in-progress. Checked on master: `ce3bcc24` is an ancestor of origin/master. `python3 scripts/test_local_ci.py` exits 0 (41 tests, the selection rule included). Open: the acceptance "measured on a real single-crate change: wall time against the full run" has no measurement in the repository, and the owner has ruled out full gates (decision brief options a/b/c still need an owner choice).

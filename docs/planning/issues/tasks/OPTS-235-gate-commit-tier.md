@@ -13,7 +13,7 @@ relates_to: []
 commits: [ce3bcc24]
 labels: []
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 # OPTS-235: Gate: commit tier without tests, run before each commit
@@ -52,3 +52,7 @@ Two open questions.
 - **Options:** the agent measures it under the build lock, before and after, and records the result in the hand-back (recommended). No owner decision is needed.
 - **Risk:** machine load varies; the run must record the load (as OPTS-238 and OPTS-239 did).
 - **Owner needs:** nothing, unless the owner wants the measurement on a quiet machine.
+
+## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
+
+Still in-progress. Checked on master: `scripts/prflow/gate.py:73` makes `advance` run `--changed --tier commit`, and `scripts/local_ci.py:50` defines the `--tier` option (the decision brief's "unverified wiring" is now checked). Open: the acceptance "measured per commit before and after, same change" has no recorded timing; the warm commit-tier timing is still missing.

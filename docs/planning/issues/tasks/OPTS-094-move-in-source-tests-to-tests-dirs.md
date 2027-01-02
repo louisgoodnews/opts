@@ -13,7 +13,7 @@ relates_to: [OPTS-093]
 commits: [1dd6a911]
 labels: []
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # OPTS-094: Move the tests out of src/ into their own tests/ directories
@@ -90,3 +90,11 @@ Owner provides: whether the budget file returns. If not, the budget clause is re
 Batch B1 merged on the `opts-wav` test result only. The full gate did not complete because the build ran out of disk (about 69 GB needed; ticket line 61). Options: (a) run the per-crate test for each batch, and the full gate on a machine with enough disk; (b) accept per-crate results as the gate for this ticket. Recommendation: (a). Owner provides: disk space on a machine, or a decision for (b).
 
 If the owner defers: batches continue on per-crate results, and the full gate stays skipped (the ticket says so).
+
+## Verification note (2027-01-02, branch `agent/verify-wave6`, origin/master `7865a60a`)
+
+Still in-progress. Open:
+- Placement: decision [0094](../../../decisions/0094-unit-tests-in-module-tests-folder.md) (`32f3a4b3`, OPTS-337) supersedes the `tests/` wording in part: unit tests sit in `<module>/tests/unit.rs`, which is a tests folder inside `src/`. The migration check (`scripts/migration/move_inline_tests.py --check`) exits 0, but it only moves modules named `tests`. Six inline test bodies remain in `src/`, which the epic target forbids: `crates/opts-bevy/src/reporting/format.rs:101` (`hardware_tests`), `crates/opts-debugging/src/invariant.rs:119` and `:162` (`active_tests`, `inactive_tests`), `crates/opts-game/src/hud/update/fuel.rs:74` (`bar_tests`), `crates/opts-world-load/src/traffic.rs:149` (`honk_tests`), `crates/opts-world-load/src/job/parked.rs:79` (`parked_tests`).
+- Budget clause: `docs/dev/crate-budget.txt` does not exist, so no budget can be lowered (done-when item 2). Owner decision open (decision brief Q2).
+- Full workspace gate after batch B1 not run (disk); per-crate results only.
+- Not verified here: the list of widenings per batch (route A) and whether moved tests are unedited beyond batch B1.
