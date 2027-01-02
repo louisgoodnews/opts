@@ -103,5 +103,6 @@ Copy [docs/templates/decision.md](../templates/decision.md), take the next free 
 | [0098](0098-owner-decisions-2027-01-02-crates-gates-and-process.md) | 2027-01-02 | Owner decisions accepted in advance: crates, gates and process | accepted |
 | [0099](0099-owner-decisions-2027-01-02-game-vehicles-and-content.md) | 2027-01-02 | Owner decisions accepted in advance: game, vehicles and content | accepted |
 | [0100](0100-owner-decisions-round-2-2027-01-02.md) | 2027-01-02 | Owner decisions, round 2: multiplayer, career, milestones and language points | accepted |
+| [0101](0101-anima-bus-tram-scope-owner-answers-2027-01-02.md) | 2027-01-02 | Anima bus and tram scope, owner answers | accepted |
 
 The architecture decision records of `docs/src/adr/` (ADR-0001 to ADR-0016, ADR-0059 and ADR-0060) use their own number space. The same number may appear in both places; the folder tells which one is meant.

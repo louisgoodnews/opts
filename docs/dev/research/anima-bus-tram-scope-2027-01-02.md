@@ -449,3 +449,8 @@ Seen while checking, and not changed here because the task excludes it:
 | W12 | Wikipedia, [Zugbeeinflussung](https://de.wikipedia.org/wiki/Zugbeeinflussung) | [read] |
 | W13 | Wikipedia, [Sicherheitsfahrschaltung](https://de.wikipedia.org/wiki/Sicherheitsfahrschaltung) | [read] |
 | BG | General knowledge of vehicles, no source read | [bg] |
+
+## Owner answers
+
+The owner answered questions 1 to 4 and 6 to 10 on 2027-01-02; question 5 is still open. The answers and their effect on
+the priorities above are in [decision 0101](../../decisions/0101-anima-bus-tram-scope-owner-answers-2027-01-02.md). Answer 3 differs from the recommendation.
