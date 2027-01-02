@@ -70,7 +70,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 62 | [OPTS-326](issues/epics/OPTS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
 | 63 | [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | in-progress | - | - |
 | 64 | [OPTS-338](issues/tasks/OPTS-338-opts-book-out-of-docs-src.md) | Take the template's book in docs/src; move the OPTS book to its own folder | task | high | - | backlog | - | - |
-| 65 | [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | in-progress | - | - |
+| 65 | [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | blocked | - | - |
 | 66 | [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
 | 67 | [OPTS-143](issues/tasks/OPTS-143-glass-visual-scenery.md) | Visual check: scenery facade with glass windows at street level, with and without AO | task | medium | - | backlog | M-0176 | - |
 | 68 | [OPTS-145](issues/epics/OPTS-145-epic-editor-procedural-builder-and-asset-library.md) | Epic: editor builder tool for procedural generation, and an asset library | epic | medium | - | backlog | M-0181 | - |
