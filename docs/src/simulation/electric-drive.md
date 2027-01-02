@@ -2,8 +2,8 @@
 
 | Metadata | Value |
 | :--- | :--- |
-| **Status** | Slice 1 (2027-01-02): the pure model with unit tests. No vehicle uses it yet |
-| **Code** | `opts-sim-powertrain` ([crate page](../../crates/opts-sim-powertrain.md)) |
+| **Status** | Slices 1 and 2 (2027-01-02): the model, and its wiring into `VehicleSimulation` with headless tests. No vehicle file states its data yet, and no game run has been made |
+| **Code** | `opts-sim-powertrain` ([crate page](../../crates/opts-sim-powertrain.md)); `opts_sim::vehicle::electric`, `vehicle/step/drive.rs`, `vehicle/step/electric.rs` |
 | **Decision** | [0102](../../decisions/0102-electric-drive-first-hybrid-bus.md), [OPTS-363](../../planning/issues/epics/OPTS-363-epic-electric-drive-of-the-first-hybrid-bus.md) |
 
 The electric drive of a vehicle that states its data: a traction battery, an inverter and a permanent-magnet motor that
@@ -99,7 +99,27 @@ main values are in decision 0102. These were added with slice 1, also as assumpt
 | Full pedal | 4,500 Nm at the motor shaft |
 | Brake fade | below 10 rad/s motor speed |
 
-## 7. Not yet done
+## 7. In the vehicle
 
-Heat (slice 1b), the connection to the vehicle (slice 2), scripts (slice 3), display (slice 4), generator and brake
-resistor (slice 5).
+`VehicleSimulation::electric` holds the drive, or `None`. Each step has one source of wheel torque, the first that exists:
+the scripts' drive (`script_drive`), the electric drive, the built-in drivetrain. With the electric drive the built-in
+drivetrain only gives the resistances and the parking brake; its engine and retarder do nothing.
+
+- **Selector:** *Drive* and the fixed gears drive forwards, *Reverse* backwards. In *Neutral* the motor gives no torque
+  and does not brake. The brake pedal overrides the accelerator.
+- **Zero throttle:** the cut of the scripts' torque (OPTS-151) does not apply, so the release brake works. The vehicle
+  does not creep, because the motor gives no torque at standstill without the accelerator.
+- **Blending:** the friction part of `BrakeSpec::split` goes through the gear like the motor's brake torque and becomes
+  a pressure of the service brake, which keeps its build-up and release times. The motor part follows within 0.05 s.
+- **ASR** uses the slip in the direction of the drive, so it also works in reverse, and it acts before the drive step.
+  **ABS:** while it holds back any wheel, the motor does not brake and the service brake takes the whole pedal.
+- **Wheels:** the motor speed is the mean of the head's driven wheels. The rotor inertia is added to them in equal parts.
+  If only a following unit is driven, the rolling speed counts and the rotor inertia is left out.
+- **Charge:** the fuel model shows the share of the charge window, 0 at its lower and 1 at its upper edge.
+- **Save:** a serialised `VehicleSimulation` continues with the same bits. The save file of the game carries the fuel
+  model only, so there the charge comes back, and the polarisation voltage starts again from the value of the new vehicle.
+
+## 8. Not yet done
+
+Heat (slice 1b), scripts (slice 3), display (slice 4), generator and brake resistor (slice 5). Of slice 2: the data of the
+drive in a vehicle file, and the game run (driving feel, pedal feel, frame cost); see OPTS-363.

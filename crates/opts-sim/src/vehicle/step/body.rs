@@ -4,7 +4,9 @@ use super::*;
 
 impl VehicleSimulation {
     pub(super) fn apply_service_brakes(&mut self, dt: f32, forces: &mut DrivetrainForces) {
-        if self.script_drive.is_none() {
+        if self.uses_electric_drive() {
+            // The brake blending has stepped the service brake (`step/electric.rs`).
+        } else if self.script_drive.is_none() {
             let (caps, limits) = self.brake_axles();
             self.brakes
                 .size_for(caps.iter().sum::<f32>() / BRAKE_FACTOR);

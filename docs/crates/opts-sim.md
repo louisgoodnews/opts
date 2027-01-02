@@ -6,7 +6,7 @@
 | **Layer** | L4 · Simulation Core |
 | **Kind** | Library (`lib.rs`) |
 | **Status** | 🟢 Active Implementation |
-| **Last Updated** | 2026-10-08 |
+| **Last Updated** | 2027-01-02 |
 
 ---
 
@@ -57,6 +57,8 @@ Per OPTS architectural rules (ADR-0001, ADR-0003), `opts-sim` is **completely de
 - `TransmissionSpec`: Automatic forward ratios, reverse ratio, final drive differential, and shift thresholds.
 - `AerodynamicSpec`: Frontal drag area and retarding aerodynamic force ($F_{\text{drag}} = \frac{1}{2}\rho C_d A v^2$).
 
+- `vehicle::electric::ElectricDrive` (OPTS-363, slice 2): the model of [`opts-sim-powertrain`](opts-sim-powertrain.md) on a vehicle. `VehicleSimulation::fit_electric_drive(spec, level, auxiliary_load_w)` fits it; `uses_electric_drive()` is false while the scripts hand over a drive. See [Electric Drive](../src/simulation/electric-drive.md#7-in-the-vehicle).
+
 ### 5. Suspension & Weight Transfer (`opts_sim::SuspensionModel`)
 - `compute_static_loads(axle_positions, mass_kg) -> Vec<f32>`: Equilibrium axle weight distribution.
 - `compute_dynamic_loads(static_loads, axle_positions, mass_kg, accel_y) -> Vec<f32>`: Inertial weight transfer.
@@ -87,6 +89,7 @@ Per OPTS architectural rules (ADR-0001, ADR-0003), `opts-sim` is **completely de
 | Dependency | Purpose |
 | :--- | :--- |
 | `opts-core` | Reads vehicle manifests (`.bus`), axles, mass, dimensions, and path graphs. |
+| `opts-sim-powertrain` | Traction battery, inverter, motor and brake blending of the electric drive. |
 | `glam` | Fast, SIMD-friendly 2D/3D vector and transform math. |
 | `serde` | Serialization for savegames and replay snapshots. |
 | `thiserror` | Strongly typed library error handling. |

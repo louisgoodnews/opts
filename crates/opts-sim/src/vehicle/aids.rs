@@ -103,6 +103,13 @@ impl DriverAids {
         share
     }
 
+    /// Whether ABS holds back the brake of any wheel now. An electric motor must not brake then:
+    /// its torque would reach the wheels past the ABS.
+    #[must_use]
+    pub fn abs_acts(&self) -> bool {
+        self.abs && self.brake_share.iter().any(|&share| share < 1.0)
+    }
+
     /// The drive share for the next step from the slip of the fastest driven wheel. Above
     /// `ASR_SLIP_LIMIT` it loses `ASR_CUT_STEP` (not below `ASR_MIN_SHARE`), otherwise it regains
     /// `ASR_REAPPLY_STEP` up to full.

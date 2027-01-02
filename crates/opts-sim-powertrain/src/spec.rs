@@ -29,8 +29,9 @@ pub struct DriveSpec {
     pub brake: BrakeSpec,
 }
 
-/// A [`DriveSpec`] whose values have been checked.
-#[derive(Debug, Clone, PartialEq)]
+/// A [`DriveSpec`] whose values have been checked. Reading one from a file checks it again.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "DriveSpec", into = "DriveSpec")]
 pub struct CheckedSpec(DriveSpec);
 
 impl DriveSpec {
@@ -64,6 +65,20 @@ impl DriveSpec {
     #[must_use]
     pub fn inertia_at_wheels(&self) -> f64 {
         self.motor.rotor_inertia * self.gear.ratio * self.gear.ratio
+    }
+}
+
+impl TryFrom<DriveSpec> for CheckedSpec {
+    type Error = SpecError;
+
+    fn try_from(spec: DriveSpec) -> Result<Self, SpecError> {
+        spec.check()
+    }
+}
+
+impl From<CheckedSpec> for DriveSpec {
+    fn from(spec: CheckedSpec) -> Self {
+        spec.0
     }
 }
 

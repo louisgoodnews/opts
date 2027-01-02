@@ -97,7 +97,7 @@ impl DriveInputs {
 }
 
 /// What the drive did in one step. Powers and currents are positive when they leave the battery.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct DriveOutputs {
     /// Torque at the motor shaft (Nm).
     pub motor_torque: f64,

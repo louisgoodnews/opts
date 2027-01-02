@@ -5,10 +5,6 @@ use super::drivetrain::DrivetrainForces;
 use super::steering::{steering_curve, trace_steering, CENTRAL_LOCK_RAD};
 use super::*;
 
-/// Throttle below which the scripts' wheel torque is cut: the same idle threshold as the engine
-/// model, so a bus at zero throttle creeps neither in drive nor in neutral (OPTS-151).
-const THROTTLE_IDLE: f32 = 0.001;
-
 /// The net force along the vehicle (N, forward positive). Moving, the brakes and the resistances
 /// oppose the motion; standing, they hold: the vehicle stays put while the driving force
 /// (`tractive` plus gravity along the road, `grade`) does not exceed what the brakes and the
@@ -71,25 +67,11 @@ impl VehicleSimulation {
 
         // 2. Drivetrain & braking forces
         let moving_mass_kg = self.consist_mass_kg();
-        let mut forces =
-            self.drivetrain
-                .step(&self.inputs, speed, first_wheel_radius, moving_mass_kg);
-        let torque_cut = self.fuel_step(dt);
-        forces.tractive_force_n *= torque_cut;
-        let was_spinning = std::mem::replace(&mut self.wheels_spinning, false);
-        let wheel_forces = self.script_drive.is_some_and(|d| {
-            let torque_gate = if self.inputs.throttle() > THROTTLE_IDLE {
-                1.0
-            } else {
-                0.0
-            };
-            let d = ScriptDrive {
-                wheel_torque_nm: d.wheel_torque_nm * torque_cut * torque_gate,
-                ..d
-            };
-            self.compute_script_forces(d, speed, first_wheel_radius, dt, was_spinning, &mut forces)
-        });
-
+        let inputs = self.drivetrain_inputs();
+        let mut forces = self
+            .drivetrain
+            .step(&inputs, speed, first_wheel_radius, moving_mass_kg);
+        let wheel_forces = self.apply_drive(speed, first_wheel_radius, dt, &mut forces);
         self.apply_service_brakes(dt, &mut forces);
 
         // Gravity along the road: the chassis pitch of the last ground sample, nose up positive.
@@ -133,4 +115,6 @@ impl VehicleSimulation {
 }
 
 mod body;
+mod drive;
+mod electric;
 mod forces;

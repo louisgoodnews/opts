@@ -12,6 +12,7 @@ pub mod chassis;
 pub mod consist;
 pub mod depot;
 pub mod drivetrain;
+pub mod electric;
 pub mod fuel;
 pub mod ground;
 pub mod inputs;

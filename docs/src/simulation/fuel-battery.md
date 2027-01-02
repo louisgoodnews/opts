@@ -57,6 +57,10 @@ Decided 2027-01-02 ([decision 0099](../../decisions/0099-owner-decisions-2027-01
 
 When the scripts write `electric_battery`, the model becomes electric, takes capacity and charge from the scripts, and does not drain the charge itself. A missing capacity constant reads as `DEFAULT_CAPACITY`. Vehicles of the `elec_battery_load` family keep the host model.
 
+### Vehicles with the electric drive
+
+A vehicle fitted with the [electric drive](electric-drive.md) uses this model only as a display: the content is the usable charge in ampere hours and follows the battery. The rates and the 20 % rule do not apply. A content that something else writes (refuel, control protocol, save) is taken over by the battery at the next step.
+
 ## 6. Not yet done
 
 - **HUD readout, on-screen check open.** Built (`hud/fuel_hud.rs`, `update/fuel.rs`): the widget `fuel` shows the level in percent and `fuel-low` shows `LOW` or `OK` (a word, not only a colour) at or below 10 %, in the bottom-left instrument row of the bus, articulated bus and trolleybus profiles. The widget `fuel-bar` draws the level as a bar gauge (track and fill, alarm colour at the low level) after the readout in the same row. All are hidden when the setting is *Off* (no readout). A person still has to look at them on screen.

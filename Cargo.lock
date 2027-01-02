@@ -6336,6 +6336,7 @@ dependencies = [
  "opts-model",
  "opts-sim-passengers",
  "opts-sim-pedestrian",
+ "opts-sim-powertrain",
  "opts-sim-rail",
  "opts-sim-script",
  "serde",

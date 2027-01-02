@@ -6,6 +6,7 @@ use super::brakes::BrakeSystem;
 use super::chassis::ChassisState;
 use super::consist::UnitLoad;
 use super::drivetrain::DrivetrainModel;
+use super::electric::ElectricDrive;
 use super::fuel::FuelState;
 use super::ground::UnitBody;
 use super::inputs::VehicleInputs;
@@ -107,6 +108,12 @@ pub struct VehicleSimulation {
     /// from before it load clean.
     #[serde(default)]
     pub surface: VehicleSurface,
+    /// Traction battery, inverter and electric motor (OPTS-363, decision 0102); `None` for a
+    /// vehicle that does not state their data. While the scripts hand over a drive
+    /// ([`VehicleSimulation::script_drive`]), theirs counts and this one rests. Saves from before
+    /// it load with `None`.
+    #[serde(default)]
+    pub electric: Option<ElectricDrive>,
 }
 
 fn default_road_friction() -> f32 {

@@ -32,17 +32,25 @@ pub struct WheelStep {
     pub saturated: bool,
 }
 
-/// Advances one wheel by `dt` seconds.
+/// The torques on one wheel and what turns with it.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct WheelTorques {
+    /// Torque from the drive (N·m, forward positive).
+    pub drive_nm: f32,
+    /// Brake torque (N·m, never negative), always against the wheel's rotation.
+    pub brake_nm: f32,
+    /// Inertia geared to the wheel without a clutch, seen from the wheel (kg·m²): its share of an
+    /// electric motor's rotor, 0 for a wheel alone.
+    pub geared_inertia_kg_m2: f32,
+}
+
+/// Advances one wheel without geared inertia by `dt` seconds; see [`step_geared_wheel`].
 ///
 /// * `drive_nm` — torque from the drive (N·m, forward positive);
 /// * `brake_nm` — brake torque (N·m, never negative), always against the wheel's rotation;
 /// * `load_n` — vertical load on the wheel;
 /// * `road_speed_m_s` — the vehicle's speed along the road at this wheel;
 /// * `friction` — the friction coefficient `μ`.
-///
-/// The tyre force is evaluated at the new wheel speed (the linear part implicitly, so a stiff
-/// tyre does not make the step unstable), the brake as a Coulomb torque that can stop the wheel
-/// and hold it.
 pub fn step_wheel(
     w: &mut WheelState,
     drive_nm: f32,
@@ -52,8 +60,32 @@ pub fn step_wheel(
     friction: f32,
     dt: f32,
 ) -> WheelStep {
+    let torques = WheelTorques {
+        drive_nm,
+        brake_nm,
+        geared_inertia_kg_m2: 0.0,
+    };
+    step_geared_wheel(w, torques, load_n, road_speed_m_s, friction, dt)
+}
+
+/// Advances one wheel and the inertia geared to it by `dt` seconds.
+///
+/// The tyre force is evaluated at the new wheel speed (the linear part implicitly, so a stiff
+/// tyre does not make the step unstable), the brake as a Coulomb torque that can stop the wheel
+/// and hold it.
+pub fn step_geared_wheel(
+    w: &mut WheelState,
+    torques: WheelTorques,
+    load_n: f32,
+    road_speed_m_s: f32,
+    friction: f32,
+    dt: f32,
+) -> WheelStep {
+    let WheelTorques {
+        drive_nm, brake_nm, ..
+    } = torques;
     let r = w.rolling_radius_m.max(0.1);
-    let inertia = WHEEL_MASS_KG * r * r;
+    let inertia = WHEEL_MASS_KG * r * r + torques.geared_inertia_kg_m2.max(0.0);
     let limit = friction.max(0.0) * load_n.max(0.0);
     let vs = road_speed_m_s.abs().max(SLIP_SPEED_FLOOR_M_S);
     let stiffness = limit / SLIP_PEAK; // N per unit of slip
