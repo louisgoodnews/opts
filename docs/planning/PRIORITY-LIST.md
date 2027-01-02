@@ -68,7 +68,7 @@ Open issues ordered by priority, then severity, then ID. Rank 1 is next. Board c
 | 60 | [OPTS-314](issues/epics/OPTS-314-route-aware-tile-priority.md) | Epic: route-aware tile streaming priority (time to arrival) | epic | high | - | blocked | - | OPTS-318 |
 | 61 | [OPTS-322](issues/epics/OPTS-322-anima-cost-measurement.md) | Epic: Anima budget and cost measurement | epic | high | - | backlog | - | - |
 | 62 | [OPTS-326](issues/epics/OPTS-326-epic-benchmark-provenance-and-replay-measurement.md) | Epic: benchmark provenance and replay-driven measurement (P3, P5, P6) | epic | high | - | backlog | - | - |
-| 63 | [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | in-progress | - | - |
+| 63 | [OPTS-334](issues/tasks/OPTS-334-build-queue-and-commit-gate-rule.md) | Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change) | task | high | - | blocked | - | - |
 | 64 | [OPTS-338](issues/tasks/OPTS-338-opts-book-out-of-docs-src.md) | Take the template's book in docs/src; move the OPTS book to its own folder | task | high | - | backlog | - | - |
 | 65 | [OPTS-128](issues/stories/OPTS-128-feature-ai-buses-on-the-map.md) | Feature: AI buses on the mini map and the full-size map | story | medium | - | blocked | - | - |
 | 66 | [OPTS-142](issues/tasks/OPTS-142-glass-visual-trains.md) | Visual check: train windows from a platform, with and without AO | task | medium | - | in-progress | M-0176 | - |
