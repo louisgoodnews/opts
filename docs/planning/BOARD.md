@@ -6,7 +6,7 @@ _Generated from the ticket files in [issues/](issues/). Change a ticket, then ru
 
 | In Progress | Ready | Backlog | Blocked | Closed |
 |---|---|---|---|---|
-| 84 | 0 | 97 | 41 | 111 |
+| 83 | 0 | 97 | 42 | 111 |
 
 ## ✅ Definitions
 
@@ -55,7 +55,7 @@ builds, gates, merge flow, board updates, attribution) are in
 
 ---
 
-## In Progress (84)
+## In Progress (83)
 
 - 🔴 [OPTS-157](issues/tasks/OPTS-157-perf-tile-spawn-spikes.md) Tile subtree spawn causes 40 to 80 ms frames: spread spawning with an entity budget · task · M-0186
 - 🔴 [OPTS-158](issues/tasks/OPTS-158-perf-mirror-cost.md) Two mirror cameras cost about 9 ms of a 17 ms frame on Spandau · task · M-0187
@@ -90,7 +90,6 @@ builds, gates, merge flow, board updates, attribution) are in
 - 🟡 [OPTS-200](issues/epics/OPTS-200-blender-agent-toolkit-epic.md) Epic: Blender agent toolkit for OPTS content · epic · M-0201
 - 🟡 [OPTS-215](issues/epics/OPTS-215-epic-opts-scripting-language-and-built-in-editor.md) Epic: OPTS scripting language and built-in editor · epic · M-0202
 - 🟡 [OPTS-226](issues/tasks/OPTS-226-editor-mvp-l2-editing-buffer-and-opts-gui-view-with-the-eight-features.md) Editor MVP: L2 editing buffer and opts-gui view with the eight features of strategy section 3 · task · M-0202
-- 🟡 [OPTS-252](issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md) Epic: Anima, the OPTS content language · epic · M-0208
 - 🟡 [OPTS-253](issues/tasks/OPTS-253-research-one-definition-of-the-language.md) Research: one definition of the content language for both compilers · task · M-0208 · research
 - 🟡 [OPTS-260](issues/tasks/OPTS-260-anima-lexer.md) Anima lexer · task · M-0209
 - 🟡 [OPTS-273](issues/bugs/OPTS-273-doors-3-and-4-do-not-open-with-shift-or-shift.md) Doors 3 and 4 do not open with Shift+/ or Shift+* · bug · M-0141
@@ -246,7 +245,7 @@ _None._
 - 🟢 [OPTS-358](issues/tasks/OPTS-358-tile-streaming-integration-test.md) Integration test of tile streaming over a virtual trajectory · task
 - 🟢 [OPTS-359](issues/tasks/OPTS-359-move-driver-aids-and-charge-into-opts-sim-aids.md) Move driver aids and charge into opts-sim-aids · task
 
-## Blocked (41)
+## Blocked (42)
 
 - 🟠 [OPTS-063](issues/tasks/OPTS-063-bevy-dependency-rule.md) The crate-graph rule that only three crates may depend on Bevy · task
 - 🟠 [OPTS-065](issues/epics/OPTS-065-epic-split-opts-bevy.md) Epic: split opts-bevy into smaller crates · epic
@@ -264,6 +263,7 @@ _None._
 - 🟡 [OPTS-227](issues/tasks/OPTS-227-script-determinism-test-and-local-ci-modules-36-38-39.md) Script determinism test and local CI modules 36, 38, 39 · task · M-0202 · blocked by OPTS-223, OPTS-226
 - 🟡 [OPTS-241](issues/tasks/OPTS-241-perf-tile-scan-allocation-count.md) allocation count and timing of the OMSI tile scanner · task
 - 🟡 [OPTS-251](issues/tasks/OPTS-251-board-cards-without-issue-file.md) Board cards without an issue file, and when BOARD.md becomes generated · task · M-0182
+- 🟡 [OPTS-252](issues/epics/OPTS-252-epic-vbl-as-a-complete-language.md) Epic: Anima, the OPTS content language · epic · M-0208
 - 🟡 [OPTS-255](issues/tasks/OPTS-255-anima-specification-part-1-types-and-objects.md) Anima specification, part 1: types and objects · task · M-0208 · docs
 - 🟡 [OPTS-256](issues/tasks/OPTS-256-anima-specification-part-2-instances.md) Anima specification, part 2: instances · task · M-0208 · docs
 - 🟡 [OPTS-257](issues/tasks/OPTS-257-anima-specification-part-3-world.md) Anima specification, part 3: world · task · M-0208 · docs

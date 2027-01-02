@@ -2,7 +2,7 @@
 id: OPTS-252
 type: epic
 title: "Epic: Anima, the OPTS content language"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -12,10 +12,14 @@ relates_to: [OPTS-215]
 commits: []
 labels: []
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # OPTS-252: Epic: Anima, the OPTS content language
+
+| Field | Value |
+| :--- | :--- |
+| **Status** | blocked: the epic waits for OPTS-253, OPTS-255 to OPTS-258 (all blocked) and for the two proofs of M-0208, which need the Anima compiler |
 
 ## Description
 
@@ -48,3 +52,9 @@ No compiler code is written before the part of the [specification](../../../src/
 **Observation, not a question.** The Notes say `opts-vbl` ignores unknown parameters without a message (`crates/opts-vbl/src/lower.rs`, cited by the ticket; not opened here, so unverified). The Done-when list already requires the proof to report them.
 
 **Owner needs:** nothing for this ticket.
+
+## Swarm note
+
+2027-01-02 swarm b10: blocked, the epic waits for OPTS-253, OPTS-255 to OPTS-258 (all blocked) and for the two proofs of M-0208, which need the Anima compiler
+
+No item of done-when can be ticked.
