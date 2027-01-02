@@ -112,4 +112,5 @@ mod manifest;
 mod tile;
 
 #[cfg(test)]
+#[path = "write/tests/unit.rs"]
 mod tests;

@@ -145,4 +145,5 @@ pub fn ground_extension(
 }
 
 #[cfg(test)]
+#[path = "ground_material/tests/unit.rs"]
 mod tests;

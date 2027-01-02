@@ -7,6 +7,7 @@ mod readout;
 mod wheel_vars;
 
 #[cfg(test)]
+#[path = "overlay/tests/unit.rs"]
 mod tests;
 
 pub use panel::{

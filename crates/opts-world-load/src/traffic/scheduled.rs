@@ -209,6 +209,7 @@ impl ScheduledTraffic {
 }
 
 #[cfg(test)]
+#[path = "scheduled/tests/unit.rs"]
 mod tests;
 
 mod bevy_impls;

@@ -81,4 +81,5 @@ impl Default for ColorScheme {
 }
 
 #[cfg(test)]
+#[path = "color/tests/unit.rs"]
 mod tests;

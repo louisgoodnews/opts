@@ -159,4 +159,5 @@ pub fn ai_pool_size(map_dir: &Path) -> usize {
 }
 
 #[cfg(test)]
+#[path = "count/tests/unit.rs"]
 mod tests;

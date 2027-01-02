@@ -188,4 +188,5 @@ pub use build::build_params;
 use decl::{parse_decls, Kind};
 
 #[cfg(test)]
+#[path = "commands/tests/unit.rs"]
 mod tests;

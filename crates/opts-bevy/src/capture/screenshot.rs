@@ -119,4 +119,5 @@ fn waiter(
 }
 
 #[cfg(test)]
+#[path = "screenshot/tests/unit.rs"]
 mod tests;

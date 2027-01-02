@@ -63,4 +63,5 @@ pub fn lock_theme_switching(state: Res<State<AppState>>, mut lock: ResMut<ThemeS
 }
 
 #[cfg(test)]
+#[path = "settings_theme/tests/unit.rs"]
 mod tests;

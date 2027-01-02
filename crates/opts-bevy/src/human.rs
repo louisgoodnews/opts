@@ -108,4 +108,5 @@ pub struct AlignEyes {
 }
 
 #[cfg(test)]
+#[path = "human/tests/unit.rs"]
 mod tests;

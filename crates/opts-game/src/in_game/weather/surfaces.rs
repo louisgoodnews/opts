@@ -131,4 +131,5 @@ pub fn update_surfaces(
 }
 
 #[cfg(test)]
+#[path = "surfaces/tests/unit.rs"]
 mod tests;

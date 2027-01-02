@@ -148,4 +148,5 @@ impl ElectricsFault {
 }
 
 #[cfg(test)]
+#[path = "breakdown/tests/unit.rs"]
 mod tests;

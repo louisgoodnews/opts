@@ -103,4 +103,5 @@ pub(super) fn add(out: &mut Judgement, category: &str) {
 }
 
 #[cfg(test)]
+#[path = "script_judge/tests/unit.rs"]
 mod tests;

@@ -49,4 +49,5 @@ pub use registry::*;
 pub use render::*;
 
 #[cfg(test)]
+#[path = "text_texture/tests/unit.rs"]
 mod tests;

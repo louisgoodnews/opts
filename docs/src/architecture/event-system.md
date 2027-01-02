@@ -24,7 +24,7 @@ OPTS has one channel per feature. Each has its own queue, its own cap and its ow
 
 Consequences that the corpus data show (📚 events.md section 5): (a) the `(T.F)` payload never reaches the sound layer, which is why M-0102 lists it as open; (b) events beyond the caps disappear, which contradicts principle D6 ("nothing is dropped silently"); (c) nothing can say which names reached a consumer and which did not.
 
-The VM already has the right envelope, `ScriptEvent { kind, name }` (`crates/opts-sim/src/script/mod.rs`), but it has **no payload field and no part id**. The design extends that type rather than inventing a second one.
+The VM already has the right envelope, `ScriptEvent { kind, name }` (`crates/opts-sim-script/src/lib.rs`), but it has **no payload field and no part id**. The design extends that type rather than inventing a second one.
 
 ---
 
@@ -48,7 +48,7 @@ Trigger {
 ### 2.2 Outbound: script events
 
 ```text
-ScriptEvent {                  // extends crates/opts-sim/src/script/mod.rs
+ScriptEvent {                  // extends crates/opts-sim-script/src/lib.rs
     kind:    Local | Front | Sound,   // existing EventKind
     name:    NameId,
     part:    u16,                     // new: which part's engine raised it

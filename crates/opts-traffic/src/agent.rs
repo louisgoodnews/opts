@@ -240,4 +240,5 @@ mod zones;
 pub use world::{TrafficStats, TrafficWorld, HARD_BRAKE};
 
 #[cfg(test)]
+#[path = "agent/tests/unit.rs"]
 mod tests;

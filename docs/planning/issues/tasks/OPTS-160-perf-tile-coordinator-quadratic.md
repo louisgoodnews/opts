@@ -2,7 +2,7 @@
 id: OPTS-160
 type: task
 title: "Tile-parse coordinator: `is_known` scans the queue on every request; in-flight limit is fixed at 2"
-status: in-progress
+status: blocked
 resolution: null
 priority: critical
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P0 |
 | **Milestone** | [M-0188](../../../src/roadmap/phase-20/M-0188.md) (phase 20) |
-| **Status** | in progress: indexed coordinator lookup merged in `c2942f39` (PR #37; code `95eaa2bd`); in-flight limit and prefetch window follow the core count since `6efed867` (half the logical cores, 2 to 8); open: cold and warm times of the three maps, which need the game installation |
+| **Status** | blocked: the cold and warm times of the three maps need the game installation, and the coordinator bench needs an idle machine. |
 | **Audit** | [perf-paradigms-2026-12-11](../../../dev/audits/perf-paradigms-2026-12-11.md) §1.1 item 6; §7.2 item 3 |
 
 ## Summary
@@ -81,3 +81,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: The owner measures cold and warm times on the machine with the install and records the core count; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
 - **Q2.** Decision 2027-01-02: Accept "half the logical cores, 2 to 8" as the recorded rule; see [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md).
+
+## Swarm b08 (2027-01-02)
+
+2027-01-02 swarm b08: blocked, the cold and warm times of the three maps need the game installation, and the coordinator bench needs an idle machine. Checked on `origin/master`: the in-flight limit follows the core count (`6efed867`, used in `crates/opts-world-load/src/tile/streaming.rs:29`) and is recorded (decision [0096](../../../decisions/0096-owner-decisions-2027-01-02-performance.md), Q2). Open: the bench figures at 100, 1,000 and 5,000 queued tiles (`crates/opts-benchmark/benches/coordinator.rs`) and the map times.

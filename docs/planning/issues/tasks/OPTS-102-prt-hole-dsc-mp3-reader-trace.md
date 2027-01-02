@@ -2,7 +2,7 @@
 id: OPTS-102
 type: task
 title: "Trace the readers of .prt, .hole, .dsc and .mp3"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-102 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (`.prt` covers about 16,000 tile companion files) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: traced 2026-11-29 (`e8cd905d`, verdicts below, [note](../../../dev/research/iss102-readers-2026-11-29.md)); runtime questions open |
+| **Status** | blocked: the count of config files that name `.dsc`, `.prt` and `.hole` (decision 0095, OPTS-102 Q2) needs the OMSI install, which is not on this machine |
 
 ## Problem
 
@@ -107,3 +107,12 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Record "no OPTS reader"; OMSI's use is ❓; no runtime test; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: Finish the count of config names, then decide; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Decision 2027-01-02: Record "not read, no config uses it" and drop `.mp3` from the sound spec; note the 18 files; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b04: blocked, the count of config files that name `.dsc`, `.prt` and `.hole` (decision 0095, OPTS-102 Q2) needs the OMSI install, which is not on this machine
+
+- [x] Status of the four extensions with loaders, and report 02 row 8: [report 08](../../../knowledge/reports/08-reader-trace.md) (`22672f1c`).
+- [x] Spec rows: `tiles.md`, `global-cfg.md`, `wav.md` (`.mp3` dropped, decision Q3), `inventory.md` (`22672f1c`).
+- [x] Reviewer check of one traced reader: `crates/opts-omsi-weather/src/folder.rs:155-171`.
+- [ ] The config-name count, then the decision on map and vehicle `.dsc`.

@@ -34,4 +34,5 @@ pub(super) fn read_doors(
 }
 
 #[cfg(test)]
+#[path = "doors/tests/unit.rs"]
 mod tests;

@@ -2,15 +2,15 @@
 id: OPTS-296
 type: task
 title: "Implement one-shot trigger system and cockpit acoustics"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: medium
 severity: null
 milestone: M-0027
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [ae188e84]
 labels: []
 created: 2026-12-31
 updated: 2027-01-02
@@ -25,8 +25,8 @@ Open: the cabin filter.
 
 ## Done when
 
-- [ ] The cabin filter is implemented for the trigger, door and horn sounds.
-- [ ] A test covers the cabin filter.
+- [x] The cabin filter is implemented for the trigger, door and horn sounds (`ae188e84`, `sound_logic/cabin.rs`; neutral gain, decision 0099).
+- [x] A test covers the cabin filter (`player_sound::tests::filter`, `vehicle_sound::tests::horn`).
 
 ## Decision brief (2026-12-31)
 
@@ -50,3 +50,7 @@ The viewpoint rule already switches between interior and exterior sound sets (`d
 Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Build the filter with neutral defaults; tune it after the experiment; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Closed (2027-01-02)
+
+2027-01-02 swarm b11: done. The filter attenuates only; there is no low-pass and the loops are not filtered. The gain is 1.0 until the experiment of OPTS-277, and no listening check was made. Targeted `opts-game` tests passed (40 of 40 selected).

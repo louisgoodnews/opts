@@ -62,4 +62,5 @@ impl Plugin for RadioPlugin {
 }
 
 #[cfg(test)]
+#[path = "radio/tests/unit.rs"]
 mod tests;

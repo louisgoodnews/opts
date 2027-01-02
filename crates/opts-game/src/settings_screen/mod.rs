@@ -108,4 +108,5 @@ pub fn spawn_settings_screen(mut commands: Commands, shell: Option<Res<ShellCont
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

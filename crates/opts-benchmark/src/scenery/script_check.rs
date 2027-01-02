@@ -181,4 +181,5 @@ pub fn stage(
 }
 
 #[cfg(test)]
+#[path = "script_check/tests/unit.rs"]
 mod tests;

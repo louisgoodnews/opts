@@ -129,4 +129,5 @@ impl Plugin for GlassReflectionsPlugin {
 }
 
 #[cfg(test)]
+#[path = "glass/tests/unit.rs"]
 mod tests;

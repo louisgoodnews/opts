@@ -87,4 +87,5 @@ impl Plugin for GameControlPlugin {
 #[cfg(test)]
 mod restart_waiter_tests;
 #[cfg(test)]
+#[path = "control/tests/unit.rs"]
 mod tests;

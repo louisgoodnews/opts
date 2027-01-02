@@ -130,4 +130,5 @@ pub use surface::{SurfaceSegment, SURFACE_MAX_HEIGHT_M, SURFACE_MAX_SLOPE};
 #[cfg(test)]
 mod parse_tests;
 #[cfg(test)]
+#[path = "sli/tests/unit.rs"]
 mod tests;

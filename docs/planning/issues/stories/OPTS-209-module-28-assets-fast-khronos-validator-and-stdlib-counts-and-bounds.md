@@ -2,15 +2,15 @@
 id: OPTS-209
 type: story
 title: "Module `28-assets` (fast): Khronos validator and stdlib counts and bounds"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: low
 severity: null
 milestone: M-0201
 epic: OPTS-200
 blocked_by: []
 relates_to: [OPTS-210]
-commits: [347017da]
+commits: [347017da, 06c8e72a, bb39ab00]
 labels: []
 created: 2026-12-25
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Priority** | P3 |
 | **Milestone** | [M-0201](../../../src/roadmap/phase-21/M-0201.md) |
 | **Epic** | [OPTS-200](../epics/OPTS-200-blender-agent-toolkit-epic.md) |
-| **Status** | in progress: module `28-assets`, counts and bounds (V2, V3), negatives and skip rules are on branch `agent/iss209-assets-validator` (`347017da`); open: needs the npm package `gltf-validator` (network download, not pinned yet) for AT2 and the validator half of AT4, and the fixtures of OPTS-210. The Node.js floor 18 is a first guess. |
+| **Status** | done: AT2, AT4, AT6 and AT7 pass; Node 22 floor and SHA-256 pin of the validator files (`bb39ab00`). |
 | **Area** | agent tooling, Blender, content authoring |
 | **Strategy item** | S3 in [206-strategy.md](../../../dev/research/blender-toolkit/206-strategy.md), section 6 |
 
@@ -37,8 +37,8 @@ Module `28-assets` (fast): Khronos validator and stdlib counts and bounds. This 
 
 ## Acceptance criteria
 
-- AT2, AT4, AT6 and AT7 from the strategy pass.
-- The module or tool follows the rules in `CLAUDE.md` (agent worktree, one build at a time, no attribution in commits or PRs).
+- [x] AT2, AT4, AT6 and AT7 from the strategy pass.
+- [x] The module or tool follows the rules in `CLAUDE.md` (agent worktree, one build at a time, no attribution in commits or PRs).
 
 ## Clean-room note
 
@@ -77,3 +77,13 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: The minimum is Node 22; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q2.** Decision 2027-01-02: Exact version plus an integrity hash; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q3.** Decision 2027-01-02: Skip with a named reason; `--strict` fails; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+
+## Close-out (2027-01-02, swarm b09)
+
+- AT2: `28-assets` passes V1 with the real validator on `assets/test/sample-triangle` (`06c8e72a`).
+- AT4: `test_broken_file_fails_v1`, `test_broken_gltf_is_rejected_by_the_validator`, `test_hundred_times_scale_fails_v3`.
+- AT6: `test_module_without_node_skips_and_names_the_reason`; `--strict` fails a skipped module.
+- AT7: `scripts/test_asset_check.py` (16 tests pass with `NODE_PATH` set).
+- Decision 0097: floor Node 22 (Q1); exact version and SHA-256 of the loaded files, checked before `require` (Q2).
+
+The kit fixtures belong to OPTS-210.

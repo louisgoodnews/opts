@@ -61,4 +61,5 @@ fn axle_input(a: &BusAxle) -> AxleInput {
 }
 
 #[cfg(test)]
+#[path = "input/tests/unit.rs"]
 mod tests;

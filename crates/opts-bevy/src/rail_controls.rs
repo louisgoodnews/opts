@@ -156,4 +156,5 @@ pub fn direction_system(
 }
 
 #[cfg(test)]
+#[path = "rail_controls/tests/unit.rs"]
 mod tests;

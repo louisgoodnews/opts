@@ -111,4 +111,5 @@ pub fn step_wheel(
 }
 
 #[cfg(test)]
+#[path = "wheels/tests/unit.rs"]
 mod tests;

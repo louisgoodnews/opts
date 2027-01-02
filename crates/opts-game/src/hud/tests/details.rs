@@ -91,7 +91,7 @@ fn no_map_or_vehicle_specific_literal_in_the_hud_and_loading_sources() {
         .flatten()
     {
         let p = entry.path();
-        if p.extension().is_some_and(|e| e == "rs") && !p.ends_with("tests.rs") {
+        if p.extension().is_some_and(|e| e == "rs") {
             files.push(p);
         }
     }

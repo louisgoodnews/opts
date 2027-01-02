@@ -51,7 +51,8 @@ pub struct TrafficStats {
 pub const HARD_BRAKE: f64 = 3.0;
 
 impl TrafficWorld {
-    /// Creates an empty world; `seed` fixes every random choice (route branches, lane changes).
+    /// Creates an empty world; `seed` fixes every random choice (route branches). Lane changes
+    /// draw no random number.
     #[must_use]
     pub fn new(graph: LaneGraph, seed: u64) -> Self {
         Self {

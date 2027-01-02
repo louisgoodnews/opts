@@ -156,4 +156,5 @@ impl Plugin for SessionVehiclesPlugin {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

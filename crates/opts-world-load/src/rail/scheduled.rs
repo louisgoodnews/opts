@@ -158,4 +158,5 @@ mod scripts;
 pub use scripts::step_rail_scripts;
 
 #[cfg(test)]
+#[path = "scheduled/tests/unit.rs"]
 mod tests;

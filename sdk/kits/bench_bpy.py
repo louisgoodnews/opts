@@ -5,8 +5,8 @@ This is the only module that imports bpy. It runs inside Blender's bundled Pytho
 bench.py (`blender -b --factory-startup --python sdk/kits/bench.py -- --spec ... --out ...`).
 bench.py imports it lazily, so the rest of the kit runs without Blender.
 
-The exporter options below are the Blender 4.x glTF operator properties as recalled from the
-manual. They are not verified on a real install: that is the open Blender run in the hand-back.
+The exporter options below are glTF operator properties. They were run on the `bpy` module 4.5.18
+(Linux); a Blender binary was not run.
 """
 from pathlib import Path
 

@@ -120,4 +120,5 @@ impl Plugin for ShellPlugin {
     }
 }
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

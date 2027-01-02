@@ -24,6 +24,13 @@ pub fn is_fallback(bus_path: &Path) -> bool {
         .any(|entry| path.ends_with(&entry))
 }
 
+/// The load-time gate (OPTS-078): whether a spawned vehicle gets the script drive. A scheduled
+/// vehicle (`scheduled`) runs its timetable script instead, even when `bus_path` is listed.
+#[must_use]
+pub fn drives_by_fallback(scheduled: bool, bus_path: &Path) -> bool {
+    !scheduled && is_fallback(bus_path)
+}
+
 /// Case, slashes and surrounding space do not matter in a path of the list.
 fn normalise(s: &str) -> String {
     s.trim().to_ascii_lowercase().replace('\\', "/")

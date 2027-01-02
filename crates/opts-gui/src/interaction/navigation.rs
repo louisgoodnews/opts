@@ -45,4 +45,5 @@ pub struct FocusGraph<'w, 's> {
     pointer_only: Query<'w, 's, (), With<PointerOnly>>,
 }
 #[cfg(test)]
+#[path = "navigation/tests/unit.rs"]
 mod tests;

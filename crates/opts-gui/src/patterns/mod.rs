@@ -33,4 +33,5 @@ impl Plugin for PatternsPlugin {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

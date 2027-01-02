@@ -152,4 +152,5 @@ pub fn lines(f: &PanelFacts) -> String {
 }
 
 #[cfg(test)]
+#[path = "overlay_info/tests/unit.rs"]
 mod tests;

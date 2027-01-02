@@ -100,4 +100,5 @@ pub fn ready(engine: &ScriptEngine) -> bool {
 }
 
 #[cfg(test)]
+#[path = "vehicle_setup/tests/unit.rs"]
 mod tests;

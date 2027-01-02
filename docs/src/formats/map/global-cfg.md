@@ -135,6 +135,8 @@ Because the saved year disagrees with `[years]` for more than a third of the map
 
 Description file: `[name]` (1) and/or `[friendlyname]`, then `[description]` … `[end]` (free text, up to ~40 lines). They exist per language. Five vehicle `.dsc` files (e.g. `MAN_SD81_drucker_DEU.dsc`) are **not** descriptions but full vehicle fragments (`[model]`, `[script]`, `[add_camera_driver]`, …) and follow the [`.bus`](../text/vehicles/bus.md) grammar. [C]
 
+`[K]` Of the `.dsc` families, OPTS reads weather `<Name>_<LANG>.dsc` and `Chrono_<LANG>.dsc` only. It does not read map `global_<LANG>.dsc` or vehicle `.dsc` ([report 08](../../../knowledge/reports/08-reader-trace.md)); ❓ whether OMSI reads them.
+
 ---
 
 ## 🧪 Examples
@@ -199,7 +201,7 @@ tile_0_0.map
 | Q-G01 | Meaning of the three trailing `[groundtex]` numbers. Test: change one in a copy and observe the ground texture. | 🔴 High |
 | Q-G02 | Layout of `[mapcam]` (8 values) and the `[backgroundimage]` numbers. | 🟢 Low |
 | Q-G03 | `[entrypoints]` fields 1, 2, 3, 7, 11 and the orientation encoding. | 🟡 Medium |
-| Q-G04 | Which listed tiles OMSI requires to exist. Measured 2026-11-29: 14,459 of 16,523 listed tiles are present in their map folder (2,064 missing). None of the missing tiles is named by a timetable, list, situation or Chrono text file of its map, so whether a route requires any of them is ❓ and cannot be read from the files. | 🟡 Medium |
+| Q-G04 | ✅ Closed as "presence figure only; requirement not determined" (decision 0095, OPTS-105 Q1). Measured 2026-11-29: 14,459 of 16,523 listed tiles are present in their map folder (2,064 missing). None of the missing tiles is named by a timetable, list, situation or Chrono text file of its map, so whether a route requires any of them is ❓ and cannot be read from the files ([OPTS-355](../../../planning/issues/tasks/OPTS-355-which-listed-map-tiles-omsi-requires.md)). Scope and command: the 47 root `global.cfg` `[map]` entries, `python3 scripts/install_counts.py --install "<OMSI_ROOT>" --tiles` ([report 01](../../../knowledge/reports/01-installation-inventory.md#re-count-2026-11-29-opts-105-opts-107)). | 🟢 Low |
 | Q-G05 | Exact meaning of `[addseason]` day range wrap-around and the `[worldcoordinates]`, `[realrail]`, `[dynhelperactive]` flags. | 🟡 Medium |
 | Q-G06 | Does OMSI accept a UTF-8 `global.cfg` (3 exist) interchangeably with UTF-16? | 🟢 Low |
 | Q-G07 | `.osn` field meanings (`[egopos]`, vehicle `[vars]` ordering; `[time]` layout is settled above). | 🟢 Low |

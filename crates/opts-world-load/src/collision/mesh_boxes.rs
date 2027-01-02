@@ -174,4 +174,5 @@ pub fn boxes_of(positions: &[Vec3], indices: &[u32]) -> Vec<(Vec3, Vec3)> {
 }
 
 #[cfg(test)]
+#[path = "mesh_boxes/tests/unit.rs"]
 mod tests;

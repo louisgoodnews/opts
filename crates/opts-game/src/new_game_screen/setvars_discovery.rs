@@ -149,4 +149,5 @@ pub fn get_vehicle_setvars(
 }
 
 #[cfg(test)]
+#[path = "setvars_discovery/tests/unit.rs"]
 mod tests;

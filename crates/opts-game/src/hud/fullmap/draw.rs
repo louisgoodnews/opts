@@ -9,6 +9,7 @@ mod inputs;
 mod pacing;
 mod render;
 #[cfg(test)]
+#[path = "draw/tests/unit.rs"]
 mod tests;
 
 use buses::with_buses;

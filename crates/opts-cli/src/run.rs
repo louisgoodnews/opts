@@ -130,4 +130,5 @@ pub fn run(cli: &Cli) -> u8 {
 }
 
 #[cfg(test)]
+#[path = "run/tests/unit.rs"]
 mod tests;

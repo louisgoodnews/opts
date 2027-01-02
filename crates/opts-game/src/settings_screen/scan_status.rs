@@ -104,4 +104,5 @@ pub struct ScanInputs {
 }
 
 #[cfg(test)]
+#[path = "scan_status/tests/unit.rs"]
 mod tests;

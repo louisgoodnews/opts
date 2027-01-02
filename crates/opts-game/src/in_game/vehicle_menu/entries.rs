@@ -10,4 +10,5 @@ mod refresh;
 pub(super) use refresh::{refresh_entries, refresh_session_rows};
 
 #[cfg(test)]
+#[path = "entries/tests/unit.rs"]
 mod tests;

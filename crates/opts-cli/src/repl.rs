@@ -12,6 +12,7 @@ use crate::run::execute;
 
 mod help;
 #[cfg(test)]
+#[path = "repl/tests/unit.rs"]
 mod tests;
 mod words;
 

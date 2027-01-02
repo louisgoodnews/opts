@@ -32,7 +32,7 @@ This page covers the extension-based types found in the install that have no pag
 | `.rdy` | 8,198 (2026-11-29; 5,590 earlier ❓) | **Terrain mesh in `.o3d` format** (cache) | [.rdy](#rdy) |
 | `.aod`, `.bu`, `.org` backup copies | 24 / 1,031 / 1 | Backups of tiles / `.sco` / `.ttl` | [backups](#backup-copies) |
 | `.rra` | 74 [C] (2026-11-29; 36 earlier ❓) | Three families: BMP, keyword text, OLE2 | [images](#image-and-authoring-files) |
-| `.surf` | 1,631 (2026-11-29; 1,280 earlier ❓) | BMP images beside textures | [images](#image-and-authoring-files) |
+| `.surf` | 1,631 (2026-11-29, whole install; 1,280 on 2026-10-04) | BMP images beside textures | [images](#image-and-authoring-files) |
 | `.pdn`, `.sfk`, `.rpc`, `.blend`, … | | Authoring-tool files | [images](#image-and-authoring-files) |
 
 Evidence tags: **[C]** counted over the whole corpus, **[H]** seen in files, ❓ unverified. No mutation tests in OMSI have been run.
@@ -133,7 +133,7 @@ Weather preset (84 files in the install: 9 in `Weather/`, the rest the scenarios
 
 ### `.oop`
 
-Option preset (75 files, `option_presets/…`). **Status 🟡 draft** (checked 2026-12-31). Reader: `opts-omsi-oop`, `opts_omsi_oop::parse(&[u8]) -> Result<OopFile, OopError>` (OPTS-114, commit `d66abe69`; all 75 installed files parse without error). No crate other than the reader imports it (grep, 2026-12-31). `opts-catalogue` classifies `.oop` by extension only (`crates/opts-catalogue/src/extract/refs.rs:15`); that is a catalogue entry, not a reader. Structure evidence [C], counted 2026-11-29 by script, no content kept:
+Option preset (75 files, `option_presets/…`). **Status 🟡 draft** (checked 2026-12-31). Reader: `opts-omsi-oop`, `opts_omsi_oop::parse(&[u8]) -> Result<OopFile, OopError>` (OPTS-114, commit `d66abe69`; all 75 installed files parse without error). No crate other than the reader imports it (grep, 2026-12-31): the game does not use it; it is a tooling reader (decision 0095, OPTS-104 Q2). `opts-catalogue` classifies `.oop` by extension only (`crates/opts-catalogue/src/extract/refs.rs:15`); that is a catalogue entry, not a reader. Structure evidence [C], counted 2026-11-29 by script, no content kept:
 
 - **Encoding:** 75/75 without BOM; CRLF line ends in 75/75; 74 pure ASCII, 1 with one non-ASCII byte that decodes as CP1252 (not UTF-8). 69 end in CRLF, 6 have no final line break.
 - **Size:** 1,243 / 1,578 / 1,773 bytes (min / median / max); 127–169 lines per file.
@@ -149,7 +149,7 @@ The reader types each value by its shape (`OopValue::Integer`, `Decimal`, `Text`
 
 ### `.olf`
 
-Language string table (42 files in `Languages/…`). **Status 🟡 draft** (checked 2026-12-31): structure from the install by observation; meanings ❓. No crate other than the reader imports it (grep, 2026-12-31); `opts-catalogue` classifies `.olf` by extension only (`crates/opts-catalogue/src/extract/refs.rs:16`). **Parser:** `opts-omsi-olf` (OPTS-115, commit `8559dad1`), `opts_omsi_olf::parse(&[u8]) -> Result<OlfFile, OlfError>` (text decoding: `decode_text`). Not keyword based: there are no `[keyword]` lines, so `opts-omsi-scan` does not apply.
+Language string table (42 files in `Languages/…`). **Status 🟡 draft** (checked 2026-12-31): structure from the install by observation; meanings ❓. No crate other than the reader imports it (grep, 2026-12-31): the game does not use it; it is a tooling reader (decision 0095, OPTS-104 Q2). `opts-catalogue` classifies `.olf` by extension only (`crates/opts-catalogue/src/extract/refs.rs:16`). **Parser:** `opts-omsi-olf` (OPTS-115, commit `8559dad1`), `opts_omsi_olf::parse(&[u8]) -> Result<OlfFile, OlfError>` (text decoding: `decode_text`). Not keyword based: there are no `[keyword]` lines, so `opts-omsi-scan` does not apply.
 
 | Property | Observed | Evidence |
 | :--- | :--- | :--- |
@@ -161,6 +161,9 @@ Language string table (42 files in `Languages/…`). **Status 🟡 draft** (chec
 | Comment | Line starting with an apostrophe; ignored. ❓ Whether the game ignores them too is not verified | [C] 209 such lines in 42 files |
 | Row | `<key>` TAB `<value>` [TAB `<value>` …]. The key is the first field, the values are the rest. 3 rows in the 40 parsed files have no TAB at all (❓ meaning) | [C] 4,074 rows in 40 parsed files |
 | Key-less row | A line starting with TAB (empty key): 897 lines, all in the 2 unparsed files. ❓ | [C] |
+| Rejected bytes | ❓ Gap: the reader rejects the five bytes that CP1252 leaves undefined (`81 8D 8F 90 9D`), so a CP1252 file that holds one fails to parse. Whether any installed file does, apart from the two unparsed ones, is not recorded | reader source, `decode.rs` |
+| Control characters | ❓ Gap: any control character except TAB, CR and LF is `BinaryContent`. Whether the game accepts such a file is not known | reader source, `lib.rs` |
+| Unchecked rules | ❓ Gap: key-less rows were seen only in the two unparsed files, and the reader does not check this; it accepts one in a parsed file. ❓ Gap: a comment is a line that starts with `'`; a line with leading spaces before the apostrophe is not read as a comment, and what the game does with it is not known | reader source, `lib.rs` |
 | Unparsed | 2 files (of 42) have no language-code header: after a comment block the first content line has no TAB and separates words with `:`-like punctuation ❓. The reader returns `MissingLanguageCode` for them. Format variant ❓, not yet decoded | [C] |
 
 Census command: a temporary test that called `opts_omsi_olf::parse` over every `.olf` file under the install (not committed); the per-line counts were taken with a short script over the same files. Synthetic fixtures for the reader are in `crates/opts-omsi-olf/tests/reader.rs`.
@@ -237,9 +240,9 @@ Backups should be ignored by loaders.
 | Extension | Files | What it is |
 | :--- | ---: | :--- |
 | `.rra` | 74 [C] | Three families, told apart by the first bytes. **37 Windows bitmaps** (`BM`, 24 bit, 40-byte info header, pixel data at byte 54, file-size field equal to the file length) [C]. **33 keyword-text files** (UTF-8, CRLF) [C]: indented comment lines, then one `[surface]` keyword with one integer value line (21 files value 6, 12 files value 8) [C]; the meaning of the value ❓. **4 OLE2 compound files** (signature `D0 CF 11 E0`, 512-byte sectors) [C]: recognised, not read; no structure established ❓. **Status 🟡 draft** (checked 2026-12-31): reader `opts-omsi-rra` (OPTS-111, commit `f2b034ce`); no crate other than the reader imports it (grep, 2026-12-31). No ✅ mark is used for `.rra`: the coverage claimed is the three families and the reader's results, and the purpose is open (Q-MS06). Parser: `opts-omsi-rra`, `opts_omsi_rra::parse`, returning `RraFile::{Surface, Bitmap}` or `RraError::Unsupported` for the OLE2 files. Count: `find <install> -iname '*.rra' \| wc -l` (74; the earlier 36 matched one of two texture folders that hold 36 files each). `.rra` sits in texture folders next to textures. Purpose of the files ❓ (likely derived surface data). |
-| `.surf` | 1,631 | **Windows BMP** images beside textures. `.surf` sits next to a texture of the same name (`str_betonplatten.bmp.surf`). Purpose ❓ (likely derived surface/grip data). || `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
+| `.surf` | 1,631 (files, 2026-11-29) | **Windows BMP** images beside textures. `.surf` sits next to a texture of the same name (`str_betonplatten.bmp.surf`). Purpose ❓ (likely derived surface/grip data). || `.pdn` | 695 | **Paint.NET** project files (large, binary). Authoring source, not loaded. |
 | `.sfk` | 35 | **Sound Forge peak files** (`SFPK` header). Not loaded. |
-| `.rpc` | 143 (2026-11-29; 142 is Vehicles and SDK only) | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
+| `.rpc` | 143 (2026-11-29, whole install; 142 in Vehicles and SDK only; 142 on 2026-10-04) | Repaint-tool set (`SDK/RepaintTool/…`): a list of template bitmaps plus notes. |
 | `.blend`, `.xcf`, `.psd`, `.psp`, `.3ds`, `.obj`, `.mtl`, `.tif` | | Modelling/graphics sources. Not loaded. |
 
 ---

@@ -29,10 +29,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "assets" / "test"
-# Any Node.js at or above this is accepted (decision D4). A first guess: no floor is stated yet.
-MIN_NODE = (18, 0, 0)
+# Any Node.js at or above this is accepted (decision D4; the floor is decision 0097, OPTS-209 Q1).
+MIN_NODE = (22, 0, 0)
 # The Khronos validator is pinned here, not in a lockfile: the runner refuses any other version.
 GLTF_VALIDATOR_VERSION = "2.0.0-dev.3.10"
+# Integrity (decision 0097, OPTS-209 Q2): SHA-256 of the files that `require` loads, taken from the
+# registry tarball whose sha512 is odJ4k0tRkGXiDGn78yDBg+fBbAIvBnXxh3RwAta0emSxGtyagFE8B4xELB1oYe3S
+# 5RD8Ci3uZAsZaascH2LAEQ== (registry.npmjs.org, dist.integrity).
+GLTF_VALIDATOR_SHA256 = {
+    "index.js": "78deff9ea85743e86461c2d14fae76e7fc3ca0432e652f62948066b55fa16f0d",
+    "gltf_validator.dart.js": "b73a7b2d455ac217567725138b46d826a13d7d1bb0c88c15f7c571bfb349298c",
+}
 TOLERANCE_M = 0.001
 TIMEOUT_SECONDS = 60
 SKIP = 77
@@ -40,19 +47,29 @@ COUNT_KEYS = ("vertices", "triangles", "material_slots")
 EXPECTED_KEYS = (*COUNT_KEYS, "length_m", "depth_m")
 IDENTITY = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
 _GLB_MAGIC, _JSON_CHUNK = 0x46546C67, 0x4E4F534A
-# Reads one file (argv 1), checks the pinned version (argv 2), prints the errors of the validator as
-# JSON; exit 77 when the package is missing.
+# Reads one file (argv 1), checks the pinned version (argv 2) and file hashes (argv 3) before the
+# package runs, prints the errors of the validator as JSON; exit 77 when the package is missing.
 _RUNNER = """
-let validator, version;
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+let dir, version;
 try {
-  validator = require('gltf-validator');
-  version = require('gltf-validator/package.json').version;
+  const manifest = require.resolve('gltf-validator/package.json');
+  dir = path.dirname(manifest);
+  version = require(manifest).version;
 } catch (e) { process.exit(77); }
-if (version !== process.argv[2]) {
-  console.log(JSON.stringify({ count: 1, errors: [`pinned gltf-validator ${process.argv[2]}, found ${version}`] }));
+const refuse = (why) => {
+  console.log(JSON.stringify({ count: 1, errors: [why] }));
   process.exit(1);
+};
+if (version !== process.argv[2]) refuse(`pinned gltf-validator ${process.argv[2]}, found ${version}`);
+for (const [name, want] of Object.entries(JSON.parse(process.argv[3]))) {
+  let got;
+  try { got = crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, name))).digest('hex'); }
+  catch (e) { refuse(`gltf-validator file ${name} is not readable`); }
+  if (got !== want) refuse(`gltf-validator file ${name} does not match the pinned SHA-256`);
 }
-const bytes = new Uint8Array(require('fs').readFileSync(process.argv[1]));
+const validator = require(dir);
+const bytes = new Uint8Array(fs.readFileSync(process.argv[1]));
 validator.validateBytes(bytes).then((report) => {
   const errors = report.issues.messages.filter((m) => m.severity === 0);
   console.log(JSON.stringify({ count: report.issues.numErrors,
@@ -190,7 +207,8 @@ def node_executable():
 def khronos_errors(path, node):
     """Return the V1 problems the Khronos validator reports for one file."""
     try:
-        done = subprocess.run([node, "-e", _RUNNER, str(path), GLTF_VALIDATOR_VERSION],
+        done = subprocess.run([node, "-e", _RUNNER, str(path), GLTF_VALIDATOR_VERSION,
+                               json.dumps(GLTF_VALIDATOR_SHA256)],
                               capture_output=True, text=True,
                               encoding="utf-8", errors="replace", check=False, cwd=ROOT,
                               timeout=TIMEOUT_SECONDS)

@@ -37,4 +37,5 @@ impl SceneryObject {
 }
 
 #[cfg(test)]
+#[path = "depot/tests/unit.rs"]
 mod tests;

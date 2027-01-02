@@ -6,6 +6,7 @@ use super::*;
 mod lanes;
 mod slot;
 #[cfg(test)]
+#[path = "variants/tests/unit.rs"]
 mod tests;
 mod unit;
 

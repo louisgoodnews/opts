@@ -168,4 +168,5 @@ impl Plugin for ModalPlugin {
 }
 
 #[cfg(test)]
+#[path = "modal/tests/unit.rs"]
 mod tests;

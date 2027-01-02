@@ -174,4 +174,5 @@ impl StartOptions {
 }
 
 #[cfg(test)]
+#[path = "start_options/tests/unit.rs"]
 mod tests;

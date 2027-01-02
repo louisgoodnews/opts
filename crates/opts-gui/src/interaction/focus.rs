@@ -97,4 +97,5 @@ impl Plugin for FocusPlugin {
 }
 
 #[cfg(test)]
+#[path = "focus/tests/unit.rs"]
 mod tests;

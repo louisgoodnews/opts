@@ -12,6 +12,10 @@ use super::WorldLoadJob;
 /// The names a file beside a texture may have (`suffix` `surf` or `cfg`): the reference plus the
 /// suffix (`koppstein_1.dds.surf`), else the same stem with the other image extensions (the file
 /// may be installed as `.dds` while the profile names a `.bmp`).
+///
+/// Deviation (`textures.md`, OPTS-100): the only fallback recorded for OMSI is `.bmp` to `.dds`
+/// (T204, not re-tested). The `tga`, `jpg` and `png` names are an OPTS superset, not verified as
+/// OMSI behaviour; they stay until a game test decides (Q-R03).
 fn beside_names(texture: &str, suffix: &str) -> Vec<String> {
     let mut names = vec![format!("{texture}.{suffix}")];
     let stem = Path::new(texture).with_extension("");

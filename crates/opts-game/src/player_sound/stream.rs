@@ -4,12 +4,12 @@
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
 use opts_bevy::audio::SoundEmitter;
-use opts_bevy::VehicleScripts;
+use opts_bevy::{MainCamera, VehicleScripts};
 
 use crate::audio_content::ClipLoader;
-use crate::sound_logic::{conditions_hold, viewpoint_allows, Playback};
+use crate::sound_logic::{conditions_hold, viewpoint_allows, Cabin, Playback};
 
-use super::listener::{listener_in_cabin, PlayerListener};
+use super::listener::listener_in_cabin;
 use super::rooms::Rooms;
 use super::steps::{edge_step, loop_step, variable};
 use super::types::{PlayerAudioStats, PlayerVoice};
@@ -37,14 +37,14 @@ pub struct PlayerVoiceState<'w> {
 /// Updates the loops and the `[noloop]` edges twenty times a second.
 pub fn stream_player_voices(
     time: Res<Time>,
-    ears: PlayerListener,
+    cabin: Cabin,
+    listener: Query<&GlobalTransform, With<MainCamera>>,
     mut voices: VoiceQuery,
     vehicles: Query<(&VehicleScripts, &GlobalTransform)>,
     state: PlayerVoiceState,
     mut since: Local<f32>,
     mut commands: Commands,
 ) {
-    let PlayerListener { camera, listener } = ears;
     let PlayerVoiceState {
         mut loader,
         mut stats,
@@ -61,14 +61,13 @@ pub fn stream_player_voices(
     let (mut total, mut loops, mut inside_any) = (0, 0, false);
     for (entity, mut voice, tf, parent, emitter) in &mut voices {
         total += 1;
-        let Ok((scripts, vehicle_tf)) =
-            vehicles.get(voice.owner.unwrap_or_else(|| parent.parent()))
-        else {
+        let head = voice.owner.unwrap_or_else(|| parent.parent());
+        let Ok((scripts, vehicle_tf)) = vehicles.get(head) else {
             continue;
         };
-        let inside = rooms.inside(parent.parent()).unwrap_or_else(|| {
-            listener_in_cabin(camera.as_ref().map(|c| c.mode), vehicle_tf, listener)
-        });
+        let inside = rooms
+            .inside(parent.parent())
+            .unwrap_or_else(|| listener_in_cabin(cabin.view_of(head), vehicle_tf, listener));
         inside_any |= inside;
         let Some(active) = conditions_hold(&voice.def.conditions, |n: &str| variable(scripts, n))
         else {
@@ -105,7 +104,7 @@ pub fn stream_player_voices(
                 &mut commands,
                 (&mut loader, &mut stats),
                 (entity, &mut voice),
-                (active, audible_here),
+                (active, audible_here, cabin.level_for(head)),
                 read,
             ),
             Playback::OnTrigger | Playback::Unsupported => {}

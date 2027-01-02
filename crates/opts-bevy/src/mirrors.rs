@@ -127,4 +127,5 @@ impl Plugin for MirrorPlugin {
 }
 
 #[cfg(test)]
+#[path = "mirrors/tests/unit.rs"]
 mod tests;

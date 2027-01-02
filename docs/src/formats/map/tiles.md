@@ -221,11 +221,11 @@ Sceneryobjects\Buildings_DDR_RUE\DDR_Barn_01.sco
 -1
 ```
 
-Path, two equal integers (they look like **Unix timestamps** of the `.sco`; `1115785372` = 2005-05-11), and `-1`. ❓ A cache index (the editor/loader uses it to detect changed objects). 4,023 of 16,060 tile `.prt` files are empty (2026-11-29; the earlier 3,793 of 13,341 is not reproduced ❓). Some records name `Splines\…` and `Vehicles\…` files.
+Path, two equal integers (they look like **Unix timestamps** of the `.sco`; `1115785372` = 2005-05-11), and `-1`. ❓ A cache index (the editor/loader uses it to detect changed objects). 4,023 of 16,060 tile `.prt` files are empty (2026-11-29; the earlier 3,793 of 13,341 is not reproduced ❓). Some records name `Splines\…` and `Vehicles\…` files. `[K]` Not read by OPTS ([report 08](../../../knowledge/reports/08-reader-trace.md)); ❓ whether OMSI needs it.
 
 ### `.o3d.hole` and `.surf`
 
-- `*.o3d.hole` (259 on 2026-11-29): text: `[date]` + a Unix timestamp, then `[hole]` + a count `N` and `N` lines… the coordinate list (observed `20` entries listed as `x`, `y`, `z` triples ❓ — stored as separate lines). It is a **derived cache** of the outline of a terrain-hole mesh (`…_hole.o3d`).
+- `*.o3d.hole` (259 on 2026-11-29): text: `[date]` + a Unix timestamp, then `[hole]` + a count `N` and `N` lines… the coordinate list (observed `20` entries listed as `x`, `y`, `z` triples ❓ — stored as separate lines). It is a **derived cache** of the outline of a terrain-hole mesh (`…_hole.o3d`). `[K]` Not read by OPTS ([report 08](../../../knowledge/reports/08-reader-trace.md)); ❓ whether OMSI needs it.
 - `*.surf` (1,631 on 2026-11-29): files such as `str_betonplatten.bmp.surf`; **BMP images** (24 or 32 bit; 128² … 512², some 128×1024, sizes 12 KB–6 MB). They sit beside a texture of the same name. ❓ derived surface/grip map.
 
 ---
@@ -275,7 +275,7 @@ Reading `.terrain` (descriptive): read `u32 n = 60`; read `(n+1)²` `f32` height
 | Q-M08 | What OMSI does with the per-map `water.tga`, `water_bump.bmp` and `water_envmap.bmp` (47 maps, fixed names, never referenced): colour pattern, normal perturbation, environment reflection, and whether `water.tga`'s alpha sets the opacity. Needs an in-engine comparison. | 🟢 Low |
 | Q-M07 | `.water` header `1`; whether a `.water` file without the `[water]` marker is drawn, and the interpolation inside the tile (bilinear vs two triangles) need an in-engine check; `.LM.bmp` orientation. The four values are resolved: corner levels (see `.map.water`). | 🟡 Medium |
 | Q-M11 | Purpose of `.prt` (cache?) and `.surf`; are they safe to ignore? | 🟢 Low |
-| Q-M09 | Why 2,064 of the 16,523 tiles listed in the 47 map `global.cfg` files are missing (2026-11-29; the earlier 11,471 of 16,639 is not reproduced ❓), and whether OMSI tolerates missing tiles. | 🟡 Medium |
+| Q-M09 | Why 2,064 of the 16,523 tiles listed in the 47 map `global.cfg` files are missing (2026-11-29; the earlier 11,471 of 16,639 is not reproduced ❓), and whether OMSI tolerates missing tiles ([OPTS-355](../../../planning/issues/tasks/OPTS-355-which-listed-map-tiles-omsi-requires.md)). | 🟡 Medium |
 | Q-M10 | A `[spline]` is stored on the tile it starts in but may run on across the tile border: whose terrain must give way under it? | 🟢 Low | ✅ **Resolved for OPTS (2026-10-16):** both. Carving each tile only under its own splines left road surface under the next tile's terrain (Neuenbreid: 286 m of 51 km of road on neighbour tiles covered, against 7 m of 482 km on the splines' own tiles; `spline_terrain_cover` example). Each tile is now also carved under the footprints of its eight neighbours' splines (`opts_bevy::footprint_from_neighbour`, since 2026-10-17 the neighbours' surface ribbons in `carve_terrain`); afterwards 0 m. Registry: MI-0043. |
 
 ---
@@ -284,7 +284,7 @@ Reading `.terrain` (descriptive): read `u32 n = 60`; read `(n+1)²` `f32` height
 
 Facts marked 📚 come from the OMSI community wiki (`reboot.omsi-webdisk.de`, CC BY-SA 4.0; facts restated, nothing copied) (traffic-rules page, cycle-traffic page, chronology page).
 
-- **`[rule]` types.** The editor's traffic-rule tab (📚) offers: speed limits (km/h), lane-change prohibition, AI traffic density in five levels, priority (higher/lower), vehicle-type restrictions (cars, trucks, buses, taxis), switching traffic off on a path. These plausibly correspond to the types found in the files — `speedlimit`, `overtaking_prohib`, `trafficdensity`, `priority`, `no_cars`/`trucks`/`bus` ❓ (mapping is an inference). Rules attach to a path or spline picked in the editor and use the AI groups defined in `unsched_vehgroups.txt`; with no priority rule AI vehicles follow right-before-left (📚).
+- **`[rule]` types.** The editor's traffic-rule tab (📚) offers: speed limits (km/h), lane-change prohibition, AI traffic density in five levels, priority (higher/lower), vehicle-type restrictions (cars, trucks, buses, taxis), switching traffic off on a path. These plausibly correspond to the types found in the files — `speedlimit`, `overtaking_prohib`, `trafficdensity`, `priority`, `no_cars`/`trucks`/`bus` ❓ (mapping is an inference). Rules attach to a path or spline picked in the editor and use the AI groups defined in `unsched_vehgroups.txt`; with no priority rule AI vehicles follow right-before-left (📚). **Taxi (decision 0099, 2027-01-02):** no `taxi` rule record was found in the 500 sampled tiles (not checked against the whole corpus), so OPTS has no `taxi` type; it is added only when a tile uses it.
 - **Cyclists** (📚): a cycle path is an ordinary car-type path (type "street", direction forward, width about 0.5 m); the group's default density in `unsched_vehgroups.txt` is `0` so that paths are blocked unless freed, and bicycle paths must be explicitly closed to the `NormalCars` group.
 - **Chrono overlays**: the wiki describes the overlay mechanism ([timetables](timetables.md)) but not the tile-level blocks `[selobject]`, `[selspline]`, `[delete]`, `[relabel]`, `[kill_rule]`, `[typ]`; their meaning above is measured on the corpus (2026-10-17), not taken from the wiki.
 

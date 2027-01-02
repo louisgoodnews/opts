@@ -189,4 +189,5 @@ impl LayoutClass {
 }
 
 #[cfg(test)]
+#[path = "spacing/tests/unit.rs"]
 mod tests;

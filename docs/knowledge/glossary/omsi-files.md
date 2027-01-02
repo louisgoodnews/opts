@@ -337,7 +337,7 @@ Notes:
 - **Holds.** Per the code: a grey height map, mid-grey is level. [K]
 - **Needs.** The texture it sits beside (`<texture>.surf`, same base name). [K: `road_surf_load.rs:12`]
 - **Spec status and readers.** Spec 🟡 (`textures.md`, misc-types). Reader: `crates/opts-road-surf` [K].
-- **Census.** (census not re-run) 1,631 files, 743.6 MiB [C: 01]. Spec and 02 give 1,280 and 1,182 (other dates).
+- **Census.** (census not re-run) 1,631 files, 743.6 MiB [C: 01]. Spec and 02 gave 1,280 and 1,182 for the 2026-10-04 scan: the inventory skips folders that hold 98 more ([report 09](../reports/09-install-count-reconciliation.md)).
 
 <a id="texture-cfg"></a>
 
@@ -1808,7 +1808,7 @@ Notes:
 | **Definition** | Vehicle logic in a stack-based postfix language: engine, brakes, doors, lights, displays and collisions. |
 | **Spec** | [`text/vehicles/osc.md`](../../src/formats/text/vehicles/osc.md) |
 | **Report** | reports/01 census; reports/04 |
-| **Code home** | `crates/opts-sim/src/script/` (checked by `ls`, 2026-12-14) |
+| **Code home** | `crates/opts-sim-script/src/` (checked by `ls`, 2026-12-14) |
 | **Evidence** | [H] [C] [K] ❓ Q-OSC-003 |
 | **Status** | 🟢 Specified |
 | **Open** | Q-OSC-001 (complete operator list), Q-OSC-002 (registers block-local?), Q-OSC-003 (stack effects of the `$` family, open per strategy §8.2 "Q-OSC-003"), Q-OSC-006 (does `$msg` pop its string) 🟡, Q-OSC-007 (does `(T.L.name)` run the vehicle's trigger) 🟡, Q-OSC-008 (`(T.S.name)` unexplained) ⚪, Q-OSC-009 ⚪. Corpus coverage of the parser is not checked here (strategy §8.2). |
@@ -1823,7 +1823,7 @@ Notes:
 - **Looks like.** Text, CP1252, CRLF. No variable declaration; no function-call syntax. Every line is an expression that pushes to or pops from an evaluation stack. [H] (osc.md). Scripts own `{init}` and `{frame}` blocks; the main script calls the others through macros.
 - **Holds.** Logic per vehicle subsystem. One vehicle has a set of up to a few dozen scripts, one per subsystem: the script set [H: `text/vehicles/script-sets.md`]. Script text is not reproduced here.
 - **Needs.** Listed in `.bus` `[script]` (27,640 of 27,642 resolve) and `.sco` `[script]` (2,907 of 2,919) [C: 04]. Each script usually has a `*_varlist.txt` and a `*_constfile.txt` beside it [C: gap-analysis.md, 4,783 `.osc` in 388 vehicles, vehicles only]. Engine names come from the predefined lists ([`program/*.txt`](#program-lists)).
-- **Spec status and readers.** Spec 🟢 "Specified" (`osc.md`, corrected 2026-10-16). The metadata names `opts_sim::script`; there is no `opts_core::formats::osc`. Readers: `crates/opts-sim/src/script/` (lexer, compiler, VM) [K: `callbacks.rs`, `compiler.rs`, `inputs.rs`, checked 2026-12-14].
+- **Spec status and readers.** Spec 🟢 "Specified" (`osc.md`, corrected 2026-10-16). The metadata names `opts_sim::script`; there is no `opts_core::formats::osc`. Readers: `crates/opts-sim-script/src/` (lexer, compiler, VM) [K: `callbacks.rs`, `compiler.rs`, `inputs.rs`, checked 2026-12-14].
 - **Census.** (census not re-run) 6,200 files, 89.0 MiB [C: 01]. 02 and the predefined-variables page give 5,821 (2026-10-04). The two differ (OPTS-107 class).
 
 <a id="varlist"></a>

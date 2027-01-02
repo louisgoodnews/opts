@@ -98,4 +98,5 @@ pub fn click_points_system(
 }
 
 #[cfg(test)]
+#[path = "points_click/tests/unit.rs"]
 mod tests;

@@ -140,4 +140,5 @@ impl Plugin for SunRaysPlugin {
 }
 
 #[cfg(test)]
+#[path = "sun_rays/tests/unit.rs"]
 mod tests;

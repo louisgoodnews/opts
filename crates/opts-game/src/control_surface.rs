@@ -101,4 +101,5 @@ fn surface(world: &mut World, params: &Value) -> Outcome {
 }
 
 #[cfg(test)]
+#[path = "control_surface/tests/unit.rs"]
 mod tests;

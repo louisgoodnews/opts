@@ -156,6 +156,7 @@ fn read_chunk_bytes(reader: &mut Cursor<&[u8]>, buf: &mut [u8], expected_len: us
 }
 
 #[cfg(test)]
+#[path = "chunks/tests/unit.rs"]
 mod tests;
 
 /// Weights of one bone from the bone-weight chunk (`0x54`).

@@ -14,4 +14,5 @@ pub use state::{default_root, free_bytes, CaptureState};
 pub use write::write_atomic;
 
 #[cfg(test)]
+#[path = "storage/tests/unit.rs"]
 mod tests;

@@ -16,6 +16,7 @@ mod mesh;
 mod texture;
 
 #[cfg(test)]
+#[path = "model_cfg/tests/unit.rs"]
 mod tests;
 
 /// Parses the bytes of a `model.cfg` and returns its model configuration record.

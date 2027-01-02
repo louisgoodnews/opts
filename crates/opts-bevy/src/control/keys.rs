@@ -36,4 +36,5 @@ pub fn key_names() -> Vec<String> {
 }
 
 #[cfg(test)]
+#[path = "keys/tests/unit.rs"]
 mod tests;

@@ -89,7 +89,7 @@ pub(super) fn finish_spawned(
             ),
         );
     }
-    if request.is_none() && ai_script::is_fallback(&head_bus_path) {
+    if ai_script::drives_by_fallback(request.is_some(), &head_bus_path) {
         support::attach_fallback(
             job,
             commands,

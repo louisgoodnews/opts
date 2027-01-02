@@ -32,4 +32,5 @@ pub use triggers::{
 pub use types::{PlayerAudioStats, PlayerSoundInfo, PlayerVoice};
 
 #[cfg(test)]
+#[path = "player_sound/tests/unit.rs"]
 mod tests;

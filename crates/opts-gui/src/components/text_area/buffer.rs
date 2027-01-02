@@ -120,4 +120,5 @@ impl TextBuffer {
 }
 
 #[cfg(test)]
+#[path = "buffer/tests/unit.rs"]
 mod tests;

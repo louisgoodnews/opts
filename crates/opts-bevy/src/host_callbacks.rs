@@ -129,4 +129,5 @@ pub fn vehicle_callbacks_with_context(ctx: VehicleHostContext) -> ExternalHandle
 }
 
 #[cfg(test)]
+#[path = "host_callbacks/tests/unit.rs"]
 mod tests;

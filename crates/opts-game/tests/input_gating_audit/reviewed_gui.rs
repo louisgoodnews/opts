@@ -18,7 +18,7 @@ pub(super) const REVIEWED: &[&str] = &[
     "opts-gui/src/interaction/activation.rs",
     "opts-gui/src/interaction/focus.rs",
     "opts-gui/src/interaction/layer.rs",
-    "opts-gui/src/interaction/layer/tests.rs",
+    "opts-gui/src/interaction/layer/tests/unit.rs",
     "opts-gui/src/interaction/mod.rs",
     "opts-gui/src/interaction/state.rs",
     // Patterns: keyboard only while their list has focus (focus is trapped by modals).
@@ -28,7 +28,7 @@ pub(super) const REVIEWED: &[&str] = &[
     // Split out of `actions.rs`: device input for the action registry, same rule.
     "opts-gui/src/actions/devices.rs",
     // Test module of `modal.rs`: presses keys to test the modal.
-    "opts-gui/src/components/modal/tests.rs",
+    "opts-gui/src/components/modal/tests/unit.rs",
     // Test module of `text_area/input.rs`: presses keys to test the editor on purpose.
-    "opts-gui/src/components/text_area/input/tests.rs",
+    "opts-gui/src/components/text_area/input/tests/unit.rs",
 ];

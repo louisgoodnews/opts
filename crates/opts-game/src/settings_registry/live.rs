@@ -25,4 +25,5 @@ pub use shadow_quality::{
 pub use tiles::{sync_tile_loading, sync_water};
 
 #[cfg(test)]
+#[path = "live/tests/unit.rs"]
 mod tests;

@@ -108,4 +108,5 @@ pub fn scenery_shadow_cull_system(
 }
 
 #[cfg(test)]
+#[path = "shadow_cull/tests/unit.rs"]
 mod tests;

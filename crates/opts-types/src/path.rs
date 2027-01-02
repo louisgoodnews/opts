@@ -8,6 +8,7 @@
 //! Pure string handling: no filesystem access and no file format.
 
 #[cfg(test)]
+#[path = "path/tests/unit.rs"]
 mod tests;
 
 use std::path::Path;

@@ -21,14 +21,17 @@
 
 use opts_core::formats::sound::{Condition, SoundDef, SoundKind};
 
+mod cabin;
 mod levels;
 mod playback;
 mod speed;
 mod viewpoint;
+pub use cabin::{foreign_view, Cabin, CabinFilter};
 pub use levels::{compare, conditions_hold, level, AGE_VARIABLE};
 pub use playback::{playback_of, Playback};
 pub use speed::{loop_voice, speed, MIN_SPEED};
 pub use viewpoint::viewpoint_allows;
 
 #[cfg(test)]
+#[path = "sound_logic/tests/unit.rs"]
 mod tests;

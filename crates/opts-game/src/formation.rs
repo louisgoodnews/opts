@@ -38,4 +38,5 @@ impl Default for FormationLibrary {
 }
 
 #[cfg(test)]
+#[path = "formation/tests/unit.rs"]
 mod tests;

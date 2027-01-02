@@ -27,9 +27,9 @@ MEASUREMENT RULES (standards.md §3.7 & §3.14):
     is *code*, including a line with code and a trailing comment, and a line inside a string.
   * the in-file unit tests (`#[cfg(test)] mod tests { .. }`) **count**: the standard says "lines of
     code" of the file. A file with inline test code (`test_code > 0`) that is over the limit must
-    move its `#[cfg(test)]` module to a sibling `tests.rs` file (Rule R2, same 150-line threshold
+    move its `#[cfg(test)]` module to `<module>/tests/unit.rs` (Rule R2, same 150-line threshold
     as R1: the first split step).
-  * test and example files (`crates/*/tests/**`, `crates/*/examples/**`, `tests.rs` modules) are
+  * test and example files (`crates/*/tests/**`, `crates/*/examples/**`, `tests/` folders inside `src/`) are
     measured against the same 150-line file limit as production files (R1) and the same 80-line
     function limit (R3): no separate, larger limit exists for them. Their entries are in
     docs/dev/structure-known.txt like any other grandfathered file.
@@ -60,7 +60,7 @@ KNOWN = ROOT / "docs/dev/structure-known.txt"
 FN_KNOWN = ROOT / "docs/dev/function-known.txt"
 FILE_LIMIT = 150
 # R2 uses the file limit: with a single 150-line threshold a file with inline tests is simply over
-# the limit; the separate message ("move #[cfg(test)] to tests.rs") is kept for those files.
+# the limit; the separate message ("move #[cfg(test)] to <module>/tests/unit.rs") is kept for those files.
 INLINE_TEST_LIMIT = FILE_LIMIT
 FN_LIMIT = 80
 FN_TARGET = 40
@@ -508,7 +508,7 @@ def cmd_check(files: list[FileInfo]) -> int:
         f = by_path[path]
         if path not in known:
             hint = (
-                f" (move its {f.test_code} #[cfg(test)] lines to tests.rs first)"
+                f" (move its {f.test_code} #[cfg(test)] lines to <module>/tests/unit.rs first)"
                 if has_inline_test_violation(f)
                 else ""
             )
@@ -588,9 +588,9 @@ def cmd_seed(files: list[FileInfo]) -> int:
         if path in reasons and reasons[path]:
             reason = reasons[path]
         elif has_inline_test_violation(f) and f.code - f.test_code <= FILE_LIMIT:
-            reason = f"grandfathered: extract {f.test_code} inline test lines to tests.rs (then <= {FILE_LIMIT} LOC)"
+            reason = f"grandfathered: extract {f.test_code} inline test lines to <module>/tests/unit.rs (then <= {FILE_LIMIT} LOC)"
         elif has_inline_test_violation(f):
-            reason = f"grandfathered: extract {f.test_code} test lines to tests.rs, then split by concern to <= {FILE_LIMIT} LOC"
+            reason = f"grandfathered: extract {f.test_code} test lines to <module>/tests/unit.rs, then split by concern to <= {FILE_LIMIT} LOC"
         elif "/examples/" in path or "/tests/" in path or path.endswith("/tests.rs"):
             reason = "grandfathered: oversized test or example file, split by concern"
         else:

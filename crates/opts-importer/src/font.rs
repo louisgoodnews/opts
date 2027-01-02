@@ -51,4 +51,5 @@ pub fn oft_font_from_parsed(f: &parser::OftFont) -> OftFont {
 }
 
 #[cfg(test)]
+#[path = "font/tests/unit.rs"]
 mod tests;

@@ -26,4 +26,5 @@ pub use read::read_text_resolved;
 pub use values::{parse_f64, parse_float, parse_vec3};
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

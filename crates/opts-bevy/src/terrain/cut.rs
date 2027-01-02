@@ -14,4 +14,5 @@ mod mesh;
 pub use mesh::*;
 
 #[cfg(test)]
+#[path = "cut/tests/unit.rs"]
 mod tests;

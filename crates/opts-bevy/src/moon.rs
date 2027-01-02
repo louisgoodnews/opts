@@ -24,6 +24,7 @@ mod light;
 mod position;
 
 #[cfg(test)]
+#[path = "moon/tests/unit.rs"]
 mod tests;
 
 pub use ephemeris::{julian_day, lunar_elongation_deg, SYNODIC_MONTH_DAYS};

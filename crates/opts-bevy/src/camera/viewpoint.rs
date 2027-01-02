@@ -154,4 +154,5 @@ pub use keys::*;
 pub use state::*;
 
 #[cfg(test)]
+#[path = "viewpoint/tests/unit.rs"]
 mod tests;

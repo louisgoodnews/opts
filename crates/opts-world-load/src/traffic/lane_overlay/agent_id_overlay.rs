@@ -159,4 +159,5 @@ pub fn update_agent_ids(
 }
 
 #[cfg(test)]
+#[path = "agent_id_overlay/tests/unit.rs"]
 mod tests;

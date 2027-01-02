@@ -152,4 +152,5 @@ pub fn despawn_disallowed(
 }
 
 #[cfg(test)]
+#[path = "overlays/tests/unit.rs"]
 mod tests;

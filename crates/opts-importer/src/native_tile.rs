@@ -40,4 +40,5 @@ pub fn native_object_from(o: &MapObjectRecord) -> NativeObject {
 }
 
 #[cfg(test)]
+#[path = "native_tile/tests/unit.rs"]
 mod tests;

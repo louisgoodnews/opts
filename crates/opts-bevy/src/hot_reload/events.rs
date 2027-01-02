@@ -62,4 +62,5 @@ impl ReloadStats {
 pub struct ReloadApplierRegistered;
 
 #[cfg(test)]
+#[path = "events/tests/unit.rs"]
 mod tests;

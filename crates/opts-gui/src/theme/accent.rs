@@ -154,4 +154,5 @@ pub fn apply_accent(scheme: &mut ColorScheme, accent: Color) {
 }
 
 #[cfg(test)]
+#[path = "accent/tests/unit.rs"]
 mod tests;

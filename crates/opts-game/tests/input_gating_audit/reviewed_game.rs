@@ -18,8 +18,8 @@ pub(super) const REVIEWED: &[&str] = &[
     "opts-game/src/in_game/pause_toggle.rs",
     "opts-game/src/help/mod.rs",
     "opts-game/src/help/params.rs",
-    "opts-game/src/hud/tests.rs",
-    // Test module (split out of `hud/tests.rs`): presses the keys to test the systems above.
+    "opts-game/src/hud/tests/unit.rs",
+    // Test module (split out of `hud/tests/unit.rs`): presses the keys to test the systems above.
     "opts-game/src/hud/tests/alerts.rs",
     // F7, Shift+F7, + and - drive the mini map settings; gated with `not_modal_active`.
     "opts-game/src/hud/minimap/mod.rs",
@@ -68,8 +68,8 @@ pub(super) const REVIEWED: &[&str] = &[
     // F8 switches the session vehicle; gated with `not_modal_active` where it is registered.
     "opts-game/src/session_vehicles/mod.rs",
     // Test module: presses the key to test the system above.
-    "opts-game/src/session_vehicles/tests.rs",
-    // Split out of `session_vehicles/tests.rs` (the test helpers press the key); test module only.
+    "opts-game/src/session_vehicles/tests/unit.rs",
+    // Split out of `session_vehicles/tests/unit.rs` (the test helpers press the key); test module only.
     "opts-game/src/session_vehicles/tests/switching.rs",
     // F5 / F9 (quick save and load); gated with `not_modal_active` where they are registered.
     "opts-game/src/save/quick.rs",
@@ -77,6 +77,6 @@ pub(super) const REVIEWED: &[&str] = &[
     "opts-game/src/in_game/vehicle_menu/entries/search.rs",
     // Split out of `hud/minimap/mod.rs`: the mini map keys, gated with `not_modal_active` as their parent.
     "opts-game/src/hud/minimap/input.rs",
-    // Test module of `hud/tests.rs`: presses keys to test the status bar.
+    // Test module of `hud/tests/unit.rs`: presses keys to test the status bar.
     "opts-game/src/hud/tests/status_bar.rs",
 ];

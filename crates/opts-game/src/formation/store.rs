@@ -126,4 +126,5 @@ impl FormationStore {
 }
 
 #[cfg(test)]
+#[path = "store/tests/unit.rs"]
 mod tests;

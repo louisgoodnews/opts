@@ -2,15 +2,15 @@
 id: OPTS-099
 type: task
 title: "Settle the base folder of `[mesh]` in model.cfg"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: [c0a3b88e]
+commits: [c0a3b88e, defb3a98, 65be9f4a]
 labels: []
 created: 2026-11-27
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-099 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which mesh files load for every vehicle) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: decided 2026-11-29 from install counts (`c0a3b88e`, verdict below); the in-game check Q-R01 stays open |
+| **Status** | done: rule counted in report 05 and stated in the spec and the doc comments (`defb3a98`, `65be9f4a`); Q-R01 stays open, needs a game run |
 
 ## Verdict (2026-11-29)
 
@@ -95,3 +95,12 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Accept the count-based rule as `[C]`; the in-game tie check stays open; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: The doc comment states the rule; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Decision 2027-01-02: Record the 1.2 % as dangling, with the count; whether OMSI finds them is ❓; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Completion (2027-01-02)
+
+2027-01-02 swarm b04: done.
+
+- [x] Per-family counts and the scan command: [report 05](../../../knowledge/reports/05-mesh-base.md) (`defb3a98`). The scan scripts of 2026-11-29 are not committed; the report says so.
+- [x] `model_cfg.md`, row `[mesh]`, states the rule, tagged `[C]`, and cites report 05 (`defb3a98`).
+- [x] The doc comments of `opts-mesh-dir` state the same rule (`65be9f4a`).
+- [x] Q-R01 stays open with its label (blocked: needs a game run) and the remaining count, 4,189 references (report 05).

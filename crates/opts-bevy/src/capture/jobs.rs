@@ -164,4 +164,5 @@ fn poisoned() -> CaptureError {
 }
 
 #[cfg(test)]
+#[path = "jobs/tests/unit.rs"]
 mod tests;

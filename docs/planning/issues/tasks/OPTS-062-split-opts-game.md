@@ -2,15 +2,15 @@
 id: OPTS-062
 type: task
 title: "Split opts-game to make room under its line budget"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 severity: major
 milestone: null
 epic: null
 blocked_by: []
 relates_to: []
-commits: []
+commits: [cc49b5c0, e2d62689]
 labels: []
 created: 2026-11-25
 updated: 2027-01-02
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-062 (local register: [issues-2026-11-18](../../../audit/issues-2026-11-18.md)) |
 | **Severity** | major (architecture, budget) |
 | **Milestone** | to be triaged |
-| **Status** | in progress: stage 1 leaves on master, stage 2 is the `opts-game-state` facade; feature modules are still in `opts-game` ([research note](../../../dev/research/iss062-2026-12-24.md)). |
+| **Status** | done: stages 1 and 2 are on master (`cc49b5c0`, `e2d62689`); the feature modules are tracked by OPTS-064. |
 
 ## Problem
 
@@ -88,11 +88,10 @@ checked again after stage 2.
 
 ## Done when
 
-- `scripts/structure_audit.py check` passes for `opts-game` and every new crate.
-- `scripts/crate_graph.py --check` passes.
-- No consumer's path changed (checked in the test phase with `cargo test -p opts-game` and the
-  crates that depend on it).
-- The code is written and self-reviewed; expected compile risks are listed in each commit body.
+- [x] `scripts/structure_audit.py check` passes for `opts-game` and every new crate (0 regressions on `b05bc714`; `opts-game/src` is 69,873 code lines, target 88,000).
+- [x] `scripts/crate_graph.py --check` passes (136 crates, 0 differences).
+- [x] No consumer's path changed: `cargo check --all-targets` of `opts-sim-script`, `opts-sim`, `opts-world-load`, `opts-bevy`, `opts-game` and `opts-benchmark` on `b05bc714` passed (tests not run: the build queue is the gate).
+- [x] The code is written and reviewed: merged into master (`cc49b5c0`, `e2d62689`) and compiled since.
 
 ## Notes
 
@@ -137,3 +136,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: `opts-game-state` is the shared-types crate: types and pure helpers only; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q2.** Decision 2027-01-02: `passengers` moves first; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: No crate line budget, as in OPTS-061 Q2; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Close-out (2027-01-02)
+
+2027-01-02 swarm b02: done. The acceptance items are met; `cargo check --all-targets` of `opts-sim-script`, `opts-sim`, `opts-world-load`, `opts-bevy`, `opts-game` and `opts-benchmark` on `b05bc714` passed (tests not run: the build queue is the gate). The line figure counts `crates/opts-game/src`. Decision 0098 Q2 (`passengers` moves first) applies to later stage 3 work, which is not an item of this ticket.

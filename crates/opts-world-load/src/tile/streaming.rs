@@ -7,6 +7,7 @@ use opts_stream_budget::TILE_SPAWN_ENTITY_CAP;
 mod bevy_impls;
 mod hybrid;
 #[cfg(test)]
+#[path = "streaming/tests/unit.rs"]
 mod tests;
 
 pub use bevy_impls::StreamViewpointParams;

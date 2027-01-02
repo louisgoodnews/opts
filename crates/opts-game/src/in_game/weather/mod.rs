@@ -146,4 +146,5 @@ impl Plugin for WeatherPlugin {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

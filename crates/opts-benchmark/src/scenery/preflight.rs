@@ -151,4 +151,5 @@ use classify::{classes, string_plan};
 pub use listing::{survey, SurveyLine};
 
 #[cfg(test)]
+#[path = "preflight/tests/unit.rs"]
 mod tests;

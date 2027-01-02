@@ -8,7 +8,7 @@ and 9. Blender is never bundled.
 - `sdk/blender_detect.py` finds a user-installed Blender. The path comes from the environment
   variable `OPTS_BLENDER` or an explicit argument.
 - It reads the version and checks it against the range in `sdk/blender_range.json`. The range
-  is a first guess until real installs confirm it.
+  holds only tested versions: the 4.5 LTS series.
 - The version is recorded in every export's manifest.
 
 ## Bench kit (first slice)

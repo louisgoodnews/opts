@@ -63,7 +63,7 @@ All 13 files were done, one commit each (before and after counts are in each com
 | `crates/opts-omsi-map/src/formats/map/tile.rs` | 814 | 159 | 299 | medium | tests (159) → `tests.rs`; `impl MapTile` (305 lines, 357-696); split the 299-line function; concern words: parse ×8, spline ×2, id ×1, next ×1, start ×1 | 814 → parts of ≤ 500 |
 | `crates/opts-game/src/in_game/omsi_world/job.rs` | 777 | 0 | 163 | medium | `impl WorldLoadJob` (411 lines, 401-902); `fn begin_world_load_at` (163 lines, 222-399); `fn resolve_session_config` (83 lines, 104-188); split the 163-line function; concern words: find ×6, tile ×3, entry ×3, parklist ×3, spline ×2 | 777 → parts of ≤ 500 |
 | `crates/opts-game/src/settings_registry/builtin.rs` | 774 | 0 | 235 | medium | `fn interface` (235 lines, 334-568); `fn graphics` (227 lines, 105-331); `fn content` (125 lines, 571-695); split the 235-line function; concern words: all ×2, graphics ×1, interface ×1, content ×1, hud ×1 | 774 → parts of ≤ 500 |
-| `crates/opts-sim/src/script/inputs.rs` | 751 | 43 | 55 | medium | `const INPUT_TABLE` (304 lines, 89-393); `impl FeedPlan` (89 lines, 648-746); concern words: row ×1, default ×1, value ×1, wheel ×1, fed ×1 | 751 → parts of ≤ 500 |
+| `crates/opts-sim-script/src/inputs.rs` | 751 | 43 | 55 | medium | `const INPUT_TABLE` (304 lines, 89-393); `impl FeedPlan` (89 lines, 648-746); concern words: row ×1, default ×1, value ×1, wheel ×1, fed ×1 | 751 → parts of ≤ 500 |
 | `crates/opts-game/src/in_game/omsi_world/tile.rs` | 740 | 54 | 307 | medium | `fn spawn_object_inner` (307 lines, 262-591); `fn spawn_vehicle_model` (85 lines, 608-692); `fn place_attached_objects` (78 lines, 137-216); split the 307-line function; concern words: spawn ×3, load ×1, advance ×1, attachment ×1, place ×1 | 740 → parts of ≤ 500 |
 | `crates/opts-game/src/in_game/loading_ui.rs` | 727 | 0 | 63 | medium | `fn problem_row` (63 lines, 435-497); `fn update_loading_ui` (62 lines, 372-433); concern words: manifest ×2, outcome ×2, build ×2, handle ×2, tile ×1 | 727 → parts of ≤ 500 |
 | `crates/opts-tools/src/l10n.rs` | 697 | 124 | 96 | medium | tests (124) → `tests.rs`; `fn stats` (96 lines, 526-622); `fn import` (87 lines, 437-524); `fn export` (71 lines, 136-206); split the 96-line function; concern words: to ×2, usage ×1, parse ×1, value ×1, all ×1 | 697 → parts of ≤ 500 |
@@ -140,17 +140,17 @@ Lessons: a child module that has the name of an imported module shadows it (`o3d
 | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `crates/opts-bevy/examples/lighting_bench.rs` | 1070 | 0 | 291 | low | split by concern: enable ×2, from ×1, fragment ×1, alpha ×1, specialize ×1 | each part ≤ 500 (now 1070) |
 | `crates/opts-game/tests/control_protocol.rs` | 1061 | 0 | 75 | low | split by concern: session ×8, camera ×4, drive ×3, scratch ×1, base ×1 | each part ≤ 500 (now 1061) |
-| `crates/opts-game/src/hud/tests.rs` | 978 | 0 | 67 | low | split by concern: every ×4, without ×2, app ×1, build ×1, display ×1 | each part ≤ 500 (now 978) |
+| `crates/opts-game/src/hud/tests/unit.rs` | 978 | 0 | 67 | low | split by concern: every ×4, without ×2, app ×1, build ×1, display ×1 | each part ≤ 500 (now 978) |
 | `crates/opts-game/tests/wizard_tests.rs` | 945 | 0 | 114 | low | split by concern: wizard ×4, drive ×2, choose ×2, every ×2, history ×1 | each part ≤ 500 (now 945) |
 | `crates/opts-bevy/examples/script_rig.rs` | 928 | 0 | 374 | low | split by concern: ready ×2, physics ×2, step ×1, tick ×1, run ×1 | each part ≤ 500 (now 928) |
-| `crates/opts-game/src/settings_screen/tests.rs` | 911 | 0 | 72 | low | split by concern: every ×4, light ×2, heavy ×2, page ×2, apply ×1 | each part ≤ 500 (now 911) |
-| `crates/opts-bevy/src/mirrors/tests.rs` | 737 | 0 | 62 | low | split by concern: mirror ×3, close ×1, reflection ×1, only ×1, close2 ×1 | each part ≤ 500 (now 737) |
-| `crates/opts-game/src/settings_registry/tests.rs` | 601 | 0 | 56 | low | split by concern: every ×3, defaults ×2, custom ×2, caps ×1, registry ×1 | each part ≤ 500 (now 601) |
-| `crates/opts-bevy/src/light_cones/tests.rs` | 597 | 0 | 32 | low | split by concern: cones ×3, spawn ×2, custom ×1, e ×1, light ×1 | each part ≤ 500 (now 597) |
+| `crates/opts-game/src/settings_screen/tests/unit.rs` | 911 | 0 | 72 | low | split by concern: every ×4, light ×2, heavy ×2, page ×2, apply ×1 | each part ≤ 500 (now 911) |
+| `crates/opts-bevy/src/mirrors/tests/unit.rs` | 737 | 0 | 62 | low | split by concern: mirror ×3, close ×1, reflection ×1, only ×1, close2 ×1 | each part ≤ 500 (now 737) |
+| `crates/opts-game/src/settings_registry/tests/unit.rs` | 601 | 0 | 56 | low | split by concern: every ×3, defaults ×2, custom ×2, caps ×1, registry ×1 | each part ≤ 500 (now 601) |
+| `crates/opts-bevy/src/light_cones/tests/unit.rs` | 597 | 0 | 32 | low | split by concern: cones ×3, spawn ×2, custom ×1, e ×1, light ×1 | each part ≤ 500 (now 597) |
 | `crates/opts-game/tests/loading_tests.rs` | 571 | 0 | 69 | low | split by concern: loading ×2, catalogue ×1, args ×1, run ×1, outcome ×1 | each part ≤ 500 (now 571) |
 | `crates/opts-bevy/src/light_quality/tests.rs` | 544 | 0 | 105 | low | split by concern: feed ×2, vsync ×2, shafts ×1, clamping ×1, cfg ×1 | each part ≤ 500 (now 544) |
 | `crates/opts-game/tests/save_tests.rs` | 521 | 0 | 100 | low | split by concern: dir ×1, session ×1, capture ×1, restore ×1, every ×1 | each part ≤ 500 (now 521) |
-| `crates/opts-game/src/pause/tests.rs` | 516 | 0 | 49 | low | split by concern: esc ×5, leaving ×2, app ×1, key ×1, state ×1 | each part ≤ 500 (now 516) |
+| `crates/opts-game/src/pause/tests/unit.rs` | 516 | 0 | 49 | low | split by concern: esc ×5, leaving ×2, app ×1, key ×1, state ×1 | each part ≤ 500 (now 516) |
 
 ### 6.1 Result of batch 4 (2026-10-19, branch `refactor/cycle-1-batch-4`)
 

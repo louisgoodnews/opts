@@ -171,4 +171,5 @@ mod actor;
 pub use actor::{advance_phase, apply_gait, apply_rest_pose, apply_seated_pose};
 
 #[cfg(test)]
+#[path = "pedestrians/tests/unit.rs"]
 mod tests;

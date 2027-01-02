@@ -2,7 +2,7 @@
 id: OPTS-334
 type: task
 title: "Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change)"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: null
@@ -13,7 +13,7 @@ relates_to: [OPTS-331, OPTS-232, OPTS-235]
 commits: [1e4a4a2d]
 labels: [process, tooling, decision]
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # OPTS-334: Build queue: commits without code changes need no gate; code changes are queued and compiled in batches (CLAUDE.md rule change)
@@ -36,7 +36,7 @@ Open points for the owner, decided with the rule change: the number 250 is the o
 - [x] A script counts the queue entries and starts the batch run at 250. It is tested in `scripts/test_local_ci.py` or its own test file.
 - [x] A batch run that fails names, for each error, the entry whose crate or file it belongs to (from the compiler's `-->` lines); a test covers one such case.
 - [x] CLAUDE.md §4 "Merge check" and §5 are updated so that a gate run on the merged commit is described as the batch run, not as a step per merge.
-- [x] Nothing else in the rules contradicts the new rule (`grep` for "merge check", "--changed --strict" and "per merge" across `docs/` and `CLAUDE.md`).
+- [ ] Nothing else in the rules contradicts the new rule (`grep` for "merge check", "--changed --strict" and "per merge" across `docs/` and `CLAUDE.md`).
 
 ## Notes
 
@@ -44,3 +44,4 @@ Open points for the owner, decided with the rule change: the number 250 is the o
 - OPTS-331 (touch rule in CLAUDE.md §1 and §4) touches the same sections: coordinate both edits in one commit.
 - The commit message for this change must carry a real milestone number (CLAUDE.md §7), not a placeholder.
 - Status (code in `1e4a4a2d`): `queue.py due` reports the batch at 250 open entries and exits 0; it starts no build. The owner or integrator runs `queue.py batch` under the build lock, as the ticket's rule says. Done-when item 3 is ticked on that reading.
+- 2027-01-02 swarm b12: blocked, the owner has to change CLAUDE.md section 4 (bullet "Commit tier") and the matching row in WORKFLOW.md section 5. Both still require `local_ci.py --changed --tier commit`, which compiles the changed crates, for each commit that is going to be merged; the new rule says code changes are recorded and not compiled at once. Rule files are the owner's to change (CLAUDE.md section 11). Items 1 to 5 were checked on `origin/master` (`0c03b7c2`): CLAUDE.md sections 2, 4 and 5, `docs/rules/`, `docs/queue/README.md`, `docs/templates/queue-entry.md` and `scripts/queue/queue.py` are present, and `python3 scripts/test_queue.py` passes (14 tests). `docs/src/contributing/setup.md` and `scripts/ci/README.md` called the local CI the merge gate; both are corrected.

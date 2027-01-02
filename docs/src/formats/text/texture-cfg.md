@@ -76,7 +76,7 @@ A texture without a property file defaults to ❓ (probably asphalt / dry).
 
 `opts_bevy::texture::TextureFlags::parse` reads the keyword lines (`[moisture]`, `[puddles]`, `[surface]` with the value on the next non-empty line), ignores indented lines (the pasted tutorial), and is case-insensitive. `texture_wetness` gives a texture the global wetness only with `[moisture]`. Parsing is covered by synthetic fixtures only; no OMSI file is committed. Not yet wired into model materials (see [weather.md](../../architecture/weather.md) §6).
 
-**Keyword coverage (checked 2026-12-31).** The match in `TextureFlags::parse` has arms for `[moisture]` (`crates/opts-bevy/src/texture/cfg_flags.rs:29`), `[puddles]` (`:30`) and `[surface]` (`:31`) only. `[terrainmapping]` (312 files, Field Reference above) has no arm, so the reader does not read it and nothing in `crates/` names it. This is why the page is 🟡 Draft and not 🟢 Specified.
+**Keyword coverage (checked 2026-12-31).** The match in `TextureFlags::parse` has arms for `[moisture]` (`crates/opts-bevy/src/texture/cfg_flags.rs:29`), `[puddles]` (`:30`) and `[surface]` (`:31`) only. `[terrainmapping]` (312 files, Field Reference above) has no arm, so the reader does not read it and nothing in `crates/` names it. This is why the page is 🟡 Draft and not 🟢 Specified. `[terrainmapping]` is out of scope: no milestone needs a reader for it ([decision 0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md), OPTS-103 Q1).
 
 ---
 

@@ -101,4 +101,5 @@ fn attached_to(o: &MapAttachedObjectRecord) -> MapAttachedObject {
 }
 
 #[cfg(test)]
+#[path = "map_tile_elements/tests/unit.rs"]
 mod tests;

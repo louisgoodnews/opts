@@ -42,4 +42,5 @@ fn section_from_parsed(s: parser::KeySection) -> KeySection {
 }
 
 #[cfg(test)]
+#[path = "keyboard/tests/unit.rs"]
 mod tests;

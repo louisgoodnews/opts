@@ -39,4 +39,5 @@ pub fn nearest<K: Copy>(
 }
 
 #[cfg(test)]
+#[path = "nearest/tests/unit.rs"]
 mod tests;

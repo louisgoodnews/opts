@@ -41,11 +41,11 @@ pub(super) use describe::*;
 pub(crate) use methods::*;
 
 #[cfg(test)]
-#[path = "protocol/rpc/tests.rs"]
+#[path = "protocol/rpc/tests/unit.rs"]
 mod tests;
 
-// The registry-driven coverage and the confirm, batch and profile tests (M-0072); a file named
-// `tests.rs` is what the no-blocking-calls lint of the UI modules treats as test code.
+// The registry-driven coverage and the confirm, batch and profile tests (M-0072); files in a
+// `tests/` folder are what the no-blocking-calls lint of the UI modules treats as test code.
 #[cfg(test)]
-#[path = "protocol/tests.rs"]
+#[path = "protocol/tests/unit.rs"]
 mod protocol_suite;

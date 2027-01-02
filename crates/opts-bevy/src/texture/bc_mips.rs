@@ -147,5 +147,5 @@ pub fn prepare_block_compressed(image: &mut Image) -> bool {
 }
 
 #[cfg(test)]
-#[path = "bc_mips/tests.rs"]
+#[path = "bc_mips/tests/unit.rs"]
 mod tests;

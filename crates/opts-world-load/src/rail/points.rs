@@ -106,4 +106,5 @@ pub fn points_visual_system(
 }
 
 #[cfg(test)]
+#[path = "points/tests/unit.rs"]
 mod tests;

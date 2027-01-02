@@ -25,4 +25,5 @@ pub use builder::ToplevelBuilder;
 pub use systems::{toplevel_close_system, ToplevelPlugin};
 
 #[cfg(test)]
+#[path = "toplevel/tests/unit.rs"]
 mod tests;

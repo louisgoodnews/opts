@@ -154,4 +154,5 @@ impl Plugin for MoonPlugin {
 }
 
 #[cfg(test)]
+#[path = "moon/tests/unit.rs"]
 mod tests;

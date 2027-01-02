@@ -67,4 +67,5 @@ impl Plugin for SessionSummaryPlugin {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

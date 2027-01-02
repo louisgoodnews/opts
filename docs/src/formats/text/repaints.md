@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Format Family** | Mechanism spanning text files (`model.cfg` / `.sco` hooks, `.cti` presets) |
-| **File Extensions** | `.cti` (3,152), `.rpc` (142), template bitmaps |
+| **File Extensions** | `.cti` (3,152), `.rpc` (142) (both from the 2026-10-04 scan; 3,361 and 143 on 2026-11-27, [report 01](../../../knowledge/reports/01-installation-inventory.md)), template bitmaps |
 | **Parser Crate** | `opts-repaints` |
 | **Parser Module** | `opts_repaints` (crate root: `discover`, `vehicle_repaints`, `family_folder`) |
 | **Encoding** | CP1252 / UTF-8 (per file) |
@@ -71,7 +71,7 @@ object config                       preset folder                          resul
 ### Authoring side: templates and the RepaintTool
 
 - `Vehicles/<v>/Templates/` (4 vehicles: MB_O305G, CW_IVECOBUS_INTER, CW_IRISBUS_LOWENTRY, CW_IVECOBUS_LOWENTRY): template bitmaps, PDFs and `.rpc` files.
-- `SDK/RepaintTool/<MAN D | MAN NG 272 | MAN SD>/`: the tool, template bitmaps (133) and **142 `.rpc` files** in the install.
+- `SDK/RepaintTool/<MAN D | MAN NG 272 | MAN SD>/`: the tool, template bitmaps (133) and **142 `.rpc` files** in the install (2026-10-04 scan; 143 in the whole install on 2026-11-27).
 - **`.rpc` grammar [H]:** a text file whose **first five lines are the template bitmaps in a fixed order — Basic, Alpha, Mask, Add, Multiply** (relative paths such as `templates\D86_02_BS.bmp`; a blank line means "none"); **everything after line five is ignored** and used for comments (the shipped files add a title and a reference value `170` in the prose). 133 of 142 files show five template lines within their first six non-empty lines, 9 show four (one slot blank).
 - Top-level `Repaints/` and `Temp_City_RegionBus_*` hold `.pdn` authoring files (not loaded).
 

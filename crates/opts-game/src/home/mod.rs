@@ -134,4 +134,5 @@ impl Plugin for HomePlugin {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

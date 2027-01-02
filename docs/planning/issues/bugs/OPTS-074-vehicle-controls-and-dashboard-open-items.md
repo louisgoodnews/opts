@@ -2,7 +2,7 @@
 id: OPTS-074
 type: bug
 title: "Vehicle controls, start procedures and dashboard displays: open items"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-074 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | major (player; the driver's workplace) |
 | **Milestone** | [M-0141](../../../src/roadmap/phase-4/M-0141.md) Vehicle Controls and Systems; dashboards also [M-0100](../../../src/roadmap/phase-4/M-0100.md) |
-| **Status** | in progress: start recipe tests in `c3d6f406`; the M-0141 and M-0100 open items are not all covered; desk research 2026-12-24, see Research below. |
+| **Status** | blocked: the visual acceptance, screenshots and golden images of the NG272, HH109 and NF6D boards need a game run |
 
 ## Problem
 
@@ -87,3 +87,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: No per-vehicle key table; it goes to M-0141, triggered by the first vehicle that fails; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: The frame budget is 1 ms; E2 and E3 stay ❓; the HH109 text needs a screenshot; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: blocked, the visual acceptance, screenshots and golden images of the NG272, HH109 and NF6D boards need a game run. M-0141 and M-0100 items need a test, a screenshot record or a decision. Decision 0099 answers the key table and the frame budget; it leaves the HH109 large text to a screenshot, and the board checks and golden images cannot be made without the installation and the game.

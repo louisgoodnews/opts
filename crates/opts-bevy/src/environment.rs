@@ -71,4 +71,5 @@ impl Plugin for EnvironmentPlugin {
 }
 
 #[cfg(test)]
+#[path = "environment/tests/unit.rs"]
 mod tests;

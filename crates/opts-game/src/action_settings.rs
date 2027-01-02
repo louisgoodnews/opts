@@ -47,4 +47,5 @@ pub fn binding_settings() -> Vec<(String, &'static str, &'static str)> {
 }
 
 #[cfg(test)]
+#[path = "action_settings/tests/unit.rs"]
 mod tests;

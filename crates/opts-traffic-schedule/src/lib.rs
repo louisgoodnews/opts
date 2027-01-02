@@ -173,4 +173,5 @@ pub fn active_runs(
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

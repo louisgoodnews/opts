@@ -153,4 +153,5 @@ pub fn install_fonts(fonts: Option<ResMut<Assets<Font>>>) {
 }
 
 #[cfg(test)]
+#[path = "fonts/tests/unit.rs"]
 mod tests;

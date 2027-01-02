@@ -13,4 +13,5 @@ pub use results::{latest, read_results, ResultsWriter};
 pub use summary::write_summaries;
 
 #[cfg(test)]
+#[path = "report/tests/unit.rs"]
 mod tests;

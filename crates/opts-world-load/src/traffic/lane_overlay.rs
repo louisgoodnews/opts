@@ -17,6 +17,7 @@ use opts_game_state::in_game::types::InGameEntity;
 mod agent_id_overlay;
 mod lanes;
 #[cfg(test)]
+#[path = "lane_overlay/tests/unit.rs"]
 mod tests;
 
 /// Which traffic debug layers are on (F11 and Shift+F11).

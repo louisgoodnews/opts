@@ -201,4 +201,5 @@ fn prepare(image: &mut bevy::image::Image, weight_colour_by_alpha: bool) {
 }
 
 #[cfg(test)]
+#[path = "texture_filter/tests/unit.rs"]
 mod tests;

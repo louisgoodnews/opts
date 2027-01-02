@@ -35,4 +35,5 @@ pub use shadows::*;
 pub use tier::*;
 
 #[cfg(test)]
+#[path = "recommend/tests/unit.rs"]
 mod tests;

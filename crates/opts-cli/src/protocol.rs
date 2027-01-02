@@ -21,4 +21,5 @@ pub use message::{Request, Response, RpcError};
 pub use parse::{parse_line, parse_response_line, Incoming};
 
 #[cfg(test)]
+#[path = "protocol/tests/unit.rs"]
 mod tests;

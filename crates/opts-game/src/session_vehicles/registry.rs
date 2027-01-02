@@ -18,4 +18,5 @@ pub use types::{
 };
 
 #[cfg(test)]
+#[path = "registry/tests/unit.rs"]
 mod tests;

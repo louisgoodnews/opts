@@ -179,4 +179,5 @@ pub fn scenery_light_system(
 }
 
 #[cfg(test)]
+#[path = "lights/tests/unit.rs"]
 mod tests;

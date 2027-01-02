@@ -3,7 +3,7 @@
 | Metadata | Value |
 | :--- | :--- |
 | **Format Family** | Binary (RIFF/WAVE audio; standard container) |
-| **File Extensions** | `.wav` (45,618 on 2026-11-29; 42,375 in the 2026-10-04 scan, not reproduced ❓); related: `.mp3` (18), `.wavx` (1) |
+| **File Extensions** | `.wav` (45,618 on 2026-11-29; 42,375 in the 2026-10-04 scan, not reproduced ❓); related: `.wavx` (1) |
 | **Parser Crate** | `opts-wav` (decoding delegated to an audio crate; see [Implementation Notes](#implementation-notes)) |
 | **Parser Module** | `opts_wav` (crate root; re-exported as `opts_omsi::wav`) |
 | **Encoding** | Binary, little-endian |
@@ -57,7 +57,7 @@ Standard layout: `RIFF` `<size>` `WAVE`, then chunks `<id:4> <size:u32> <data> [
 - **No `WAVE_FORMAT_EXTENSIBLE` (tag `0xFFFE`)** and no format other than tags 1 and 3. Channels: **1 → 14,705, 2 → 27,665; never more than 2.**
 - `fmt ` fields are **internally consistent in every RIFF file**: byte rate = rate × block align and block align = channels × bytes per sample (0 violations).
 - Sample rates: 44,100 Hz ×26,644; 48,000 Hz ×11,007; 22,050 Hz ×3,171; 32,000 Hz ×981; 96,000 Hz ×361; 11,025 Hz ×88; 16,000 Hz ×91; 22,255 Hz ×20 (and a few 4,000 / 8,000 / 11,127 / 24,000 Hz). **Mixed rates are the norm; resampling is required.**
-- The five MPEG files are all copies of `ibisplus_abfahrt.wav` (an IBIS departure sound in five vehicle packs): **the extension does not identify the codec** (cf. [textures](textures.md#extension-does-not-equal-content)). 18 genuine `.mp3` files also exist; no sound config references an `.mp3`, so MP3 reaches OMSI only through such `.wav` names or other mechanisms ❓.
+- The five MPEG files are all copies of `ibisplus_abfahrt.wav` (an IBIS departure sound in five vehicle packs): **the extension does not identify the codec** (cf. [textures](textures.md#extension-does-not-equal-content)). `.mp3` is not part of this format: OPTS does not read it and no scanned config names one; the 18 `.mp3` files of the install are unexplained ([report 08](../../knowledge/reports/08-reader-trace.md)).
 
 ### Chunks present [C]
 

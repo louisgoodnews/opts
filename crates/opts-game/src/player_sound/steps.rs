@@ -72,7 +72,7 @@ pub(super) fn edge_step(
     commands: &mut Commands,
     (loader, stats): (&mut ClipLoader, &mut PlayerAudioStats),
     (entity, voice): (Entity, &mut PlayerVoice),
-    (active, audible_here): (bool, bool),
+    (active, audible_here, filter): (bool, bool, f32),
     read: impl Fn(&str) -> f32 + Copy,
 ) {
     let edge = active && !voice.was_active;
@@ -80,7 +80,7 @@ pub(super) fn edge_step(
         voice.was_active = active;
     }
     if edge && audible_here {
-        let level = level(&voice.def, read);
+        let level = level(&voice.def, read) * filter;
         fire(commands, loader, stats, entity, voice, level);
     }
 }

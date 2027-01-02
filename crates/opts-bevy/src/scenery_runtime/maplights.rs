@@ -28,4 +28,5 @@ pub use settings::MapLightSettings;
 pub use system::map_light_pool_system;
 
 #[cfg(test)]
+#[path = "maplights/tests/unit.rs"]
 mod tests;

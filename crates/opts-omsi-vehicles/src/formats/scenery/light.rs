@@ -140,4 +140,5 @@ pub fn parse_light_enh_2(block: &OmsiBlock) -> Result<ScoLight, String> {
 }
 
 #[cfg(test)]
+#[path = "light/tests/unit.rs"]
 mod tests;

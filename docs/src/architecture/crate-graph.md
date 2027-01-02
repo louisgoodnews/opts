@@ -88,6 +88,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
         opts_sim_passenger_model["opts-sim-passenger-model<br/>• Passenger data: cabin, paths, tickets<br/>• Path graph of a cabin and the random source<br/>• No dependencies · Zero Bevy · Zero File I/O"]:::bridge
         opts_sim_pedestrian["opts-sim-pedestrian<br/>• Footpath lanes & lane network<br/>• Walkers and gait (OPTS-066, stage 2)<br/>• Zero Bevy · Zero File I/O"]:::domain
         opts_sim_rail["opts-sim-rail<br/>• Trains on the track network<br/>• Bogie poses, longitudinal dynamics<br/>• Zero Bevy · Zero File I/O"]:::domain
+        opts_sim_script["opts-sim-script<br/>• OMSI script compiler and stack machine<br/>• Split out of opts-sim (OPTS-066)<br/>• Zero Bevy · Zero File I/O"]:::domain
         opts_script_lang["opts-script-lang<br/>• Scripting language: lexer, parser, diagnostics<br/>• No internal dependencies · Zero Bevy · Zero File I/O"]:::bridge
         opts_vbl["opts-vbl<br/>• Pure-Rust VBL front-end compiling .vbl to opts-script-lang bytecode<br/>• Zero Bevy · Zero File I/O"]:::bridge
         opts_traffic["opts-traffic<br/>• Lane graph & car following<br/>• Conflict zones, right of way<br/>• Zero Bevy"]:::bridge
@@ -381,16 +382,18 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
     opts_shell_nav --> opts_gui
     opts_shell_nav --> opts_shell_icons
     opts_shell_nav --> opts_shell_keys
-    opts_sim --> opts_importer
     opts_sim --> opts_model
     opts_sim --> opts_sim_passengers
     opts_sim --> opts_sim_pedestrian
     opts_sim --> opts_sim_rail
+    opts_sim --> opts_sim_script
     opts_sim_passengers --> opts_sim_passenger_model
     opts_sim_pedestrian --> opts_core
     opts_sim_pedestrian --> opts_model
     opts_sim_pedestrian --> opts_types
     opts_sim_rail --> opts_sim_pedestrian
+    opts_sim_script --> opts_importer
+    opts_sim_script --> opts_model
     opts_spatial_zones --> opts_bevy_core
     opts_spatial_zones --> opts_spatial_zones_core
     opts_spatial_zones_core --> opts_spatial_zones_model
@@ -515,14 +518,15 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-vdf`** | L1 | Valve KeyValues (VDF) text parser for Steam library and app manifest files (split out of `opts-game`, OPTS-034 budget room; [plan](../../dev/crate-split-game.md)) | *None* | `opts-steam` | Pure Rust |
 | **`opts-steam`** | L1 | Steam library and OMSI 2 install discovery: reads `libraryfolders.vdf` and the app manifests through `opts-vdf` (split out of `opts-game`, OPTS-034 budget room; [plan](../../dev/crate-split-steam.md)) | `opts-vdf` | `opts-catalogue-service`, `opts-game`, `opts-repaints`, `opts-world-load` | Pure Rust |
 | **`opts-position-tag`** | L1 | Player position text for log messages (tile, local and world coordinates; split out of `opts-bevy`, M-0122) | *None* | `opts-bevy` | Pure Rust |
-| **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-edit`, `opts-game`, `opts-ground-height`, `opts-importer`, `opts-mesh-dir`, `opts-repaints`, `opts-road-surf`, `opts-sim`, `opts-sim-pedestrian`, `opts-terrain-core`, `opts-tree-foliage`, `opts-world-load` | Pure Rust |
+| **`opts-model`** | L1 | The native content model and its TOML form (stubs: `VehicleDefinition`, `ContentSource`) | `opts-types` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-edit`, `opts-game`, `opts-ground-height`, `opts-importer`, `opts-mesh-dir`, `opts-repaints`, `opts-road-surf`, `opts-sim`, `opts-sim-pedestrian`, `opts-sim-script`, `opts-terrain-core`, `opts-tree-foliage`, `opts-world-load` | Pure Rust |
 | **`opts-script-lang`** | L2 | Language service of the OPTS scripting language (M-0202, OPTS-220): lexer with spans, parser for the first slice, diagnostics with file, line, column and code | *None* | `opts-vbl` | Pure Rust (external: `thiserror`) |
 | **`opts-vbl`** | L2 | Pure-Rust Vehicle Behaviour Language (VBL) front-end (M-0207, `D-P23-2`): parses `.vbl`, lowers SI/transit units, and compiles directly to `opts-script-lang` bytecode | `opts-audio-curves`, `opts-script-lang` | `opts-catalogue` | Pure Rust (external: `thiserror`) |
 | **`opts-edit`** | L2 | The editor's document layer: native tile documents, moves with undo, the native load and the atomic save (file access only in `io`); no Bevy (M-0051, sprint 2) | `opts-model`, `thiserror` | *None* | Pure Rust |
 | **`opts-challenge-model`** | L1 | The challenge model of M-0172: rules, challenge, run events and the result, split out of `opts-challenge` (OPTS-089) | *None* | `opts-challenge`, `opts-challenge-scorer` | Pure Rust |
-| **`opts-importer`** | L1 | Turns legacy OMSI content into the native model; the only crate that knows both | `opts-model`, `opts-omsi`, `opts-omsi-reader` | `opts-attachments`, `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-repaints`, `opts-sim`, `opts-world-load` | Pure Rust |
+| **`opts-importer`** | L1 | Turns legacy OMSI content into the native model; the only crate that knows both | `opts-model`, `opts-omsi`, `opts-omsi-reader` | `opts-attachments`, `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-repaints`, `opts-sim-script`, `opts-world-load` | Pure Rust |
 | **`opts-core`** | L1 | Temporary facade: re-exports `opts-omsi` and `opts-l10n` at the old paths until the last consumer is migrated | `opts-l10n`, `opts-omsi` | `opts-benchmark`, `opts-bevy`, `opts-catalogue`, `opts-fleet-number`, `opts-game`, `opts-mesh-dir`, `opts-road-surf`, `opts-sim`, `opts-tools`, `opts-traffic` | Pure Rust |
 | **`opts-sim`** | L2 | Vehicle dynamics, articulated-segment kinematics, pedestrians, OMSI script VM | `opts-core` | `opts-benchmark`, `opts-bevy`, `opts-exhaust`, `opts-game` | Pure Rust |
+| **`opts-sim-script`** | L2 | The OMSI script engine: compiler and stack machine of the `.osc` scripts, split out of `opts-sim` (OPTS-066) and re-exported as `opts_sim::script` | `opts-importer`, `opts-model` | `opts-sim` | Pure Rust |
 | **`opts-traffic`** | L2 | AI road traffic: agents, lane changes, course and right of way; the lane graph is in `opts-traffic-lanes` (OPTS-085) | `opts-car-following`, `opts-core`, `opts-traffic-lanes`, `opts-vehicle-traits`, `opts-signals`, `opts-traffic-weather` | `opts-bevy`, `opts-game` | Pure Rust |
 | **`opts-traffic-lanes`** | L2 | The lane graph of AI traffic (lanes, geometry, conflict zones, neighbour lanes, indicator state, course path lookup), split out of `opts-traffic` (OPTS-085); the density model is in `opts-traffic-density` (OPTS-093) | `opts-car-following`, `opts-signals`, `opts-traffic-density`, `opts-types` | `opts-traffic` | Pure Rust |
 | **`opts-traffic-density`** | L2 | The lane density model of AI traffic (density curves, per-lane vehicle-group densities) and its deterministic rng, split out of `opts-traffic-lanes` (OPTS-093) | *None* | `opts-traffic-lanes` | Pure Rust |
@@ -547,7 +551,7 @@ opts_pedestrian_rules["opts-pedestrian-rules<br/>• Footpath walker rules<br/>�
 | **`opts-sim-passenger-model`** | L2 | The passenger model's data (cabin, paths, ticket types), the path graph of a cabin and the random source, split out of `opts-sim-passengers` (OPTS-086 stage 1); re-exported by `opts-sim-passengers` | *None* | `opts-sim-passengers` | Pure Rust |
 | **`opts-sim`** | L2 | Vehicle dynamics, articulated-segment kinematics, pedestrians, OMSI script VM | `opts-core`, `opts-sim-passengers` | `opts-benchmark`, `opts-bevy`, `opts-exhaust`, `opts-game` | Pure Rust |
 | **`opts-core`** | L1 | Temporary facade: re-exports `opts-omsi` and `opts-l10n` at the old paths until the last consumer is migrated | `opts-l10n`, `opts-omsi` | `opts-attachments`, `opts-benchmark`, `opts-bevy`, `opts-consist-plan`, `opts-fleet-number`, `opts-game`, `opts-ground-height`, `opts-passenger-spec`, `opts-repaints`, `opts-session-vehicles`, `opts-sim-pedestrian`, `opts-tools`, `opts-traffic-schedule`, `opts-vehicle-script-texture`, `opts-world-load`, `opts-world-stats` | Pure Rust |
-| **`opts-sim`** | L2 | Vehicle dynamics, articulated-segment kinematics, OMSI script VM; pedestrians are re-exported from `opts-sim-pedestrian`, rail vehicles from `opts-sim-rail` | `opts-importer`, `opts-model`, `opts-sim-passengers`, `opts-sim-pedestrian`, `opts-sim-rail` | `opts-benchmark`, `opts-bevy`, `opts-exhaust`, `opts-game`, `opts-passenger-spec`, `opts-rail-state`, `opts-session-vehicles`, `opts-world-load` | Pure Rust |
+| **`opts-sim`** | L2 | Vehicle dynamics, articulated-segment kinematics, OMSI script VM; pedestrians are re-exported from `opts-sim-pedestrian`, rail vehicles from `opts-sim-rail` | `opts-model`, `opts-sim-passengers`, `opts-sim-pedestrian`, `opts-sim-rail`, `opts-sim-script` | `opts-benchmark`, `opts-bevy`, `opts-exhaust`, `opts-game`, `opts-passenger-spec`, `opts-rail-state`, `opts-session-vehicles`, `opts-world-load` | Pure Rust |
 | **`opts-sim-pedestrian`** | L2 | Pedestrian model: footpath lanes from splines and objects, the lane network, walkers and the gait, split out of `opts-sim` (OPTS-066, stage 2) | `opts-core`, `opts-model`, `opts-types` | `opts-pedestrian-rules`, `opts-sim`, `opts-sim-rail` | Pure Rust |
 | **`opts-sim-rail`** | L2 | Rail-bound vehicles: trains on the track network, bogie poses, longitudinal dynamics and track switches, split out of `opts-sim` (OPTS-093); re-exported by `opts-sim` as `opts_sim::rail` | `opts-sim-pedestrian` (external: `glam`) | `opts-sim` | Pure Rust |
 | **`opts-traffic`** | L2 | AI road traffic: agents, lane changes, course and right of way; the lane graph is in `opts-traffic-lanes` (OPTS-085) | `opts-car-following`, `opts-signals`, `opts-traffic-lanes`, `opts-traffic-weather`, `opts-types`, `opts-vehicle-traits` | `opts-benchmark`, `opts-bevy`, `opts-game`, `opts-world-load` | Pure Rust |

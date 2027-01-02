@@ -115,4 +115,5 @@ pub fn fill_triangle(mask: &mut Mask, t: [Vec2; 3]) {
 }
 
 #[cfg(test)]
+#[path = "raster/tests/unit.rs"]
 mod tests;

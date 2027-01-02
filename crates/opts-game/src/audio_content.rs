@@ -188,4 +188,5 @@ pub fn poll_clip_loader(mut loader: ResMut<ClipLoader>, mut assets: ResMut<Asset
 }
 
 #[cfg(test)]
+#[path = "audio_content/tests/unit.rs"]
 mod tests;

@@ -158,4 +158,5 @@ pub fn resolve_theme(mut params: ThemeResolveParams) {
 }
 
 #[cfg(test)]
+#[path = "runtime/tests/unit.rs"]
 mod tests;

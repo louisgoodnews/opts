@@ -2,7 +2,7 @@
 id: OPTS-110
 type: task
 title: "Reader for `.rdy` files"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-110 (owner decision, 2026-11-27; gives the spec-only type of OPTS-104 a crate and a reader issue) |
 | **Severity** | minor (format coverage; no player-visible change yet) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in review: reader on `master` (`109c448a`, fixes `640a5511`); tests and clippy passed 2026-12-29; spec page 🟡 draft awaiting human review |
+| **Status** | blocked: the owner's sign-off of the spec page, and the name of the version 6 file needs the OMSI install |
 
 ## Problem
 
@@ -113,3 +113,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Open on 2027-01-02, not decided. Recommendation: Sign off after the review fixes; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q2.** Decision 2027-01-02: The spec carries 8,198 with its date; 5,590 is marked as superseded; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Decision 2027-01-02: The version 6 file stays listed as unsupported; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Swarm b05 (2027-01-02)
+
+2027-01-02 swarm b05: blocked, the spec page needs the owner's sign-off of the spec page (decision 0095), which no agent can give, and the one file that does not parse is listed by version and reason but not by name, which needs the install. Checked against the tree: review points 1 to 4 are in `misc-types.md`, the crate comment now names the stamp (`2f1ffedd`), and the Q2 and Q3 decisions are applied. Tests were not re-run.

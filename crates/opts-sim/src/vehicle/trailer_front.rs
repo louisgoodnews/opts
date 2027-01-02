@@ -43,4 +43,5 @@ pub fn joint_transform(hitch: DVec3, alpha: f64, beta: f64, gamma: f64) -> DMat4
 }
 
 #[cfg(test)]
+#[path = "trailer_front/tests/unit.rs"]
 mod tests;

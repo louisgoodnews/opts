@@ -2,7 +2,7 @@
 id: OPTS-073
 type: gap
 title: "Sound events are not wired: announcements, mixer inputs, force feedback, squeal, scenery and AI gaps"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-073 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor (audible; no crash) |
 | **Milestone** | [M-0102](../../../src/roadmap/phase-4/M-0102.md) Sound Events and Force Feedback; also [M-0139](../../../src/roadmap/phase-4/M-0139.md) and [M-0140](../../../src/roadmap/phase-4/M-0140.md) |
-| **Status** | in progress: scenery viewpoint gate in `7ba888ed`, vibration variables in `4f9ed6a7`; announcements, `Snd_*`, squeal and retarder have no code; desk research 2026-12-23, see Research below. |
+| **Status** | blocked: the announcement has to play in the game (game run), and announcements have no code yet |
 
 ## Problem
 
@@ -100,3 +100,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: M-0140 decides the squeal field and retarder mode 5 before any code; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: `[onlyone]`, `[checkloading]` and eviction are out of scope for M-0102; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q4.** Decision 2027-01-02: Default: a missing file is skipped with a log line, and overlapping announcements play together; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: blocked, the announcement has to play in the game (game run), and announcements have no code yet. Checked on master: `crates/opts-game/src/player_sound.rs` still lists announcements and `Snd_*` inputs as not built. The first Done-when item needs a bus announcement heard in the game with a recorded test; the second needs M-0102, M-0139 and M-0140 items built or recorded (Q1 to Q4 are decided in decision 0099).

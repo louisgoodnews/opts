@@ -67,6 +67,7 @@ mod finite_tests;
 #[cfg(test)]
 mod skin_tests;
 #[cfg(test)]
+#[path = "mesh/tests/unit.rs"]
 mod tests;
 #[cfg(test)]
 mod trailer_joint_tests;

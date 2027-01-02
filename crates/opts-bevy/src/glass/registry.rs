@@ -68,7 +68,8 @@ pub(super) fn insert(
 /// `base`, so [`super::sync_glass`] keeps its look in step with the standard material.
 pub fn register_extension(base: AssetId<StandardMaterial>, ext: AssetId<GlassMaterial>) {
     if let Ok(mut g) = REGISTRY.lock() {
-        if let Some(entry) = g.as_mut().and_then(|map| map.get_mut(&base)) {
+        let entry = g.as_mut().and_then(|map| map.get_mut(&base));
+        if let Some(entry) = entry.filter(|e| e.extension != Some(ext)) {
             entry.extension = Some(ext);
             REVISION.fetch_add(1, Ordering::Relaxed);
         }

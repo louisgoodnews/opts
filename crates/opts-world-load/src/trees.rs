@@ -9,6 +9,7 @@ use opts_model::MapObjectRecord;
 use opts_model::TreeRecord;
 
 #[cfg(test)]
+#[path = "trees/tests/unit.rs"]
 mod tests;
 
 /// Asset stores the loading systems write to (grouped to stay within Bevy's parameter limit).

@@ -53,3 +53,9 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Accept the stand-in now; the experiment comes later; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Choose the definitions when the experiment is planned; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **Q2.** Decision 2027-01-02: Two looping definitions written for the test, with a tone made by OPTS: the same range, once without and once with the fifth value. Nothing from the installation is copied. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.

@@ -98,4 +98,5 @@ impl Plugin for VehicleTriggerPlugin {
 }
 
 #[cfg(test)]
+#[path = "vehicle_triggers/tests/unit.rs"]
 mod tests;

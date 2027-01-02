@@ -5,6 +5,7 @@
 //! (`docs/src/formats/map/tiles.md`, ADR-0014).
 
 #[cfg(test)]
+#[path = "height/tests/unit.rs"]
 mod tests;
 
 /// Height above the start of a spline's height profile after `s` of `length` metres.

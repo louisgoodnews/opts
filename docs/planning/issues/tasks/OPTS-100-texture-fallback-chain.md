@@ -2,7 +2,7 @@
 id: OPTS-100
 type: task
 title: "Settle the texture fallback chain against the spec and the code"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-100 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | major (decides which textures render, and where a missing texture is hidden) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: fallback chain implemented and tested on `master` (`dfc7c169`, `texture_fallback_chain`; an OPTS superset of T204, decision (c)); the in-game fallback test (Q-R03) has not been run ([research](../../../dev/research/iss100-texture-chain-2026-11-29.md)) |
+| **Status** | blocked: the in-game fallback test (Q-R03) needs a game run (decision 0095, OPTS-100 Q3) |
 
 ## Problem
 
@@ -100,3 +100,11 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Both readers follow the rule that Q1 settles; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Run the test with OPTS's own fixtures; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
 - **Q4.** Decision 2027-01-02: The result and its ID go into `textures.md`; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b04: blocked, the in-game fallback test (Q-R03) needs a game run (decision 0095, OPTS-100 Q3)
+
+- [ ] Test ID in `textures.md`: needs the game run with OPTS's own fixtures.
+- [x] Written deviation: `textures.md` and the doc comments of `find_texture`, `beside_names` (`road_surf_load.rs`) and `texture_candidates` (`refs.rs`) (`dfc7c169`, `22672f1c`, `75af1db4`).
+- [ ] Q-R03 stays open: whether OMSI tries `.tga`, `.png` or `.jpg` before it logs a miss.

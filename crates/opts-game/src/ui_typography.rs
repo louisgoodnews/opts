@@ -86,4 +86,5 @@ fn sync_typography(settings: Res<GameSettings>, mut typography: ResMut<UiTypogra
 }
 
 #[cfg(test)]
+#[path = "ui_typography/tests/unit.rs"]
 mod tests;

@@ -165,4 +165,5 @@ mod cache;
 use cache::{read_cache, signature, write_cache};
 
 #[cfg(test)]
+#[path = "static_profile/tests/unit.rs"]
 mod tests;

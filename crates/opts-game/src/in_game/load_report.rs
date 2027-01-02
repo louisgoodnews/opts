@@ -25,4 +25,5 @@ mod counts;
 pub use counts::{problems_from_counts, WorldCounts};
 
 #[cfg(test)]
+#[path = "load_report/tests/unit.rs"]
 mod tests;

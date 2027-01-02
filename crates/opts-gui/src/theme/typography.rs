@@ -220,4 +220,5 @@ impl Default for TypographyTokens {
 
 #[cfg(test)]
 #[allow(deprecated)]
+#[path = "typography/tests/unit.rs"]
 mod tests;

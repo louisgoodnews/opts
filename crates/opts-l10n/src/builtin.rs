@@ -138,4 +138,5 @@ pub const CODES: &[&str] = &["en", "de"];
 mod keys_tests;
 
 #[cfg(test)]
+#[path = "builtin/tests/unit.rs"]
 mod tests;

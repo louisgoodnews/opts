@@ -85,4 +85,5 @@ pub(super) fn draw_dest(rig: &mut PassengerRig) -> Option<Destination> {
 }
 
 #[cfg(test)]
+#[path = "destinations/tests/unit.rs"]
 mod tests;

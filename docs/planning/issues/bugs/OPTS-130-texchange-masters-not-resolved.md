@@ -2,7 +2,7 @@
 id: OPTS-130
 type: bug
 title: "Texchange masters (`[newtexchangemaster]`) were not resolved, so their swaps fell back to the material colour"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-130 (first-run log review, 2026-12-02) |
 | **Severity** | minor (visual; the meshes load with the material colour) |
 | **Milestone** | [M-0120](../../../src/roadmap/phase-12/M-0120.md) (Material Overlays and Light Maps); owner to confirm, decision [0046](../../../decisions/0046-texchange-default-entry.md) |
-| **Status** | in progress: default entry resolved (`5599cbf4`); variable-driven selection open |
+| **Status** | blocked: the mapping of values 1 and up must be confirmed from a vehicle script of the OMSI installation, which is not here |
 
 ## Problem
 
@@ -74,3 +74,7 @@ Taken by the decision agent under the owner's advance authorisation.
 
 - **Q1.** Decision 2027-01-02: Keep entry 0 (decision 0046), and confirm the mapping from the vehicle script before any lookup is built; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: M-0120 stays the milestone; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, the mapping of values 1 and up must be confirmed from a vehicle script of the OMSI installation, which is not here. Checked: the default entry is on `master` (`5599cbf4`) and `texchange.md` still marks the mapping for values 1 and up as not verified. Decision 0099 (Q1) requires that confirmation from the vehicle script before any lookup is built; it needs the OMSI installation, and the result then a game check.

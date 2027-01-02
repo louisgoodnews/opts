@@ -2,7 +2,7 @@
 id: OPTS-105
 type: task
 title: "Re-count the map tiles that exist and fix the spec figure"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-105 (knowledge hub strategy, 2026-11-27) |
 | **Severity** | minor (one figure in a draft spec; affects every map-level claim that cites it) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: resolved in part 2026-11-29 (`bf4383b3`); the spec's 11,471 figure is not reproduced; route-required is open |
+| **Status** | blocked: the second run of `scripts/install_counts.py` (decision 0095, OPTS-105 Q2) needs the OMSI install, which is not on this machine |
 
 ## Problem
 
@@ -101,3 +101,11 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Close Q-G04 as "presence figure only; requirement not determined"; the requirement becomes its own item; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
   Follow-up: a new ticket is needed.
 - **Q2.** Decision 2027-01-02: An agent repeats the committed command; the result goes into report 01's section, not a new report; see [0095](../../../decisions/0095-owner-decisions-2027-01-02-formats-and-evidence.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b04: blocked, the second run of `scripts/install_counts.py` (decision 0095, OPTS-105 Q2) needs the OMSI install, which is not on this machine
+
+- [x] Q-G04 gives one figure with date, scope and command, closed as "presence figure only; requirement not determined" (`22672f1c`); the requirement is [OPTS-355](OPTS-355-which-listed-map-tiles-omsi-requires.md).
+- [x] Q-R05: answered in report 01's section; no new report (decision Q2).
+- [ ] The repeat of the committed command, with the result added to report 01's section (expected 14,459 of 16,523).

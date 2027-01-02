@@ -140,4 +140,5 @@ fn run(world: &mut World, params: &Value) -> Result<Value, RpcError> {
 }
 
 #[cfg(test)]
+#[path = "prune/tests/unit.rs"]
 mod tests;

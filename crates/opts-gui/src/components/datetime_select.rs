@@ -151,4 +151,5 @@ pub fn datetime_select_system(
 }
 
 #[cfg(test)]
+#[path = "datetime_select/tests/unit.rs"]
 mod tests;

@@ -18,4 +18,5 @@ pub const PATH_TYPE_PEDESTRIAN: u32 = 1;
 const SAMPLE_STEP_M: f32 = 1.0;
 
 #[cfg(test)]
+#[path = "lane/tests/unit.rs"]
 mod tests;

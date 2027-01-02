@@ -38,4 +38,5 @@ pub use interpolation::{station_times, Interpolation};
 pub use model::{ActiveSchedule, ScheduledStop, Timetables};
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

@@ -42,4 +42,5 @@ pub use conditions::{absolute_humidity, CloudSpec, WeatherConditions, WeatherVar
 pub use kind::WeatherKind;
 
 #[cfg(test)]
+#[path = "weather/tests/unit.rs"]
 mod tests;

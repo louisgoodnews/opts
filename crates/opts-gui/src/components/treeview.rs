@@ -91,4 +91,5 @@ impl Plugin for TreeviewPlugin {
 }
 
 #[cfg(test)]
+#[path = "treeview/tests/unit.rs"]
 mod tests;

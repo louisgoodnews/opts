@@ -187,4 +187,5 @@ impl VehicleDynamicsSpec {
 }
 
 #[cfg(test)]
+#[path = "spec/tests/unit.rs"]
 mod tests;

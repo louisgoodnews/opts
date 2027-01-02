@@ -128,4 +128,5 @@ impl MapManifest {
 }
 
 #[cfg(test)]
+#[path = "global/tests/unit.rs"]
 mod tests;

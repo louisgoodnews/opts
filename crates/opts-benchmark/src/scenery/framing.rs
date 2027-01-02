@@ -148,4 +148,5 @@ pub fn top_view(bounds: &Bounds) -> View {
 }
 
 #[cfg(test)]
+#[path = "framing/tests/unit.rs"]
 mod tests;

@@ -2,7 +2,7 @@
 id: OPTS-083
 type: task
 title: "Audit the codebase against the coding rules"
-status: in-progress
+status: blocked
 resolution: null
 priority: high
 severity: major
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-083 (owner request, 2026-11-26) |
 | **Severity** | major (architecture and maintainability) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: parts of the audit are fixed (e.g. `cbaa47ba`); owner decisions of 2026-12-21 (Bevy out of four crates, test temp files) and the per-rule checklist are not all done |
+| **Status** | blocked: the CLAUDE.md section 9 rewording of decision 0098 needs the owner, and the full rule-by-rule check needs a workspace clippy and test run |
 
 ## Problem
 
@@ -82,3 +82,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Remove each dead-code allow that has no stated reason; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q3.** Decision 2027-01-02: OPTS-063 option 1 governs; the four-crate decision is reworded to name the list; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
 - **Q4.** Decision 2027-01-02: Yes, the temp-file rule still applies to tests; see [0098](../../../decisions/0098-owner-decisions-2027-01-02-crates-gates-and-process.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: blocked, the CLAUDE.md section 9 rewording of decision 0098 needs the owner, and the full rule-by-rule check needs a workspace clippy and test run. Checked on master: `scripts/structure_audit.py check` and `scripts/crate_graph.py --check` pass (0 files over 150 lines, 0 functions over 80, 135 crates, 0 differences). The desk research of 2026-12-24 is approximate and records no result per rule, so Done-when 1 and 2 are not met. Decision 0098 Q3 proposes new Bevy rule text for CLAUDE.md section 9, which only the owner changes.

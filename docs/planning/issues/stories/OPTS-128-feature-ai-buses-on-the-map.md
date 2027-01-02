@@ -2,7 +2,7 @@
 id: OPTS-128
 type: story
 title: "Feature: AI buses on the mini map and the full-size map"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-128 (owner story, 2026-11-30) |
 | **Severity** | feature (player-visible; no change to the simulation) |
 | **Milestone** | none yet; to be assigned by the owner |
-| **Status** | in progress: stages 1 to 4 (`caf982db`, `ca4f8e64`, `846cea3f`, `8f7c9ebf`) on `master`, stage 6 (docs) done 2026-12-29; stage 5 (release-build measurement & full workspace test) and in-game visual check open |
+| **Status** | blocked: stage 5 needs a release-build redraw measurement in the game, a full workspace test run and an in-game visual check |
 
 ## Story (owner, verbatim)
 
@@ -296,3 +296,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q8.** Decision 2027-01-02: Show the whole course; only the next N stops if long courses clip; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q9.** Decision 2027-01-02: Timetable text stays as the map file gives it; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q10.** Decision 2027-01-02: No delay in the hover for now; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b06: blocked, stage 5 needs a release-build redraw measurement in the game, a full workspace test run and an in-game visual check. Checked: stages 1 to 4 and 6 are on `master`; `scheduled-traffic.md` describes the dots and the hover and `ai-traffic.md` section 8 calls scheduled AI implemented. Stage 5 remains: `minimap.md` section 8 has no redraw figure with the buses (needs the installation and a release-build game run), and `cargo test --workspace` was not allowed in this pass. The look of dots and label also needs a game run.

@@ -116,4 +116,5 @@ pub(super) fn spawn_follower(
 }
 
 #[cfg(test)]
+#[path = "follower/tests/unit.rs"]
 mod tests;

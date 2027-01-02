@@ -139,4 +139,5 @@ pub struct StreamStatus {
 }
 
 #[cfg(test)]
+#[path = "policy/tests/unit.rs"]
 mod tests;

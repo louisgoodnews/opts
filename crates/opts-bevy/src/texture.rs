@@ -38,4 +38,5 @@ use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
 #[cfg(test)]
 use self::pixel::convert_rgb16_to_rgba;
 #[cfg(test)]
+#[path = "texture/tests/unit.rs"]
 mod tests;

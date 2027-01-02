@@ -25,4 +25,5 @@ pub use systems::{parking_brake_alert, update_queue};
 pub use weather::weather_alerts;
 
 #[cfg(test)]
+#[path = "alerts/tests/unit.rs"]
 mod tests;

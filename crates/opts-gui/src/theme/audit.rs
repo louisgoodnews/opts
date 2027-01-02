@@ -153,4 +153,5 @@ pub fn auto_correct(scheme: &mut ColorScheme) -> Vec<ColorRole> {
 }
 
 #[cfg(test)]
+#[path = "audit/tests/unit.rs"]
 mod tests;

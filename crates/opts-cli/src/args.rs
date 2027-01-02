@@ -199,4 +199,5 @@ pub struct CliArgs {
 mod defaults;
 
 #[cfg(test)]
+#[path = "args/tests/unit.rs"]
 mod tests;

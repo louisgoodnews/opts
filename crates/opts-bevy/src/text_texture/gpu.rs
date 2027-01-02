@@ -134,4 +134,5 @@ pub fn led_image(width: u32, height: u32, data: Vec<u8>) -> Image {
 }
 
 #[cfg(test)]
+#[path = "gpu/tests/unit.rs"]
 mod tests;

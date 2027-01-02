@@ -131,4 +131,5 @@ pub fn run(
 }
 
 #[cfg(test)]
+#[path = "bench/tests/unit.rs"]
 mod tests;

@@ -162,4 +162,5 @@ pub fn text_area_render_system(
 }
 
 #[cfg(test)]
+#[path = "view/tests/unit.rs"]
 mod tests;

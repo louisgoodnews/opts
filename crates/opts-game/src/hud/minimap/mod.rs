@@ -15,6 +15,7 @@ pub mod source;
 pub use opts_minimap_zoom_canvas::zoom;
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;
 
 use bevy::asset::RenderAssetUsages;

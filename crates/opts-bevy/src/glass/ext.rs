@@ -7,8 +7,8 @@
 //! pane is lit as if no occlusion applied. Nothing about the depth buffer changes.
 //!
 //! [`GlassExtension::ao_ignore`] switches the override (1.0 on, 0.0 off). The shader is
-//! registered by [`GlassExtPlugin`]; routing the registered glass to [`GlassMaterial`] is OPTS-132
-//! story 1.2 and is not done here.
+//! registered by [`GlassExtPlugin`]; the model loader routes the registered glass to
+//! [`GlassMaterial`] (`model/o3d_loading/part_builder/glass_copy.rs`, OPTS-132).
 
 use bevy::asset::{load_internal_asset, uuid_handle, Asset};
 use bevy::pbr::{ExtendedMaterial, MaterialExtension, StandardMaterial};
@@ -57,8 +57,7 @@ impl MaterialExtension for GlassExtension {
 /// Window glass: a standard PBR material with the occlusion override.
 pub type GlassMaterial = ExtendedMaterial<StandardMaterial, GlassExtension>;
 
-/// Registers the glass shader and the glass material type (its `Assets` store exists from now on;
-/// no part uses it until the routing story lands).
+/// Registers the glass shader and the glass material type.
 #[derive(Default)]
 pub struct GlassExtPlugin;
 
@@ -77,39 +76,8 @@ impl Plugin for GlassExtPlugin {
     }
 }
 
-/// The glass copies already made, by the id of their standard base material (OPTS-137): a base
-/// that several parts share gets one copy, and a respawn reuses it.
-#[derive(Default, Debug)]
-pub struct GlassCopyPool(
-    std::collections::HashMap<AssetId<StandardMaterial>, Handle<GlassMaterial>>,
-);
-
-impl GlassCopyPool {
-    /// The copy of `base`: the pooled one, or the one `make` builds (and pools) when there is none.
-    /// `make` returning `None` pools nothing.
-    pub fn get_or_add(
-        &mut self,
-        base: AssetId<StandardMaterial>,
-        make: impl FnOnce() -> Option<Handle<GlassMaterial>>,
-    ) -> Option<Handle<GlassMaterial>> {
-        if let Some(copy) = self.0.get(&base) {
-            return Some(copy.clone());
-        }
-        let copy = make()?;
-        self.0.insert(base, copy.clone());
-        Some(copy)
-    }
-
-    /// How many copies are pooled.
-    pub fn len(&self) -> usize {
-        self.0.len()
-    }
-
-    /// Whether no copy is pooled.
-    pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
-    }
-}
+mod pool;
+pub use pool::GlassCopyPool;
 
 #[cfg(test)]
 #[path = "ext/tests/unit.rs"]

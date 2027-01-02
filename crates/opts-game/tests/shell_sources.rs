@@ -34,7 +34,7 @@ fn sources() -> Vec<(String, String)> {
     }
     files
         .into_iter()
-        .filter(|f| f.file_name().is_some_and(|n| n != "tests.rs"))
+        .filter(|f| !f.components().any(|c| c.as_os_str() == "tests"))
         .map(|f| {
             let text = std::fs::read_to_string(&f).expect("readable source");
             (

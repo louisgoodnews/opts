@@ -131,4 +131,5 @@ const LBRACE: char = 0x7b as char;
 const RBRACE: char = 0x7d as char;
 
 #[cfg(test)]
+#[path = "fluent/tests/unit.rs"]
 mod tests;

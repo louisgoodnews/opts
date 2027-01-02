@@ -112,4 +112,5 @@ mod listing;
 mod read_write;
 
 #[cfg(test)]
+#[path = "store/tests/unit.rs"]
 mod tests;

@@ -123,4 +123,5 @@ pub use density::*;
 mod density;
 
 #[cfg(test)]
+#[path = "lists/tests/unit.rs"]
 mod tests;

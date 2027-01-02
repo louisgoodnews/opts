@@ -100,4 +100,5 @@ pub const KEY_LINES: [&str; 9] = [
 ];
 
 #[cfg(test)]
+#[path = "info/tests/unit.rs"]
 mod tests;

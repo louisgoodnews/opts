@@ -106,6 +106,7 @@ impl VehicleRepaints {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;
 #[cfg(test)]
 mod tests_real;

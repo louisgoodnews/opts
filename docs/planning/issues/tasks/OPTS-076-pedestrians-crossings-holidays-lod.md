@@ -2,7 +2,7 @@
 id: OPTS-076
 type: task
 title: "Pedestrians: crossings and signals, holidays, separation and LOD"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: minor
@@ -23,7 +23,7 @@ updated: 2027-01-02
 | **Issue** | OPTS-076 (Phase 4 status audit, 2026-11-26) |
 | **Severity** | minor |
 | **Milestone** | [M-0050](../../../src/roadmap/phase-4/M-0050.md) Pedestrians |
-| **Status** | in progress: crossings, holds, separation and holidays are in code (`f3ef8075`, `12f24830`, `c2e49332`); the game run and LOD measurement are open; desk research 2026-12-23, see Research below. |
+| **Status** | blocked: the walker waiting at a signal-controlled crossing needs a recorded game run |
 
 ## Problem
 
@@ -104,3 +104,7 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q2.** Decision 2027-01-02: Holidays change nothing for walkers; close the item; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Decision 2027-01-02: Keep the pose frozen beyond 60 m until a dense tile is measured; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q4.** Decision 2027-01-02: AI traffic yielding to walkers is out of M-0050, with a note; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Swarm b03 (2027-01-02)
+
+2027-01-02 swarm b03: blocked, the walker waiting at a signal-controlled crossing needs a recorded game run. Done-when 2 (holidays and LOD) is recorded as decided: decision 0099 Q2 (holidays change nothing for walkers) and Q3 (pose frozen beyond 60 m until a dense tile is measured); AI traffic yielding is out of M-0050 (Q4). Done-when 1 remains: it needs the installation and a game run.

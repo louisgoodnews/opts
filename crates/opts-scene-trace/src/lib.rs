@@ -187,4 +187,5 @@ pub fn record(probe: &Probe<'_>, build: impl FnOnce() -> TraceRecord) -> Option<
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

@@ -46,4 +46,5 @@ mod fixtures;
 #[cfg(test)]
 mod system_tests;
 #[cfg(test)]
+#[path = "board/tests/unit.rs"]
 mod tests;

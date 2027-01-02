@@ -117,4 +117,5 @@ mod scalar_parity_tests;
 #[cfg(test)]
 mod signal_tests;
 #[cfg(test)]
+#[path = "scenery/tests/unit.rs"]
 mod tests;

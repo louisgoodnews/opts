@@ -87,4 +87,5 @@ pub fn electrics_breakdown_system(
 }
 
 #[cfg(test)]
+#[path = "breakdown/tests/unit.rs"]
 mod tests;

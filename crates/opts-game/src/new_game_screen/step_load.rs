@@ -130,4 +130,5 @@ pub use apply::{apply_load_all_switch, apply_use_radius};
 use rows::content;
 
 #[cfg(test)]
+#[path = "step_load/tests/unit.rs"]
 mod tests;

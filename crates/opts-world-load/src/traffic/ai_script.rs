@@ -25,7 +25,7 @@ use opts_bevy::bevy::ecs::component::{Component, ComponentCloneBehavior, Mutable
 mod engine;
 mod fallback;
 pub(crate) use engine::engine_for;
-pub(super) use fallback::{is_fallback, ScriptDrive};
+pub(super) use fallback::{drives_by_fallback, ScriptDrive};
 mod frame;
 pub use frame::step_ai_scripts;
 pub(super) mod timing;
@@ -102,4 +102,5 @@ pub(super) fn attach(
 }
 
 #[cfg(test)]
+#[path = "ai_script/tests/unit.rs"]
 mod tests;

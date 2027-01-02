@@ -151,4 +151,5 @@ fn load_segment_linked(
 }
 
 #[cfg(test)]
+#[path = "segments/tests/unit.rs"]
 mod tests;

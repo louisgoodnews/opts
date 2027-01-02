@@ -131,10 +131,9 @@ impl MotionTokens {
     /// Retrieves the duration, respecting reduced motion mode.
     pub fn duration(&self, token: DurationToken) -> Duration {
         if self.reduced_motion {
-            Duration::ZERO
-        } else {
-            token.as_duration()
+            return Duration::ZERO;
         }
+        token.as_duration()
     }
 
     /// The duration of a [`MotionRole`], respecting reduced motion mode.
@@ -219,4 +218,5 @@ pub fn drive_background_transitions(
 }
 
 #[cfg(test)]
+#[path = "motion/tests/unit.rs"]
 mod tests;

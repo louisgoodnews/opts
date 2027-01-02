@@ -2,7 +2,7 @@
 id: OPTS-253
 type: task
 title: "Research: one definition of the content language for both compilers"
-status: in-progress
+status: blocked
 resolution: null
 priority: medium
 severity: null
@@ -17,6 +17,10 @@ updated: 2027-01-02
 ---
 
 # OPTS-253: Research: one definition of the content language for both compilers
+
+| Field | Value |
+| :--- | :--- |
+| **Status** | blocked: the Python compiler (`src/vbl/`, `docs/vbl/`) is only on the owner's computer, and Q2 (access) is open |
 
 ## Description
 
@@ -85,3 +89,16 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: A full second compiler in Python, checked by one shared test suite; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q2.** Open on 2027-01-02, not decided. Recommendation: Copy the two folders, or a summary, after a licence and clean-room check; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
 - **Q3.** Decision 2027-01-02: Break at edition 2027; write a migration tool only if a real pack needs it; see [0097](../../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md).
+
+## Decisions of 2027-01-02, round 2
+
+Taken by the decision agent under the owner's advance authorisation, unless the line names the owner.
+
+- **O-R1.** Decision 2027-01-02: A reserved room name for the outside air. It always exists and needs no declaration. The specification states it where it defines rooms and portals. It is no keyword of the language. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+- **U5.** Decision 2027-01-02: Yes. An unknown unit is error A008 from edition 2027 on, in both compilers. See [0100](../../../decisions/0100-owner-decisions-round-2-2027-01-02.md). Follow-up: this ticket.
+
+## Swarm note
+
+2027-01-02 swarm b10: blocked, the Python compiler (`src/vbl/`, `docs/vbl/`) is only on the owner's computer, and Q2 (access) is open
+
+Done-when 1 and 2 need the Python side. The round-2 decisions O-R1 and U5 are recorded here but not yet in the specification.

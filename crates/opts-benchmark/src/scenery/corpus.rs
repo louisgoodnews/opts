@@ -14,4 +14,5 @@ pub use references::map_references;
 pub use select::{select, Selection};
 
 #[cfg(test)]
+#[path = "corpus/tests/unit.rs"]
 mod tests;

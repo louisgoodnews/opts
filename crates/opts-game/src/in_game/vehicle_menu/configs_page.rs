@@ -22,4 +22,5 @@ use actions::free_name;
 use rows::rows_of;
 
 #[cfg(test)]
+#[path = "configs_page/tests/unit.rs"]
 mod tests;

@@ -98,4 +98,5 @@ use scaffold::new_cmd;
 use stats::stats;
 
 #[cfg(test)]
+#[path = "l10n/tests/unit.rs"]
 mod tests;

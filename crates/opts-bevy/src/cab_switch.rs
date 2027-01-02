@@ -91,4 +91,5 @@ pub fn cab_switch_system(
 }
 
 #[cfg(test)]
+#[path = "cab_switch/tests/unit.rs"]
 mod tests;

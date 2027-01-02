@@ -158,6 +158,7 @@ pub struct SoundConfig {
 mod parse;
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;
 
 impl SoundConfig {

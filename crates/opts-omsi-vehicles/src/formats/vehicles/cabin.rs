@@ -175,4 +175,5 @@ impl PassengerCabin {
 }
 
 #[cfg(test)]
+#[path = "cabin/tests/unit.rs"]
 mod tests;

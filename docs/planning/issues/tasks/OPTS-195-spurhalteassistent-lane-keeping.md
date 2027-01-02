@@ -2,7 +2,7 @@
 id: OPTS-195
 type: task
 title: "Spurhalteassistent (lane-keeping assist)"
-status: in-progress
+status: blocked
 resolution: null
 priority: low
 severity: null
@@ -22,7 +22,7 @@ updated: 2027-01-02
 | :--- | :--- |
 | **Priority** | P3 |
 | **Milestone** | none assigned (owner intake, 2026-12-21) |
-| **Status** | in progress: pure hint-only logic (`opts_sim::lane_assist::LaneAssist`, `LaneHint`), `threshold_from_lane_width` (from `[path]` field 4 width in `sli.md:195`), `I` action binding in `opts-bevy::action_keys::catalog`, `VehicleController` / `vehicle_input_system` wiring, Help table + EN/DE strings, and unit tests (`3/3` passing) implemented per [decision 0087](../../../decisions/0087-iss195-lane-hint-centre-line-player-only.md); open: corpus check of `[path]` width, HUD display, and in-game check. |
+| **Status** | blocked: the corpus check of the `[path]` width needs an OMSI installation and the in-game check needs a game run. |
 | **Decision memo** | decision memo: docs/dev/research/decision-memos-2026-12-27.md |
 | **Area** | `opts-bevy` vehicle input and steering; road data in the map loader |
 
@@ -97,3 +97,9 @@ Taken by the decision agent under the owner's advance authorisation.
 - **Q1.** Decision 2027-01-02: Check a set of installed scenery files; 2.5 m stays the fallback; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q2.** Decision 2027-01-02: A small text or icon in the existing HUD, with a localisation key per state; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
 - **Q3.** Open on 2027-01-02, not decided. Recommendation: Check the hint in the game; see [0099](../../../decisions/0099-owner-decisions-2027-01-02-game-vehicles-and-content.md).
+
+## Blocked (2027-01-02)
+
+2027-01-02 swarm b09: blocked, the corpus check of the `[path]` width needs an OMSI installation and the in-game check needs a game run.
+
+Still open and not waiting on anyone: the HUD indicator (decision 0099, Q2). No HUD code was found on master for `LaneHint`.

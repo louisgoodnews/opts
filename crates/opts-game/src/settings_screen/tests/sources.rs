@@ -17,7 +17,7 @@ fn module_sources() -> Vec<(String, String)> {
                 .and_then(|n| n.to_str())
                 .unwrap_or("")
                 .to_string();
-            if name.ends_with(".rs") && name != "tests.rs" {
+            if name.ends_with(".rs") {
                 let text = std::fs::read_to_string(&p).unwrap_or_default();
                 out.push((
                     format!("{dir}/{name}"),

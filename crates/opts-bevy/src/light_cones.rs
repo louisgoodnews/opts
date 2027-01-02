@@ -207,4 +207,5 @@ mod render;
 pub use render::{unit_cone_mesh, ConeAssets, ConeStyle, LightConeMaterial, LightConeRenderPlugin};
 
 #[cfg(test)]
+#[path = "light_cones/tests/unit.rs"]
 mod tests;

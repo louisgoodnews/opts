@@ -117,4 +117,5 @@ fn weekday_bits(stem: &str, tour_name: &str) -> u8 {
 }
 
 #[cfg(test)]
+#[path = "departures/tests/unit.rs"]
 mod tests;

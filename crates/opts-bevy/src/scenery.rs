@@ -20,4 +20,5 @@ pub use pose::{spline_pose, spline_stations, SplinePose};
 pub use spawn::spawn_scenery_object;
 
 #[cfg(test)]
+#[path = "scenery/tests/unit.rs"]
 mod tests;

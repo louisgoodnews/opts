@@ -140,7 +140,7 @@ struct Musterbus_18 {
 A `module` turns options into equipment.
 
 ```text
-module RoofClimate of Musterbus_18 {
+module roof_climate of Musterbus_18 {
     switch roof_climate {
         true  => install roof_unit = new RoofClimateUnit { cooling: 32 kW } at roof_front
         false => omit roof_unit
@@ -160,8 +160,8 @@ module RoofClimate of Musterbus_18 {
 - A module must treat every case of an option (`A152` of part 1).
 - A module must not read a path that a module changes (`A234`); otherwise the order of the modules would matter.
 - Two modules of one layer must not change the same path in the same case (`A201`). The compiler checks every combination of the options that both use; above 1,024 combinations the check happens while loading.
-- What a module installs, the instance can still adjust: the instance is the later layer. If the options leave the part out, its adjustments rest and are not an error.
-- Two modules of the same thing must not have the same name (`A232`). `module RoofClimate of "1520" { ... }` is allowed beside the one above, because it belongs to another layer.
+- What a module installs, the instance can still adjust: the instance is the later layer. If the options leave the part out, its adjustments rest and are not an error; a place is the exception (`A244`, section 2.7).
+- Two modules of the same thing must not have the same name (`A232`). A module of the same name on a fleet or an instance replaces the one on the type (above); `A232` applies only to two modules of the same name on the same thing.
 
 ## 2.7 Places
 
@@ -180,6 +180,7 @@ instance "1520" = new Musterbus_18 {
 - A `Point` has a parent, three distances and three angles. `forward`, `right`, `up` are distances in the directions of the parent; `turn`, `pitch`, `roll` are angles around up, right and forward. What is left out is zero.
 - A positive `turn` turns to the right, a positive `pitch` raises the front, a positive `roll` lowers the right side. They are applied in this order: `turn`, `pitch`, `roll`.
 - `at` names the point and shifts the part from there. A place from a later layer **replaces** an earlier one; it does not add to it.
+- A place for a slot that holds no part, for example `roof_unit at roof_front` while `roof_climate` is false, is an error (`A244`).
 - `body.point("...")` is checked when the pack is built. A name that is missing in the model is an error (`A240`).
 - Without `at`, a part sits at the origin of its parent.
 - A part moves with its parent and brings its mass. The centre of gravity is calculated again.
@@ -234,18 +235,17 @@ The notation and the missing names are those of [part 1](01-types-and-objects.md
 
 ```text
 element    += variant | instance | fleet | module | repaint
-field      += "option" name ":" type "=" expression
 
-variant     = "variant" TypeName "of" path "{" items(change | added) "}"
+variant     = "variant" TypeName "of" path "{" items(change | added | connect) "}"          // connect: part 4, section 4.10
 added       = "add" name ":" type ("=" expression)?
-instance    = "default"? "instance" text "=" "new" "mut"? source "{" items(change | option) "}"
-            | "instance" text "in" path "{" items(change | option) "}"
+instance    = "default"? "instance" text "=" "new" "mut"? source "{" items(change | option | connect) "}"
+            | "instance" text "in" path "{" items(change | option | connect) "}"
 source      = path | thing
 fleet       = "fleet" name "of" path "{" "cars" cars end items(change | option) "}"
 cars        = text (".." text)? ("," text (".." text)?)*
 option      = "option" name ":" type "=" expression
-module      = "module" TypeName "of" (thing | path) "{" (command end)* "}"
-command     = "install" way "=" new place? | "omit" way | "hide" way | change
+module      = "module" name "of" (thing | path) "{" (command end)* "}"
+command     = "install" way "=" new place? | "omit" way | "hide" way | change | connect
             | cif | cswitch | cfor
 cblock      = "{" (command end)* "}"                 // the blocks of a command hold commands only
 cif         = "if" expression cblock ("else" (cif | cblock))?
@@ -271,5 +271,5 @@ impl       += "impl" "mut"? path "for" thing ("." way)? "{" ... "}"
 | :--- | :--- | :--- |
 | O1 | May a repaint also carry sounds or a destination display font? | Decided 2026-12-31: textures and options only; a font is an option (section 2.9) |
 | O2 | Is once in the world right for a named car, also in a timetable that needs it twice at the same time? | Decided 2026-12-31: yes; the timetable is wrong then, and the message says so (section 2.8) |
-| O3 | Which further wraps are needed? | **Open** until the first real vehicle needs a wrap that section 2.3 does not have. Not decided in advance |
+| O3 | Which further wraps are needed? | Decided 2027-01-02: further wraps wait for the first real vehicle that needs one ([decision 0097](../../decisions/0097-owner-decisions-2027-01-02-anima-editor-and-assets.md)) |
 | O4 | How does a car with a new version of its struct continue from an old save? | Decided 2026-12-31: as part 3, section 3.8 says: what still fits is kept, the rest starts from its start value, with a message (section 2.1) |

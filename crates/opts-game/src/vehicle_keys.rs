@@ -93,4 +93,5 @@ impl Plugin for VehicleKeysPlugin {
 }
 
 #[cfg(test)]
+#[path = "vehicle_keys/tests/unit.rs"]
 mod tests;

@@ -105,4 +105,5 @@ pub fn blob_alpha(u: f32, v: f32) -> f32 {
 }
 
 #[cfg(test)]
+#[path = "puddles/tests/unit.rs"]
 mod tests;

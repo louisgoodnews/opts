@@ -34,7 +34,7 @@ impl XorShift {
 }
 
 /// Synthetic `.o3d` v1 file: one triangle, a material, and an identity matrix. Same layout as
-/// the self-authored sample in `o3d/parse/tests.rs`.
+/// the self-authored sample in `o3d/parse/tests/unit.rs`.
 fn o3d_sample() -> Vec<u8> {
     let mut b = vec![0x84, 0x19, 0x01];
     b.push(0x17);

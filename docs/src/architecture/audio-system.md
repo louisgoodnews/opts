@@ -42,7 +42,7 @@ An emitter is a *wish* to be heard; a **voice** is the actual playback (Bevy's `
 
 The listener is the **main camera** (`MainCamera` gets a `SpatialListener` with 0.2 m between the ears). Panning is Bevy's: a stereo balance from the angle to the two ears. Bevy's own distance fall-off (`1/d²`, clamped) would add to ours; each spatial voice is therefore given a **spatial scale of `1 / max_distance`**, which keeps its scaled distance at or under 1 inside the range, where Bevy's attenuation is exactly 1, and the engine's curve alone fades the sound. The ratio of the two ear distances, which pans, is unchanged by the scale. Bevy mixes a spatial source down to mono before panning.
 
-Not modelled yet: the Doppler effect, occlusion by buildings, reverberation in tunnels (see [M-0115](../roadmap/phase-11/M-0115.md)), and the interior/exterior filter of a vehicle cabin (milestone 4 of the list above).
+Not modelled yet: the Doppler effect, occlusion by buildings, reverberation in tunnels (see [M-0115](../roadmap/phase-11/M-0115.md)), and the low-pass of a vehicle cabin (the cabin filter of section 10 only attenuates).
 
 ## 5. Buses and settings
 
@@ -107,7 +107,9 @@ Door sounds come from the scripted definitions of a scheduled bus (below), the h
 
 Checked live (Citybus 530, Ahlheim 5): 330 voices, 44 loops with an emitter, 52 of its sound files decoded on demand (60 MB); pressing the battery switch and a door key plays their one-shots 1.7 m from the listener with a sink in the system mixer. Not checked live: the engine loops of a running engine (the engine of this bus does not start through the protocol keys yet, `engine_n` stays 0 and the loops are silent), tested instead over a script engine in the unit tests.
 
-Trailers and the articulated bus' second unit have their own voices since 2026-10-20 (`player_sound::attach_unit`, children of the unit, driven by the head's variables and events; the Bremen MAN NG313's engine loops are in `sound_NG313_T.cfg`, its head has none). Not yet: announcements (the `(T.F)` payload files), the `Snd_*` mixer inputs, force feedback, the horn and the other definitions with an unknown condition mode, a cabin filter for outside sounds heard from inside (the viewpoint rule only switches them).
+Trailers and the articulated bus' second unit have their own voices since 2026-10-20 (`player_sound::attach_unit`, children of the unit, driven by the head's variables and events; the Bremen MAN NG313's engine loops are in `sound_NG313_T.cfg`, its head has none). Not yet: announcements (the `(T.F)` payload files), the `Snd_*` mixer inputs, force feedback, the horn and the other definitions with an unknown condition mode.
+
+**Cabin filter (OPTS-296, decision 0099).** An outside sound heard from inside the player's cabin is scaled by `CabinFilter::gain` (`sound_logic/cabin.rs`). Outside are the one-shots of other vehicles (doors, the AI horn) and the scenery one-shots that are not interior sounds (`[viewpoint]` 2 and 6). The player's own sounds are never scaled. A vehicle the traffic drives is judged from the cockpit and passenger views as seen from outside, so its exterior sounds play and its interior sounds do not. The default gain is 1.0 (neutral) until the experiment of section 11 gives a value. It is an attenuation only: there is no low-pass, and the loops are not filtered.
 
 ## 11. Open
 

@@ -91,4 +91,5 @@ fn refuse_symlink(path: &Path, target: &Path) -> Result<(), RpcError> {
 }
 
 #[cfg(test)]
+#[path = "paths/tests/unit.rs"]
 mod tests;

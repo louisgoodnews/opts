@@ -158,4 +158,5 @@ pub(super) fn register(app: &mut App, base: SaveSection) {
 }
 
 #[cfg(test)]
+#[path = "sections_runtime/tests/unit.rs"]
 mod tests;

@@ -88,6 +88,7 @@ pub(crate) fn source_name(names: &HashMap<u64, Arc<str>>, id: u64) -> Option<&st
 }
 
 #[cfg(test)]
+#[path = "lanes/tests/unit.rs"]
 mod tests;
 
 /// Cycle-path lanes of a tile's splines in the session frame.

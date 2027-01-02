@@ -16,6 +16,7 @@ pub mod overview;
 pub mod viewport;
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;
 
 mod draw;

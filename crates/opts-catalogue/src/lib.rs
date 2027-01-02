@@ -48,6 +48,7 @@ mod discover;
 pub use discover::discover;
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;
 
 #[cfg(test)]

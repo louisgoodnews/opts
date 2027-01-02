@@ -164,4 +164,5 @@ fn parse_exact(bytes: &[u8]) -> Result<O3d> {
 }
 
 #[cfg(test)]
+#[path = "parse/tests/unit.rs"]
 mod tests;

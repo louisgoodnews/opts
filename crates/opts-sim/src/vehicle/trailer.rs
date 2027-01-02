@@ -160,4 +160,5 @@ impl TrailerKinematics {
 }
 
 #[cfg(test)]
+#[path = "trailer/tests/unit.rs"]
 mod tests;

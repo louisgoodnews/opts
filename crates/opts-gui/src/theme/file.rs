@@ -112,4 +112,5 @@ mod build;
 pub use build::parse_theme_file;
 
 #[cfg(test)]
+#[path = "file/tests/unit.rs"]
 mod tests;

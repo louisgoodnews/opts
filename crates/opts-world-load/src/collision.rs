@@ -40,4 +40,5 @@ use obstacles::MAX_VEHICLE_HALF;
 use opts_bevy::bevy::prelude::*;
 
 #[cfg(test)]
+#[path = "collision/tests/unit.rs"]
 mod tests;

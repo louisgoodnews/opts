@@ -12,6 +12,7 @@ mod pick;
 use pick::pick_action;
 
 #[cfg(test)]
+#[path = "actions/tests/unit.rs"]
 mod tests;
 
 /// What the action handlers of the menu read and change.

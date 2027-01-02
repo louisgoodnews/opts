@@ -127,4 +127,5 @@ fn precip_kind_to_parsed(k: PrecipKind) -> parser::PrecipKind {
 }
 
 #[cfg(test)]
+#[path = "weather/tests/unit.rs"]
 mod tests;

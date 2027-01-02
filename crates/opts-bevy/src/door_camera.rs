@@ -165,4 +165,5 @@ impl Plugin for DoorCameraPlugin {
 }
 
 #[cfg(test)]
+#[path = "door_camera/tests/unit.rs"]
 mod tests;

@@ -90,4 +90,5 @@ impl VehicleScriptTexture {
 }
 
 #[cfg(test)]
+#[path = "tests/unit.rs"]
 mod tests;

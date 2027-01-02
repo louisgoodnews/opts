@@ -130,6 +130,7 @@ pub fn start(config: &ServerConfig, tx: SyncSender<Pending>) -> std::io::Result<
 }
 
 #[cfg(test)]
+#[path = "server/tests/unit.rs"]
 mod tests;
 #[cfg(test)]
 mod tests_admission;

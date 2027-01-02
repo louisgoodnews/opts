@@ -70,4 +70,5 @@ impl Plugin for ButtonPlugin {
 }
 
 #[cfg(test)]
+#[path = "button/tests/unit.rs"]
 mod tests;

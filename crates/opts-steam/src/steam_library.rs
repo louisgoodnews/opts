@@ -19,4 +19,5 @@ pub use opts_vdf::{parse, Kv};
 pub use roots::steam_roots;
 
 #[cfg(test)]
+#[path = "steam_library/tests/unit.rs"]
 mod tests;
