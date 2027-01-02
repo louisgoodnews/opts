@@ -58,3 +58,5 @@ No compiler code is written before the part of the [specification](../../../src/
 2027-01-02 swarm b10: blocked, the epic waits for OPTS-253, OPTS-255 to OPTS-258 (all blocked) and for the two proofs of M-0208, which need the Anima compiler
 
 No item of done-when can be ticked.
+
+2027-01-02 research: scope list, see [anima-bus-tram-scope-2027-01-02.md](../../../dev/research/anima-bus-tram-scope-2027-01-02.md)
